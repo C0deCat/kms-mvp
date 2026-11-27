@@ -6,6 +6,8 @@ The Claude Design canvas is the primary workspace for mockups, interactive state
 
 Link canvas items in the records using the canvas URL plus a fragment. `#page-<id>` opens a page, `#artboard-<path>` opens an artboard, and `#play-<path>` plays a prototype flow from that artboard.
 
+- [KMS MVP canvas](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri)
+- [Claude Design style exploration](iterations/2026-11-28-claude-design-style-exploration.md)
 - [Campaign search design directions](iterations/2026-11-27-campaign-search-directions.md)
 - [Direction C refinement](iterations/2026-11-28-campaign-search-refinement.md)
 
