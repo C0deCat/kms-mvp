@@ -4,6 +4,9 @@
 
 Use Figma as the primary workspace for mockups, components, variants, and interactive transitions. Select the Figma skills that match the operation and use `$impeccable` during the iteration to shape or evaluate scenarios, hierarchy, UX copy, accessibility, and edge cases. Add links here to the Figma file, design system, and prototype as they become available.
 
+- [KMS MVP design file](https://www.figma.com/design/CCM0wNoo80ouWf3q28pivL)
+- [Campaign search design directions](iterations/2026-11-27-campaign-search-directions.md)
+
 Record requirements and decisions in the [product documentation](../product/overview.md), the [screen map](screens.md), the [design system documentation](../design-system/colors.md), and the iteration records. Link to the specific affected frames in each record.
 
 ## Workflow
