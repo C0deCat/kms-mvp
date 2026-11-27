@@ -1,0 +1,31 @@
+# MVP Validation
+
+Run these scenarios against a working release. The [Figma acceptance workflow](../design/figma.md) covers design iterations and records the behavior verified in the prototype.
+
+| No. | Scenario | Expected result |
+|---|---|---|
+| 1 | Notion import | Review field and relation mappings before importing. After import, open pages, nested pages, files, internal links, and supported database properties. The import report lists unsupported items. |
+| 2 | Session preparation | Create an NPC, link it to a faction or location, filter records, and add the NPC to a session plan. |
+| 3 | Search and source verification | Find a note by name, a rule by a known term, and potentially applicable rules from a situation description. Open the relevant passage in its source. |
+| 4 | Scans and languages | Find information in scanned Russian and English PDFs without a text layer, including queries in the other language. Check names, numbers, reading order, and navigation to the source page. |
+| 5 | 5etools | Find an entry by title, show its book or version, and open the correct source. An unavailable external service produces a distinct availability state. Title lookup and source navigation define the integration's acceptance scope. |
+| 6 | Permissions | Verify that a player cannot retrieve a restricted block through direct access, search, previews, or AI output. The player can edit an authorized entity card and save a personal note. Run the leakage checks separately from the normal authorized flow. |
+| 7 | Canvas | Verify that a player cannot open the private GM screen and can see the published canvas after refreshing. |
+| 8 | Session audio | Complete both the server and local routes and see processing progress. Obtain, correct, and save the transcript and recap. Check that entity changes still require manual action. |
+| 9 | Phone reading | Open and read an accessible note using the phone layout. |
+| 10 | Repeat use | After a real session, return to the saved materials and use them to prepare another session. |
+| 11 | House rules | Explicitly link a replacement to a published entry or passage. Find the local version first in that campaign and open the original when authorized. Check that another campaign does not automatically use the replacement. |
+
+## Measures
+
+- Time to reach and verify a source passage.
+- Share of search tasks completed successfully.
+- Number of switches between tools.
+- Completeness of the import.
+- Access errors, including any disclosure of restricted material.
+- Time spent correcting the recap.
+- Whether the GM returns to the product for the next session.
+
+Compare search time and tool switches with equivalent tasks in the GM's current workflow. Record observations and measurements from MVP trials. The product brief does not define numeric acceptance thresholds.
+
+Source: V. A. Smolkin, *Product Design* (2026), pp. 11–12.

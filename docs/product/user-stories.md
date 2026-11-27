@@ -1,0 +1,219 @@
+# User Stories
+
+The release groups retain the IDs and horizons from the product brief. The [screen map](../design/screens.md) maps first-release stories to Figma design surfaces.
+
+## First Release
+
+### US-01
+
+**Campaign workspace.** As a GM, I want to create a separate campaign workspace and enable the appropriate game-system pack so its materials and settings stay separate from other campaigns.
+
+### US-02
+
+**Notion migration.** As a GM with an existing campaign, I want to import Notion pages, files, database fields, and relations once and verify the mappings so I can migrate without rebuilding the structure manually.
+
+### US-03
+
+**Nested pages.** As a GM, I want to create and edit nested pages so I can organize information about the world and the game.
+
+### US-04
+
+**Record fields.** As a GM, I want to define database fields so I can describe NPCs, locations, factions, and other entities consistently.
+
+### US-05
+
+**Record relations.** As a GM, I want to link records across databases and follow those links so I can understand how characters, factions, and locations are connected.
+
+### US-06
+
+**Record filters.** As a GM, I want to filter records by their fields so I can find material for a particular scene or session.
+
+### US-07
+
+**Files and notes.** As a GM, I want to store files alongside notes and link files to pages so campaign materials have a common point of access.
+
+### US-08
+
+**PDF reader.** As a GM, I want to view PDFs, navigate to pages, and use the table of contents where available so I can read rules in KMS.
+
+### US-09
+
+**OCR for scanned books.** As a GM, I want to make scanned books searchable with OCR so I can find information in books that lack a text layer.
+
+### US-10
+
+**Rules sources and versions.** As a GM, I want to select rules sources and versions for a campaign so I can find information that matches our game.
+
+### US-11
+
+**Exact search.** As a GM during play, I want to search by names, titles, and words so I can quickly find a known entity or rule.
+
+### US-12
+
+**Semantic search.** As a GM, I want to describe a situation without knowing the exact term so I can find potentially relevant passages.
+
+### US-13
+
+**Source verification.** As a GM, I want each result to show the excerpt, where it came from, and a link to the original location so I can check the context before deciding.
+
+### US-14
+
+**5etools lookup.** As a GM, I want to find 5etools entries by title and open their specific sources so I can look up references from KMS.
+
+### US-15
+
+**Editable entity templates.** As a GM, I want to use and edit entity templates so I can create records quickly and accommodate house rules.
+
+### US-16
+
+**Session plan.** As a GM, I want to plan a session with scenes, NPCs, events, and hooks so I can prepare materials for play.
+
+### US-17
+
+**Basic canvas.** As a GM, I want to arrange text, notes, images, shapes, arrows, and page links or previews on a canvas so I can keep session materials in view.
+
+### US-18
+
+**Private and group canvases.** As a GM, I want private and group-accessible canvases so I can share selected materials while keeping my GM screen private.
+
+### US-19
+
+**Invitations and material permissions.** As a GM, I want to invite participants and restrict access to pages and files so each person sees the materials they are allowed to access.
+
+### US-20
+
+**Block permissions.** As a GM, I want to restrict access to individual blocks on a page so I can keep shared information and secrets together while protecting the secrets.
+
+### US-21
+
+**Simple dice rolls.** As a participant, I want to make simple dice rolls so I can resolve game situations within KMS.
+
+### US-22
+
+**Local or server recognition.** As a GM, I want to choose local or server recognition for a recording so I can obtain a transcript using the resources available to me.
+
+### US-23
+
+**Processing status and retry.** As a GM, I want to see processing status and the cause of any error so I know what happened and can retry if needed.
+
+### US-24
+
+**Transcript and recap.** As a GM, I want to obtain, review, and save the transcript and recap as session materials so I can recall what happened and prepare the next session.
+
+### US-25
+
+**Reading on a phone.** As a GM or player, I want to read accessible articles and notes on a phone so I can use them away from a computer.
+
+### US-26
+
+**Manual campaign updates.** As a GM, I want to update linked pages and create drafts manually after play so I can keep the campaign current.
+
+### US-27
+
+**Cross-language search.** As a GM, I want to search English KMS materials in Russian and Russian materials in English so I can find information regardless of the source language.
+
+### US-43
+
+**Player edits.** As a player, I want to edit pages and cards I have permission to change so I can maintain character and other shared information independently.
+
+### US-44
+
+**Personal notes.** As a player, I want to keep personal notes with configurable access so I can save my observations and plans.
+
+### US-45
+
+**House rule precedence.** As a GM, I want to link a house rule to the passage it replaces and see it first with a link to the original so I can apply local agreements and verify the source.
+
+## Later Releases
+
+### US-28
+
+**Suggested page updates.** As a GM, I want to review and edit suggested page updates from a recording and apply only the selected ones so I can control changes to campaign knowledge.
+
+**Horizon.** After MVP.
+
+### US-29
+
+**Suggested links.** As a GM, I want to receive suggestions for links between pages so I can connect knowledge with less manual work.
+
+**Horizon.** After MVP.
+
+### US-30
+
+**Collaborative page editing.** As a participant, I want to edit a page alongside others so we can maintain shared materials simultaneously.
+
+**Horizon.** After MVP.
+
+### US-31
+
+**Real-time shared canvas.** As a participant, I want to interact with a shared canvas in real time so we can use it as a shared game table.
+
+**Horizon.** After MVP.
+
+### US-32
+
+**User-managed cloud storage.** As a workspace owner, I want to connect my own cloud storage for KMS data so I can use storage I already pay for.
+
+**Horizon.** After MVP.
+
+### US-33
+
+**Purchased PDF library import.** As a GM, I want to import PDFs I have access to from a library of purchased materials so I can avoid transferring each file manually.
+
+**Horizon.** Future integrations.
+
+### US-34
+
+**VTT synchronization.** As a GM, I want to sync selected materials with a virtual tabletop so I can avoid updating them in two places.
+
+**Horizon.** Future integrations.
+
+### US-35
+
+**Desktop client.** As a GM, I want a full desktop client so I can use KMS and local resources from one application.
+
+**Horizon.** Long term.
+
+### US-36
+
+**Mobile app.** As a participant, I want a dedicated mobile app so I can carry out tasks in an interface adapted to my phone.
+
+**Horizon.** Long term.
+
+### US-37
+
+**Basic image editing.** As a GM, I want to make basic image transformations so I can prepare visuals within KMS.
+
+**Horizon.** After MVP.
+
+### US-38
+
+**Video.** As a GM, I want to store and view video alongside other materials so I can use it in preparation or play.
+
+**Horizon.** After MVP.
+
+### US-39
+
+**External MCP access.** As a user of an external assistant, I want to access authorized KMS knowledge through MCP so I can work with it from a familiar tool.
+
+**Horizon.** Long term.
+
+### US-40
+
+**Additional game-system packs.** As a GM of another system, I want to enable its template and source pack so I can adapt KMS without building everything myself.
+
+**Horizon.** After the first game-system pack.
+
+### US-41
+
+**Drawing and frames.** As a GM, I want to draw on the canvas and group materials in frames so I can organize visual preparation more freely.
+
+**Horizon.** Canvas expansion, release unspecified.
+
+### US-42
+
+**Internal assistant.** As a KMS user, I want to delegate navigation and routine actions on accessible materials to an internal assistant so I can spend less time maintaining the knowledge base.
+
+**Horizon.** After MVP, actions to be defined.
+
+Source: V. A. Smolkin, *Product Design* (2026), pp. 6–8.

@@ -1,8 +1,8 @@
-# Опорная палитра KMS MVP
+# KMS MVP Reference Palette
 
-Пять исходных цветов зафиксированы по изображению палитры, предоставленному для проекта.
+The five base colors come from the palette image provided for the project.
 
-| Цвет | HEX |
+| Color | HEX |
 |---|---|
 | Crimson Carrot | `#F6511D` |
 | Amber Flame | `#FFB400` |
@@ -10,4 +10,4 @@
 | Lime Moss | `#7FB800` |
 | Oxford Navy | `#0D2C54` |
 
-Назначай семантические роли для конкретных компонентов и состояний после проверки контраста с фактическим фоном. Записывай утверждённую роль, использованный цвет и проверенную пару foreground/background вместе со ссылкой на макет.
+Check contrast against the actual background before assigning semantic color roles to components and states. Record the approved role, the color, and the tested foreground/background pair, and link to the relevant mockup.

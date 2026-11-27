@@ -1,12 +1,14 @@
 # KMS MVP
 
-KMS для мастера длительной настольной ролевой кампании. Мастер переносит материалы, готовит сессии, во время игры находит заметки и правила с переходом к источнику, затем сохраняет результаты. Игроки работают с материалами, к которым им выдан доступ, и ведут личные заметки.
+A knowledge management system for game masters running long-term tabletop role-playing campaigns. The game master imports materials, prepares sessions, finds notes and rules during play with links to their sources, and saves the results afterward. Players work with the materials they have access to and keep personal notes.
 
-Текущий этап — проектирование дизайн-системы и макетов в Figma. В этом репозитории хранятся требования, решения и результаты приёмки дизайн-итераций.
+Current work focuses on the design system and mockups in Figma.
 
-- [Правила работы в проекте](AGENTS.md)
-- [Границы MVP и основные экраны](docs/design/screens.md)
-- [Работа с Figma и приёмка](docs/design/figma.md)
-- [Опорная цветовая палитра](docs/design-system/colors.md)
-
-Структура документации опирается на подход OpenAI к организации контекста для Codex. [Harness engineering](https://openai.com/index/harness-engineering/)
+- [Product overview and release scope](docs/product/overview.md)
+- [User story catalog](docs/product/user-stories.md)
+- [MVP validation scenarios](docs/product/mvp-validation.md)
+- [Screen map](docs/design/screens.md)
+- [Figma workflow and design acceptance](docs/design/figma.md)
+- [Reference color palette](docs/design-system/colors.md)
+- [Agent workflow and local checks](docs/development/agent-workflow.md)
+- [Project instructions](AGENTS.md)

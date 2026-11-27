@@ -1,6 +1,7 @@
-# Работа над дизайном KMS MVP
+# KMS MVP Project Instructions
 
-- Перед изменением макета сверь роль пользователя, сценарий и границы MVP с [картой экранов](docs/design/screens.md). Для изменений компонентов и цветов открой [палитру](docs/design-system/colors.md).
-- В Figma веди макеты, компоненты и интерактивные состояния. В Markdown фиксируй требования, решения и результаты приёмки. В документах ссылайся на конкретные фреймы и прототипы по мере их появления.
-- Перед итерацией запиши сценарий, затронутые макеты и доступную предыдущую принятую версию. Для первой итерации отметь, что предыдущей версии ещё нет. Используй [порядок работы с Figma](docs/design/figma.md).
-- В конце итерации пройди затронутые сценарии и вызови [`$iso-9241-dialogue-review`](.agents/skills/iso-9241-dialogue-review/SKILL.md). Зафиксируй вердикт, охват и открытые замечания. После исправлений повтори проверку затронутых сценариев.
+- Write and maintain all project documentation in English. Use the [product overview](docs/product/overview.md), [user stories](docs/product/user-stories.md), and [MVP validation scenarios](docs/product/mvp-validation.md) for product requirements and release checks.
+- Before changing a design, check the user role, scenario, and MVP scope against the [screen map](docs/design/screens.md). Consult the [color palette](docs/design-system/colors.md) when changing components or colors.
+- Maintain mockups, components, and interactive states in Figma. Use the Figma skills that fit the task and `$impeccable` during design. Record requirements, decisions, and acceptance results in Markdown with links to affected frames and prototypes.
+- Follow the [Figma workflow](docs/design/figma.md) for iteration scope, independent review when required, and final acceptance with [`$iso-9241-dialogue-review`](.agents/skills/iso-9241-dialogue-review/SKILL.md). Record coverage, verdict, and open findings, and repeat acceptance after fixes.
+- Follow the [agent workflow](docs/development/agent-workflow.md) for documentation checks, automatic local milestone commits, and handoffs for work spanning sessions.

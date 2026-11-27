@@ -1,31 +1,27 @@
-# Границы MVP и основные экраны
+# MVP Scope and Key Screens
 
-Мастер длительной настольной ролевой кампании — основной пользователь. Главная задача во время игры — быстро найти нужное правило или сведения о кампании и проверить источник. Игрок читает и редактирует выданные ему материалы в рамках прав доступа и ведёт личные заметки.
+The game master (GM) of a long-running tabletop role-playing campaign is the primary user. During play, the GM needs to find a rule or campaign detail quickly and verify its source. Players read and edit materials according to their access permissions and keep private notes.
 
-## Сквозной сценарий
+See the [product overview](../product/overview.md) for release scope, the [user story catalog](../product/user-stories.md) for requirements, and the [MVP validation scenarios](../product/mvp-validation.md) for release checks.
 
-Мастер создаёт кампанию, переносит заметки из Notion, загружает PDF и проверяет структуру импорта. Затем связывает записи, составляет план, собирает ширму и выдаёт игрокам доступ. Во время игры он ищет правило или NPC и открывает исходный фрагмент. После игры обрабатывает запись локально или на сервере, исправляет и сохраняет транскрипт и рекап, вручную обновляет кампанию и готовит следующую сессию.
+## End-to-End Scenario
 
-## Макеты
+The GM creates a campaign, imports notes from Notion once, uploads PDFs, and reviews the imported structure. The GM then links records, plans a session, sets up the GM screen, and grants players access. During play, the GM searches for a rule or NPC and opens the relevant passage in the source. Afterward, the GM processes the session recording locally or on the server, edits and saves the transcript and recap, updates the campaign manually, and prepares the next session.
 
-| № | Экран | Что показать | Истории |
+## Mockups
+
+| No. | Screen | What to Show | User Stories |
 |---|---|---|---|
-| 1 | Рабочее пространство кампании | Создание и переключение кампаний, дерево страниц, входы в базы, библиотеку и сессии. В настройках — пакет D&D, источники и версии правил, приглашение участников. | US-01, US-03, US-10, US-19 |
-| 2 | Мастер импорта из Notion | Загрузка экспорта, проверка сопоставлений полей и связей, итог с перечнем неподдержанных элементов. | US-02 |
-| 3 | Страница и редактор заметок | Вложенные страницы, ссылки, вложения, права на страницу и отдельный блок. Варианты для мастера, редактора и читателя, личная заметка игрока и мобильное чтение. | US-03, US-07, US-19–20, US-25–26, US-43–44 |
-| 4 | База записей и карточка сущности | Поля, фильтры, переходы по связям между NPC, локациями и фракциями. Создание записи по шаблону и изменение шаблона. | US-04–06, US-15, US-26, US-43 |
-| 5 | Библиотека файлов | Загрузка PDF и изображений, связь со страницей, права на файл и состояния OCR, включая ошибку. | US-07, US-09, US-19 |
-| 6 | Просмотр PDF | Содержание при его наличии, навигация по страницам и переход из поиска к исходному фрагменту. | US-08, US-13 |
-| 7 | Поиск по кампании | Точный, смысловой и межъязыковой поиск по доступным материалам KMS. Результат показывает фрагмент, источник и переход к оригиналу. Для 5etools — поиск по названию с версией и ссылкой. Покажи, как мастер связывает домашнее правило с оригиналом и как замена появляется первой в своей кампании. | US-11–14, US-27, US-45 |
-| 8 | План сессии | Сцены, NPC, события и сюжетные зацепки. Добавление существующей карточки и переход к ширме. | US-15–16 |
-| 9 | Ширма мастера и холст для группы | Базовый холст с заметками, изображениями, фигурами, стрелками и превью страниц. Приватное редактирование мастером, просмотр опубликованного холста игроком и простые броски кубов. | US-17–18, US-21 |
-| 10 | Обработка записи сессии | Загрузка записи, выбор локального помощника или сервера, состояние обработки, причина ошибки и повторный запуск. | US-22–23 |
-| 11 | Транскрипт и рекап сессии | Просмотр, правка и сохранение обоих материалов. Переход к связанным страницам и карточкам для ручного обновления кампании. | US-24, US-26 |
+| 1 | Campaign Workspace | Create and switch between campaigns, navigate the page tree, and open databases, the file library, and sessions. In settings, show the 2024 D&D pack, rules sources and versions, and member invitations. | [US-01](../product/user-stories.md#us-01), [US-03](../product/user-stories.md#us-03), [US-10](../product/user-stories.md#us-10), [US-19](../product/user-stories.md#us-19) |
+| 2 | Notion Import Wizard | Upload a Notion export, review field and relation mappings, and show a summary listing unsupported items. | [US-02](../product/user-stories.md#us-02) |
+| 3 | Note Page and Editor | Nested pages, links, attachments, and page- and block-level permissions. Show the GM, editor, and reader views, a player's private note, and reading on a phone. | [US-03](../product/user-stories.md#us-03), [US-07](../product/user-stories.md#us-07), [US-19](../product/user-stories.md#us-19), [US-20](../product/user-stories.md#us-20), [US-25](../product/user-stories.md#us-25), [US-26](../product/user-stories.md#us-26), [US-43](../product/user-stories.md#us-43), [US-44](../product/user-stories.md#us-44) |
+| 4 | Record Database and Entity Card | Fields, filters, and navigation through links between NPCs, locations, and factions. Show how to create a record from a template and edit the template. | [US-04](../product/user-stories.md#us-04), [US-05](../product/user-stories.md#us-05), [US-06](../product/user-stories.md#us-06), [US-15](../product/user-stories.md#us-15), [US-26](../product/user-stories.md#us-26), [US-43](../product/user-stories.md#us-43) |
+| 5 | File Library | Upload PDFs and images, link them to pages, manage file permissions, and show OCR states, including errors. | [US-07](../product/user-stories.md#us-07), [US-09](../product/user-stories.md#us-09), [US-19](../product/user-stories.md#us-19) |
+| 6 | PDF Viewer | Show the table of contents when available, provide page navigation, and open the source passage from a search result. | [US-08](../product/user-stories.md#us-08), [US-13](../product/user-stories.md#us-13) |
+| 7 | Campaign Search | Exact-match, semantic, and cross-language search across accessible KMS materials. Each result shows an excerpt, its source, and a link to the original. For 5etools, provide title lookup with the book or version, a source link, and a distinct service unavailable state. Show how the GM links a house rule to the original, how the replacement ranks first in that campaign, and how authorized users can still open the original. | [US-11](../product/user-stories.md#us-11), [US-12](../product/user-stories.md#us-12), [US-13](../product/user-stories.md#us-13), [US-14](../product/user-stories.md#us-14), [US-27](../product/user-stories.md#us-27), [US-45](../product/user-stories.md#us-45) |
+| 8 | Session Plan | Scenes, NPCs, events, and plot hooks. Show how to add an existing entity card and open the GM screen. | [US-15](../product/user-stories.md#us-15), [US-16](../product/user-stories.md#us-16) |
+| 9 | GM Screen and Group Canvas | A basic canvas with notes, images, shapes, arrows, and page previews. Show private editing by the GM, a player's view of the published canvas, and simple dice rolls. | [US-17](../product/user-stories.md#us-17), [US-18](../product/user-stories.md#us-18), [US-21](../product/user-stories.md#us-21) |
+| 10 | Session Recording Processing | Upload the recording, choose the local helper or the server, and show processing status, the reason for any failure, and how to retry. | [US-22](../product/user-stories.md#us-22), [US-23](../product/user-stories.md#us-23) |
+| 11 | Session Transcript and Recap | View, edit, and save both materials. Open linked pages and entity cards to update the campaign manually or create a draft. | [US-24](../product/user-stories.md#us-24), [US-26](../product/user-stories.md#us-26) |
 
-## Граница выпуска
-
-Первый выпуск работает в браузере и поддерживает чтение заметок с телефона. В MVP входят русский и английский языки, встроенное файловое хранилище, один пакет D&D, OCR, права на страницы, файлы и блоки. Для локального маршрута распознавание выполняется на компьютере пользователя, а рекап формируется через внешний AI API.
-
-После MVP остаются совместное редактирование и холст в реальном времени, автоматические предложения обновлений страниц, собственное облако пользователя, синхронизация с VTT, отдельные настольный и мобильный клиенты и смысловой поиск по полным текстам 5etools.
-
-Источник границ MVP и сценария — Смолькин В. А. «Проектирование продукта», стр. 9–12. Номера историй соответствуют каталогу на стр. 6–7.
+Source: V. A. Smolkin, *Product Design* (2026), pp. 6–12.
