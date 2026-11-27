@@ -6,6 +6,7 @@ Use Figma as the primary workspace for mockups, components, variants, and intera
 
 - [KMS MVP design file](https://www.figma.com/design/CCM0wNoo80ouWf3q28pivL)
 - [Campaign search design directions](iterations/2026-11-27-campaign-search-directions.md)
+- [Current direction C refinement](iterations/2026-11-28-campaign-search-refinement.md)
 
 Record requirements and decisions in the [product documentation](../product/overview.md), the [screen map](screens.md), the [design system documentation](../design-system/colors.md), and the iteration records. Link to the specific affected frames in each record.
 

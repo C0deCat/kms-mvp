@@ -23,7 +23,7 @@ The release hypothesis is that a GM with an existing campaign can import enough 
 
 - The release runs online in a browser, supports Russian and English, and adapts note reading to phones. Files are stored on the KMS server.
 - The first game-system pack covers the 2024 D&D rules. It includes editable character or NPC, location, faction, and session plan templates, plus simple dice rolls. A basic canvas supports text, notes, images, shapes, arrows, and page links or previews.
-- Pages support headings, text, lists, links, and attachments. Record databases support text and number fields, choice fields, and relations. The GM controls access to pages, files, and individual blocks. Players can edit authorized materials and control access to their personal notes.
+- Pages support headings, text, lists, links, and attachments. Record databases follow the Notion pattern. A filterable table shows typed properties, including text, numbers, choices, and relations. Each row opens as an entity page. The GM controls access to pages, files, and individual blocks. Players can edit authorized materials and control access to their personal notes.
 - Accessible KMS materials support exact, semantic, and cross-language search, including OCR text from scanned PDFs. Results show the excerpt, source, and a way to open the original passage. The 5etools integration provides title lookup and a link to the entry. A campaign-specific house rule can rank ahead of the original, which remains available to users with access.
 - The local helper performs audio recognition on the user's computer. An external AI API generates the recap. Server-side processing is also available. The GM reviews and saves the resulting transcript and recap and updates campaign knowledge manually.
 
