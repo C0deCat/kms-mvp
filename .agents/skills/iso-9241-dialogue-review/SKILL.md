@@ -1,6 +1,6 @@
 ---
 name: iso-9241-dialogue-review
-description: Review a Figma design iteration against GOST R ISO 9241-110-2016. Check affected screens and transitions, compare them with the previous version, and issue a verdict based on any regressions found.
+description: Review a design iteration (Claude Design canvas or Figma) against GOST R ISO 9241-110-2016. Check affected screens and transitions, compare them with the previous version, and issue a verdict based on any regressions found.
 ---
 
 # Design Acceptance Review Against GOST R ISO 9241-110-2016
@@ -9,7 +9,7 @@ Run the review after a design iteration is complete when the user or workflow in
 
 ## Define the Scope
 
-- Gather the current Figma version, the change description, and the previously accepted version or agreed behavioral baseline, if available. Use available links to nodes, the prototype, and change records. Identify the materials you used.
+- Gather the current design version from the Claude Design canvas or Figma, the change description, and the previously accepted version or agreed behavioral baseline, if available. Use available links to artboards or nodes, the prototype, and change records. Identify the materials you used.
 - Include changed frames, screens where a changed component affects the dialogue, and adjacent steps if a change affects a transition, feedback, or the way to return. Identify any coverage gaps if dependent screens are unavailable.
 - For each affected scenario, identify the user, goal, and expected outcome. Consider all seven principles. Select the subclauses that apply to the task and affected states.
 
@@ -26,4 +26,4 @@ Run the review after a design iteration is complete when the user or workflow in
 - **Verification Needed** applies when the review has found no confirmed regressions so far and a material gap prevents an acceptance decision. This may be an unavailable screen, an unverified transition, or a missing baseline needed to determine when a violation appeared. Identify the evidence needed.
 - **Accepted** applies when the review finds no regressions within the checked scope and no material gaps remain. Report known violations and any limits of the review.
 
-State the verdict, the scenarios reviewed, and the versions used. For each finding, include a node link or available identifier, the step, the GOST subclause, the status, the defect's origin if known, the observation, the impact on the user, and the fix or next check. Summarize the remaining results by scenario. When several subclauses apply to the same defect, cite them in one finding.
+State the verdict, the scenarios reviewed, and the versions used. For each finding, include an artboard or node link or another available identifier, the step, the GOST subclause, the status, the defect's origin if known, the observation, the impact on the user, and the fix or next check. Summarize the remaining results by scenario. When several subclauses apply to the same defect, cite them in one finding.

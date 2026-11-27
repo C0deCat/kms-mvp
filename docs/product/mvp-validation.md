@@ -1,6 +1,6 @@
 # MVP Validation
 
-Run these scenarios against a working release. The [Figma acceptance workflow](../design/figma.md) covers design iterations and records the behavior verified in the prototype.
+Run these scenarios against a working release. The [design acceptance workflow](../design/design-workflow.md) covers design iterations and records the behavior verified in the prototype.
 
 | No. | Scenario | Expected result |
 |---|---|---|

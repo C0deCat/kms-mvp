@@ -17,6 +17,7 @@ INLINE_LINK = re.compile(r"\[[^\]\n]*\]\(\s*(?:" + DESTINATION + r")")
 REFERENCE = re.compile(r"^\s{0,3}\[[^\]\n]+\]:\s*(?:" + DESTINATION + r")")
 STORY_LINK = re.compile(r"\[(US-\d{2,})\]\(\.\./product/user-stories\.md#(us-\d{2,})\)")
 FENCE = re.compile(r"^\s{0,3}(\x60{3,}|~{3,})(.*)$")
+SKILL = re.compile(r"^\.(agents|claude)/skills/([^/]+)/SKILL\.md$")
 
 
 def git(*args):
@@ -139,6 +140,44 @@ def story_errors(documents):
         yield f"{SCREEN_MAP}: map first-release story {story} to a screen"
 
 
+def frontmatter(document):
+    lines = document.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return {}
+    fields = {}
+    for line in lines[1:]:
+        if line.strip() == "---":
+            return fields
+        key, separator, value = line.partition(":")
+        if separator and not key.startswith((" ", "\t")):
+            fields[key.strip()] = value.strip().strip("\"'")
+    return {}
+
+
+def skill_errors(documents):
+    """Each project skill in .agents/skills needs a Claude wrapper with the same metadata."""
+    skills = {"agents": {}, "claude": {}}
+    for path in documents:
+        match = SKILL.match(path)
+        if match:
+            runtime, name = match.groups()
+            skills[runtime][name] = path
+    for name, source in sorted(skills["agents"].items()):
+        wrapper = skills["claude"].get(name)
+        if not wrapper:
+            yield f"{source}: add a Claude wrapper at .claude/skills/{name}/SKILL.md"
+            continue
+        expected, actual = frontmatter(documents[source]), frontmatter(documents[wrapper])
+        for key in ("name", "description"):
+            if not expected.get(key):
+                yield f"{source}:1: missing frontmatter {key}"
+            elif actual.get(key) != expected[key]:
+                yield f"{wrapper}:1: frontmatter {key} must match {source}"
+    for name, wrapper in sorted(skills["claude"].items()):
+        if name not in skills["agents"]:
+            yield f"{wrapper}: no matching .agents/skills/{name}/SKILL.md"
+
+
 def main():
     try:
         tracked = {
@@ -161,6 +200,7 @@ def main():
             errors.append((whitespace.stdout + whitespace.stderr).strip())
         errors.extend(local_link_errors(documents, tracked))
         errors.extend(story_errors(documents))
+        errors.extend(skill_errors(documents))
     except subprocess.CalledProcessError as error:
         sys.stderr.write(error.stderr.decode("utf-8", errors="replace"))
         return 1
