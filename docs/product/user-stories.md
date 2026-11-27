@@ -1,6 +1,6 @@
 # User Stories
 
-The release groups retain the IDs and horizons from the product brief. The [screen map](../design/screens.md) maps first-release stories to Figma design surfaces.
+The release groups retain the IDs and horizons from the product brief. The [screen map](../design/screens.md) maps first-release stories to design surfaces. US-46 was added during design to track the database layouts deferred from the first release.
 
 ## First Release
 
@@ -20,13 +20,19 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 
 **Record fields.** As a GM, I want to define database fields so I can describe NPCs, locations, factions, and other entities consistently.
 
+**Scope.** Properties use the [record database types](overview.md#record-databases): text, number, select, multi-select, date, checkbox, URL, files, relation, rollup, person, and created or last edited time.
+
 ### US-05
 
 **Record relations.** As a GM, I want to link records across databases and follow those links so I can understand how characters, factions, and locations are connected.
 
+**Scope.** Relations are one-way by default and can be shown in the target database. Related records appear as chips that open the record. Rollups aggregate properties of related records.
+
 ### US-06
 
 **Record filters.** As a GM, I want to filter records by their fields so I can find material for a particular scene or session.
+
+**Scope.** Saved table views keep their own filters, sorts, grouping, and visible properties. Advanced filters combine conditions in AND/OR groups. A linked view shows a filtered database on a page or session plan.
 
 ### US-07
 
@@ -215,5 +221,11 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 **Internal assistant.** As a KMS user, I want to delegate navigation and routine actions on accessible materials to an internal assistant so I can spend less time maintaining the knowledge base.
 
 **Horizon.** After MVP, actions to be defined.
+
+### US-46
+
+**Additional database layouts.** As a GM, I want board, list, gallery, calendar, and timeline views of a database, with status and formula properties, so I can track quests, portraits, and in-world chronology in the form that suits them.
+
+**Horizon.** After MVP.
 
 Source: V. A. Smolkin, *Product Design* (2026), pp. 6–8.

@@ -4,8 +4,8 @@ Run these scenarios against a working release. The [Figma acceptance workflow](.
 
 | No. | Scenario | Expected result |
 |---|---|---|
-| 1 | Notion import | Review field and relation mappings before importing. After import, open pages, nested pages, files, internal links, and supported database properties. The import report lists unsupported items. |
-| 2 | Session preparation | Create an NPC, link it to a faction or location, filter records, and add the NPC to a session plan. |
+| 1 | Notion import | Review field and relation mappings before importing. After import, open pages, nested pages, files, internal links, and the supported [database property types](overview.md#record-databases). The import report lists unsupported items, such as status, formula, and button properties and layouts other than tables. |
+| 2 | Session preparation | Create an NPC from a template, link it to a faction or location, and filter records in a saved table view. Open the record in a side peek and expand it to the full page. Add the NPC to a session plan and show it there in a linked view. |
 | 3 | Search and source verification | Find a note by name, a rule by a known term, and potentially applicable rules from a situation description. Open the relevant passage in its source. |
 | 4 | Scans and languages | Find information in scanned Russian and English PDFs without a text layer, including queries in the other language. Check names, numbers, reading order, and navigation to the source page. |
 | 5 | 5etools | Find an entry by title, show its book or version, and open the correct source. An unavailable external service produces a distinct availability state. Title lookup and source navigation define the integration's acceptance scope. |
