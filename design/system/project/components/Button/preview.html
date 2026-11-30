@@ -1,0 +1,8 @@
+<!-- @dsCard group="Actions" height=150 -->
+<div id="root" style="padding: 16px; background: var(--ground); min-height: 100%;"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('div', {style:{display:'flex', flexWrap:'wrap', gap:8, alignItems:'center'}}, h(K.Button, null, 'Открыть сессию'), h(K.Button, {variant:'secondary', icon:'lock'}, 'Ширма мастера'), h(K.Button, {variant:'danger'}, 'Вернуть главную'), h(K.Button, {variant:'text', icon:'undo'}, 'Вернуть'), h(K.Button, {variant:'ghost', icon:'dots', iconOnly:true, ariaLabel:'Действия'}), h(K.Button, {variant:'ghost', tone:'danger', icon:'close', iconOnly:true, ariaLabel:'Убрать'}), h(K.Button, {size:'lg'}, 'Найти'))));
+})();
+</script>

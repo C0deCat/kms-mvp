@@ -1,0 +1,8 @@
+<!-- @dsCard group="Data" height=260 -->
+<div id="root" style="padding: 16px; background: var(--ground); min-height: 100%;"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h(K.RecordCard, {callNumber:'СЕС 014', title:'Сессия 14 · Затопленный архив', properties:[{label:'Дата', value:'Сегодня, 19:00'}, {label:'Статус', value:h(K.Select, {tone:'info'}, 'Запланирована')}, {label:'Игроки', value:h(React.Fragment, null, h(K.Person, {name:'Аня', size:20}), h(K.Person, {name:'Дима', size:20}))}, {label:'Локации', value:h(K.RelationChip, null, 'Соляные ворота')}]})));
+})();
+</script>

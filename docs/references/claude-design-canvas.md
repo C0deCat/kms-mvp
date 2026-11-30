@@ -6,6 +6,7 @@ How the [KMS MVP canvas](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri) is s
 
 The source lives in `design/canvas/project/`, as decided in [ADR 0012](../decisions/0012-canvas-source-in-repository.md).
 
+- `ds/kms/` is the installed copy of the [KMS Catalog design system](../design-system/kms-catalog.md): `tokens.json`, `tokens.css`, `components/bundle.css`, and `components/bundle.js`. Its record is in `designSystems`. The system's own source is in `design/system/project/`.
 - `canvas.json` is the canvas index. `pages` lists canvas pages. `boards` maps each artboard file to its position, size, title, page, and `expand` mode. `order` lists the boards, and `notes` holds titles and annotations. `designSystems` lists installed design systems.
 - Each `*.dc.html` file is one artboard. It contains an `<x-dc>` root, a `<helmet>` with fonts and styles, `<sc-for>` and `<sc-if>` for repetition and conditions, `{{hole}}` lookups for data, and a script with `class Component extends DCLogic` whose `renderVals()` supplies the values. Sample data goes in `data-props` with `$preview`.
 - Full-page artboards are 1440 wide and use `"expand": "fill"`. The layout is fluid: the sidebar wraps, and the content uses `flex: 999 1 560px`.

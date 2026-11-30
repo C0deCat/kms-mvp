@@ -1,0 +1,21 @@
+# KMS Catalog Design System
+
+KMS Catalog is the design system for the KMS interface in style A, as decided in [ADR 0021](../decisions/0021-kms-catalog-design-system.md). It lives in the [KMS Catalog artifact](https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ). Its source is in `design/system/project/`, and the canvas copy is in `design/canvas/project/ds/kms/`.
+
+## Contents
+
+- **Tokens.** `tokens.json` holds 38 colors in one light theme, 13 text styles in three families, 14 spacing steps, 7 radii, and 3 shadows. Every color token has a usage note with its tested contrast pairs. `tokens.css` is generated from it.
+- **Components.** `components/bundle.js` defines `window.Kms` with 30 components: foundations (`Root`, `Icon`), actions (`Button`, `SplitButton`), search (`WorkspaceHeading`, `SearchField`), navigation (`Sidebar`, `SidebarFooter`, `NavGroup`, `NavItem`, `AccountMenu`), the home (`HomeIntro`, `Widget`, `WidgetActionsMenu`, `CallNumberList`, `PinnedLinks`, `PagePreview`, `EditBar`, `StatusLine`, `AddWidgetPanel`), data (`RecordCard`, `DataTable`, `RelationChip`, `Select`, `Avatar`, `Person`, `Chip`), and states (`EmptyState`, `Skeleton`, `ConfirmDialog`). Each has `README.md` guidelines and a live `preview.html`. Props are typed in `components/index.d.ts`.
+- **Brand book.** `README.md` gives content, visual, and iconography rules that name the tokens.
+
+## Using It on the Canvas
+
+An artboard links `ds/kms/tokens.css`, `ds/kms/components/bundle.css`, and `ds/kms/components/bundle.js` after the `support.js` line, wraps its content in `Kms.Root`, and mounts components with `x-import component-from-global-scope="Kms.<Name>"`. Arrays and objects go through `{{holes}}` from `renderVals()`. The [home on components](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Home) is the reference artboard.
+
+## Updating It
+
+1. Edit the files in `design/system/project/` and keep the component previews rendering.
+2. Publish the changed files to the design system artifact with `design/system` as the root. Send `design-system.json` last, with a new `lastChange`.
+3. Reinstall on the canvas: copy `tokens.json`, `tokens.css`, `components/bundle.css`, and `components/bundle.js` into `design/canvas/project/ds/kms/` and update the `designSystems` record in `canvas.json` with the new version id, as described in the [canvas reference](../references/claude-design-canvas.md).
+
+Before editing, compare the published files of both artifacts with the repository and read back anything that changed on claude.ai.

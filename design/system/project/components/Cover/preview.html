@@ -1,0 +1,41 @@
+<!-- @dsCard height=288 -->
+<style>
+  .cv { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--ground); }
+  .cv svg { position: absolute; inset: 0; }
+  .tint { fill: var(--tint-navy-strong); }
+  .navy { fill: var(--navy); }
+  .carrot { fill: var(--carrot); }
+  .amber { fill: var(--amber); }
+  .card { rx: var(--radius-card); }
+  .rule { stroke: var(--line); stroke-width: 1; }
+  .rule-on-navy { stroke: var(--navy-line); stroke-width: 1; }
+  .cv__text { position: absolute; left: 40px; bottom: 36px; max-width: 440px; display: flex; flex-direction: column; gap: 12px; }
+  .cv__name { margin: 0; font-family: var(--font-serif); font-size: 72px; font-weight: 600; line-height: 0.95; letter-spacing: -0.01em; color: var(--ink); }
+  .cv__tag { margin: 0; font-family: var(--font-sans); font-size: 14px; line-height: 1.4; color: var(--ink-muted); }
+</style>
+<div class="cv">
+  <svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <!--
+      blocks: navy 240x264 (bleeds off the top), tint-navy-strong 200x216, carrot 12x224 (space-12 wide), amber 56x56 (space-56)
+      arrangement: one tall slab with satellites, like a catalog card in its drawer, all right of x = 480
+      pattern: hairline rules (the editorial row: serif, borders not shadows), four lines at a 40px pitch, the ruling of a catalog card
+      scales: space-12, space-40, space-56; radius-card on the slab and the tint; the carrot strip stays square like the call-number rule
+    -->
+    <rect class="tint card" x="528" y="40" width="200" height="216"></rect>
+    <rect class="navy card" x="608" y="-24" width="240" height="264"></rect>
+    <line class="rule" x1="496" y1="96" x2="608" y2="96"></line>
+    <line class="rule" x1="496" y1="136" x2="608" y2="136"></line>
+    <line class="rule" x1="496" y1="176" x2="608" y2="176"></line>
+    <line class="rule" x1="496" y1="216" x2="608" y2="216"></line>
+    <line class="rule-on-navy" x1="608" y1="96" x2="848" y2="96"></line>
+    <line class="rule-on-navy" x1="608" y1="136" x2="848" y2="136"></line>
+    <line class="rule-on-navy" x1="608" y1="176" x2="848" y2="176"></line>
+    <line class="rule-on-navy" x1="608" y1="216" x2="848" y2="216"></line>
+    <rect class="carrot" x="872" y="32" width="12" height="224"></rect>
+    <rect class="amber card" x="896" y="200" width="56" height="56"></rect>
+  </svg>
+  <div class="cv__text">
+    <h1 class="cv__name">KMS Catalog</h1>
+    <p class="cv__tag">Интерфейс KMS: тёплый картон, тёмно-синий каркас и морковная черта у шифров.</p>
+  </div>
+</div>

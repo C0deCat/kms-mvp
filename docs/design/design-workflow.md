@@ -8,6 +8,7 @@ Link canvas items in the records using the canvas URL plus a fragment. `#page-<i
 
 - [KMS MVP canvas](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri)
 - [Claude Design style exploration](iterations/2026-11-28-claude-design-style-exploration.md)
+- [KMS Catalog design system](iterations/2026-12-01-kms-catalog-design-system.md)
 - [Campaign search design directions](iterations/2026-11-27-campaign-search-directions.md)
 - [Direction C refinement](iterations/2026-11-28-campaign-search-refinement.md)
 

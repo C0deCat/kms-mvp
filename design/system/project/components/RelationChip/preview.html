@@ -1,0 +1,8 @@
+<!-- @dsCard group="Data" height=90 -->
+<div id="root" style="padding: 16px; background: var(--ground); min-height: 100%;"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('div', {style:{display:'flex', gap:6}}, h(K.RelationChip, null, 'Соляные ворота'), h(K.RelationChip, null, 'Гильдия соли'))));
+})();
+</script>

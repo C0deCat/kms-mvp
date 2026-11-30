@@ -1,5 +1,7 @@
 # KMS MVP Reference Palette
 
+The interface colors, type, and components are defined in the [KMS Catalog design system](kms-catalog.md). This page keeps the original reference palette.
+
 The five base colors come from the palette image provided for the project.
 
 | Color | HEX |

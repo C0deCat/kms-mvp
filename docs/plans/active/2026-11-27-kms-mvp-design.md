@@ -14,18 +14,19 @@ Design the main MVP screens on the Claude Design canvas. First, choose the overa
 - [x] Put the canvas source and the harness map in the repository ([ADR 0012](../../decisions/0012-canvas-source-in-repository.md), [ADR 0014](../../decisions/0014-harness-map-and-checks.md)).
 - [x] Round 2 in style A with the recorded decisions, on the [round 2 page](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-round-2): the home, its edit mode, and the account menu.
 - [x] The user confirms style A ([ADR 0015](../../decisions/0015-confirm-style-a.md)).
-- [ ] Create the design system artifact, install it on the canvas, and rebuild the home with its components.
+- [x] Create the [KMS Catalog design system](https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ), install it on the canvas, and rebuild the home with its components ([ADR 0021](../../decisions/0021-kms-catalog-design-system.md)).
+- [ ] Move edit mode, the account menu, the reset dialog, and the widget states to the components.
 - [ ] Build screens 2 to 13 with their states.
 - [ ] Build the interactive search prototype, run the independent review, and run dialogue acceptance. Close the [open findings](../open-findings.md).
 
 ## Current State
 
-Branch `main`. Latest verified commit `ea1d81a`. Harness checks pass. Round 2 is published on the canvas page `round-2` and recorded in the style exploration. The canvas source in `design/canvas/project/` matches the published canvas. Style A is confirmed in ADR 0015. No design system artifact exists yet. The default home and reset decisions are in ADR 0016, with edit mode updated and a reset dialog artboard added. The widget header convention is in ADR 0017. The `$impeccable` critique of round 2 scored 27 of 40. Its findings F-10 to F-14 are fixed on the canvas and recorded in ADR 0020. `PRODUCT.md` gives `$impeccable` the product context, and WCAG 2.2 AA is the accessibility standard.
+Branch `main`. Latest verified commit `ea1d81a`. Harness checks pass. Round 2 is published on the canvas page `round-2` and recorded in the style exploration. The canvas source in `design/canvas/project/` matches the published canvas. Style A is confirmed in ADR 0015. The KMS Catalog design system is published, its source is in `design/system/project/`, and it is installed on the canvas in `ds/kms/`. The home in its normal state is rebuilt from its components on the canvas page `kms-catalog`. The default home and reset decisions are in ADR 0016, with edit mode updated and a reset dialog artboard added. The widget header convention is in ADR 0017. The `$impeccable` critique of round 2 scored 27 of 40. Its findings F-10 to F-14 are fixed on the canvas and recorded in ADR 0020. `PRODUCT.md` gives `$impeccable` the product context, and WCAG 2.2 AA is the accessibility standard.
 
 ## Decision Log
 
-Decisions are recorded as ADRs in the [decision index](../../decisions/README.md). This plan relies on ADR 0002 to ADR 0020.
+Decisions are recorded as ADRs in the [decision index](../../decisions/README.md). This plan relies on ADR 0002 to ADR 0021.
 
 ## Next Step
 
-Create the design system artifact from style A as recorded in [ADR 0015](../../decisions/0015-confirm-style-a.md): tokens and the components used on the round 2 artboards. Then install the design system on the canvas and rebuild the home with its components.
+Wait for the user's review of the [KMS Catalog design system](https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ) and the [home on components](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Home), recorded in the [design system iteration](../../design/iterations/2026-12-01-kms-catalog-design-system.md). Then move the other home states to the components and start screens 2 to 13 with them.

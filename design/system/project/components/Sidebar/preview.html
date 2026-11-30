@@ -1,0 +1,8 @@
+<!-- @dsCard group="Navigation" height=420 -->
+<div id="root" style="padding: 16px; background: var(--ground); min-height: 100%;"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h(K.Sidebar, {style:{width:260}, footer: h(React.Fragment, null, h(K.NavItem, {as:'button', icon:'settings', label:'Настройки', ariaLabel:'Настройки пространства'}), h(K.NavItem, {variant:'account', label:'Вика'}))}, h(K.NavItem, {icon:'home', label:'Главная', current:true}), h(K.NavGroup, {label:'Базы'}, h(K.NavItem, {icon:'database', label:'Сессии', count:14}), h(K.NavItem, {icon:'database', label:'NPC', count:48})))));
+})();
+</script>

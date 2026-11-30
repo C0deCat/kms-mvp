@@ -1,0 +1,8 @@
+<!-- @dsCard group="Home" height=360 -->
+<div id="root" style="padding: 16px; background: var(--ground); min-height: 100%;"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('ol', {style:{listStyle:'none', margin:0, padding:0, display:'flex', flexWrap:'wrap', gap:20}}, h(K.Widget, {title:'Под рукой', kind:'Закреплённые ссылки', subtitle:'Закреплённые ссылки', editing:true, width:'full'}, h(K.PinnedLinks, {items:[{title:'Правила', kind:'Страница', icon:'page'}, {title:'Ширма мастера', kind:'Доска', icon:'lock'}]})))));
+})();
+</script>

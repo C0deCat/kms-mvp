@@ -1,0 +1,8 @@
+<!-- @dsCard group="Foundations" height=120 -->
+<div id="root" style="padding: 16px; background: var(--ground); min-height: 100%;"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('p', {style:{margin:0}}, 'Текст на фоне ', h('a', {href:'#'}, 'со ссылкой'), '.')));
+})();
+</script>

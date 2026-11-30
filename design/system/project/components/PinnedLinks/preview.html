@@ -1,0 +1,8 @@
+<!-- @dsCard group="Home" height=220 -->
+<div id="root" style="padding: 16px; background: var(--ground); min-height: 100%;"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h(K.PinnedLinks, {hiddenCount:1, items:[{title:'Правила', kind:'Страница', icon:'page'}, {title:'Ширма мастера', kind:'Доска', icon:'lock'}, {title:'PHB 2024', kind:'PDF · папка «Правила»', icon:'pdf'}, {title:'Квесты', kind:'База', icon:'database'}]})));
+})();
+</script>

@@ -1,0 +1,5 @@
+# ConfirmDialog
+
+ConfirmDialog asks before an action that cannot be undone, over a scrim.
+
+The title is the question (“Вернуть главную по умолчанию?”), the description says what is lost, the confirm label repeats the verb. Focus starts on “Отмена”. `tone="danger"` for destructive confirms. Pass `contained` to keep the scrim inside a positioned parent, as on a canvas artboard.

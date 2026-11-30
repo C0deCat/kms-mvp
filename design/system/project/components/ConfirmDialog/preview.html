@@ -1,0 +1,8 @@
+<!-- @dsCard group="States" height=300 -->
+<div id="root" style="padding: 16px; background: var(--ground); min-height: 100%;"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, {style:{position:'relative', height:280}}, h(K.ConfirmDialog, {contained:true, tone:'danger', title:'Вернуть главную по умолчанию?', description:'Ваши виджеты, их порядок и ширина заменятся главной по умолчанию. Отменить это действие будет нельзя.', confirmLabel:'Вернуть главную'})));
+})();
+</script>
