@@ -1,12 +1,14 @@
 # User Stories
 
-The release groups retain the IDs and horizons from the product brief. The [screen map](../design/screens.md) maps first-release stories to design surfaces. US-46 was added during design to track the database layouts deferred from the first release.
+The release groups retain the IDs and horizons from the product brief. The [screen map](../design/screens.md) maps first-release stories to design surfaces. Stories US-55 to US-58 were added during design. IDs US-46 to US-54 are reserved for the additional MVP stories from the architecture draft, which are under review.
 
 ## First Release
 
 ### US-01
 
 **Campaign workspace.** As a GM, I want to create a separate campaign workspace and enable the appropriate game-system pack so its materials and settings stay separate from other campaigns.
+
+**Scope.** A campaign is a workspace created from the TTRPG module's workspace template. See [Core and Modules](overview.md#core-and-modules).
 
 ### US-02
 
@@ -106,6 +108,8 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 
 **Transcript and recap.** As a GM, I want to obtain, review, and save the transcript and recap as session materials so I can recall what happened and prepare the next session.
 
+**Scope.** The transcript belongs to the audio recording and is corrected there. The recap is generated as a draft summary and saved as a separate page with its own permissions. See [Audio Recordings, Transcripts, and Summaries](overview.md#audio-recordings-transcripts-and-summaries).
+
 ### US-25
 
 **Reading on a phone.** As a GM or player, I want to read accessible articles and notes on a phone so I can use them away from a computer.
@@ -129,6 +133,20 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 ### US-45
 
 **House rule precedence.** As a GM, I want to link a house rule to the passage it replaces and see it first with a link to the original so I can apply local agreements and verify the source.
+
+**Scope.** A house rule is a page that references the original [PDF fragment](overview.md#pdf-fragments) or entry with the Replaces role from the TTRPG module.
+
+### US-56
+
+**PDF fragment comments and references.** As a participant, I want to comment on a PDF fragment and reference it from a page so my notes and links appear next to the passage in search results.
+
+**Scope.** Comments are private or visible to the group. See [PDF Fragments](overview.md#pdf-fragments).
+
+### US-57
+
+**Personal workspace home.** As a member, I want to arrange my workspace home from database views, recent materials, page previews, and links so the material I need is one step from search.
+
+**Scope.** New members start from the workspace default. See [Workspace Home](overview.md#workspace-home).
 
 ## Later Releases
 
@@ -222,9 +240,15 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 
 **Horizon.** After MVP, actions to be defined.
 
-### US-46
+### US-55
 
 **Additional database layouts.** As a GM, I want board, list, gallery, calendar, and timeline views of a database, with status and formula properties, so I can track quests, portraits, and in-world chronology in the form that suits them.
+
+**Horizon.** After MVP.
+
+### US-58
+
+**Summary instructions.** As a GM, I want to add instructions or choose an instruction template when I generate a summary so the recap fits my group.
 
 **Horizon.** After MVP.
 

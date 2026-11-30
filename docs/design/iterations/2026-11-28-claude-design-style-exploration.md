@@ -24,7 +24,16 @@ The `$impeccable` launcher was not run because its first run downloads a binary.
 
 ## Feedback and Decisions
 
-Waiting for the user's feedback on round 1.
+The user prefers direction A stylistically. Review of A raised product questions that changed the model before round 2:
+
+- KMS is a general-purpose core extended by modules, and the TTRPG module ships with the first release. Sessions become a database template from that module, and rules become a folder and page section created by its workspace template. See [Core and Modules](../../product/overview.md#core-and-modules).
+- An audio recording owns its transcript. A recap is generated as a draft summary and saved as a separate page. Summary instructions are deferred to [US-58](../../product/user-stories.md#us-58). See [Audio Recordings, Transcripts, and Summaries](../../product/overview.md#audio-recordings-transcripts-and-summaries).
+- Settings form one window with Account, KMS, and Workspace sections, and modules add their own sections. The word “campaign” leaves the core interface. See [Settings](../../product/overview.md#settings).
+- Users can comment on PDF fragments and reference them from pages, and both surface in search. A house rule is a page with a Replaces reference. See [PDF Fragments](../../product/overview.md#pdf-fragments) and [US-56](../../product/user-stories.md#us-56).
+- The area under search is a personal, customizable home with widgets, and new members start from the workspace default. See [Workspace Home](../../product/overview.md#workspace-home) and [US-57](../../product/user-stories.md#us-57).
+- The scope chips under the home search field go away. Type filters belong on the search results screen.
+
+Round 2 will apply these decisions in style A after the additional MVP requirements from the architecture draft are reviewed.
 
 ## Verdict
 

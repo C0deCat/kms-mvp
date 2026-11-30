@@ -11,10 +11,10 @@ Run these scenarios against a working release. The [design acceptance workflow](
 | 5 | 5etools | Find an entry by title, show its book or version, and open the correct source. An unavailable external service produces a distinct availability state. Title lookup and source navigation define the integration's acceptance scope. |
 | 6 | Permissions | Verify that a player cannot retrieve a restricted block through direct access, search, previews, or AI output. The player can edit an authorized entity card and save a personal note. Run the leakage checks separately from the normal authorized flow. |
 | 7 | Canvas | Verify that a player cannot open the private GM screen and can see the published canvas after refreshing. |
-| 8 | Session audio | Complete both the server and local routes and see processing progress. Obtain, correct, and save the transcript and recap. Check that entity changes still require manual action. |
+| 8 | Session audio | Complete both the server and local routes and see processing progress. Correct the transcript on the recording, then generate a recap and save it as a page under the session. Check that a player cannot open the transcript by default and that entity changes still require manual action. |
 | 9 | Phone reading | Open and read an accessible note using the phone layout. |
 | 10 | Repeat use | After a real session, return to the saved materials and use them to prepare another session. |
-| 11 | House rules | Explicitly link a replacement to a published entry or passage. Find the local version first in that campaign and open the original when authorized. Check that another campaign does not automatically use the replacement. |
+| 11 | House rules | Link a replacement page to a published entry or passage with a Replaces reference. Find the local version first in that campaign and open the original when authorized. Check that another campaign does not automatically use the replacement. |
 
 ## Measures
 

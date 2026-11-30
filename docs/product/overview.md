@@ -1,6 +1,8 @@
 # Product Overview
 
-KMS is a knowledge management system for long-running tabletop role-playing campaigns. A game master (GM) organizes campaign materials, prepares sessions, looks up information during play, and records what happened. Players read or edit materials they have been granted access to and keep personal notes. Campaigns have separate workspaces, and access is granted for specific materials.
+KMS is a general-purpose knowledge management system. Its core provides workspaces, nested pages, record databases, boards, a file library, search, and access control. Modules extend the core, as described under [Core and Modules](#core-and-modules). The first release ships with the tabletop role-playing (TTRPG) module, and the MVP is designed and validated for long-running TTRPG campaigns.
+
+With that module, a game master (GM) organizes campaign materials, prepares sessions, looks up information during play, and records what happened. Players read or edit materials they have been granted access to and keep personal notes. Each campaign is a separate workspace, and access is granted for specific materials.
 
 ## User Need and Release Hypothesis
 
@@ -16,16 +18,68 @@ The release hypothesis is that a GM with an existing campaign can import enough 
 2. **Organize knowledge.** Create pages and linked records, configure rule sources, and grant access to selected materials.
 3. **Prepare a session.** Create or reuse entity cards, build a session plan, and assemble the GM screen.
 4. **Run the game.** Find a rule, NPC, or relevant passage, verify the source, and share selected materials with the group.
-5. **Save the results.** Process the recording locally or on the server, then review, correct, and save the transcript and recap.
+5. **Save the results.** Process the recording locally or on the server, review and correct its transcript, then generate a recap and save it as a page.
 6. **Continue the campaign.** Update pages and records manually and prepare the next session.
 
 ## First Release
 
 - The release runs online in a browser, supports Russian and English, and adapts note reading to phones. Files are stored on the KMS server.
-- The first game-system pack covers the 2024 D&D rules. It includes editable character or NPC, location, faction, and session plan templates, plus simple dice rolls. A basic canvas supports text, notes, images, shapes, arrows, and page links or previews.
+- The TTRPG module provides the campaign workspace template and the first game-system pack, which covers the 2024 D&D rules. The template creates editable databases for characters or NPCs, locations, factions, and sessions, a Rules folder and page section, and the default home layout. The module also adds simple dice rolls. A basic canvas supports text, notes, images, shapes, arrows, and page links or previews.
 - Pages support headings, text, lists, links, and attachments. Record databases follow the Notion pattern and are described under [Record Databases](#record-databases). The GM controls access to pages, files, and individual blocks. Players can edit authorized materials and control access to their personal notes.
-- Accessible KMS materials support exact, semantic, and cross-language search, including OCR text from scanned PDFs. Results show the excerpt, source, and a way to open the original passage. The 5etools integration provides title lookup and a link to the entry. A campaign-specific house rule can rank ahead of the original, which remains available to users with access.
-- The local helper performs audio recognition on the user's computer. An external AI API generates the recap. Server-side processing is also available. The GM reviews and saves the resulting transcript and recap and updates campaign knowledge manually.
+- Accessible KMS materials support exact, semantic, and cross-language search, including OCR text from scanned PDFs. Results show the excerpt, source, and a way to open the original passage. The 5etools integration provides title lookup and a link to the entry. Comments on [PDF fragments](#pdf-fragments) and references to them appear with the matching results. A campaign-specific house rule can rank ahead of the original, which remains available to users with access.
+- An [audio recording](#audio-recordings-transcripts-and-summaries) is transcribed by the local helper on the user's computer or on the server. An external AI API generates a summary as a draft. The GM reviews the transcript, saves the summary as a page, and updates campaign knowledge manually.
+
+### Core and Modules
+
+The core defines the kinds of content: pages, databases, boards, and files. A module never adds another kind. Instead, it can contribute:
+
+- workspace templates that create pages, folders, databases, and a default home layout;
+- database, record, and page templates;
+- roles for references to PDF fragments, such as Replaces;
+- sections in workspace settings, such as game-system packs and reference catalogs;
+- domain features, such as dice rolls.
+
+Sessions and rules are not core entities. In the TTRPG module, Sessions is a database template. A session record links to NPCs, locations, quests, its audio recording, and its recap page. Its body holds the plan, linked views, and a link to the GM screen board. Rules are a folder in the file library and a section in the page tree, both created by the workspace template.
+
+Core actions keep their core names in the first release. A module does not rename them.
+
+### Workspace Home
+
+The home screen places the workspace search at the top and a grid of widgets below it. Each member has a personal home. A new member starts from the workspace default, which the workspace template provides and editors can change. Members customize their home in an edit mode. They can add, remove, and reorder widgets and set each one to full or half width. Template galleries can also offer home layouts.
+
+Widgets in the first release:
+
+- **Database view.** A linked table view with its own filter, sort, and row limit.
+- **First record.** One record from a view, shown as a card with its properties and actions. For example, the next session is the first record of Sessions filtered to upcoming dates and sorted by date.
+- **Recent materials.** All recent materials, the member's own, or materials of selected types.
+- **Page preview.** An embedded preview of a chosen page.
+- **Pinned links.** Shortcuts to pages, databases, boards, and files.
+
+Widgets show only the content that the viewing member can access.
+
+### Audio Recordings, Transcripts, and Summaries
+
+An audio recording is a file library item. The recording owns its transcript, just as a scanned PDF owns its OCR text. The recording page shows a player and the transcript, which lists speakers and timecodes. Selecting a line moves playback to that line. The GM can correct the transcript in place. Search indexes the transcript, and a result opens it at the matching timecode.
+
+With local recognition, the audio stays on the GM's computer and KMS receives only the transcript. The recording then has a transcript and metadata but no player, and its page says where the audio is kept.
+
+The Summarize action on a recording generates a draft summary. The draft remains a processing result until the GM reviews it and saves it as a new page in a chosen location. The saved page keeps a link to the recording. A recording can have several summaries, for example a short one for players and a detailed one for the GM. Transcripts are private to the GM by default because they capture everything said at the table. A summary page gets its own permissions. In the TTRPG module, the session template saves the summary as a child page of the session record.
+
+### PDF Fragments
+
+Users can select text or a scanned region in a PDF and comment on it. A comment is private or visible to the group. A page can reference a fragment through a quote block that shows the excerpt, the file, and the page, and opens the passage. KMS keeps a copy of the excerpt with the reference.
+
+Search results for a PDF passage show its visible comments and the pages that reference it. Comment text is searchable and leads to the fragment. A reference can carry a role defined by a module. The TTRPG module adds Replaces, which marks a house rule. Search shows a page with a Replaces reference ahead of the original passage within that workspace.
+
+### Settings
+
+One settings window covers three levels. The avatar menu opens it at the account section, and the Settings item at the bottom of the sidebar opens it at the workspace section.
+
+- **Account.** Profile, Google sign-in, and sign-out.
+- **KMS.** Interface language, theme, the local recognition helper on this computer, and other interface preferences.
+- **Workspace.** Name and description, members and invitations, default permissions, and enabled modules. Modules add their own sections. The TTRPG module adds the game-system pack, rules sources and versions, and reference catalogs such as 5etools.
+
+The interface does not use the word “campaign” outside the TTRPG module's templates and content.
 
 ### Record Databases
 
@@ -42,7 +96,7 @@ Record databases follow Notion's behavior and layout. KMS applies its own visual
 
 ## Later Work
 
-The [user story catalog](user-stories.md#later-releases) tracks suggestions for page updates and links, real-time collaboration, user-managed cloud storage, PDF library and VTT integrations, dedicated clients, richer media and canvases, external MCP access, additional game-system packs, and an internal assistant. Board, list, gallery, calendar, and timeline database layouts, plus status and formula properties, are planned after the MVP. Full-text semantic search across 5etools, full rules automation, advanced formulas and dashboards, offline access, and external databases are outside the first release.
+The [user story catalog](user-stories.md#later-releases) tracks suggestions for page updates and links, real-time collaboration, user-managed cloud storage, PDF library and VTT integrations, dedicated clients, richer media and canvases, external MCP access, additional game-system packs, and an internal assistant. Board, list, gallery, calendar, and timeline database layouts, plus status and formula properties, are planned after the MVP. [Summary instructions](user-stories.md#us-58) are also planned after the MVP: the Summarize action will open a dialog with a field for extra instructions and a list of instruction templates. Full-text semantic search across 5etools, full rules automation, advanced formulas, analytic dashboards beyond the workspace home, offline access, and external databases are outside the first release.
 
 Validate Notion import, OCR, and the 5etools connector before estimating implementation. The [MVP validation plan](mvp-validation.md) defines how to check the release.
 

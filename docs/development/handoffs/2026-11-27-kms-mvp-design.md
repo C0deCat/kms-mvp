@@ -19,7 +19,10 @@ Claude Code is set up for the project through [CLAUDE.md](../../../CLAUDE.md), p
 - The Claude Design canvas is the primary design workspace, and Figma is an archive.
 - The earlier “KMS” design system artifact is not used. A new system will be built from the chosen style.
 - Record databases follow Notion's behavior: table views only, side peek plus full page, rollup and person properties, linked views, and templates.
+- The user prefers style A from round 1.
+- KMS is a general-purpose core with modules, and the TTRPG module ships with the MVP. Sessions, rules, settings, audio recordings, PDF fragment comments, and the personal home follow the [product overview](../../product/overview.md#core-and-modules).
+- US-46 to US-54 are reserved for the additional MVP stories from the architecture draft (practical work 2), which the user is reviewing. Stories added during design start at US-55.
 
 ## Next Step
 
-Collect the user's feedback on round 1. Run further rounds on new canvas pages until the user picks a style, recording each round in the iteration record. Then create the design system artifact, install it on the canvas, rebuild the workspace with its components, and continue with the remaining screens and the search prototype.
+Finish the review of the additional MVP requirements from the architecture draft and record the accepted ones in the story catalog and screen map. Then build round 2 in style A on a new canvas page with the recorded decisions, and continue until the user confirms the style. Then create the design system artifact, install it on the canvas, rebuild the workspace with its components, and continue with the remaining screens and the search prototype.
