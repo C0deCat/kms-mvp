@@ -86,12 +86,11 @@ Disabled move buttons are exempt from the contrast requirement.
 
 ### Round 2 Feedback
 
-The user confirmed style A after reviewing round 2. The decision is recorded in [ADR 0015](../../decisions/0015-confirm-style-a.md). The open design questions were tracked as findings F-07 to F-09 in the [open findings](../../plans/open-findings.md). The user then decided two of them, recorded in [ADR 0016](../../decisions/0016-default-home-and-reset.md):
+The user confirmed style A after reviewing round 2. The decision is recorded in [ADR 0015](../../decisions/0015-confirm-style-a.md). The open design questions were tracked as findings F-07 to F-09 in the [open findings](../../plans/open-findings.md). The user then decided all three:
 
-- **F-08.** “Вернуть главную пространства” opens a modal confirmation dialog. It is on the [reset dialog artboard](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Reset). The destructive button uses white on #9A2E08, 7.59:1.
-- **F-09.** Members with permission see “Установить как главную по умолчанию” to the left of “Вернуть главную пространства” in [edit mode](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Edit).
-
-F-07 stays open. The user asked what it refers to: the widget header, not the widget options.
+- **F-07** ([ADR 0017](../../decisions/0017-widget-header.md)). After asking what it referred to (the widget header, not the widget options), the user accepted the title over a type and source line and made the title optional. Without a title, the type is the heading, as in the Recent materials widget.
+- **F-08** ([ADR 0016](../../decisions/0016-default-home-and-reset.md)). “Вернуть главную пространства” opens a modal confirmation dialog. It is on the [reset dialog artboard](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Reset). The destructive button uses white on #9A2E08, 7.59:1.
+- **F-09** ([ADR 0016](../../decisions/0016-default-home-and-reset.md)). Members with permission see “Установить как главную по умолчанию” to the left of “Вернуть главную пространства” in [edit mode](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Edit).
 
 ## Verdict
 

@@ -47,6 +47,8 @@ Core actions keep their core names in the first release. A module does not renam
 
 The home screen places the workspace search at the top and a grid of widgets below it. Each member has a personal home. A new member starts from the workspace default, which the workspace template provides and editors can change. Members customize their home in an edit mode. They can add, remove, and reorder widgets and set each one to full or half width. Returning to the workspace default asks for confirmation first. Members with permission to change the workspace default can set their current layout as the default from edit mode. Template galleries can also offer home layouts.
 
+Each widget has an optional title set in its options, over a line naming the widget type and its source. Without a title, the widget type is the heading.
+
 Widgets in the first release:
 
 - **Database view.** A linked table view with its own filter, sort, and row limit.

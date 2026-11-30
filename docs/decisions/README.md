@@ -22,6 +22,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0014](0014-harness-map-and-checks.md) | Describe the harness in a checked map | Accepted |
 | [0015](0015-confirm-style-a.md) | Confirm style A as the KMS interface style | Accepted |
 | [0016](0016-default-home-and-reset.md) | Set the default home from edit mode and confirm the reset | Accepted |
+| [0017](0017-widget-header.md) | Give home widgets an optional title over their type and source | Accepted |
 
 ## Writing an ADR
 
