@@ -44,8 +44,9 @@ A game master opens the workspace home before Session 14 to search, check the ne
 | Artboard | State | What it shows |
 | --- | --- | --- |
 | [Главная](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Home) | Normal | The search heading with the workspace switcher, the search field, and the personal home: First record and Recent materials at half width, the NPC database view at full width, then Page preview and Pinned links at half width. |
-| [Главная · настройка](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Edit) | Edit mode | The “Настройка главной” bar with “Вернуть главную пространства” and “Готово”. Each widget has a toolbar with a drag handle, a width switch, move up and down buttons, widget options, and a remove button. A status line reports the last move, and the “Добавить виджет” panel lists the five widget types. |
+| [Главная · настройка](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Edit) | Edit mode | The “Настройка главной” bar with “Установить как главную по умолчанию”, “Вернуть главную пространства”, and “Готово”. Each widget has a toolbar with a drag handle, a width switch, move up and down buttons, widget options, and a remove button. A status line reports the last move, and the “Добавить виджет” panel lists the five widget types. |
 | [Главная · меню аккаунта](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Menu) | Avatar menu open | The account menu over the home with the member's name and email, “Аккаунт”, “Настройки KMS”, and “Выйти”. Focus is on the first item. |
+| [Главная · подтверждение сброса](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Reset) | Reset dialog | The modal confirmation over edit mode after “Вернуть главную пространства”: what is replaced, that it cannot be undone, and “Отмена” with focus next to “Вернуть главную”. Added after the round 2 feedback. |
 
 ### Decisions Applied
 
@@ -81,11 +82,16 @@ Disabled move buttons are exempt from the contrast requirement.
 
 - The render was not checked, at the user's request. The user reviews the visuals.
 - The `$impeccable` launcher was not run, for the same reason as in round 1. The round follows the skill's craft floor and Operate mode rules.
-- Creating and switching workspaces, the empty home, and editing the workspace default are not drawn yet. They stay in the States column of the [screen map](../screens.md#design-status).
+- Creating and switching workspaces and the empty home are not drawn yet. They stay in the States column of the [screen map](../screens.md#design-status).
 
 ### Round 2 Feedback
 
-The user confirmed style A after reviewing round 2. The decision is recorded in [ADR 0015](../../decisions/0015-confirm-style-a.md). The user did not comment on the open design questions, so they are tracked as findings F-07 to F-09 in the [open findings](../../plans/open-findings.md).
+The user confirmed style A after reviewing round 2. The decision is recorded in [ADR 0015](../../decisions/0015-confirm-style-a.md). The open design questions were tracked as findings F-07 to F-09 in the [open findings](../../plans/open-findings.md). The user then decided two of them, recorded in [ADR 0016](../../decisions/0016-default-home-and-reset.md):
+
+- **F-08.** “Вернуть главную пространства” opens a modal confirmation dialog. It is on the [reset dialog artboard](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Reset). The destructive button uses white on #9A2E08, 7.59:1.
+- **F-09.** Members with permission see “Установить как главную по умолчанию” to the left of “Вернуть главную пространства” in [edit mode](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Edit).
+
+F-07 stays open. The user asked what it refers to: the widget header, not the widget options.
 
 ## Verdict
 

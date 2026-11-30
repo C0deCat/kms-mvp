@@ -180,7 +180,7 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 
 **Personal workspace home.** As a member, I want to arrange my workspace home from database views, recent materials, page previews, and links so the material I need is one step from search.
 
-**Scope.** New members start from the workspace default. See [Workspace Home](overview.md#workspace-home).
+**Scope.** New members start from the workspace default. Members with permission set the default from their own layout, and returning to the default asks for confirmation. See [Workspace Home](overview.md#workspace-home).
 
 ## Later Releases
 
