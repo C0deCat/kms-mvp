@@ -13,19 +13,19 @@ Design the main MVP screens on the Claude Design canvas. First, choose the overa
 - [x] Triage the architecture draft stories ([ADR 0011](../../decisions/0011-triage-architecture-draft-stories.md)).
 - [x] Put the canvas source and the harness map in the repository ([ADR 0012](../../decisions/0012-canvas-source-in-repository.md), [ADR 0014](../../decisions/0014-harness-map-and-checks.md)).
 - [x] Round 2 in style A with the recorded decisions, on the [round 2 page](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-round-2): the home, its edit mode, and the account menu.
-- [ ] The user confirms the style.
+- [x] The user confirms style A ([ADR 0015](../../decisions/0015-confirm-style-a.md)).
 - [ ] Create the design system artifact, install it on the canvas, and rebuild the home with its components.
 - [ ] Build screens 2 to 13 with their states.
 - [ ] Build the interactive search prototype, run the independent review, and run dialogue acceptance. Close the [open findings](../open-findings.md).
 
 ## Current State
 
-Branch `main`. Latest verified commit `9503444`. Harness checks pass. Round 2 is published on the canvas page `round-2` and recorded in the style exploration. The canvas source in `design/canvas/project/` matches the published canvas. The style is not confirmed yet, and no design system artifact exists.
+Branch `main`. Latest verified commit `9503444`. Harness checks pass. Round 2 is published on the canvas page `round-2` and recorded in the style exploration. The canvas source in `design/canvas/project/` matches the published canvas. Style A is confirmed in ADR 0015. No design system artifact exists yet. Round 2 left open questions F-07 to F-09.
 
 ## Decision Log
 
-Decisions are recorded as ADRs in the [decision index](../../decisions/README.md). This plan relies on ADR 0002 to ADR 0014.
+Decisions are recorded as ADRs in the [decision index](../../decisions/README.md). This plan relies on ADR 0002 to ADR 0015.
 
 ## Next Step
 
-Wait for the user's feedback on [round 2](../../design/iterations/2026-11-28-claude-design-style-exploration.md#round-2). Record it in the style exploration and as ADRs where it changes decisions. If the user confirms the style, mark ADR 0013's style as final and create the design system artifact. Otherwise run another round on a new canvas page.
+Create the design system artifact from style A as recorded in [ADR 0015](../../decisions/0015-confirm-style-a.md): tokens and the components used on the round 2 artboards. Confirm the widget header convention (F-07) with the user first. Then install the design system on the canvas and rebuild the home with its components.

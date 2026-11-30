@@ -20,6 +20,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0012](0012-canvas-source-in-repository.md) | Keep the canvas source in the repository | Accepted |
 | [0013](0013-style-direction-a.md) | Build round 2 on style direction A | Accepted |
 | [0014](0014-harness-map-and-checks.md) | Describe the harness in a checked map | Accepted |
+| [0015](0015-confirm-style-a.md) | Confirm style A as the KMS interface style | Accepted |
 
 ## Writing an ADR
 

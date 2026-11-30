@@ -83,6 +83,10 @@ Disabled move buttons are exempt from the contrast requirement.
 - The `$impeccable` launcher was not run, for the same reason as in round 1. The round follows the skill's craft floor and Operate mode rules.
 - Creating and switching workspaces, the empty home, and editing the workspace default are not drawn yet. They stay in the States column of the [screen map](../screens.md#design-status).
 
+### Round 2 Feedback
+
+The user confirmed style A after reviewing round 2. The decision is recorded in [ADR 0015](../../decisions/0015-confirm-style-a.md). The user did not comment on the open design questions, so they are tracked as findings F-07 to F-09 in the [open findings](../../plans/open-findings.md).
+
 ## Verdict
 
 Not applicable. Rounds 1 and 2 are user-led style comparisons. Dialogue acceptance starts once the chosen style has an interactive prototype, as described in the [design workflow](../design-workflow.md).
