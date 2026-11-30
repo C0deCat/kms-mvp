@@ -1,25 +1,159 @@
 {
   "v": 3,
-  "createdOnFiles": {"v": 1, "at": "2026-11-28T12:00:00Z"},
-  "title": "KMS MVP",
-  "launch": {"view": "canvas", "page": "kms-catalog"},
-  "pages": [{"id": "round-1", "name": "Style round 1"}, {"id": "round-2", "name": "Style round 2"}, {"id": "kms-catalog", "name": "KMS Catalog"}],
+  "attachments": {},
   "boards": {
-    "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1080, "title": "A · Каталог", "page": "round-1", "expand": "fill"},
-    "Round1-B.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1080, "title": "B · Справочник", "page": "round-1", "expand": "fill"},
-    "Round1-C.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 1080, "title": "C · Прогон", "page": "round-1", "expand": "fill"},
-    "Round2-Home.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1560, "title": "Главная", "page": "round-2", "expand": "fill"},
-    "Round2-Edit.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1720, "title": "Главная · настройка", "page": "round-2", "expand": "fill"},
-    "Round2-Menu.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 1560, "title": "Главная · меню аккаунта", "page": "round-2", "expand": "fill"},
-    "Round2-Reset.dc.html": {"x": 4560, "y": 0, "w": 1440, "h": 1720, "title": "Главная · подтверждение сброса", "page": "round-2", "expand": "fill"},
-    "Round2-States.dc.html": {"x": 6080, "y": 0, "w": 1440, "h": 1640, "title": "Главная · состояния виджетов", "page": "round-2", "expand": "fill"},
-    "DS-Home.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1560, "title": "Главная · KMS Catalog", "page": "kms-catalog", "expand": "fill"}
+    "DS-Home.dc.html": {
+      "expand": "fill",
+      "h": 1560,
+      "page": "kms-catalog",
+      "title": "Главная · KMS Catalog",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "page": "round-1",
+      "title": "A · Каталог",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Round1-B.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "page": "round-1",
+      "title": "B · Справочник",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Round1-C.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "page": "round-1",
+      "title": "C · Прогон",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Round2-Edit.dc.html": {
+      "expand": "fill",
+      "h": 1720,
+      "page": "round-2",
+      "title": "Главная · настройка",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Round2-Home.dc.html": {
+      "expand": "fill",
+      "h": 1560,
+      "page": "round-2",
+      "title": "Главная",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Round2-Menu.dc.html": {
+      "expand": "fill",
+      "h": 1560,
+      "page": "round-2",
+      "title": "Главная · меню аккаунта",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Round2-Reset.dc.html": {
+      "expand": "fill",
+      "h": 1720,
+      "page": "round-2",
+      "title": "Главная · подтверждение сброса",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Round2-States.dc.html": {
+      "expand": "fill",
+      "h": 1640,
+      "page": "round-2",
+      "title": "Главная · состояния виджетов",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    }
   },
-  "order": ["Main.dc.html", "Round1-B.dc.html", "Round1-C.dc.html", "Round2-Home.dc.html", "Round2-Edit.dc.html", "Round2-Menu.dc.html", "Round2-Reset.dc.html", "Round2-States.dc.html", "DS-Home.dc.html"],
+  "createdOnFiles": {
+    "at": "2026-11-28T12:00:00Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ",
+      "copiedAt": "2026-11-30T19:59:21Z",
+      "namespace": "kms",
+      "title": "KMS Catalog",
+      "version": "1796068757-3935"
+    }
+  ],
+  "launch": {
+    "page": "kms-catalog",
+    "view": "canvas"
+  },
   "notes": {
-    "round1title": {"x": 0, "y": -300, "text": "Раунд 1 — рабочее пространство кампании: три направления", "kind": "title1", "maxW": 4480, "page": "round-1"},
-    "round2title": {"x": 0, "y": -300, "text": "Раунд 2 — главная пространства в стиле A: виджеты, настройка, меню аккаунта", "kind": "title1", "maxW": 7520, "page": "round-2"},
-    "kmscatalogtitle": {"x": 0, "y": -300, "text": "KMS Catalog — главная на компонентах дизайн-системы", "kind": "title1", "maxW": 1440, "page": "kms-catalog"}
+    "kmscatalogtitle": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "kms-catalog",
+      "text": "KMS Catalog — главная на компонентах дизайн-системы",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "round1title": {
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "round-1",
+      "text": "Раунд 1 — рабочее пространство кампании: три направления",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "round2title": {
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "round-2",
+      "text": "Раунд 2 — главная пространства в стиле A: виджеты, настройка, меню аккаунта",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
   },
-  "designSystems": [{"title": "KMS Catalog", "namespace": "kms", "artifact": "https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ", "version": "1796067155-d73b", "copiedAt": "2026-11-30T19:33:31Z"}]
+  "order": [
+    "Main.dc.html",
+    "Round1-B.dc.html",
+    "Round1-C.dc.html",
+    "Round2-Home.dc.html",
+    "Round2-Edit.dc.html",
+    "Round2-Menu.dc.html",
+    "Round2-Reset.dc.html",
+    "Round2-States.dc.html",
+    "DS-Home.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "round-1",
+      "name": "Style round 1"
+    },
+    {
+      "id": "round-2",
+      "name": "Style round 2"
+    },
+    {
+      "id": "kms-catalog",
+      "name": "KMS Catalog"
+    }
+  ],
+  "title": "KMS MVP"
 }

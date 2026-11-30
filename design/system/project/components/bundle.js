@@ -45,7 +45,9 @@
     warning: 'M12 4l9 16H3z M12 10v4.5 M12 17.5h.01',
     relation: 'M7 17L17 7 M9 7h8v8',
     text: 'M5 6h14 M12 6v13',
-    select: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8.5 10.5l3.5 3.5 3.5-3.5'
+    select: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8.5 10.5l3.5 3.5 3.5-3.5',
+    sidebarCollapse: 'M4 5h16v14H4z M9.5 5v14 M16 10l-2 2 2 2',
+    sidebarExpand: 'M4 5h16v14H4z M9.5 5v14 M14 10l2 2-2 2'
   };
   var DOT_ICONS = { grip: 2.6, dots: 2.6 };
 
@@ -128,11 +130,21 @@
   }
 
   function Sidebar(props) {
-    return h('nav', { className: cx('kms-sidebar', props.className), 'aria-label': props.label || 'Навигация по пространству', style: props.style },
-      h('div', { className: 'kms-sidebar__brand' }, h('span', null, props.product || 'KMS'),
-        h('button', { type: 'button', className: 'kms-sidebar__create', 'aria-label': props.createLabel || 'Создать' }, h(Icon, { name: 'plus' }))),
-      props.children,
-      props.footer ? h('div', { className: 'kms-sidebar__footer' }, props.footer) : null);
+    var st = React.useState(!!props.collapsed);
+    var collapsed = st[0], setCollapsed = st[1];
+    React.useEffect(function () { setCollapsed(!!props.collapsed); }, [props.collapsed]);
+    var id = React.useId ? React.useId() : 'kms-sb';
+    function toggle() { setCollapsed(!collapsed); if (props.onToggle) props.onToggle(!collapsed); }
+    var toggleBtn = h('button', { type: 'button', className: 'kms-sidebar__iconbtn', onClick: toggle, 'aria-expanded': String(!collapsed), 'aria-controls': id,
+      'aria-label': collapsed ? 'Развернуть боковую панель' : 'Свернуть боковую панель', title: collapsed ? 'Развернуть' : 'Свернуть' },
+      h(Icon, { name: collapsed ? 'sidebarExpand' : 'sidebarCollapse' }));
+    var create = h('button', { type: 'button', className: 'kms-sidebar__iconbtn kms-sidebar__create', 'aria-label': props.createLabel || 'Создать', title: props.createLabel || 'Создать' }, h(Icon, { name: 'plus' }));
+    return h('nav', { className: cx('kms-sidebar', collapsed && 'kms-sidebar--collapsed', props.className), 'aria-label': props.label || 'Навигация по пространству', style: props.style },
+      h('div', { className: 'kms-sidebar__brand' },
+        h('span', { className: 'kms-sidebar__product' }, props.product || 'KMS'),
+        h('span', { className: 'kms-sidebar__tools' }, create, toggleBtn)),
+      h('div', { id: id, className: 'kms-sidebar__scroll' }, props.children),
+      props.footer ? h('div', { className: 'kms-sidebar__footer kms-sidebar__footer--fixed' }, props.footer) : null);
   }
 
   function SidebarFooter(props) {
@@ -150,13 +162,13 @@
       h('span', { className: 'kms-navitem__label' }, props.label),
       props.count !== undefined ? h('span', { className: 'kms-navitem__count' }, props.count) : null,
       account ? h(Icon, { name: 'chevronUpDown', size: 16, strokeWidth: 1.8, color: 'var(--on-navy-muted)' }) : null);
-    var style = props.indent ? { paddingLeft: 32 } : undefined;
-    var cls = cx('kms-navitem', account && 'kms-navitem--account');
+    var style = undefined;
+    var cls = cx('kms-navitem', account && 'kms-navitem--account', props.indent && 'kms-navitem--indent');
     if (props.as === 'button' || account) {
-      return h('button', { type: 'button', className: cls, style: style, 'aria-label': props.ariaLabel || (account ? 'Меню аккаунта: ' + props.label : undefined),
+      return h('button', { type: 'button', className: cls, style: style, title: props.label, 'aria-label': props.ariaLabel || (account ? 'Меню аккаунта: ' + props.label : undefined),
         'aria-haspopup': account ? 'menu' : undefined, 'aria-expanded': account ? String(!!props.expanded) : undefined, onClick: props.onClick }, inner);
     }
-    return h('a', { className: cls, href: props.href || '#', style: style, 'aria-current': props.current ? 'page' : undefined }, inner);
+    return h('a', { className: cls, href: props.href || '#', style: style, title: props.label, 'aria-current': props.current ? 'page' : undefined }, inner);
   }
 
   function AccountMenu(props) {
@@ -204,6 +216,15 @@
       item('Параметры виджета…', { role: 'menuitem' }, h(Icon, { name: 'settings', size: 16, color: 'var(--navy)' })));
   }
 
+  // A subtitle is text, a node, or a list of parts ({text, href}) joined with a middle dot.
+  function renderSubtitle(sub) {
+    if (!Array.isArray(sub)) return sub;
+    return sub.map(function (p, i) {
+      var part = typeof p === 'string' ? p : (p.href ? h('a', { href: p.href }, p.text) : p.text);
+      return h(Fragment, { key: i }, i ? ' · ' : null, part);
+    });
+  }
+
   function Widget(props) {
     var autoId = React.useId ? React.useId() : 'kms-w';
     var headingId = props.id || autoId;
@@ -213,10 +234,10 @@
     var head = props.hideHeader ? null : h('div', { className: 'kms-widget__head' },
       h('div', { className: 'kms-widget__titles' },
         h('h3', { id: headingId, className: 'kms-widget__title' }, props.title || props.kind),
-        props.subtitle ? h('span', { className: 'kms-widget__sub' }, props.subtitle) : null),
+        props.subtitle ? h('span', { className: 'kms-widget__sub' }, renderSubtitle(props.subtitle)) : null),
       props.action ? h('span', { className: 'kms-widget__action' }, props.action)
         : props.actionLabel ? h('a', { className: 'kms-widget__action', href: props.actionHref || '#' }, props.actionLabel) : null);
-    var body = h('div', Object.assign({ className: 'kms-widget__body', style: props.bodyStyle }, props.editing ? { inert: 'true' } : null), head, props.children);
+    var body = h('div', Object.assign({ className: cx('kms-widget__body', props.toolsInHeader && 'kms-widget__body--tools'), style: props.bodyStyle }, props.editing ? { inert: 'true' } : null), head, props.children);
     var cls = cx('kms-widget', 'kms-widget--' + width, props.editing && 'kms-widget--editing', props.className);
     if (!props.editing) {
       return h('section', { className: cls, 'aria-labelledby': props.hideHeader ? undefined : headingId, style: props.style }, body);
@@ -248,8 +269,9 @@
         h('a', { href: props.href || '#', className: 'kms-record__title' }, props.title),
         h('dl', { className: 'kms-props' }, (props.properties || []).map(function (p, i) {
           var v = p.value;
-          var rendered = Array.isArray(v) ? v.map(function (c, j) { return h(Fragment, { key: j }, renderCell(c)); })
-            : (v && typeof v === 'object' && v.kind) ? renderCell(v) : v;
+          var small = function (c) { return c && c.kind === 'person' && !c.size ? Object.assign({ size: 20 }, c) : c; };
+          var rendered = Array.isArray(v) ? v.map(function (c, j) { return h(Fragment, { key: j }, renderCell(small(c))); })
+            : (v && typeof v === 'object' && v.kind) ? renderCell(small(v)) : v;
           return h(Fragment, { key: i }, h('dt', null, p.label), h('dd', null, rendered));
         }))));
   }
@@ -261,7 +283,7 @@
       case 'title': return h('a', { href: c.href || '#', className: 'kms-table__title' }, h(Icon, { name: c.icon || 'user', size: 16, color: 'var(--navy)', strokeWidth: 1.5 }), c.text);
       case 'relation': return h(RelationChip, { href: c.href }, c.text);
       case 'select': return h(Select, { tone: c.tone }, c.text);
-      case 'person': return h(Person, { name: c.text, initial: c.initial });
+      case 'person': return h(Person, { name: c.text, initial: c.initial, size: c.size });
       case 'muted': return h('span', { className: 'kms-table__muted' }, c.text);
       default: return c.text;
     }

@@ -33,7 +33,7 @@ Use `Kms.Icon` for every icon: one stroke set on a 24px grid, 1.5–1.7px stroke
 Wrap everything in `Kms.Root`. Screens and layout stay your own markup; use the components for every control and data block they cover.
 
 - Search: `WorkspaceHeading` with the switcher, then `SearchField` right below it. No scope chips.
-- Navigation: `Sidebar` with `NavItem` and `NavGroup` for the core sections only (Страницы, Базы, Доски, Файлы); Settings at the bottom opens workspace settings, the account button opens `AccountMenu` (Аккаунт, Настройки KMS).
+- Navigation: `Sidebar` with `NavItem` and `NavGroup` for the core sections only (Страницы, Базы, Доски, Файлы), and a `SidebarFooter` last; Settings in the footer opens workspace settings, the account button opens `AccountMenu` (Аккаунт, Настройки KMS). The sidebar is always the height of the screen: its header (KMS, Create, collapse) and footer stay visible, and only the navigation between them scrolls. It collapses to a 64px icon rail.
 - Home: `HomeIntro`, then `Widget`s holding `RecordCard`, `CallNumberList`, `DataTable`, `PagePreview` or `PinnedLinks`. Edit mode: `EditBar`, `StatusLine`, `Widget editing`, `AddWidgetPanel`, `ConfirmDialog`.
 - Data: `RelationChip`, `Select`, `Person`, `Avatar`, `Chip`, `SplitButton`.
 

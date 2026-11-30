@@ -27,6 +27,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0019](0019-impeccable-product-context.md) | Give $impeccable a product context file | Accepted |
 | [0020](0020-home-edit-mode-and-widget-states.md) | Refine home edit mode and define widget states | Accepted |
 | [0021](0021-kms-catalog-design-system.md) | Build the KMS Catalog design system from the round 2 artboards | Accepted |
+| [0022](0022-collapsible-sidebar.md) | Make the sidebar collapsible with a fixed header and footer | Accepted |
 
 ## Writing an ADR
 

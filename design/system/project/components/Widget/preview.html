@@ -1,8 +1,9 @@
-<!-- @dsCard group="Home" height=360 -->
-<div id="root" style="padding: 16px; background: var(--ground); min-height: 100%;"></div>
+<!-- @dsCard group="Home" height=400 -->
+<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
+<div id="root" style="padding: 16px; background: var(--ground);"></div>
 <script>
 (function () {
   var h = React.createElement, K = window.Kms;
-  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('ol', {style:{listStyle:'none', margin:0, padding:0, display:'flex', flexWrap:'wrap', gap:20}}, h(K.Widget, {title:'Под рукой', kind:'Закреплённые ссылки', subtitle:'Закреплённые ссылки', editing:true, width:'full'}, h(K.PinnedLinks, {items:[{title:'Правила', kind:'Страница', icon:'page'}, {title:'Ширма мастера', kind:'Доска', icon:'lock'}]})))));
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('div', {style:{display:'flex', flexDirection:'column', gap:20}}, h(K.Widget, {title:'NPC сессии 14', kind:'Представление базы', width:'full', subtitle:['Представление базы', {text:'База «NPC»', href:'#'}], toolsInHeader:true}, h('div', {className:'kms-widget__tools'}, h(K.Chip, {active:true, icon:'filter'}, 'Сессия: Сессия 14'), h(K.SplitButton, null, 'Новая')), h('p', {style:{margin:0, color:'var(--ink-muted)', fontSize:13.5}}, 'Таблица представления')), h('ol', {style:{listStyle:'none', margin:0, padding:0, display:'flex'}}, h(K.Widget, {title:'Под рукой', kind:'Закреплённые ссылки', subtitle:'Закреплённые ссылки', editing:true, width:'full'}, h(K.PinnedLinks, {items:[{title:'Правила', kind:'Страница', icon:'page'}, {title:'Ширма мастера', kind:'Доска', icon:'lock'}]}))))));
 })();
 </script>

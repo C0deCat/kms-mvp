@@ -15,11 +15,26 @@ A game master opens the workspace home before Session 14 to search, check the ne
 - The tokens copy the round 2 values exactly, in one light theme, recorded in [ADR 0021](../../decisions/0021-kms-catalog-design-system.md).
 - `focus-inverse` (#FFB400) is added for focus on navy, where the source ring #0077B6 reaches only 2.87:1. It reaches 7.83:1 on navy and 5.66:1 on navy-raised.
 - To be usable from canvas markup, `Sidebar` accepts a `SidebarFooter` child, `Widget` takes `actionLabel` and `actionHref`, and `RecordCard` takes property values as plain data.
-- The home on components differs from the round 2 home in three places. The filter, sort, and New controls of the NPC view sit in a row under the widget header, not in it. The First record subline is plain text without a link. The NPC count reads “4 записи”, matching the view below it, a minor issue the critique noted.
+- After the fixes below, the home on components differs from the round 2 home only in two places. The NPC count reads “4 записи”, matching the view below it, a minor issue the critique noted. The sidebar collapses and keeps its header and footer in view ([ADR 0022](../../decisions/0022-collapsible-sidebar.md)).
 
 ## Verification
 
-All 30 component previews were rendered against a stub React in Node to catch script errors, and the bundle passes a syntax check. The canvas copies of `tokens.json`, `tokens.css`, `bundle.css`, and `bundle.js` match the repository by SHA-256. The rendered previews and the home on components were not viewed in a browser.
+All 30 component previews were rendered against a stub React in Node to catch script errors, and the bundle passes a syntax check. The canvas copies of `tokens.json`, `tokens.css`, `bundle.css`, and `bundle.js` match the repository by SHA-256. The first version was not viewed in a browser.
+
+## User Feedback and Fixes
+
+The user found the first version rough: some buttons had lost their labels. A comparison with the [round 2 home](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Home) in the built-in browser found these defects, now fixed:
+
+- **Missing labels.** A primary button rendered as a link, such as «Открыть сессию», showed navy text on navy: the root link color outranked the button color. Base link and focus styles now have zero specificity.
+- **Sidebar.** It took its width from the canvas slot and stopped short of the screen height. It now has a fixed 248px width and the full screen height.
+- **Database view header.** Filter, sort, and «Новая» sat under the header. `Widget` now takes `toolsInHeader`, and the table reaches the widget edges inside a canvas slot.
+- **Sublines.** The source is a link again: a subtitle can be a list of parts with links.
+- **Player avatars.** They were larger than in round 2 and wrapped the fourth player. People in record properties use 20px avatars.
+- **Previews.** The confirmation dialog preview showed only the scrim, and preview frames had white below their content. The dialog is centered, and previews fill their frame with the ground color.
+
+The user also asked for a collapsible sidebar whose header and footer are always visible while the middle scrolls, recorded in [ADR 0022](../../decisions/0022-collapsible-sidebar.md).
+
+The [home on components](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Home) was checked in the built-in browser in the full-window view: labels, the full-height sidebar, collapsing and expanding, a 560px tall window with a scrolling sidebar middle, the database view header, and the table width. The design system's component previews were checked once before the fixes.
 
 ## Verdict
 
