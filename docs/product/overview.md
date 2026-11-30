@@ -36,7 +36,7 @@ The core defines the kinds of content: pages, databases, boards, and files. A mo
 - workspace templates that create pages, folders, databases, and a default home layout;
 - database, record, and page templates;
 - roles for references to PDF fragments, such as Replaces;
-- sections in workspace settings, such as game-system packs and reference catalogs;
+- sections in workspace settings, such as game-system packs and connections to external reference services;
 - domain features, such as dice rolls.
 
 Sessions and rules are not core entities. In the TTRPG module, Sessions is a database template. A session record links to NPCs, locations, quests, its audio recording, and its recap page. Its body holds the plan, linked views, and a link to the GM screen board. Rules are a folder in the file library and a section in the page tree, both created by the workspace template.
@@ -77,7 +77,7 @@ One settings window covers three levels. The avatar menu opens it at the account
 
 - **Account.** Profile, Google sign-in, and sign-out.
 - **KMS.** Interface language, theme, the local recognition helper on this computer, and other interface preferences.
-- **Workspace.** Name and description, members and invitations, default permissions, and enabled modules. Modules add their own sections. The TTRPG module adds the game-system pack, rules sources and versions, and reference catalogs such as 5etools.
+- **Workspace.** Name and description, members and invitations, default permissions, and enabled modules. Modules add their own sections. The TTRPG module adds the game-system pack, rules sources and versions, and connections to external reference services such as 5etools. KMS looks up their entries by title and links to the service. It does not import or store their content.
 
 The interface does not use the word “campaign” outside the TTRPG module's templates and content.
 
