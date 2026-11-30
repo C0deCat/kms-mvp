@@ -44,9 +44,10 @@ A game master opens the workspace home before Session 14 to search, check the ne
 | Artboard | State | What it shows |
 | --- | --- | --- |
 | [Главная](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Home) | Normal | The search heading with the workspace switcher, the search field, and the personal home: First record and Recent materials at half width, the NPC database view at full width, then Page preview and Pinned links at half width. |
-| [Главная · настройка](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Edit) | Edit mode | The “Настройка главной” bar with “Установить как главную по умолчанию”, “Вернуть главную пространства”, and “Готово”. Each widget has a toolbar with a drag handle, a width switch, move up and down buttons, widget options, and a remove button. A status line reports the last move, and the “Добавить виджет” panel lists the five widget types. |
+| [Главная · настройка](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Edit) | Edit mode | The “Настройка главной” bar with “Установить как главную по умолчанию”, “Вернуть главную по умолчанию”, and “Готово”. Widgets keep their home content under a control strip: drag handle, type and width, actions menu, and remove. The actions menu of the NPC widget is open. The status line reports a removed widget with “Вернуть”, and the “Добавить виджет” panel lists the five widget types. Revised after the critique. |
 | [Главная · меню аккаунта](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Menu) | Avatar menu open | The account menu over the home with the member's name and email, “Аккаунт”, “Настройки KMS”, and “Выйти”. Focus is on the first item. |
-| [Главная · подтверждение сброса](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Reset) | Reset dialog | The modal confirmation over edit mode after “Вернуть главную пространства”: what is replaced, that it cannot be undone, and “Отмена” with focus next to “Вернуть главную”. Added after the round 2 feedback. |
+| [Главная · подтверждение сброса](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Reset) | Reset dialog | The modal confirmation over edit mode after “Вернуть главную по умолчанию”: what is replaced, that it cannot be undone, and “Отмена” with focus next to “Вернуть главную”. Added after the round 2 feedback. |
+| [Главная · состояния виджетов](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-States) | Widget states | No upcoming session, an empty view, a deleted source, a source without access, empty recent materials, a hidden pinned link, loading, a loading error, and an empty home. Added after the critique. |
 
 ### Decisions Applied
 
@@ -102,6 +103,18 @@ The user confirmed style A after reviewing round 2. The decision is recorded in 
 - **Detector.** `impeccable detect` reported 9 warnings in 4 files. All are false positives or follow the brief: the cream ground confirmed in ADR 0015, the divider of the split “Новая” button, and the offset shadows of the account menu and the reset dialog.
 
 The full report is saved locally in `.impeccable/critique/`, which Git ignores.
+
+### Critique Fixes
+
+The user asked to fix F-10 to F-14 and chose “главная по умолчанию” as the term. The fixes are recorded in [ADR 0020](../../decisions/0020-home-edit-mode-and-widget-states.md).
+
+- **F-10.** [Edit mode](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Edit) is generated from the home artboard, so every widget keeps its home content. The content is inert, and the controls sit in a strip above it.
+- **F-11.** The [widget states artboard](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-States) shows the empty, no-access, deleted-source, loading, and error states and the empty home. The no-access placeholder does not name the source.
+- **F-12.** Each toolbar has three buttons instead of seven: drag handle, actions menu, and remove, with the type and width as text. Width, Move up, Move down, and Widget options moved into the menu. Each toolbar is one tab stop.
+- **F-13.** The status line says “Виджет «Хроника кампании» убран.” with a “Вернуть” button. The remaining half-width widget keeps its width.
+- **F-14.** The buttons, the reset dialog, and the line above the widgets use the new term. The glossary rejects the old wording on current canvas pages.
+
+New text pairs: #33415A on #EEF2F8 for the toolbar width text at 9.14:1, and #0D2C54 on #D5DEEB for the open actions button at 10.28:1.
 
 ## Verdict
 

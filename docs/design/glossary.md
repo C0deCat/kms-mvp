@@ -24,6 +24,7 @@ The validator searches the artboards on current canvas pages for the phrases in 
 | Rollup | Сводка | Rollup | |
 | Side peek | Боковой просмотр | Side peek | |
 | Widget | Виджет | Widget | |
+| Default home | Главная по умолчанию | Default home | `главная пространства`, `главную пространства`, `главной пространства` |
 | Audio recording | Аудиозапись | Audio recording | |
 | Transcript | Транскрипт | Transcript | |
 | Summarize (action) | Краткое содержание | Summarize | `Создать рекап`, `Сделать рекап` |

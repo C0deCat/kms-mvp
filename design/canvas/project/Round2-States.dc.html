@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Главная · состояния виджетов</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap">
+<style>
+body{margin:0;background:#F6F2EA}
+a{color:#0D2C54;text-underline-offset:3px}a:hover{color:#1B4275}
+::selection{background:#FFE08A;color:#1E2430}
+button,input,select{font:inherit}
+:focus-visible{outline:2px solid #0077B6;outline-offset:2px}
+input::placeholder{color:#5A5F6B}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.a-nav:hover{background:#163A68}
+.a-row:hover{background:#FBF7EE}
+.a-chip:hover{background:#E9E2D3}
+.a-btn2:hover{background:#F1ECE1}
+.a-tr:hover td{background:#FBF7EE}
+.a-pin:hover{background:#FBF7EE;border-color:#CFC6B4}
+.s-btn:hover{background:#1B4275}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F6F2EA; color: #1E2430; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.45">
+
+<nav aria-label="Навигация по пространству" style="flex: 1 1 248px; box-sizing: border-box; background: #0D2C54; color: #E8EEF6; padding: 22px 12px 16px; display: flex; flex-direction: column; gap: 20px">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 10px">
+    <span style="font-weight: 600; font-size: 17px; letter-spacing: 0.02em">KMS</span>
+    <button aria-label="Создать" style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: #1B4275; color: #E8EEF6; border: 0; border-radius: 8px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"></path></svg></button>
+  </div>
+  <a href="#" class="a-nav" aria-current="page" style="display: flex; align-items: center; gap: 10px; min-height: 36px; box-sizing: border-box; padding: 6px 10px; border-radius: 8px; color: #FFFFFF; background: #1B4275; text-decoration: none; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7 M6 9.5V20h12V9.5"></path></svg>Главная</a>
+  <sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="padding: 0 10px 6px; font-size: 12px; font-weight: 600; color: #A9BCD6">{{g.label}}</span>
+      <sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+        <a href="#" class="a-nav" style="display: flex; align-items: center; gap: 10px; min-height: 34px; box-sizing: border-box; padding: 5px 10px 5px {{it.indent}}; border-radius: 8px; color: #E8EEF6; text-decoration: none; font-size: 14px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; opacity: 0.9"><path d="{{it.icon}}"></path></svg>
+          <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{it.label}}</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A9BCD6">{{it.meta}}</span>
+        </a>
+      </sc-for>
+    </div>
+  </sc-for>
+  <div style="margin-top: auto; position: relative; display: flex; flex-direction: column; gap: 2px; border-top: 1px solid #22477A; padding-top: 12px">
+    <button type="button" class="a-nav" aria-label="Настройки пространства" style="display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 6px 10px; border: 0; border-radius: 8px; background: transparent; color: #E8EEF6; text-align: left; font-size: 14px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9 M17 7h3 M15 5v4 M4 17h3 M11 17h9 M9 15v4"></path></svg>Настройки</button>
+    <button type="button" class="a-nav" aria-haspopup="menu" aria-expanded="false" aria-label="Меню аккаунта: Вика" style="display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 10px; border: 0; border-radius: 8px; background: transparent; color: #E8EEF6; text-align: left; font-size: 14px; cursor: pointer"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #FFB400; color: #0D2C54; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 12px">В</span><span style="flex: 1">Вика</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A9BCD6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10l4-4 4 4 M8 14l4 4 4-4"></path></svg></button>
+  </div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px">
+<div style="max-width: 1120px; display: flex; flex-direction: column; gap: 32px">
+
+  <header style="display: flex; flex-direction: column; gap: 16px">
+    <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px">
+      Поиск в пространстве
+      <button type="button" aria-haspopup="menu" aria-label="Пространство «Пепел Вейрмута». Сменить пространство" style="font: inherit; color: #0D2C54; background: none; border: 0; border-bottom: 2px solid #F6511D; padding: 0 2px 1px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px">«Пепел Вейрмута»<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+    </h1>
+    <form role="search" onSubmit="{{noop}}" style="display: flex; flex-wrap: wrap; gap: 10px">
+      <label for="h-q" class="vh">Поиск в пространстве «Пепел Вейрмута»</label>
+      <div style="flex: 1 1 420px; position: relative; display: flex; align-items: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D2C54" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 16px"><path d="M5 11a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M15.5 15.5L20 20"></path></svg>
+        <input id="h-q" type="search" placeholder="Страницы, записи баз, файлы и фрагменты PDF" style="width: 100%; height: 54px; box-sizing: border-box; padding: 0 92px 0 48px; border: 1.5px solid #0D2C54; border-radius: 10px; background: #FFFDF8; color: #1E2430; font-size: 17px; caret-color: #F6511D">
+        <kbd style="position: absolute; right: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5A5F6B; border: 1px solid #CFC6B4; border-radius: 6px; padding: 2px 7px; background: #F6F2EA">Ctrl K</kbd>
+      </div>
+      <button type="submit" style="height: 54px; padding: 0 26px; border: 0; border-radius: 10px; background: #0D2C54; color: #FFFFFF; font-weight: 600; font-size: 16px; cursor: pointer">Найти</button>
+    </form>
+  </header>
+
+  <section aria-labelledby="h-home" style="display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; border-bottom: 1px solid #DDD4C2; padding-bottom: 10px">
+      <h2 id="h-home" class="vh">Главная</h2>
+      <p style="margin: 0; flex: 1 1 280px; font-size: 13.5px; color: #5A5F6B">Ваша главная: её видите только вы.</p>
+      <button type="button" class="a-btn2" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid #0D2C54; border-radius: 8px; background: transparent; color: #0D2C54; font-weight: 500; font-size: 14px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4h7v7H4z M13 4h7v4h-7z M13 10h7v10h-7z M4 13h7v7H4z"></path></svg>Настроить</button>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px">
+
+      <section aria-labelledby="s-next" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px); box-sizing: border-box; background: #FFFDF8; border: 1px solid #DDD4C2; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h3 id="s-next" style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.3">Ближайшая сессия</h3>
+          <span style="font-size: 13px; color: #5A5F6B">Первая запись · <a href="#">База «Сессии»</a> · предстоящие, по дате</span>
+        </div>
+        <div style="border-top: 1px solid #ECE5D6; padding-top: 14px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D2C54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M4 6h16v14H4z M4 10h16 M8.5 3.5v4 M15.5 3.5v4"></path></svg><div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; font-weight: 500; color: #1E2430">Нет предстоящих сессий</p><p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #5A5F6B; max-width: 52ch">Здесь появится первая сессия с датой позже сегодняшней.</p></div></div>
+        </div>
+        <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px"><button type="button" class="s-btn" style="display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border: 0; border-radius: 8px; background: #0D2C54; color: #FFFFFF; font-weight: 500; font-size: 14px; cursor: pointer">Новая сессия</button><button type="button" class="a-btn2" style="display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border: 1px solid #0D2C54; border-radius: 8px; background: transparent; color: #0D2C54; font-weight: 500; font-size: 14px; cursor: pointer">Изменить фильтр</button></div>
+      </section>
+
+      <section aria-labelledby="s-empty" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px); box-sizing: border-box; background: #FFFDF8; border: 1px solid #DDD4C2; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h3 id="s-empty" style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.3">NPC сессии 15</h3>
+          <span style="font-size: 13px; color: #5A5F6B">Представление базы · <a href="#">База «NPC»</a></span>
+        </div>
+        <div style="border-top: 1px solid #ECE5D6; display: flex; flex-direction: column">
+          <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 9px 0; border-bottom: 1px solid #DDD4C2; font-size: 13px; color: #5A5F6B"><span>Имя</span><span>Фракция</span><span>Локация</span></div>
+          <div style="display: flex; gap: 12px; align-items: flex-start; padding-top: 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D2C54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M4 6h16 M7 12h10 M10 18h4"></path></svg><div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; font-weight: 500; color: #1E2430">Нет записей</p><p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #5A5F6B; max-width: 52ch">В базе «NPC» нет записей с фильтром «Сессия: Сессия 15».</p></div></div>
+        </div>
+        <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px"><button type="button" class="s-btn" style="display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border: 0; border-radius: 8px; background: #0D2C54; color: #FFFFFF; font-weight: 500; font-size: 14px; cursor: pointer">Новая запись</button><button type="button" class="a-btn2" style="display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border: 1px solid #0D2C54; border-radius: 8px; background: transparent; color: #0D2C54; font-weight: 500; font-size: 14px; cursor: pointer">Изменить фильтр</button></div>
+      </section>
+
+      <section aria-labelledby="s-deleted" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px); box-sizing: border-box; background: #FFFDF8; border: 1px solid #DDD4C2; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h3 id="s-deleted" style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.3">Открытые квесты</h3>
+          <span style="font-size: 13px; color: #5A5F6B">Представление базы · источник удалён</span>
+        </div>
+        <div style="border-top: 1px solid #ECE5D6; padding-top: 14px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D2C54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M5 7h14 M10 7V4.5h4V7 M7 7l1 13h8l1-13"></path></svg><div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; font-weight: 500; color: #1E2430">База «Квесты» удалена</p><p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #5A5F6B; max-width: 52ch">Выберите для виджета другую базу или уберите его с главной.</p></div></div>
+        </div>
+        <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px"><button type="button" class="s-btn" style="display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border: 0; border-radius: 8px; background: #0D2C54; color: #FFFFFF; font-weight: 500; font-size: 14px; cursor: pointer">Выбрать источник</button><button type="button" class="a-btn2" style="display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border: 1px solid #0D2C54; border-radius: 8px; background: transparent; color: #0D2C54; font-weight: 500; font-size: 14px; cursor: pointer">Убрать виджет</button></div>
+      </section>
+
+      <section aria-labelledby="s-locked" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px); box-sizing: border-box; background: #FFFDF8; border: 1px solid #DDD4C2; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h3 id="s-locked" style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.3">Недоступный виджет</h3>
+          <span style="font-size: 13px; color: #5A5F6B">Источник закрыт для вас</span>
+        </div>
+        <div style="border-top: 1px solid #ECE5D6; padding-top: 14px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D2C54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M6 11h12v10H6z M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"></path></svg><div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; font-weight: 500; color: #1E2430">Нет доступа к источнику</p><p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #5A5F6B; max-width: 52ch">Доступ к материалу этого виджета закрыт. Попросите доступ у владельца пространства или выберите другой источник.</p></div></div>
+        </div>
+        <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px"><button type="button" class="s-btn" style="display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border: 0; border-radius: 8px; background: #0D2C54; color: #FFFFFF; font-weight: 500; font-size: 14px; cursor: pointer">Выбрать источник</button><button type="button" class="a-btn2" style="display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border: 1px solid #0D2C54; border-radius: 8px; background: transparent; color: #0D2C54; font-weight: 500; font-size: 14px; cursor: pointer">Убрать виджет</button></div>
+      </section>
+
+      <section aria-labelledby="s-recent" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px); box-sizing: border-box; background: #FFFDF8; border: 1px solid #DDD4C2; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h3 id="s-recent" style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.3">Недавние материалы</h3>
+          <span style="font-size: 13px; color: #5A5F6B">Только ваши · все типы</span>
+        </div>
+        <div style="border-top: 1px solid #ECE5D6; padding-top: 14px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D2C54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 7.5V12l3 2"></path></svg><div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; font-weight: 500; color: #1E2430">Пока пусто</p><p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #5A5F6B; max-width: 52ch">Здесь появятся страницы, записи и файлы, которые вы открываете или меняете.</p></div></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="s-pins" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px); box-sizing: border-box; background: #FFFDF8; border: 1px solid #DDD4C2; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h3 id="s-pins" style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.3">Под рукой</h3>
+          <span style="font-size: 13px; color: #5A5F6B">Закреплённые ссылки</span>
+        </div>
+        <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><li><a href="#" class="a-pin" style="display: flex; align-items: center; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 8px 12px; border: 1px solid #ECE5D6; border-radius: 10px; color: inherit; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D2C54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z M14 3v5h5 M8.5 13h7 M8.5 17h4.5"></path></svg><span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 14.5px; font-weight: 500">Правила</span><span style="font-size: 12.5px; color: #5A5F6B">Страница</span></span></a></li><li><a href="#" class="a-pin" style="display: flex; align-items: center; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 8px 12px; border: 1px solid #ECE5D6; border-radius: 10px; color: inherit; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D2C54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z M14 3v5h5 M8.5 13h7 M8.5 17h4.5"></path></svg><span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 14.5px; font-weight: 500">Персонажи игроков</span><span style="font-size: 12.5px; color: #5A5F6B">Страница</span></span></a></li><li><a href="#" class="a-pin" style="display: flex; align-items: center; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 8px 12px; border: 1px solid #ECE5D6; border-radius: 10px; color: inherit; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D2C54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M4 5h16v14H4z M4 10h16 M10 10v9"></path></svg><span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 14.5px; font-weight: 500">Квесты</span><span style="font-size: 12.5px; color: #5A5F6B">База</span></span></a></li></ul>
+        <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #5A5F6B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A5F6B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M6 11h12v10H6z M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"></path></svg>Одна ссылка скрыта: у вас нет доступа.</p>
+      </section>
+
+      <section aria-labelledby="s-loading" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px); box-sizing: border-box; background: #FFFDF8; border: 1px solid #DDD4C2; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h3 id="s-loading" style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.3">Хроника кампании</h3>
+          <span style="font-size: 13px; color: #5A5F6B">Предпросмотр страницы</span>
+        </div>
+        <div aria-busy="true" style="border-top: 1px solid #ECE5D6; padding-top: 14px; display: flex; flex-direction: column; gap: 6px; gap: 10px">
+          <span class="vh">Загрузка предпросмотра</span>
+          <span aria-hidden="true" style="display: block; height: 16px; width: 45%; border-radius: 6px; background: #E4DCCB"></span>
+          <span aria-hidden="true" style="display: flex; flex-direction: column; gap: 8px"><span style="display: block; height: 12px; width: 70%; border-radius: 6px; background: #ECE5D6"></span><span style="display: block; height: 12px; width: 100%; border-radius: 6px; background: #ECE5D6"></span><span style="display: block; height: 12px; width: 92%; border-radius: 6px; background: #ECE5D6"></span><span style="display: block; height: 12px; width: 60%; border-radius: 6px; background: #ECE5D6"></span></span>
+        </div>
+      </section>
+
+      <section aria-labelledby="s-error" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px); box-sizing: border-box; background: #FFFDF8; border: 1px solid #DDD4C2; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h3 id="s-error" style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.3">NPC сессии 14</h3>
+          <span style="font-size: 13px; color: #5A5F6B">Представление базы · <a href="#">База «NPC»</a></span>
+        </div>
+        <div style="border-top: 1px solid #ECE5D6; padding-top: 14px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A2E08" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M12 4l9 16H3z M12 10v4.5 M12 17.5h.01"></path></svg><div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; font-weight: 500; color: #1E2430">Не удалось загрузить записи</p><p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #5A5F6B; max-width: 52ch">Нет связи с сервером KMS. Проверьте подключение и повторите. Остальные виджеты работают.</p></div></div>
+        </div>
+        <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px"><button type="button" class="s-btn" style="display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border: 0; border-radius: 8px; background: #0D2C54; color: #FFFFFF; font-weight: 500; font-size: 14px; cursor: pointer">Повторить</button></div>
+      </section>
+
+      <section aria-labelledby="s-home" style="flex: 1 1 100%; min-width: 0; box-sizing: border-box; border: 1.5px dashed #0D2C54; border-radius: 14px; padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+        <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 4px">
+          <h3 id="s-home" style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.3">На главной нет виджетов</h3>
+          <p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #5A5F6B; max-width: 52ch; max-width: 60ch">Добавьте виджеты сами или начните с главной по умолчанию, которую подготовили для пространства.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" class="s-btn" style="display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border: 0; border-radius: 8px; background: #0D2C54; color: #FFFFFF; font-weight: 500; font-size: 14px; cursor: pointer">Добавить виджет</button><button type="button" class="a-btn2" style="display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border: 1px solid #0D2C54; border-radius: 8px; background: transparent; color: #0D2C54; font-weight: 500; font-size: 14px; cursor: pointer">Вернуть главную по умолчанию</button></div>
+      </section>
+
+    </div>
+  </section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const I = {
+      page: 'M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z M14 3v5h5 M8.5 13h7 M8.5 17h4.5',
+      table: 'M4 5h16v14H4z M4 10h16 M10 10v9',
+      canvas: 'M4 4h7v7H4z M13 4h7v4h-7z M13 10h7v10h-7z M4 13h7v7H4z',
+      lock: 'M6 11h12v10H6z M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11',
+      folder: 'M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z',
+      files: 'M8 3h7l4 4v11H8z M15 3v4h4 M5 7v14h11',
+      pdf: 'M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z M14 3v5h5 M8.5 16.5v-4h1.5a1.2 1.2 0 0 1 0 2.4H8.5'
+    };
+    const it = (label, icon, meta, indent) => ({ label, icon, meta: meta || '', indent: indent || '10px' });
+    return {
+      noop: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+      groups: [
+        { label: 'Страницы', items: [it('Мир Вейрмута', I.page), it('Нижний город', I.page, '', '32px'), it('Гильдии и ордена', I.page, '', '32px'), it('Персонажи игроков', I.page), it('Хроника кампании', I.page), it('Правила', I.page), it('Домашние правила', I.page, '', '32px')] },
+        { label: 'Базы', items: [it('Сессии', I.table, '14'), it('NPC', I.table, '48'), it('Локации', I.table, '31'), it('Фракции', I.table, '12'), it('Квесты', I.table, '9')] },
+        { label: 'Доски', items: [it('Ширма мастера', I.lock), it('Карта региона', I.canvas)] },
+        { label: 'Файлы', items: [it('Все файлы', I.files, '126'), it('Правила', I.folder, '18'), it('Аудиозаписи', I.folder, '13')] }
+      ],
+      players: [{ initial: 'А', name: 'Аня' }, { initial: 'Д', name: 'Дима' }, { initial: 'Л', name: 'Лёша' }, { initial: 'С', name: 'Соня' }],
+      recent: [
+        { callnum: 'NPC 017', title: 'Илмар Ворс', kind: 'Запись базы «NPC»', meta: 'изменено вчера' },
+        { callnum: 'PHB 2024 с. 361', title: 'Захват (Grappled)', kind: 'Фрагмент PDF', meta: 'открыто сегодня в 12:40' },
+        { callnum: 'ДП 03', title: 'Отдых в пути', kind: 'Страница', meta: 'заменяет PHB 2024 с. 181' },
+        { callnum: 'АУД 013', title: 'Запись сессии 13', kind: 'Аудиозапись', meta: 'транскрипт готов' },
+        { callnum: 'ЛОК 004', title: 'Соляные ворота', kind: 'Запись базы «Локации»', meta: 'изменено 3 дня назад' }
+      ],
+      cols: [
+        { label: 'Имя', icon: 'M5 6h14 M12 6v13' },
+        { label: 'Фракция', icon: 'M7 17L17 7 M9 7h8v8' },
+        { label: 'Локация', icon: 'M7 17L17 7 M9 7h8v8' },
+        { label: 'Отношение', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8.5 10.5l3.5 3.5 3.5-3.5' },
+        { label: 'Связан с', icon: 'M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4.5 20.5c1.4-3.6 4.2-5.5 7.5-5.5s6.1 1.9 7.5 5.5' },
+        { label: 'Изменено', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 7.5V12l3 2' }
+      ],
+      rows: [
+        { name: 'Илмар Ворс', faction: 'Гильдия соли', noFaction: false, location: 'Соляные ворота', rel: 'Нейтрален', relBg: '#E9EDF3', relFg: '#33415A', person: 'Аня', noPerson: false, initial: 'А', edited: 'вчера' },
+        { name: 'Мара Кельд', faction: 'Речные клинки', noFaction: false, location: 'Затопленный архив', rel: 'Враждебна', relBg: '#FDE1D6', relFg: '#9A2E08', person: '', noPerson: true, initial: '', edited: '3 дня назад' },
+        { name: 'Брат Отис', faction: 'Орден Пепла', noFaction: false, location: 'Часовня на сваях', rel: 'Союзник', relBg: '#E7F2CC', relFg: '#3A5600', person: 'Дима', noPerson: false, initial: 'Д', edited: '21 нояб.' },
+        { name: 'Тесса Вейл', faction: '', noFaction: true, location: 'Причал у Соляных ворот', rel: 'Неизвестно', relBg: '#E9EDF3', relFg: '#33415A', person: '', noPerson: true, initial: '', edited: '21 нояб.' }
+      ],
+      pins: [
+        { title: 'Правила', kind: 'Страница', icon: I.page },
+        { title: 'Ширма мастера', kind: 'Доска', icon: I.lock },
+        { title: 'PHB 2024', kind: 'PDF · папка «Правила»', icon: I.pdf },
+        { title: 'Карта нижнего города', kind: 'PDF', icon: I.pdf },
+        { title: 'Квесты', kind: 'База', icon: I.table },
+        { title: 'Персонажи игроков', kind: 'Страница', icon: I.page }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

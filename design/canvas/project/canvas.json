@@ -11,12 +11,13 @@
     "Round2-Home.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1560, "title": "Главная", "page": "round-2", "expand": "fill"},
     "Round2-Edit.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1720, "title": "Главная · настройка", "page": "round-2", "expand": "fill"},
     "Round2-Menu.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 1560, "title": "Главная · меню аккаунта", "page": "round-2", "expand": "fill"},
-    "Round2-Reset.dc.html": {"x": 4560, "y": 0, "w": 1440, "h": 1720, "title": "Главная · подтверждение сброса", "page": "round-2", "expand": "fill"}
+    "Round2-Reset.dc.html": {"x": 4560, "y": 0, "w": 1440, "h": 1720, "title": "Главная · подтверждение сброса", "page": "round-2", "expand": "fill"},
+    "Round2-States.dc.html": {"x": 6080, "y": 0, "w": 1440, "h": 1640, "title": "Главная · состояния виджетов", "page": "round-2", "expand": "fill"}
   },
-  "order": ["Main.dc.html", "Round1-B.dc.html", "Round1-C.dc.html", "Round2-Home.dc.html", "Round2-Edit.dc.html", "Round2-Menu.dc.html", "Round2-Reset.dc.html"],
+  "order": ["Main.dc.html", "Round1-B.dc.html", "Round1-C.dc.html", "Round2-Home.dc.html", "Round2-Edit.dc.html", "Round2-Menu.dc.html", "Round2-Reset.dc.html", "Round2-States.dc.html"],
   "notes": {
     "round1title": {"x": 0, "y": -300, "text": "Раунд 1 — рабочее пространство кампании: три направления", "kind": "title1", "maxW": 4480, "page": "round-1"},
-    "round2title": {"x": 0, "y": -300, "text": "Раунд 2 — главная пространства в стиле A: виджеты, настройка, меню аккаунта", "kind": "title1", "maxW": 6000, "page": "round-2"}
+    "round2title": {"x": 0, "y": -300, "text": "Раунд 2 — главная пространства в стиле A: виджеты, настройка, меню аккаунта", "kind": "title1", "maxW": 7520, "page": "round-2"}
   },
   "designSystems": []
 }

@@ -45,9 +45,9 @@ Core actions keep their core names in the first release. A module does not renam
 
 ### Workspace Home
 
-The home screen places the workspace search at the top and a grid of widgets below it. Each member has a personal home. A new member starts from the workspace default, which the workspace template provides and editors can change. Members customize their home in an edit mode. They can add, remove, and reorder widgets and set each one to full or half width. Returning to the workspace default asks for confirmation first. Members with permission to change the workspace default can set their current layout as the default from edit mode. Template galleries can also offer home layouts.
+The home screen places the workspace search at the top and a grid of widgets below it. Each member has a personal home. A new member starts from the workspace default, which the workspace template provides and editors can change. Members customize their home in an edit mode. They can add, remove, and reorder widgets and set each one to full or half width. Edit mode keeps each widget's content and adds a control strip with a drag handle, an actions menu for width and order, and a remove button. A removed widget can be restored with its settings right after removal. Returning to the default home asks for confirmation first. Members with permission to change the default home can set their current layout as the default from edit mode. Template galleries can also offer home layouts.
 
-Each widget has an optional title set in its options, over a line naming the widget type and its source. Without a title, the widget type is the heading.
+Each widget has an optional title set in its options, over a line naming the widget type and its source. Without a title, the widget type is the heading. Every widget has empty, loading, and error states. A widget whose source is gone or no longer accessible says so without naming a restricted source, and pinned links the member cannot open are hidden.
 
 Widgets in the first release:
 
