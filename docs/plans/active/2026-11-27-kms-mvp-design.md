@@ -20,7 +20,7 @@ Design the main MVP screens on the Claude Design canvas. First, choose the overa
 
 ## Current State
 
-Branch `main`. Latest verified commit `9503444`. Harness checks pass. Round 2 is published on the canvas page `round-2` and recorded in the style exploration. The canvas source in `design/canvas/project/` matches the published canvas. Style A is confirmed in ADR 0015. No design system artifact exists yet. Round 2 left open questions F-07 to F-09.
+Branch `main`. Latest verified commit `c992341`. Harness checks pass. Round 2 is published on the canvas page `round-2` and recorded in the style exploration. The canvas source in `design/canvas/project/` matches the published canvas. Style A is confirmed in ADR 0015. No design system artifact exists yet. Round 2 left open questions F-07 to F-09.
 
 ## Decision Log
 
