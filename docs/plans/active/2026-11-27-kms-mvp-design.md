@@ -1,0 +1,31 @@
+# KMS MVP Design
+
+## Task and Acceptance
+
+Design the main MVP screens on the Claude Design canvas. First, choose the overall style through rounds of workspace home versions with the user. Then build the design system and the remaining screens from the [screen map](../../design/screens.md) in the chosen style. Acceptance follows the [design workflow](../../design/design-workflow.md), ending with the dialogue review once a prototype exists.
+
+## Progress
+
+- [x] Make the project Claude-compatible: [CLAUDE.md](../../../CLAUDE.md), skill wrappers, and the `$impeccable` junction.
+- [x] Define Notion-style record databases ([ADR 0004](../../decisions/0004-notion-style-record-databases.md)).
+- [x] Round 1 of the style exploration: three directions on the [canvas](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-round-1).
+- [x] Record the user's feedback on round 1 and the product decisions it raised ([ADR 0005](../../decisions/0005-core-and-modules.md) to [ADR 0009](../../decisions/0009-personal-workspace-home.md)).
+- [x] Triage the architecture draft stories ([ADR 0011](../../decisions/0011-triage-architecture-draft-stories.md)).
+- [x] Put the canvas source and the harness map in the repository ([ADR 0012](../../decisions/0012-canvas-source-in-repository.md), [ADR 0014](../../decisions/0014-harness-map-and-checks.md)).
+- [ ] Round 2 in style A with the recorded decisions, on a new canvas page.
+- [ ] The user confirms the style.
+- [ ] Create the design system artifact, install it on the canvas, and rebuild the home with its components.
+- [ ] Build screens 2 to 13 with their states.
+- [ ] Build the interactive search prototype, run the independent review, and run dialogue acceptance. Close the [open findings](../open-findings.md).
+
+## Current State
+
+Branch `main`. Latest verified commit `50801b7`. Documentation checks pass. The canvas source in `design/canvas/project/` matches the published canvas.
+
+## Decision Log
+
+Decisions are recorded as ADRs in the [decision index](../../decisions/README.md). This plan relies on ADR 0002 to ADR 0014.
+
+## Next Step
+
+Build round 2 in style A on a new canvas page, as described in [ADR 0013](../../decisions/0013-style-direction-a.md). Apply the workspace home with widgets, the core sidebar with Sessions among databases, the settings entry points, and the glossary terms. Remove the search scope chips. Then record the round in the [style exploration](../../design/iterations/2026-11-28-claude-design-style-exploration.md).

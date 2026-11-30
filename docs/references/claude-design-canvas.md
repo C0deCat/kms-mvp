@@ -1,0 +1,24 @@
+# Claude Design Canvas
+
+How the [KMS MVP canvas](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri) is stored and published. The authoritative format guide is the Design artifact type's own reference (`artifact-type/reference/format.md` in the published artifact). Read it before changing an artboard. This page records the project-specific rules.
+
+## Source Layout
+
+The source lives in `design/canvas/project/`, as decided in [ADR 0012](../decisions/0012-canvas-source-in-repository.md).
+
+- `canvas.json` is the canvas index. `pages` lists canvas pages. `boards` maps each artboard file to its position, size, title, page, and `expand` mode. `order` lists the boards, and `notes` holds titles and annotations. `designSystems` lists installed design systems.
+- Each `*.dc.html` file is one artboard. It contains an `<x-dc>` root, a `<helmet>` with fonts and styles, `<sc-for>` and `<sc-if>` for repetition and conditions, `{{hole}}` lookups for data, and a script with `class Component extends DCLogic` whose `renderVals()` supplies the values. Sample data goes in `data-props` with `$preview`.
+- Full-page artboards are 1440 wide and use `"expand": "fill"`. The layout is fluid: the sidebar wraps, and the content uses `flex: 999 1 560px`.
+
+## Working Rules
+
+- Each iteration gets a new canvas page. Earlier pages stay for comparison.
+- Read `canvas.json` before changing the layout, and keep existing boards and notes.
+- Publish with `design/canvas` as the root so the served paths stay `project/...`. Write one artboard file and publish it before writing the next.
+- Do not verify the render unless the user asks. The user reviews the visuals.
+- If the published canvas has a newer version, read the `project/` files back into the repository first, then merge and publish.
+- Interface copy follows the [glossary](../design/glossary.md). Archived pages are listed there and are not checked.
+
+## Links
+
+Link canvas items with the canvas URL plus a fragment: `#page-<id>` for a page, `#artboard-<file name without .dc.html>` for an artboard, and `#play-<file name without .dc.html>` for a prototype flow.

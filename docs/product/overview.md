@@ -24,8 +24,8 @@ The release hypothesis is that a GM with an existing campaign can import enough 
 ## First Release
 
 - The release runs online in a browser, supports Russian and English, and adapts note reading to phones. Files are stored on the KMS server.
-- The TTRPG module provides the campaign workspace template and the first game-system pack, which covers the 2024 D&D rules. The template creates editable databases for characters or NPCs, locations, factions, and sessions, a Rules folder and page section, and the default home layout. The module also adds simple dice rolls. A basic canvas supports text, notes, images, shapes, arrows, and page links or previews.
-- Pages support headings, text, lists, links, and attachments. Record databases follow the Notion pattern and are described under [Record Databases](#record-databases). The GM controls access to pages, files, and individual blocks. Players can edit authorized materials and control access to their personal notes.
+- The TTRPG module provides the campaign workspace template and the first game-system pack, which covers the 2024 D&D rules. The template creates editable databases for characters or NPCs, locations, factions, and sessions, a Rules folder and page section, and the default home layout. The module also adds dice rolls with a roll log and weighted random tables. A basic canvas supports text, notes, images, shapes, arrows, and page links or previews.
+- Pages support headings, text, lists, links, and attachments. Record databases follow the Notion pattern and are described under [Record Databases](#record-databases). The GM controls access to pages, files, and individual blocks. Players can edit authorized materials and control access to their personal notes. Restricted material stays hidden in search, tables, canvases, exports, AI output, and direct links. The GM can rename the workspace, revoke access, and export the workspace with its relations.
 - Accessible KMS materials support exact, semantic, and cross-language search, including OCR text from scanned PDFs. Results show the excerpt, source, and a way to open the original passage. The 5etools integration provides title lookup and a link to the entry. Comments on [PDF fragments](#pdf-fragments) and references to them appear with the matching results. A campaign-specific house rule can rank ahead of the original, which remains available to users with access.
 - An [audio recording](#audio-recordings-transcripts-and-summaries) is transcribed by the local helper on the user's computer or on the server. An external AI API generates a summary as a draft. The GM reviews the transcript, saves the summary as a page, and updates campaign knowledge manually.
 
@@ -75,9 +75,9 @@ Search results for a PDF passage show its visible comments and the pages that re
 
 One settings window covers three levels. The avatar menu opens it at the account section, and the Settings item at the bottom of the sidebar opens it at the workspace section.
 
-- **Account.** Profile, Google sign-in, and sign-out.
+- **Account.** Profile, Google sign-in, the user's own AI API key, and sign-out.
 - **KMS.** Interface language, theme, the local recognition helper on this computer, and other interface preferences.
-- **Workspace.** Name and description, members and invitations, default permissions, and enabled modules. Modules add their own sections. The TTRPG module adds the game-system pack, rules sources and versions, and connections to external reference services such as 5etools. KMS looks up their entries by title and links to the service. It does not import or store their content.
+- **Workspace.** Name and description, members, invitations and access revocation, default permissions, export, and enabled modules. Modules add their own sections. The TTRPG module adds the game-system pack, rules sources and versions, and connections to external reference services such as 5etools. KMS looks up their entries by title and links to the service. It does not import or store their content.
 
 The interface does not use the word “campaign” outside the TTRPG module's templates and content.
 

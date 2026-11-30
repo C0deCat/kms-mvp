@@ -1,0 +1,43 @@
+# Decision Records
+
+Architecture decision records (ADRs) explain why the project works the way it does. The process is defined in [ADR 0001](0001-record-decisions-as-adrs.md). Requirement documents describe the current state and link here for the reasons.
+
+## Index
+
+| ADR | Decision | Status |
+| --- | --- | --- |
+| [0001](0001-record-decisions-as-adrs.md) | Record decisions as numbered ADRs | Accepted |
+| [0002](0002-claude-design-canvas-workspace.md) | Use the Claude Design canvas as the primary design workspace | Accepted |
+| [0003](0003-single-source-skills.md) | Keep project skills in one source with Claude wrappers | Accepted |
+| [0004](0004-notion-style-record-databases.md) | Model record databases on Notion with table views only | Accepted |
+| [0005](0005-core-and-modules.md) | Build KMS as a general-purpose core with modules | Accepted |
+| [0006](0006-recordings-transcripts-summaries.md) | Recordings own transcripts, and summaries are pages | Accepted |
+| [0007](0007-pdf-fragments-and-house-rules.md) | Comment on and reference PDF fragments, and mark house rules with Replaces | Accepted |
+| [0008](0008-settings-window.md) | Use one settings window with account, KMS, and workspace levels | Accepted |
+| [0009](0009-personal-workspace-home.md) | Give each member a personal workspace home with a default | Accepted |
+| [0010](0010-external-reference-lookup.md) | Look up external references instead of importing them | Accepted |
+| [0011](0011-triage-architecture-draft-stories.md) | Triage the additional stories from the architecture draft | Accepted |
+| [0012](0012-canvas-source-in-repository.md) | Keep the canvas source in the repository | Accepted |
+| [0013](0013-style-direction-a.md) | Build round 2 on style direction A | Accepted |
+| [0014](0014-harness-map-and-checks.md) | Describe the harness in a checked map | Accepted |
+
+## Writing an ADR
+
+Copy this structure into `NNNN-<topic>.md` with the next free number. The validator checks the numbering, the title, the fields, the sections, and this index.
+
+```markdown
+# NNNN. Decision Title
+
+- **Status:** Proposed
+- **Date:** YYYY-MM-DD
+
+## Context
+
+## Decision
+
+## Alternatives
+
+## Consequences
+```
+
+The status is Proposed, Accepted, Deprecated, or `Superseded by [ADR NNNN](NNNN-topic.md)`. The Alternatives section is optional. The status in the index must match the file.

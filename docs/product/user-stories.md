@@ -1,6 +1,6 @@
 # User Stories
 
-The release groups retain the IDs and horizons from the product brief. The [screen map](../design/screens.md) maps first-release stories to design surfaces. Stories US-55 to US-58 were added during design. IDs US-46 to US-54 are reserved for the additional MVP stories from the architecture draft, which are under review.
+The release groups retain the IDs and horizons from the product brief. The [screen map](../design/screens.md) maps first-release stories to design surfaces. US-46 to US-54 come from the architecture draft (practical work 2). [ADR 0011](../decisions/0011-triage-architecture-draft-stories.md) records which were accepted, deferred, or rejected. US-50 and US-51 were rejected and their IDs stay unused. US-55 to US-58 were added during design.
 
 ## First Release
 
@@ -56,6 +56,8 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 
 **Exact search.** As a GM during play, I want to search by names, titles, and words so I can quickly find a known entity or rule.
 
+**Scope.** Every participant can search the materials they can access. Results can be filtered by material type and tags on the results screen.
+
 ### US-12
 
 **Semantic search.** As a GM, I want to describe a situation without knowing the exact term so I can find potentially relevant passages.
@@ -84,6 +86,8 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 
 **Private and group canvases.** As a GM, I want private and group-accessible canvases so I can share selected materials while keeping my GM screen private.
 
+**Scope.** Access to a canvas and access to the materials on it are checked separately. A participant sees a placeholder instead of the preview of a card they cannot open.
+
 ### US-19
 
 **Invitations and material permissions.** As a GM, I want to invite participants and restrict access to pages and files so each person sees the materials they are allowed to access.
@@ -95,6 +99,8 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 ### US-21
 
 **Simple dice rolls.** As a participant, I want to make simple dice rolls so I can resolve game situations within KMS.
+
+**Scope.** Expressions take the form NdM with an optional integer modifier. A roll log records the author, time, expression, and result. An invalid expression is rejected with an explanation.
 
 ### US-22
 
@@ -135,6 +141,34 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 **House rule precedence.** As a GM, I want to link a house rule to the passage it replaces and see it first with a link to the original so I can apply local agreements and verify the source.
 
 **Scope.** A house rule is a page that references the original [PDF fragment](overview.md#pdf-fragments) or entry with the Replaces role from the TTRPG module.
+
+### US-46
+
+**Workspace management.** As a GM, I want to change the workspace name and description and revoke members' access so I can manage the current group.
+
+**Scope.** After access is revoked, the former member can no longer open the workspace's materials.
+
+### US-48
+
+**Weighted random tables.** As a GM, I want weighted random tables whose rows link to cards so I can draw prepared options during play.
+
+**Scope.** The TTRPG module provides a database template with a Weight property and a Roll action. A draw opens the linked card. An empty table produces no draw and explains why.
+
+### US-49
+
+**Visibility everywhere.** As a GM, I want restricted materials to stay hidden in search, tables, canvases, exports, AI output, and direct links so secrets never leak through a side route.
+
+### US-52
+
+**Workspace export.** As a GM, I want to export pages, records, and relations in a portable format so I can keep a copy or move the workspace.
+
+**Scope.** The export keeps record IDs and relations. A filtered export for the group is deferred.
+
+### US-53
+
+**Own AI API key.** As a KMS user, I want to connect my own AI API key so I can pay for processing with a supported provider of my choice.
+
+**Scope.** The key is an account setting. When no AI access is available, recognition, summaries, and semantic search explain why and how to enable it, and exact search keeps working.
 
 ### US-56
 
@@ -239,6 +273,18 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 **Internal assistant.** As a KMS user, I want to delegate navigation and routine actions on accessible materials to an internal assistant so I can spend less time maintaining the knowledge base.
 
 **Horizon.** After MVP, actions to be defined.
+
+### US-47
+
+**Relation graph.** As a participant with edit rights, I want to see records as a graph of named relations and move between nodes I can access so I can trace connections in the workspace.
+
+**Horizon.** After MVP. Named relations are covered in the first release by relation properties.
+
+### US-54
+
+**AI through a subscription.** As a KMS user, I want to use AI features through a KMS subscription so I can use them without configuring my own key.
+
+**Horizon.** After a payment provider is chosen.
 
 ### US-55
 

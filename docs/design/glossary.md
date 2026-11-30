@@ -1,0 +1,39 @@
+# Interface Glossary
+
+Terms for the Russian and English interface. The core interface uses core terms only, as decided in [ADR 0005](../decisions/0005-core-and-modules.md). Module content, such as campaign pages and session records, may use domain words like “кампания” or “рекап” in titles and text.
+
+The validator searches the artboards on current canvas pages for the phrases in the Avoid column and reports each match. Write each phrase in backticks.
+
+| Term | Russian | English | Avoid in the core interface |
+| --- | --- | --- | --- |
+| Workspace | Пространство | Workspace | `Настройки кампании`, `Поиск в кампании`, `Все кампании`, `Новая кампания` |
+| Home | Главная | Home | `Обзор кампании` |
+| Page | Страница | Page | |
+| Database | База | Database | |
+| Board | Доска | Board | |
+| File library | Файлы | Files | `Материалы` |
+| Settings | Настройки | Settings | |
+| Account | Аккаунт | Account | |
+| Member | Участник | Member | |
+| Module | Модуль | Module | |
+| Template | Шаблон | Template | |
+| View | Представление | View | |
+| Linked view | Связанное представление | Linked view | |
+| Property | Свойство | Property | |
+| Relation | Связь | Relation | |
+| Rollup | Сводка | Rollup | |
+| Side peek | Боковой просмотр | Side peek | |
+| Widget | Виджет | Widget | |
+| Audio recording | Аудиозапись | Audio recording | |
+| Transcript | Транскрипт | Transcript | |
+| Summarize (action) | Краткое содержание | Summarize | `Создать рекап`, `Сделать рекап` |
+| Fragment comment | Комментарий к фрагменту | Fragment comment | |
+| Fragment reference | Ссылка на фрагмент | Fragment reference | |
+| Replaces (reference role, TTRPG module) | Заменяет | Replaces | |
+| Session (TTRPG database) | Сессия | Session | |
+
+## Archived Canvas Pages
+
+Artboards on these pages keep their original copy and are not checked.
+
+- `round-1`

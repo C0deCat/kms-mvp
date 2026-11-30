@@ -2,11 +2,22 @@
 
 Use [AGENTS.md](../../AGENTS.md) as the entry point. Product requirements, traceable user stories, acceptance scenarios, and design decisions live in the repository. Find the current requirements and agree on observable acceptance criteria before making changes.
 
-## Documentation Checks
+## Harness Checks
 
-Run `python scripts/check-docs.py` from the repository root to check the staged snapshot. Git runs the same command through the local `pre-commit` hook. Enable hooks once per clone with `git config --local core.hooksPath .githooks`. The hook requires Python 3.9 or newer on the command path as `python` or `python3`.
+The [harness map](../harness.md) describes every part of the repository and the rule that keeps it correct. Run `python scripts/check-docs.py` from the repository root to check the staged snapshot. Git runs the same command through the local `pre-commit` hook. Enable hooks once per clone with `git config --local core.hooksPath .githooks`. The hook requires Python 3.9 or newer on the command path as `python` or `python3`.
 
-The validator checks staged whitespace, UTF-8 Markdown, local links and anchors, unique story IDs, and coverage of the first-release stories in the screen map. It reports the file and line for each issue where available. The screen map links each story to its catalog entry. English is the project documentation language and is reviewed as part of acceptance. The validator allows source titles and quotations in the original language. The validator also requires every skill in `.agents/skills/` to have a Claude wrapper in `.claude/skills/` with the same `name` and `description`. External URLs and canvas behavior are reviewed separately.
+The validator checks:
+
+- staged whitespace, UTF-8 Markdown, and local links and anchors;
+- that the harness map covers every tracked file and that every document under `docs/` is reachable from `AGENTS.md`, which stays within 40 lines;
+- unique story IDs, the mapping of first-release stories to screens, and a Design Status row with allowed values for every screen;
+- ADR numbering, titles, fields, sections, and the ADR index;
+- active plan sections and that the named commit exists in the branch history;
+- finding IDs and statuses, and a scenario and verdict in every iteration record;
+- the canvas index, its board files, and the glossary's forbidden phrases on current canvas pages;
+- a Claude wrapper with the same `name` and `description` for every skill in `.agents/skills/`.
+
+It reports the file and line where available and says how to fix each issue. English is the project documentation language and is reviewed as part of acceptance. Source titles and quotations may stay in the original language. External URLs, the published canvas, and whether documents still match decisions are checked by [`$doc-gardening`](../../.agents/skills/doc-gardening/SKILL.md).
 
 Fix any blocking error and rerun the validation. The hook reads the Git index, performs no writes or network requests, and never creates a commit. The project currently uses the local hook. Reuse the same validator if CI is introduced.
 
@@ -29,10 +40,10 @@ The junction needs no administrator rights, and both runtimes share one copy and
 - Use a short English subject that describes the outcome. Record the commit hash and the checks run when reporting completion.
 - If checks fail, fix the cause and rerun them. Leave incomplete or unverifiable work uncommitted and record the blocker. Honor the user's instructions about publishing and Git history. The automatic policy covers local commits.
 
-## Independent Review and Handoffs
+## Independent Review and Plans
 
 For design changes to an end-to-end flow, permissions, or navigation, have a separate reviewer inspect the prototype and the affected scenarios against the agreed acceptance criteria. Record the evidence, resolve the findings, then run the [final design acceptance review](../design/design-workflow.md). The reviewer may use the prototype and the previous version. Record any material evidence gap when the required review cannot be completed.
 
-Create an English handoff in `docs/development/handoffs/YYYY-MM-DD-<topic>.md` for work that spans sessions. Record the task, acceptance criteria, decisions, current branch and latest verified commit, checks and evidence, blockers, and the next concrete step. Update the same file as the work advances.
+Keep an English execution plan in `docs/plans/active/YYYY-MM-DD-<topic>.md` for work that spans sessions, and list it in the [plans index](../plans/README.md). Record the task and acceptance criteria, progress, the current branch and latest verified commit, the decision log with links to ADRs, blockers, and the next concrete step. Update the same file as the work advances, and move it to `docs/plans/completed/` when it is done. Record decisions as ADRs in the [decision records](../decisions/README.md).
 
 Further reading: [OpenAI on harness engineering](https://openai.com/ru-RU/index/harness-engineering/) and [Anthropic on harness design](https://www.anthropic.com/research/harness-design-long-running-apps).

@@ -1,0 +1,15 @@
+# Plans
+
+Execution plans for work that spans sessions, in the spirit of versioned plans that agents can resume without chat context.
+
+- `active/` holds plans in progress. Each one has the sections Task and Acceptance, Progress, Current State, Decision Log, and Next Step. Current State names the branch and the latest verified commit, which the validator checks against Git history.
+- `completed/` holds finished plans. Move a plan there with `git mv` when its last step is done.
+- [Open findings](open-findings.md) collects findings and gaps from all iteration records.
+
+## Active
+
+- [KMS MVP design](active/2026-11-27-kms-mvp-design.md)
+
+## Completed
+
+None yet.

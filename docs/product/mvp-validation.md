@@ -15,6 +15,9 @@ Run these scenarios against a working release. The [design acceptance workflow](
 | 9 | Phone reading | Open and read an accessible note using the phone layout. |
 | 10 | Repeat use | After a real session, return to the saved materials and use them to prepare another session. |
 | 11 | House rules | Link a replacement page to a published entry or passage with a Replaces reference. Find the local version first in that campaign and open the original when authorized. Check that another campaign does not automatically use the replacement. |
+| 12 | Random tables | Draw from a weighted table and open the linked card. An empty table produces no draw and an explanation. |
+| 13 | Access revocation and export | Revoke a member, then verify they cannot open the workspace's materials by link or search. Export the workspace and check that record IDs and relations survive. |
+| 14 | AI access | Connect an AI API key and run a summary. Without AI access, recognition and summaries explain how to enable it, and exact search still works. |
 
 ## Measures
 

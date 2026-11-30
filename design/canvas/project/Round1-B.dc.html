@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>B · Справочник — рабочее пространство кампании</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#C2400C}a:hover{color:#8F2E07}
+::selection{background:#FFD9C7;color:#111418}
+button,input{font:inherit}
+:focus-visible{outline:2px solid #00A6ED;outline-offset:2px}
+input::placeholder{color:#5B616B}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.b-tab:hover{color:#FFFFFF;background:#22262C}
+.b-tree:hover{background:#E8E8E4}
+.b-seg:hover{background:#F4F4F2}
+.b-tr:hover td{background:#FAFAF8}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #FFFFFF; color: #111418; font-family: 'Onest', system-ui, sans-serif; font-size: 15px; line-height: 1.45; font-variant-numeric: tabular-nums">
+
+<header style="background: #111418; color: #F5F5F4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 0 24px; min-height: 60px">
+  <span style="font-weight: 700; font-size: 18px; letter-spacing: 0.04em">KMS</span>
+  <nav aria-label="Разделы кампании" style="flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 2px">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+      <a href="#" class="b-tab" aria-current="{{t.current}}" style="display: inline-flex; align-items: center; min-height: 60px; box-sizing: border-box; padding: 0 14px; color: {{t.fg}}; text-decoration: none; font-size: 14.5px; font-weight: 500; border-bottom: 3px solid {{t.line}}; border-top: 3px solid transparent">{{t.label}}</a>
+    </sc-for>
+  </nav>
+  <div style="display: flex; align-items: center; gap: 10px">
+    <button aria-label="Настройки кампании" style="width: 40px; height: 40px; border: 0; border-radius: 6px; background: transparent; color: #F5F5F4; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9 M17 7h3 M15 5v4 M4 17h3 M11 17h9 M9 15v4"></path></svg></button>
+    <span aria-label="Вика, мастер" role="img" style="width: 30px; height: 30px; border-radius: 50%; background: #F6511D; color: #111418; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">В</span>
+  </div>
+</header>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap">
+<aside aria-label="Оглавление кампании" style="flex: 1 1 228px; box-sizing: border-box; background: #F4F4F2; border-right: 1px solid #E2E2DE; padding: 24px 12px; display: flex; flex-direction: column; gap: 20px">
+  <sc-for list="{{toc}}" as="g" hint-placeholder-count="3">
+    <div style="display: flex; flex-direction: column; gap: 1px">
+      <span style="padding: 0 10px 6px; font-size: 12.5px; font-weight: 600; color: #5B616B">{{g.label}}</span>
+      <sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+        <a href="#" class="b-tree" style="display: flex; align-items: center; gap: 8px; min-height: 34px; box-sizing: border-box; padding: 4px 10px 4px {{it.indent}}; border-radius: 5px; color: #111418; text-decoration: none; font-size: 14px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B616B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{it.icon}}"></path></svg>
+          <span style="flex: 1; min-width: 0">{{it.label}}</span>
+          <span style="font-size: 12.5px; color: #5B616B">{{it.meta}}</span>
+        </a>
+      </sc-for>
+    </div>
+  </sc-for>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(20px, 3.5vw, 48px) 56px">
+<div style="max-width: 1140px; display: flex; flex-direction: column; gap: 32px">
+
+  <section aria-labelledby="b-h1" style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 28px; border-bottom: 2px solid #111418">
+    <h1 id="b-h1" style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 400; letter-spacing: -0.02em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px">
+      Поиск в
+      <button aria-haspopup="listbox" aria-label="Кампания «Пепел Вейрмута». Сменить кампанию" style="font: inherit; font-weight: 700; color: #111418; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px">Пепел Вейрмута<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2400C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+    </h1>
+    <form role="search" onSubmit="{{noop}}" style="display: flex; flex-wrap: wrap; gap: 8px">
+      <label for="b-q" class="vh">Поиск по материалам кампании</label>
+      <div style="flex: 1 1 420px; position: relative; display: flex; align-items: center">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111418" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 14px"><path d="M5 11a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M15.5 15.5L20 20"></path></svg>
+        <input id="b-q" type="search" placeholder="Поиск по материалам" style="width: 100%; height: 50px; box-sizing: border-box; padding: 0 84px 0 44px; border: 1.5px solid #111418; border-radius: 6px; background: #FFFFFF; color: #111418; font-size: 17px">
+        <kbd style="position: absolute; right: 12px; font-family: inherit; font-size: 12.5px; color: #5B616B; border: 1px solid #D4D4CF; border-radius: 4px; padding: 1px 7px">Ctrl K</kbd>
+      </div>
+      <button type="submit" style="height: 50px; padding: 0 26px; border: 0; border-radius: 6px; background: #C2400C; color: #FFFFFF; font-weight: 600; font-size: 16px; cursor: pointer">Найти</button>
+    </form>
+    <div role="group" aria-label="Искать в" style="display: flex; flex-wrap: wrap; gap: 0; font-size: 14px">
+      <sc-for list="{{scopes}}" as="s" hint-placeholder-count="5">
+        <button type="button" class="b-seg" aria-pressed="{{s.pressed}}" style="min-height: 34px; padding: 0 14px; border: 0; border-bottom: 2px solid {{s.line}}; background: transparent; color: #111418; font-weight: {{s.weight}}; cursor: pointer">{{s.label}}</button>
+      </sc-for>
+    </div>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 32px 40px">
+    <section aria-labelledby="b-recent" style="flex: 3 1 460px; min-width: 0">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px">
+        <h2 id="b-recent" style="margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em">Недавние статьи</h2>
+        <a href="#" style="font-size: 14px">Все изменения</a>
+      </div>
+      <div style="column-count: 2; column-width: 240px; column-gap: 32px; column-rule: 1px solid #E2E2DE">
+        <sc-for list="{{entries}}" as="e" hint-placeholder-count="5">
+          <article style="break-inside: avoid; margin: 0 0 16px; font-size: 14.5px; line-height: 1.5">
+            <p style="margin: 0"><a href="#" style="color: #111418; font-weight: 700; font-size: 16px; text-decoration: none">{{e.head}}</a> <span style="color: #C2400C; font-variant-caps: all-small-caps; letter-spacing: 0.04em; font-weight: 600">{{e.abbr}}</span> <span style="color: #2E333A">{{e.gloss}}</span></p>
+            <p style="margin: 3px 0 0; font-size: 13.5px; color: #5B616B">{{e.refLabel}} <a href="#">{{e.ref}}</a> · {{e.meta}}</p>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-labelledby="b-session" style="flex: 2 1 300px; min-width: 0; align-self: flex-start; display: flex; flex-direction: column; gap: 10px">
+      <h2 id="b-session" style="margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em">Сессия 14 · Затопленный архив</h2>
+      <p style="margin: 0; font-size: 14px; color: #5B616B">Сегодня, 19:00 · 4 сцены · 6 NPC</p>
+      <ol style="margin: 4px 0 0; padding: 0; list-style: none; border-top: 1px solid #111418">
+        <sc-for list="{{scenes}}" as="sc" hint-placeholder-count="4">
+          <li style="display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 9px 0; border-bottom: 1px solid #E2E2DE; font-size: 14.5px">
+            <span style="font-weight: 700; color: #C2400C">{{sc.n}}</span>
+            <span><span style="font-weight: 500">{{sc.title}}</span> <span style="color: #5B616B">{{sc.note}}</span></span>
+          </li>
+        </sc-for>
+      </ol>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px">
+        <a href="#" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1.5px solid #111418; border-radius: 6px; color: #111418; text-decoration: none; font-weight: 600; font-size: 14px">Открыть план</a>
+        <a href="#" style="display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border: 1.5px solid #111418; border-radius: 6px; color: #111418; text-decoration: none; font-weight: 600; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 11h12v10H6z M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"></path></svg>Ширма мастера</a>
+      </div>
+    </section>
+  </div>
+
+  <section aria-labelledby="b-npc" style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px">
+      <h2 id="b-npc" style="margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em">NPC сессии 14</h2>
+      <span style="font-size: 13.5px; color: #5B616B">из базы <a href="#">NPC</a></span>
+      <div style="flex: 1"></div>
+      <button type="button" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid #111418; border-radius: 4px; background: #FFFFFF; color: #111418; font-size: 13.5px; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16 M7 12h10 M10 18h4"></path></svg>Сессия: Сессия 14</button>
+      <button type="button" style="min-height: 32px; padding: 0 10px; border: 1px solid #D4D4CF; border-radius: 4px; background: #FFFFFF; color: #111418; font-size: 13.5px; cursor: pointer">Сортировка: изменено</button>
+      <div style="display: inline-flex">
+        <button type="button" style="min-height: 32px; padding: 0 12px; border: 0; border-radius: 4px 0 0 4px; background: #111418; color: #FFFFFF; font-size: 13.5px; font-weight: 600; cursor: pointer">Новая</button>
+        <button type="button" aria-label="Создать из шаблона" style="min-height: 32px; width: 28px; border: 0; border-left: 1px solid #3A3F46; border-radius: 0 4px 4px 0; background: #111418; color: #FFFFFF; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+      </div>
+    </div>
+    <div style="overflow-x: auto; border-top: 2px solid #111418">
+      <table style="width: 100%; min-width: 820px; border-collapse: collapse; font-size: 14px">
+        <thead>
+          <tr style="text-align: left; color: #5B616B; font-size: 13px">
+            <sc-for list="{{cols}}" as="c" hint-placeholder-count="6">
+              <th scope="col" style="font-weight: 600; padding: 9px 12px 9px 0; border-bottom: 1px solid #D4D4CF; white-space: nowrap"><span style="display: inline-flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>{{c.label}}</span></th>
+            </sc-for>
+          </tr>
+        </thead>
+        <tbody>
+          <sc-for list="{{rows}}" as="row" hint-placeholder-count="4">
+            <tr class="b-tr">
+              <td style="padding: 9px 12px 9px 0; border-bottom: 1px solid #E2E2DE"><a href="#" style="color: #111418; font-weight: 700; text-decoration: none">{{row.name}}</a></td>
+              <td style="padding: 9px 12px 9px 0; border-bottom: 1px solid #E2E2DE">
+                <sc-if value="{{row.faction}}" hint-placeholder-val="{{ true }}"><a href="#" style="text-decoration: none">→ {{row.faction}}</a></sc-if>
+                <sc-if value="{{row.noFaction}}" hint-placeholder-val="{{ false }}"><span style="color: #5B616B">—</span></sc-if>
+              </td>
+              <td style="padding: 9px 12px 9px 0; border-bottom: 1px solid #E2E2DE"><a href="#" style="text-decoration: none">→ {{row.location}}</a></td>
+              <td style="padding: 9px 12px 9px 0; border-bottom: 1px solid #E2E2DE"><span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 500"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{row.dot}}"></span>{{row.rel}}</span></td>
+              <td style="padding: 9px 12px 9px 0; border-bottom: 1px solid #E2E2DE">
+                <sc-if value="{{row.person}}" hint-placeholder-val="{{ true }}"><span>{{row.person}}</span></sc-if>
+                <sc-if value="{{row.noPerson}}" hint-placeholder-val="{{ false }}"><span style="color: #5B616B">—</span></sc-if>
+              </td>
+              <td style="padding: 9px 0; border-bottom: 1px solid #E2E2DE; color: #5B616B; white-space: nowrap">{{row.edited}}</td>
+            </tr>
+          </sc-for>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td style="padding: 8px 0"><button type="button" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0; border: 0; background: transparent; color: #5B616B; cursor: pointer; font-size: 13.5px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"></path></svg>Новая запись</button></td>
+            <td colspan="5" style="padding: 8px 0; text-align: right; color: #5B616B; font-size: 13px">Количество <strong style="color: #111418">4</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const I = {
+      page: 'M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z M14 3v5h5 M8.5 13h7 M8.5 17h4.5',
+      table: 'M4 5h16v14H4z M4 10h16 M10 10v9',
+      chev: 'M9 6l6 6-6 6',
+      chevD: 'M6 9l6 6 6-6'
+    };
+    const tab = (label, on) => ({ label, current: on ? 'page' : 'false', fg: on ? '#FFFFFF' : '#C9CCD1', line: on ? '#F6511D' : 'transparent' });
+    const t = (label, icon, indent, meta) => ({ label, icon, indent: indent || '10px', meta: meta || '' });
+    const scope = (label, on) => ({ label, pressed: on ? 'true' : 'false', line: on ? '#C2400C' : 'transparent', weight: on ? '600' : '400' });
+    return {
+      noop: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+      tabs: [tab('Обзор', true), tab('Страницы'), tab('Базы'), tab('Доски'), tab('Файлы'), tab('Сессии')],
+      toc: [
+        { label: 'Страницы', items: [t('Мир Вейрмута', I.chevD), t('Нижний город', I.page, '34px'), t('Гильдии и ордена', I.page, '34px'), t('Персонажи игроков', I.chev), t('Хроника кампании', I.chev)] },
+        { label: 'Базы', items: [t('NPC', I.table, '', '48'), t('Локации', I.table, '', '31'), t('Фракции', I.table, '', '12'), t('Квесты', I.table, '', '9')] }
+      ],
+      scopes: [scope('Всё', true), scope('Правила'), scope('Страницы'), scope('Записи баз'), scope('Файлы')],
+      entries: [
+        { head: 'Илмар Ворс', abbr: 'нпс', gloss: 'Глава портовой конторы Гильдии соли. Торгуется жёстко, но держит слово.', refLabel: 'см.', ref: 'Гильдия соли', meta: 'изменено вчера' },
+        { head: 'Захват (Grappled)', abbr: 'прав.', gloss: 'Состояние: скорость 0, помеха на атаки по всем, кроме захватившего.', refLabel: 'источник', ref: 'PHB 2024, с. 361', meta: 'открыто в 12:40' },
+        { head: 'Отдых в пути', abbr: 'дом. прав.', gloss: 'Короткий отдых в дороге возможен только при страже у костра.', refLabel: 'заменяет', ref: 'Короткий отдых, PHB 2024', meta: 'изменено 25 нояб.' },
+        { head: 'Соляные ворота', abbr: 'лок.', gloss: 'Южный въезд в нижний город: таможня, склады и причалы.', refLabel: 'см.', ref: 'Илмар Ворс', meta: 'изменено 3 дня назад' },
+        { head: 'Карта нижнего города', abbr: 'файл', gloss: 'PDF, 12 страниц. Текст распознан.', refLabel: 'связано с', ref: 'Нижний город', meta: 'OCR готов' }
+      ],
+      scenes: [
+        { n: '1', title: 'Причал у Соляных ворот', note: '— встреча с Тессой Вейл' },
+        { n: '2', title: 'Переговоры с Илмаром Ворсом', note: '— цена пропуска' },
+        { n: '3', title: 'Спуск в затопленный архив', note: '' },
+        { n: '4', title: 'Засада Речных клинков', note: '— Мара Кельд' }
+      ],
+      cols: [
+        { label: 'Имя', icon: 'M5 6h14 M12 6v13' },
+        { label: 'Фракция', icon: 'M7 17L17 7 M9 7h8v8' },
+        { label: 'Локация', icon: 'M7 17L17 7 M9 7h8v8' },
+        { label: 'Отношение', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8.5 10.5l3.5 3.5 3.5-3.5' },
+        { label: 'Связан с', icon: 'M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4.5 20.5c1.4-3.6 4.2-5.5 7.5-5.5s6.1 1.9 7.5 5.5' },
+        { label: 'Изменено', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 7.5V12l3 2' }
+      ],
+      rows: [
+        { name: 'Илмар Ворс', faction: 'Гильдия соли', noFaction: false, location: 'Соляные ворота', rel: 'Нейтрален', dot: '#8A9099', person: 'Аня', noPerson: false, edited: 'вчера' },
+        { name: 'Мара Кельд', faction: 'Речные клинки', noFaction: false, location: 'Затопленный архив', rel: 'Враждебна', dot: '#C2400C', person: '', noPerson: true, edited: '3 дня назад' },
+        { name: 'Брат Отис', faction: 'Орден Пепла', noFaction: false, location: 'Часовня на сваях', rel: 'Союзник', dot: '#5E8A00', person: 'Дима', noPerson: false, edited: '21 нояб.' },
+        { name: 'Тесса Вейл', faction: '', noFaction: true, location: 'Причал у Соляных ворот', rel: 'Неизвестно', dot: '#D4D4CF', person: '', noPerson: true, edited: '21 нояб.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

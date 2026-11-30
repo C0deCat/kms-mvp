@@ -1,15 +1,35 @@
 #!/usr/bin/env python3
-"""Validate the documentation that Git is about to commit."""
+"""Validate the context harness that Git is about to commit.
 
+The checks follow docs/harness.md. Every message names the file and line where
+possible and says how to fix the problem.
+"""
+
+import json
 import posixpath
 import re
 import subprocess
 import sys
+from fnmatch import fnmatchcase
 from urllib.parse import unquote, urlsplit
 
 
+ENTRY = "AGENTS.md"
+ENTRY_LIMIT = 40
+CLAUDE = "CLAUDE.md"
+HARNESS = "docs/harness.md"
 CATALOG = "docs/product/user-stories.md"
 SCREEN_MAP = "docs/design/screens.md"
+GLOSSARY = "docs/design/glossary.md"
+ITERATIONS = "docs/design/iterations/"
+DECISIONS = "docs/decisions/"
+DECISION_INDEX = "docs/decisions/README.md"
+PLANS_INDEX = "docs/plans/README.md"
+ACTIVE_PLANS = "docs/plans/active/"
+COMPLETED_PLANS = "docs/plans/completed/"
+FINDINGS = "docs/plans/open-findings.md"
+CANVAS = "design/canvas/project/"
+
 HEADING = re.compile(r"^(#{1,6})\s+(.+?)(?:\s+#+)?\s*$")
 STORY = re.compile(r"^US-\d{2,}$")
 DESTINATION = r"<([^>\n]+)>|((?:\\.|[^\s()<>]|\([^()\n]*\))+)"
@@ -17,11 +37,31 @@ INLINE_LINK = re.compile(r"\[[^\]\n]*\]\(\s*(?:" + DESTINATION + r")")
 REFERENCE = re.compile(r"^\s{0,3}\[[^\]\n]+\]:\s*(?:" + DESTINATION + r")")
 STORY_LINK = re.compile(r"\[(US-\d{2,})\]\(\.\./product/user-stories\.md#(us-\d{2,})\)")
 FENCE = re.compile(r"^\s{0,3}(\x60{3,}|~{3,})(.*)$")
+SEPARATOR = re.compile(r"^\|(\s*:?-+:?\s*\|)+$")
 SKILL = re.compile(r"^\.(agents|claude)/skills/([^/]+)/SKILL\.md$")
+ADR_FILE = re.compile(r"^docs/decisions/(\d{4})-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
+ADR_SUPERSEDED = re.compile(r"^Superseded by \[ADR (\d{4})\]\((\d{4})-[a-z0-9-]+\.md\)$")
+ADR_STATUSES = {"Proposed", "Accepted", "Deprecated"}
+ADR_SECTIONS = {"Context", "Decision", "Alternatives", "Consequences"}
+ADR_REQUIRED = ("Context", "Decision", "Consequences")
+PLAN_SECTIONS = ("Task and Acceptance", "Progress", "Current State", "Decision Log", "Next Step")
+FINDING = re.compile(r"^F-\d{2,}$")
+FINDING_STATUSES = {"Open", "Closed", "Dropped"}
+STATUS_VALUES = {
+    "Style": {"Not started", "Exploring", "Confirmed"},
+    "States": {"Not started", "Partial", "Complete"},
+    "Prototype": {"None", "Partial", "Ready"},
+    "Acceptance": {"Not started", "Verification Needed", "Changes Required", "Accepted"},
+}
+BACKTICKS = re.compile(r"\x60([^\x60]+)\x60")
 
 
 def git(*args):
     return subprocess.run(["git", *args], capture_output=True, check=True).stdout
+
+
+def git_ok(*args):
+    return subprocess.run(["git", *args], capture_output=True).returncode == 0
 
 
 def markdown_lines(document):
@@ -48,6 +88,34 @@ def headings(document):
             yield number, len(level), title
 
 
+def section(document, title):
+    """Yield the lines under a heading until the next heading of the same or higher level."""
+    level = 0
+    for number, line in markdown_lines(document):
+        match = HEADING.match(line)
+        if match:
+            current = len(match.group(1))
+            if level and current <= level:
+                return
+            if not level and match.group(2) == title:
+                level = current
+                continue
+        if level:
+            yield number, line
+
+
+def table_rows(lines):
+    """Yield the body rows of Markdown tables as lists of stripped cells."""
+    lines = list(lines)
+    for index, (number, line) in enumerate(lines):
+        text = line.strip()
+        if not text.startswith("|") or SEPARATOR.match(text):
+            continue
+        if index + 1 < len(lines) and SEPARATOR.match(lines[index + 1][1].strip()):
+            continue
+        yield number, [cell.strip() for cell in text.strip("|").split("|")]
+
+
 def anchors(document):
     seen = set()
     for _, _, title in headings(document):
@@ -61,36 +129,44 @@ def anchors(document):
     return seen
 
 
+def local_links(path, document):
+    """Yield (line, raw target, resolved path or None, fragment, error) for each link."""
+    for number, line in markdown_lines(document):
+        # Ignore inline code examples.
+        line = re.sub(r"(\x60+).*?\1", "", line)
+        for match in [*INLINE_LINK.finditer(line), *REFERENCE.finditer(line)]:
+            raw_target = match.group(1) or match.group(2)
+            try:
+                link = urlsplit(raw_target.replace(r"\(", "(").replace(r"\)", ")"))
+            except ValueError:
+                yield number, raw_target, None, "", f"invalid link {raw_target}"
+                continue
+            if link.scheme == "file" or re.match(r"^[A-Za-z]:[/\\]", raw_target):
+                yield number, raw_target, None, "", f"use a repository-relative link for {raw_target}"
+                continue
+            if link.scheme or link.netloc:
+                continue
+            target = path
+            if link.path:
+                decoded = unquote(link.path)
+                base = "" if decoded.startswith("/") else posixpath.dirname(path)
+                target = posixpath.normpath(posixpath.join(base, decoded.lstrip("/")))
+            yield number, raw_target, target, unquote(link.fragment), ""
+
+
 def local_link_errors(documents, tracked):
     document_anchors = {path: anchors(document) for path, document in documents.items()}
     for path, document in documents.items():
-        for number, line in markdown_lines(document):
-            # Ignore inline code examples.
-            line = re.sub(r"(\x60+).*?\1", "", line)
-            for match in [*INLINE_LINK.finditer(line), *REFERENCE.finditer(line)]:
-                raw_target = match.group(1) or match.group(2)
-                try:
-                    link = urlsplit(raw_target.replace(r"\(", "(").replace(r"\)", ")"))
-                except ValueError:
-                    yield f"{path}:{number}: invalid link {raw_target}"
-                    continue
-                if link.scheme == "file" or re.match(r"^[A-Za-z]:[/\\]", raw_target):
-                    yield f"{path}:{number}: use a repository-relative link for {raw_target}"
-                    continue
-                if link.scheme or link.netloc:
-                    continue
-                target = path
-                if link.path:
-                    decoded = unquote(link.path)
-                    base = "" if decoded.startswith("/") else posixpath.dirname(path)
-                    target = posixpath.normpath(posixpath.join(base, decoded.lstrip("/")))
-                if target not in tracked and not any(
-                    file.startswith(target.rstrip("/") + "/") for file in tracked
-                ):
-                    yield f"{path}:{number}: missing repository target {raw_target}"
-                elif link.fragment and target in document_anchors:
-                    if unquote(link.fragment) not in document_anchors[target]:
-                        yield f"{path}:{number}: missing Markdown heading for {raw_target}"
+        for number, raw_target, target, fragment, error in local_links(path, document):
+            if error:
+                yield f"{path}:{number}: {error}"
+            elif target not in tracked and not any(
+                file.startswith(target.rstrip("/") + "/") for file in tracked
+            ):
+                yield f"{path}:{number}: missing repository target {raw_target}"
+            elif fragment and target in document_anchors:
+                if fragment not in document_anchors[target]:
+                    yield f"{path}:{number}: missing Markdown heading for {raw_target}"
 
 
 def story_errors(documents):
@@ -120,10 +196,8 @@ def story_errors(documents):
             yield f"{CATALOG}: missing stories under {title}"
 
     mapped = set()
-    for number, line in markdown_lines(documents[SCREEN_MAP]):
-        if not re.match(r"^\|\s*\d+\s*\|", line):
-            continue
-        story_cell = line.rstrip().rstrip("|").rsplit("|", 1)[-1]
+    for number, cells in table_rows(section(documents[SCREEN_MAP], "Mockups")):
+        story_cell = cells[-1]
         links = list(STORY_LINK.finditer(story_cell))
         uncovered = STORY_LINK.sub("", story_cell)
         if not links or uncovered.strip(" ,"):
@@ -138,6 +212,39 @@ def story_errors(documents):
 
     for story in sorted(groups["First Release"] - mapped):
         yield f"{SCREEN_MAP}: map first-release story {story} to a screen"
+
+
+def design_status_errors(documents):
+    """Every screen in Mockups needs one Design Status row with allowed values."""
+    if SCREEN_MAP not in documents:
+        return
+    document = documents[SCREEN_MAP]
+    screens = {cells[0]: cells[1] for _, cells in table_rows(section(document, "Mockups"))}
+    header = []
+    for number, line in section(document, "Design Status"):
+        if line.strip().startswith("|"):
+            header = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            break
+    if not header:
+        yield f"{SCREEN_MAP}: add a Design Status table with a row for every screen"
+        return
+    seen = set()
+    for number, cells in table_rows(section(document, "Design Status")):
+        screen = cells[0]
+        if screen in seen:
+            yield f"{SCREEN_MAP}:{number}: duplicate Design Status row for screen {screen}"
+        seen.add(screen)
+        if screen not in screens:
+            yield f"{SCREEN_MAP}:{number}: screen {screen} is not in the Mockups table"
+        elif len(cells) > 1 and cells[1] != screens[screen]:
+            yield f"{SCREEN_MAP}:{number}: name the screen {screens[screen]!r} as in the Mockups table"
+        for column, value in zip(header, cells):
+            allowed = STATUS_VALUES.get(column)
+            if allowed and value not in allowed:
+                choices = ", ".join(sorted(allowed))
+                yield f"{SCREEN_MAP}:{number}: {column} must be one of: {choices}"
+    for screen in sorted(set(screens) - seen, key=int):
+        yield f"{SCREEN_MAP}: add a Design Status row for screen {screen}"
 
 
 def frontmatter(document):
@@ -178,6 +285,237 @@ def skill_errors(documents):
             yield f"{wrapper}: no matching .agents/skills/{name}/SKILL.md"
 
 
+def harness_errors(documents, tracked):
+    """docs/harness.md must describe every tracked file, and every row must match a file."""
+    if HARNESS not in documents:
+        yield f"{HARNESS}: required harness map is missing"
+        return
+    patterns = []
+    for number, cells in table_rows(section(documents[HARNESS], "Layout")):
+        for pattern in BACKTICKS.findall(cells[0]):
+            patterns.append((number, pattern))
+    if not patterns:
+        yield f"{HARNESS}: add a Layout table with path patterns in backticks"
+        return
+    for number, pattern in patterns:
+        if not any(fnmatchcase(path, pattern) for path in tracked):
+            yield f"{HARNESS}:{number}: no tracked file matches {pattern}; remove the row or add the files"
+    for path in sorted(tracked):
+        if not any(fnmatchcase(path, pattern) for _, pattern in patterns):
+            yield f"{path}: not described in {HARNESS}; add a Layout row that covers it"
+
+
+def entry_errors(documents):
+    """AGENTS.md stays a short map, and every document under docs/ is reachable from it."""
+    if ENTRY not in documents:
+        yield f"{ENTRY}: required entry point is missing"
+        return
+    lines = documents[ENTRY].splitlines()
+    if len(lines) > ENTRY_LIMIT:
+        yield f"{ENTRY}: {len(lines)} lines; keep the entry point within {ENTRY_LIMIT} lines and move details into linked documents"
+    if CLAUDE in documents and documents[CLAUDE].splitlines()[:1] != ["@AGENTS.md"]:
+        yield f"{CLAUDE}:1: start with @AGENTS.md so Claude Code loads the shared instructions"
+
+    reached = {ENTRY}
+    queue = [ENTRY]
+    while queue:
+        path = queue.pop()
+        for _, _, target, _, error in local_links(path, documents[path]):
+            if not error and target in documents and target not in reached:
+                reached.add(target)
+                queue.append(target)
+    for path in sorted(documents):
+        if path.startswith("docs/") and path not in reached:
+            yield f"{path}: not reachable from {ENTRY}; link it from an index or a related document"
+
+
+def decision_errors(documents):
+    adrs = {}
+    for path in sorted(documents):
+        if not path.startswith(DECISIONS) or path == DECISION_INDEX:
+            continue
+        match = ADR_FILE.match(path)
+        if not match:
+            yield f"{path}: name ADR files NNNN-lowercase-topic.md"
+            continue
+        number = int(match.group(1))
+        if number in adrs:
+            yield f"{path}: ADR number {number:04d} is already used by {adrs[number]}"
+        adrs[number] = path
+    if not adrs:
+        return
+    expected = list(range(1, max(adrs) + 1))
+    missing = [f"{number:04d}" for number in expected if number not in adrs]
+    if missing:
+        yield f"{DECISIONS}: ADR numbers must run from 0001 without gaps; missing {', '.join(missing)}"
+
+    statuses = {}
+    for number, path in sorted(adrs.items()):
+        document = documents[path]
+        titles = list(headings(document))
+        if not titles or titles[0][1] != 1 or not titles[0][2].startswith(f"{number:04d}. "):
+            yield f"{path}:1: start with the heading '# {number:04d}. Decision Title'"
+        status = re.search(r"^- \*\*Status:\*\* (.+?)\s*$", document, re.M)
+        if not status:
+            yield f"{path}: add a '- **Status:** Accepted' line"
+        else:
+            value = status.group(1)
+            superseded = ADR_SUPERSEDED.match(value)
+            if superseded:
+                successor = int(superseded.group(1))
+                if superseded.group(1) != superseded.group(2) or successor not in adrs:
+                    yield f"{path}: link the superseding ADR as [ADR NNNN](NNNN-topic.md)"
+                elif successor <= number:
+                    yield f"{path}: an ADR can only be superseded by a later one"
+                statuses[path] = "Superseded"
+            elif value in ADR_STATUSES:
+                statuses[path] = value
+            else:
+                yield f"{path}: status must be Proposed, Accepted, Deprecated, or Superseded by [ADR NNNN](NNNN-topic.md)"
+        if not re.search(r"^- \*\*Date:\*\* \d{4}-\d{2}-\d{2}\s*$", document, re.M):
+            yield f"{path}: add a '- **Date:** YYYY-MM-DD' line"
+        sections = {title for _, level, title in titles if level == 2}
+        for required in ADR_REQUIRED:
+            if required not in sections:
+                yield f"{path}: add a '## {required}' section"
+        for extra in sorted(sections - ADR_SECTIONS):
+            yield f"{path}: unexpected section '{extra}'; use Context, Decision, Alternatives, and Consequences"
+
+    if DECISION_INDEX not in documents:
+        yield f"{DECISION_INDEX}: add the ADR index"
+        return
+    listed = {}
+    for line_number, cells in table_rows(section(documents[DECISION_INDEX], "Index")):
+        targets = [
+            target for _, _, target, _, error in local_links(DECISION_INDEX, cells[0]) if not error
+        ]
+        for target in targets:
+            if target in listed:
+                yield f"{DECISION_INDEX}:{line_number}: {target} is listed twice"
+            listed[target] = (line_number, cells[-1])
+    for path in adrs.values():
+        if path not in listed:
+            yield f"{DECISION_INDEX}: add a row for {path}"
+        elif path in statuses and listed[path][1] != statuses[path]:
+            line_number, shown = listed[path]
+            yield f"{DECISION_INDEX}:{line_number}: status {shown!r} must match {statuses[path]!r} in {path}"
+
+
+def plan_errors(documents):
+    has_head = git_ok("rev-parse", "--verify", "--quiet", "HEAD")
+    index = documents.get(PLANS_INDEX, "")
+    for path in sorted(documents):
+        if path.startswith(ACTIVE_PLANS):
+            group = "Active"
+        elif path.startswith(COMPLETED_PLANS):
+            group = "Completed"
+        else:
+            continue
+        listed = {
+            target for _, _, target, _, error in local_links(PLANS_INDEX, "\n".join(
+                line for _, line in section(index, group)
+            )) if not error
+        }
+        if path not in listed:
+            yield f"{PLANS_INDEX}: list {path} under '{group}'"
+        if group != "Active":
+            continue
+        sections = {title for _, level, title in headings(documents[path]) if level == 2}
+        for required in PLAN_SECTIONS:
+            if required not in sections:
+                yield f"{path}: add a '## {required}' section"
+        state = "\n".join(line for _, line in section(documents[path], "Current State"))
+        commit = re.search(r"commit \x60([0-9a-f]{7,40})\x60", state)
+        if not commit:
+            yield f"{path}: name the latest verified commit in Current State as commit `abc1234`"
+        elif has_head:
+            sha = commit.group(1)
+            if not git_ok("cat-file", "-e", f"{sha}^{{commit}}"):
+                yield f"{path}: commit {sha} does not exist"
+            elif not git_ok("merge-base", "--is-ancestor", sha, "HEAD"):
+                yield f"{path}: commit {sha} is not in the current branch history"
+
+
+def finding_errors(documents):
+    if FINDINGS not in documents:
+        yield f"{FINDINGS}: add the open findings list"
+        return
+    seen = set()
+    for number, cells in table_rows(markdown_lines(documents[FINDINGS])):
+        finding = cells[0]
+        if not FINDING.match(finding):
+            yield f"{FINDINGS}:{number}: finding IDs look like F-01"
+        elif finding in seen:
+            yield f"{FINDINGS}:{number}: duplicate finding ID {finding}"
+        seen.add(finding)
+        if len(cells) < 2 or cells[1] not in FINDING_STATUSES:
+            yield f"{FINDINGS}:{number}: status must be Open, Closed, or Dropped"
+
+
+def iteration_errors(documents):
+    for path in sorted(documents):
+        if not path.startswith(ITERATIONS):
+            continue
+        titles = [title for _, _, title in headings(documents[path])]
+        if "Scenario and Baseline" not in titles:
+            yield f"{path}: add a '## Scenario and Baseline' section"
+        has_verdict = any("Verdict" in title for title in titles) or re.search(
+            r"^\*\*Verdict", documents[path], re.M
+        )
+        if not has_verdict:
+            yield f"{path}: record a verdict under a Verdict heading or a **Verdict** line"
+
+
+def canvas_errors(documents, tracked):
+    index = CANVAS + "canvas.json"
+    files = {path for path in tracked if path.startswith(CANVAS)}
+    if not files:
+        return
+    if index not in tracked:
+        yield f"{index}: the canvas index is missing"
+        return
+    try:
+        canvas = json.loads(git("show", f":{index}").decode("utf-8"))
+    except (ValueError, UnicodeDecodeError) as error:
+        yield f"{index}: invalid JSON ({error})"
+        return
+    pages = {page.get("id") for page in canvas.get("pages", [])}
+    boards = canvas.get("boards", {})
+    for name, board in sorted(boards.items()):
+        if CANVAS + name not in tracked:
+            yield f"{index}: board {name} has no file in {CANVAS}"
+        if board.get("page") not in pages:
+            yield f"{index}: board {name} is on unknown page {board.get('page')!r}"
+    for path in sorted(files):
+        name = path[len(CANVAS):]
+        if name.endswith(".dc.html") and name not in boards:
+            yield f"{path}: not on the canvas; add it to boards in canvas.json or delete it"
+    if set(canvas.get("order", [])) != set(boards):
+        yield f"{index}: order must list every board exactly once"
+
+    if GLOSSARY not in documents:
+        return
+    glossary = documents[GLOSSARY]
+    avoid = []
+    for _, cells in table_rows(markdown_lines(glossary)):
+        if len(cells) >= 4:
+            avoid.extend(BACKTICKS.findall(cells[3]))
+    archived = set()
+    for number, line in section(glossary, "Archived Canvas Pages"):
+        for page in BACKTICKS.findall(line):
+            archived.add(page)
+            if page not in pages:
+                yield f"{GLOSSARY}:{number}: archived page {page!r} is not on the canvas"
+    for name, board in sorted(boards.items()):
+        if board.get("page") in archived or CANVAS + name not in tracked:
+            continue
+        text = git("show", f":{CANVAS}{name}").decode("utf-8", errors="replace")
+        for number, line in enumerate(text.splitlines(), 1):
+            for phrase in avoid:
+                if phrase in line:
+                    yield f"{CANVAS}{name}:{number}: replace {phrase!r} with the core term from {GLOSSARY}"
+
+
 def main():
     try:
         tracked = {
@@ -198,9 +536,20 @@ def main():
         )
         if whitespace.returncode:
             errors.append((whitespace.stdout + whitespace.stderr).strip())
-        errors.extend(local_link_errors(documents, tracked))
-        errors.extend(story_errors(documents))
-        errors.extend(skill_errors(documents))
+        for check in (
+            local_link_errors(documents, tracked),
+            story_errors(documents),
+            design_status_errors(documents),
+            skill_errors(documents),
+            harness_errors(documents, tracked),
+            entry_errors(documents),
+            decision_errors(documents),
+            plan_errors(documents),
+            finding_errors(documents),
+            iteration_errors(documents),
+            canvas_errors(documents, tracked),
+        ):
+            errors.extend(check)
     except subprocess.CalledProcessError as error:
         sys.stderr.write(error.stderr.decode("utf-8", errors="replace"))
         return 1
@@ -208,7 +557,7 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print(f"Documentation checks passed for {len(documents)} staged Markdown files.")
+    print(f"Harness checks passed for {len(tracked)} staged files ({len(documents)} Markdown).")
     return 0
 
 
