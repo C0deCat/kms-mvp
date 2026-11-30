@@ -53,6 +53,6 @@ The current state of each screen on the [canvas](https://claude.ai/artifact/5P2R
 | 12 | Settings | Not started | Not started | None | Not started |
 | 13 | Sign-in and Invitation | Not started | Not started | None | Not started |
 
-Screens 1 and 7 carry static evidence from the Figma archive. Their interactive checks are open findings F-01 to F-04.
+Screen 1 is in round 2 of the style exploration: the home, its edit mode, and the account menu are on the [round 2 page](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-round-2). Creating and switching workspaces and the empty home are still missing. Screens 1 and 7 carry static evidence from the Figma archive. Their interactive checks are open findings F-01 to F-04.
 
 Source: V. A. Smolkin, *Product Design* (2026), pp. 6–12.

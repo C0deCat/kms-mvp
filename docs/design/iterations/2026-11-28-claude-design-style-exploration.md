@@ -35,6 +35,54 @@ The user prefers direction A stylistically. Review of A raised product questions
 
 Round 2 will apply these decisions in style A after the additional MVP requirements from the architecture draft are reviewed.
 
+## Round 2
+
+[Round 2 page](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-round-2)
+
+A game master opens the workspace home before Session 14 to search, check the next session, and reach recent and pinned material, then adjusts the home and opens account settings. The baseline is [direction A](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Main), chosen in [ADR 0013](../../decisions/0013-style-direction-a.md). Round 2 keeps its type, palette, call numbers, Crimson Carrot rule, and fictional data, and applies [ADR 0005](../../decisions/0005-core-and-modules.md) to [ADR 0009](../../decisions/0009-personal-workspace-home.md). The `round-1` page is unchanged.
+
+| Artboard | State | What it shows |
+| --- | --- | --- |
+| [Главная](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Home) | Normal | The search heading with the workspace switcher, the search field, and the personal home: First record and Recent materials at half width, the NPC database view at full width, then Page preview and Pinned links at half width. |
+| [Главная · настройка](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Edit) | Edit mode | The “Настройка главной” bar with “Вернуть главную пространства” and “Готово”. Each widget has a toolbar with a drag handle, a width switch, move up and down buttons, widget options, and a remove button. A status line reports the last move, and the “Добавить виджет” panel lists the five widget types. |
+| [Главная · меню аккаунта](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Menu) | Avatar menu open | The account menu over the home with the member's name and email, “Аккаунт”, “Настройки KMS”, and “Выйти”. Focus is on the first item. |
+
+### Decisions Applied
+
+- **Core wording ([ADR 0005](../../decisions/0005-core-and-modules.md)).** The heading reads “Поиск в пространстве «Пепел Вейрмута»”, the switcher says “Сменить пространство”, and the sidebar landmark is “Навигация по пространству”. Domain words stay in content only, such as the page “Хроника кампании”. The validator's glossary check covers the `round-2` page.
+- **Search ([ADR 0007](../../decisions/0007-pdf-fragments-and-house-rules.md)).** The search field sits directly under the heading. The scope chips are gone, and the placeholder names what search covers: pages, database records, files, and PDF fragments.
+- **Sidebar ([ADR 0005](../../decisions/0005-core-and-modules.md)).** Home, then the core sections Страницы, Базы, Доски, and Файлы. Сессии is the first database, next to NPC, Локации, Фракции, and Квесты. The TTRPG template contributes the Правила page with Домашние правила, and the Правила and Аудиозаписи folders in Файлы.
+- **Settings entry points ([ADR 0008](../../decisions/0008-settings-window.md)).** “Настройки” at the bottom of the sidebar opens the workspace settings. Its accessible name is “Настройки пространства”. The avatar button opens the menu, whose “Аккаунт” and “Настройки KMS” items open the settings window at those sections.
+- **Personal home ([ADR 0009](../../decisions/0009-personal-workspace-home.md)).** A line above the widgets says the home is the member's own and based on the workspace default. Each widget shows its title and, beneath it, its type and source. “Ближайшая сессия” is a First record widget over the Sessions database, filtered to upcoming sessions and sorted by date, with properties and the “Открыть сессию” and “Ширма мастера” actions. The NPC view of Session 14 keeps the round 1 record database model. Recent materials includes an audio recording with its transcript and a house rule page that replaces a PHB passage ([ADR 0006](../../decisions/0006-recordings-transcripts-summaries.md), [ADR 0007](../../decisions/0007-pdf-fragments-and-house-rules.md)).
+- **Edit mode ([US-57](../../product/user-stories.md#us-57)).** “Настроить” enters edit mode and “Готово” leaves it. Changes save immediately and stay personal. Move buttons offer a keyboard alternative to dragging. They are disabled at the ends of the list, and a status line announces each move.
+
+### Contrast Evidence
+
+All text pairs were computed with the WCAG 2.1 relative luminance formula.
+
+| Foreground | Background | Use | Ratio |
+| --- | --- | --- | --- |
+| #1E2430 | #FFFDF8 | Widget body text | 15.30:1 |
+| #5A5F6B | #F6F2EA | Secondary text on the ground | 5.73:1 |
+| #5A5F6B | #FFFDF8 | Widget type and source lines | 6.29:1 |
+| #5A5F6B | #EEF2F8 | “Ширина” in the edit toolbar, menu hints on focus | 5.69:1 |
+| #1E2430 | #E4EAF3 | Edit mode bar text | 12.86:1 |
+| #0D2C54 | #E4EAF3 | “Запланирована” status, edit mode bar heading | 11.53:1 |
+| #A9BCD6 | #0D2C54 | Sidebar group labels and counts | 7.21:1 |
+| #E8EEF6 | #0D2C54 | Sidebar items | 11.95:1 |
+| #FFFFFF | #1B4275 | Current sidebar item, open avatar button | 10.08:1 |
+| #9A2E08 | #FDE1D6 | “Враждебна” select | 6.11:1 |
+| #3A5600 | #E7F2CC | “Союзник” select | 7.16:1 |
+| #F6511D | #F6F2EA | Crimson Carrot rule and switcher underline, non-text | 3.08:1 |
+
+Disabled move buttons are exempt from the contrast requirement.
+
+### Not Verified
+
+- The render was not checked, at the user's request. The user reviews the visuals.
+- The `$impeccable` launcher was not run, for the same reason as in round 1. The round follows the skill's craft floor and Operate mode rules.
+- Creating and switching workspaces, the empty home, and editing the workspace default are not drawn yet. They stay in the States column of the [screen map](../screens.md#design-status).
+
 ## Verdict
 
-Not applicable. This round is a user-led style comparison. Dialogue acceptance starts once the chosen style has an interactive prototype, as described in the [design workflow](../design-workflow.md).
+Not applicable. Rounds 1 and 2 are user-led style comparisons. Dialogue acceptance starts once the chosen style has an interactive prototype, as described in the [design workflow](../design-workflow.md).

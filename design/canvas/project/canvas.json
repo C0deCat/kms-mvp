@@ -2,16 +2,20 @@
   "v": 3,
   "createdOnFiles": {"v": 1, "at": "2026-11-28T12:00:00Z"},
   "title": "KMS MVP",
-  "launch": {"view": "canvas", "page": "round-1"},
-  "pages": [{"id": "round-1", "name": "Style round 1"}],
+  "launch": {"view": "canvas", "page": "round-2"},
+  "pages": [{"id": "round-1", "name": "Style round 1"}, {"id": "round-2", "name": "Style round 2"}],
   "boards": {
     "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1080, "title": "A · Каталог", "page": "round-1", "expand": "fill"},
     "Round1-B.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1080, "title": "B · Справочник", "page": "round-1", "expand": "fill"},
-    "Round1-C.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 1080, "title": "C · Прогон", "page": "round-1", "expand": "fill"}
+    "Round1-C.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 1080, "title": "C · Прогон", "page": "round-1", "expand": "fill"},
+    "Round2-Home.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1560, "title": "Главная", "page": "round-2", "expand": "fill"},
+    "Round2-Edit.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1720, "title": "Главная · настройка", "page": "round-2", "expand": "fill"},
+    "Round2-Menu.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 1560, "title": "Главная · меню аккаунта", "page": "round-2", "expand": "fill"}
   },
-  "order": ["Main.dc.html", "Round1-B.dc.html", "Round1-C.dc.html"],
+  "order": ["Main.dc.html", "Round1-B.dc.html", "Round1-C.dc.html", "Round2-Home.dc.html", "Round2-Edit.dc.html", "Round2-Menu.dc.html"],
   "notes": {
-    "round1title": {"x": 0, "y": -300, "text": "Раунд 1 — рабочее пространство кампании: три направления", "kind": "title1", "maxW": 4480, "page": "round-1"}
+    "round1title": {"x": 0, "y": -300, "text": "Раунд 1 — рабочее пространство кампании: три направления", "kind": "title1", "maxW": 4480, "page": "round-1"},
+    "round2title": {"x": 0, "y": -300, "text": "Раунд 2 — главная пространства в стиле A: виджеты, настройка, меню аккаунта", "kind": "title1", "maxW": 4480, "page": "round-2"}
   },
   "designSystems": []
 }

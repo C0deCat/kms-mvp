@@ -12,7 +12,7 @@ Design the main MVP screens on the Claude Design canvas. First, choose the overa
 - [x] Record the user's feedback on round 1 and the product decisions it raised ([ADR 0005](../../decisions/0005-core-and-modules.md) to [ADR 0009](../../decisions/0009-personal-workspace-home.md)).
 - [x] Triage the architecture draft stories ([ADR 0011](../../decisions/0011-triage-architecture-draft-stories.md)).
 - [x] Put the canvas source and the harness map in the repository ([ADR 0012](../../decisions/0012-canvas-source-in-repository.md), [ADR 0014](../../decisions/0014-harness-map-and-checks.md)).
-- [ ] Round 2 in style A with the recorded decisions, on a new canvas page.
+- [x] Round 2 in style A with the recorded decisions, on the [round 2 page](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-round-2): the home, its edit mode, and the account menu.
 - [ ] The user confirms the style.
 - [ ] Create the design system artifact, install it on the canvas, and rebuild the home with its components.
 - [ ] Build screens 2 to 13 with their states.
@@ -20,7 +20,7 @@ Design the main MVP screens on the Claude Design canvas. First, choose the overa
 
 ## Current State
 
-Branch `main`. Latest verified commit `5d95b18`. Harness checks pass. The canvas source in `design/canvas/project/` matches the published canvas.
+Branch `main`. Latest verified commit `5d95b18`. Harness checks pass. Round 2 is published on the canvas page `round-2` and recorded in the style exploration. The canvas source in `design/canvas/project/` matches the published canvas. The style is not confirmed yet, and no design system artifact exists.
 
 ## Decision Log
 
@@ -28,4 +28,4 @@ Decisions are recorded as ADRs in the [decision index](../../decisions/README.md
 
 ## Next Step
 
-Build round 2 in style A on a new canvas page, as described in [ADR 0013](../../decisions/0013-style-direction-a.md). Apply the workspace home with widgets, the core sidebar with Sessions among databases, the settings entry points, and the glossary terms. Remove the search scope chips. Then record the round in the [style exploration](../../design/iterations/2026-11-28-claude-design-style-exploration.md).
+Wait for the user's feedback on [round 2](../../design/iterations/2026-11-28-claude-design-style-exploration.md#round-2). Record it in the style exploration and as ADRs where it changes decisions. If the user confirms the style, mark ADR 0013's style as final and create the design system artifact. Otherwise run another round on a new canvas page.
