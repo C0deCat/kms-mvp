@@ -517,6 +517,10 @@ def canvas_errors(documents, tracked):
 
 
 def main():
+    # Messages quote Russian interface copy, so do not depend on the console code page.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     try:
         tracked = {
             path.decode("utf-8") for path in git("ls-files", "--cached", "-z").split(b"\0") if path
