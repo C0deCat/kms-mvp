@@ -80,8 +80,8 @@ Disabled move buttons are exempt from the contrast requirement.
 
 ### Not Verified
 
-- The render was not checked, at the user's request. The user reviews the visuals.
-- The `$impeccable` launcher was not run, for the same reason as in round 1. The round follows the skill's craft floor and Operate mode rules.
+- The render was not checked while the round was built, at the user's request. The user reviews the visuals.
+- While building, the `$impeccable` launcher was not run, because its first run downloads its engine. Only the skill's craft floor and the first part of its Operate mode guide were applied. The user later approved the download, and the critique below was run.
 - Creating and switching workspaces and the empty home are not drawn yet. They stay in the States column of the [screen map](../screens.md#design-status).
 
 ### Round 2 Feedback
@@ -91,6 +91,17 @@ The user confirmed style A after reviewing round 2. The decision is recorded in 
 - **F-07** ([ADR 0017](../../decisions/0017-widget-header.md)). After asking what it referred to (the widget header, not the widget options), the user accepted the title over a type and source line and made the title optional. Without a title, the type is the heading, as in the Recent materials widget.
 - **F-08** ([ADR 0016](../../decisions/0016-default-home-and-reset.md)). “Вернуть главную пространства” opens a modal confirmation dialog. It is on the [reset dialog artboard](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Reset). The destructive button uses white on #9A2E08, 7.59:1.
 - **F-09** ([ADR 0016](../../decisions/0016-default-home-and-reset.md)). Members with permission see “Установить как главную по умолчанию” to the left of “Вернуть главную пространства” in [edit mode](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-Round2-Edit).
+
+### Impeccable Critique
+
+`$impeccable critique` reviewed the four round 2 artboards after the user approved the engine download. Both assessments ran in one session rather than in two independent agents, so the run is marked degraded. The artboards were viewed on the published canvas at its 62% zoom, not at full size. There is no PRODUCT.md or DESIGN.md, so the review used the artboards and the repository documents.
+
+- **Score.** 27 of 40, Acceptable. Error recovery scored 1 because no widget has an error, empty, or no-access state. Help scored 2. The other heuristics scored 3.
+- **Strengths.** The search heading with the workspace switcher, the call-number column, and the accessibility basics in the markup.
+- **Priority issues.** P1: edit mode shows less content than view mode, so it is not a faithful preview. P1: widgets have no empty, error, or no-access states. P2: each widget toolbar has seven icon-only controls, 35 in edit mode. P2: removing a widget has no undo. P2: “главная пространства”, “главная по умолчанию”, and “Основа — главная пространства” name one concept. They are findings F-10 to F-14 in the [open findings](../../plans/open-findings.md).
+- **Detector.** `impeccable detect` reported 9 warnings in 4 files. All are false positives or follow the brief: the cream ground confirmed in ADR 0015, the divider of the split “Новая” button, and the offset shadows of the account menu and the reset dialog.
+
+The full report is saved locally in `.impeccable/critique/`, which Git ignores.
 
 ## Verdict
 

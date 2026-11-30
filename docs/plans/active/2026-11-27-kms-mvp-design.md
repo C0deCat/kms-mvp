@@ -20,7 +20,7 @@ Design the main MVP screens on the Claude Design canvas. First, choose the overa
 
 ## Current State
 
-Branch `main`. Latest verified commit `2114cb9`. Harness checks pass. Round 2 is published on the canvas page `round-2` and recorded in the style exploration. The canvas source in `design/canvas/project/` matches the published canvas. Style A is confirmed in ADR 0015. No design system artifact exists yet. The default home and reset decisions are in ADR 0016, with edit mode updated and a reset dialog artboard added. The widget header convention is in ADR 0017. All round 2 findings are closed.
+Branch `main`. Latest verified commit `2114cb9`. Harness checks pass. Round 2 is published on the canvas page `round-2` and recorded in the style exploration. The canvas source in `design/canvas/project/` matches the published canvas. Style A is confirmed in ADR 0015. No design system artifact exists yet. The default home and reset decisions are in ADR 0016, with edit mode updated and a reset dialog artboard added. The widget header convention is in ADR 0017. The `$impeccable` critique of round 2 scored 27 of 40 and opened findings F-10 to F-14.
 
 ## Decision Log
 
@@ -28,4 +28,4 @@ Decisions are recorded as ADRs in the [decision index](../../decisions/README.md
 
 ## Next Step
 
-Create the design system artifact from style A as recorded in [ADR 0015](../../decisions/0015-confirm-style-a.md): tokens and the components used on the round 2 artboards. Then install the design system on the canvas and rebuild the home with its components.
+Create the design system artifact from style A as recorded in [ADR 0015](../../decisions/0015-confirm-style-a.md): tokens and the components used on the round 2 artboards. Agree with the user first which of findings F-10 to F-14 change the widget components. Then install the design system on the canvas and rebuild the home with its components.
