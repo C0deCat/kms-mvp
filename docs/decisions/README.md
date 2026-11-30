@@ -23,6 +23,8 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0015](0015-confirm-style-a.md) | Confirm style A as the KMS interface style | Accepted |
 | [0016](0016-default-home-and-reset.md) | Set the default home from edit mode and confirm the reset | Accepted |
 | [0017](0017-widget-header.md) | Give home widgets an optional title over their type and source | Accepted |
+| [0018](0018-accessibility-standard.md) | Require WCAG 2.2 AA alongside the GOST dialogue review | Accepted |
+| [0019](0019-impeccable-product-context.md) | Give $impeccable a product context file | Accepted |
 
 ## Writing an ADR
 

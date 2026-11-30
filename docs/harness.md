@@ -11,6 +11,7 @@ The structure of the project's context harness: where each kind of knowledge liv
 | `AGENTS.md` | Entry point for every agent. A short map, not an encyclopedia. | At most 40 lines. Every document under `docs/` is reachable from it through links. |
 | `CLAUDE.md` | Maps the instructions to Claude Code. | Imports `AGENTS.md`. |
 | `README.md` | Overview for people. | Local links. |
+| `PRODUCT.md` | Condensed product context for `$impeccable`, see [ADR 0019](decisions/0019-impeccable-product-context.md). | Local links. Doc gardening compares it with `docs/product/`. |
 | `.gitattributes` | Line endings for hooks. | None. |
 | `.githooks/*` | The pre-commit hook that runs the validator. | None. |
 | `scripts/*` | The harness validator. | None. |

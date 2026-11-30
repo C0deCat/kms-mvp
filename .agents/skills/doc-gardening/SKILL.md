@@ -11,7 +11,7 @@ The validator (`python scripts/check-docs.py`) checks structure. This skill chec
 
 1. Run the validator and fix any error first.
 2. **Canvas.** List the published files of the [KMS MVP canvas](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri) and compare the `project/` hashes with `design/canvas/project/`. If the published version is newer, read the `project/` files into the repository and report what changed.
-3. **Decisions.** For each Accepted ADR in `docs/decisions/`, check that the requirement documents describe the decided state. Look for text that contradicts an ADR or still uses replaced wording. Superseded ADRs must link their successor.
+3. **Decisions.** For each Accepted ADR in `docs/decisions/`, check that the requirement documents and [PRODUCT.md](../../../PRODUCT.md) describe the decided state. Look for text that contradicts an ADR or still uses replaced wording. Superseded ADRs must link their successor.
 4. **Plan.** In `docs/plans/active/`, check that Progress matches the commit history and the canvas, that Current State names a recent verified commit, and that Next Step is still the next step.
 5. **Findings and status.** Compare the [open findings](../../../docs/plans/open-findings.md) and the Design Status table in the [screen map](../../../docs/design/screens.md) with the latest iteration records. Close or add findings and update status rows.
 6. **Terminology.** Search the documents and current artboards for terms that the [glossary](../../../docs/design/glossary.md) replaced. Add new forbidden phrases to the glossary when a term changes.
