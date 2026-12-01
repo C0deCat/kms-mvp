@@ -40,8 +40,9 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0032](0032-recognition-routes-and-retries.md) | Recognize locally only on this computer and retry only on request | Accepted |
 | [0033](0033-revoked-member-notes.md) | Keep a revoked member's personal notes in the workspace | Accepted |
 | [0034](0034-local-design-workbench.md) | Render and check designs locally with our own runtime | Accepted |
-| [0035](0035-publish-reviewed-screen-batch.md) | Publish screens 2, 6 and 11 together after local acceptance | Accepted |
+| [0035](0035-publish-reviewed-screen-batch.md) | Publish screens 2, 6 and 11 together after local acceptance | Superseded |
 | [0036](0036-components-for-import-pdf-transcript.md) | Build screens 2, 6 and 11 from KMS Catalog components | Accepted |
+| [0037](0037-local-design-sync-at-milestones.md) | Design locally and sync Claude Design at milestone end | Accepted |
 
 ## Writing an ADR
 

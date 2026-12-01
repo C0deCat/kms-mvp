@@ -35,17 +35,17 @@ npx playwright install chromium
 
 ## Syncing with Claude Design
 
-Publishing and reading stay with the Artifact tool. The CLI prepares and checks each side.
+Design work stays local. Claude Design is synced once, at the end of a milestone ([ADR 0037](../decisions/0037-local-design-sync-at-milestones.md)). Publishing and reading stay with the Artifact tool, and the CLI prepares and checks each side.
 
-1. **Before editing,** read the published files into a scratch folder with the Artifact tool (`read` with `paths` and `out_dir`), then run `design:import <out_dir> canvas`. Apply what changed on claude.ai with `--apply`, and commit.
-2. **Edit** the files and watch them in the viewer. Run `design:check` and `test:design`.
-3. **Commit, then publish** the list from `design:export` with `design/canvas` (or `design/system`) as the root. Record the result with `design:export -- canvas --mark <version>` and commit `design/sync.json`.
+1. **Work locally.** Edit the files, watch them in the viewer, and use `design:shots` for reviews. Run `design:check` and `test:design`, and commit each milestone step.
+2. **Start the sync** by reading the published files into a scratch folder with the Artifact tool (`read` with `paths` and `out_dir`), then run `design:import <out_dir> canvas` (or `system`). If something changed on claude.ai, merge it with `--apply`, recheck, and commit.
+3. **Publish** the list from `design:export` with `design/system` as the root first if the system changed, then `design/canvas`. Record each result with `design:export -- <side> --mark <version>`, read it back, and commit `design/sync.json`.
 
 After a design system publish, run `design:install-ds -- --version <id>` and publish the canvas copy, as described in the [KMS Catalog page](../design-system/kms-catalog.md).
 
 ## Independent Checks by Helper Agents
 
-A helper agent can work from the repository alone: start the server or use `design:shots` for the boards in scope, read `design:check` and `test:design`, and look at screenshots. The reviewing agent still runs the [design workflow](../design/design-workflow.md) review against the published canvas when acceptance depends on it.
+A helper agent can work from the repository alone: start the server or use `design:shots` for the boards in scope, read `design:check` and `test:design`, and look at screenshots. Reviews and acceptance in the [design workflow](../design/design-workflow.md) use these local renders.
 
 ## Layout
 

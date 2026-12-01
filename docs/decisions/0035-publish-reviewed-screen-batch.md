@@ -1,6 +1,6 @@
 # 0035. Publish screens 2, 6 and 11 together after local acceptance
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR 0037](0037-local-design-sync-at-milestones.md)
 - **Date:** 2026-12-01
 
 ## Context

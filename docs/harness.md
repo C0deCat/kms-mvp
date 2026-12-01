@@ -32,7 +32,7 @@ The structure of the project's context harness: where each kind of knowledge liv
 | `docs/plans/*` | Execution plans and the open findings list. | Active plans have the required sections and a commit that exists. Finding IDs are unique with allowed statuses. |
 | `docs/development/*` | Agent workflow, checks, and commit rules. | Local links. |
 | `design/system/project/*` | Source of the KMS Catalog design system artifact, see [ADR 0021](decisions/0021-kms-catalog-design-system.md). | Local links. Doc gardening compares it with the published system and the canvas copy. |
-| `design/sync.json` | The last published version and commit of the canvas and the design system, kept by `design:export --mark`. | None. |
+| `design/sync.json` | The last published version and commit of the canvas and the design system, kept by `design:export --mark` at each milestone sync ([ADR 0037](decisions/0037-local-design-sync-at-milestones.md)). | None. |
 | `design/canvas/project/*` | Source of the Claude Design canvas, including the installed design system copy in `ds/kms/`. | `canvas.json` is valid. Boards and files match. Current pages avoid the glossary's forbidden phrases. `design:check` validates templates and the `ds/kms/` copy, and `test:design` renders every board. |
 
 ## What the Validator Cannot Check
