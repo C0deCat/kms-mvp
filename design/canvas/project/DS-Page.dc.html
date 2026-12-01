@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Страница · мастер · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+    <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Вейрмут" indent="{{yes}}" current="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Гильдии и ордена" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Персонажи игроков"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Соня" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Домашние правила" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="48"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
+      <x-import component-from-global-scope="Kms.NavItem" icon="lock" label="Ширма мастера"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Карта региона"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="126"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 72px clamp(48px, 6vw, 96px)">
+  <article class="kms-page">
+    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Вейрмут" meta="{{meta}}" save="saved"></x-import>
+    <div class="kms-page__body">
+    <x-import component-from-global-scope="Kms.Block" content="{{intro}}" editable="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="Что известно всем" editable="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.Block" kind="ul" items="{{known}}" editable="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.Attachment" name="Карта Вейрмута.pdf" meta="{{mapMeta}}" editable="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.Block" restricted="{{gmOnly}}" content="{{gmSecret}}" editable="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.Block" restricted="{{gmAnya}}" content="{{anyaSecret}}" editable="{{yes}}" active="{{yes}}" menu-open="{{yes}}" popover="{{blockMenu}}"></x-import>
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="Кварталы" editable="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.ChildPages" items="{{children}}" editable="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.LinkedView" title="NPC в Вейрмуте" subtitle="{{npcSub}}" columns="{{npcCols}}" rows="{{npcRows}}" count="{{npcCount}}" footer="{{npcFooter}}" editable="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.Backlinks" items="{{backlinks}}"></x-import>
+    </div>
+  </article>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1520}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      blockMenu: window.React.createElement(window.Kms.BlockMenu, { focusAccess: true }),
+      "yes": true,
+      "no": false,
+      "intro": [
+        "Портовый город в устье Пепельной реки. Здесь отряд начал кампанию, и сюда он возвращается между экспедициями. Карта города — во вложении, кварталы — на ",
+        {
+          "em": "вложенных страницах"
+        },
+        "."
+      ],
+      "known": [
+        [
+          "Правит городом ",
+          {
+            "page": "Совет гильдий",
+            "href": "#"
+          },
+          ". Решения объявляют на Соляной площади в полдень."
+        ],
+        [
+          "В Нижний город ведут ",
+          {
+            "page": "Соляные ворота",
+            "href": "#"
+          },
+          ". Стража пускает до заката."
+        ],
+        [
+          "Лодку на север нанимают у ",
+          {
+            "page": "Илмар Ворс",
+            "href": "#"
+          },
+          " на третьем причале."
+        ]
+      ],
+      "mapMeta": [
+        "PDF",
+        "4,2 МБ",
+        "3 с."
+      ],
+      "children": [
+        {
+          "title": "Нижний город",
+          "meta": "Изменена 18 нояб."
+        },
+        {
+          "title": "Порт",
+          "meta": "Изменена 21 нояб."
+        },
+        {
+          "title": "Храм Отлива",
+          "meta": "Изменена 2 нояб."
+        }
+      ],
+      "npcSub": [
+        "Связанное представление",
+        {
+          "text": "База «NPC»",
+          "href": "#"
+        },
+        "Локация: Вейрмут"
+      ],
+      "npcCols": [
+        {
+          "label": "Имя",
+          "icon": "text"
+        },
+        {
+          "label": "Фракция",
+          "icon": "relation"
+        },
+        {
+          "label": "Отношение",
+          "icon": "select"
+        },
+        {
+          "label": "Где найти",
+          "icon": "text"
+        }
+      ],
+      "crumbs": [
+        {
+          "text": "Мир Вейрмута",
+          "href": "#"
+        },
+        {
+          "text": "Вейрмут"
+        }
+      ],
+      "meta": [
+        "Локация",
+        "Изменила Вика 28 нояб."
+      ],
+      "gmOnly": {
+        "names": [
+          "Вы"
+        ]
+      },
+      "gmAnya": {
+        "names": [
+          "Вы",
+          "Аня"
+        ]
+      },
+      "gmSecret": [
+        "Илмар Ворс — информатор ",
+        {
+          "page": "Пепельный круг",
+          "href": "#"
+        },
+        ". Если отряд расскажет ему о карте архива, культисты будут ждать у затопленного входа."
+      ],
+      "anyaSecret": [
+        "Контрабандисты третьего причала узнают своих по словам «Соль помнит». Соня слышала их в детстве."
+      ],
+      "npcRows": [
+        [
+          {
+            "kind": "title",
+            "text": "Илмар Ворс"
+          },
+          {
+            "kind": "relation",
+            "text": "Пепельный круг"
+          },
+          {
+            "kind": "select",
+            "text": "Нейтрален",
+            "tone": "neutral"
+          },
+          "Третий причал"
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Марта Сол"
+          },
+          {
+            "kind": "relation",
+            "text": "Совет гильдий"
+          },
+          {
+            "kind": "select",
+            "text": "Союзница",
+            "tone": "success"
+          },
+          "Соляная площадь"
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Брат Кельм"
+          },
+          {
+            "kind": "relation",
+            "text": "Храм Отлива"
+          },
+          {
+            "kind": "select",
+            "text": "Враждебен",
+            "tone": "danger"
+          },
+          "Храм Отлива"
+        ]
+      ],
+      "npcCount": 3,
+      "npcFooter": true,
+      "backlinks": [
+        {
+          "title": "Сессия 13 · Соляные ворота",
+          "icon": "database",
+          "context": "отряд вернулся в Вейрмут на закате"
+        },
+        {
+          "title": "Пепельный круг",
+          "context": "у круга есть люди в порту Вейрмута"
+        },
+        {
+          "title": "Соня",
+          "context": "выросла в Нижнем городе Вейрмута"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

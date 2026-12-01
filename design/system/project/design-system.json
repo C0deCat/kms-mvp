@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Claude",
-    "at": "2026-12-01T07:11:01Z",
+    "at": "2026-12-01T07:39:55Z",
     "via": "Claude Code",
-    "note": "Review fixes: SearchSummary live region and sort, SearchResult lang on title and text, WorkspaceHeading accessible name"
+    "note": "Page and editor components for screen 3, restricted-block tokens (ADR 0027), role menu focus"
   },
   "layout": "files",
   "libraries": [

@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -52,7 +52,17 @@
     comment: 'M4 5h16v11H9.5L5 20v-4H4z',
     audio: 'M4 12h1.5 M8 8.5v7 M12 5v14 M16 8v8 M20 11v2',
     refresh: 'M19.5 12a7.5 7.5 0 1 1-2.2-5.3 M19.5 4.5v4h-4',
-    translate: 'M4 5.5h8 M8 3.5v2 M10.5 5.5c-.6 3.4-2.7 6.2-6 7.5 M6 8.5c1 2 2.6 3.6 4.5 4.5 M13 20.5l3.8-9 3.7 9 M14.4 17.3h4.9'
+    translate: 'M4 5.5h8 M8 3.5v2 M10.5 5.5c-.6 3.4-2.7 6.2-6 7.5 M6 8.5c1 2 2.6 3.6 4.5 4.5 M13 20.5l3.8-9 3.7 9 M14.4 17.3h4.9',
+    quote: 'M5 7h5v5c0 3-1.5 5-4.5 6 M14 7h5v5c0 3-1.5 5-4.5 6',
+    paperclip: 'M19 11.5l-7.1 7.1a4.5 4.5 0 0 1-6.4-6.4l7.8-7.8a3 3 0 0 1 4.2 4.2l-7.8 7.8a1.5 1.5 0 0 1-2.1-2.1l7.1-7.1',
+    link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+    heading: 'M6 5v14 M17 5v14 M6 12h11',
+    list: 'M9 6h11 M9 12h11 M9 18h11 M4.5 6h.01 M4.5 12h.01 M4.5 18h.01',
+    listOrdered: 'M10 6h10 M10 12h10 M10 18h10 M4 5l1.5-1v5 M3.5 14.5a1.5 1.5 0 0 1 3 0c0 1-3 2-3 3.5h3',
+    users: 'M5 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M2.5 19c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5 M15 5.2a3 3 0 0 1 0 5.6 M16.5 14.7c2.2.4 3.8 1.9 4.5 4.3',
+    menu: 'M4 7h16 M4 12h16 M4 17h16',
+    copy: 'M8 8h11v12H8z M5 16V4h11',
+    cloudOff: 'M3 3l18 18 M9.5 6.3A5.5 5.5 0 0 1 17.6 10a4 4 0 0 1 2.6 6.8 M6.6 9.4A4.5 4.5 0 0 0 7 18.5h9.5'
   };
   var DOT_ICONS = { grip: 2.6, dots: 2.6 };
 
@@ -536,6 +546,295 @@
       props.children ? h('div', { className: 'kms-notice__actions' }, props.children) : null);
   }
 
+  // ---- Page and editor (screen 3, ADR 0027) ----
+
+  // Inline parts for page text: a string, {strong}, {em}, {link, href}, {page, href} (a link to a KMS page),
+  // {deleted} (a link to a page that no longer exists), {lang, text}.
+  function renderParts(parts) {
+    if (parts === undefined || parts === null) return null;
+    if (!Array.isArray(parts)) return parts;
+    return parts.map(function (p, i) {
+      if (typeof p === 'string') return h(Fragment, { key: i }, p);
+      if (p.strong) return h('strong', { key: i }, p.strong);
+      if (p.em) return h('em', { key: i }, p.em);
+      if (p.page) return h('a', { key: i, href: p.href || '#', className: 'kms-pagelink' }, h(Icon, { name: p.icon || 'page', size: 15, strokeWidth: 1.6 }), p.page);
+      if (p.deleted) return h('span', { key: i, className: 'kms-pagelink kms-pagelink--deleted', title: 'Страница удалена' }, h(Icon, { name: 'page', size: 15, strokeWidth: 1.6 }), h('s', null, p.deleted), h('span', { className: 'kms-pagelink__note' }, ' (страница удалена)'));
+      if (p.link) return h('a', { key: i, href: p.href || '#' }, p.link);
+      if (p.lang) return h('span', { key: i, lang: p.lang }, p.text);
+      return h(Fragment, { key: i }, p.text);
+    });
+  }
+
+  function audienceLabel(a) {
+    if (!a) return '';
+    var names = a.names || [];
+    var more = a.more || 0;
+    var text = 'Только ' + names.join(', ');
+    if (more) text += ' и ещё ' + more;
+    return text;
+  }
+
+  function Breadcrumbs(props) {
+    var items = props.items || [];
+    return h('nav', { className: 'kms-crumbs', 'aria-label': props.label || 'Путь к странице' },
+      h('ol', null, items.map(function (it, i) {
+        var last = i === items.length - 1;
+        return h('li', { key: i },
+          i ? h(Icon, { name: 'chevronRight', size: 14, strokeWidth: 1.8, className: 'kms-crumbs__sep' }) : null,
+          last ? h('span', { 'aria-current': 'page' }, it.text) : h('a', { href: it.href || '#' }, it.text));
+      })));
+  }
+
+  var SAVE_STATES = {
+    saved: { icon: 'check', text: 'Сохранено' },
+    saving: { icon: 'refresh', text: 'Сохраняется…' },
+    offline: { icon: 'cloudOff', text: 'Нет связи. Изменения сохранятся, когда она вернётся' }
+  };
+
+  function PageHeader(props) {
+    var save = props.save ? SAVE_STATES[props.save] : null;
+    return h('header', { className: 'kms-pagehead' },
+      h('div', { className: 'kms-pagehead__bar' },
+        props.breadcrumbs ? h(Breadcrumbs, { items: props.breadcrumbs }) : h('span', null),
+        h('div', { className: 'kms-pagehead__tools' },
+          save ? h('span', { role: 'status', className: cx('kms-savestate', 'kms-savestate--' + props.save) }, h(Icon, { name: save.icon, size: 15, strokeWidth: 1.8 }), save.text) : null,
+          props.access === false ? null : h(Button, { variant: 'secondary', size: 'sm', icon: props.accessIcon || 'users', hasPopup: 'dialog', expanded: props.accessOpen ? true : undefined }, props.accessLabel || 'Доступ'),
+          props.menu === false ? null : h(Button, { variant: 'ghost', icon: 'dots', iconOnly: true, hasPopup: 'menu', ariaLabel: 'Действия со страницей' }))),
+      h('h1', { className: cx('kms-pagetitle', props.placeholder && !props.title && 'kms-pagetitle--empty') }, props.title || props.placeholder),
+      props.houseRule ? h('p', { className: 'kms-pagehead__rule' }, h('span', { className: 'kms-badge kms-badge--rule' }, 'Домашнее правило'),
+        ' Заменяет ', props.houseRule.href ? h('a', { href: props.houseRule.href }, props.houseRule.text) : props.houseRule.text) : null,
+      props.meta ? h('p', { className: 'kms-pagehead__meta' }, renderSubtitle(props.meta)) : null);
+  }
+
+  function BlockGutter(props) {
+    return h('div', { className: 'kms-block__gutter' },
+      h('button', { type: 'button', className: 'kms-block__btn', 'aria-label': 'Добавить блок ниже', tabIndex: -1 }, h(Icon, { name: 'plus', size: 16, strokeWidth: 1.8 })),
+      h('button', { type: 'button', className: 'kms-block__btn', 'aria-label': 'Действия с блоком. Перетащите, чтобы переместить', 'aria-haspopup': 'menu', 'aria-expanded': props.menuOpen ? 'true' : 'false', tabIndex: -1, style: { cursor: 'grab' } }, h(Icon, { name: 'grip', size: 16 })));
+  }
+
+  function Block(props) {
+    var kind = props.kind || 'p';
+    var content;
+    if (kind === 'ul' || kind === 'ol') {
+      content = h(kind, { className: 'kms-block__list' }, (props.items || []).map(function (it, i) { return h('li', { key: i }, renderParts(it)); }));
+    } else if (kind === 'h2' || kind === 'h3') {
+      content = h(kind, { className: 'kms-block__' + kind }, renderParts(props.content));
+    } else if (kind === 'custom') {
+      content = props.children;
+    } else {
+      var empty = props.content === undefined && !props.children;
+      content = h('p', { className: cx('kms-block__p', empty && props.placeholder && 'kms-block__p--empty'), 'data-placeholder': empty ? props.placeholder : undefined },
+        renderParts(props.content), props.children,
+        props.caret ? h('span', { className: 'kms-caret', 'aria-hidden': 'true' }) : null);
+    }
+    var inner = props.restricted ? h('div', { className: 'kms-restricted' },
+      h('button', { type: 'button', className: 'kms-restricted__label', 'aria-haspopup': 'dialog', 'aria-expanded': props.accessOpen ? 'true' : 'false',
+        'aria-label': audienceLabel(props.restricted) + '. Изменить, кто видит блок' },
+        h(Icon, { name: 'lock', size: 14, strokeWidth: 1.8 }), audienceLabel(props.restricted)),
+      h('div', { className: 'kms-restricted__body' }, content)) : content;
+    return h('div', { className: cx('kms-block', props.active && 'kms-block--active', props.selected && 'kms-block--selected', props.restricted && 'kms-block--restricted'), style: props.style },
+      props.editable ? h(BlockGutter, { menuOpen: props.menuOpen }) : null,
+      inner,
+      props.popover ? h('div', { className: 'kms-block__popover' }, props.popover) : null);
+  }
+
+  function QuoteBlock(props) {
+    var src = props.source || {};
+    var replaces = props.role === 'replaces';
+    var srcText = src.kind === 'reference'
+      ? [h('span', { key: 's', className: 'kms-badge kms-badge--service' }, h(Icon, { name: 'externalLink', size: 12, strokeWidth: 1.8 }), 'Справочник ' + (src.service || '')), ' ', src.title]
+      : [h(Icon, { key: 'i', name: 'pdf', size: 15, strokeWidth: 1.6 }), ' ', src.file, src.page ? ' · с. ' + src.page : null];
+    var roleControl = props.editable
+      ? h('button', { type: 'button', className: cx('kms-rolebtn', replaces && 'kms-rolebtn--on'), 'aria-haspopup': 'menu', 'aria-expanded': props.roleMenuOpen ? 'true' : 'false' },
+          'Роль: ', h('b', null, replaces ? 'Заменяет' : 'нет'), h(Icon, { name: 'chevronDown', size: 14, strokeWidth: 1.8 }))
+      : replaces ? h('span', { className: 'kms-badge kms-badge--rule' }, 'Заменяет') : null;
+    var quote = h('figure', { className: cx('kms-quote', replaces && 'kms-quote--replaces') },
+      h(Icon, { name: 'quote', size: 20, strokeWidth: 1.6, className: 'kms-quote__mark' }),
+      h('blockquote', { className: 'kms-quote__text', lang: props.lang, cite: src.href }, renderParts(props.excerpt)),
+      h('figcaption', { className: 'kms-quote__foot' },
+        h('span', { className: 'kms-quote__src' }, srcText),
+        h('a', { href: src.href || '#', className: 'kms-quote__open' }, src.kind === 'reference' ? 'Открыть в справочнике' : 'Открыть в источнике',
+          src.kind === 'reference' ? h(Icon, { name: 'externalLink', size: 13, strokeWidth: 1.8 }) : null),
+        roleControl ? h('span', { className: 'kms-quote__role' }, roleControl) : null),
+      props.roleMenuOpen ? h('div', { className: 'kms-quote__menu' }, h(RoleMenu, { value: props.role, focus: props.roleFocus })) : null);
+    return h(Block, { kind: 'custom', editable: props.editable, active: props.active, restricted: props.restricted }, quote);
+  }
+
+  function RoleMenu(props) {
+    var v = props.value || 'none';
+    function item(val, title, hint) {
+      var on = v === val;
+      return h('button', { type: 'button', role: 'menuitemradio', 'aria-checked': String(on), className: 'kms-menuitem', 'data-focused': (props.focus ? props.focus === val : on && props.focusChecked !== false) ? 'true' : undefined, tabIndex: (props.focus ? props.focus === val : on) ? 0 : -1 },
+        on ? h(Icon, { name: 'check', size: 18, strokeWidth: 2, color: 'var(--navy)' }) : h('span', null),
+        h('span', null, h('span', { className: 'kms-menuitem__title' }, title), hint ? h('span', { className: 'kms-menuitem__hint' }, hint) : null));
+    }
+    return h('div', { role: 'menu', 'aria-label': 'Роль ссылки', className: 'kms-menu', style: { width: 340 } },
+      item('none', 'Без роли', 'Обычная цитата с ссылкой на источник.'),
+      item('replaces', 'Заменяет', 'Страница становится домашним правилом. В поиске по этому пространству она стоит выше оригинала.'),
+      h('p', { className: 'kms-menu__foot' }, 'Роль «Заменяет» добавляет модуль НРИ.'));
+  }
+
+  function Attachment(props) {
+    var state = props.state || 'ready';
+    var err = state === 'error';
+    return h(Block, { kind: 'custom', editable: props.editable, active: props.active },
+      h('div', { className: cx('kms-attach', err && 'kms-attach--error') },
+        h(Icon, { name: err ? 'warning' : (props.icon || 'pdf'), size: 22, strokeWidth: 1.5, className: 'kms-attach__icon' }),
+        h('div', { className: 'kms-attach__text' },
+          state === 'ready' ? h('a', { href: props.href || '#', className: 'kms-attach__name' }, props.name) : h('span', { className: 'kms-attach__name' }, props.name),
+          h('span', { className: 'kms-attach__meta', role: state === 'ready' ? undefined : 'status' },
+            state === 'uploading' ? 'Загружается… ' + (props.progress || 0) + '%' : err ? (props.error || 'Не удалось загрузить файл.') : renderSubtitle(props.meta)),
+          state === 'uploading' ? h('span', { className: 'kms-attach__bar', 'aria-hidden': 'true' }, h('span', { style: { width: (props.progress || 0) + '%' } })) : null),
+        err ? h('div', { className: 'kms-attach__actions' },
+          h(Button, { variant: 'secondary', size: 'sm', icon: 'refresh' }, 'Повторить'),
+          h(Button, { variant: 'text' }, 'Убрать'))
+          : state === 'ready' ? h('a', { href: props.href || '#', className: 'kms-attach__open' }, props.openLabel || 'Открыть') : null));
+  }
+
+  function ChildPages(props) {
+    return h(Block, { kind: 'custom', editable: props.editable, active: props.active },
+      h('ul', { className: 'kms-children', 'aria-label': props.label || 'Вложенные страницы' }, (props.items || []).map(function (it, i) {
+        return h('li', { key: i }, h('a', { href: it.href || '#', className: 'kms-child' },
+          h(Icon, { name: it.icon || 'page', size: 18, strokeWidth: 1.5, color: 'var(--navy)' }),
+          h('span', { className: 'kms-child__title' }, it.title),
+          it.meta ? h('span', { className: 'kms-child__meta' }, it.meta) : null));
+      })));
+  }
+
+  function LinkedView(props) {
+    var id = React.useId ? React.useId() : 'kms-lv';
+    var body;
+    if (props.state === 'noaccess') {
+      body = h('p', { className: 'kms-note', style: { padding: '12px 0' } }, h(Icon, { name: 'lock', color: 'var(--ink-muted)' }), props.noAccessText || 'Это представление вам недоступно.');
+    } else if (props.state === 'empty') {
+      body = h('p', { className: 'kms-note', style: { padding: '12px 0' } }, props.emptyText || 'Нет записей под этот фильтр.');
+    } else if (props.layout === 'cards') {
+      body = h('ul', { className: 'kms-lvcards' }, (props.cards || []).map(function (c, i) { return h('li', { key: i }, h(RecordCard, c)); }));
+    } else {
+      body = h(DataTable, { columns: props.columns, rows: props.rows, count: props.count, footer: props.footer, newLabel: props.newLabel, flush: false });
+    }
+    return h(Block, { kind: 'custom', editable: props.editable, active: props.active },
+      h('section', { className: 'kms-linkedview', 'aria-labelledby': id },
+        h('div', { className: 'kms-linkedview__head' },
+          h('h3', { id: id, className: 'kms-linkedview__title' }, h(Icon, { name: 'database', size: 16, strokeWidth: 1.6, color: 'var(--navy)' }),
+            props.href === null ? props.title : h('a', { href: props.href || '#' }, props.title)),
+          props.subtitle ? h('span', { className: 'kms-linkedview__sub' }, renderSubtitle(props.subtitle)) : null),
+        body));
+  }
+
+  function Backlinks(props) {
+    var id = React.useId ? React.useId() : 'kms-bl';
+    var items = props.items || [];
+    return h('section', { className: 'kms-backlinks', 'aria-labelledby': id },
+      h('h2', { id: id, className: 'kms-backlinks__title' }, props.title || 'Ссылаются на эту страницу', h('span', { className: 'kms-chip__count' }, String(items.length))),
+      items.length ? h('ul', null, items.map(function (it, i) {
+        return h('li', { key: i }, h('a', { href: it.href || '#', className: 'kms-pagelink' }, h(Icon, { name: it.icon || 'page', size: 15, strokeWidth: 1.6 }), it.title),
+          it.context ? h('span', { className: 'kms-backlinks__ctx' }, ' — ', it.context) : null);
+      })) : h('p', { className: 'kms-note' }, props.emptyText || 'Других страниц со ссылкой сюда пока нет.'));
+  }
+
+  function BlockMenu(props) {
+    function item(icon, label, extra) {
+      return h('button', Object.assign({ type: 'button', role: 'menuitem', className: 'kms-menuitem', tabIndex: -1 }, extra),
+        h(Icon, { name: icon, size: 16, color: extra && extra.danger ? 'var(--danger)' : 'var(--navy)', strokeWidth: 1.7 }), label);
+    }
+    return h('div', { role: 'menu', 'aria-label': props.label || 'Действия с блоком', className: 'kms-menu kms-menu--compact', style: { width: 260 } },
+      item('text', 'Превратить в…', { 'aria-haspopup': 'menu' }),
+      item('lock', 'Кто видит блок…', { 'aria-haspopup': 'dialog', 'data-focused': props.focusAccess ? 'true' : undefined }),
+      item('copy', 'Дублировать'),
+      item('link', 'Скопировать ссылку на блок'),
+      h('div', { role: 'separator', className: 'kms-menu__sep' }),
+      item('arrowUp', 'Переместить выше', { disabled: props.first }),
+      item('arrowDown', 'Переместить ниже', { disabled: props.last }),
+      h('div', { role: 'separator', className: 'kms-menu__sep' }),
+      h('button', { type: 'button', role: 'menuitem', className: 'kms-menuitem kms-menuitem--danger', tabIndex: -1 }, h(Icon, { name: 'trash', size: 16, strokeWidth: 1.7 }), 'Удалить блок'));
+  }
+
+  var INSERT_GROUPS = [
+    { label: 'Текст', items: [
+      { icon: 'text', title: 'Текст' }, { icon: 'heading', title: 'Заголовок' }, { icon: 'list', title: 'Список' },
+      { icon: 'listOrdered', title: 'Нумерованный список' }, { icon: 'quote', title: 'Цитата', hint: 'Вставьте ссылку на фрагмент PDF или статью справочника' }] },
+    { label: 'Страницы и данные', items: [
+      { icon: 'page', title: 'Вложенная страница' }, { icon: 'link', title: 'Ссылка на страницу', hint: 'Или наберите «@» в тексте' },
+      { icon: 'database', title: 'Связанное представление', hint: 'Таблица из базы со своим фильтром' }, { icon: 'paperclip', title: 'Файл', hint: 'Загрузить или выбрать из файлов пространства' }] }
+  ];
+
+  function InsertMenu(props) {
+    var q = (props.query || '').toLowerCase();
+    var focused = props.focused || 0;
+    var n = -1;
+    var groups = INSERT_GROUPS.map(function (g) {
+      return { label: g.label, items: g.items.filter(function (it) { return !q || it.title.toLowerCase().indexOf(q) >= 0; }) };
+    }).filter(function (g) { return g.items.length; });
+    return h('div', { className: 'kms-menu kms-insert', style: { width: 320 } },
+      h('p', { className: 'kms-insert__query' }, '/', props.query ? null : ' ', props.query || h('span', { className: 'kms-insert__hint' }, 'Выберите тип блока или продолжайте печатать')),
+      groups.length ? h('div', { role: 'listbox', 'aria-label': 'Вставить блок' }, groups.map(function (g) {
+        return h('div', { key: g.label, role: 'group', 'aria-label': g.label },
+          h('p', { className: 'kms-insert__group', 'aria-hidden': 'true' }, g.label),
+          g.items.map(function (it) {
+            n++;
+            return h('div', { key: it.title, role: 'option', 'aria-selected': String(n === focused), className: 'kms-menuitem', 'data-focused': n === focused ? 'true' : undefined },
+              h(Icon, { name: it.icon, size: 20, color: 'var(--navy)', strokeWidth: 1.5 }),
+              h('span', null, h('span', { className: 'kms-menuitem__title' }, it.title), it.hint ? h('span', { className: 'kms-menuitem__hint' }, it.hint) : null));
+          }));
+      })) : h('p', { className: 'kms-note', style: { padding: '8px 10px' } }, 'Нет такого блока. Нажмите Esc, чтобы оставить «/» в тексте.'),
+      h('p', { className: 'kms-menu__foot' }, '↑ ↓ выбрать · Enter вставить · Esc закрыть'));
+  }
+
+  var ACCESS_LEVELS = ['Может редактировать', 'Может читать', 'Нет доступа'];
+
+  function AccessPanel(props) {
+    var id = React.useId ? React.useId() : 'kms-ap';
+    return h('div', { role: 'dialog', 'aria-modal': props.modal ? 'true' : undefined, 'aria-labelledby': id, className: 'kms-menu kms-access', style: props.style },
+      h('div', { className: 'kms-access__head' },
+        h('h2', { id: id, className: 'kms-access__title' }, props.title || 'Доступ к странице'),
+        h(Button, { variant: 'ghost', icon: 'close', iconOnly: true, ariaLabel: 'Закрыть' })),
+      props.inherited ? h('p', { className: 'kms-access__note' }, props.inherited) : null,
+      props.readOnly ? null : h('div', { className: 'kms-access__add' },
+        h('label', { className: 'kms-vh', htmlFor: id + '-add' }, 'Добавить участника'),
+        h('input', { id: id + '-add', className: 'kms-access__input', placeholder: props.addPlaceholder || 'Имя участника пространства' }),
+        h(Button, { size: 'sm' }, 'Добавить')),
+      h('ul', { className: 'kms-access__list', 'aria-label': 'Участники с доступом' }, (props.members || []).map(function (m, i) {
+        return h('li', { key: i, className: 'kms-access__row' },
+          h(Avatar, { initial: m.initial || m.name.charAt(0), size: 28, tone: m.you ? 'amber' : 'navy' }),
+          h('span', { className: 'kms-access__who' }, h('span', { className: 'kms-access__name' }, m.name, m.you ? ' (вы)' : ''), m.hint ? h('span', { className: 'kms-access__hint' }, m.hint) : null),
+          m.fixed || props.readOnly ? h('span', { className: 'kms-access__level kms-access__level--fixed' }, m.level)
+            : h('button', { type: 'button', className: 'kms-access__level', 'aria-haspopup': 'listbox', 'aria-label': 'Доступ для ' + m.name + ': ' + m.level }, m.level, h(Icon, { name: 'chevronDown', size: 14, strokeWidth: 1.8 })));
+      })),
+      props.general ? h('div', { className: 'kms-access__general' },
+        h(Icon, { name: 'users', size: 18, strokeWidth: 1.6, color: 'var(--navy)' }),
+        h('span', { className: 'kms-access__who' }, h('span', { className: 'kms-access__name' }, props.general.label), props.general.hint ? h('span', { className: 'kms-access__hint' }, props.general.hint) : null),
+        props.readOnly ? h('span', { className: 'kms-access__level kms-access__level--fixed' }, props.general.level)
+          : h('button', { type: 'button', className: 'kms-access__level', 'aria-haspopup': 'listbox', 'aria-label': props.general.label + ': ' + props.general.level }, props.general.level, h(Icon, { name: 'chevronDown', size: 14, strokeWidth: 1.8 }))) : null,
+      props.footer ? h('p', { className: 'kms-access__note', style: { margin: 0 } }, props.footer) : null);
+  }
+
+  function BlockAccessPopover(props) {
+    var id = React.useId ? React.useId() : 'kms-ba';
+    return h('div', { role: 'dialog', 'aria-labelledby': id, className: 'kms-menu kms-access', style: Object.assign({ width: 340 }, props.style) },
+      h('div', { className: 'kms-access__head' },
+        h('h2', { id: id, className: 'kms-access__title' }, 'Кто видит этот блок'),
+        h(Button, { variant: 'ghost', icon: 'close', iconOnly: true, ariaLabel: 'Закрыть' })),
+      h('fieldset', { className: 'kms-access__checks' },
+        h('legend', { className: 'kms-vh' }, 'Участники, которые видят блок'),
+        h('label', { className: 'kms-access__check' }, h('input', { type: 'radio', name: id + '-m', defaultChecked: !props.restricted }), h('span', null, 'Все, кто видит страницу')),
+        h('label', { className: 'kms-access__check' }, h('input', { type: 'radio', name: id + '-m', defaultChecked: !!props.restricted }), h('span', null, 'Только выбранные участники')),
+        h('ul', { className: 'kms-access__sub' }, (props.members || []).map(function (m, i) {
+          return h('li', { key: i }, h('label', { className: 'kms-access__check' },
+            h('input', { type: 'checkbox', defaultChecked: m.checked, disabled: m.you }),
+            h(Avatar, { initial: m.name.charAt(0), size: 22, tone: m.you ? 'amber' : 'navy' }),
+            h('span', null, m.name, m.you ? ' (вы, редактор страницы)' : '')));
+        }))),
+      h('p', { className: 'kms-access__note', style: { margin: 0 } }, props.note || 'Остальные не увидят блок и не узнают о нём: ни на странице, ни в поиске, ни в экспорте.'));
+  }
+
+  function MobileBar(props) {
+    return h('header', { className: 'kms-mobilebar' },
+      h('button', { type: 'button', className: 'kms-sidebar__iconbtn', 'aria-label': 'Открыть боковую панель' }, h(Icon, { name: 'menu', size: 20 })),
+      h('span', { className: 'kms-mobilebar__title' }, props.workspace),
+      h('button', { type: 'button', className: 'kms-sidebar__iconbtn', 'aria-label': 'Поиск в пространстве' }, h(Icon, { name: 'search', size: 20 })));
+  }
+
   window.Kms = {
     Root: Root, Icon: Icon, Button: Button, SplitButton: SplitButton, Chip: Chip, RelationChip: RelationChip, Select: Select,
     Avatar: Avatar, Person: Person, WorkspaceHeading: WorkspaceHeading, SearchField: SearchField, Sidebar: Sidebar, NavGroup: NavGroup,
@@ -543,6 +842,9 @@
     CallNumberList: CallNumberList, RecordCard: RecordCard, DataTable: DataTable, PinnedLinks: PinnedLinks, PagePreview: PagePreview,
     EditBar: EditBar, StatusLine: StatusLine, AddWidgetPanel: AddWidgetPanel, EmptyState: EmptyState, Skeleton: Skeleton,
     ConfirmDialog: ConfirmDialog, SearchResult: SearchResult, SearchResults: SearchResults, SearchSummary: SearchSummary,
-    SearchFilters: SearchFilters, Notice: Notice, iconNames: Object.keys(PATHS), widgetKinds: WIDGET_KINDS
+    SearchFilters: SearchFilters, Notice: Notice,
+    Breadcrumbs: Breadcrumbs, PageHeader: PageHeader, Block: Block, QuoteBlock: QuoteBlock, RoleMenu: RoleMenu, Attachment: Attachment,
+    ChildPages: ChildPages, LinkedView: LinkedView, Backlinks: Backlinks, BlockMenu: BlockMenu, InsertMenu: InsertMenu,
+    AccessPanel: AccessPanel, BlockAccessPopover: BlockAccessPopover, MobileBar: MobileBar, iconNames: Object.keys(PATHS), widgetKinds: WIDGET_KINDS
   };
 })();

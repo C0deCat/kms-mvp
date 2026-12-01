@@ -28,6 +28,13 @@ The validator searches the artboards on current canvas pages for the phrases in 
 | Audio recording | Аудиозапись | Audio recording | |
 | Transcript | Транскрипт | Transcript | |
 | Summarize (action) | Краткое содержание | Summarize | `Создать рекап`, `Сделать рекап` |
+| Access (page, block, file) | Доступ | Access | `Разрешения` |
+| Can edit / Can read / No access | Может редактировать / Может читать / Нет доступа | Can edit / Can read / No access | |
+| Personal note | Личная заметка | Personal note | |
+| Child page | Вложенная страница | Subpage | `Подстраница` |
+| Backlinks | Ссылаются на эту страницу | Linked from | `Обратные ссылки` |
+| Quote block | Цитата | Quote | |
+| Reference role | Роль ссылки | Reference role | |
 | Fragment comment | Комментарий к фрагменту | Fragment comment | |
 | Fragment reference | Ссылка на фрагмент | Fragment reference | |
 | Replaces (reference role, TTRPG module) | Заменяет | Replaces | |

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Личная заметка · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+    <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Вейрмут" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Гильдии и ордена" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Персонажи игроков"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Соня" indent="{{yes}}" current="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Домашние правила" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="31"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="22"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
+      <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Карта региона"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="64"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Аня"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 72px clamp(48px, 6vw, 96px)">
+  <article class="kms-page">
+    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Подозрения Сони" meta="{{meta}}" save="saved" access-label="Только Вы" access-icon="lock" access-open="{{yes}}"></x-import>
+    <div style="position: relative; height: 0; z-index: 6"><div style="position: absolute; right: 0; top: -8px">
+      <x-import component-from-global-scope="Kms.AccessPanel" title="Доступ к заметке «Подозрения Сони»" inherited="Личная заметка: её видите только вы, пока не откроете её участникам." members="{{members}}" general="{{general}}" add-placeholder="Открыть участнику: имя"></x-import>
+    </div></div>
+    <div class="kms-page__body">
+    <x-import component-from-global-scope="Kms.Block" content="{{p1}}" editable="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.Block" kind="ul" items="{{list}}" editable="{{yes}}"></x-import>
+    </div>
+  </article>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "crumbs": [
+        {
+          "text": "Персонажи игроков",
+          "href": "#"
+        },
+        {
+          "text": "Соня",
+          "href": "#"
+        },
+        {
+          "text": "Подозрения Сони"
+        }
+      ],
+      "meta": [
+        "Личная заметка",
+        "Создала Аня 29 нояб."
+      ],
+      "p1": [
+        "Что Соня думает, но пока не говорит отряду."
+      ],
+      "list": [
+        [
+          "Илмар Ворс слишком много знает о карте архива. Спросить у ",
+          {
+            "page": "Марта Сол",
+            "href": "#"
+          },
+          ", кому он продаёт лодки."
+        ],
+        [
+          "Пароль «Соль помнит» — проверить на третьем причале ночью."
+        ],
+        [
+          "Брат Кельм видел Соню в детстве? Он назвал её по фамилии матери."
+        ]
+      ],
+      "members": [
+        {
+          "name": "Аня",
+          "you": true,
+          "level": "Владелец",
+          "fixed": true,
+          "hint": "Создала заметку"
+        }
+      ],
+      "general": {
+        "label": "Остальные участники",
+        "hint": "Все, кроме вас",
+        "level": "Нет доступа"
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# InsertMenu
+
+InsertMenu opens on «/» in an empty line or after a space. Typing filters it; arrows choose; Enter inserts; Esc closes and leaves the «/» as text. When nothing matches, it says so instead of closing.

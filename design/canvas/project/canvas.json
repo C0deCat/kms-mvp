@@ -154,6 +154,77 @@
       "w": 1440,
       "x": 4560,
       "y": 2240
+    },
+    "DS-Page.dc.html": {
+      "expand": "fill",
+      "h": 1520,
+      "page": "kms-catalog",
+      "title": "Страница · мастер · KMS Catalog",
+      "w": 1440,
+      "x": 0,
+      "y": 5560
+    },
+    "DS-Page-Editor.dc.html": {
+      "expand": "fill",
+      "h": 1960,
+      "page": "kms-catalog",
+      "title": "Страница · редактор · KMS Catalog",
+      "w": 1440,
+      "x": 1520,
+      "y": 5560
+    },
+    "DS-Page-Reader.dc.html": {
+      "expand": "fill",
+      "h": 1400,
+      "page": "kms-catalog",
+      "title": "Страница · читатель · KMS Catalog",
+      "w": 1440,
+      "x": 3040,
+      "y": 5560
+    },
+    "DS-Page-Access.dc.html": {
+      "expand": "fill",
+      "h": 1880,
+      "page": "kms-catalog",
+      "title": "Страница · доступ · KMS Catalog",
+      "w": 1440,
+      "x": 4560,
+      "y": 5560
+    },
+    "DS-Page-Replaces.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "page": "kms-catalog",
+      "title": "Страница · заменяет · KMS Catalog",
+      "w": 1440,
+      "x": 6080,
+      "y": 5560
+    },
+    "DS-Page-Private.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "kms-catalog",
+      "title": "Личная заметка · KMS Catalog",
+      "w": 1440,
+      "x": 0,
+      "y": 7640
+    },
+    "DS-Page-Phone.dc.html": {
+      "h": 2600,
+      "page": "kms-catalog",
+      "title": "Страница · телефон · KMS Catalog",
+      "w": 390,
+      "x": 1520,
+      "y": 7640
+    },
+    "DS-Page-States.dc.html": {
+      "expand": "fill",
+      "h": 1900,
+      "page": "kms-catalog",
+      "title": "Страница · состояния · KMS Catalog",
+      "w": 1440,
+      "x": 1990,
+      "y": 7640
     }
   },
   "createdOnFiles": {
@@ -163,10 +234,10 @@
   "designSystems": [
     {
       "artifact": "https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ",
-      "copiedAt": "2026-12-01T07:11:30Z",
+      "copiedAt": "2026-12-01T12:00:00Z",
       "namespace": "kms",
       "title": "KMS Catalog",
-      "version": "1796109083-bcf0"
+      "version": "1796110811-7d47"
     }
   ],
   "launch": {
@@ -209,6 +280,15 @@
       "w": 240,
       "x": 0,
       "y": 1940
+    },
+    "kmspagetitle": {
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "kms-catalog",
+      "text": "Экран 3 · Страница и редактор — мастер, редактор, читатель, доступ, «Заменяет», личная заметка, телефон, состояния",
+      "w": 240,
+      "x": 0,
+      "y": 5260
     }
   },
   "order": [
@@ -228,7 +308,15 @@
     "DS-Search.dc.html",
     "DS-Search-Semantic.dc.html",
     "DS-Search-NoAI.dc.html",
-    "DS-Search-States.dc.html"
+    "DS-Search-States.dc.html",
+    "DS-Page.dc.html",
+    "DS-Page-Editor.dc.html",
+    "DS-Page-Reader.dc.html",
+    "DS-Page-Access.dc.html",
+    "DS-Page-Replaces.dc.html",
+    "DS-Page-Private.dc.html",
+    "DS-Page-Phone.dc.html",
+    "DS-Page-States.dc.html"
   ],
   "pages": [
     {

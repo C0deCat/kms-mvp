@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Страница · заменяет · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+    <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Вейрмут" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Гильдии и ордена" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Персонажи игроков"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Соня" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Домашние правила" indent="{{yes}}" current="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="48"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
+      <x-import component-from-global-scope="Kms.NavItem" icon="lock" label="Ширма мастера"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Карта региона"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="126"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 72px clamp(48px, 6vw, 96px)">
+  <article class="kms-page">
+    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Отдых в пути" meta="{{meta}}" save="saved" house-rule="{{rule}}"></x-import>
+    <div class="kms-page__body">
+    <x-import component-from-global-scope="Kms.Block" content="{{p1}}" editable="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.Block" kind="h3" content="Что заменяет" editable="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.QuoteBlock" excerpt="{{q1}}" lang="en" source="{{src1}}" role="replaces" editable="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.QuoteBlock" excerpt="{{q2}}" lang="en" source="{{src2}}" role="none" editable="{{yes}}" active="{{yes}}" role-menu-open="{{yes}}" role-focus="replaces"></x-import>
+    <div style="height: 210px" aria-hidden="true"></div>
+    <x-import component-from-global-scope="Kms.Block" content="{{p2}}" editable="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.Backlinks" items="{{back}}"></x-import>
+    </div>
+  </article>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "crumbs": [
+        {
+          "text": "Правила",
+          "href": "#"
+        },
+        {
+          "text": "Домашние правила",
+          "href": "#"
+        },
+        {
+          "text": "Отдых в пути"
+        }
+      ],
+      "meta": [
+        "ДП 03",
+        "Изменила Вика 30 нояб."
+      ],
+      "rule": {
+        "text": "PHB 2024 с. 181 · Short Rest",
+        "href": "#"
+      },
+      "p1": [
+        "В пути ",
+        {
+          "strong": "короткий отдых"
+        },
+        " длится полчаса, если отряд не сходит с дороги и никто не стоит в дозоре. Кости Хитов тратятся как обычно. В остальном действует правило книги."
+      ],
+      "p2": [
+        "Правило заменяет текст книги и статью 5etools. В поиске по «Пепел Вейрмута» оно стоит первым, а оригиналы открываются из цитат ниже."
+      ],
+      "q1": "A Short Rest is a 1-hour period of downtime, during which a character does nothing more strenuous than eating, drinking, reading, and tending to wounds.",
+      "src1": {
+        "kind": "pdf",
+        "file": "PHB 2024.pdf",
+        "page": 181,
+        "href": "#"
+      },
+      "q2": "A Short Rest takes about an hour of light activity: eating, reading, tending wounds.",
+      "src2": {
+        "kind": "reference",
+        "service": "5etools",
+        "title": "Short Rest · XPHB",
+        "href": "#"
+      },
+      "paste": [
+        "Ссылка на фрагмент вставлена как цитата без роли. Роль выбирают в строке источника."
+      ],
+      "back": [
+        {
+          "title": "Сессия 13 · Соляные ворота",
+          "icon": "database",
+          "context": "короткий отдых у причала по ДП 03"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
