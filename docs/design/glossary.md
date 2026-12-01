@@ -34,6 +34,8 @@ The validator searches the artboards on current canvas pages for the phrases in 
 | Reference service | Справочник, Внешний справочник | Reference service | |
 | Reference entry | Статья справочника | Reference entry | |
 | Search by meaning | Поиск по смыслу | Search by meaning | `Семантический поиск` |
+| Tag | Метка | Tag | `Тег` |
+| AI API key | Ключ API | API key | |
 | TTRPG module | Модуль НРИ | TTRPG module | |
 | Session (TTRPG database) | Сессия | Session | |
 

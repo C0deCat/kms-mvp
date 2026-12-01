@@ -31,6 +31,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0023](0023-reference-services.md) | Make reference services a core entity with module-defined instances | Accepted |
 | [0024](0024-search-results.md) | Show search results as one ranked list with source badges | Accepted |
 | [0025](0025-acceptance-on-artboards.md) | Accept dialogue on artboards and specify the behavior they cannot show | Accepted |
+| [0026](0026-replaces-link-in-editor.md) | Create Replaces references in the editor and the PDF viewer | Accepted |
 
 ## Writing an ADR
 
