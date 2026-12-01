@@ -1,6 +1,6 @@
 # Claude Design Canvas
 
-How the [KMS MVP canvas](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri) is stored and published. The authoritative format guide is the Design artifact type's own reference (`artifact-type/reference/format.md` in the published artifact). Read it before changing an artboard. This page records the project-specific rules.
+How the [KMS MVP canvas](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri) is stored and published. The authoritative format guide is the Design artifact type's own reference, mirrored verbatim in [`$claude-design-canvas`](../../.agents/skills/claude-design-canvas/SKILL.md). Read it before changing an artboard. The board rules are in the [design iteration skill](../../.agents/skills/design-iteration/references/artboard-rules.md). This page records the project-specific rules.
 
 ## Source Layout
 

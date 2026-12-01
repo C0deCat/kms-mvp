@@ -19,7 +19,8 @@ npx playwright install chromium
 | Command | What it does |
 | --- | --- |
 | `npm run design` | Starts the viewer at `http://localhost:8791` with live reload. In the Claude desktop app, use the `design` entry in `.claude/launch.json`. |
-| `npm run design:check` | Static checks without a browser: boards and files match, every `x-import` names an installed component, every hole names a value from `renderVals()`, `sc-for` and `sc-if` are well formed, and `ds/kms/` is byte-identical to the design system source. Runs in the pre-commit hook. |
+| `npm run design:check` | Static checks without a browser: boards and files match, every `x-import` names an installed component, every hole names a value from `renderVals()`, `sc-for` and `sc-if` are well formed, `ds/kms/` is byte-identical to the design system source, and generated boards match their screen sources. On screen pages it rejects native controls and scripted `div`s in artboard markup, and warns about local component styling and unknown classes ([ADR 0040](../decisions/0040-agent-neutral-design-workflow.md)). Runs in the pre-commit hook. |
+| `npm run design:build -- --page screen-11` | Writes the boards of the screen sources in `design/canvas/src/` with the shared shell in `tools/design/lib/artboard.js`. Without `--page` it builds every source, and `--check` only compares. |
 | `npm run test:design` | Renders every artboard and component preview in Chromium and fails on runtime errors, console errors, failed local requests, or an empty render. |
 | `npm run design:shots -- --page screen-05` | Screenshots into `design/.shots/` (not tracked). Also takes `--board <id>`, `--component <Name>`, and `--only canvas` or `--only system`. |
 | `npm run design:install-ds -- --version <id>` | Copies the design system into `design/canvas/project/ds/kms/` and records the version in `canvas.json`. |
@@ -35,7 +36,7 @@ npx playwright install chromium
 
 ## Syncing with Claude Design
 
-Design work stays local. Claude Design is synced once, at the end of a milestone ([ADR 0037](../decisions/0037-local-design-sync-at-milestones.md)). Publishing and reading stay with the Artifact tool, and the CLI prepares and checks each side.
+Design work stays local. Claude Design is synced once, at the end of a milestone ([ADR 0037](../decisions/0037-local-design-sync-at-milestones.md)). The full procedure, including merging edits made on claude.ai, is [`$claude-design-sync`](../../.agents/skills/claude-design-sync/SKILL.md). Publishing and reading need a runtime with claude.ai artifact access, and the CLI prepares and checks each side.
 
 1. **Work locally.** Edit the files, watch them in the viewer, and use `design:shots` for reviews. Run `design:check` and `test:design`, and commit each milestone step.
 2. **Start the sync** by reading the published files into a scratch folder with the Artifact tool (`read` with `paths` and `out_dir`), then run `design:import <out_dir> canvas` (or `system`). If something changed on claude.ai, merge it with `--apply`, recheck, and commit.

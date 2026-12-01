@@ -14,6 +14,8 @@ An artboard links `ds/kms/tokens.css`, `ds/kms/components/bundle.css`, and `ds/k
 
 ## Updating It
 
+Follow [`$design-system-component`](../../.agents/skills/design-system-component/SKILL.md) to add or change a component. In short:
+
 1. Edit the files in `design/system/project/` locally and keep the component previews rendering. Run `npm run design:install-ds` without a version to try the change on the local canvas. Check them in the [design workbench](../development/design-workbench.md) with `npm run test:design`.
 2. At the milestone sync ([ADR 0037](../decisions/0037-local-design-sync-at-milestones.md)), publish the changed files to the design system artifact with `design/system` as the root. Send `design-system.json` last, with a new `lastChange`.
 3. Reinstall on the canvas with `npm run design:install-ds -- --version <published version id>`. It copies `tokens.json`, `tokens.css`, `components/bundle.css`, and `components/bundle.js` into `design/canvas/project/ds/kms/` and updates the `designSystems` record in `canvas.json`. Publish the canvas copy as described in the [canvas reference](../references/claude-design-canvas.md).

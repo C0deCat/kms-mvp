@@ -19,7 +19,7 @@ The validator checks:
 
 It reports the file and line where available and says how to fix each issue. English is the project documentation language and is reviewed as part of acceptance. Source titles and quotations may stay in the original language. External URLs, the published canvas, and whether documents still match decisions are checked by [`$doc-gardening`](../../.agents/skills/doc-gardening/SKILL.md).
 
-When Node and the dependencies are installed, the hook also runs `npm run design:check`. The [design workbench](design-workbench.md) describes it, along with the render tests and the local viewer.
+When Node and the dependencies are installed, the hook also runs `npm run design:check`. The [design workbench](design-workbench.md) describes it, along with the render tests and the local viewer. Without Node the hook skips the design checks, so a runtime without Node must not commit changes under `design/`: install Node 20 or newer and run `npm ci` first.
 
 Fix any blocking error and rerun the validation. The hook reads the Git index, performs no writes or network requests, and never creates a commit. The project currently uses the local hook. Reuse the same validator if CI is introduced.
 
@@ -27,13 +27,18 @@ Fix any blocking error and rerun the validation. The hook reads the Git index, p
 
 Project skills live in `.agents/skills/<name>/` and are the single source for every agent runtime. Codex reads them directly. Claude Code reads a thin wrapper in `.claude/skills/<name>/SKILL.md` that points to the source. [CLAUDE.md](../../CLAUDE.md) imports [AGENTS.md](../../AGENTS.md), so both runtimes follow the same instructions.
 
-`$impeccable` is a user-level skill. Codex keeps it in `~/.codex/skills/impeccable`. For Claude Code, link the same folder once per machine:
+`$impeccable` is vendored in `.agents/skills/impeccable/` at a fixed version under its Apache-2.0 license, so every runtime uses the same copy ([ADR 0040](../decisions/0040-agent-neutral-design-workflow.md)). Remove any older per-user install or junction of it. Its `VENDORED.md` says how to update it. `$claude-design-canvas` is a verbatim copy of the Claude Design type's format guide, refreshed at each milestone sync. Figma skills come from the Figma plugin and are needed only for the Figma archive.
 
-```powershell
-New-Item -ItemType Junction -Path "$HOME\.claude\skills\impeccable" -Target "$HOME\.codex\skills\impeccable"
-```
+The design skills cover what used to depend on one runtime:
 
-The junction needs no administrator rights, and both runtimes share one copy and its updates. Figma skills come from the Figma plugin and are needed only for the Figma archive.
+| Need | Skill or file | Runtime notes |
+| --- | --- | --- |
+| A screen iteration from baseline to commit | [`$design-iteration`](../../.agents/skills/design-iteration/SKILL.md) | Any runtime. |
+| A new or changed component | [`$design-system-component`](../../.agents/skills/design-system-component/SKILL.md) | Any runtime. |
+| The artboard file format | [`$claude-design-canvas`](../../.agents/skills/claude-design-canvas/SKILL.md) | Any runtime; no claude.ai access needed. |
+| Independent review | [review brief](../../.agents/skills/design-iteration/references/review-brief.md) | A subagent, another agent, or a person. |
+| Plans | `docs/plans/active/` | A runtime planner only drafts; the repository file is the plan. |
+| Milestone sync with Claude Design | [`$claude-design-sync`](../../.agents/skills/claude-design-sync/SKILL.md) | Needs read and publish access to claude.ai artifacts (the Artifact tool in Claude Code). Without it, record «sync pending» in the active plan. |
 
 ## Automatic Commits
 

@@ -26,13 +26,14 @@ The structure of the project's context harness: where each kind of knowledge liv
 | `docs/product/*` | Product overview, user stories, and validation scenarios. | Unique story IDs under release headings. Local links and anchors. |
 | `docs/sources/*` | Summaries of the documents the requirements come from. | Listed in the sources index. |
 | `docs/decisions/*` | Numbered ADRs and their index. | Sequential numbers, title, status, date, required sections, and a matching index row. |
-| `docs/design/*` | Screen map, design workflow, glossary, and iteration records. | Every first-release story maps to a screen. Every screen has a design status row. Iteration records have a scenario and a verdict. |
+| `docs/design/*` | Screen map, design workflow, glossary, and iteration records. | Every first-release story maps to a screen. Every screen has a design status row. Iteration records have a scenario and a verdict, and from 2026-12-02 a Shaping section. |
 | `docs/design-system/*` | Design system documentation, currently the color palette. | Local links. |
 | `docs/references/*` | Summaries of external tools and formats the work depends on. | Local links. |
 | `docs/plans/*` | Execution plans and the open findings list. | Active plans have the required sections and a commit that exists. Finding IDs are unique with allowed statuses. |
 | `docs/development/*` | Agent workflow, checks, and commit rules. | Local links. |
 | `design/system/project/*` | Source of the KMS Catalog design system artifact, see [ADR 0021](decisions/0021-kms-catalog-design-system.md). | Local links. Doc gardening compares it with the published system and the canvas copy. |
 | `design/sync.json` | The last published version and commit of the canvas and the design system, kept by `design:export --mark` at each milestone sync ([ADR 0037](decisions/0037-local-design-sync-at-milestones.md)). | None. |
+| `design/canvas/src/*` | Screen sources that generate artboards with the shared shell in `tools/design/lib/artboard.js`, see [ADR 0040](decisions/0040-agent-neutral-design-workflow.md). | `design:check` fails when a generated board differs from its source. |
 | `design/canvas/project/*` | Source of the Claude Design canvas, including the installed design system copy in `ds/kms/`. | `canvas.json` is valid. Boards and files match. Current pages avoid the glossary's forbidden phrases. `design:check` validates templates and the `ds/kms/` copy, and `test:design` renders every board. |
 
 ## What the Validator Cannot Check

@@ -1,1 +1,4 @@
 /.githooks/* text eol=lf
+# Verbatim third-party copies: keep their bytes and skip whitespace checks (ADR 0040).
+/.agents/skills/impeccable/** -text -whitespace
+/.agents/skills/claude-design-canvas/references/** -text -whitespace

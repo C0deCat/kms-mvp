@@ -22,6 +22,7 @@ CATALOG = "docs/product/user-stories.md"
 SCREEN_MAP = "docs/design/screens.md"
 GLOSSARY = "docs/design/glossary.md"
 ITERATIONS = "docs/design/iterations/"
+SHAPING_FROM = "2026-12-02"
 DECISIONS = "docs/decisions/"
 DECISION_INDEX = "docs/decisions/README.md"
 PLANS_INDEX = "docs/plans/README.md"
@@ -464,6 +465,10 @@ def iteration_errors(documents):
         )
         if not has_verdict:
             yield f"{path}: record a verdict under a Verdict heading or a **Verdict** line"
+        # ADR 0040: records from 2026-12-02 say how $impeccable shaped the iteration.
+        dated = re.match(r"(\d{4}-\d{2}-\d{2})-", path[len(ITERATIONS):])
+        if dated and dated.group(1) >= SHAPING_FROM and "Shaping" not in titles:
+            yield f"{path}: add a '## Shaping' section with the $impeccable commands used, or why none were used"
 
 
 def canvas_errors(documents, tracked):

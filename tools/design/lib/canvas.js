@@ -114,6 +114,30 @@ export function inspectArtboard(file) {
     for (const node of parts.body) walk(node, scope);
   }
 
+  // Components first (ADR 0040): controls come from KMS Catalog components, and local markup
+  // only lays the page out. Native controls and scripted divs are errors; local styling is a warning.
+  const warnings = [];
+  const styleText = findAll(tree, (n) => n.type === 'el' && n.tag === 'style')
+    .map((n) => n.children.map((c) => c.value || '').join('')).join('\n');
+  const ruleBlocks = (styleText.match(/\{/g) || []).length;
+  if (ruleBlocks > 2) {
+    warnings.push(`local <style> has ${ruleBlocks} rule blocks; keep page layout only and move component styling into KMS Catalog`);
+  }
+  const localClasses = new Set((styleText.match(/\.[A-Za-z_][\w-]*/g) || []).map((s) => s.slice(1)));
+  for (const el of els) {
+    if (['input', 'select', 'textarea', 'button'].includes(el.tag)) {
+      problems.push(`line ${el.line}: native <${el.tag}> in artboard markup; use a KMS Catalog component (add one with $design-system-component)`);
+    }
+    if ((el.tag === 'div' || el.tag === 'span') && (attr(el, 'role') === 'button' || attr(el, 'onClick') != null)) {
+      problems.push(`line ${el.line}: <${el.tag}> acts as a control; use Kms.Button or another component`);
+    }
+    for (const cls of String(attr(el, 'class') || '').split(/\s+/).filter(Boolean)) {
+      if (!cls.startsWith('kms-') && !localClasses.has(cls)) {
+        warnings.push(`line ${el.line}: class "${cls}" is neither a KMS Catalog class nor defined in this artboard`);
+      }
+    }
+  }
+
   return {
     file,
     id: boardId(file),
@@ -121,6 +145,7 @@ export function inspectArtboard(file) {
     loadsBundle: parts.headScripts.some((s) => s.endsWith('components/bundle.js')),
     components: Object.fromEntries([...components].sort()),
     problems,
+    warnings,
   };
 }
 

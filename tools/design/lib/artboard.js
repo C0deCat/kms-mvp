@@ -1,0 +1,88 @@
+// Shared shell for generated artboards (ADR 0040).
+// A screen source in design/canvas/src/screen-NN.js describes its boards with `board()`;
+// `npm run design:build` writes them to design/canvas/project/ and `design:check` compares them.
+
+const HEAD = `<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>%TITLE%</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+`;
+
+// Layout snippets shared by screen sources.
+export const CARD = 'style="display: flex; flex-direction: column; gap: 16px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card)"';
+export const ROW = 'style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"';
+export const H2 = 'style="margin: 0; font: 600 19px/1.3 var(--font-serif)"';
+export const NOTE = 'style="margin: 0; font-size: 14px; color: var(--ink-muted)"';
+
+function nav(icon, label, { count, indent, current } = {}) {
+  let a = `icon="${icon}" label="${label}"`;
+  if (count !== undefined) a += ` count="${count}"`;
+  if (indent) a += ' indent="{{yes}}"';
+  if (current) a += ' current="{{yes}}"';
+  return `      <x-import component-from-global-scope="Kms.NavItem" ${a}></x-import>\n`;
+}
+
+// The one sidebar fixture of the campaign workspace. `state`:
+// full (campaign with files), imported (right after the Notion import), empty (new workspace).
+export function sidebar(current, state = 'full', account = 'Вика') {
+  let s = '  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">\n';
+  s += nav('home', 'Главная', { current: current === 'home' });
+  if (state === 'full' || state === 'imported') {
+    s += '    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">\n';
+    for (const p of ['Мир Вейрмута', 'Хроника кампании', 'Правила']) s += nav('page', p);
+    s += '    </x-import>\n    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">\n';
+    s += nav('database', 'Сессии', { count: 14, current: current === 'sessions' });
+    s += nav('database', 'NPC', { count: 48 });
+    s += nav('database', 'Фракции', { count: 6 });
+    s += '    </x-import>\n    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">\n';
+    s += nav('files', 'Все файлы', { count: state === 'imported' ? 6 : 9, current: current === 'files' });
+    s += nav('folder', 'Правила', { count: 4, indent: true, current: current === 'rules' });
+    s += nav('folder', 'Карты', { count: 2, indent: true, current: current === 'maps' });
+    if (state !== 'imported') s += nav('folder', 'Аудиозаписи', { count: 3, indent: true, current: current === 'audio' });
+    s += '    </x-import>\n';
+  } else {
+    s += '    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">\n';
+    s += nav('files', 'Все файлы', { count: 0 });
+    s += '    </x-import>\n';
+  }
+  s += `    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="${account}"></x-import>
+    </x-import>
+  </x-import>
+`;
+  return s;
+}
+
+const strip = (s) => s.replace(/^\n+|\n+$/g, '');
+
+// Returns { file, html } for one full-page artboard. `height` is the board's preview height:
+// keep it equal to the rendered page so nothing is cut off.
+export function board(name, title, height, body, vals, { current, state = 'full', width = 880, account = 'Вика' } = {}) {
+  const all = Object.assign({ yes: true, no: false }, vals);
+  let html = HEAD.replace('%TITLE%', title) + sidebar(current, state, account);
+  html += '  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)">\n';
+  html += `  <div style="max-width: ${width}px; display: flex; flex-direction: column; gap: 24px">\n`;
+  html += strip(body) + '\n';
+  html += '  </div>\n  </main>\n</div>\n</x-import>\n</x-dc>\n';
+  html += `<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":${height}}}'>\n`;
+  html += 'class Component extends DCLogic {\n  renderVals() {\n    return ' + JSON.stringify(all, null, 2).replace(/\n/g, '\n    ') + ';\n  }\n}\n</script>\n</body>\n</html>\n';
+  return { file: name + '.dc.html', html };
+}

@@ -45,6 +45,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0037](0037-local-design-sync-at-milestones.md) | Design locally and sync Claude Design at milestone end | Accepted |
 | [0038](0038-recordings-are-files-linked-from-template.md) | Recordings are ordinary files, linked from the session template | Accepted |
 | [0039](0039-pdf-toolbar-contents-panel-recap-action.md) | PDF viewer toolbar and contents panel, recap action in the header | Accepted |
+| [0040](0040-agent-neutral-design-workflow.md) | Agent-neutral design workflow | Accepted |
 
 ## Writing an ADR
 

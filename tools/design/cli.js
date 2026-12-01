@@ -2,6 +2,7 @@
 // Design workbench commands. Run through npm scripts, e.g. `npm run design:check`.
 //
 //   check                         static checks of the canvas and the design system copy
+//   build [--page <id>] [--check] write generated boards from design/canvas/src/screen-NN.js
 //   install-ds [--version <id>]   copy the design system into design/canvas/project/ds/kms
 //   export <canvas|system> [--all] [--since <commit>]
 //                                 list files to publish to Claude Design since the last publish
@@ -14,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import {
   REPO, CANVAS_DIR, CANVAS_ROOT, SYSTEM_DIR, SYSTEM_ROOT, SYNC_FILE, SHOTS_DIR,
   DS_INSTALL_FILES, DS_INSTALL_DIR, toPosix,
@@ -69,7 +71,7 @@ function walk(dir, base = dir, out = []) {
 
 // ---- check ---------------------------------------------------------------
 
-function check() {
+async function check() {
   const errors = [];
   const warnings = [];
   let canvas;
@@ -93,7 +95,12 @@ function check() {
   const known = new Set(fs.existsSync(installed) ? componentNames(installed) : []);
   for (const file of files) {
     const info = inspectArtboard(file);
-    for (const p of info.problems) errors.push(`${file}: ${p}`);
+    // The components-first lint applies to screen pages; the style rounds are an archive.
+    const current = String((boards[file] || {}).page || '').startsWith('screen-');
+    for (const p of info.problems) {
+      if (current || !/native <|acts as a control/.test(p)) errors.push(`${file}: ${p}`);
+    }
+    if (current) for (const w of info.warnings) warnings.push(`${file}: ${w}`);
     for (const name of Object.keys(info.components)) {
       if (!info.loadsBundle) errors.push(`${file}: uses ${name} but does not load ds/kms/components/bundle.js`);
       else if (!known.has(name)) errors.push(`${file}: ${name} is not in the installed design system`);
@@ -106,11 +113,71 @@ function check() {
       + 'Run "npm run design:install-ds" after publishing the design system, or revert the canvas copy.');
   }
 
+  for (const diff of await generatedDrift()) {
+    errors.push(`${diff.file}: differs from its source ${diff.source}. Edit the source and run "npm run design:build", `
+      + 'or remove the board from the source if it is now hand-made.');
+  }
+
   for (const w of warnings) console.warn(`warning: ${w}`);
   for (const e of errors) console.error(`error: ${e}`);
   console.log(`design:check: ${files.size} artboards, ${known.size} components, `
     + `${errors.length} errors, ${warnings.length} warnings`);
   return errors.length ? 1 : 0;
+}
+
+// ---- build ---------------------------------------------------------------
+// Screen sources in design/canvas/src/screen-NN.js export `page` and `boards()`,
+// built with tools/design/lib/artboard.js (ADR 0040).
+
+const SRC_DIR = path.join(CANVAS_ROOT, 'src');
+// A checkout may convert line endings; generated boards are compared with LF.
+const readLf = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
+
+async function screenSources(page) {
+  if (!fs.existsSync(SRC_DIR)) return [];
+  const out = [];
+  for (const name of fs.readdirSync(SRC_DIR).filter((f) => /^screen-\d+\.js$/.test(f)).sort()) {
+    const mod = await import(pathToFileURL(path.join(SRC_DIR, name)).href);
+    if (page && mod.page !== page) continue;
+    out.push({ source: `design/canvas/src/${name}`, page: mod.page, boards: mod.boards() });
+  }
+  return out;
+}
+
+async function generatedDrift(page) {
+  const drift = [];
+  for (const src of await screenSources(page)) {
+    for (const b of src.boards) {
+      const target = path.join(CANVAS_DIR, b.file);
+      const current = fs.existsSync(target) ? readLf(target) : null;
+      if (current !== b.html) drift.push({ file: b.file, source: src.source });
+    }
+  }
+  return drift;
+}
+
+async function build(args) {
+  if (args.check) {
+    const drift = await generatedDrift(args.page);
+    for (const d of drift) console.error(`differs: ${d.file} (source ${d.source})`);
+    console.log(`design:build --check: ${drift.length} boards differ from their sources`);
+    return drift.length ? 1 : 0;
+  }
+  const sources = await screenSources(args.page);
+  if (!sources.length) { console.error('No screen source matches.'); return 1; }
+  let written = 0;
+  for (const src of sources) {
+    for (const b of src.boards) {
+      const target = path.join(CANVAS_DIR, b.file);
+      if (fs.existsSync(target) && readLf(target) === b.html) continue;
+      fs.writeFileSync(target, b.html);
+      console.log(`wrote  ${b.file}`);
+      written++;
+    }
+  }
+  console.log(`design:build: ${sources.length} screen sources, ${written} boards written. `
+    + 'Place new boards in canvas.json, then run design:check.');
+  return 0;
 }
 
 // ---- install-ds ----------------------------------------------------------
@@ -327,10 +394,10 @@ async function shots(args) {
 // ---- main ----------------------------------------------------------------
 
 const args = parseArgs(process.argv.slice(2));
-const commands = { check, 'install-ds': installDs, export: exportFiles, import: importFiles, shots };
+const commands = { check, build, 'install-ds': installDs, export: exportFiles, import: importFiles, shots };
 const cmd = commands[args._[0]];
 if (!cmd) {
-  console.error('Commands: check | install-ds | export | import | shots. See the header of tools/design/cli.js.');
+  console.error('Commands: check | build | install-ds | export | import | shots. See the header of tools/design/cli.js.');
   process.exit(2);
 }
 Promise.resolve(cmd(args)).then((code) => process.exit(code || 0), (err) => {

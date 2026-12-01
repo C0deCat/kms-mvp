@@ -9,6 +9,7 @@
   "scripts": {
     "design": "node tools/design/server.js",
     "design:check": "node tools/design/cli.js check",
+    "design:build": "node tools/design/cli.js build",
     "design:install-ds": "node tools/design/cli.js install-ds",
     "design:export": "node tools/design/cli.js export",
     "design:import": "node tools/design/cli.js import",
