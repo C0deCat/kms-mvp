@@ -92,7 +92,7 @@ export interface ConfirmDialogProps { title: string; description?: string; confi
 export declare function ConfirmDialog(props: ConfirmDialogProps): React.ReactElement | null;
 
 export type MarkedText = (string | { mark: string } | { text: string })[];
-export interface SearchResultProps { title: string; type?: string; icon?: string; service?: string; callNumber?: string; source?: (string | { text: string; href?: string })[]; href?: string; openLabel?: string; excerpt?: MarkedText; lang?: string; match?: 'exact' | 'semantic' | 'crossLanguage'; matchNote?: string; replaces?: { text: string; href?: string; openLabel?: string }; replacedBy?: { text: string; href?: string }; comments?: { author: string; visibility: 'group' | 'private'; text: MarkedText | string }[]; references?: { text: string; href?: string }[]; text?: string; expanded?: boolean; extraAction?: React.ReactNode; }
+export interface SearchResultProps { title: string; type?: string; icon?: string; service?: string; callNumber?: string; source?: (string | { text: string; href?: string })[]; href?: string; openLabel?: string; excerpt?: MarkedText; lang?: string; titleLang?: string; textLang?: string; match?: 'exact' | 'semantic' | 'crossLanguage'; matchNote?: string; replaces?: { text: string; href?: string; openLabel?: string }; replacedBy?: { text: string; href?: string }; comments?: { author: string; visibility: 'group' | 'private'; text: MarkedText | string }[]; references?: { text: string; href?: string }[]; text?: string; expanded?: boolean; extraAction?: React.ReactNode; }
 export declare function SearchResult(props: SearchResultProps): React.ReactElement | null;
 
 export interface SearchResultsProps { items: SearchResultProps[]; label?: string; }

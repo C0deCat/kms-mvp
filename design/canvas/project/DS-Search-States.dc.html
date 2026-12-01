@@ -56,11 +56,11 @@ body{margin:0;background:var(--ground)}
 
     <header style="display: flex; flex-direction: column; gap: 16px">
       <x-import component-from-global-scope="Kms.WorkspaceHeading" workspace="Пепел Вейрмута"></x-import>
-      <x-import component-from-global-scope="Kms.SearchField" label="Поиск в пространстве «Пепел Вейрмута»" default-value="короткий отдых"></x-import>
     </header>
 
     <section aria-labelledby="st-loading" style="display: flex; flex-direction: column; gap: 14px; max-width: 940px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
       <h2 id="st-loading" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Загрузка</h2>
+      <x-import component-from-global-scope="Kms.SearchField" label="Поиск в пространстве «Пепел Вейрмута»" default-value="короткий отдых"></x-import>
       <p role="status" style="margin: 0; font-size: 15px; color: var(--ink)">Ищем «короткий отдых» в пространстве «Пепел Вейрмута»…</p>
       <x-import component-from-global-scope="Kms.Skeleton" label="Загрузка результатов" lines="{{three}}"></x-import>
       <x-import component-from-global-scope="Kms.Skeleton" label="Загрузка результатов" lines="{{two}}"></x-import>
@@ -68,31 +68,44 @@ body{margin:0;background:var(--ground)}
 
     <section aria-labelledby="st-empty" style="display: flex; flex-direction: column; gap: 14px; max-width: 940px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
       <h2 id="st-empty" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Ничего не найдено</h2>
+      <x-import component-from-global-scope="Kms.SearchField" label="Поиск в пространстве «Пепел Вейрмута»" default-value="кароткий одтых"></x-import>
       <x-import component-from-global-scope="Kms.SearchSummary" query="кароткий одтых" count="{{zero}}"></x-import>
       <x-import component-from-global-scope="Kms.EmptyState" icon="search" title="Ничего не найдено" description="Проверьте написание или опишите ситуацию своими словами. Запрос остаётся в поле поиска, его можно поправить.">
-        <x-import component-from-global-scope="Kms.Button" href="#">Искать «короткий отдых»</x-import>
+        <x-import component-from-global-scope="Kms.Button">Искать «короткий отдых»</x-import>
       </x-import>
     </section>
 
     <section aria-labelledby="st-filter" style="display: flex; flex-direction: column; gap: 14px; max-width: 940px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
       <h2 id="st-filter" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Ничего не найдено с фильтром</h2>
+      <x-import component-from-global-scope="Kms.SearchField" label="Поиск в пространстве «Пепел Вейрмута»" default-value="привал у ворот"></x-import>
       <x-import component-from-global-scope="Kms.SearchSummary" query="привал у ворот" count="{{four}}" shown="{{zero}}"></x-import>
       <x-import component-from-global-scope="Kms.SearchFilters" items="{{audioFilter}}"></x-import>
       <x-import component-from-global-scope="Kms.EmptyState" icon="filter" title="В аудиозаписях ничего не найдено" description="По запросу «привал у ворот» есть 4 результата других типов.">
-        <x-import component-from-global-scope="Kms.Button" href="#">Показать все типы</x-import>
+        <x-import component-from-global-scope="Kms.Button">Показать все типы</x-import>
       </x-import>
+    </section>
+
+    <section aria-labelledby="st-aifail" style="display: flex; flex-direction: column; gap: 14px; max-width: 940px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-aifail" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Сбой сервиса AI</h2>
+      <x-import component-from-global-scope="Kms.SearchField" label="Поиск в пространстве «Пепел Вейрмута»" default-value="короткий отдых"></x-import>
+      <x-import component-from-global-scope="Kms.Notice" tone="warning" title="Поиск по смыслу и на другом языке временно недоступен" description="Сервис AI не ответил. Ниже только точные совпадения. Повтор выполнит тот же запрос в этом пространстве.">
+        <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="refresh">Повторить</x-import>
+      </x-import>
+      <x-import component-from-global-scope="Kms.SearchResults" items="{{ruleOnly}}"></x-import>
     </section>
 
     <section aria-labelledby="st-down" style="display: flex; flex-direction: column; gap: 14px; max-width: 940px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
       <h2 id="st-down" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Справочник недоступен</h2>
+      <x-import component-from-global-scope="Kms.SearchField" label="Поиск в пространстве «Пепел Вейрмута»" default-value="короткий отдых"></x-import>
       <x-import component-from-global-scope="Kms.Notice" tone="warning" title="Справочник 5etools не отвечает" description="Статьи справочника не показаны. Результаты из пространства ниже полные. При повторе запрос «короткий отдых» сохранится.">
         <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="refresh">Повторить</x-import>
       </x-import>
-      <x-import component-from-global-scope="Kms.SearchResults" items="{{downResults}}"></x-import>
+      <x-import component-from-global-scope="Kms.SearchResults" items="{{ruleOnly}}"></x-import>
     </section>
 
     <section aria-labelledby="st-off" style="display: flex; flex-direction: column; gap: 14px; max-width: 940px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
       <h2 id="st-off" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Справочники не подключены (видит редактор пространства)</h2>
+      <x-import component-from-global-scope="Kms.SearchField" label="Поиск в пространстве «Пепел Вейрмута»" default-value="короткий отдых"></x-import>
       <x-import component-from-global-scope="Kms.Notice" icon="externalLink" title="Справочники не подключены" description="Статьи 5etools не ищутся. Справочник подключается в настройках пространства, в разделе модуля НРИ. Остальной поиск работает.">
         <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" href="#">Открыть настройки</x-import>
         <x-import component-from-global-scope="Kms.Button" variant="text">Не показывать</x-import>
@@ -101,6 +114,7 @@ body{margin:0;background:var(--ground)}
 
     <section aria-labelledby="st-notext" style="display: flex; flex-direction: column; gap: 14px; max-width: 940px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
       <h2 id="st-notext" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Статья справочника без текста</h2>
+      <x-import component-from-global-scope="Kms.SearchField" label="Поиск в пространстве «Пепел Вейрмута»" default-value="Player’s Handbook"></x-import>
       <x-import component-from-global-scope="Kms.SearchResults" items="{{noText}}"></x-import>
     </section>
 
@@ -109,7 +123,7 @@ body{margin:0;background:var(--ground)}
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1920}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2720}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
@@ -119,13 +133,13 @@ class Component extends DCLogic {
         { label: 'PDF', count: 0, icon: 'pdf' }, { label: 'Аудиозаписи', count: 0, icon: 'audio', active: true }, { label: 'Доски', count: 0, icon: 'board' },
         { label: 'Справочники', count: 0, icon: 'externalLink' }
       ],
-      downResults: [
+      ruleOnly: [
         { callNumber: 'ДП 03', type: 'Страница', icon: 'page', title: 'Отдых в пути', source: [{ text: 'Правила', href: '#' }, { text: 'Домашние правила', href: '#' }],
           replaces: { text: 'PHB 2024 с. 181 · Short Rest', href: '#' },
           excerpt: [{ mark: 'Короткий отдых' }, ' в пути длится полчаса, если отряд не сходит с дороги и никто не стоит в дозоре. В остальном действует правило книги.'] }
       ],
       noText: [
-        { callNumber: 'XPHB', service: '5etools', title: 'Player’s Handbook (2024)', source: ['Книга', 'XPHB'], openLabel: 'Открыть в 5etools' }
+        { callNumber: 'XPHB', service: '5etools', lang: 'en', title: 'Player’s Handbook (2024)', source: ['Книга', 'XPHB'], openLabel: 'Открыть в 5etools' }
       ]
     };
   }

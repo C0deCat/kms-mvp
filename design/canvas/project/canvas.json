@@ -148,7 +148,7 @@
     },
     "DS-Search-States.dc.html": {
       "expand": "fill",
-      "h": 1920,
+      "h": 2720,
       "page": "kms-catalog",
       "title": "Поиск · состояния · KMS Catalog",
       "w": 1440,
@@ -163,10 +163,10 @@
   "designSystems": [
     {
       "artifact": "https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ",
-      "copiedAt": "2026-12-01T05:08:40Z",
+      "copiedAt": "2026-12-01T07:11:30Z",
       "namespace": "kms",
       "title": "KMS Catalog",
-      "version": "1796101713-bd8c"
+      "version": "1796109083-bcf0"
     }
   ],
   "launch": {

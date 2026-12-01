@@ -119,8 +119,8 @@
   function WorkspaceHeading(props) {
     var name = props.workspace || 'Пространство';
     return h('h1', { className: 'kms-heading' }, props.prefix || 'Поиск в пространстве',
-      h('button', { type: 'button', className: 'kms-switcher', 'aria-haspopup': 'menu', 'aria-label': 'Пространство «' + name + '». Сменить пространство' },
-        '«' + name + '»', h(Icon, { name: 'chevronDown', size: 22, strokeWidth: 1.8 })));
+      h('button', { type: 'button', className: 'kms-switcher', 'aria-haspopup': 'menu' },
+        '«' + name + '»', h('span', { className: 'kms-vh' }, ' (сменить пространство)'), h(Icon, { name: 'chevronDown', size: 22, strokeWidth: 1.8 })));
   }
 
   function SearchField(props) {
@@ -469,7 +469,7 @@
     var refs = (props.references || []).length ? h('p', { className: 'kms-result__refs' },
       h('span', { className: 'kms-result__label' }, 'Ссылаются на фрагмент'),
       props.references.map(function (r, i) { return h(RelationChip, { key: i, href: r.href }, r.text); })) : null;
-    var text = external && props.text ? h('div', { className: cx('kms-result__text', !expanded && 'kms-result__text--clamped'), id: id + '-text' },
+    var text = external && props.text ? h('div', { className: cx('kms-result__text', !expanded && 'kms-result__text--clamped'), id: id + '-text', lang: props.textLang || props.lang },
       renderMarkdown(props.text)) : null;
     var actions = h('div', { className: 'kms-result__actions' },
       external
@@ -482,7 +482,7 @@
       h('div', { className: 'kms-result__main' },
         h('div', { className: 'kms-result__meta' }, badge,
           props.source ? h('span', { className: 'kms-result__source' }, renderSubtitle(props.source)) : null),
-        h('h3', { id: id, className: 'kms-result__title' }, h('a', { href: props.href || '#' }, props.title)),
+        h('h3', { id: id, className: 'kms-result__title', lang: props.titleLang || props.lang }, h('a', { href: props.href || '#' }, props.title)),
         replaces, replacedBy,
         props.excerpt ? h('p', { className: 'kms-result__excerpt', lang: props.lang }, renderMarked(props.excerpt)) : null,
         matchNote, text, comments, refs, actions));
@@ -505,10 +505,12 @@
     var shown = props.shown !== undefined && props.shown !== n
       ? 'Показано ' + props.shown + ' из ' + n
       : n + ' ' + plural(n, 'результат', 'результата', 'результатов');
-    return h('div', { className: 'kms-summary', role: 'status' },
-      h('h2', { className: 'kms-summary__title' }, shown, ' по запросу ', h('q', null, props.query)),
-      h('button', { type: 'button', className: 'kms-chip', 'aria-haspopup': 'listbox' },
-        props.sortLabel || 'Сначала самые подходящие', h(Icon, { name: 'chevronDown', size: 15 })));
+    // Only the count is a live region; the sort control stays outside it and is hidden when nothing is shown.
+    var visible = props.shown !== undefined ? props.shown : n;
+    return h('div', { className: 'kms-summary' },
+      h('h2', { className: 'kms-summary__title' }, h('span', { role: 'status' }, shown, ' по запросу ', h('q', null, props.query))),
+      visible > 0 ? h('button', { type: 'button', className: 'kms-chip', 'aria-haspopup': 'listbox' },
+        props.sortLabel || 'Сначала самые подходящие', h(Icon, { name: 'chevronDown', size: 15 })) : null);
   }
 
   function SearchFilters(props) {
