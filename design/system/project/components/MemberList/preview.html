@@ -1,0 +1,9 @@
+<!-- @dsCard group="Settings" height=430 -->
+<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
+<div id="root" style="padding: 16px"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('div', null, h(K.MemberList,{label:'Участники',items:[{name:'Вика',meta:'Вы',role:'Владелец'},{name:'Олег',role:'Участник',actionLabel:'Отозвать доступ',danger:true}]}), h(K.MemberList,{label:'Приглашения',items:[{name:'ira@example.test',meta:'Приглашение отправлено',pending:true,actionLabel:'Отменить приглашение'}]}), h(K.MemberList,{label:'Приглашения',items:[],emptyTitle:'Нет ожидающих приглашений'}))));
+})();
+</script>

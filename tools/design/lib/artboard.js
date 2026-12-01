@@ -67,7 +67,7 @@ export function normalizeLegacyDatabaseNav(html) {
 
 // The one sidebar fixture of the campaign workspace. `state`:
 // full (campaign with files), imported (right after the Notion import), empty (new workspace).
-export function sidebar(current, state = 'full', account = 'Вика') {
+export function sidebar(current, state = 'full', account = 'Вика', accountMenu = false) {
   let s = '  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">\n';
   s += nav('home', 'Главная', { current: current === 'home' });
   if (state === 'full' || state === 'imported') {
@@ -87,22 +87,35 @@ export function sidebar(current, state = 'full', account = 'Вика') {
     s += '    </x-import>\n';
   }
   s += `    <x-import component-from-global-scope="Kms.SidebarFooter">
-      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="${account}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"${current === 'settings' ? ' current="{{yes}}"' : ''}></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="${account}"${accountMenu ? ' expanded="{{yes}}"' : ''}></x-import>${accountMenu ? '\n      <x-import component-from-global-scope="Kms.AccountMenu" name="' + account + '" email="vika@example.test" docked="{{yes}}"></x-import>' : ''}
     </x-import>
   </x-import>
 `;
   return s;
 }
 
+const htmlAttribute = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+export function mount(name, attrs = {}, children = '') {
+  const props = Object.entries(attrs).filter(([, value]) => value !== undefined && value !== null).map(([key, value]) => {
+    const attr = key.replace(/[A-Z]/g, (letter) => '-' + letter.toLowerCase());
+    const text = typeof value === 'boolean' ? (value ? '{{yes}}' : '{{no}}') : htmlAttribute(value);
+    return ' ' + attr + '="' + text + '"';
+  }).join('');
+  return '\n    <x-import component-from-global-scope="Kms.' + name + '"' + props + '>' + (children ?? '') + '</x-import>\n';
+}
+
 const strip = (s) => s.replace(/^\n+|\n+$/g, '');
 
 // Returns { file, html } for one full-page artboard. `height` is the board's preview height:
 // keep it equal to the rendered page so nothing is cut off.
-export function board(name, title, height, body, vals, { current, state = 'full', width = 880, account = 'Вика' } = {}) {
+export function board(name, title, height, body, vals, { current, state = 'full', width = 880, account = 'Вика', accountMenu = false, showSidebar = true } = {}) {
   const all = Object.assign({ yes: true, no: false }, vals);
-  let html = HEAD.replace('%TITLE%', title) + sidebar(current, state, account);
-  html += '  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)">\n';
+  let html = HEAD.replace('%TITLE%', title);
+  if (showSidebar) html += sidebar(current, state, account, accountMenu);
+  const padding = showSidebar ? '; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)' : '';
+  html += '  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box' + padding + '">\n';
   html += `  <div style="max-width: ${width}px; display: flex; flex-direction: column; gap: 24px">\n`;
   html += strip(body) + '\n';
   html += '  </div>\n  </main>\n</div>\n</x-import>\n</x-dc>\n';

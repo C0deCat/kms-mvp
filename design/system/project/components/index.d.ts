@@ -183,7 +183,7 @@ export declare function PagePicker(props: PagePickerProps): React.ReactElement |
 
 // ---- Forms, import, PDF viewer, transcript (ADR 0036) ----
 export type FieldOption = string | { value: string; label: string };
-export interface FieldProps { label: string; kind?: 'text' | 'number' | 'select' | 'textarea' | 'file'; buttonLabel?: string; accept?: string; value?: string | number; options?: FieldOption[]; hint?: InlinePart[] | string; error?: InlinePart[] | string; hideLabel?: boolean; inline?: boolean; suffix?: string; width?: number; rows?: number; min?: number; max?: number; placeholder?: string; disabled?: boolean; }
+export interface FieldProps { label: string; kind?: 'text' | 'number' | 'password' | 'email' | 'select' | 'textarea' | 'file'; autoComplete?: string; buttonLabel?: string; accept?: string; value?: string | number; options?: FieldOption[]; hint?: InlinePart[] | string; error?: InlinePart[] | string; hideLabel?: boolean; inline?: boolean; suffix?: string; width?: number; rows?: number; min?: number; max?: number; placeholder?: string; disabled?: boolean; }
 export declare function Field(props: FieldProps): React.ReactElement | null;
 export interface AudienceOption { value: string; title: string; description: string; }
 export interface AudienceChoiceProps { value?: 'private' | 'group' | string; legend?: string; options?: AudienceOption[]; }
@@ -213,3 +213,14 @@ export interface RecapDraftProps { title: string; source?: InlinePart[] | string
 export declare function RecapDraft(props: RecapDraftProps): React.ReactElement | null;
 export declare const iconNames: string[];
 export declare const widgetKinds: { name: string; desc: string; icon: string }[];
+
+export interface SettingsWindowProps { title?: string; sections: { label?: string; items: { id: string; label: string; href?: string }[] }[]; active: string; sectionLabel?: string; modal?: boolean; scrim?: boolean; background?: boolean; children?: React.ReactNode; }
+export declare function SettingsWindow(props: SettingsWindowProps): React.ReactElement;
+export interface SettingRowProps { label: string; description?: string | InlinePart[]; lang?: string; children?: React.ReactNode; }
+export declare function SettingRow(props: SettingRowProps): React.ReactElement;
+export interface MemberListProps { label: string; readOnly?: boolean; emptyTitle?: string; emptyDescription?: string; items: { name: string; meta?: string; role?: string; you?: boolean; pending?: boolean; actionLabel?: string; danger?: boolean; onAction?: () => void }[]; }
+export declare function MemberList(props: MemberListProps): React.ReactElement;
+export interface ApiKeyFieldProps { state: 'empty' | 'connected' | 'invalid'; suffix?: string; value?: string; hint?: string; error?: string; onConnect?: () => void; onRemove?: () => void; }
+export declare function ApiKeyField(props: ApiKeyFieldProps): React.ReactElement;
+export interface SourceVersionListProps { readOnly?: boolean; emptyTitle?: string; emptyDescription?: string; items: { title: string; lang?: string; description?: string; version: string; versions: string[] }[]; }
+export declare function SourceVersionList(props: SourceVersionListProps): React.ReactElement;

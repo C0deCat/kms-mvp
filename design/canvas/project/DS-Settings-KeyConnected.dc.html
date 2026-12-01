@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Аккаунт · ключ подключён</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+      <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная" current="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="НПС" count="48"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Случайные встречи"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="9"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="4" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Карты" count="2" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="3" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)">
+  <div style="max-width: 920px; display: flex; flex-direction: column; gap: 24px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="Пепел Вейрмута" access="{{no}}" menu="{{no}}" meta="{{homeMeta}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.SettingsWindow" title="Настройки" active="account" section-label="Аккаунт" sections="{{navigation}}" modal="{{no}}"><h3>Аккаунт</h3>    <section aria-label="Профиль"><h4>Профиль</h4>
+    <x-import component-from-global-scope="Kms.SettingRow" label="Вика" description="vika@example.test · вход через Google">
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="logout" href="#artboard-DS-Settings-SignedOut">Выйти</x-import>
+</x-import>
+</section>    <section aria-label="Доступ к AI"><h4>Доступ к AI</h4>
+    <x-import component-from-global-scope="Kms.ApiKeyField" state="connected" suffix="9F2A"></x-import>
+</section></x-import>
+  </div>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "navigation": [
+        {
+          "items": [
+            {
+              "id": "account",
+              "label": "Аккаунт",
+              "href": "#artboard-DS-Settings-Account"
+            },
+            {
+              "id": "kms",
+              "label": "KMS",
+              "href": "#artboard-DS-Settings-Kms"
+            }
+          ]
+        },
+        {
+          "label": "Пространство",
+          "items": [
+            {
+              "id": "workspace",
+              "label": "Общие",
+              "href": "#artboard-DS-Settings-Workspace"
+            },
+            {
+              "id": "members",
+              "label": "Участники",
+              "href": "#artboard-DS-Settings-Members"
+            },
+            {
+              "id": "files",
+              "label": "Доступ к файлам",
+              "href": "#artboard-DS-Settings-Files"
+            },
+            {
+              "id": "export",
+              "label": "Экспорт",
+              "href": "#artboard-DS-Settings-ExportStart"
+            },
+            {
+              "id": "module",
+              "label": "Модуль НРИ",
+              "href": "#artboard-DS-Settings-Module"
+            }
+          ]
+        }
+      ],
+      "homeMeta": [
+        "Сессия 14 · Северная переправа"
+      ],
+      "language": [
+        "Русский",
+        "English"
+      ],
+      "themes": [
+        "Системная",
+        "Светлая",
+        "Тёмная"
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

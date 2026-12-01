@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Codex",
-    "at": "2026-12-01T18:09:16Z",
+    "at": "2026-12-01T18:13:47Z",
     "via": "Codex",
-    "note": "ADR 0041: add accessible form and access control boundaries (F-17)"
+    "note": "ADR 0042: settings navigation, setting rows, members, masked API keys and rules source versions"
   },
   "layout": "files",
   "libraries": [

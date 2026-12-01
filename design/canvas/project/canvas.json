@@ -567,6 +567,285 @@
       "w": 1440,
       "x": 0,
       "y": 2080.0
+    },
+    "DS-Settings-Entry.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Вход из меню аккаунта",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Settings-Account.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Аккаунт · пустой ключ",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "DS-Settings-KeyConnected.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Аккаунт · ключ подключён",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "DS-Settings-KeyInvalid.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Аккаунт · неверный ключ",
+      "w": 1440,
+      "x": 0,
+      "y": 1020
+    },
+    "DS-Settings-SignedOut.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Аккаунт · выход и вход через Google",
+      "w": 1440,
+      "x": 1520,
+      "y": 1020
+    },
+    "DS-Settings-Kms.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "KMS · устройства",
+      "w": 1440,
+      "x": 3040,
+      "y": 1020
+    },
+    "DS-Settings-KmsEmpty.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "KMS · нет устройств",
+      "w": 1440,
+      "x": 0,
+      "y": 2040
+    },
+    "DS-Settings-Workspace.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Пространство · общие настройки",
+      "w": 1440,
+      "x": 1520,
+      "y": 2040
+    },
+    "DS-Settings-Rename.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Пространство · переименование",
+      "w": 1440,
+      "x": 3040,
+      "y": 2040
+    },
+    "DS-Settings-Renamed.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Пространство · имя сохранено",
+      "w": 1440,
+      "x": 0,
+      "y": 3060
+    },
+    "DS-Settings-Members.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Участники и ожидающие приглашения",
+      "w": 1440,
+      "x": 1520,
+      "y": 3060
+    },
+    "DS-Settings-Invite.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Приглашение · адрес с ошибкой",
+      "w": 1440,
+      "x": 0,
+      "y": 4080
+    },
+    "DS-Settings-InviteSent.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Приглашение отправлено",
+      "w": 1440,
+      "x": 1520,
+      "y": 4080
+    },
+    "DS-Settings-InviteCancelled.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Приглашение отменено",
+      "w": 1440,
+      "x": 3040,
+      "y": 4080
+    },
+    "DS-Settings-Revoke.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Отзыв доступа · подтверждение",
+      "w": 1440,
+      "x": 0,
+      "y": 5100
+    },
+    "DS-Settings-Files.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Доступ к файлам и видимость папок",
+      "w": 1440,
+      "x": 3040,
+      "y": 5100
+    },
+    "DS-Settings-Export.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Экспорт пространства · подготовка",
+      "w": 1440,
+      "x": 1520,
+      "y": 6120
+    },
+    "DS-Settings-ExportDone.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Экспорт пространства · архив готов",
+      "w": 1440,
+      "x": 0,
+      "y": 7140
+    },
+    "DS-Settings-Module.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "page": "screen-12",
+      "title": "Модуль НРИ · пак и источники",
+      "w": 1440,
+      "x": 1520,
+      "y": 7140
+    },
+    "DS-Settings-ModuleOffline.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "page": "screen-12",
+      "title": "Модуль НРИ · справочник недоступен",
+      "w": 1440,
+      "x": 3040,
+      "y": 7140
+    },
+    "DS-Settings-Member.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Пространство · вид участника",
+      "w": 1440,
+      "x": 0,
+      "y": 8220
+    },
+    "DS-Settings-ModuleEmpty.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Модуль НРИ · источников нет",
+      "w": 1440,
+      "x": 0,
+      "y": 10260
+    },
+    "DS-Settings-InviteStart.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Приглашение · новый участник",
+      "w": 1440,
+      "x": 3040,
+      "y": 3060
+    },
+    "DS-Settings-Revoked.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Доступ отозван",
+      "w": 1440,
+      "x": 1520,
+      "y": 5100
+    },
+    "DS-Settings-ExportStart.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Экспорт пространства · начать",
+      "w": 1440,
+      "x": 0,
+      "y": 6120
+    },
+    "DS-Settings-ExportError.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Экспорт пространства · ошибка",
+      "w": 1440,
+      "x": 3040,
+      "y": 6120
+    },
+    "DS-Settings-MemberPeople.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Участники · только просмотр",
+      "w": 1440,
+      "x": 1520,
+      "y": 8220
+    },
+    "DS-Settings-MemberFiles.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Доступ к файлам · только просмотр",
+      "w": 1440,
+      "x": 3040,
+      "y": 8220
+    },
+    "DS-Settings-MemberModule.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Модуль НРИ · только просмотр",
+      "w": 1440,
+      "x": 0,
+      "y": 9240
+    },
+    "DS-Settings-MemberAccount.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Аккаунт участника",
+      "w": 1440,
+      "x": 1520,
+      "y": 9240
+    },
+    "DS-Settings-MemberKms.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "KMS · настройки участника",
+      "w": 1440,
+      "x": 3040,
+      "y": 9240
     }
   },
   "createdOnFiles": {
@@ -685,6 +964,14 @@
       "w": 240,
       "x": 0,
       "y": -300
+    },
+    "screen-12-title": {
+      "kind": "title1",
+      "page": "screen-12",
+      "text": "Настройки · аккаунт, KMS и пространство",
+      "maxW": 4480,
+      "x": 0,
+      "y": -300
     }
   },
   "order": [
@@ -750,7 +1037,38 @@
     "DS-Transcript-NoAI.dc.html",
     "DS-Transcript-Retry.dc.html",
     "DS-Transcript-Draft.dc.html",
-    "DS-Transcript-Saved.dc.html"
+    "DS-Transcript-Saved.dc.html",
+    "DS-Settings-Entry.dc.html",
+    "DS-Settings-Account.dc.html",
+    "DS-Settings-KeyConnected.dc.html",
+    "DS-Settings-KeyInvalid.dc.html",
+    "DS-Settings-SignedOut.dc.html",
+    "DS-Settings-Kms.dc.html",
+    "DS-Settings-KmsEmpty.dc.html",
+    "DS-Settings-Workspace.dc.html",
+    "DS-Settings-Rename.dc.html",
+    "DS-Settings-Renamed.dc.html",
+    "DS-Settings-Members.dc.html",
+    "DS-Settings-InviteStart.dc.html",
+    "DS-Settings-Invite.dc.html",
+    "DS-Settings-InviteSent.dc.html",
+    "DS-Settings-InviteCancelled.dc.html",
+    "DS-Settings-Revoke.dc.html",
+    "DS-Settings-Revoked.dc.html",
+    "DS-Settings-Files.dc.html",
+    "DS-Settings-ExportStart.dc.html",
+    "DS-Settings-Export.dc.html",
+    "DS-Settings-ExportError.dc.html",
+    "DS-Settings-ExportDone.dc.html",
+    "DS-Settings-Module.dc.html",
+    "DS-Settings-ModuleOffline.dc.html",
+    "DS-Settings-Member.dc.html",
+    "DS-Settings-MemberPeople.dc.html",
+    "DS-Settings-MemberFiles.dc.html",
+    "DS-Settings-MemberModule.dc.html",
+    "DS-Settings-MemberAccount.dc.html",
+    "DS-Settings-MemberKms.dc.html",
+    "DS-Settings-ModuleEmpty.dc.html"
   ],
   "pages": [
     {
@@ -792,6 +1110,10 @@
     {
       "id": "screen-11",
       "name": "11 · Audio Recording, Transcript, and Recap"
+    },
+    {
+      "id": "screen-12",
+      "name": "12 · Settings"
     },
     {
       "id": "screen-13",
