@@ -25,6 +25,7 @@ Design the main MVP screens on the Claude Design canvas. First, choose the overa
 - [x] Rebuild screens 2, 6 and 11 from KMS Catalog components, adding eleven new components, and repeat review and acceptance ([ADR 0036](../../decisions/0036-components-for-import-pdf-transcript.md)).
 - [x] Move design work to local renders with a sync at milestone end (ADR 0037). Make recordings ordinary files linked from the session template (ADR 0038). Put «Краткое содержание» in the recording header, and give the PDF viewer a toolbar, a contents panel, and long A4 boards (ADR 0039). Screens 6, 10 and 11 are accepted again.
 - [x] Build and accept screens 12, 4 and 8 on their own pages in the [completed screens 12, 4 and 8 plan](../completed/2026-12-01-screens-04-08-12.md) ([ADR 0041](../../decisions/0041-screens-04-08-12-milestone.md)).
+- [ ] Re-check screens 12, 4 and 8 locally, fix what the check finds, and sync the canvas and KMS Catalog to Claude Design with `$claude-design-sync`.
 - [ ] Build screen 9 with its states on its own page.
 - [x] Decide to accept dialogue on artboards and specify the behavior they cannot show, without prototypes ([ADR 0025](../../decisions/0025-acceptance-on-artboards.md)).
 - [x] Run the independent review and dialogue acceptance of screen 7 on its artboards, specifying the behavior for F-01 to F-04 ([search acceptance](../../design/iterations/2026-12-01-workspace-search.md#dialogue-acceptance)). Screen 7 is Accepted, and the Replaces linking step moves to screens 3 and 6 ([ADR 0026](../../decisions/0026-replaces-link-in-editor.md)).

@@ -54,6 +54,15 @@ A separate reviewer checked all 32 artboards. The first review found clipped rig
 
 Accepted on the local artboards under [ADR 0025](../../decisions/0025-acceptance-on-artboards.md). Baseline `1713b69`. The reviewed version is the screen 4 milestone snapshot in this commit. All 32 artboards were rendered and checked at their frame dimensions, with zero workbench errors and warnings. All 215 Chromium render tests passed.
 
+## Pre-Sync Check
+
+Before the milestone sync, all 78 boards of screens 12, 4 and 8 were reshot locally, with no render issues. Two visual issues were found on screen 4 and handled without changing how the screen works, so acceptance stands:
+
+- The random table had no selection column, so its first column sat against the table border. `DataTable` now insets the first column in that case. Rows with merged cells, such as «Новая запись», keep their position.
+- Relation chips such as «Северная переправа» wrap onto two lines in the НПС table. Keeping them on one line pushed «Заметки мастера» past the right edge of the full-width table, so that change was reverted. The wrapping is tracked with the same problem in `FileTable` under [F-18](../../plans/open-findings.md).
+
+After the fix, `design:check` reported 141 artboards with zero errors, and all 230 render tests passed.
+
 ## Open Findings
 
-No open screen 4 findings. The linked Session 14 destinations are included in the next screen 8 phase.
+[F-18](../../plans/open-findings.md) now also covers relation chips that wrap in `DataTable`. The linked Session 14 destinations are included in the next screen 8 phase.
