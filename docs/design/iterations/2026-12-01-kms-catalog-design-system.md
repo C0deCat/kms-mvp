@@ -7,7 +7,7 @@ A game master opens the workspace home before Session 14 to search, check the ne
 ## Links and Scope
 
 - [KMS Catalog design system](https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ), described in the [design system guide](../../design-system/kms-catalog.md).
-- [Home on components](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Home) on the canvas page [KMS Catalog](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-kms-catalog).
+- [Home on components](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Home) on the canvas page [1 · Workspace Home](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-01).
 - Scope: the home in its normal state. Edit mode, the account menu, the reset dialog, and the widget states remain on the round 2 page as markup.
 
 ## Decisions

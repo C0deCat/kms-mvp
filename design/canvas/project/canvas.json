@@ -5,7 +5,7 @@
     "DS-Home.dc.html": {
       "expand": "fill",
       "h": 1560,
-      "page": "kms-catalog",
+      "page": "screen-01",
       "title": "Главная · KMS Catalog",
       "w": 1440,
       "x": 0,
@@ -86,7 +86,7 @@
     "DS-Edit.dc.html": {
       "expand": "fill",
       "h": 1720,
-      "page": "kms-catalog",
+      "page": "screen-01",
       "title": "Главная · настройка · KMS Catalog",
       "w": 1440,
       "x": 1520,
@@ -95,7 +95,7 @@
     "DS-Menu.dc.html": {
       "expand": "fill",
       "h": 1560,
-      "page": "kms-catalog",
+      "page": "screen-01",
       "title": "Главная · меню аккаунта · KMS Catalog",
       "w": 1440,
       "x": 3040,
@@ -104,7 +104,7 @@
     "DS-Reset.dc.html": {
       "expand": "fill",
       "h": 1720,
-      "page": "kms-catalog",
+      "page": "screen-01",
       "title": "Главная · подтверждение сброса · KMS Catalog",
       "w": 1440,
       "x": 4560,
@@ -113,7 +113,7 @@
     "DS-States.dc.html": {
       "expand": "fill",
       "h": 1640,
-      "page": "kms-catalog",
+      "page": "screen-01",
       "title": "Главная · состояния виджетов · KMS Catalog",
       "w": 1440,
       "x": 6080,
@@ -122,109 +122,109 @@
     "DS-Search.dc.html": {
       "expand": "fill",
       "h": 2080,
-      "page": "kms-catalog",
+      "page": "screen-07",
       "title": "Поиск · результаты · KMS Catalog",
       "w": 1440,
       "x": 0,
-      "y": 2240
+      "y": 0
     },
     "DS-Search-Semantic.dc.html": {
       "expand": "fill",
       "h": 1120,
-      "page": "kms-catalog",
+      "page": "screen-07",
       "title": "Поиск · по смыслу · KMS Catalog",
       "w": 1440,
       "x": 1520,
-      "y": 2240
+      "y": 0
     },
     "DS-Search-NoAI.dc.html": {
       "expand": "fill",
       "h": 1080,
-      "page": "kms-catalog",
+      "page": "screen-07",
       "title": "Поиск · без доступа к AI · KMS Catalog",
       "w": 1440,
       "x": 3040,
-      "y": 2240
+      "y": 0
     },
     "DS-Search-States.dc.html": {
       "expand": "fill",
       "h": 2720,
-      "page": "kms-catalog",
+      "page": "screen-07",
       "title": "Поиск · состояния · KMS Catalog",
       "w": 1440,
       "x": 4560,
-      "y": 2240
+      "y": 0
     },
     "DS-Page.dc.html": {
       "expand": "fill",
       "h": 1520,
-      "page": "kms-catalog",
+      "page": "screen-03",
       "title": "Страница · мастер · KMS Catalog",
       "w": 1440,
       "x": 0,
-      "y": 5560
+      "y": 0
     },
     "DS-Page-Editor.dc.html": {
       "expand": "fill",
       "h": 1960,
-      "page": "kms-catalog",
+      "page": "screen-03",
       "title": "Страница · редактор · KMS Catalog",
       "w": 1440,
       "x": 1520,
-      "y": 5560
+      "y": 0
     },
     "DS-Page-Reader.dc.html": {
       "expand": "fill",
       "h": 1400,
-      "page": "kms-catalog",
+      "page": "screen-03",
       "title": "Страница · читатель · KMS Catalog",
       "w": 1440,
       "x": 3040,
-      "y": 5560
+      "y": 0
     },
     "DS-Page-Access.dc.html": {
       "expand": "fill",
       "h": 1880,
-      "page": "kms-catalog",
+      "page": "screen-03",
       "title": "Страница · доступ · KMS Catalog",
       "w": 1440,
       "x": 4560,
-      "y": 5560
+      "y": 0
     },
     "DS-Page-Replaces.dc.html": {
       "expand": "fill",
       "h": 1240,
-      "page": "kms-catalog",
+      "page": "screen-03",
       "title": "Страница · заменяет · KMS Catalog",
       "w": 1440,
       "x": 6080,
-      "y": 5560
+      "y": 0
     },
     "DS-Page-Private.dc.html": {
       "expand": "fill",
       "h": 900,
-      "page": "kms-catalog",
+      "page": "screen-03",
       "title": "Личная заметка · KMS Catalog",
       "w": 1440,
       "x": 0,
-      "y": 7640
+      "y": 2080
     },
     "DS-Page-Phone.dc.html": {
       "h": 1700,
-      "page": "kms-catalog",
+      "page": "screen-03",
       "title": "Страница · телефон · KMS Catalog",
       "w": 390,
       "x": 1520,
-      "y": 7640
+      "y": 2080
     },
     "DS-Page-States.dc.html": {
       "expand": "fill",
       "h": 1900,
-      "page": "kms-catalog",
+      "page": "screen-03",
       "title": "Страница · состояния · KMS Catalog",
       "w": 1440,
       "x": 1990,
-      "y": 7640
+      "y": 2080
     }
   },
   "createdOnFiles": {
@@ -241,15 +241,15 @@
     }
   ],
   "launch": {
-    "page": "kms-catalog",
+    "page": "screen-01",
     "view": "canvas"
   },
   "notes": {
     "kmscatalogtitle": {
       "kind": "title1",
       "maxW": 7520,
-      "page": "kms-catalog",
-      "text": "KMS Catalog — главная и её состояния на компонентах дизайн-системы",
+      "page": "screen-01",
+      "text": "Главная пространства — главная, настройка, меню аккаунта, сброс, состояния виджетов",
       "w": 240,
       "x": 0,
       "y": -300
@@ -275,20 +275,20 @@
     "kmssearchtitle": {
       "kind": "title1",
       "maxW": 6000,
-      "page": "kms-catalog",
-      "text": "Экран 7 · Поиск в пространстве — результаты, поиск по смыслу, без доступа к AI, состояния",
+      "page": "screen-07",
+      "text": "Поиск в пространстве — результаты, поиск по смыслу, без доступа к AI, состояния",
       "w": 240,
       "x": 0,
-      "y": 1940
+      "y": -300
     },
     "kmspagetitle": {
       "kind": "title1",
       "maxW": 7520,
-      "page": "kms-catalog",
-      "text": "Экран 3 · Страница и редактор — мастер, редактор, читатель, доступ, «Заменяет», личная заметка, телефон, состояния",
+      "page": "screen-03",
+      "text": "Страница и редактор — мастер, редактор, читатель, доступ, «Заменяет», личная заметка, телефон, состояния",
       "w": 240,
       "x": 0,
-      "y": 5260
+      "y": -300
     }
   },
   "order": [
@@ -328,8 +328,16 @@
       "name": "Style round 2"
     },
     {
-      "id": "kms-catalog",
-      "name": "KMS Catalog"
+      "id": "screen-01",
+      "name": "1 · Workspace Home"
+    },
+    {
+      "id": "screen-03",
+      "name": "3 · Note Page and Editor"
+    },
+    {
+      "id": "screen-07",
+      "name": "7 · Workspace Search"
     }
   ],
   "title": "KMS MVP"

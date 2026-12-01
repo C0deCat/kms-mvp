@@ -6,7 +6,7 @@ A game master in the workspace «Пепел Вейрмута» searches during p
 
 ## Links and Scope
 
-The artboards are on the canvas page [KMS Catalog](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-kms-catalog), in a second row under the home states. They are static. Under [ADR 0025](../../decisions/0025-acceptance-on-artboards.md), acceptance runs on them without a prototype.
+The artboards are on the canvas page [7 · Workspace Search](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-07). They were first built on the shared page `kms-catalog`, which was split by screen in [ADR 0029](../../decisions/0029-canvas-page-per-screen.md). They are static. Under [ADR 0025](../../decisions/0025-acceptance-on-artboards.md), acceptance runs on them without a prototype.
 
 | Artboard | What it shows |
 | --- | --- |

@@ -34,6 +34,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0026](0026-replaces-link-in-editor.md) | Create Replaces references in the editor and the PDF viewer | Accepted |
 | [0027](0027-note-page-editor-and-restricted-blocks.md) | Edit pages in place and show restricted blocks only to their audience | Accepted |
 | [0028](0028-workspace-owner-sees-all.md) | The workspace owner can view all content | Accepted |
+| [0029](0029-canvas-page-per-screen.md) | One canvas page per screen | Accepted |
 
 ## Writing an ADR
 
