@@ -39,6 +39,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0031](0031-file-access-hierarchy.md) | Give files their own access: workspace, folder, file | Accepted |
 | [0032](0032-recognition-routes-and-retries.md) | Recognize locally only on this computer and retry only on request | Accepted |
 | [0033](0033-revoked-member-notes.md) | Keep a revoked member's personal notes in the workspace | Accepted |
+| [0034](0034-local-design-workbench.md) | Render and check designs locally with our own runtime | Accepted |
 
 ## Writing an ADR
 

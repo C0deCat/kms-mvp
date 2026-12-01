@@ -1,0 +1,23 @@
+{
+  "name": "kms-mvp-design-workbench",
+  "private": true,
+  "type": "module",
+  "description": "Local workbench for the KMS MVP canvas and design system in design/.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "design": "node tools/design/server.js",
+    "design:check": "node tools/design/cli.js check",
+    "design:install-ds": "node tools/design/cli.js install-ds",
+    "design:export": "node tools/design/cli.js export",
+    "design:import": "node tools/design/cli.js import",
+    "design:shots": "node tools/design/cli.js shots",
+    "test:design": "playwright test -c tests/design/playwright.config.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

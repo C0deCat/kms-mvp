@@ -19,6 +19,8 @@ The validator checks:
 
 It reports the file and line where available and says how to fix each issue. English is the project documentation language and is reviewed as part of acceptance. Source titles and quotations may stay in the original language. External URLs, the published canvas, and whether documents still match decisions are checked by [`$doc-gardening`](../../.agents/skills/doc-gardening/SKILL.md).
 
+When Node and the dependencies are installed, the hook also runs `npm run design:check`. The [design workbench](design-workbench.md) describes it, along with the render tests and the local viewer.
+
 Fix any blocking error and rerun the validation. The hook reads the Git index, performs no writes or network requests, and never creates a commit. The project currently uses the local hook. Reuse the same validator if CI is introduced.
 
 ## Skills

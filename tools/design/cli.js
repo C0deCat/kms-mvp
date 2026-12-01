@@ -1,0 +1,339 @@
+#!/usr/bin/env node
+// Design workbench commands. Run through npm scripts, e.g. `npm run design:check`.
+//
+//   check                         static checks of the canvas and the design system copy
+//   install-ds [--version <id>]   copy the design system into design/canvas/project/ds/kms
+//   export <canvas|system> [--all] [--since <commit>]
+//                                 list files to publish to Claude Design since the last publish
+//   export <canvas|system> --mark <version> [--url <artifact url>]
+//                                 record a finished publish in design/sync.json
+//   import <dir> <canvas|system> [--apply] [--delete]
+//                                 compare files read from Claude Design with the repo
+//   shots [--page <id>] [--board <id>] [--component <Name>] [--only canvas|system]
+//                                 screenshots into design/.shots/
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import {
+  REPO, CANVAS_DIR, CANVAS_ROOT, SYSTEM_DIR, SYSTEM_ROOT, SYNC_FILE, SHOTS_DIR,
+  DS_INSTALL_FILES, DS_INSTALL_DIR, toPosix,
+} from './lib/paths.js';
+import { readCanvas, artboardFiles, inspectArtboard } from './lib/canvas.js';
+import { componentNames } from './lib/ds.js';
+
+const ARTIFACTS = {
+  canvas: { root: CANVAS_ROOT, dir: CANVAS_DIR, rootRel: 'design/canvas' },
+  system: { root: SYSTEM_ROOT, dir: SYSTEM_DIR, rootRel: 'design/system' },
+};
+// Files the Claude Design types serve themselves; never imported or published.
+const TYPE_FILES = new Set(['project/support.js']);
+
+function parseArgs(argv) {
+  const args = { _: [] };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a.startsWith('--')) {
+      const key = a.slice(2);
+      const next = argv[i + 1];
+      if (next !== undefined && !next.startsWith('--')) { args[key] = next; i++; } else args[key] = true;
+    } else args._.push(a);
+  }
+  return args;
+}
+
+const read = (f) => fs.readFileSync(f);
+const sameBytes = (a, b) => fs.existsSync(a) && fs.existsSync(b) && read(a).equals(read(b));
+const normalize = (buf) => buf.toString('utf8').replace(/\r\n/g, '\n');
+
+function git(...args) {
+  return execFileSync('git', args, { cwd: REPO, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+}
+
+function readSync() {
+  if (!fs.existsSync(SYNC_FILE)) return {};
+  return JSON.parse(fs.readFileSync(SYNC_FILE, 'utf8'));
+}
+
+function writeSync(data) {
+  fs.writeFileSync(SYNC_FILE, JSON.stringify(data, null, 2) + '\n');
+}
+
+function walk(dir, base = dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full, base, out);
+    else out.push(toPosix(path.relative(base, full)));
+  }
+  return out;
+}
+
+// ---- check ---------------------------------------------------------------
+
+function check() {
+  const errors = [];
+  const warnings = [];
+  let canvas;
+  try {
+    canvas = readCanvas();
+  } catch (err) {
+    console.error(`canvas.json: ${err.message}`);
+    return 1;
+  }
+  const files = new Set(artboardFiles());
+  const boards = canvas.boards || {};
+  const pages = new Set((canvas.pages || []).map((p) => p.id));
+  for (const file of Object.keys(boards)) {
+    if (!files.has(file)) errors.push(`canvas.json: board ${file} has no file`);
+    if (!pages.has(boards[file].page)) errors.push(`canvas.json: board ${file} is on unknown page ${boards[file].page}`);
+    if (!(canvas.order || []).includes(file)) warnings.push(`canvas.json: board ${file} is missing from order`);
+  }
+  for (const file of files) if (!boards[file]) errors.push(`${file}: not placed on the canvas (no boards entry)`);
+
+  const installed = path.join(DS_INSTALL_DIR, 'components/bundle.js');
+  const known = new Set(fs.existsSync(installed) ? componentNames(installed) : []);
+  for (const file of files) {
+    const info = inspectArtboard(file);
+    for (const p of info.problems) errors.push(`${file}: ${p}`);
+    for (const name of Object.keys(info.components)) {
+      if (!info.loadsBundle) errors.push(`${file}: uses ${name} but does not load ds/kms/components/bundle.js`);
+      else if (!known.has(name)) errors.push(`${file}: ${name} is not in the installed design system`);
+    }
+  }
+
+  const drift = DS_INSTALL_FILES.filter((f) => !sameBytes(path.join(SYSTEM_DIR, f), path.join(DS_INSTALL_DIR, f)));
+  if (drift.length) {
+    errors.push(`ds/kms differs from design/system/project in ${drift.join(', ')}. `
+      + 'Run "npm run design:install-ds" after publishing the design system, or revert the canvas copy.');
+  }
+
+  for (const w of warnings) console.warn(`warning: ${w}`);
+  for (const e of errors) console.error(`error: ${e}`);
+  console.log(`design:check: ${files.size} artboards, ${known.size} components, `
+    + `${errors.length} errors, ${warnings.length} warnings`);
+  return errors.length ? 1 : 0;
+}
+
+// ---- install-ds ----------------------------------------------------------
+
+function installDs(args) {
+  for (const f of DS_INSTALL_FILES) {
+    const from = path.join(SYSTEM_DIR, f);
+    const to = path.join(DS_INSTALL_DIR, f);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    const changed = !sameBytes(from, to);
+    fs.copyFileSync(from, to);
+    console.log(`${changed ? 'updated' : 'same   '} ${toPosix(path.relative(REPO, to))}`);
+  }
+  if (args.version) {
+    // Targeted edit keeps the rest of canvas.json byte for byte.
+    const file = path.join(CANVAS_DIR, 'canvas.json');
+    const text = fs.readFileSync(file, 'utf8');
+    const now = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+    const re = /("designSystems"\s*:\s*\[[\s\S]*?"copiedAt"\s*:\s*")[^"]*("[\s\S]*?"version"\s*:\s*")[^"]*(")/;
+    if (!re.test(text)) {
+      console.error('canvas.json: no designSystems entry with copiedAt and version; update it by hand.');
+      return 1;
+    }
+    fs.writeFileSync(file, text.replace(re, `$1${now}$2${args.version}$3`));
+    console.log(`canvas.json: designSystems version ${args.version}, copiedAt ${now}`);
+  } else {
+    console.log('Pass --version <published design system version> to update designSystems in canvas.json.');
+  }
+  return 0;
+}
+
+// ---- export --------------------------------------------------------------
+
+function exportFiles(args) {
+  const which = args._[1];
+  const target = ARTIFACTS[which];
+  if (!target) { console.error('Usage: export <canvas|system> [--all] [--since <commit>] [--mark <version>]'); return 2; }
+  const sync = readSync();
+  const rec = sync[which] || {};
+
+  if (args.mark) {
+    const dirty = git('status', '--porcelain', '--', target.rootRel);
+    if (dirty) console.warn(`warning: ${target.rootRel} has uncommitted changes; the recorded commit does not include them.`);
+    sync[which] = {
+      ...rec,
+      url: typeof args.url === 'string' ? args.url : rec.url,
+      version: String(args.mark),
+      commit: git('rev-parse', '--short', 'HEAD'),
+      publishedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+    };
+    writeSync(sync);
+    console.log(`design/sync.json: ${which} published as ${sync[which].version} at ${sync[which].commit}`);
+    return 0;
+  }
+
+  const prefix = target.rootRel + '/project/';
+  let changed;
+  let deleted = [];
+  const since = typeof args.since === 'string' ? args.since : rec.commit;
+  if (args.all || !since) {
+    changed = walk(target.dir).map((f) => 'project/' + f);
+  } else {
+    const lines = [
+      ...git('diff', '--name-status', since, '--', target.rootRel + '/project').split('\n'),
+      ...git('status', '--porcelain', '--untracked-files=all', '--', target.rootRel + '/project').split('\n')
+        .map((l) => (l.startsWith('??') ? 'A\t' + l.slice(3) : (l[0] === 'D' || l[1] === 'D' ? 'D\t' : 'M\t') + l.slice(3))),
+    ].filter(Boolean);
+    const set = new Map();
+    for (const line of lines) {
+      const parts = line.split('\t');
+      const status = parts[0][0];
+      const file = (parts[2] || parts[1] || '').trim();
+      if (!file.startsWith(prefix)) continue;
+      if (status === 'R' && parts[1].startsWith(prefix)) set.set(parts[1].slice(target.rootRel.length + 1), 'D');
+      set.set(file.slice(target.rootRel.length + 1), status);
+    }
+    for (const [file, status] of set) {
+      const exists = fs.existsSync(path.join(target.root, file));
+      if (status === 'D' && !exists) deleted.push(file);
+    }
+    changed = [...set.keys()].filter((f) => fs.existsSync(path.join(target.root, f)));
+  }
+  changed = changed.filter((f) => !TYPE_FILES.has(f)).sort();
+  deleted = deleted.sort();
+
+  console.log(`# ${which}: ${rec.url || '(artifact url not recorded in design/sync.json)'}`);
+  console.log(`# since: ${args.all || !since ? 'everything' : since}; last published version: ${rec.version || 'unknown'}`);
+  if (!changed.length && !deleted.length) {
+    console.log('Nothing to publish.');
+    return 0;
+  }
+  const files = {};
+  for (const f of changed) files[f] = f;
+  for (const f of deleted) files[f] = null;
+  console.log(JSON.stringify({ url: rec.url, root: target.rootRel, files }, null, 2));
+  console.log(`# Publish with the Artifact tool: url and root as above, "files" as listed.`);
+  console.log(`# Then commit and run: npm run design:export -- ${which} --mark <published version>`);
+  return 0;
+}
+
+// ---- import --------------------------------------------------------------
+
+// Line diff by longest common subsequence; repo side "-", incoming side "+".
+function lineDiff(a, b, max = 16) {
+  const al = a.split('\n'), bl = b.split('\n');
+  let start = 0;
+  while (start < al.length && start < bl.length && al[start] === bl[start]) start++;
+  let ea = al.length, eb = bl.length;
+  while (ea > start && eb > start && al[ea - 1] === bl[eb - 1]) { ea--; eb--; }
+  const A = al.slice(start, ea), B = bl.slice(start, eb);
+  const out = [];
+  let total = 0;
+  if (A.length * B.length > 4e6) {
+    total = A.length + B.length;
+    out.push(`  ${start + 1}: ${A.length} lines replaced by ${B.length} lines`);
+  } else {
+    const n = A.length, m = B.length;
+    const L = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) {
+      for (let j = m - 1; j >= 0; j--) {
+        L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+      }
+    }
+    let i = 0, j = 0;
+    const push = (s) => { total++; if (out.length < max) out.push(s); };
+    while (i < n || j < m) {
+      if (i < n && j < m && A[i] === B[j]) { i++; j++; }
+      else if (j < m && (i >= n || L[i][j + 1] >= L[i + 1][j])) { push(`  ${start + j + 1}+ ${B[j].slice(0, 140)}`); j++; }
+      else { push(`  ${start + i + 1}- ${A[i].slice(0, 140)}`); i++; }
+    }
+  }
+  if (total > out.length) out.push(`  … ${total - out.length} more`);
+  return { text: out.join('\n'), total };
+}
+
+function importFiles(args) {
+  const dir = args._[1];
+  const which = args._[2];
+  const target = ARTIFACTS[which];
+  if (!dir || !target) { console.error('Usage: import <dir> <canvas|system> [--apply] [--delete]'); return 2; }
+  const src = path.resolve(dir);
+  if (!fs.existsSync(src)) { console.error(`${src} does not exist`); return 2; }
+  // Accept either <dir>/project/... or <dir> being the project folder itself.
+  const base = fs.existsSync(path.join(src, 'project')) ? src : path.dirname(src);
+  const incoming = walk(base).filter((f) => {
+    if (TYPE_FILES.has(f)) return false;
+    if (!f.startsWith('project/')) { console.warn(`skip   ${f} (outside project/)`); return false; }
+    return true;
+  });
+
+  let changed = 0, added = 0, same = 0;
+  for (const f of incoming) {
+    const from = path.join(base, f);
+    const to = path.join(target.root, f);
+    if (!fs.existsSync(to)) {
+      added++;
+      console.log(`new    ${f}`);
+    } else if (read(from).equals(read(to))) {
+      same++;
+      continue;
+    } else if (normalize(read(from)) === normalize(read(to))) {
+      same++;
+      console.log(`same   ${f} (line endings only)`);
+      continue;
+    } else {
+      changed++;
+      const d = lineDiff(normalize(read(to)), normalize(read(from)));
+      console.log(`change ${f} (${d.total} lines)\n${d.text}`);
+    }
+    if (args.apply) {
+      fs.mkdirSync(path.dirname(to), { recursive: true });
+      fs.copyFileSync(from, to);
+    }
+  }
+  const incomingSet = new Set(incoming);
+  const missing = walk(target.dir).map((f) => 'project/' + f).filter((f) => !incomingSet.has(f));
+  for (const f of missing) {
+    console.log(`${args.delete ? 'delete' : 'absent'} ${f}`);
+    if (args.apply && args.delete) fs.rmSync(path.join(target.root, f));
+  }
+  console.log(`import ${which}: ${added} new, ${changed} changed, ${same} same, ${missing.length} not in the import`
+    + (missing.length && !args.delete ? ' (kept; pass --delete when the import is a full read)' : ''));
+  if (!args.apply && (added || changed || (args.delete && missing.length))) console.log('Dry run. Pass --apply to write.');
+  return 0;
+}
+
+// ---- shots ---------------------------------------------------------------
+
+async function shots(args) {
+  const { startServer } = await import('./server.js');
+  const { targets, loadTarget, withBrowser } = await import('./lib/browser.js');
+  const list = targets({ page: args.page, board: args.board, component: args.component, only: args.only });
+  if (!list.length) { console.error('Nothing matches.'); return 1; }
+  const server = await startServer({ live: false });
+  let failed = 0;
+  try {
+    await withBrowser(async (context) => {
+      for (const t of list) {
+        const file = path.join(SHOTS_DIR, t.kind === 'artboard' ? 'canvas' : 'system', `${t.id}.png`);
+        const r = await loadTarget(context, server.url, t, { screenshot: file });
+        const problems = r.errors.length + r.failedRequests.length;
+        if (problems) failed++;
+        console.log(`${problems ? 'issues' : 'ok    '} ${toPosix(path.relative(REPO, file))}`
+          + (problems ? ` (${[...r.errors.map((e) => e.message), ...r.failedRequests].join('; ').slice(0, 300)})` : ''));
+      }
+    });
+  } finally {
+    await server.close();
+  }
+  console.log(`${list.length} screenshots, ${failed} with issues`);
+  return failed ? 1 : 0;
+}
+
+// ---- main ----------------------------------------------------------------
+
+const args = parseArgs(process.argv.slice(2));
+const commands = { check, 'install-ds': installDs, export: exportFiles, import: importFiles, shots };
+const cmd = commands[args._[0]];
+if (!cmd) {
+  console.error('Commands: check | install-ds | export | import | shots. See the header of tools/design/cli.js.');
+  process.exit(2);
+}
+Promise.resolve(cmd(args)).then((code) => process.exit(code || 0), (err) => {
+  console.error(err && err.stack || err);
+  process.exit(1);
+});

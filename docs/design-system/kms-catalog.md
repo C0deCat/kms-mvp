@@ -14,8 +14,8 @@ An artboard links `ds/kms/tokens.css`, `ds/kms/components/bundle.css`, and `ds/k
 
 ## Updating It
 
-1. Edit the files in `design/system/project/` and keep the component previews rendering.
+1. Edit the files in `design/system/project/` and keep the component previews rendering. Check them in the [design workbench](../development/design-workbench.md) with `npm run test:design`.
 2. Publish the changed files to the design system artifact with `design/system` as the root. Send `design-system.json` last, with a new `lastChange`.
-3. Reinstall on the canvas: copy `tokens.json`, `tokens.css`, `components/bundle.css`, and `components/bundle.js` into `design/canvas/project/ds/kms/` and update the `designSystems` record in `canvas.json` with the new version id, as described in the [canvas reference](../references/claude-design-canvas.md).
+3. Reinstall on the canvas with `npm run design:install-ds -- --version <published version id>`. It copies `tokens.json`, `tokens.css`, `components/bundle.css`, and `components/bundle.js` into `design/canvas/project/ds/kms/` and updates the `designSystems` record in `canvas.json`. Publish the canvas copy as described in the [canvas reference](../references/claude-design-canvas.md).
 
 Before editing, compare the published files of both artifacts with the repository and read back anything that changed on claude.ai.

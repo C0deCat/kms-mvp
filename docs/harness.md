@@ -13,8 +13,13 @@ The structure of the project's context harness: where each kind of knowledge liv
 | `README.md` | Overview for people. | Local links. |
 | `PRODUCT.md` | Condensed product context for `$impeccable`, see [ADR 0019](decisions/0019-impeccable-product-context.md). | Local links. Doc gardening compares it with `docs/product/`. |
 | `.gitattributes` | Line endings for hooks. | None. |
-| `.githooks/*` | The pre-commit hook that runs the validator. | None. |
+| `.githooks/*` | The pre-commit hook that runs the validator and the design checks. | None. |
+| `.gitignore` | Keeps dependencies, test output, and screenshots out of Git. | None. |
+| `.claude/launch.json` | The `design` server entry for the Claude desktop app's browser pane. | None. |
+| `package.json`, `package-lock.json` | Node dependencies and scripts of the [design workbench](development/design-workbench.md). | None. |
 | `scripts/*` | The harness validator. | None. |
+| `tools/design/*` | The design workbench: local DC runtime, server, viewer, and CLI, see [ADR 0034](decisions/0034-local-design-workbench.md). | `npm run design:check` on every commit when Node is installed. |
+| `tests/design/*` | Playwright render tests for every artboard and component preview. | `npm run test:design`. |
 | `.agents/skills/*` | Project skills, the single source for every runtime. | Each skill has a Claude wrapper with the same name and description. |
 | `.claude/skills/*` | Thin Claude Code wrappers for project skills. | No orphan wrappers. |
 | `docs/harness.md` | This map. | Coverage in both directions. |
@@ -27,7 +32,8 @@ The structure of the project's context harness: where each kind of knowledge liv
 | `docs/plans/*` | Execution plans and the open findings list. | Active plans have the required sections and a commit that exists. Finding IDs are unique with allowed statuses. |
 | `docs/development/*` | Agent workflow, checks, and commit rules. | Local links. |
 | `design/system/project/*` | Source of the KMS Catalog design system artifact, see [ADR 0021](decisions/0021-kms-catalog-design-system.md). | Local links. Doc gardening compares it with the published system and the canvas copy. |
-| `design/canvas/project/*` | Source of the Claude Design canvas, including the installed design system copy in `ds/kms/`. | `canvas.json` is valid. Boards and files match. Current pages avoid the glossary's forbidden phrases. |
+| `design/sync.json` | The last published version and commit of the canvas and the design system, kept by `design:export --mark`. | None. |
+| `design/canvas/project/*` | Source of the Claude Design canvas, including the installed design system copy in `ds/kms/`. | `canvas.json` is valid. Boards and files match. Current pages avoid the glossary's forbidden phrases. `design:check` validates templates and the `ds/kms/` copy, and `test:design` renders every board. |
 
 ## What the Validator Cannot Check
 

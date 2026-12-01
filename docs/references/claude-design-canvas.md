@@ -16,8 +16,9 @@ The source lives in `design/canvas/project/`, as decided in [ADR 0012](../decisi
 - Each screen has its own page with the id `screen-NN` and the name «N · <Screen name>», as decided in [ADR 0029](../decisions/0029-canvas-page-per-screen.md). Put a new screen's artboards on a new page of that kind, and a later iteration's artboards on the screen's existing page. When working on a screen, read only the `boards` entries and files of its page. The style rounds keep `round-1` and `round-2`.
 - Read `canvas.json` before changing the layout, and keep existing boards and notes.
 - Publish with `design/canvas` as the root so the served paths stay `project/...`. Write one artboard file and publish it before writing the next.
-- Do not verify the render unless the user asks. The user reviews the visuals.
-- If the published canvas has a newer version, read the `project/` files back into the repository first, then merge and publish.
+- Do not verify the render on claude.ai unless the user asks. The user reviews the visuals there. Check renders locally with the [design workbench](../development/design-workbench.md): `npm run design:check` and `npm run test:design` must pass before publishing.
+- Publish the files that `npm run design:export -- canvas` lists, then record the version with `--mark`.
+- If the published canvas has a newer version, read the `project/` files into a scratch folder, compare them with `npm run design:import -- <dir> canvas`, apply them, then merge and publish.
 - The canvas leaves elements that match `[role="dialog"][aria-modal="true"]` out of its renders, so a modal dialog shows as an empty scrim. Mount `Kms.ConfirmDialog` on an artboard with `modal="{{no}}"`, where `no` is `false` in `renderVals()`.
 - Interface copy follows the [glossary](../design/glossary.md). Archived pages are listed there and are not checked.
 

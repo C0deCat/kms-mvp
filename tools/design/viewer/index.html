@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KMS Design Workbench</title>
+<link rel="stylesheet" href="/viewer/viewer.css">
+</head>
+<body>
+<div class="app">
+  <aside class="nav">
+    <div class="nav-head">
+      <strong>Design workbench</strong>
+      <span class="live" id="live" title="Live reload">●</span>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="canvas" aria-selected="true">Canvas</button>
+      <button role="tab" data-tab="system" aria-selected="false">Design system</button>
+    </div>
+    <input id="filter" type="search" placeholder="Filter" aria-label="Filter boards and components">
+    <nav id="tree" aria-label="Design items"></nav>
+  </aside>
+  <main class="main">
+    <header class="bar">
+      <div class="crumbs" id="crumbs"></div>
+      <div class="tools" id="tools">
+        <label>Zoom
+          <select id="zoom">
+            <option value="fit">Fit</option>
+            <option value="1">100%</option>
+            <option value="0.75">75%</option>
+            <option value="0.5">50%</option>
+            <option value="0.25">25%</option>
+          </select>
+        </label>
+        <button id="reload" type="button">Reload</button>
+        <a id="open" target="_blank" rel="noopener">Open alone</a>
+      </div>
+    </header>
+    <section class="stage" id="stage"></section>
+  </main>
+  <aside class="inspector" id="inspector" hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-panel="components" aria-selected="true">Components</button>
+      <button role="tab" data-panel="data" aria-selected="false">Data</button>
+      <button role="tab" data-panel="errors" aria-selected="false">Errors <span id="errcount" class="badge">0</span></button>
+    </div>
+    <div class="panel" id="panel"></div>
+  </aside>
+</div>
+<script type="module" src="/viewer/viewer.js"></script>
+</body>
+</html>

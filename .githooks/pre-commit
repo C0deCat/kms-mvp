@@ -2,11 +2,16 @@
 set -eu
 
 if command -v python3 >/dev/null 2>&1 && python3 -c 'import sys; sys.exit(sys.version_info < (3, 9))' >/dev/null 2>&1; then
-    exec python3 scripts/check-docs.py
-fi
-if command -v python >/dev/null 2>&1 && python -c 'import sys; sys.exit(sys.version_info < (3, 9))' >/dev/null 2>&1; then
-    exec python scripts/check-docs.py
+    python3 scripts/check-docs.py
+elif command -v python >/dev/null 2>&1 && python -c 'import sys; sys.exit(sys.version_info < (3, 9))' >/dev/null 2>&1; then
+    python scripts/check-docs.py
+else
+    echo "Documentation checks require Python 3.9 or newer on PATH." >&2
+    exit 1
 fi
 
-echo "Documentation checks require Python 3.9 or newer on PATH." >&2
-exit 1
+if command -v node >/dev/null 2>&1 && [ -d node_modules/react ]; then
+    node tools/design/cli.js check
+else
+    echo "Skipping design checks: run \"npm ci\" with Node 20 or newer to enable them." >&2
+fi

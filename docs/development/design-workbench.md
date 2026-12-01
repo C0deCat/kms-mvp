@@ -1,0 +1,57 @@
+# Design Workbench
+
+The local tooling for the canvas and the design system in `design/`, as decided in [ADR 0034](../decisions/0034-local-design-workbench.md). It renders artboards and component previews without claude.ai, reloads them as files change, checks them, and moves files to and from Claude Design.
+
+## Setup
+
+Node 20 or newer. Run once per clone:
+
+```powershell
+npm ci
+```
+
+```powershell
+npx playwright install chromium
+```
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run design` | Starts the viewer at `http://localhost:8791` with live reload. In the Claude desktop app, use the `design` entry in `.claude/launch.json`. |
+| `npm run design:check` | Static checks without a browser: boards and files match, every `x-import` names an installed component, every hole names a value from `renderVals()`, `sc-for` and `sc-if` are well formed, and `ds/kms/` is byte-identical to the design system source. Runs in the pre-commit hook. |
+| `npm run test:design` | Renders every artboard and component preview in Chromium and fails on runtime errors, console errors, failed local requests, or an empty render. |
+| `npm run design:shots -- --page screen-05` | Screenshots into `design/.shots/` (not tracked). Also takes `--board <id>`, `--component <Name>`, and `--only canvas` or `--only system`. |
+| `npm run design:install-ds -- --version <id>` | Copies the design system into `design/canvas/project/ds/kms/` and records the version in `canvas.json`. |
+| `npm run design:export -- canvas` | Lists the files changed since the last publish, as the `url`, `root`, and `files` for the Artifact publish call. Use `system` for the design system and `--all` to list everything. |
+| `npm run design:export -- canvas --mark <version>` | Records a finished publish in `design/sync.json`. Commit first. |
+| `npm run design:import -- <dir> canvas` | Compares files read from Claude Design with the repository. Add `--apply` to write them, and `--delete` after a full read to remove files that are no longer published. |
+
+## Viewer
+
+- **Canvas.** Pages from `canvas.json` with their notes and board thumbnails. A board opens at its canvas size with zoom. Links use the canvas fragments: `#page-screen-05`, `#artboard-DS-Files`.
+- **Inspector.** For an artboard: the component tree with resolved props and the hole each prop is bound to, the `renderVals()` data, and runtime errors with line numbers.
+- **Design system.** The README, a token table, and each component's preview with its README, at `#component-Button`.
+
+## Syncing with Claude Design
+
+Publishing and reading stay with the Artifact tool. The CLI prepares and checks each side.
+
+1. **Before editing,** read the published files into a scratch folder with the Artifact tool (`read` with `paths` and `out_dir`), then run `design:import <out_dir> canvas`. Apply what changed on claude.ai with `--apply`, and commit.
+2. **Edit** the files and watch them in the viewer. Run `design:check` and `test:design`.
+3. **Commit, then publish** the list from `design:export` with `design/canvas` (or `design/system`) as the root. Record the result with `design:export -- canvas --mark <version>` and commit `design/sync.json`.
+
+After a design system publish, run `design:install-ds -- --version <id>` and publish the canvas copy, as described in the [KMS Catalog page](../design-system/kms-catalog.md).
+
+## Independent Checks by Helper Agents
+
+A helper agent can work from the repository alone: start the server or use `design:shots` for the boards in scope, read `design:check` and `test:design`, and look at screenshots. The reviewing agent still runs the [design workflow](../design/design-workflow.md) review against the published canvas when acceptance depends on it.
+
+## Layout
+
+- `tools/design/runtime/` holds the local DC runtime. `dc-core.js` is the parser and the hole evaluator, shared with Node. `dc-runtime.js` renders an artboard. `probe.js` reports errors and readiness in `window.__dc`. `reload.js` is the live reload client.
+- `tools/design/server.js` serves the viewer, `/canvas/` with a generated `support.js`, `/system/` with React and the bundle injected into previews, and `/api/canvas` and `/api/ds`.
+- `tools/design/lib/` reads the canvas and the design system and drives Chromium.
+- `tests/design/` holds the Playwright render tests.
+
+The runtime covers only the features the artboards use. When an artboard needs a new one, extend `dc-runtime.js`, add a board that uses it, and compare it once with the published canvas.
