@@ -30,7 +30,10 @@ The validator searches the artboards on current canvas pages for the phrases in 
 | Summarize (action) | Краткое содержание | Summarize | `Создать рекап`, `Сделать рекап` |
 | Access (page, block, file) | Доступ | Access | `Разрешения` |
 | Can edit / Can read / No access | Может редактировать / Может читать / Нет доступа | Can edit / Can read / No access | |
+| Owner (access level) | Владелец | Owner | |
+| Restricted block | Скрытый блок | Restricted block | |
 | Personal note | Личная заметка | Personal note | |
+| House rule (TTRPG module) | Домашнее правило | House rule | |
 | Child page | Вложенная страница | Subpage | `Подстраница` |
 | Backlinks | Ссылаются на эту страницу | Linked from | `Обратные ссылки` |
 | Quote block | Цитата | Quote | |

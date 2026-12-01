@@ -411,7 +411,11 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-access__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-8)) 0 0; }
 .kms-access__title { margin: 0; font-size: 16.5px; font-weight: 600; }
 .kms-access__note { margin: 0; font-size: 13px; color: var(--ink-muted); }
-.kms-access__add { display: flex; gap: var(--space-8); }
+.kms-access__add { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6) var(--space-8); }
+.kms-access__addlabel { flex: 1 0 100%; font-size: 13px; font-weight: 500; color: var(--ink); }
+.kms-access__check--off { color: var(--ink-muted); cursor: default; }
+.kms-restricted__label--static { cursor: default; }
+.kms-restricted__label--static:hover { background: transparent; }
 .kms-access__input { flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 var(--space-10); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font: 400 14px var(--font-sans); }
 .kms-access__input::placeholder { color: var(--ink-muted); }
 .kms-access__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }

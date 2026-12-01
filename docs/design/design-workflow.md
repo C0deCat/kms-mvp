@@ -10,6 +10,7 @@ Link canvas items in the records using the canvas URL plus a fragment. `#page-<i
 - [Claude Design style exploration](iterations/2026-11-28-claude-design-style-exploration.md)
 - [KMS Catalog design system](iterations/2026-12-01-kms-catalog-design-system.md)
 - [Workspace search](iterations/2026-12-01-workspace-search.md)
+- [Note page and editor](iterations/2026-12-01-note-page.md)
 - [Campaign search design directions](iterations/2026-11-27-campaign-search-directions.md)
 - [Direction C refinement](iterations/2026-11-28-campaign-search-refinement.md)
 

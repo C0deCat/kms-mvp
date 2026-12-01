@@ -74,7 +74,7 @@ body{margin:0;background:var(--ground)}
 class Component extends DCLogic {
   renderVals() {
     return {
-      blockAccess: window.React.createElement(window.Kms.BlockAccessPopover, { restricted: true, members: [{ name: 'Вика', you: true, checked: true }, { name: 'Аня', checked: true }, { name: 'Борис' }, { name: 'Дима' }] }),
+      blockAccess: window.React.createElement(window.Kms.BlockAccessPopover, { restricted: true, members: [{ name: 'Вика', you: true, youNote: 'вы, владелец страницы', checked: true }, { name: 'Аня', checked: true }, { name: 'Борис' }, { name: 'Дима', noAccess: true }] }),
       "yes": true,
       "no": false,
       "intro": [
@@ -270,26 +270,9 @@ class Component extends DCLogic {
       ],
       "general": {
         "label": "Остальные участники",
-        "hint": "Борис, Соня и все, кто присоединится",
+        "hint": "Борис и все, кто присоединится",
         "level": "Может читать"
-      },
-      "blockMembers": [
-        {
-          "name": "Вика",
-          "you": true,
-          "checked": true
-        },
-        {
-          "name": "Аня",
-          "checked": true
-        },
-        {
-          "name": "Борис"
-        },
-        {
-          "name": "Дима"
-        }
-      ]
+      }
     };
   }
 }

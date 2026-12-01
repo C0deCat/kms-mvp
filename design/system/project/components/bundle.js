@@ -602,7 +602,7 @@
           props.menu === false ? null : h(Button, { variant: 'ghost', icon: 'dots', iconOnly: true, hasPopup: 'menu', ariaLabel: 'Действия со страницей' }))),
       h('h1', { className: cx('kms-pagetitle', props.placeholder && !props.title && 'kms-pagetitle--empty') }, props.title || props.placeholder),
       props.houseRule ? h('p', { className: 'kms-pagehead__rule' }, h('span', { className: 'kms-badge kms-badge--rule' }, 'Домашнее правило'),
-        ' Заменяет ', props.houseRule.href ? h('a', { href: props.houseRule.href }, props.houseRule.text) : props.houseRule.text) : null,
+        ' Заменяет ', props.houseRule.href ? h('a', { href: props.houseRule.href, lang: props.houseRule.lang }, props.houseRule.text) : h('span', { lang: props.houseRule.lang }, props.houseRule.text)) : null,
       props.meta ? h('p', { className: 'kms-pagehead__meta' }, renderSubtitle(props.meta)) : null);
   }
 
@@ -627,10 +627,16 @@
         renderParts(props.content), props.children,
         props.caret ? h('span', { className: 'kms-caret', 'aria-hidden': 'true' }) : null);
     }
+    // Only the member who restricted the block and the page owner may change its audience (ADR 0027).
+    var canChange = props.restricted && props.restricted.canChange !== false;
+    var label = props.restricted ? (canChange
+      ? h('button', { type: 'button', className: 'kms-restricted__label', 'aria-haspopup': 'dialog', 'aria-expanded': props.accessOpen ? 'true' : 'false',
+          'aria-label': audienceLabel(props.restricted) + '. Изменить, кто видит блок' },
+          h(Icon, { name: 'lock', size: 14, strokeWidth: 1.8 }), audienceLabel(props.restricted))
+      : h('span', { className: 'kms-restricted__label kms-restricted__label--static' },
+          h(Icon, { name: 'lock', size: 14, strokeWidth: 1.8 }), audienceLabel(props.restricted))) : null;
     var inner = props.restricted ? h('div', { className: 'kms-restricted' },
-      h('button', { type: 'button', className: 'kms-restricted__label', 'aria-haspopup': 'dialog', 'aria-expanded': props.accessOpen ? 'true' : 'false',
-        'aria-label': audienceLabel(props.restricted) + '. Изменить, кто видит блок' },
-        h(Icon, { name: 'lock', size: 14, strokeWidth: 1.8 }), audienceLabel(props.restricted)),
+      label,
       h('div', { className: 'kms-restricted__body' }, content)) : content;
     return h('div', { className: cx('kms-block', props.active && 'kms-block--active', props.selected && 'kms-block--selected', props.restricted && 'kms-block--restricted'), style: props.style },
       props.editable ? h(BlockGutter, { menuOpen: props.menuOpen }) : null,
@@ -644,8 +650,11 @@
     var srcText = src.kind === 'reference'
       ? [h('span', { key: 's', className: 'kms-badge kms-badge--service' }, h(Icon, { name: 'externalLink', size: 12, strokeWidth: 1.8 }), 'Справочник ' + (src.service || '')), ' ', src.title]
       : [h(Icon, { key: 'i', name: 'pdf', size: 15, strokeWidth: 1.6 }), ' ', src.file, src.page ? ' · с. ' + src.page : null];
+    if (src.kind === 'reference' && src.lang) srcText[2] = h('span', { key: 't', lang: src.lang }, src.title);
+    var srcName = src.kind === 'reference' ? ((src.service || '') + ' · ' + (src.title || '')) : ((src.file || '') + (src.page ? ', с. ' + src.page : ''));
     var roleControl = props.editable
-      ? h('button', { type: 'button', className: cx('kms-rolebtn', replaces && 'kms-rolebtn--on'), 'aria-haspopup': 'menu', 'aria-expanded': props.roleMenuOpen ? 'true' : 'false' },
+      ? h('button', { type: 'button', className: cx('kms-rolebtn', replaces && 'kms-rolebtn--on'), 'aria-haspopup': 'menu', 'aria-expanded': props.roleMenuOpen ? 'true' : 'false',
+          'aria-label': 'Роль цитаты из ' + srcName + ': ' + (replaces ? 'Заменяет' : 'нет') },
           'Роль: ', h('b', null, replaces ? 'Заменяет' : 'нет'), h(Icon, { name: 'chevronDown', size: 14, strokeWidth: 1.8 }))
       : replaces ? h('span', { className: 'kms-badge kms-badge--rule' }, 'Заменяет') : null;
     var quote = h('figure', { className: cx('kms-quote', replaces && 'kms-quote--replaces') },
@@ -792,7 +801,7 @@
         h(Button, { variant: 'ghost', icon: 'close', iconOnly: true, ariaLabel: 'Закрыть' })),
       props.inherited ? h('p', { className: 'kms-access__note' }, props.inherited) : null,
       props.readOnly ? null : h('div', { className: 'kms-access__add' },
-        h('label', { className: 'kms-vh', htmlFor: id + '-add' }, 'Добавить участника'),
+        h('label', { className: 'kms-access__addlabel', htmlFor: id + '-add' }, props.addLabel || 'Добавить участника'),
         h('input', { id: id + '-add', className: 'kms-access__input', placeholder: props.addPlaceholder || 'Имя участника пространства' }),
         h(Button, { size: 'sm' }, 'Добавить')),
       h('ul', { className: 'kms-access__list', 'aria-label': 'Участники с доступом' }, (props.members || []).map(function (m, i) {
@@ -821,10 +830,11 @@
         h('label', { className: 'kms-access__check' }, h('input', { type: 'radio', name: id + '-m', defaultChecked: !props.restricted }), h('span', null, 'Все, кто видит страницу')),
         h('label', { className: 'kms-access__check' }, h('input', { type: 'radio', name: id + '-m', defaultChecked: !!props.restricted }), h('span', null, 'Только выбранные участники')),
         h('ul', { className: 'kms-access__sub' }, (props.members || []).map(function (m, i) {
-          return h('li', { key: i }, h('label', { className: 'kms-access__check' },
-            h('input', { type: 'checkbox', defaultChecked: m.checked, disabled: m.you }),
+          return h('li', { key: i }, h('label', { className: cx('kms-access__check', m.noAccess && 'kms-access__check--off') },
+            h('input', { type: 'checkbox', defaultChecked: m.checked, disabled: m.you || m.noAccess }),
             h(Avatar, { initial: m.name.charAt(0), size: 22, tone: m.you ? 'amber' : 'navy' }),
-            h('span', null, m.name, m.you ? ' (вы, редактор страницы)' : '')));
+            h('span', { className: 'kms-access__who' }, h('span', null, m.name, m.you ? ' (' + (m.youNote || 'вы') + ')' : ''),
+              m.noAccess ? h('span', { className: 'kms-access__hint' }, 'Нет доступа к странице') : null)));
         }))),
       h('p', { className: 'kms-access__note', style: { margin: 0 } }, props.note || 'Остальные не увидят блок и не узнают о нём: ни на странице, ни в поиске, ни в экспорте.'));
   }

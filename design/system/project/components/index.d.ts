@@ -108,14 +108,14 @@ export interface NoticeProps { title: string; description?: string; tone?: 'info
 export declare function Notice(props: NoticeProps): React.ReactElement | null;
 
 export type InlinePart = string | { strong: string } | { em: string } | { page: string; href?: string; icon?: string } | { deleted: string } | { link: string; href?: string } | { lang: string; text: string };
-export interface Audience { names: string[]; more?: number; }
+export interface Audience { names: string[]; more?: number; canChange?: boolean; }
 export interface BreadcrumbsProps { items: { text: string; href?: string }[]; label?: string; }
 export declare function Breadcrumbs(props: BreadcrumbsProps): React.ReactElement | null;
-export interface PageHeaderProps { breadcrumbs?: { text: string; href?: string }[]; title?: string; placeholder?: string; meta?: React.ReactNode | (string | { text: string; href?: string })[]; save?: 'saved' | 'saving' | 'offline'; access?: boolean; accessLabel?: string; accessIcon?: string; accessOpen?: boolean; menu?: boolean; houseRule?: { text: string; href?: string }; }
+export interface PageHeaderProps { breadcrumbs?: { text: string; href?: string }[]; title?: string; placeholder?: string; meta?: React.ReactNode | (string | { text: string; href?: string })[]; save?: 'saved' | 'saving' | 'offline'; access?: boolean; accessLabel?: string; accessIcon?: string; accessOpen?: boolean; menu?: boolean; houseRule?: { text: string; href?: string; lang?: string }; }
 export declare function PageHeader(props: PageHeaderProps): React.ReactElement | null;
 export interface BlockProps { kind?: 'p' | 'h2' | 'h3' | 'ul' | 'ol' | 'custom'; content?: InlinePart[] | string; items?: (InlinePart[] | string)[]; placeholder?: string; caret?: boolean; editable?: boolean; active?: boolean; selected?: boolean; menuOpen?: boolean; restricted?: Audience; accessOpen?: boolean; popover?: React.ReactNode; style?: React.CSSProperties; children?: React.ReactNode; }
 export declare function Block(props: BlockProps): React.ReactElement | null;
-export interface QuoteSource { kind: 'pdf' | 'reference'; file?: string; page?: number | string; service?: string; title?: string; href?: string; }
+export interface QuoteSource { kind: 'pdf' | 'reference'; file?: string; page?: number | string; service?: string; title?: string; lang?: string; href?: string; }
 export interface QuoteBlockProps { excerpt: InlinePart[] | string; lang?: string; source: QuoteSource; role?: 'none' | 'replaces'; editable?: boolean; active?: boolean; roleMenuOpen?: boolean; roleFocus?: 'none' | 'replaces'; restricted?: Audience; }
 export declare function QuoteBlock(props: QuoteBlockProps): React.ReactElement | null;
 export interface RoleMenuProps { value?: 'none' | 'replaces'; focus?: 'none' | 'replaces'; focusChecked?: boolean; }
@@ -133,9 +133,9 @@ export declare function BlockMenu(props: BlockMenuProps): React.ReactElement | n
 export interface InsertMenuProps { query?: string; focused?: number; }
 export declare function InsertMenu(props: InsertMenuProps): React.ReactElement | null;
 export interface AccessMember { name: string; initial?: string; you?: boolean; level: string; hint?: string; fixed?: boolean; }
-export interface AccessPanelProps { title?: string; inherited?: string; members?: AccessMember[]; general?: { label: string; hint?: string; level: string }; footer?: string; addPlaceholder?: string; readOnly?: boolean; modal?: boolean; style?: React.CSSProperties; }
+export interface AccessPanelProps { title?: string; inherited?: string; members?: AccessMember[]; general?: { label: string; hint?: string; level: string }; footer?: string; addLabel?: string; addPlaceholder?: string; readOnly?: boolean; modal?: boolean; style?: React.CSSProperties; }
 export declare function AccessPanel(props: AccessPanelProps): React.ReactElement | null;
-export interface BlockAccessPopoverProps { restricted?: boolean; members?: { name: string; you?: boolean; checked?: boolean }[]; note?: string; style?: React.CSSProperties; }
+export interface BlockAccessPopoverProps { restricted?: boolean; members?: { name: string; you?: boolean; youNote?: string; checked?: boolean; noAccess?: boolean }[]; note?: string; style?: React.CSSProperties; }
 export declare function BlockAccessPopover(props: BlockAccessPopoverProps): React.ReactElement | null;
 export interface MobileBarProps { workspace: string; }
 export declare function MobileBar(props: MobileBarProps): React.ReactElement | null;
