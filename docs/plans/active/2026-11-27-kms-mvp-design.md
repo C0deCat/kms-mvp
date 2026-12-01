@@ -24,7 +24,8 @@ Design the main MVP screens on the Claude Design canvas. First, choose the overa
 - [x] Design and accept screens 2, 6 and 11 locally (19 artboards). Publication follows the local commit.
 - [x] Rebuild screens 2, 6 and 11 from KMS Catalog components, adding eleven new components, and repeat review and acceptance ([ADR 0036](../../decisions/0036-components-for-import-pdf-transcript.md)).
 - [x] Move design work to local renders with a sync at milestone end (ADR 0037). Make recordings ordinary files linked from the session template (ADR 0038). Put «Краткое содержание» in the recording header, and give the PDF viewer a toolbar, a contents panel, and long A4 boards (ADR 0039). Screens 6, 10 and 11 are accepted again.
-- [ ] Build screens 4, 8, 9 and 12 with their states, each on its own page.
+- [ ] Build screens 12, 4 and 8 with their states, each on its own page, in the [screens 12, 4 and 8 plan](2026-12-01-screens-04-08-12.md) ([ADR 0041](../../decisions/0041-screens-04-08-12-milestone.md)).
+- [ ] Build screen 9 with its states on its own page.
 - [x] Decide to accept dialogue on artboards and specify the behavior they cannot show, without prototypes ([ADR 0025](../../decisions/0025-acceptance-on-artboards.md)).
 - [x] Run the independent review and dialogue acceptance of screen 7 on its artboards, specifying the behavior for F-01 to F-04 ([search acceptance](../../design/iterations/2026-12-01-workspace-search.md#dialogue-acceptance)). Screen 7 is Accepted, and the Replaces linking step moves to screens 3 and 6 ([ADR 0026](../../decisions/0026-replaces-link-in-editor.md)).
 
@@ -34,8 +35,8 @@ Branch `main`. Latest verified commit `f0ec35b`. Harness checks pass. Style A is
 
 ## Decision Log
 
-Decisions are recorded as ADRs in the [decision index](../../decisions/README.md). This plan relies on ADR 0002 to ADR 0039.
+Decisions are recorded as ADRs in the [decision index](../../decisions/README.md). This plan relies on ADR 0002 to ADR 0041.
 
 ## Next Step
 
-Wait for the user's review of the [home states on components](../../design/iterations/2026-12-01-kms-catalog-design-system.md#home-states-on-components), then run dialogue acceptance on screen 1. Continue with the remaining screens. Screen 12 must close F-16, and a control border token must close F-17.
+Wait for the user's review of the [home states on components](../../design/iterations/2026-12-01-kms-catalog-design-system.md#home-states-on-components), then run dialogue acceptance on screen 1. Screens 12, 4 and 8, with F-16, F-17 and F-19, run in the [screens 12, 4 and 8 plan](2026-12-01-screens-04-08-12.md). Screen 9 follows.

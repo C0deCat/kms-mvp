@@ -9,6 +9,7 @@ Execution plans for work that spans sessions, in the spirit of versioned plans t
 ## Active
 
 - [KMS MVP design](active/2026-11-27-kms-mvp-design.md)
+- [Screens 12, 4 and 8](active/2026-12-01-screens-04-08-12.md)
 
 ## Completed
 
