@@ -51,7 +51,7 @@ Three component changes came with them. `AccountMenu` takes `docked`, so it sits
 
 All four artboards were checked in the built-in browser at 1440 by 900.
 
-The user later found that the reset dialog showed only the scrim on the canvas. The canvas leaves modal dialogs (`[role="dialog"][aria-modal="true"]`) out of its renders. `ConfirmDialog` now takes `modal={false}`, which the [reset artboard](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Reset) uses. In the product the dialog stays modal. An open canvas may keep the previous stylesheet until the page is reloaded.
+The user later found that the reset dialog showed only the scrim on the canvas. The canvas leaves modal dialogs (`[role="dialog"][aria-modal="true"]`) out of its renders. `ConfirmDialog` now takes `modal={false}`, which the [reset artboard](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Reset) uses. In the product the dialog stays modal. The dialog was checked on the published canvas. An open canvas may keep the previous stylesheet until the page is reloaded.
 
 ## Verdict
 

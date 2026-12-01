@@ -27,7 +27,7 @@ Stories covered: [US-11](../../product/user-stories.md#us-11), [US-12](../../pro
 
 ## Verification
 
-- The new component previews and all four artboards were rendered in the built-in browser at 1440 by 900, and the results artboard also at 900 wide, with no console errors and no horizontal scroll. The artboards were rendered by a local interpreter of the canvas markup, because the built-in browser was not signed in to claude.ai. The interpreter reproduced the home artboard faithfully.
+- The new component previews and all four artboards were rendered in the built-in browser at 1440 by 900, and the results artboard also at 900 wide, with no console errors and no horizontal scroll. The artboards were rendered by a local interpreter of the canvas markup, because the built-in browser was not signed in to claude.ai. The interpreter reproduced the home artboard faithfully. After the user signed in to the built-in browser, all four artboards and the reset dialog were also checked on the published canvas. They match the local render and fit their frames.
 - The new text and icon pairs meet WCAG 2.2 AA. The lowest is the warning icon on the ground at 5.37:1. The muted text on the house-rule tint is 5.69:1.
 - The canvas copies of `bundle.css` and `bundle.js` match the design system by SHA-256.
 - Fixed during the check: the house-rule row was offset from the call number column, and an active type filter with no results was disabled and could not be turned off.
