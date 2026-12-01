@@ -1,6 +1,6 @@
 ---
 name: iso-9241-dialogue-review
-description: Review a design iteration (Claude Design canvas or Figma) against GOST R ISO 9241-110-2016. Check affected screens and transitions, compare them with the previous version, and issue a verdict based on any regressions found.
+description: Review a design iteration (local canvas renders, or the Figma archive) against GOST R ISO 9241-110-2016. Check affected screens and transitions, compare them with the previous version, and issue a verdict based on any regressions found.
 ---
 
 # Design Acceptance Review Against GOST R ISO 9241-110-2016
@@ -9,7 +9,7 @@ Run the review after a design iteration is complete when the user or workflow in
 
 ## Define the Scope
 
-- Gather the current design version from the Claude Design canvas or Figma, the change description, and the previously accepted version or agreed behavioral baseline, if available. Use available links to artboards or nodes and change records. Identify the materials you used. Acceptance runs on the static artboards and their states. A prototype is not required ([ADR 0025](../../../docs/decisions/0025-acceptance-on-artboards.md)).
+- Gather the current design version from the repository: the canvas source in `design/canvas/project/` and the design system in `design/system/project/`. Render it with the [design workbench](../../../docs/development/design-workbench.md), using `npm run design:shots -- --page <id>` or `--board <id>` and the `npm run design` viewer. Design work is local, and the published Claude Design canvas lags behind it until the milestone sync ([ADR 0037](../../../docs/decisions/0037-local-design-sync-at-milestones.md)), so do not review from claude.ai. Use the Figma file only for archived directions. Also gather the change description and the previously accepted version or agreed behavioral baseline. The baseline is the commit named in the screen's last accepted iteration record, which you can render from a checkout of that commit. Use the artboard fragments (`#page-…`, `#artboard-…`), which work in the workbench and, after the sync, on the canvas. Identify the materials you used. Acceptance runs on the static artboards and their states. A prototype is not required ([ADR 0025](../../../docs/decisions/0025-acceptance-on-artboards.md)).
 - Include changed frames, screens where a changed component affects the dialogue, and adjacent steps if a change affects a transition, feedback, or the way to return. Identify any coverage gaps if dependent screens are unavailable.
 - For each affected scenario, identify the user, goal, and expected outcome. Consider all seven principles. Select the subclauses that apply to the task and affected states.
 
@@ -26,4 +26,4 @@ Run the review after a design iteration is complete when the user or workflow in
 - **Verification Needed** applies when the review has found no confirmed regressions so far and a material gap prevents an acceptance decision. This may be an unavailable screen, a missing state, or a missing baseline needed to determine when a violation appeared. `SPECIFIED` items are not gaps. Identify the evidence needed.
 - **Accepted** applies when the review finds no regressions within the checked scope and no material gaps remain. Report known violations, any limits of the review, and the specified behavior.
 
-State the verdict, the scenarios reviewed, and the versions used. For each finding, include an artboard or node link or another available identifier, the step, the GOST subclause, the status, the defect's origin if known, the observation, the impact on the user, and the fix or next check. Summarize the remaining results by scenario. List the `SPECIFIED` behavior in its own section of the report, so it can be verified in the release. When several subclauses apply to the same defect, cite them in one finding.
+State the verdict, the scenarios reviewed, and the versions used: the reviewed commit and the baseline commit, plus the canvas version only if the review ran after a sync. For each finding, include an artboard or node link or another available identifier, the step, the GOST subclause, the status, the defect's origin if known, the observation, the impact on the user, and the fix or next check. Summarize the remaining results by scenario. List the `SPECIFIED` behavior in its own section of the report, so it can be verified in the release. When several subclauses apply to the same defect, cite them in one finding.

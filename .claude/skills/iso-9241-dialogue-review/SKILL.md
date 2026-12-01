@@ -1,6 +1,6 @@
 ---
 name: iso-9241-dialogue-review
-description: Review a design iteration (Claude Design canvas or Figma) against GOST R ISO 9241-110-2016. Check affected screens and transitions, compare them with the previous version, and issue a verdict based on any regressions found.
+description: Review a design iteration (local canvas renders, or the Figma archive) against GOST R ISO 9241-110-2016. Check affected screens and transitions, compare them with the previous version, and issue a verdict based on any regressions found.
 ---
 
 # Claude Wrapper for the ISO 9241-110 Dialogue Review
