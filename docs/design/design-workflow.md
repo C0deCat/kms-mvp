@@ -22,18 +22,19 @@ The [KMS MVP Figma file](https://www.figma.com/design/CCM0wNoo80ouWf3q28pivL) ho
 ## Workflow
 
 1. Before making changes, record the user role, task, expected outcome, affected artboards, and the previously accepted version or agreed baseline. For the first iteration, record that there is no previous version.
-2. Make the design changes on the canvas and walk through the affected prototype scenarios. If a shared component changed, include the screens where it affects the interaction. Include adjacent steps if a transition, feedback, or way to return has changed.
+2. Make the design changes on the canvas and walk through the affected scenarios on the artboards and their states. If a shared component changed, include the screens where it affects the interaction. Include adjacent steps if a transition, feedback, or way to return has changed.
 3. For changes to end-to-end flows, permissions, or navigation, obtain an independent review against the agreed acceptance criteria. Record the evidence and address the findings before final design acceptance. Follow the [agent workflow](../development/agent-workflow.md#independent-review-and-plans).
-4. Run [`$iso-9241-dialogue-review`](../../.agents/skills/iso-9241-dialogue-review/SKILL.md) as the final design acceptance step. Record the verdict and the scenarios and states you verified. If the review is incomplete, record the evidence still needed. After fixes, repeat the affected scenarios and rerun the acceptance review.
+4. Run [`$iso-9241-dialogue-review`](../../.agents/skills/iso-9241-dialogue-review/SKILL.md) as the final design acceptance step. It checks what the artboards show and specifies the behavior they cannot show, as decided in [ADR 0025](../decisions/0025-acceptance-on-artboards.md). Record the verdict, the scenarios and states you verified, and the specified behavior. If the review is incomplete, record the evidence still needed. After fixes, repeat the affected scenarios and rerun the acceptance review.
 5. Save the iteration record in `docs/design/iterations/YYYY-MM-DD-<topic>.md`. If a decision changes requirements or the design system, record an ADR, update the relevant document, and link both from the record. Update the Design Status table in the [screen map](screens.md#design-status) and the [open findings](../plans/open-findings.md). Use the [MVP validation scenarios](../product/mvp-validation.md) when testing the working product.
 
-Style exploration rounds are user-led comparisons. They record directions, feedback, and decisions. Dialogue acceptance starts once the chosen style has a prototype.
+Style exploration rounds are user-led comparisons. They record directions, feedback, and decisions. Dialogue acceptance starts once a screen in the chosen style has its states on artboards. Prototypes are not built at this stage.
 
 ## Iteration Record
 
 - **Scenario and goal.** User role, task, and expected outcome.
-- **Links and scope.** Current artboards, prototype, previous version or agreed baseline, and the screens, transitions, and states checked.
+- **Links and scope.** Current artboards, previous version or agreed baseline, and the screens, transitions, and states checked.
 - **Decisions.** Changes and their effects on requirements or components, with links to the ADRs they produced.
 - **Independent review.** Record the evidence, findings, and resolutions when an independent review applies.
+- **Specified behavior.** What the artboards cannot show and how it must work: transitions, focus and keyboard order, timing, persistence, and failure handling. The working release verifies it.
 - **Verdict.** Accepted, Changes Required, or Verification Needed.
 - **Open findings.** Artboard, step, GOST subclause, observation, consequence, and fix or way to verify it.

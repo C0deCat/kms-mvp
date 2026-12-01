@@ -42,7 +42,7 @@ The junction needs no administrator rights, and both runtimes share one copy and
 
 ## Independent Review and Plans
 
-For design changes to an end-to-end flow, permissions, or navigation, have a separate reviewer inspect the prototype and the affected scenarios against the agreed acceptance criteria. Record the evidence, resolve the findings, then run the [final design acceptance review](../design/design-workflow.md). The reviewer may use the prototype and the previous version. Record any material evidence gap when the required review cannot be completed.
+For design changes to an end-to-end flow, permissions, or navigation, have a separate reviewer inspect the artboards and the affected scenarios against the agreed acceptance criteria. Record the evidence, resolve the findings, then run the [final design acceptance review](../design/design-workflow.md). The reviewer may use the previous version and checks that the specified behavior covers what the artboards cannot show ([ADR 0025](../decisions/0025-acceptance-on-artboards.md)). Record any material evidence gap when the required review cannot be completed.
 
 Keep an English execution plan in `docs/plans/active/YYYY-MM-DD-<topic>.md` for work that spans sessions, and list it in the [plans index](../plans/README.md). Record the task and acceptance criteria, progress, the current branch and latest verified commit, the decision log with links to ADRs, blockers, and the next concrete step. Update the same file as the work advances, and move it to `docs/plans/completed/` when it is done. Record decisions as ADRs in the [decision records](../decisions/README.md).
 

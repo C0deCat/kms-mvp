@@ -30,6 +30,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0022](0022-collapsible-sidebar.md) | Make the sidebar collapsible with a fixed header and footer | Accepted |
 | [0023](0023-reference-services.md) | Make reference services a core entity with module-defined instances | Accepted |
 | [0024](0024-search-results.md) | Show search results as one ranked list with source badges | Accepted |
+| [0025](0025-acceptance-on-artboards.md) | Accept dialogue on artboards and specify the behavior they cannot show | Accepted |
 
 ## Writing an ADR
 

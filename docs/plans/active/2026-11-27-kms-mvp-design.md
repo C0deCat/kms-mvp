@@ -2,7 +2,7 @@
 
 ## Task and Acceptance
 
-Design the main MVP screens on the Claude Design canvas. First, choose the overall style through rounds of workspace home versions with the user. Then build the design system and the remaining screens from the [screen map](../../design/screens.md) in the chosen style. Acceptance follows the [design workflow](../../design/design-workflow.md), ending with the dialogue review once a prototype exists.
+Design the main MVP screens on the Claude Design canvas. First, choose the overall style through rounds of workspace home versions with the user. Then build the design system and the remaining screens from the [screen map](../../design/screens.md) in the chosen style. Acceptance follows the [design workflow](../../design/design-workflow.md), ending with the dialogue review on the artboards ([ADR 0025](../../decisions/0025-acceptance-on-artboards.md)).
 
 ## Progress
 
@@ -18,16 +18,17 @@ Design the main MVP screens on the Claude Design canvas. First, choose the overa
 - [x] Move edit mode, the account menu, the reset dialog, and the widget states to the components, on the [KMS Catalog page](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-kms-catalog).
 - [x] Screen 7, Workspace Search, with its states on the [KMS Catalog page](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-kms-catalog), and reference services as a core entity ([ADR 0023](../../decisions/0023-reference-services.md), [ADR 0024](../../decisions/0024-search-results.md)).
 - [ ] Build screens 2 to 6 and 8 to 13 with their states.
-- [ ] Build the interactive search prototype, run the independent review, and run dialogue acceptance. Close the [open findings](../open-findings.md).
+- [x] Decide to accept dialogue on artboards and specify the behavior they cannot show, without prototypes ([ADR 0025](../../decisions/0025-acceptance-on-artboards.md)).
+- [ ] Run the independent review and dialogue acceptance of screen 7 on its artboards, specifying the behavior for F-01 to F-04. Close the [open findings](../open-findings.md).
 
 ## Current State
 
-Branch `main`. Latest verified commit `23ea8f4`. Harness checks pass. Style A is confirmed in ADR 0015. The KMS Catalog design system is published, its source is in `design/system/project/`, and it is installed on the canvas in `ds/kms/`. The canvas source in `design/canvas/project/` matches the published canvas. On the canvas page `kms-catalog`, the home and its edit mode, account menu, reset dialog, and widget states are built from the components, with a collapsible sidebar (ADR 0022). Below them, screen 7 has four static artboards: results, search by meaning, search without AI access, and its states, recorded in the [workspace search iteration](../../design/iterations/2026-12-01-workspace-search.md). Reference services are a core entity with module-defined instances (ADR 0023), and search shows one ranked list with source badges (ADR 0024). The design system gained five search components for it. `PRODUCT.md` gives `$impeccable` the product context, and WCAG 2.2 AA is the accessibility standard.
+Branch `main`. Latest verified commit `23ea8f4`. Harness checks pass. Style A is confirmed in ADR 0015. The KMS Catalog design system is published, its source is in `design/system/project/`, and it is installed on the canvas in `ds/kms/`. The canvas source in `design/canvas/project/` matches the published canvas. On the canvas page `kms-catalog`, the home and its edit mode, account menu, reset dialog, and widget states are built from the components, with a collapsible sidebar (ADR 0022). Below them, screen 7 has four static artboards: results, search by meaning, search without AI access, and its states, recorded in the [workspace search iteration](../../design/iterations/2026-12-01-workspace-search.md). Reference services are a core entity with module-defined instances (ADR 0023), and search shows one ranked list with source badges (ADR 0024). Dialogue acceptance runs on artboards and specifies the behavior they cannot show, without prototypes (ADR 0025). The design system gained five search components for it. `PRODUCT.md` gives `$impeccable` the product context, and WCAG 2.2 AA is the accessibility standard.
 
 ## Decision Log
 
-Decisions are recorded as ADRs in the [decision index](../../decisions/README.md). This plan relies on ADR 0002 to ADR 0024.
+Decisions are recorded as ADRs in the [decision index](../../decisions/README.md). This plan relies on ADR 0002 to ADR 0025.
 
 ## Next Step
 
-Wait for the user's review of the search artboards in the [workspace search iteration](../../design/iterations/2026-12-01-workspace-search.md), and of the [home states on components](../../design/iterations/2026-12-01-kms-catalog-design-system.md#home-states-on-components). Then build the interactive search prototype: switching workspaces, submitting a query, opening a source and returning, and retrying an unavailable reference service. Run the independent review and dialogue acceptance on it to close F-01 to F-04. Then continue with the remaining screens.
+Wait for the user's review of the search artboards in the [workspace search iteration](../../design/iterations/2026-12-01-workspace-search.md), and of the [home states on components](../../design/iterations/2026-12-01-kms-catalog-design-system.md#home-states-on-components). Then run the independent review and `$iso-9241-dialogue-review` on the screen 7 artboards under ADR 0025: check what the artboards show and specify switching workspaces, opening a source and returning, recovery, and keyboard use, which closes F-01 to F-04. Then continue with the remaining screens.

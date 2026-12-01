@@ -6,7 +6,7 @@ A game master in the workspace «Пепел Вейрмута» searches during p
 
 ## Links and Scope
 
-The artboards are on the canvas page [KMS Catalog](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-kms-catalog), in a second row under the home states. They are static. The prototype comes next.
+The artboards are on the canvas page [KMS Catalog](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-kms-catalog), in a second row under the home states. They are static. Under [ADR 0025](../../decisions/0025-acceptance-on-artboards.md), acceptance runs on them without a prototype.
 
 | Artboard | What it shows |
 | --- | --- |
@@ -15,7 +15,7 @@ The artboards are on the canvas page [KMS Catalog](https://claude.ai/artifact/5P
 | [Поиск · без доступа к AI · KMS Catalog](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Search-NoAI) | The same query without AI access: a notice on how to connect a key, and the three exact matches that remain. The house rule still links to the original. |
 | [Поиск · состояния · KMS Catalog](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Search-States) | Loading, nothing found with a suggested query, nothing found under a type filter, an unavailable reference service, no reference service connected, and an entry without text. |
 
-Stories covered: [US-11](../../product/user-stories.md#us-11), [US-12](../../product/user-stories.md#us-12), [US-13](../../product/user-stories.md#us-13), [US-14](../../product/user-stories.md#us-14), [US-27](../../product/user-stories.md#us-27), [US-45](../../product/user-stories.md#us-45), [US-49](../../product/user-stories.md#us-49), [US-53](../../product/user-stories.md#us-53), and [US-56](../../product/user-stories.md#us-56). Not in scope: switching workspaces, opening a source and returning, and keyboard use, which need the prototype.
+Stories covered: [US-11](../../product/user-stories.md#us-11), [US-12](../../product/user-stories.md#us-12), [US-13](../../product/user-stories.md#us-13), [US-14](../../product/user-stories.md#us-14), [US-27](../../product/user-stories.md#us-27), [US-45](../../product/user-stories.md#us-45), [US-49](../../product/user-stories.md#us-49), [US-53](../../product/user-stories.md#us-53), and [US-56](../../product/user-stories.md#us-56). Not in scope: switching workspaces, opening a source and returning, and keyboard use. The dialogue review specifies them.
 
 ## Decisions
 
@@ -34,9 +34,9 @@ Stories covered: [US-11](../../product/user-stories.md#us-11), [US-12](../../pro
 
 ## Verdict
 
-Verification Needed. The user reviews the artboards. Dialogue acceptance starts with the interactive search prototype.
+Verification Needed. The user reviews the artboards. Dialogue acceptance runs on these artboards and specifies the behavior they cannot show ([ADR 0025](../../decisions/0025-acceptance-on-artboards.md)).
 
 ## Open Findings
 
-- F-01, F-02, and F-04 stay open. They need the prototype.
-- [F-03](../../plans/open-findings.md): both missing states are designed on the [states artboard](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Search-States). That retry and the suggested query keep the query and scope still needs the prototype.
+- F-01, F-02, and F-04 stay open until the dialogue review specifies the behavior they describe.
+- [F-03](../../plans/open-findings.md): both missing states are designed on the [states artboard](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Search-States). That retry and the suggested query keep the query and scope still needs to be specified in the dialogue review.

@@ -1,6 +1,6 @@
 # MVP Validation
 
-Run these scenarios against a working release. The [design acceptance workflow](../design/design-workflow.md) covers design iterations and records the behavior verified in the prototype.
+Run these scenarios against a working release. The [design acceptance workflow](../design/design-workflow.md) covers design iterations. It records the behavior checked on the artboards and specifies the rest, which these scenarios verify in the release.
 
 | No. | Scenario | Expected result |
 |---|---|---|

@@ -55,4 +55,4 @@ The user later found that the reset dialog showed only the scrim on the canvas. 
 
 ## Verdict
 
-Verification Needed. The user reviews the design system and the home with its states on components. Dialogue acceptance starts once the prototype exists.
+Verification Needed. The user reviews the design system and the home with its states on components. Dialogue acceptance runs on the artboards, as decided in [ADR 0025](../../decisions/0025-acceptance-on-artboards.md).
