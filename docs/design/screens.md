@@ -67,4 +67,4 @@ Screen 4 is Accepted on the [database and entity artboards](iterations/2026-12-0
 
 Screen 8 is Accepted on the [Session Plan artboards](iterations/2026-12-01-session-plan.md). Screen 9 owns the destination and return path of the GM-screen action, tracked as F-20.
 
-The screens 12, 4 and 8 milestone has 78 new local artboards and 88 Catalog components. Claude Design sync is pending since `ff57880`. See the [completed milestone plan](../plans/completed/2026-12-01-screens-04-08-12.md).
+The screens 12, 4 and 8 milestone has 78 new artboards and 88 Catalog components. It was synced as canvas version `1796154721-4e26` with KMS Catalog version `1796154610-c997`. See the [completed milestone plan](../plans/completed/2026-12-01-screens-04-08-12.md).
