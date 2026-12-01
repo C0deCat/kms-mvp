@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Поиск · состояния · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+    <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Нижний город" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Гильдии и ордена" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Персонажи игроков"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Домашние правила" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="48"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции" count="12"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Квесты" count="9"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
+      <x-import component-from-global-scope="Kms.NavItem" icon="lock" label="Ширма мастера"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Карта региона"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="126"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="18"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="13"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px">
+  <div style="max-width: 1120px; display: flex; flex-direction: column; gap: 28px">
+
+    <header style="display: flex; flex-direction: column; gap: 16px">
+      <x-import component-from-global-scope="Kms.WorkspaceHeading" workspace="Пепел Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.SearchField" label="Поиск в пространстве «Пепел Вейрмута»" default-value="короткий отдых"></x-import>
+    </header>
+
+    <section aria-labelledby="st-loading" style="display: flex; flex-direction: column; gap: 14px; max-width: 940px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-loading" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Загрузка</h2>
+      <p role="status" style="margin: 0; font-size: 15px; color: var(--ink)">Ищем «короткий отдых» в пространстве «Пепел Вейрмута»…</p>
+      <x-import component-from-global-scope="Kms.Skeleton" label="Загрузка результатов" lines="{{three}}"></x-import>
+      <x-import component-from-global-scope="Kms.Skeleton" label="Загрузка результатов" lines="{{two}}"></x-import>
+    </section>
+
+    <section aria-labelledby="st-empty" style="display: flex; flex-direction: column; gap: 14px; max-width: 940px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-empty" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Ничего не найдено</h2>
+      <x-import component-from-global-scope="Kms.SearchSummary" query="кароткий одтых" count="{{zero}}"></x-import>
+      <x-import component-from-global-scope="Kms.EmptyState" icon="search" title="Ничего не найдено" description="Проверьте написание или опишите ситуацию своими словами. Запрос остаётся в поле поиска, его можно поправить.">
+        <x-import component-from-global-scope="Kms.Button" href="#">Искать «короткий отдых»</x-import>
+      </x-import>
+    </section>
+
+    <section aria-labelledby="st-filter" style="display: flex; flex-direction: column; gap: 14px; max-width: 940px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-filter" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Ничего не найдено с фильтром</h2>
+      <x-import component-from-global-scope="Kms.SearchSummary" query="привал у ворот" count="{{four}}" shown="{{zero}}"></x-import>
+      <x-import component-from-global-scope="Kms.SearchFilters" items="{{audioFilter}}"></x-import>
+      <x-import component-from-global-scope="Kms.EmptyState" icon="filter" title="В аудиозаписях ничего не найдено" description="По запросу «привал у ворот» есть 4 результата других типов.">
+        <x-import component-from-global-scope="Kms.Button" href="#">Показать все типы</x-import>
+      </x-import>
+    </section>
+
+    <section aria-labelledby="st-down" style="display: flex; flex-direction: column; gap: 14px; max-width: 940px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-down" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Справочник недоступен</h2>
+      <x-import component-from-global-scope="Kms.Notice" tone="warning" title="Справочник 5etools не отвечает" description="Статьи справочника не показаны. Результаты из пространства ниже полные. При повторе запрос «короткий отдых» сохранится.">
+        <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="refresh">Повторить</x-import>
+      </x-import>
+      <x-import component-from-global-scope="Kms.SearchResults" items="{{downResults}}"></x-import>
+    </section>
+
+    <section aria-labelledby="st-off" style="display: flex; flex-direction: column; gap: 14px; max-width: 940px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-off" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Справочники не подключены (видит редактор пространства)</h2>
+      <x-import component-from-global-scope="Kms.Notice" icon="externalLink" title="Справочники не подключены" description="Статьи 5etools не ищутся. Справочник подключается в настройках пространства, в разделе модуля НРИ. Остальной поиск работает.">
+        <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" href="#">Открыть настройки</x-import>
+        <x-import component-from-global-scope="Kms.Button" variant="text">Не показывать</x-import>
+      </x-import>
+    </section>
+
+    <section aria-labelledby="st-notext" style="display: flex; flex-direction: column; gap: 14px; max-width: 940px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-notext" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Статья справочника без текста</h2>
+      <x-import component-from-global-scope="Kms.SearchResults" items="{{noText}}"></x-import>
+    </section>
+
+  </div>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1920}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      zero: 0, two: 2, three: 3, four: 4,
+      audioFilter: [
+        { label: 'Все', count: 4, all: true }, { label: 'Страницы', count: 2, icon: 'page' }, { label: 'Записи баз', count: 2, icon: 'database' },
+        { label: 'PDF', count: 0, icon: 'pdf' }, { label: 'Аудиозаписи', count: 0, icon: 'audio', active: true }, { label: 'Доски', count: 0, icon: 'board' },
+        { label: 'Справочники', count: 0, icon: 'externalLink' }
+      ],
+      downResults: [
+        { callNumber: 'ДП 03', type: 'Страница', icon: 'page', title: 'Отдых в пути', source: [{ text: 'Правила', href: '#' }, { text: 'Домашние правила', href: '#' }],
+          replaces: { text: 'PHB 2024 с. 181 · Short Rest', href: '#' },
+          excerpt: [{ mark: 'Короткий отдых' }, ' в пути длится полчаса, если отряд не сходит с дороги и никто не стоит в дозоре. В остальном действует правило книги.'] }
+      ],
+      noText: [
+        { callNumber: 'XPHB', service: '5etools', title: 'Player’s Handbook (2024)', source: ['Книга', 'XPHB'], openLabel: 'Открыть в 5etools' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

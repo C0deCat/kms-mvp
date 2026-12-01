@@ -516,7 +516,7 @@
     var anyActive = items.some(function (f) { return f.active && !f.all; });
     return h('div', { className: 'kms-filters', role: 'group', 'aria-label': props.label || 'Фильтр по типу' },
       items.map(function (f, i) {
-        return h('button', { key: i, type: 'button', className: cx('kms-chip', f.active && 'kms-chip--active'), 'aria-pressed': String(!!f.active), disabled: f.count === 0 },
+        return h('button', { key: i, type: 'button', className: cx('kms-chip', f.active && 'kms-chip--active'), 'aria-pressed': String(!!f.active), disabled: f.count === 0 && !f.active },
           f.icon ? h(Icon, { name: f.icon, size: 15 }) : null, f.label,
           f.count !== undefined ? h('span', { className: 'kms-chip__count' }, String(f.count)) : null);
       }),

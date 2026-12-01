@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Поиск · по смыслу · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+    <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Нижний город" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Гильдии и ордена" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Персонажи игроков"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Домашние правила" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="48"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции" count="12"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Квесты" count="9"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
+      <x-import component-from-global-scope="Kms.NavItem" icon="lock" label="Ширма мастера"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Карта региона"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="126"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="18"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="13"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px">
+  <div style="max-width: 1120px; display: flex; flex-direction: column; gap: 28px">
+
+    <header style="display: flex; flex-direction: column; gap: 16px">
+      <x-import component-from-global-scope="Kms.WorkspaceHeading" workspace="Пепел Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.SearchField" label="Поиск в пространстве «Пепел Вейрмута»" default-value="отряд под водой, кончается воздух"></x-import>
+    </header>
+
+    <section aria-label="Результаты поиска" style="display: flex; flex-direction: column; gap: 16px; max-width: 940px">
+      <x-import component-from-global-scope="Kms.SearchSummary" query="{{query}}" count="{{count}}" shown="{{shown}}"></x-import>
+      <x-import component-from-global-scope="Kms.SearchFilters" items="{{filters}}"></x-import>
+      <x-import component-from-global-scope="Kms.SearchResults" items="{{results}}"></x-import>
+    </section>
+
+  </div>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      query: 'отряд под водой, кончается воздух',
+      count: 8,
+      shown: 3,
+      filters: [
+        { label: 'Все', count: 8, all: true },
+        { label: 'Страницы', count: 2, icon: 'page' },
+        { label: 'Записи баз', count: 1, icon: 'database' },
+        { label: 'PDF', count: 3, icon: 'pdf', active: true },
+        { label: 'Аудиозаписи', count: 0, icon: 'audio' },
+        { label: 'Доски', count: 0, icon: 'board' },
+        { label: 'Справочники', count: 2, icon: 'externalLink' }
+      ],
+      results: [
+        { callNumber: 'PHB 2024 с. 377', type: 'PDF', icon: 'pdf', title: 'Suffocation', source: ['Файлы', { text: 'Правила', href: '#' }, 'PHB 2024.pdf'],
+          lang: 'en', match: 'semantic', matchNote: 'Совпадение по смыслу, в английском тексте: выделен абзац об удушье',
+          excerpt: [{ mark: 'A creature that runs out of breath starts to suffocate' }, ' and drops to 0 Hit Points after a few rounds unless it can breathe again.'],
+          comments: [{ author: 'Вика', visibility: 'group', text: 'Под водой считаем раунды вслух, без таблиц.' }],
+          references: [{ text: 'Затопленный архив · ярус 2', href: '#' }] },
+        { callNumber: 'ЗА с. 4', type: 'PDF', icon: 'pdf', title: 'Затопленный архив · нижний ярус', source: ['Файлы', { text: 'Все файлы', href: '#' }, 'Затопленный архив.pdf'],
+          match: 'semantic', matchNote: 'Совпадение по смыслу: выделен абзац о дыхании под водой',
+          excerpt: ['Нижний ярус архива затоплен. ', { mark: 'Без зелья или заклинания дыхания герои продержатся под водой лишь несколько минут.' }, ' Течение тянет к решётке у дальней стены.'] },
+        { callNumber: 'PHB 2024 с. 361', type: 'PDF', icon: 'pdf', title: 'Underwater Combat', source: ['Файлы', { text: 'Правила', href: '#' }, 'PHB 2024.pdf'],
+          lang: 'en', match: 'semantic', matchNote: 'Совпадение по смыслу, в английском тексте',
+          excerpt: [{ mark: 'Fighting underwater' }, ' hinders most weapon attacks, and creatures without a swimming speed move slowly.'] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

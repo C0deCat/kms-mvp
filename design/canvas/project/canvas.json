@@ -118,6 +118,42 @@
       "w": 1440,
       "x": 6080,
       "y": 0
+    },
+    "DS-Search.dc.html": {
+      "expand": "fill",
+      "h": 2080,
+      "page": "kms-catalog",
+      "title": "Поиск · результаты · KMS Catalog",
+      "w": 1440,
+      "x": 0,
+      "y": 2240
+    },
+    "DS-Search-Semantic.dc.html": {
+      "expand": "fill",
+      "h": 1120,
+      "page": "kms-catalog",
+      "title": "Поиск · по смыслу · KMS Catalog",
+      "w": 1440,
+      "x": 1520,
+      "y": 2240
+    },
+    "DS-Search-NoAI.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "page": "kms-catalog",
+      "title": "Поиск · без доступа к AI · KMS Catalog",
+      "w": 1440,
+      "x": 3040,
+      "y": 2240
+    },
+    "DS-Search-States.dc.html": {
+      "expand": "fill",
+      "h": 1920,
+      "page": "kms-catalog",
+      "title": "Поиск · состояния · KMS Catalog",
+      "w": 1440,
+      "x": 4560,
+      "y": 2240
     }
   },
   "createdOnFiles": {
@@ -130,7 +166,7 @@
       "copiedAt": "2026-12-01T04:56:12Z",
       "namespace": "kms",
       "title": "KMS Catalog",
-      "version": "1796100975-9083"
+      "version": "1796101133-8717"
     }
   ],
   "launch": {
@@ -164,6 +200,15 @@
       "w": 240,
       "x": 0,
       "y": -300
+    },
+    "kmssearchtitle": {
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "kms-catalog",
+      "text": "Экран 7 · Поиск в пространстве — результаты, поиск по смыслу, без доступа к AI, состояния",
+      "w": 240,
+      "x": 0,
+      "y": 1940
     }
   },
   "order": [
@@ -179,7 +224,11 @@
     "DS-Edit.dc.html",
     "DS-Menu.dc.html",
     "DS-Reset.dc.html",
-    "DS-States.dc.html"
+    "DS-States.dc.html",
+    "DS-Search.dc.html",
+    "DS-Search-Semantic.dc.html",
+    "DS-Search-NoAI.dc.html",
+    "DS-Search-States.dc.html"
   ],
   "pages": [
     {

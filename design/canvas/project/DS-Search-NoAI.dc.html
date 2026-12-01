@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Поиск · без доступа к AI · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+    <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Нижний город" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Гильдии и ордена" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Персонажи игроков"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Домашние правила" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="48"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции" count="12"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Квесты" count="9"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
+      <x-import component-from-global-scope="Kms.NavItem" icon="lock" label="Ширма мастера"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Карта региона"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="126"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="18"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="13"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px">
+  <div style="max-width: 1120px; display: flex; flex-direction: column; gap: 28px">
+
+    <header style="display: flex; flex-direction: column; gap: 16px">
+      <x-import component-from-global-scope="Kms.WorkspaceHeading" workspace="Пепел Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.SearchField" label="Поиск в пространстве «Пепел Вейрмута»" default-value="короткий отдых"></x-import>
+    </header>
+
+    <section aria-label="Результаты поиска" style="display: flex; flex-direction: column; gap: 16px; max-width: 940px">
+      <x-import component-from-global-scope="Kms.SearchSummary" query="{{query}}" count="{{count}}"></x-import>
+      <x-import component-from-global-scope="Kms.SearchFilters" items="{{filters}}"></x-import>
+      <x-import component-from-global-scope="Kms.Notice" title="Поиск по смыслу и на другом языке недоступен" description="У вашего аккаунта нет доступа к AI, поэтому ниже только точные совпадения. Правила на английском и статьи справочников по русскому запросу не найдены. Подключите свой ключ API в настройках аккаунта.">
+        <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" href="#">Подключить ключ</x-import>
+      </x-import>
+      <x-import component-from-global-scope="Kms.SearchResults" items="{{results}}"></x-import>
+    </section>
+
+  </div>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      query: 'короткий отдых',
+      count: 3,
+      filters: [
+        { label: 'Все', count: 3, all: true, active: true },
+        { label: 'Страницы', count: 1, icon: 'page' },
+        { label: 'Записи баз', count: 1, icon: 'database' },
+        { label: 'PDF', count: 0, icon: 'pdf' },
+        { label: 'Аудиозаписи', count: 1, icon: 'audio' },
+        { label: 'Доски', count: 0, icon: 'board' },
+        { label: 'Справочники', count: 0, icon: 'externalLink' }
+      ],
+      results: [
+        { callNumber: 'ДП 03', type: 'Страница', icon: 'page', title: 'Отдых в пути', source: [{ text: 'Правила', href: '#' }, { text: 'Домашние правила', href: '#' }],
+          replaces: { text: 'PHB 2024 с. 181 · Short Rest', href: '#' },
+          excerpt: [{ mark: 'Короткий отдых' }, ' в пути длится полчаса, если отряд не сходит с дороги и никто не стоит в дозоре. В остальном действует правило книги.'] },
+        { callNumber: 'СЕС 013', type: 'Запись базы «Сессии»', icon: 'database', title: 'Сессия 13 · Соляные ворота', source: [{ text: 'Сессии', href: '#' }, '21 нояб.'],
+          excerpt: ['Отряд устроил ', { mark: 'короткий отдых' }, ' у причала, пока Илмар Ворс искал лодку. Соня потратила две Кости Хитов.'] },
+        { callNumber: 'АУД 013', type: 'Аудиозапись', icon: 'audio', title: 'Запись сессии 13', source: [{ text: 'Аудиозаписи', href: '#' }, 'транскрипт', '01:42:10'],
+          excerpt: ['Аня: Делаем ', { mark: 'короткий отдых' }, ', пока Илмар не вернулся?'], openLabel: 'Открыть на 01:42:10' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

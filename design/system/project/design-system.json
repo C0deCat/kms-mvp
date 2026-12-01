@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Claude",
-    "at": "2026-12-01T04:54:58Z",
+    "at": "2026-12-01T05:06:00Z",
     "via": "Claude Code",
-    "note": "Search results: SearchSummary, SearchFilters, SearchResult, SearchResults, Notice; five icons"
+    "note": "Search results components; an active type filter with no results stays enabled"
   },
   "layout": "files",
   "libraries": [
