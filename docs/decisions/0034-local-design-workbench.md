@@ -19,5 +19,5 @@ The artboards in `design/canvas/project/` load `./support.js`, which only the Cl
 
 - Agents can inspect, screenshot, and test designs without claude.ai, so helper agents can do routine work and independent checks.
 - The local runtime can drift from the canvas renderer. It covers only the features the artboards use. When an artboard uses a new feature, extend the runtime and its tests in the same change, and compare a few boards with the published canvas.
-- The first run found four search artboards that bind `{{yes}}` without defining it, which dropped the indent of nested sidebar items. They are fixed in the repository and need publishing.
+- The first run found four search artboards that bind `{{yes}}` without defining it, which dropped the indent of nested sidebar items. They are fixed and published.
 - Visual regression, axe accessibility checks, and glossary checks on rendered text can be added to the same test harness.
