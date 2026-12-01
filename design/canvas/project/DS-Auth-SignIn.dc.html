@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вход · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<main style="min-height: 100vh; box-sizing: border-box; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.AuthCard" title="Вход в KMS" description="Страницы, базы, файлы и поиск по ним в общих пространствах. Аккаунт создаётся при первом входе." foot="{{foot}}">
+    <x-import component-from-global-scope="Kms.GoogleButton"></x-import>
+  </x-import>
+</main>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "foot": [
+        "Входя, вы принимаете ",
+        { "link": "условия использования", "href": "#" },
+        " и ",
+        { "link": "политику конфиденциальности", "href": "#" },
+        ". KMS получает от Google только имя, адрес почты и фото профиля."
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

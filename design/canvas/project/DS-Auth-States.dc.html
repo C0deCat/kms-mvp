@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вход · состояния · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+.auth-cell .kms-auth{padding:12px 0 0}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<main style="min-height: 100vh; box-sizing: border-box; padding: 48px clamp(20px, 4vw, 56px) 64px; background: var(--ground)">
+  <div style="max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 40px 32px">
+    <section class="auth-cell" aria-labelledby="st-expired" style="display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-expired" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Приглашение истекло или отменено</h2>
+      <x-import component-from-global-scope="Kms.AuthCard" brand="{{no}}" icon="clock" title="Это приглашение больше не действует" description="Приглашения действуют 7 дней, и владелец пространства может отменить их раньше. Попросите Вику прислать новое." account="{{boris}}">
+        <x-import component-from-global-scope="Kms.Button" variant="secondary" size="lg">К моим пространствам</x-import>
+      </x-import>
+    </section>
+    <section class="auth-cell" aria-labelledby="st-other" style="display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-other" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Вошли не тем аккаунтом</h2>
+      <x-import component-from-global-scope="Kms.AuthCard" brand="{{no}}" icon="mail" tone="warning" title="Приглашение отправлено на другой адрес" description="{{otherDesc}}" account="{{borisWork}}">
+        <x-import component-from-global-scope="Kms.GoogleButton">Войти как boris.kim@example.com</x-import>
+      </x-import>
+    </section>
+    <section class="auth-cell" aria-labelledby="st-used" style="display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-used" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Приглашение уже принято</h2>
+      <x-import component-from-global-scope="Kms.AuthCard" brand="{{no}}" icon="check" title="Вы уже участник «Пепел Вейрмута»" description="Вы приняли это приглашение 1 декабря. Повторно принимать его не нужно." account="{{boris}}">
+        <x-import component-from-global-scope="Kms.Button" size="lg">Открыть пространство</x-import>
+      </x-import>
+    </section>
+    <section class="auth-cell" aria-labelledby="st-pending" style="display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-pending" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Открыто окно Google</h2>
+      <x-import component-from-global-scope="Kms.AuthCard" brand="{{no}}" title="Вход в KMS" description="Завершите вход в окне Google. Если окна не видно, оно могло открыться за браузером.">
+        <x-import component-from-global-scope="Kms.GoogleButton" state="pending"></x-import>
+      </x-import>
+    </section>
+    <section class="auth-cell" aria-labelledby="st-cancel" style="display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-cancel" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Вход отменён или не удался</h2>
+      <x-import component-from-global-scope="Kms.AuthCard" brand="{{no}}" icon="warning" tone="warning" title="Не удалось войти через Google" description="Окно Google закрылось до конца входа, или Google не ответил. Попробуйте ещё раз. Если окно не открывается, разрешите всплывающие окна для этого сайта.">
+        <x-import component-from-global-scope="Kms.GoogleButton">Повторить вход</x-import>
+      </x-import>
+    </section>
+    <section class="auth-cell" aria-labelledby="st-offline" style="display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-offline" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Нет связи</h2>
+      <x-import component-from-global-scope="Kms.AuthCard" brand="{{no}}" icon="cloudOff" tone="warning" title="Нет связи с KMS" description="Проверьте интернет и повторите. Ссылка из приглашения остаётся действительной до 8 декабря.">
+        <x-import component-from-global-scope="Kms.Button" variant="secondary" size="lg" icon="refresh">Повторить</x-import>
+      </x-import>
+    </section>
+  </div>
+</main>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "no": false,
+      "boris": { "name": "Борис Ким", "email": "boris.kim@example.com" },
+      "borisWork": { "name": "Борис Ким", "email": "b.kim@work.example", "switchLabel": false },
+      "otherDesc": [
+        "Вика пригласила ",
+        { "strong": "boris.kim@example.com" },
+        ", а вы вошли как b.kim@work.example. Войдите нужным аккаунтом или попросите Вику пригласить этот адрес."
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

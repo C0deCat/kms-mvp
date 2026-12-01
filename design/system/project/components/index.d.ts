@@ -140,5 +140,43 @@ export declare function BlockAccessPopover(props: BlockAccessPopoverProps): Reac
 export interface MobileBarProps { workspace: string; }
 export declare function MobileBar(props: MobileBarProps): React.ReactElement | null;
 
+// Sign-in, file library, and audio processing (screens 13, 5, 10).
+export interface GoogleButtonProps { state?: 'idle' | 'pending'; disabled?: boolean; children?: React.ReactNode; pendingLabel?: string; onClick?: () => void; }
+export declare function GoogleButton(props: GoogleButtonProps): React.ReactElement | null;
+export interface AuthCardProps { title: string; description?: InlinePart[] | string; icon?: string; tone?: 'default' | 'warning'; details?: { label: string; value: string; person?: boolean }[]; account?: { name: string; email?: string; switchLabel?: string | false }; notice?: React.ReactNode; foot?: InlinePart[] | string; brand?: boolean; after?: React.ReactNode; children?: React.ReactNode; }
+export declare function AuthCard(props: AuthCardProps): React.ReactElement | null;
+export interface WorkspaceListProps { items?: { name: string; meta?: string; href?: string }[]; title?: string; emptyText?: string; create?: boolean; createLabel?: string; }
+export declare function WorkspaceList(props: WorkspaceListProps): React.ReactElement | null;
+export interface FileStateProps { state: 'done' | 'textLayer' | 'progress' | 'queued' | 'error' | 'none' | 'transcribed' | 'transcribing' | 'waiting' | 'notStarted' | 'audioError'; progress?: number; text?: string; }
+export declare function FileState(props: FileStateProps): React.ReactElement | null;
+export interface FileAccessProps { label: string; restricted?: boolean; description?: string; }
+export declare function FileAccess(props: FileAccessProps): React.ReactElement | null;
+export interface FileRow { name: string; kind?: string; icon?: string; href?: string; state?: FileStateProps; access?: FileAccessProps; links?: { text: string; href?: string }[]; size?: string; updated?: string; selected?: boolean; }
+export interface FileTableProps { rows: FileRow[]; caption?: string; count?: number; footer?: string | false; }
+export declare function FileTable(props: FileTableProps): React.ReactElement | null;
+export interface FilePeekProps { name: string; icon?: string; meta?: string | string[]; href?: string; canOpen?: boolean; openLabel?: string; canEdit?: boolean; text?: { state: FileStateProps['state']; progress?: number; label?: string; title?: string; description?: InlinePart[] | string; actions?: React.ReactNode }; links?: { text: string; href?: string; icon?: string; context?: string }[]; linksEmpty?: string; access?: FileAccessProps; accessOpen?: boolean; style?: React.CSSProperties; children?: React.ReactNode; }
+export declare function FilePeek(props: FilePeekProps): React.ReactElement | null;
+export interface DropzoneProps { active?: boolean; title?: string; hint?: string; style?: React.CSSProperties; }
+export declare function Dropzone(props: DropzoneProps): React.ReactElement | null;
+export interface UploadQueueProps { title?: string; items: { name: string; icon?: string; state: 'uploading' | 'done' | 'error'; progress?: number; meta?: string; error?: string; actionLabel?: string }[]; style?: React.CSSProperties; }
+export declare function UploadQueue(props: UploadQueueProps): React.ReactElement | null;
+export interface DialogProps { title: string; description?: InlinePart[] | string; actions?: React.ReactNode; modal?: boolean; scrim?: boolean; contained?: boolean; closable?: boolean; width?: number; style?: React.CSSProperties; children?: React.ReactNode; }
+export declare function Dialog(props: DialogProps): React.ReactElement | null;
+export interface DeviceStatusProps { status: 'online' | 'busy' | 'offline'; children?: React.ReactNode; }
+export declare function DeviceStatus(props: DeviceStatusProps): React.ReactElement | null;
+export interface ModeOption { value: string; title: string; description?: string; icon?: string; status?: { status: 'online' | 'busy' | 'offline'; text: string }; disabled?: boolean; reason?: InlinePart[] | string; action?: React.ReactNode; }
+export interface ModeChoiceProps { options: ModeOption[]; value?: string; legend?: string; }
+export declare function ModeChoice(props: ModeChoiceProps): React.ReactElement | null;
+export interface PairingCodeProps { code?: string; state?: 'waiting' | 'expired' | 'paired'; expiry?: string; device?: string; steps?: (InlinePart[] | string)[]; waitingText?: string; pairedNote?: string; }
+export declare function PairingCode(props: PairingCodeProps): React.ReactElement | null;
+export interface HelperWindowProps { title?: string; style?: React.CSSProperties; children?: React.ReactNode; }
+export declare function HelperWindow(props: HelperWindowProps): React.ReactElement | null;
+export interface CodeFieldProps { label?: string; value?: string; placeholder?: string; hint?: InlinePart[] | string; error?: InlinePart[] | string; submitLabel?: string; }
+export declare function CodeField(props: CodeFieldProps): React.ReactElement | null;
+export interface DeviceListProps { label?: string; items: { name: string; status: 'online' | 'busy' | 'offline'; statusText: string; meta?: string; current?: boolean }[]; }
+export declare function DeviceList(props: DeviceListProps): React.ReactElement | null;
+export interface JobProgressProps { route?: 'local' | 'server'; device?: string; stage?: 'queued' | 'waiting' | 'uploading' | 'recognizing' | 'done' | 'error'; failedStep?: number; progress?: number; started?: string; title: string; description?: InlinePart[] | string; children?: React.ReactNode; }
+export declare function JobProgress(props: JobProgressProps): React.ReactElement | null;
+
 export declare const iconNames: string[];
 export declare const widgetKinds: { name: string; desc: string; icon: string }[];

@@ -225,6 +225,42 @@
       "w": 1440,
       "x": 1990,
       "y": 2080
+    },
+    "DS-Auth-SignIn.dc.html": {
+      "expand": "fill",
+      "h": 760,
+      "page": "screen-13",
+      "title": "Вход · KMS Catalog",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Auth-Invite.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-13",
+      "title": "Приглашение · KMS Catalog",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "DS-Auth-Revoked.dc.html": {
+      "expand": "fill",
+      "h": 940,
+      "page": "screen-13",
+      "title": "Доступ отозван · KMS Catalog",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "DS-Auth-States.dc.html": {
+      "expand": "fill",
+      "h": 1400,
+      "page": "screen-13",
+      "title": "Вход · состояния · KMS Catalog",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -234,10 +270,10 @@
   "designSystems": [
     {
       "artifact": "https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ",
-      "copiedAt": "2026-12-01T16:00:00Z",
+      "copiedAt": "2026-12-01T18:00:00Z",
       "namespace": "kms",
       "title": "KMS Catalog",
-      "version": "1796117444-0e77"
+      "version": "1796120429-7a09"
     }
   ],
   "launch": {
@@ -289,6 +325,15 @@
       "w": 240,
       "x": 0,
       "y": -300
+    },
+    "screen13title": {
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "screen-13",
+      "text": "Вход и приглашение — вход, приглашение, доступ отозван, состояния",
+      "w": 240,
+      "x": 0,
+      "y": -300
     }
   },
   "order": [
@@ -316,7 +361,11 @@
     "DS-Page-Replaces.dc.html",
     "DS-Page-Private.dc.html",
     "DS-Page-Phone.dc.html",
-    "DS-Page-States.dc.html"
+    "DS-Page-States.dc.html",
+    "DS-Auth-SignIn.dc.html",
+    "DS-Auth-Invite.dc.html",
+    "DS-Auth-Revoked.dc.html",
+    "DS-Auth-States.dc.html"
   ],
   "pages": [
     {
@@ -338,6 +387,10 @@
     {
       "id": "screen-07",
       "name": "7 · Workspace Search"
+    },
+    {
+      "id": "screen-13",
+      "name": "13 · Sign-in and Invitation"
     }
   ],
   "title": "KMS MVP"

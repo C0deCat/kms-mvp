@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -62,7 +62,16 @@
     users: 'M5 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M2.5 19c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5 M15 5.2a3 3 0 0 1 0 5.6 M16.5 14.7c2.2.4 3.8 1.9 4.5 4.3',
     menu: 'M4 7h16 M4 12h16 M4 17h16',
     copy: 'M8 8h11v12H8z M5 16V4h11',
-    cloudOff: 'M3 3l18 18 M9.5 6.3A5.5 5.5 0 0 1 17.6 10a4 4 0 0 1 2.6 6.8 M6.6 9.4A4.5 4.5 0 0 0 7 18.5h9.5'
+    cloudOff: 'M3 3l18 18 M9.5 6.3A5.5 5.5 0 0 1 17.6 10a4 4 0 0 1 2.6 6.8 M6.6 9.4A4.5 4.5 0 0 0 7 18.5h9.5',
+    upload: 'M12 16V4 M7 9l5-5 5 5 M5 20h14',
+    download: 'M12 4v12 M7 11l5 5 5-5 M5 20h14',
+    monitor: 'M3 5h18v11H3z M9 20h6 M12 16v4',
+    server: 'M4 4h16v6H4z M4 14h16v6H4z M8 7h.01 M8 17h.01',
+    image: 'M4 5h16v14H4z M4 16l5-5 4 4 3-3 4 4 M15 9.5h.01',
+    mail: 'M4 6h16v12H4z M4 7.5l8 6 8-6',
+    google: 'M20 12.3h-8 M20 12.3a8 8 0 1 1-2.4-5.8',
+    key: 'M4 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M11 12.5L20 4 M16.5 7.5l2.5 2.5 M14 10l2 2',
+    unlink: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-3.3-6.8 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 3.3 6.8 M4 4l16 16'
   };
   var DOT_ICONS = { grip: 2.6, dots: 2.6 };
 
@@ -846,7 +855,313 @@
       h('button', { type: 'button', className: 'kms-sidebar__iconbtn', 'aria-label': 'Поиск в пространстве' }, h(Icon, { name: 'search', size: 20 })));
   }
 
+  // ---- Sign-in and invitation (screen 13) ----
+
+  function GoogleButton(props) {
+    var pending = props.state === 'pending';
+    return h('button', { type: 'button', className: 'kms-btn kms-btn--secondary kms-btn--lg kms-google', disabled: props.disabled || pending, 'aria-busy': pending ? 'true' : undefined, onClick: props.onClick },
+      h(Icon, { name: pending ? 'refresh' : 'google', size: 20, strokeWidth: 2 }),
+      pending ? (props.pendingLabel || 'Открываем окно Google…') : (props.children || 'Войти через Google'));
+  }
+
+  // A centered card for screens outside a workspace: sign-in, an invitation, lost access.
+  function AuthCard(props) {
+    var id = React.useId ? React.useId() : 'kms-auth';
+    var tone = props.tone || 'default';
+    return h('div', { className: 'kms-auth' },
+      props.brand === false ? null : h('p', { className: 'kms-auth__brand' }, h('span', { className: 'kms-auth__mark', 'aria-hidden': 'true' }, 'K'), 'KMS'),
+      h('section', { className: cx('kms-auth__card', 'kms-auth__card--' + tone), 'aria-labelledby': id },
+        props.icon ? h(Icon, { name: props.icon, size: 26, strokeWidth: 1.5, className: 'kms-auth__icon' }) : null,
+        h('h1', { id: id, className: 'kms-auth__title' }, props.title),
+        props.description ? h('p', { className: 'kms-auth__desc' }, renderParts(props.description)) : null,
+        props.details ? h('dl', { className: 'kms-auth__details' }, props.details.map(function (d, i) {
+          return h(Fragment, { key: i }, h('dt', null, d.label), h('dd', null, d.person ? h(Person, { name: d.value, size: 22 }) : d.value));
+        })) : null,
+        props.account ? h('div', { className: 'kms-auth__account' },
+          h(Avatar, { initial: (props.account.name || '?').charAt(0), size: 32, tone: 'amber' }),
+          h('span', { className: 'kms-auth__who' }, h('span', { className: 'kms-auth__name' }, props.account.name), h('span', { className: 'kms-auth__email' }, props.account.email)),
+          props.account.switchLabel === false ? null : h(Button, { variant: 'text' }, props.account.switchLabel || 'Сменить аккаунт')) : null,
+        props.notice || null,
+        props.children ? h('div', { className: 'kms-auth__actions' }, props.children) : null,
+        props.foot ? h('p', { className: 'kms-auth__foot' }, renderParts(props.foot)) : null),
+      props.after || null);
+  }
+
+  function WorkspaceList(props) {
+    var id = React.useId ? React.useId() : 'kms-wl';
+    return h('section', { className: 'kms-wslist', 'aria-labelledby': id },
+      h('h2', { id: id, className: 'kms-wslist__title' }, props.title || 'Ваши пространства'),
+      (props.items || []).length ? h('ul', null, props.items.map(function (w, i) {
+        return h('li', { key: i }, h('a', { href: w.href || '#', className: 'kms-wslist__item' },
+          h('span', { className: 'kms-wslist__tile', 'aria-hidden': 'true' }, (w.name || '?').charAt(0)),
+          h('span', { className: 'kms-wslist__text' }, h('span', { className: 'kms-wslist__name' }, w.name), w.meta ? h('span', { className: 'kms-wslist__meta' }, w.meta) : null),
+          h(Icon, { name: 'chevronRight', size: 16, strokeWidth: 1.8 })));
+      })) : h('p', { className: 'kms-note' }, props.emptyText || 'Других пространств у вас нет.'),
+      props.create === false ? null : h(Button, { variant: 'secondary', size: 'sm', icon: 'plus' }, props.createLabel || 'Создать пространство'));
+  }
+
+  // ---- File library (screen 5) ----
+
+  // Text recognition (OCR) for documents and images, transcription for audio. Never color alone: each state has an icon and words.
+  var FILE_STATES = {
+    done: { icon: 'check', tone: 'success', text: 'Текст распознан' },
+    textLayer: { icon: 'text', tone: 'neutral', text: 'Есть текстовый слой' },
+    progress: { icon: 'refresh', tone: 'info', text: 'Распознаётся' },
+    queued: { icon: 'clock', tone: 'neutral', text: 'В очереди' },
+    error: { icon: 'warning', tone: 'danger', text: 'Не распознано' },
+    none: { icon: null, tone: 'muted', text: 'Без текста' },
+    transcribed: { icon: 'check', tone: 'success', text: 'Транскрипт готов' },
+    transcribing: { icon: 'refresh', tone: 'info', text: 'Распознаётся' },
+    waiting: { icon: 'clock', tone: 'neutral', text: 'Ждёт помощник' },
+    notStarted: { icon: 'audio', tone: 'neutral', text: 'Не распознано' },
+    audioError: { icon: 'warning', tone: 'danger', text: 'Ошибка распознавания' }
+  };
+
+  function FileState(props) {
+    var s = FILE_STATES[props.state] || FILE_STATES.none;
+    var text = props.text || s.text;
+    if (props.progress !== undefined && (props.state === 'progress' || props.state === 'transcribing')) text += ' · ' + props.progress + '%';
+    if (s.tone === 'muted') return h('span', { className: 'kms-table__muted' }, text);
+    return h('span', { className: cx('kms-filestate', 'kms-select', 'kms-select--' + s.tone) },
+      s.icon ? h(Icon, { name: s.icon, size: 13, strokeWidth: 2 }) : null, text);
+  }
+
+  function FileAccess(props) {
+    var restricted = !!props.restricted;
+    return h('span', { className: cx('kms-fileaccess', restricted && 'kms-fileaccess--restricted') },
+      h(Icon, { name: restricted ? 'lock' : 'users', size: 14, strokeWidth: 1.8 }), props.label);
+  }
+
+  function FileTable(props) {
+    var rows = props.rows || [];
+    return h('div', { className: 'kms-tablewrap kms-files' },
+      h('table', { className: 'kms-table kms-files__table' },
+        h('caption', { className: 'kms-vh' }, props.caption || 'Файлы'),
+        h('thead', null, h('tr', null,
+          ['Название', 'Текст', 'Доступ', 'Связанные страницы', 'Размер', 'Изменён'].map(function (c, i) {
+            return h('th', { key: i, scope: 'col', className: i >= 4 ? 'kms-files__num' : undefined }, c);
+          }))),
+        h('tbody', null, rows.map(function (r, i) {
+          var links = r.links || [];
+          return h('tr', { key: i, className: cx(r.selected && 'kms-files__row--selected') },
+            h('td', null, h('a', { href: r.href || '#', className: 'kms-table__title kms-files__name', 'aria-current': r.selected ? 'true' : undefined },
+              h(Icon, { name: r.icon || 'pdf', size: 18, color: 'var(--navy)', strokeWidth: 1.5 }),
+              h('span', { className: 'kms-files__label' }, r.name, r.kind ? h('span', { className: 'kms-files__kind' }, r.kind) : null))),
+            h('td', null, r.state ? h(FileState, r.state) : h('span', { className: 'kms-table__muted' }, '—')),
+            h('td', null, r.access ? h(FileAccess, r.access) : null),
+            h('td', null, links.length ? h('span', { className: 'kms-files__links' }, links.slice(0, 2).map(function (l, j) { return h(RelationChip, { key: j, href: l.href }, l.text); }),
+              links.length > 2 ? h('span', { className: 'kms-table__muted' }, ' и ещё ' + (links.length - 2)) : null) : h('span', { className: 'kms-table__muted' }, '—')),
+            h('td', { className: 'kms-files__num' }, r.size || '—'),
+            h('td', { className: 'kms-files__num kms-table__muted' }, r.updated || '—'));
+        })),
+        props.footer === false ? null : h('tfoot', null, h('tr', null,
+          h('td', { colSpan: 6, className: 'kms-table__count' }, props.footer || ('Файлов ' + (props.count !== undefined ? props.count : rows.length)))))));
+  }
+
+  function PeekSection(props) {
+    var id = React.useId ? React.useId() : 'kms-ps';
+    return h('section', { className: 'kms-peek__section', 'aria-labelledby': id },
+      h('h3', { id: id, className: 'kms-peek__heading' }, props.title), props.children);
+  }
+
+  // The side panel of a file: what it is, its text, where it is linked, who can open it.
+  function FilePeek(props) {
+    var id = React.useId ? React.useId() : 'kms-fp';
+    var links = props.links || [];
+    return h('aside', { className: 'kms-peek', 'aria-labelledby': id, style: props.style },
+      h('div', { className: 'kms-peek__head' },
+        h(Icon, { name: props.icon || 'pdf', size: 24, strokeWidth: 1.5, color: 'var(--navy)' }),
+        h('div', { className: 'kms-peek__titles' },
+          h('h2', { id: id, className: 'kms-peek__title' }, props.name),
+          props.meta ? h('p', { className: 'kms-peek__meta' }, renderSubtitle(props.meta)) : null),
+        h(Button, { variant: 'ghost', icon: 'close', iconOnly: true, ariaLabel: 'Закрыть панель файла' })),
+      h('div', { className: 'kms-peek__actions' },
+        props.canOpen === false ? null : h(Button, { size: 'sm', href: props.href || '#' }, props.openLabel || 'Открыть'),
+        h(Button, { variant: 'secondary', size: 'sm', icon: 'download' }, 'Скачать'),
+        h(Button, { variant: 'ghost', icon: 'dots', iconOnly: true, hasPopup: 'menu', ariaLabel: 'Действия с файлом' })),
+      props.text ? h(PeekSection, { title: props.text.title || 'Текст для поиска' },
+        h('div', { className: 'kms-peek__state', role: props.text.state === 'error' || props.text.state === 'progress' ? 'status' : undefined },
+          h(FileState, { state: props.text.state, progress: props.text.progress, text: props.text.label }),
+          props.text.description ? h('p', { className: 'kms-peek__desc' }, renderParts(props.text.description)) : null,
+          props.text.progress !== undefined ? h('span', { className: 'kms-attach__bar', 'aria-hidden': 'true' }, h('span', { style: { width: props.text.progress + '%' } })) : null,
+          props.text.actions ? h('div', { className: 'kms-actions' }, props.text.actions) : null)) : null,
+      h(PeekSection, { title: 'Связанные страницы' },
+        links.length ? h('ul', { className: 'kms-peek__links' }, links.map(function (l, i) {
+          return h('li', { key: i }, h('a', { href: l.href || '#', className: 'kms-pagelink' }, h(Icon, { name: l.icon || 'page', size: 15, strokeWidth: 1.6 }), l.text),
+            l.context ? h('span', { className: 'kms-backlinks__ctx' }, ' — ', l.context) : null);
+        })) : h('p', { className: 'kms-note' }, props.linksEmpty || 'Файл пока не привязан ни к одной странице.'),
+        props.canEdit === false ? null : h(Button, { variant: 'text', icon: 'link' }, 'Привязать к странице')),
+      props.access ? h(PeekSection, { title: 'Доступ' },
+        h('p', { className: 'kms-peek__access' }, h(FileAccess, props.access)),
+        props.access.description ? h('p', { className: 'kms-peek__desc' }, props.access.description) : null,
+        props.canEdit === false ? null : h(Button, { variant: 'secondary', size: 'sm', icon: 'users', hasPopup: 'dialog', expanded: props.accessOpen ? true : undefined }, 'Изменить доступ')) : null,
+      props.children || null);
+  }
+
+  function Dropzone(props) {
+    return h('div', { className: cx('kms-dropzone', props.active && 'kms-dropzone--active'), style: props.style },
+      h(Icon, { name: 'upload', size: 28, strokeWidth: 1.5 }),
+      h('p', { className: 'kms-dropzone__title' }, props.title || 'Отпустите, чтобы загрузить'),
+      props.hint ? h('p', { className: 'kms-dropzone__hint' }, props.hint) : null);
+  }
+
+  function UploadQueue(props) {
+    var id = React.useId ? React.useId() : 'kms-uq';
+    var items = props.items || [];
+    return h('section', { className: 'kms-uploads', 'aria-labelledby': id, style: props.style },
+      h('div', { className: 'kms-uploads__head' },
+        h('h2', { id: id, className: 'kms-uploads__title' }, props.title || 'Загрузки'),
+        h(Button, { variant: 'ghost', icon: 'close', iconOnly: true, ariaLabel: 'Скрыть загрузки' })),
+      h('ul', { className: 'kms-uploads__list' }, items.map(function (it, i) {
+        var err = it.state === 'error', up = it.state === 'uploading';
+        return h('li', { key: i, className: cx('kms-uploads__row', err && 'kms-uploads__row--error') },
+          h(Icon, { name: err ? 'warning' : it.state === 'done' ? 'check' : (it.icon || 'pdf'), size: 18, strokeWidth: 1.6, className: 'kms-uploads__icon' }),
+          h('span', { className: 'kms-uploads__text' },
+            h('span', { className: 'kms-uploads__name' }, it.name),
+            h('span', { className: 'kms-uploads__meta', role: 'status' }, up ? 'Загружается… ' + (it.progress || 0) + '%' : err ? it.error : (it.meta || 'Загружен')),
+            up ? h('span', { className: 'kms-attach__bar', 'aria-hidden': 'true' }, h('span', { style: { width: (it.progress || 0) + '%' } })) : null),
+          err ? h(Button, { variant: 'text' }, it.actionLabel || 'Убрать') : null);
+      })));
+  }
+
+  // ---- Audio processing and the local helper (screen 10, ADR 0030) ----
+
+  // A dialog that can sit on an artboard: modal={false} keeps the canvas from dropping it.
+  function Dialog(props) {
+    var id = React.useId ? React.useId() : 'kms-dl';
+    var box = h('div', { role: 'dialog', 'aria-modal': props.modal === false ? undefined : 'true', 'aria-labelledby': id + '-t', className: cx('kms-dialog', 'kms-dialog--wide'), style: Object.assign({ width: props.width ? 'min(100%, ' + props.width + 'px)' : undefined }, props.style) },
+      h('div', { className: 'kms-dialog__head' },
+        h('h2', { id: id + '-t', className: 'kms-dialog__title' }, props.title),
+        props.closable === false ? null : h(Button, { variant: 'ghost', icon: 'close', iconOnly: true, ariaLabel: 'Закрыть' })),
+      props.description ? h('p', { className: 'kms-dialog__desc' }, renderParts(props.description)) : null,
+      props.children,
+      props.actions ? h('div', { className: 'kms-dialog__actions' }, props.actions) : null);
+    if (props.scrim === false) return box;
+    return h('div', { className: 'kms-scrim', style: props.contained ? { position: 'absolute' } : undefined }, box);
+  }
+
+  var STATUS_DOTS = { online: 'kms-dot--online', offline: 'kms-dot--offline', busy: 'kms-dot--busy' };
+
+  function DeviceStatus(props) {
+    return h('span', { className: 'kms-devstatus' }, h('span', { className: cx('kms-dot', STATUS_DOTS[props.status] || 'kms-dot--offline'), 'aria-hidden': 'true' }), props.children);
+  }
+
+  function ModeChoice(props) {
+    var id = React.useId ? React.useId() : 'kms-mc';
+    var value = props.value;
+    return h('fieldset', { className: 'kms-modes' },
+      h('legend', { className: 'kms-modes__legend' }, props.legend || 'Где распознать'),
+      (props.options || []).map(function (o) {
+        var on = o.value === value;
+        return h('label', { key: o.value, className: cx('kms-mode', on && 'kms-mode--on', o.disabled && 'kms-mode--off') },
+          h('input', { type: 'radio', name: id, value: o.value, defaultChecked: on, disabled: o.disabled, 'aria-describedby': id + '-' + o.value }),
+          h(Icon, { name: o.icon || 'monitor', size: 22, strokeWidth: 1.5, className: 'kms-mode__icon' }),
+          h('span', { className: 'kms-mode__text', id: id + '-' + o.value },
+            h('span', { className: 'kms-mode__title' }, o.title),
+            o.description ? h('span', { className: 'kms-mode__desc' }, o.description) : null,
+            o.status ? h(DeviceStatus, { status: o.status.status }, o.status.text) : null,
+            o.reason ? h('span', { className: 'kms-mode__reason' }, renderParts(o.reason)) : null),
+          o.action ? h('span', { className: 'kms-mode__action' }, o.action) : null);
+      }));
+  }
+
+  // The one-time code that connects the local helper to the account (ADR 0030).
+  function PairingCode(props) {
+    var state = props.state || 'waiting';
+    var steps = props.steps || [
+      ['Скачайте и установите помощник распознавания: ', { link: 'для Windows', href: '#' }, ' · ', { link: 'для macOS', href: '#' }, '.'],
+      'Запустите его и введите код ниже.',
+      'Готово: дальше KMS отправляет записи помощнику без кода.'
+    ];
+    if (state === 'paired') {
+      return h('div', { className: 'kms-pairing kms-pairing--paired', role: 'status' },
+        h(Icon, { name: 'check', size: 22, strokeWidth: 2, className: 'kms-pairing__ok' }),
+        h('div', null, h('p', { className: 'kms-pairing__title' }, 'Помощник подключён: ', props.device),
+          h('p', { className: 'kms-peek__desc' }, props.pairedNote || 'Он появится в выборе «На этом компьютере». Отключить его можно в настройках KMS.')));
+    }
+    var expired = state === 'expired';
+    return h('div', { className: 'kms-pairing' },
+      h('ol', { className: 'kms-pairing__steps' }, steps.map(function (s, i) { return h('li', { key: i }, renderParts(s)); })),
+      h('div', { className: cx('kms-pairing__codebox', expired && 'kms-pairing__codebox--expired') },
+        h('span', { className: 'kms-pairing__label' }, 'Код подключения'),
+        h('span', { className: 'kms-pairing__code', 'aria-label': expired ? 'Код истёк' : 'Код подключения: ' + String(props.code || '').split('').join(' ') }, props.code),
+        expired ? null : h(Button, { variant: 'secondary', size: 'sm', icon: 'copy' }, 'Скопировать')),
+      h('p', { className: cx('kms-pairing__expiry', expired && 'kms-pairing__expiry--expired'), role: 'status' },
+        h(Icon, { name: expired ? 'warning' : 'clock', size: 15, strokeWidth: 1.8 }),
+        expired ? 'Код истёк. Получите новый: старый больше не подойдёт.' : (props.expiry || 'Одноразовый, действует 15 минут')),
+      h('div', { className: 'kms-actions' },
+        h(Button, { variant: expired ? 'primary' : 'text', icon: 'refresh', size: expired ? 'sm' : undefined }, 'Новый код'),
+        expired ? null : h('span', { className: 'kms-note', role: 'status' }, h(Icon, { name: 'refresh', size: 15, strokeWidth: 1.8 }), props.waitingText || 'Ждём, когда помощник введёт код…')));
+  }
+
+  // A desktop window frame for the local helper (a separate small app, not a browser page).
+  function HelperWindow(props) {
+    var id = React.useId ? React.useId() : 'kms-hw';
+    return h('section', { className: 'kms-hwin', 'aria-labelledby': id, style: props.style },
+      h('div', { className: 'kms-hwin__bar' },
+        h('span', { className: 'kms-auth__mark kms-hwin__mark', 'aria-hidden': 'true' }, 'K'),
+        h('span', { id: id, className: 'kms-hwin__title' }, props.title || 'KMS · Помощник распознавания'),
+        h('span', { className: 'kms-hwin__controls', 'aria-hidden': 'true' }, h('span', null), h('span', null))),
+      h('div', { className: 'kms-hwin__body' }, props.children));
+  }
+
+  function CodeField(props) {
+    var id = React.useId ? React.useId() : 'kms-cf';
+    var err = !!props.error;
+    return h('form', { className: 'kms-codefield', onSubmit: function (e) { e.preventDefault(); } },
+      h('label', { htmlFor: id, className: 'kms-codefield__label' }, props.label || 'Код подключения из KMS'),
+      h('div', { className: 'kms-codefield__row' },
+        h('input', { id: id, className: cx('kms-codefield__input', err && 'kms-codefield__input--error'), defaultValue: props.value, placeholder: props.placeholder || 'Например, K7Q-42M',
+          autoComplete: 'off', spellCheck: false, 'aria-invalid': err ? 'true' : undefined, 'aria-describedby': id + '-m' }),
+        h(Button, { type: 'submit' }, props.submitLabel || 'Подключить')),
+      h('p', { id: id + '-m', className: cx('kms-codefield__msg', err && 'kms-codefield__msg--error'), role: err ? 'alert' : undefined },
+        err ? h(Icon, { name: 'warning', size: 15, strokeWidth: 1.8 }) : null, renderParts(props.error || props.hint || 'Код показан в KMS: Настройки KMS › Локальный помощник.')));
+  }
+
+  function DeviceList(props) {
+    var items = props.items || [];
+    return h('ul', { className: 'kms-devices', 'aria-label': props.label || 'Подключённые помощники' }, items.map(function (d, i) {
+      return h('li', { key: i, className: 'kms-devices__row' },
+        h(Icon, { name: 'monitor', size: 22, strokeWidth: 1.5, color: 'var(--navy)' }),
+        h('span', { className: 'kms-devices__text' },
+          h('span', { className: 'kms-devices__name' }, d.name, d.current ? h('span', { className: 'kms-devices__current' }, ' · этот компьютер') : null),
+          h('span', { className: 'kms-devices__meta' }, h(DeviceStatus, { status: d.status }, d.statusText), d.meta ? ' · ' + d.meta : null)),
+        h(Button, { variant: 'secondary', size: 'sm', icon: 'unlink', ariaLabel: 'Отключить помощник «' + d.name + '»' }, 'Отключить'));
+    }));
+  }
+
+  // Processing progress of one recording: where it runs, the stage, and the cause of a failure.
+  var JOB_STEPS = { local: ['Передача помощнику', 'Распознавание речи', 'Транскрипт в KMS'], server: ['Загрузка на сервер', 'Распознавание речи', 'Транскрипт в KMS'] };
+
+  function JobProgress(props) {
+    var route = props.route || 'server';
+    var steps = JOB_STEPS[route];
+    var stage = props.stage || 'queued';
+    var current = { queued: 0, waiting: 0, uploading: 0, recognizing: 1, done: 3, error: props.failedStep !== undefined ? props.failedStep : 1 }[stage];
+    var err = stage === 'error';
+    return h('section', { className: cx('kms-job', err && 'kms-job--error', stage === 'done' && 'kms-job--done'), 'aria-label': 'Распознавание записи' },
+      h('div', { className: 'kms-job__head' },
+        h(Icon, { name: route === 'local' ? 'monitor' : 'server', size: 20, strokeWidth: 1.5, color: 'var(--navy)' }),
+        h('span', { className: 'kms-job__where' }, route === 'local' ? 'На этом компьютере · ' + (props.device || 'помощник') : 'На сервере KMS'),
+        props.started ? h('span', { className: 'kms-job__time' }, props.started) : null),
+      h('ol', { className: 'kms-job__steps' }, steps.map(function (s, i) {
+        var st = i < current ? 'done' : i === current && stage !== 'done' ? (err ? 'error' : 'current') : 'todo';
+        return h('li', { key: i, className: 'kms-job__step kms-job__step--' + st, 'aria-current': st === 'current' ? 'step' : undefined },
+          h('span', { className: 'kms-job__mark', 'aria-hidden': 'true' }, st === 'done' ? h(Icon, { name: 'check', size: 13, strokeWidth: 2.4 }) : st === 'error' ? h(Icon, { name: 'close', size: 13, strokeWidth: 2.4 }) : null),
+          h('span', null, s, h('span', { className: 'kms-vh' }, st === 'done' ? ' — готово' : st === 'current' ? ' — сейчас' : st === 'error' ? ' — ошибка' : '')));
+      })),
+      props.progress !== undefined && !err && stage !== 'done' ? h('span', { className: 'kms-job__bar', role: 'progressbar', 'aria-valuenow': props.progress, 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': steps[current] },
+        h('span', { style: { width: props.progress + '%' } })) : null,
+      h('div', { className: 'kms-job__status', role: err ? 'alert' : 'status' },
+        h('p', { className: 'kms-job__title' }, props.title),
+        props.description ? h('p', { className: 'kms-job__desc' }, renderParts(props.description)) : null),
+      props.children ? h('div', { className: 'kms-actions' }, props.children) : null);
+  }
+
   window.Kms = {
+    GoogleButton: GoogleButton, AuthCard: AuthCard, WorkspaceList: WorkspaceList, FileState: FileState, FileAccess: FileAccess,
+    FileTable: FileTable, FilePeek: FilePeek, Dropzone: Dropzone, UploadQueue: UploadQueue, Dialog: Dialog, DeviceStatus: DeviceStatus,
+    ModeChoice: ModeChoice, PairingCode: PairingCode, HelperWindow: HelperWindow, CodeField: CodeField, DeviceList: DeviceList, JobProgress: JobProgress,
     Root: Root, Icon: Icon, Button: Button, SplitButton: SplitButton, Chip: Chip, RelationChip: RelationChip, Select: Select,
     Avatar: Avatar, Person: Person, WorkspaceHeading: WorkspaceHeading, SearchField: SearchField, Sidebar: Sidebar, NavGroup: NavGroup,
     NavItem: NavItem, SidebarFooter: SidebarFooter, AccountMenu: AccountMenu, HomeIntro: HomeIntro, Widget: Widget, WidgetActionsMenu: WidgetActionsMenu,

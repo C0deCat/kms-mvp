@@ -23,7 +23,7 @@ The architecture draft (practical work 2, see [sources](../sources/README.md)) m
 
 Refinements accepted: [US-11](../product/user-stories.md#us-11) search for every participant with type and tag filters, [US-21](../product/user-stories.md#us-21) dice expressions with a modifier and a roll log, and [US-18](../product/user-stories.md#us-18) separate checks for a canvas and its materials. The draft's refinement of [US-14](../product/user-stories.md#us-14) is rejected.
 
-Architecture consequences that affect the interface are accepted as screen states: Google sign-in, the short-lived job code for the local helper, semantic search falling back to exact matches when AI is unavailable, and the no-AI-access state.
+Architecture consequences that affect the interface are accepted as screen states: Google sign-in, the short-lived job code for the local helper (replaced by a one-time pairing in [ADR 0030](0030-local-helper-pairing.md)), semantic search falling back to exact matches when AI is unavailable, and the no-AI-access state.
 
 ## Consequences
 

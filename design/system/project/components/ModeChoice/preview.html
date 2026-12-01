@@ -1,0 +1,9 @@
+<!-- @dsCard group="Processing" height=380 -->
+<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
+<div id="root" style="padding: 16px; background: var(--ground);"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h(K.ModeChoice,{value:'local',options:[{value:'local',icon:'monitor',title:'На этом компьютере',description:'Аудио остаётся у вас. В KMS попадёт только транскрипт.',status:{status:'online',text:'Помощник на ПК Вики · в сети'}},{value:'server',icon:'server',title:'На сервере KMS',description:'Аудио загрузится в файлы пространства.',disabled:true,reason:'Нет доступа к AI. Подключите свой ключ API в настройках аккаунта.'}]})));
+})();
+</script>

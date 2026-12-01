@@ -35,6 +35,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0027](0027-note-page-editor-and-restricted-blocks.md) | Edit pages in place and show restricted blocks only to their audience | Accepted |
 | [0028](0028-workspace-owner-sees-all.md) | The workspace owner can view all content | Accepted |
 | [0029](0029-canvas-page-per-screen.md) | One canvas page per screen | Accepted |
+| [0030](0030-local-helper-pairing.md) | Pair the local helper with the account once | Accepted |
 
 ## Writing an ADR
 

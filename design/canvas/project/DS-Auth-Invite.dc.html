@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Приглашение · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<main style="min-height: 100vh; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 48px; padding: 0 24px; background: var(--ground)">
+  <section aria-labelledby="inv-out" style="flex: 0 1 520px; min-width: 0">
+    <h2 id="inv-out" style="margin: 40px 0 0; text-align: center; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Борис открыл ссылку из письма, ещё не войдя</h2>
+    <x-import component-from-global-scope="Kms.AuthCard" title="Вика приглашает вас в «Пепел Вейрмута»" description="Войдите через Google аккаунтом, на который пришло приглашение. После входа вы сразу окажетесь в пространстве." details="{{details}}" foot="Без входа приглашение не примется. Если письмо пришло по ошибке, просто закройте страницу.">
+      <x-import component-from-global-scope="Kms.GoogleButton">Войти через Google и принять</x-import>
+    </x-import>
+  </section>
+  <section aria-labelledby="inv-in" style="flex: 0 1 520px; min-width: 0">
+    <h2 id="inv-in" style="margin: 40px 0 0; text-align: center; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Борис уже вошёл в KMS</h2>
+    <x-import component-from-global-scope="Kms.AuthCard" title="Приглашение в «Пепел Вейрмута»" description="Вы примете его как этот аккаунт. Пространство появится в списке ваших пространств." details="{{details}}" account="{{account}}" foot="После принятия вам откроются материалы, к которым у участников есть доступ. Что именно, решает владелец пространства.">
+      <x-import component-from-global-scope="Kms.Button" size="lg">Принять приглашение</x-import>
+      <x-import component-from-global-scope="Kms.Button" variant="secondary" size="lg">Отклонить</x-import>
+    </x-import>
+  </section>
+</main>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "details": [
+        { "label": "Пригласила", "value": "Вика", "person": true },
+        { "label": "Роль", "value": "Участник" },
+        { "label": "Для адреса", "value": "boris.kim@example.com" },
+        { "label": "Действует до", "value": "8 декабря" }
+      ],
+      "account": { "name": "Борис Ким", "email": "boris.kim@example.com" }
+    };
+  }
+}
+</script>
+</body>
+</html>
