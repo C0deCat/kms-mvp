@@ -643,7 +643,7 @@
     },
     "screen05title": {
       "kind": "title1",
-      "maxW": 9040,
+      "maxW": 8000,
       "page": "screen-05",
       "text": "Файлы — список, загрузка, панель файла, доступ к папке и привязка, вид игрока, состояния",
       "w": 240,
@@ -652,7 +652,7 @@
     },
     "screen10title": {
       "kind": "title1",
-      "maxW": 9040,
+      "maxW": 8000,
       "page": "screen-10",
       "text": "Распознавание аудиозаписи — выбор, подключение помощника, помощник, настройки, статус, состояния",
       "w": 240,
@@ -766,12 +766,20 @@
       "name": "1 · Workspace Home"
     },
     {
+      "id": "screen-02",
+      "name": "2 · Notion Import Wizard"
+    },
+    {
       "id": "screen-03",
       "name": "3 · Note Page and Editor"
     },
     {
       "id": "screen-05",
       "name": "5 · File Library"
+    },
+    {
+      "id": "screen-06",
+      "name": "6 · PDF Viewer"
     },
     {
       "id": "screen-07",
@@ -782,20 +790,12 @@
       "name": "10 · Audio Recording Processing"
     },
     {
-      "id": "screen-13",
-      "name": "13 · Sign-in and Invitation"
-    },
-    {
-      "id": "screen-02",
-      "name": "2 · Notion Import Wizard"
-    },
-    {
-      "id": "screen-06",
-      "name": "6 · PDF Viewer"
-    },
-    {
       "id": "screen-11",
       "name": "11 · Audio Recording, Transcript, and Recap"
+    },
+    {
+      "id": "screen-13",
+      "name": "13 · Sign-in and Invitation"
     }
   ],
   "title": "KMS MVP"
