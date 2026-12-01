@@ -53,6 +53,14 @@ All four artboards were checked in the built-in browser at 1440 by 900.
 
 The user later found that the reset dialog showed only the scrim on the canvas. The canvas leaves modal dialogs (`[role="dialog"][aria-modal="true"]`) out of its renders. `ConfirmDialog` now takes `modal={false}`, which the [reset artboard](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Reset) uses. In the product the dialog stays modal. The dialog was checked on the published canvas. An open canvas may keep the previous stylesheet until the page is reloaded.
 
+## Shared Control Borders and Sidebar
+
+[ADR 0041](../../decisions/0041-screens-04-08-12-milestone.md) fixes F-17 and F-19 before screen 12. The baseline is `2140905`.
+
+- F-17: `--line-control` is #96856D and measures 3.52:1 against `--surface` (#FFFDF8). It defines the boundary of text, number, and select fields, pairing codes, and editable access selectors. The `Select` display badge keeps its state fills and label.
+- F-19: the database group in the shared sidebar fixture lists НПС, Локации, Фракции, Сессии, and Случайные встречи in the campaign workspace. Current hand-authored boards use the same group and retain role-specific counts and current destinations. The empty import workspace still has no databases. Style archives keep their historical navigation.
+- Verification: Chromium rendered screens 1, 2, 3, 5, 6, 7, 10, and 11 and the Field, CodeField, and AccessPanel previews. The screenshots were checked for control boundaries, sidebar consistency, and clipping around changed content. All 142 render tests passed.
+
 ## Verdict
 
 Verification Needed. The user reviews the design system and the home with its states on components. Dialogue acceptance runs on the artboards, as decided in [ADR 0025](../../decisions/0025-acceptance-on-artboards.md).

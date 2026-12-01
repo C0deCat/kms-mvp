@@ -12,10 +12,10 @@
   },
   "groups": [],
   "lastChange": {
-    "by": "Claude",
-    "at": "2026-12-01T23:30:00Z",
-    "via": "Claude Code",
-    "note": "ADR 0038, 0039: unresolved link in Block content, Button hint and unavailable, PageHeader actions, PdfViewer toolbar, A4 page and contents panel (hidden, overlay, pinned) with a nested tree, RecapDraft parentHint"
+    "by": "Codex",
+    "at": "2026-12-01T18:09:16Z",
+    "via": "Codex",
+    "note": "ADR 0041: add accessible form and access control boundaries (F-17)"
   },
   "layout": "files",
   "libraries": [

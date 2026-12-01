@@ -22,6 +22,7 @@ import {
 } from './lib/paths.js';
 import { readCanvas, artboardFiles, inspectArtboard } from './lib/canvas.js';
 import { componentNames } from './lib/ds.js';
+import { normalizeLegacyDatabaseNav } from './lib/artboard.js';
 
 const ARTIFACTS = {
   canvas: { root: CANVAS_ROOT, dir: CANVAS_DIR, rootRel: 'design/canvas' },
@@ -113,7 +114,14 @@ async function check() {
       + 'Run "npm run design:install-ds" after publishing the design system, or revert the canvas copy.');
   }
 
-  for (const diff of await generatedDrift()) {
+  const sources = await screenSources();
+  for (const b of legacyDatabaseBoards(sources)) {
+    if (b.html !== readLf(path.join(CANVAS_DIR, b.file))) {
+      errors.push(b.file + ': the database sidebar group differs from the fixture. Run "npm run design:build".');
+    }
+  }
+
+  for (const diff of await generatedDrift(undefined, sources)) {
     errors.push(`${diff.file}: differs from its source ${diff.source}. Edit the source and run "npm run design:build", `
       + 'or remove the board from the source if it is now hand-made.');
   }
@@ -144,9 +152,20 @@ async function screenSources(page) {
   return out;
 }
 
-async function generatedDrift(page) {
+function legacyDatabaseBoards(sources, page) {
+  const generated = new Set(sources.flatMap((source) => source.boards.map((board) => board.file)));
+  return Object.entries(readCanvas().boards).flatMap(([file, entry]) => {
+    const target = path.join(CANVAS_DIR, file);
+    if (!entry.page.startsWith('screen-') || (page && entry.page !== page)
+      || generated.has(file) || !fs.existsSync(target)) return [];
+    const html = readLf(target);
+    return [{ file, html: normalizeLegacyDatabaseNav(html) }];
+  });
+}
+
+async function generatedDrift(page, sources) {
   const drift = [];
-  for (const src of await screenSources(page)) {
+  for (const src of sources || await screenSources(page)) {
     for (const b of src.boards) {
       const target = path.join(CANVAS_DIR, b.file);
       const current = fs.existsSync(target) ? readLf(target) : null;
@@ -164,16 +183,15 @@ async function build(args) {
     return drift.length ? 1 : 0;
   }
   const sources = await screenSources(args.page);
-  if (!sources.length) { console.error('No screen source matches.'); return 1; }
+  const legacy = legacyDatabaseBoards(sources, args.page);
+  if (!sources.length && !legacy.length) { console.error('No screen source matches.'); return 1; }
   let written = 0;
-  for (const src of sources) {
-    for (const b of src.boards) {
-      const target = path.join(CANVAS_DIR, b.file);
-      if (fs.existsSync(target) && readLf(target) === b.html) continue;
-      fs.writeFileSync(target, b.html);
-      console.log(`wrote  ${b.file}`);
-      written++;
-    }
+  for (const b of [...sources.flatMap((source) => source.boards), ...legacy]) {
+    const target = path.join(CANVAS_DIR, b.file);
+    if (fs.existsSync(target) && readLf(target) === b.html) continue;
+    fs.writeFileSync(target, b.html);
+    console.log('wrote  ' + b.file);
+    written++;
   }
   console.log(`design:build: ${sources.length} screen sources, ${written} boards written. `
     + 'Place new boards in canvas.json, then run design:check.');

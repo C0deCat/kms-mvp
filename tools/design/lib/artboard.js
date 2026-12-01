@@ -39,6 +39,32 @@ function nav(icon, label, { count, indent, current } = {}) {
   return `      <x-import component-from-global-scope="Kms.NavItem" ${a}></x-import>\n`;
 }
 
+const DATABASES = [
+  { id: 'npc', label: 'НПС', ownerCount: 48, playerCount: 31 },
+  { id: 'locations', label: 'Локации', ownerCount: 31, playerCount: 22 },
+  { id: 'factions', label: 'Фракции' },
+  { id: 'sessions', label: 'Сессии', ownerCount: 14, playerCount: 14 },
+  { id: 'random', label: 'Случайные встречи' },
+];
+
+export function databaseNav(current, player = false) {
+  let group = '    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">\n';
+  for (const { id, label, ownerCount, playerCount } of DATABASES) {
+    group += nav('database', label, { count: player ? playerCount : ownerCount, current: current === id });
+  }
+  return group + '    </x-import>\n';
+}
+
+// Preserve the hand-authored navigation around the shared database group.
+export function normalizeLegacyDatabaseNav(html) {
+  return html.replace(/^    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">\n[\s\S]*?^    <\/x-import>\n/gm, (group) => {
+    const active = group.split('\n').find((line) => line.includes(' current='));
+    const current = DATABASES.find(({ label }) => active?.includes('label="' + label + '"'))?.id;
+    const player = /label="(?:NPC|НПС)" count="31"/.test(group);
+    return databaseNav(current, player);
+  });
+}
+
 // The one sidebar fixture of the campaign workspace. `state`:
 // full (campaign with files), imported (right after the Notion import), empty (new workspace).
 export function sidebar(current, state = 'full', account = 'Вика') {
@@ -47,11 +73,9 @@ export function sidebar(current, state = 'full', account = 'Вика') {
   if (state === 'full' || state === 'imported') {
     s += '    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">\n';
     for (const p of ['Мир Вейрмута', 'Хроника кампании', 'Правила']) s += nav('page', p);
-    s += '    </x-import>\n    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">\n';
-    s += nav('database', 'Сессии', { count: 14, current: current === 'sessions' });
-    s += nav('database', 'NPC', { count: 48 });
-    s += nav('database', 'Фракции', { count: 6 });
-    s += '    </x-import>\n    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">\n';
+    s += '    </x-import>\n';
+    s += databaseNav(current, account === 'Борис');
+    s += '    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">\n';
     s += nav('files', 'Все файлы', { count: state === 'imported' ? 6 : 9, current: current === 'files' });
     s += nav('folder', 'Правила', { count: 4, indent: true, current: current === 'rules' });
     s += nav('folder', 'Карты', { count: 2, indent: true, current: current === 'maps' });

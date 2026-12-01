@@ -30,11 +30,11 @@ body{margin:0;background:var(--ground)}
       <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Домашние правила" indent="{{yes}}"></x-import>
     </x-import>
     <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
-      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="48"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="НПС" count="48"></x-import>
       <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции" count="12"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Квесты" count="9"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Случайные встречи"></x-import>
     </x-import>
     <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
       <x-import component-from-global-scope="Kms.NavItem" icon="lock" label="Ширма мастера"></x-import>
@@ -111,7 +111,7 @@ body{margin:0;background:var(--ground)}
 
         <section aria-labelledby="s-home" style="flex: 1 1 100%; min-width: 0; box-sizing: border-box; border: 1.5px dashed var(--navy); border-radius: var(--radius-card); padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
           <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 4px">
-            <h3 id="s-home" class="heading-widget" style="margin: 0; color: var(--ink)">На главной нет виджетов</h3>
+            <h3 id="s-home" style="margin: 0; font: 600 19px/1.3 var(--font-serif); color: var(--ink)">На главной нет виджетов</h3>
             <p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-muted); max-width: 60ch">Добавьте виджеты сами или начните с главной по умолчанию, которую подготовили для пространства.</p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 8px">
