@@ -549,10 +549,10 @@
   "designSystems": [
     {
       "artifact": "https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ",
-      "copiedAt": "2026-12-01T20:00:00Z",
+      "copiedAt": "2026-12-01T14:36:26Z",
       "namespace": "kms",
       "title": "KMS Catalog",
-      "version": "1796125784-e0a8"
+      "version": "1796135789-e483"
     }
   ],
   "launch": {
