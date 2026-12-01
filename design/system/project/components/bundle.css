@@ -474,6 +474,7 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 /* File library (screen 5). */
 .kms-files { margin: 0; }
 .kms-files__table { min-width: 900px; }
+.kms-files__table--compact { min-width: 600px; }
 .kms-files__num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .kms-files__table td { vertical-align: middle; }
 .kms-files__row--selected td, .kms-files__table tbody tr.kms-files__row--selected:hover td { background: var(--tint-navy-strong); }
@@ -521,7 +522,11 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-dialog__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-12); margin-right: calc(-1 * var(--space-8)); }
 .kms-modes { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: var(--space-10); }
 .kms-modes__legend { padding: 0; margin-bottom: var(--space-10); font-size: 14px; font-weight: 600; }
-.kms-mode { display: grid; grid-template-columns: 18px 22px minmax(0, 1fr); gap: var(--space-12); align-items: start; padding: var(--space-14) var(--space-16); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); cursor: pointer; }
+.kms-mode { position: relative; display: grid; grid-template-columns: 18px 22px minmax(0, 1fr); gap: var(--space-12); align-items: start; padding: var(--space-14) var(--space-16); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); cursor: pointer; }
+.kms-mode__title::after { content: ''; position: absolute; inset: 0; border-radius: inherit; cursor: pointer; }
+.kms-mode--off .kms-mode__title::after { cursor: default; }
+.kms-mode__about { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.kms-mode:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
 .kms-mode:hover { background: var(--surface-hover); }
 .kms-mode--on { border: 2px solid var(--navy); padding: calc(var(--space-14) - 1px) calc(var(--space-16) - 1px); background: var(--tint-navy); }
 .kms-mode--on:hover { background: var(--tint-navy); }
@@ -536,7 +541,7 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-mode__desc { font-size: 14px; line-height: 1.45; color: var(--ink); }
 .kms-mode__reason { font-size: 13.5px; line-height: 1.45; color: var(--ink); }
 .kms-mode__reason a { color: var(--navy); }
-.kms-mode__action { grid-column: 3; }
+.kms-mode__action { position: relative; z-index: 1; grid-column: 3; }
 .kms-devstatus { display: inline-flex; align-items: center; gap: var(--space-6); font-size: 13.5px; color: var(--ink); }
 .kms-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .kms-dot--online { background: var(--select-success-ink); }

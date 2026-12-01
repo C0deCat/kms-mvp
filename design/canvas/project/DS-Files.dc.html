@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Файлы · мастер · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+    <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Персонажи игроков"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="48"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
+      <x-import component-from-global-scope="Kms.NavItem" icon="lock" label="Ширма мастера"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Карта региона"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="9" current="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="4" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Карты" count="2" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="3" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px">
+  <div style="max-width: 1180px; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px">
+      <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+        <h1 class="kms-pagetitle" style="margin: 0">Все файлы</h1>
+        <p style="margin: 0; font-size: 14px; color: var(--ink-muted)">9 файлов · 323 МБ. Текст сканов распознаётся для поиска, транскрипты записей видите только вы, пока не откроете их.</p>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="folder">Новая папка</x-import>
+        <x-import component-from-global-scope="Kms.Button" icon="upload">Загрузить</x-import>
+      </div>
+    </header>
+    <x-import component-from-global-scope="Kms.SearchFilters" label="Фильтр по типу файла" items="{{filters}}" tags="{{no}}"></x-import>
+    <x-import component-from-global-scope="Kms.FileTable" caption="Все файлы пространства «Пепел Вейрмута»" rows="{{rows}}" footer="9 файлов · 323 МБ"></x-import>
+  </div>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "filters": [
+        { "label": "Все", "count": 9, "active": true, "all": true },
+        { "label": "PDF", "icon": "pdf", "count": 4 },
+        { "label": "Изображения", "icon": "image", "count": 2 },
+        { "label": "Аудио", "icon": "audio", "count": 3 }
+      ],
+      "rows": [
+        { "name": "PHB 2024.pdf", "kind": "Правила · PDF, 384 с.", "state": { "state": "textLayer" }, "access": { "label": "Как у страниц" }, "links": [{ "text": "Отдых в пути" }, { "text": "Правила" }, { "text": "Бой на корабле" }, { "text": "Яды" }], "size": "46 МБ", "updated": "12 нояб." },
+        { "name": "DMG 2024.pdf", "kind": "Правила · PDF, 320 с.", "state": { "state": "textLayer" }, "access": { "label": "Только Вы", "restricted": true }, "links": [{ "text": "Правила" }], "size": "41 МБ", "updated": "12 нояб." },
+        { "name": "Бестиарий побережья, скан.pdf", "kind": "Правила · скан, 96 с.", "state": { "state": "progress", "progress": 40 }, "access": { "label": "Все участники" }, "size": "38 МБ", "updated": "сегодня" },
+        { "name": "Заметки мастера, скан.pdf", "kind": "Правила · скан, 52 с.", "state": { "state": "error" }, "access": { "label": "Только Вы", "restricted": true }, "size": "22 МБ", "updated": "вчера" },
+        { "name": "Карта побережья.png", "icon": "image", "kind": "Карты · 4096 × 3072", "state": { "state": "done" }, "access": { "label": "Вы и Аня", "restricted": true }, "links": [{ "text": "Вейрмут" }], "size": "12 МБ", "updated": "28 нояб." },
+        { "name": "Порт ночью.jpg", "icon": "image", "kind": "Карты · 2400 × 1600", "state": { "state": "none" }, "access": { "label": "Как у страниц" }, "links": [{ "text": "Вейрмут" }], "size": "3,1 МБ", "updated": "28 нояб." },
+        { "name": "Сессия 14", "icon": "audio", "kind": "Аудиозаписи · аудио на ПК Вики", "state": { "state": "transcribing", "progress": 62, "text": "Распознаётся на ПК Вики" }, "access": { "label": "Только Вы", "restricted": true }, "links": [{ "text": "Сессия 14" }], "size": "—", "updated": "сегодня" },
+        { "name": "Сессия 13.m4a", "icon": "audio", "kind": "Аудиозаписи · 2 ч 48 мин", "state": { "state": "transcribed" }, "access": { "label": "Только Вы", "restricted": true }, "links": [{ "text": "Сессия 13" }, { "text": "Рекап: сессия 13" }], "size": "161 МБ", "updated": "24 нояб." },
+        { "name": "Сессия 12", "icon": "audio", "kind": "Аудиозаписи · только транскрипт", "state": { "state": "transcribed", "text": "Транскрипт · аудио на ПК Вики" }, "access": { "label": "Только Вы", "restricted": true }, "links": [{ "text": "Сессия 12" }], "size": "—", "updated": "17 нояб." }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

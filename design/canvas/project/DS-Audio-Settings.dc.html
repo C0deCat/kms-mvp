@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Настройки · локальный помощник · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<main style="min-height: 100vh; box-sizing: border-box; padding: 48px clamp(20px, 4vw, 56px) 64px; background: var(--ground)">
+  <div style="max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+    <p style="margin: 0; padding: 10px 14px; border: 1px dashed var(--line-strong); border-radius: var(--radius-md); font-size: 13px; color: var(--ink-muted)">Фрагмент окна настроек (экран 12): раздел, который создаёт подключение помощника. Остальные разделы окна — на экране 12.</p>
+    <section aria-labelledby="set-helper" style="display: flex; flex-direction: column; gap: 16px; padding: 28px 32px 32px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface)">
+      <x-import component-from-global-scope="Kms.Breadcrumbs" items="{{crumbs}}" label="Раздел настроек"></x-import>
+      <h1 id="set-helper" style="margin: 0; font: 600 26px/1.2 var(--font-serif)">Локальный помощник</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; max-width: 62ch">Помощник распознаёт аудиозаписи на вашем компьютере: аудио не уходит на сервер, в KMS попадает только транскрипт. Он подключается к аккаунту, а не к пространству, и работает во всех ваших пространствах.</p>
+      <x-import component-from-global-scope="Kms.DeviceList" items="{{devices}}"></x-import>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+        <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="plus">Подключить ещё компьютер</x-import>
+        <x-import component-from-global-scope="Kms.Button" variant="text" icon="download">Скачать помощник</x-import>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-muted)">После отключения помощник перестанет получать записи. Распознавание, которое он уже выполняет, остановится, и запись можно будет распознать заново.</p>
+    </section>
+  </div>
+</main>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "crumbs": [{ "text": "Настройки KMS", "href": "#" }, { "text": "Локальный помощник" }],
+      "devices": [
+        { "name": "ПК Вики", "status": "busy", "statusText": "Распознаёт «Сессия 14»", "meta": "Windows · подключён 1 дек.", "current": true },
+        { "name": "Ноутбук", "status": "offline", "statusText": "Не в сети", "meta": "macOS · был 20 нояб." }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

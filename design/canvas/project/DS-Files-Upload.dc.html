@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Файлы · загрузка · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+    <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Персонажи игроков"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="48"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
+      <x-import component-from-global-scope="Kms.NavItem" icon="lock" label="Ширма мастера"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Карта региона"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="9"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="4" indent="{{yes}}" current="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Карты" count="2" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="3" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+  <main style="position: relative; flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px">
+  <div style="max-width: 1180px; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px">
+      <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+        <x-import component-from-global-scope="Kms.Breadcrumbs" items="{{crumbs}}" label="Путь к папке"></x-import>
+        <h1 class="kms-pagetitle" style="margin: 0">Правила</h1>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <x-import component-from-global-scope="Kms.Button" icon="upload">Загрузить</x-import>
+      </div>
+    </header>
+    <div style="position: relative; min-height: 360px">
+      <x-import component-from-global-scope="Kms.FileTable" caption="Файлы в папке «Правила»" rows="{{rows}}" footer="4 файла · 147 МБ"></x-import>
+      <x-import component-from-global-scope="Kms.Dropzone" active="{{yes}}" title="Отпустите, чтобы загрузить в «Правила»" hint="PDF, изображения и другие файлы до 50 МБ, аудиозаписи до 2 ГБ. Доступ к новым файлам — как у папки: все участники." style="{{overlay}}"></x-import>
+    </div>
+  </div>
+  <x-import component-from-global-scope="Kms.UploadQueue" title="Загрузки · 2 из 4" items="{{uploads}}" style="{{queuePos}}"></x-import>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "overlay": { "position": "absolute", "inset": 0 },
+      "queuePos": { "position": "absolute", "right": "clamp(20px, 4vw, 56px)", "bottom": "40px", "zIndex": 5 },
+      "crumbs": [{ "text": "Файлы", "href": "#" }, { "text": "Правила" }],
+      "rows": [
+        { "name": "PHB 2024.pdf", "kind": "PDF, 384 с.", "state": { "state": "textLayer" }, "access": { "label": "Как у страниц" }, "links": [{ "text": "Отдых в пути" }, { "text": "Правила" }], "size": "46 МБ", "updated": "12 нояб." },
+        { "name": "DMG 2024.pdf", "kind": "PDF, 320 с.", "state": { "state": "textLayer" }, "access": { "label": "Только Вы", "restricted": true }, "links": [{ "text": "Правила" }], "size": "41 МБ", "updated": "12 нояб." },
+        { "name": "Бестиарий побережья, скан.pdf", "kind": "Скан, 96 с.", "state": { "state": "progress", "progress": 40 }, "access": { "label": "Все участники" }, "size": "38 МБ", "updated": "сегодня" },
+        { "name": "Заметки мастера, скан.pdf", "kind": "Скан, 52 с.", "state": { "state": "error" }, "access": { "label": "Только Вы", "restricted": true }, "size": "22 МБ", "updated": "вчера" }
+      ],
+      "uploads": [
+        { "name": "Таверны побережья.pdf", "state": "uploading", "progress": 46 },
+        { "name": "Гербы гильдий.png", "icon": "image", "state": "done", "meta": "Загружен · текст распознаётся" },
+        { "name": "Атлас Вейрмута.pdf", "state": "error", "error": "Не загружен: 72 МБ, а можно до 50 МБ. Уменьшите файл или разделите его на части." },
+        { "name": "Музыка для боя.zip", "state": "error", "error": "Архивы не загружаются. Распакуйте его и загрузите файлы по отдельности." }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

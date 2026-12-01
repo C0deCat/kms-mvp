@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Файлы · состояния · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<main style="min-height: 100vh; box-sizing: border-box; padding: 48px clamp(20px, 4vw, 56px) 64px; background: var(--ground)">
+  <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); align-items: start; gap: 40px 40px">
+    <section aria-labelledby="st-ocr-err" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-ocr-err" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Текст скана не распознан</h2>
+      <x-import component-from-global-scope="Kms.FilePeek" name="Заметки мастера, скан.pdf" meta="{{errMeta}}" text="{{errText}}" links="{{none}}" access="{{gmOnly}}" style="{{peekCard}}"></x-import>
+    </section>
+    <section aria-labelledby="st-ocr-part" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-ocr-part" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Распознана часть страниц и идёт распознавание</h2>
+      <x-import component-from-global-scope="Kms.FilePeek" name="Бестиарий побережья, скан.pdf" meta="{{progMeta}}" text="{{progText}}" links="{{none}}" access="{{everyone}}" style="{{peekCard}}"></x-import>
+    </section>
+    <div style="display: flex; flex-direction: column; gap: 40px">
+      <section aria-labelledby="st-empty" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+        <h2 id="st-empty" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">В пространстве ещё нет файлов</h2>
+        <x-import component-from-global-scope="Kms.EmptyState" icon="files" title="Здесь будут книги правил, карты и записи сессий" description="Перетащите файлы сюда или нажмите «Загрузить». Текст сканов KMS распознаёт сам, чтобы их находил поиск.">
+          <x-import component-from-global-scope="Kms.Button" icon="upload">Загрузить</x-import>
+        </x-import>
+      </section>
+      <section aria-labelledby="st-folder" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+        <h2 id="st-folder" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Пустая папка</h2>
+        <x-import component-from-global-scope="Kms.EmptyState" icon="folder" title="В папке «Карты» пока пусто" description="Новые файлы этой папки получат её доступ: все участники.">
+          <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="upload">Загрузить в «Карты»</x-import>
+        </x-import>
+      </section>
+      <section aria-labelledby="st-filter" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+        <h2 id="st-filter" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Фильтр ничего не нашёл</h2>
+        <x-import component-from-global-scope="Kms.EmptyState" icon="filter" title="В папке «Правила» нет аудио" description="Фильтр «Аудио» скрывает 4 файла этой папки.">
+          <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="close">Сбросить фильтр</x-import>
+        </x-import>
+      </section>
+      <section aria-labelledby="st-upload" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+        <h2 id="st-upload" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Загрузка прервалась</h2>
+        <x-import component-from-global-scope="Kms.UploadQueue" title="Загрузки · 1 из 2" items="{{uploads}}" style="{{queueStyle}}"></x-import>
+      </section>
+    </div>
+  </div>
+</main>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "none": [],
+      "peekCard": { "width": "100%", "border": "1px solid var(--line)", "borderRadius": "var(--radius-card)" },
+      "queueStyle": { "width": "100%", "boxShadow": "none", "border": "1px solid var(--line)" },
+      "gmOnly": { "label": "Только Вы", "restricted": true },
+      "everyone": { "label": "Все участники" },
+      "errMeta": ["Скан PDF", "52 страницы", "22 МБ"],
+      "errText": {
+        "state": "error",
+        "label": "Не распознано: файл защищён паролем",
+        "description": "KMS не может прочитать страницы, пока на файле пароль. Снимите защиту в программе, где его сохранили, и загрузите файл снова. Старая версия заменится, ссылки на неё сохранятся.",
+        "buttons": [{ "label": "Заменить файл", "icon": "upload" }, { "label": "Повторить", "icon": "refresh", "variant": "text" }]
+      },
+      "progMeta": ["Скан PDF", "96 страниц", "38 МБ"],
+      "progText": {
+        "state": "progress",
+        "progress": 40,
+        "description": "Готово 38 страниц из 96, их уже находит поиск. Осталось около 6 минут. Можно закрыть страницу: распознавание идёт на сервере."
+      },
+      "uploads": [
+        { "name": "Гербы гильдий.png", "icon": "image", "state": "done" },
+        { "name": "Таверны побережья.pdf", "state": "error", "error": "Связь прервалась на 64%. Загрузка продолжится сама, когда связь вернётся.", "actionLabel": "Отменить" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

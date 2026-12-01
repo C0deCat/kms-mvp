@@ -152,9 +152,9 @@ export declare function FileState(props: FileStateProps): React.ReactElement | n
 export interface FileAccessProps { label: string; restricted?: boolean; description?: string; }
 export declare function FileAccess(props: FileAccessProps): React.ReactElement | null;
 export interface FileRow { name: string; kind?: string; icon?: string; href?: string; state?: FileStateProps; access?: FileAccessProps; links?: { text: string; href?: string }[]; size?: string; updated?: string; selected?: boolean; }
-export interface FileTableProps { rows: FileRow[]; caption?: string; count?: number; footer?: string | false; }
+export interface FileTableProps { rows: FileRow[]; compact?: boolean; caption?: string; count?: number; footer?: string | false; }
 export declare function FileTable(props: FileTableProps): React.ReactElement | null;
-export interface FilePeekProps { name: string; icon?: string; meta?: string | string[]; href?: string; canOpen?: boolean; openLabel?: string; canEdit?: boolean; text?: { state: FileStateProps['state']; progress?: number; label?: string; title?: string; description?: InlinePart[] | string; actions?: React.ReactNode }; links?: { text: string; href?: string; icon?: string; context?: string }[]; linksEmpty?: string; access?: FileAccessProps; accessOpen?: boolean; style?: React.CSSProperties; children?: React.ReactNode; }
+export interface FilePeekProps { name: string; icon?: string; meta?: string | string[]; href?: string; canOpen?: boolean; openLabel?: string; canEdit?: boolean; text?: { state: FileStateProps['state']; progress?: number; label?: string; title?: string; description?: InlinePart[] | string; actions?: React.ReactNode; buttons?: { label: string; icon?: string; variant?: 'primary' | 'secondary' | 'text' }[] }; links?: { text: string; href?: string; icon?: string; context?: string }[]; linksEmpty?: string; access?: FileAccessProps; accessOpen?: boolean; style?: React.CSSProperties; children?: React.ReactNode; }
 export declare function FilePeek(props: FilePeekProps): React.ReactElement | null;
 export interface DropzoneProps { active?: boolean; title?: string; hint?: string; style?: React.CSSProperties; }
 export declare function Dropzone(props: DropzoneProps): React.ReactElement | null;
@@ -164,7 +164,7 @@ export interface DialogProps { title: string; description?: InlinePart[] | strin
 export declare function Dialog(props: DialogProps): React.ReactElement | null;
 export interface DeviceStatusProps { status: 'online' | 'busy' | 'offline'; children?: React.ReactNode; }
 export declare function DeviceStatus(props: DeviceStatusProps): React.ReactElement | null;
-export interface ModeOption { value: string; title: string; description?: string; icon?: string; status?: { status: 'online' | 'busy' | 'offline'; text: string }; disabled?: boolean; reason?: InlinePart[] | string; action?: React.ReactNode; }
+export interface ModeOption { value: string; title: string; description?: string; icon?: string; status?: { status: 'online' | 'busy' | 'offline'; text: string }; disabled?: boolean; reason?: InlinePart[] | string; action?: React.ReactNode; actionLabel?: string; actionIcon?: string; }
 export interface ModeChoiceProps { options: ModeOption[]; value?: string; legend?: string; }
 export declare function ModeChoice(props: ModeChoiceProps): React.ReactElement | null;
 export interface PairingCodeProps { code?: string; state?: 'waiting' | 'expired' | 'paired'; expiry?: string; device?: string; steps?: (InlinePart[] | string)[]; waitingText?: string; pairedNote?: string; }

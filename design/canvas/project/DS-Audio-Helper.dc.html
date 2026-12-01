@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Помощник распознавания · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<main style="min-height: 100vh; box-sizing: border-box; padding: 48px clamp(20px, 4vw, 56px) 64px; background: var(--ground)">
+  <div style="max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; gap: 40px 32px">
+    <section aria-labelledby="h-enter" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="h-enter" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Первый запуск: ввод кода</h2>
+      <x-import component-from-global-scope="Kms.HelperWindow">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <h3 style="margin: 0; font: 600 19px/1.3 var(--font-serif)">Подключите помощник к KMS</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.5">В KMS откройте запись и выберите «На этом компьютере» или зайдите в Настройки KMS › Локальный помощник. Там будет код.</p>
+        </div>
+        <x-import component-from-global-scope="Kms.CodeField"></x-import>
+      </x-import>
+    </section>
+    <section aria-labelledby="h-wrong" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="h-wrong" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Код не подошёл</h2>
+      <x-import component-from-global-scope="Kms.HelperWindow">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <h3 style="margin: 0; font: 600 19px/1.3 var(--font-serif)">Подключите помощник к KMS</h3>
+        </div>
+        <x-import component-from-global-scope="Kms.CodeField" value="K7Q-42N" error="Такого кода нет. Сверьте буквы и цифры с кодом в KMS. Если вы нажимали «Новый код», подойдёт только последний."></x-import>
+      </x-import>
+    </section>
+    <section aria-labelledby="h-paired" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="h-paired" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Подключён и распознаёт запись</h2>
+      <x-import component-from-global-scope="Kms.HelperWindow">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-lg); background: var(--ground)">
+          <x-import component-from-global-scope="Kms.Avatar" initial="В" size="{{s32}}" tone="amber"></x-import>
+          <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+            <span style="font-size: 14.5px; font-weight: 500">Подключён к аккаунту Вики</span>
+            <span style="font-size: 13px; color: var(--ink-muted)">vika@example.com · с 1 декабря</span>
+          </span>
+          <x-import component-from-global-scope="Kms.Button" variant="text">Отключить</x-import>
+        </div>
+        <x-import component-from-global-scope="Kms.JobProgress" route="local" device="ПК Вики" stage="recognizing" progress="{{p62}}" title="«Сессия 14» · распознаётся речь · 62%" description="Осталось около 15 минут. Аудио остаётся на этом компьютере: в KMS уходит только транскрипт. Не выключайте компьютер до конца."></x-import>
+        <p style="margin: 0; font-size: 13px; color: var(--ink-muted)">Помощник работает в фоне и сам принимает записи из KMS. Окно можно закрыть.</p>
+      </x-import>
+    </section>
+  </div>
+</main>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { "s32": 32, "p62": 62 };
+  }
+}
+</script>
+</body>
+</html>

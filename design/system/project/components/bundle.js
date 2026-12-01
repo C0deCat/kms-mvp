@@ -934,11 +934,12 @@
 
   function FileTable(props) {
     var rows = props.rows || [];
+    var compact = !!props.compact;
     return h('div', { className: 'kms-tablewrap kms-files' },
-      h('table', { className: 'kms-table kms-files__table' },
+      h('table', { className: cx('kms-table', 'kms-files__table', compact && 'kms-files__table--compact') },
         h('caption', { className: 'kms-vh' }, props.caption || 'Файлы'),
         h('thead', null, h('tr', null,
-          ['Название', 'Текст', 'Доступ', 'Связанные страницы', 'Размер', 'Изменён'].map(function (c, i) {
+          (compact ? ['Название', 'Текст', 'Доступ', 'Связанные страницы'] : ['Название', 'Текст', 'Доступ', 'Связанные страницы', 'Размер', 'Изменён']).map(function (c, i) {
             return h('th', { key: i, scope: 'col', className: i >= 4 ? 'kms-files__num' : undefined }, c);
           }))),
         h('tbody', null, rows.map(function (r, i) {
@@ -951,11 +952,11 @@
             h('td', null, r.access ? h(FileAccess, r.access) : null),
             h('td', null, links.length ? h('span', { className: 'kms-files__links' }, links.slice(0, 2).map(function (l, j) { return h(RelationChip, { key: j, href: l.href }, l.text); }),
               links.length > 2 ? h('span', { className: 'kms-table__muted' }, ' и ещё ' + (links.length - 2)) : null) : h('span', { className: 'kms-table__muted' }, '—')),
-            h('td', { className: 'kms-files__num' }, r.size || '—'),
-            h('td', { className: 'kms-files__num kms-table__muted' }, r.updated || '—'));
+            compact ? null : h('td', { className: 'kms-files__num' }, r.size || '—'),
+            compact ? null : h('td', { className: 'kms-files__num kms-table__muted' }, r.updated || '—'));
         })),
         props.footer === false ? null : h('tfoot', null, h('tr', null,
-          h('td', { colSpan: 6, className: 'kms-table__count' }, props.footer || ('Файлов ' + (props.count !== undefined ? props.count : rows.length)))))));
+          h('td', { colSpan: compact ? 4 : 6, className: 'kms-table__count' }, props.footer || ('Файлов ' + (props.count !== undefined ? props.count : rows.length)))))));
   }
 
   function PeekSection(props) {
@@ -984,7 +985,8 @@
           h(FileState, { state: props.text.state, progress: props.text.progress, text: props.text.label }),
           props.text.description ? h('p', { className: 'kms-peek__desc' }, renderParts(props.text.description)) : null,
           props.text.progress !== undefined ? h('span', { className: 'kms-attach__bar', 'aria-hidden': 'true' }, h('span', { style: { width: props.text.progress + '%' } })) : null,
-          props.text.actions ? h('div', { className: 'kms-actions' }, props.text.actions) : null)) : null,
+          props.text.actions || props.text.buttons ? h('div', { className: 'kms-actions' }, props.text.actions,
+            (props.text.buttons || []).map(function (b, i) { return h(Button, { key: i, variant: b.variant || 'secondary', size: 'sm', icon: b.icon }, b.label); })) : null)) : null,
       h(PeekSection, { title: 'Связанные страницы' },
         links.length ? h('ul', { className: 'kms-peek__links' }, links.map(function (l, i) {
           return h('li', { key: i }, h('a', { href: l.href || '#', className: 'kms-pagelink' }, h(Icon, { name: l.icon || 'page', size: 15, strokeWidth: 1.6 }), l.text),
@@ -1049,19 +1051,23 @@
   function ModeChoice(props) {
     var id = React.useId ? React.useId() : 'kms-mc';
     var value = props.value;
+    // The label is stretched over the card so the whole card selects the option; an action button sits above it.
     return h('fieldset', { className: 'kms-modes' },
       h('legend', { className: 'kms-modes__legend' }, props.legend || 'Где распознать'),
       (props.options || []).map(function (o) {
         var on = o.value === value;
-        return h('label', { key: o.value, className: cx('kms-mode', on && 'kms-mode--on', o.disabled && 'kms-mode--off') },
-          h('input', { type: 'radio', name: id, value: o.value, defaultChecked: on, disabled: o.disabled, 'aria-describedby': id + '-' + o.value }),
+        var inputId = id + '-' + o.value;
+        var action = o.action || (o.actionLabel ? h(Button, { variant: 'secondary', size: 'sm', icon: o.actionIcon }, o.actionLabel) : null);
+        return h('div', { key: o.value, className: cx('kms-mode', on && 'kms-mode--on', o.disabled && 'kms-mode--off') },
+          h('input', { type: 'radio', id: inputId, name: id, value: o.value, defaultChecked: on, disabled: o.disabled, 'aria-describedby': inputId + '-d' }),
           h(Icon, { name: o.icon || 'monitor', size: 22, strokeWidth: 1.5, className: 'kms-mode__icon' }),
-          h('span', { className: 'kms-mode__text', id: id + '-' + o.value },
-            h('span', { className: 'kms-mode__title' }, o.title),
-            o.description ? h('span', { className: 'kms-mode__desc' }, o.description) : null,
-            o.status ? h(DeviceStatus, { status: o.status.status }, o.status.text) : null,
-            o.reason ? h('span', { className: 'kms-mode__reason' }, renderParts(o.reason)) : null),
-          o.action ? h('span', { className: 'kms-mode__action' }, o.action) : null);
+          h('span', { className: 'kms-mode__text' },
+            h('label', { htmlFor: inputId, className: 'kms-mode__title' }, o.title),
+            h('span', { id: inputId + '-d', className: 'kms-mode__about' },
+              o.description ? h('span', { className: 'kms-mode__desc' }, o.description) : null,
+              o.status ? h(DeviceStatus, { status: o.status.status }, o.status.text) : null,
+              o.reason ? h('span', { className: 'kms-mode__reason' }, renderParts(o.reason)) : null)),
+          action ? h('span', { className: 'kms-mode__action' }, action) : null);
       }));
   }
 

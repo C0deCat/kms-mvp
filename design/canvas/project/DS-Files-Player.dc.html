@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Файлы · игрок · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+    <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Персонажи игроков"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="31"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="22"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
+      <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Карта региона"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="3"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="2" indent="{{yes}}" current="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Карты" count="1" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Борис"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 3vw, 40px) 56px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+      <x-import component-from-global-scope="Kms.Breadcrumbs" items="{{crumbs}}" label="Путь к папке"></x-import>
+      <h1 class="kms-pagetitle" style="margin: 0">Правила</h1>
+    </header>
+    <x-import component-from-global-scope="Kms.FileTable" caption="Файлы в папке «Правила»" compact="{{yes}}" rows="{{rows}}" footer="2 файла"></x-import>
+  </div>
+  </main>
+  <x-import component-from-global-scope="Kms.FilePeek" name="PHB 2024.pdf" meta="{{meta}}" can-edit="{{no}}" text="{{text}}" links="{{links}}" access="{{access}}" style="{{peekStyle}}"></x-import>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":920}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "peekStyle": { "flex": "none", "alignSelf": "stretch" },
+      "crumbs": [{ "text": "Файлы", "href": "#" }, { "text": "Правила" }],
+      "rows": [
+        { "name": "PHB 2024.pdf", "kind": "PDF, 384 с.", "state": { "state": "textLayer" }, "access": { "label": "Как у страниц" }, "links": [{ "text": "Отдых в пути" }, { "text": "Правила" }, { "text": "Бой на корабле" }], "selected": true },
+        { "name": "Бестиарий побережья, скан.pdf", "kind": "Скан, 96 с.", "state": { "state": "progress", "progress": 40 }, "access": { "label": "Все участники" } }
+      ],
+      "meta": ["PDF", "384 страницы", "46 МБ"],
+      "text": { "state": "textLayer", "description": "У книги есть свой текстовый слой: поиск находит все страницы." },
+      "links": [
+        { "text": "Отдых в пути", "context": "цитата, с. 181" },
+        { "text": "Правила", "context": "прикреплён к странице" },
+        { "text": "Бой на корабле", "context": "цитата, с. 44" }
+      ],
+      "access": { "label": "Как у страниц", "description": "Вы видите файл, потому что видите страницы, к которым он прикреплён. Менять доступ может владелец файла." }
+    };
+  }
+}
+</script>
+</body>
+</html>

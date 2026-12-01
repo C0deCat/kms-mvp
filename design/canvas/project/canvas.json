@@ -261,6 +261,105 @@
       "w": 1440,
       "x": 4560,
       "y": 0
+    },
+    "DS-Files.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-05",
+      "title": "Файлы · мастер · KMS Catalog",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Files-Upload.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-05",
+      "title": "Файлы · загрузка · KMS Catalog",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "DS-Files-Peek.dc.html": {
+      "expand": "fill",
+      "h": 1160,
+      "page": "screen-05",
+      "title": "Файлы · панель файла · KMS Catalog",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "DS-Files-Player.dc.html": {
+      "expand": "fill",
+      "h": 920,
+      "page": "screen-05",
+      "title": "Файлы · игрок · KMS Catalog",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "DS-Files-States.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "page": "screen-05",
+      "title": "Файлы · состояния · KMS Catalog",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "DS-Audio-Start.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "page": "screen-10",
+      "title": "Распознавание · выбор · KMS Catalog",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Audio-Pair.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-10",
+      "title": "Подключение помощника · KMS Catalog",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "DS-Audio-Helper.dc.html": {
+      "expand": "fill",
+      "h": 820,
+      "page": "screen-10",
+      "title": "Помощник распознавания · KMS Catalog",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "DS-Audio-Settings.dc.html": {
+      "expand": "fill",
+      "h": 760,
+      "page": "screen-10",
+      "title": "Настройки · локальный помощник · KMS Catalog",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "DS-Audio-Status.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "page": "screen-10",
+      "title": "Распознавание · статус · KMS Catalog",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "DS-Audio-States.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "page": "screen-10",
+      "title": "Распознавание · состояния · KMS Catalog",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -273,7 +372,7 @@
       "copiedAt": "2026-12-01T18:00:00Z",
       "namespace": "kms",
       "title": "KMS Catalog",
-      "version": "1796120429-7a09"
+      "version": "1796120650-fa3a"
     }
   ],
   "launch": {
@@ -334,6 +433,24 @@
       "w": 240,
       "x": 0,
       "y": -300
+    },
+    "screen05title": {
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "screen-05",
+      "text": "Файлы — список, загрузка, панель файла, вид игрока, состояния",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "screen10title": {
+      "kind": "title1",
+      "maxW": 9040,
+      "page": "screen-10",
+      "text": "Распознавание аудиозаписи — выбор, подключение помощника, помощник, настройки, статус, состояния",
+      "w": 240,
+      "x": 0,
+      "y": -300
     }
   },
   "order": [
@@ -365,7 +482,18 @@
     "DS-Auth-SignIn.dc.html",
     "DS-Auth-Invite.dc.html",
     "DS-Auth-Revoked.dc.html",
-    "DS-Auth-States.dc.html"
+    "DS-Auth-States.dc.html",
+    "DS-Files.dc.html",
+    "DS-Files-Upload.dc.html",
+    "DS-Files-Peek.dc.html",
+    "DS-Files-Player.dc.html",
+    "DS-Files-States.dc.html",
+    "DS-Audio-Start.dc.html",
+    "DS-Audio-Pair.dc.html",
+    "DS-Audio-Helper.dc.html",
+    "DS-Audio-Settings.dc.html",
+    "DS-Audio-Status.dc.html",
+    "DS-Audio-States.dc.html"
   ],
   "pages": [
     {
@@ -385,8 +513,16 @@
       "name": "3 · Note Page and Editor"
     },
     {
+      "id": "screen-05",
+      "name": "5 · File Library"
+    },
+    {
       "id": "screen-07",
       "name": "7 · Workspace Search"
+    },
+    {
+      "id": "screen-10",
+      "name": "10 · Audio Recording Processing"
     },
     {
       "id": "screen-13",
