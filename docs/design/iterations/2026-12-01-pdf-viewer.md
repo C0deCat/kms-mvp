@@ -31,3 +31,19 @@ SPECIFIED for release verification under 4.4.3, 4.7.6 and 4.8.3. Search opens th
 ## Verdict
 
 Accepted on the local artboards after fixes and independent reinspection. No open design findings for this screen. The working release verifies the specified behavior.
+
+## Second iteration: components
+
+A check before publishing found hand-written markup, browser-styled radios, state names in the H1 («Комментарий к фрагменту», «Ссылка на фрагмент скопирована»), touching buttons on the region board, a comment form with no way to cancel, a copied reference shown as plain text, and group comments on only one board. The boards are rebuilt from `PageHeader`, `PdfViewer`, `FragmentActions`, `AudienceChoice`, `Field`, `QuoteBlock` and `Notice` ([ADR 0036](../../decisions/0036-components-for-import-pdf-transcript.md)).
+
+- The title stays the file name. The way back to the search names the query.
+- The side panel has the contents (or «В документе нет оглавления»), previous and next page buttons, the page field with «из 384», and a switch between text and region selection. Region mode names the keyboard path.
+- The comment form has the audience choice, saying who sees each option, and «Сохранить комментарий» with «Отменить». «Комментарии к фрагменту» appears on every board, with each comment's audience.
+- After copying, the panel confirms the copy and shows the `QuoteBlock` that pasting will create. It says the GM assigns «Заменяет» in the editor.
+- The denied board does not name the file, and offers a way back to the search and to «Все файлы».
+
+Independent review: no blocking findings. Fixed minor findings: the keyboard hint and the «Выделить область» entry are added, and «Отмена» is renamed «Отменить». Field border contrast is tracked as F-17.
+
+Dialogue acceptance on the rebuilt artboards: PASS 4.3.1, 4.4.3, 4.4.5, 4.5.2, 4.6.1, 4.7.2 and 4.8.3. The earlier specified behavior still applies. Also SPECIFIED: «Отменить» closes the form and returns focus to «Комментировать», and the draft comment is discarded only by that action.
+
+Verdict: **Accepted** on [screen-06](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-06). No open design findings except F-17.

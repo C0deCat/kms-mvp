@@ -34,3 +34,19 @@ SPECIFIED for release verification under 4.4.3, 4.7.6 and 4.8.3. Search at a tim
 ## Verdict
 
 Accepted on the local artboards after fixes and independent reinspection. No open design findings for this screen. The working release verifies the specified behavior.
+
+## Second iteration: components
+
+A check before publishing found hand-written markup, a browser-styled seek bar, state names in the H1 on the correction, draft and error boards, «Аудиозаписи» highlighted on the recap pages, a plain-text save error, «Сервис ИИ» instead of «AI», no cancel while the draft is generated, and no way back from the draft. The boards are rebuilt from `PageHeader`, `AudioPlayer`, `TranscriptTable`, `TaskProgress`, `Notice`, `RecapDraft`, `Block` and `Backlinks` ([ADR 0036](../../decisions/0036-components-for-import-pdf-transcript.md)).
+
+- Recording boards keep the title «Сессия 14 · аудиозапись», or «Сессия 14 · транскрипт» when the audio stayed on the GM's computer, where the player says so. Breadcrumbs match the accepted file library.
+- Server timecodes are seek buttons. The line at the player's position is marked as current.
+- Correction happens in place. A failed save keeps the text, shows the error as an alert, and offers «Повторить сохранение» and «Отменить». «Исправить» on the other lines stays disabled until then.
+- Generation shows progress with «Отменить», and the transcript stays usable. Missing AI access and a failed AI service are shown as `Notice`s that say what was saved.
+- The draft is its own page under «Сессии › Сессия 14». The GM chooses the parent page and the readers, then picks «Сохранить как страницу», «К транскрипту» or «Удалить черновик». The saved recap confirms where it was saved, keeps the recording private, and lists the records to update manually.
+
+Independent review: no blocking findings. Fixed minor findings: the access label is now «Игроки · могут читать», the current transcript line is marked, and only one correction can be pending. Draft deletion is specified below. Field border contrast is tracked as F-17.
+
+Dialogue acceptance on the rebuilt artboards: PASS 4.3.1, 4.4.3, 4.5.2, 4.6.1, 4.7.2, 4.8.1 and 4.8.3. The earlier specified behavior still applies. Also SPECIFIED: «Удалить черновик» removes the draft and shows a status line with «Вернуть» for at least 10 seconds, and «Отменить» during generation keeps the transcript and returns focus to «Краткое содержание».
+
+Verdict: **Accepted** on [screen-11](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-11). No open design findings except F-17.

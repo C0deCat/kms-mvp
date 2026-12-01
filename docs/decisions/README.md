@@ -41,6 +41,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0033](0033-revoked-member-notes.md) | Keep a revoked member's personal notes in the workspace | Accepted |
 | [0034](0034-local-design-workbench.md) | Render and check designs locally with our own runtime | Accepted |
 | [0035](0035-publish-reviewed-screen-batch.md) | Publish screens 2, 6 and 11 together after local acceptance | Accepted |
+| [0036](0036-components-for-import-pdf-transcript.md) | Build screens 2, 6 and 11 from KMS Catalog components | Accepted |
 
 ## Writing an ADR
 

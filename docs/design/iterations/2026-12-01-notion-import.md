@@ -32,3 +32,18 @@ SPECIFIED for release verification under 4.4.3, 4.7.6 and 4.8.3. Tab from worksp
 ## Verdict
 
 Accepted on the local artboards after fixes and independent reinspection. No open design findings for this screen. The working release verifies the specified behavior.
+
+## Second iteration: components
+
+A check before publishing found the six artboards built from hand-written markup, with browser-styled controls, a mapping board taller than its frame, one mapped database where the summary named two, a relation target outside the import, and a plain-text archive error. The boards are rebuilt from KMS Catalog components ([ADR 0036](../../decisions/0036-components-for-import-pdf-transcript.md)): `PageHeader`, `Stepper`, `Field` (select and file), `TaskProgress`, `FieldMapping`, `ImportReport` and `Notice`.
+
+- The page keeps the title «Импорт из Notion». The stepper shows done, current and remaining steps.
+- Before the import the sidebar shows the new, empty workspace. The report shows what the import created: 12 pages, 3 databases (NPC, Сессии, Фракции) and 6 files in «Правила» and «Карты».
+- Mapping covers all three databases with aligned columns. Each relation targets a database in the same archive. Three skipped items are listed with their reasons before anything is written.
+- The archive failure is a warning `Notice` naming `Вейрмут.zip`. The workspace stays selected, the picker offers «Выбрать другой ZIP-файл», and the hint says what enables «Проверить архив». Reading can be cancelled, and the description says nothing is written yet.
+
+Independent review: no blocking findings. Fixed minor findings: the file picker is now `Field kind="file"`, with its label, status and hint wired to the input; the hint on the error board is corrected; the mapping columns align; and the file counts now agree across the summary, report and sidebar. Field border contrast is tracked as F-17.
+
+Dialogue acceptance on the rebuilt artboards: PASS 4.3.1, 4.3.6, 4.4.1, 4.4.3, 4.5.2, 4.7.2 and 4.8.3. The earlier specified behavior still applies. Also SPECIFIED: the file input takes focus on «Выбрать другой ZIP-файл», and the import cannot start twice.
+
+Verdict: **Accepted** on [screen-02](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-02). No open design findings except F-17.

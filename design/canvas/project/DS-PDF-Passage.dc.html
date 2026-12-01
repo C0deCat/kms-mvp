@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>PHB 2024.pdf</title>
+<title>PHB 2024.pdf · с. 181</title>
 <script src="./support.js">
 </script>
 <link rel="stylesheet" href="ds/kms/tokens.css">
@@ -15,75 +15,101 @@
 <helmet>
 <style>
 body{margin:0;background:var(--ground)}
-.view{flex:999 1 560px;min-width:0;padding:40px clamp(24px,5vw,80px);box-sizing:border-box;color:var(--ink);font:16px/1.55 var(--font-sans)}.content{max-width:1000px;margin:auto}.view h1,.view h2{font-family:var(--font-serif);line-height:1.18}.view h1{font-size:36px;margin:12px 0 28px}.view h2{font-size:24px;margin:4px 0 16px}.view small,footer{color:var(--ink-muted)}.sheet,.paper,.columns aside{padding:26px;background:var(--surface);border:1px solid var(--line);border-radius:8px}.sheet{margin:16px 0}.view table{border-collapse:collapse;width:100%;margin:16px 0 24px}.view td,.view th{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line)}.view th,.steps{color:var(--ink-muted);font-size:14px}.view label{display:block;margin:12px 0;font-weight:500}.view select,.view textarea,.view input:not([type=radio]):not([type=range]){display:block;margin-top:6px;padding:8px;max-width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:5px;color:var(--ink);background:var(--surface);font:inherit}.view textarea{width:100%;min-height:92px}.actions,.steps{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.steps{border-bottom:1px solid var(--line);gap:24px}.steps span{padding:10px 0}.steps [aria-current]{border-bottom:2px solid var(--navy);color:var(--navy);font-weight:bold}.columns{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(230px,1fr);gap:20px;margin-top:18px}.paper{padding:clamp(22px,4vw,56px);min-height:440px;display:flex;flex-direction:column}.paper h2{font-size:34px;margin-top:48px}.paper blockquote{font:21px/1.65 var(--font-serif);margin:8px 0}.paper mark{background:var(--selection);color:var(--ink)}.paper .region{outline:2px dashed var(--focus);padding:12px}.paper footer{margin-top:auto;text-align:center}.view progress{width:100%;accent-color:var(--navy)}.view :focus-visible{outline:2px solid var(--focus);outline-offset:2px}@media(max-width:850px){.columns{grid-template-columns:1fr}.view{padding:24px}.view table{font-size:14px}}</style>
+</style>
 </helmet>
 <x-import component-from-global-scope="Kms.Root">
 <div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
   <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
-    <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная">
-</x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
     <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
-      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута">
-</x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании">
-</x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила">
-</x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
     </x-import>
     <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
-      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14">
-</x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="48">
-</x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="48"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции" count="6"></x-import>
     </x-import>
     <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
-      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="9">
-</x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="4" indent="{{yes}}">
-</x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Карты" count="2" indent="{{yes}}">
-</x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="3" indent="{{yes}}">
-</x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="9"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="4" indent="{{yes}}" current="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Карты" count="2" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="3" indent="{{yes}}"></x-import>
     </x-import>
     <x-import component-from-global-scope="Kms.SidebarFooter">
-      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства">
-</x-import>
-      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика">
-</x-import>
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
     </x-import>
   </x-import>
-  <main class="view">
-<div class="content">
-<small>Пепел Вейрмута · Файлы</small>
-<h1>PHB 2024.pdf</h1>
-<x-import component-from-global-scope="Kms.Button" variant="secondary">← К результатам поиска</x-import>
-<div class="columns">
-<article class="paper">
-<small>PHB 2024 · Rules Glossary</small>
-<h2>Short Rest</h2>
-<blockquote class="" lang="en">
-<mark>A Short Rest is a 1-hour period of downtime, during which a character does nothing more strenuous than eating, drinking, reading, and tending to wounds.</mark>
-</blockquote>
-<footer>181</footer>
-</article>
-<aside>
-<h2>Оглавление</h2>
-<x-import component-from-global-scope="Kms.Button" variant="text">Rules Glossary → Short Rest</x-import>
-<label>Страница<input type="number" value="181" min="1">
-</label>
-<h2>Выделенный текст</h2>
-<div class="actions">
-<x-import component-from-global-scope="Kms.Button" variant="secondary">Комментировать</x-import>
-<x-import component-from-global-scope="Kms.Button" variant="secondary">Копировать ссылку на фрагмент</x-import>
-</div>
-</aside>
-</div>
-</div>
-</main>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)">
+  <div style="max-width: 1140px; display: flex; flex-direction: column; gap: 24px">
+    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="PHB 2024.pdf" meta="{{meta}}"></x-import>
+    <div><x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="chevronLeft">К результатам поиска «короткий отдых»</x-import></div>
+    <x-import component-from-global-scope="Kms.PdfViewer" source="PHB 2024 · Rules Glossary" source-lang="en" heading="Short Rest" lang="en" passage="{{passage}}" page="{{p181}}" pages="{{p384}}" toc="{{toc}}">
+      <x-import component-from-global-scope="Kms.FragmentActions" comments="{{comments}}"></x-import>
+    </x-import>
+  </div>
+  </main>
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>class Component extends DCLogic { renderVals() { return { yes: true }; } }</script>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "crumbs": [
+        {
+          "text": "Файлы",
+          "href": "#"
+        },
+        {
+          "text": "Правила",
+          "href": "#"
+        },
+        {
+          "text": "PHB 2024.pdf"
+        }
+      ],
+      "meta": [
+        "PDF",
+        "384 страницы",
+        "доступ: участники пространства"
+      ],
+      "toc": [
+        {
+          "text": "Chapter 1: Playing the Game",
+          "lang": "en"
+        },
+        {
+          "text": "Rules Glossary",
+          "lang": "en"
+        },
+        {
+          "text": "Rules Glossary › Short Rest",
+          "lang": "en",
+          "current": true
+        }
+      ],
+      "p181": 181,
+      "p384": 384,
+      "passage": "A Short Rest is a 1-hour period of downtime, during which a character does nothing more strenuous than eating, drinking, reading, and tending to wounds.",
+      "comments": [
+        {
+          "author": "Вика",
+          "audience": "group",
+          "text": "Для нашей кампании есть домашнее правило.",
+          "link": {
+            "text": "Домашнее правило: короткий отдых",
+            "href": "#"
+          }
+        }
+      ]
+    };
+  }
+}
+</script>
 </body>
 </html>

@@ -181,5 +181,34 @@ export declare function JobProgress(props: JobProgressProps): React.ReactElement
 export interface PagePickerProps { label?: string; query?: string; placeholder?: string; focused?: number; items: { title: string; path?: string; icon?: string; disabled?: boolean; note?: string }[]; emptyText?: string; note?: string; style?: React.CSSProperties; }
 export declare function PagePicker(props: PagePickerProps): React.ReactElement | null;
 
+// ---- Forms, import, PDF viewer, transcript (ADR 0036) ----
+export type FieldOption = string | { value: string; label: string };
+export interface FieldProps { label: string; kind?: 'text' | 'number' | 'select' | 'textarea' | 'file'; buttonLabel?: string; accept?: string; value?: string | number; options?: FieldOption[]; hint?: InlinePart[] | string; error?: InlinePart[] | string; hideLabel?: boolean; inline?: boolean; suffix?: string; width?: number; rows?: number; min?: number; max?: number; placeholder?: string; disabled?: boolean; }
+export declare function Field(props: FieldProps): React.ReactElement | null;
+export interface AudienceOption { value: string; title: string; description: string; }
+export interface AudienceChoiceProps { value?: 'private' | 'group' | string; legend?: string; options?: AudienceOption[]; }
+export declare function AudienceChoice(props: AudienceChoiceProps): React.ReactElement | null;
+export interface StepperProps { steps: string[]; current?: number; label?: string; }
+export declare function Stepper(props: StepperProps): React.ReactElement | null;
+export interface SkippedItem { item: string; reason: string; }
+export interface MappingRow { field: string; type: string; value: string; options?: FieldOption[]; hint?: string; }
+export interface FieldMappingProps { databases: { name: string; meta?: string; rows: MappingRow[] }[]; skipped?: SkippedItem[]; skippedTitle?: string; skippedDescription?: string; }
+export declare function FieldMapping(props: FieldMappingProps): React.ReactElement | null;
+export interface ImportReportProps { summary: string; checksTitle?: string; checks: { label: string; description?: string; link: string; href?: string; icon?: string }[]; skipped?: SkippedItem[]; skippedTitle?: string; }
+export declare function ImportReport(props: ImportReportProps): React.ReactElement | null;
+export interface TaskProgressProps { title: string; description?: InlinePart[] | string; progress?: number; label?: string; children?: React.ReactNode; }
+export declare function TaskProgress(props: TaskProgressProps): React.ReactElement | null;
+export interface PdfViewerProps { page: number; pages: number; source?: string; sourceLang?: string; heading?: string; lang?: string; before?: InlinePart[] | string; passage?: InlinePart[] | string; after?: InlinePart[] | string; mode?: 'text' | 'region'; toc?: { text: string; href?: string; lang?: string; current?: boolean }[]; children?: React.ReactNode; }
+export declare function PdfViewer(props: PdfViewerProps): React.ReactElement | null;
+export interface FragmentComment { author: string; audience: 'private' | 'group'; text: InlinePart[] | string; link?: { text: string; href?: string }; }
+export interface FragmentActionsProps { kind?: 'text' | 'region'; copied?: boolean; copiedHint?: string; composing?: boolean; comments?: FragmentComment[]; children?: React.ReactNode; }
+export declare function FragmentActions(props: FragmentActionsProps): React.ReactElement | null;
+export interface AudioPlayerProps { title?: string; position?: string; duration?: string; value?: number; playing?: boolean; local?: boolean; device?: string; note?: string; }
+export declare function AudioPlayer(props: AudioPlayerProps): React.ReactElement | null;
+export interface TranscriptRow { time: string; speaker: string; text: string; found?: boolean; current?: boolean; }
+export interface TranscriptTableProps { rows: TranscriptRow[]; seek?: boolean; caption?: string; editing?: { index: number; value?: string; error?: InlinePart[] | string }; }
+export declare function TranscriptTable(props: TranscriptTableProps): React.ReactElement | null;
+export interface RecapDraftProps { title: string; source?: InlinePart[] | string; text?: string; rows?: number; parent?: string; parents: FieldOption[]; access?: string; accessOptions: FieldOption[]; accessHint?: string; note?: InlinePart[] | string; }
+export declare function RecapDraft(props: RecapDraftProps): React.ReactElement | null;
 export declare const iconNames: string[];
 export declare const widgetKinds: { name: string; desc: string; icon: string }[];

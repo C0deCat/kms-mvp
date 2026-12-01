@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"},{"name":"Field"},{"name":"AudienceChoice"},{"name":"Stepper"},{"name":"FieldMapping"},{"name":"ImportReport"},{"name":"TaskProgress"},{"name":"PdfViewer"},{"name":"FragmentActions"},{"name":"AudioPlayer"},{"name":"TranscriptTable"},{"name":"RecapDraft"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -71,6 +71,9 @@
     mail: 'M4 6h16v12H4z M4 7.5l8 6 8-6',
     google: 'M20 12.3h-8 M20 12.3a8 8 0 1 1-2.4-5.8',
     key: 'M4 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M11 12.5L20 4 M16.5 7.5l2.5 2.5 M14 10l2 2',
+    play: 'M8 5.5v13l10.5-6.5z',
+    pause: 'M8 5.5v13 M16 5.5v13',
+    chevronLeft: 'M15 6l-6 6 6 6',
     unlink: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-3.3-6.8 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 3.3 6.8 M4 4l16 16'
   };
   var DOT_ICONS = { grip: 2.6, dots: 2.6 };
@@ -1121,7 +1124,7 @@
         h('span', { className: 'kms-pairing__label' }, 'Код подключения'),
         h('span', { className: 'kms-pairing__code', 'aria-hidden': 'true' }, props.code),
         h('span', { className: 'kms-vh' }, expired ? 'Код истёк' : String(props.code || '').split('').join(' ')),
-        expired ? null : h(Button, { variant: 'secondary', size: 'sm', icon: props.copied ? 'check' : 'copy' }, props.copied ? 'Скопировано' : 'Скопировать')),
+        expired ? null : h(Button, { variant: 'secondary', size: 'sm', icon: 'copy' }, props.copied ? 'Скопировано' : 'Скопировать')),
       h('p', { className: cx('kms-pairing__expiry', expired && 'kms-pairing__expiry--expired'), role: 'status' },
         h(Icon, { name: expired ? 'warning' : 'clock', size: 15, strokeWidth: 1.8 }),
         expired ? 'Код истёк. Получите новый: старый больше не подойдёт.' : (props.expiry || 'Одноразовый, действует 15 минут')),
@@ -1194,7 +1197,252 @@
       props.children ? h('div', { className: 'kms-actions' }, props.children) : null);
   }
 
+  // ---- Forms, import, PDF viewer, transcript (screens 2, 6, 11; ADR 0036) ----
+
+  function optionOf(o) { return typeof o === 'string' ? { value: o, label: o } : o; }
+
+  // A labelled form control with a hint or an error. The control keeps the label as its accessible name.
+  function Field(props) {
+    var id = React.useId ? React.useId() : 'kms-f';
+    var kind = props.kind || 'text';
+    var err = !!props.error;
+    var msg = props.error || props.hint;
+    var common = { id: id, className: cx('kms-field__control', 'kms-field__control--' + kind, err && 'kms-field__control--error'), defaultValue: props.value,
+      disabled: props.disabled, 'aria-invalid': err ? 'true' : undefined, 'aria-describedby': msg ? id + '-m' : undefined, style: props.width ? { width: props.width } : undefined };
+    if (kind === 'file') {
+      var desc = [id + '-s', msg ? id + '-m' : null].filter(Boolean).join(' ');
+      return h('div', { className: 'kms-field' },
+        h('span', { className: 'kms-field__label', id: id + '-l' }, props.label),
+        h('span', { className: 'kms-field__row' },
+          h('input', { type: 'file', id: id, className: 'kms-vh', accept: props.accept, 'aria-labelledby': id + '-l ' + id + '-b', 'aria-describedby': desc, 'aria-invalid': err ? 'true' : undefined }),
+          h('label', { htmlFor: id, id: id + '-b', className: 'kms-btn kms-btn--secondary kms-field__file' }, h(Icon, { name: 'upload', size: 16 }), props.buttonLabel || 'Выбрать файл'),
+          h('span', { id: id + '-s', className: cx('kms-field__suffix', err && 'kms-field__msg--error') }, props.value || 'Файл не выбран')),
+        msg ? h('p', { id: id + '-m', className: cx('kms-field__msg', err && 'kms-field__msg--error'), role: err ? 'alert' : undefined },
+          err ? h(Icon, { name: 'warning', size: 15, strokeWidth: 1.8 }) : null, renderParts(msg)) : null);
+    }
+    var control = kind === 'select'
+      ? h('select', common, (props.options || []).map(function (o) { o = optionOf(o); return h('option', { key: o.value, value: o.value }, o.label); }))
+      : kind === 'textarea'
+        ? h('textarea', Object.assign({ rows: props.rows || 3 }, common))
+        : h('input', Object.assign({ type: kind === 'number' ? 'number' : 'text', inputMode: kind === 'number' ? 'numeric' : undefined, min: props.min, max: props.max, placeholder: props.placeholder }, common));
+    return h('div', { className: cx('kms-field', props.inline && 'kms-field--inline') },
+      h('label', { htmlFor: id, className: cx('kms-field__label', props.hideLabel && 'kms-vh') }, props.label),
+      props.inline ? h('span', { className: 'kms-field__row' }, control, props.suffix ? h('span', { className: 'kms-field__suffix' }, props.suffix) : null) : control,
+      msg ? h('p', { id: id + '-m', className: cx('kms-field__msg', err && 'kms-field__msg--error'), role: err ? 'alert' : undefined },
+        err ? h(Icon, { name: 'warning', size: 15, strokeWidth: 1.8 }) : null, renderParts(msg)) : null);
+  }
+
+  var AUDIENCES = [
+    { value: 'private', title: 'Только мне', description: 'Видите вы и владелец пространства.' },
+    { value: 'group', title: 'Группе', description: 'Видят участники, у которых есть доступ к файлу.' }
+  ];
+
+  // Who sees a fragment comment: the author only or everyone with access to the file.
+  function AudienceChoice(props) {
+    var id = React.useId ? React.useId() : 'kms-ac';
+    var value = props.value || 'private';
+    return h('fieldset', { className: 'kms-audience' },
+      h('legend', { className: 'kms-field__label' }, props.legend || 'Кому виден'),
+      (props.options || AUDIENCES).map(function (o) {
+        var inputId = id + '-' + o.value;
+        return h('div', { key: o.value, className: cx('kms-audience__opt', o.value === value && 'kms-audience__opt--on') },
+          h('input', { type: 'radio', id: inputId, name: id, value: o.value, defaultChecked: o.value === value, 'aria-describedby': inputId + '-d' }),
+          h('label', { htmlFor: inputId, className: 'kms-audience__title' }, o.title),
+          h('span', { id: inputId + '-d', className: 'kms-audience__desc' }, o.description));
+      }));
+  }
+
+  // Wizard steps. Done steps show a check, the current one is marked for assistive technology.
+  function Stepper(props) {
+    var current = props.current || 0;
+    return h('nav', { className: 'kms-stepper', 'aria-label': props.label || 'Шаги' },
+      h('ol', null, (props.steps || []).map(function (s, i) {
+        var st = i < current ? 'done' : i === current ? 'current' : 'todo';
+        return h('li', { key: i, className: 'kms-stepper__step kms-stepper__step--' + st, 'aria-current': st === 'current' ? 'step' : undefined },
+          h('span', { className: 'kms-stepper__mark', 'aria-hidden': 'true' }, st === 'done' ? h(Icon, { name: 'check', size: 13, strokeWidth: 2.4 }) : String(i + 1)),
+          h('span', null, s, st === 'done' ? h('span', { className: 'kms-vh' }, ' — готово') : null));
+      })));
+  }
+
+  function SkippedTable(props) {
+    var items = props.items || [];
+    if (!items.length) return null;
+    return h('section', { className: 'kms-import__section' },
+      h('h3', { className: 'kms-import__title' }, props.title || 'Не будут перенесены'),
+      props.description ? h('p', { className: 'kms-import__desc' }, props.description) : null,
+      h('table', { className: 'kms-import__table kms-import__table--skip' },
+        h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Объект в Notion'), h('th', { scope: 'col' }, 'Причина'))),
+        h('tbody', null, items.map(function (s, i) {
+          return h('tr', { key: i }, h('td', null, s.item), h('td', null, s.reason));
+        }))));
+  }
+
+  // How each Notion database maps to KMS properties, and what the import will skip.
+  function FieldMapping(props) {
+    return h('div', { className: 'kms-import' },
+      (props.databases || []).map(function (db, d) {
+        return h('section', { key: d, className: 'kms-import__section' },
+          h('h3', { className: 'kms-import__title' }, h(Icon, { name: 'database', size: 18 }), db.name, db.meta ? h('span', { className: 'kms-import__meta' }, db.meta) : null),
+          h('table', { className: 'kms-import__table kms-import__table--map' },
+            h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Поле в Notion'), h('th', { scope: 'col' }, 'Тип'), h('th', { scope: 'col' }, 'Свойство в KMS'))),
+            h('tbody', null, (db.rows || []).map(function (r, i) {
+              return h('tr', { key: i },
+                h('th', { scope: 'row' }, r.field),
+                h('td', null, r.type),
+                h('td', null, r.options
+                  ? h(Field, { kind: 'select', label: 'Свойство для «' + r.field + '»', hideLabel: true, value: r.value, options: r.options, hint: r.hint })
+                  : h('span', { className: 'kms-import__fixed' }, r.value, r.hint ? h('span', { className: 'kms-import__meta' }, r.hint) : null)));
+            }))));
+      }),
+      h(SkippedTable, { items: props.skipped, title: props.skippedTitle, description: props.skippedDescription }));
+  }
+
+  // What an import created, where to check it, and what it skipped.
+  function ImportReport(props) {
+    return h('div', { className: 'kms-import' },
+      h('section', { className: 'kms-import__section' },
+        h('p', { className: 'kms-import__done', role: 'status' }, h(Icon, { name: 'check', size: 18, strokeWidth: 2 }), props.summary),
+        h('h3', { className: 'kms-import__title' }, props.checksTitle || 'Что проверить'),
+        h('ul', { className: 'kms-import__checks' }, (props.checks || []).map(function (c, i) {
+          return h('li', { key: i },
+            h('span', null, c.label, c.description ? h('span', { className: 'kms-import__meta' }, c.description) : null),
+            h('a', { href: c.href || '#', className: 'kms-import__open' }, h(Icon, { name: c.icon || 'page', size: 15 }), c.link));
+        }))),
+      h(SkippedTable, { items: props.skipped, title: props.skippedTitle || 'Не перенесено' }));
+  }
+
+  // Progress of a task that runs in KMS: reading an archive, importing, preparing a draft.
+  function TaskProgress(props) {
+    var ind = props.progress === undefined;
+    return h('section', { className: 'kms-task', 'aria-label': props.label || props.title },
+      h('div', { className: 'kms-task__status', role: 'status' },
+        h('p', { className: 'kms-task__title' }, props.title),
+        props.description ? h('p', { className: 'kms-task__desc' }, renderParts(props.description)) : null),
+      h('span', { className: cx('kms-task__bar', ind && 'kms-task__bar--indeterminate'), role: 'progressbar', 'aria-label': props.title,
+        'aria-valuenow': ind ? undefined : props.progress, 'aria-valuemin': ind ? undefined : 0, 'aria-valuemax': ind ? undefined : 100 },
+        h('span', { style: ind ? undefined : { width: props.progress + '%' } })),
+      props.children ? h('div', { className: 'kms-actions' }, props.children) : null);
+  }
+
+  // A PDF page with the found or selected fragment, and a side panel with contents and page navigation.
+  function PdfViewer(props) {
+    var region = props.mode === 'region';
+    var toc = props.toc || [];
+    return h('div', { className: 'kms-pdf' },
+      h('article', { className: 'kms-pdf__sheet', 'aria-label': 'Страница ' + props.page + ' из ' + props.pages },
+        props.source ? h('p', { className: 'kms-pdf__source', lang: props.sourceLang }, props.source) : null,
+        props.heading ? h('h2', { className: 'kms-pdf__heading', lang: props.lang }, props.heading) : null,
+        props.before ? h('p', { className: 'kms-pdf__text', lang: props.lang }, renderParts(props.before)) : null,
+        h('div', { className: cx('kms-pdf__fragment', region && 'kms-pdf__fragment--region'), lang: props.lang, 'aria-label': region ? 'Выделенная область' : undefined },
+          props.passage ? h('mark', null, renderParts(props.passage)) : null,
+          region ? h('span', { className: 'kms-pdf__handle kms-pdf__handle--start', 'aria-hidden': 'true' }) : null,
+          region ? h('span', { className: 'kms-pdf__handle kms-pdf__handle--end', 'aria-hidden': 'true' }) : null),
+        props.after ? h('p', { className: 'kms-pdf__text', lang: props.lang }, renderParts(props.after)) : null,
+        h('p', { className: 'kms-pdf__folio' }, props.page)),
+      h('aside', { className: 'kms-pdf__side' },
+        h('nav', { className: 'kms-pdf__nav', 'aria-label': 'Навигация по документу' },
+          h('h2', { className: 'kms-pdf__label' }, 'Оглавление'),
+          toc.length ? h('ol', { className: 'kms-pdf__toc' }, toc.map(function (t, i) {
+            return h('li', { key: i }, h('a', { href: t.href || '#', lang: t.lang, 'aria-current': t.current ? 'location' : undefined }, t.text));
+          })) : h('p', { className: 'kms-pdf__none' }, 'В документе нет оглавления.'),
+          h('div', { className: 'kms-pdf__pages' },
+            h(Button, { variant: 'secondary', size: 'sm', icon: 'chevronLeft', iconOnly: true, ariaLabel: 'Предыдущая страница', disabled: props.page <= 1 }),
+            h(Field, { kind: 'number', label: 'Страница', inline: true, value: props.page, min: 1, max: props.pages, width: 76, suffix: 'из ' + props.pages }),
+            h(Button, { variant: 'secondary', size: 'sm', icon: 'chevronRight', iconOnly: true, ariaLabel: 'Следующая страница', disabled: props.page >= props.pages })),
+          h('div', null, h(Button, { variant: 'text', icon: 'layout' }, region ? 'Выделять текст' : 'Выделить область'))),
+        props.children));
+  }
+
+  // Actions for a selected text fragment or scan region, the copied-reference confirmation, and fragment comments.
+  function FragmentActions(props) {
+    var region = props.kind === 'region';
+    var comments = props.comments || [];
+    return h('div', { className: 'kms-fragment' },
+      h('section', { className: 'kms-fragment__group', 'aria-labelledby': 'kms-fr-sel' },
+        h('h2', { id: 'kms-fr-sel', className: 'kms-pdf__label' }, region ? 'Выделенная область' : 'Выделенный текст'),
+        props.copied
+          ? h('div', { className: 'kms-fragment__copied', role: 'status' },
+              h('p', { className: 'kms-fragment__ok' }, h(Icon, { name: 'check', size: 16, strokeWidth: 2 }), 'Ссылка на фрагмент скопирована'),
+              h('p', { className: 'kms-fragment__hint' }, props.copiedHint || 'Вставьте её в страницу: появится цитата со ссылкой на источник.'))
+          : null,
+        region && !props.composing ? h('p', { className: 'kms-fragment__hint' }, 'С клавиатуры: стрелки двигают угол, Enter закрепляет его, Escape отменяет выделение.') : null,
+        props.composing ? null : h('div', { className: 'kms-fragment__actions' },
+          region ? h(Button, { variant: 'secondary', size: 'sm', icon: 'layout' }, 'Изменить границы') : null,
+          h(Button, { variant: 'secondary', size: 'sm', icon: 'comment' }, 'Комментировать'),
+          h(Button, { variant: props.copied ? 'secondary' : 'primary', size: 'sm', icon: 'copy' }, props.copied ? 'Скопировать снова' : 'Копировать ссылку на фрагмент')),
+        props.children),
+      h('section', { className: 'kms-fragment__group', 'aria-labelledby': 'kms-fr-com' },
+        h('h2', { id: 'kms-fr-com', className: 'kms-pdf__label' }, 'Комментарии к фрагменту', h('span', { className: 'kms-fragment__count' }, comments.length)),
+        comments.length ? h('ul', { className: 'kms-fragment__comments' }, comments.map(function (c, i) {
+          return h('li', { key: i },
+            h('p', { className: 'kms-fragment__who' }, h(Person, { name: c.author, size: 20 }),
+              h('span', { className: cx('kms-badge', c.audience === 'group' ? 'kms-badge--group' : 'kms-badge--private') }, h(Icon, { name: c.audience === 'group' ? 'users' : 'lock', size: 12, strokeWidth: 1.8 }), c.audience === 'group' ? 'Группе' : 'Только мне')),
+            h('p', { className: 'kms-fragment__text' }, renderParts(c.text)),
+            c.link ? h('a', { href: c.link.href || '#', className: 'kms-pagelink' }, h(Icon, { name: 'page', size: 15 }), c.link.text) : null);
+        })) : h('p', { className: 'kms-pdf__none' }, 'Комментариев пока нет.')));
+  }
+
+  // The recording player. When the audio stayed on the GM's computer, it says so instead.
+  function AudioPlayer(props) {
+    if (props.local) {
+      return h('section', { className: 'kms-player kms-player--local', 'aria-label': 'Аудиозапись' },
+        h(Icon, { name: 'monitor', size: 22, strokeWidth: 1.5, color: 'var(--navy)' }),
+        h('div', null,
+          h('p', { className: 'kms-player__title' }, 'Аудио хранится на ' + (props.device || 'этом компьютере')),
+          h('p', { className: 'kms-player__meta' }, props.note || 'В пространство передан только транскрипт, поэтому прослушать запись здесь нельзя.')));
+    }
+    return h('section', { className: 'kms-player', 'aria-label': 'Аудиозапись ' + (props.title || '') },
+      h(Button, { variant: 'secondary', icon: props.playing ? 'pause' : 'play', iconOnly: true, ariaLabel: props.playing ? 'Пауза' : 'Воспроизвести' }),
+      h('div', { className: 'kms-player__body' },
+        h('p', { className: 'kms-player__title' }, props.title),
+        h('div', { className: 'kms-player__track' },
+          h('input', { type: 'range', className: 'kms-player__seek', min: 0, max: 100, defaultValue: props.value || 0, 'aria-label': 'Позиция воспроизведения', 'aria-valuetext': props.position + ' из ' + props.duration }),
+          h('span', { className: 'kms-player__time' }, props.position, ' / ', props.duration))));
+  }
+
+  // Transcript lines with speakers and timecodes. A timecode seeks the player when the audio is in KMS.
+  // `editing` opens one line for correction in place; a failed save keeps the text and says so.
+  function TranscriptTable(props) {
+    var ed = props.editing;
+    return h('table', { className: 'kms-transcript' },
+      h('caption', { className: 'kms-vh' }, props.caption || 'Транскрипт'),
+      h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Время'), h('th', { scope: 'col' }, 'Участник'), h('th', { scope: 'col' }, 'Реплика'), h('th', { scope: 'col' }, h('span', { className: 'kms-vh' }, 'Действия')))),
+      h('tbody', null, (props.rows || []).map(function (r, i) {
+        var open = ed && ed.index === i;
+        return h('tr', { key: i, className: cx(open && 'kms-transcript__row--edit', r.found && 'kms-transcript__row--found', r.current && 'kms-transcript__row--current'), 'aria-current': r.current ? 'true' : undefined },
+          h('td', { className: 'kms-transcript__time' }, props.seek
+            ? h('button', { type: 'button', className: 'kms-transcript__seek', 'aria-label': 'Слушать с ' + r.time }, h(Icon, { name: 'play', size: 13, strokeWidth: 1.8 }), r.time)
+            : r.time),
+          h('td', null, r.speaker),
+          h('td', null, open
+            ? h('div', { className: 'kms-transcript__edit' },
+                h(Field, { kind: 'textarea', label: 'Реплика ' + r.speaker + ', ' + r.time, hideLabel: true, value: ed.value || r.text, rows: 2, error: ed.error }),
+                h('div', { className: 'kms-actions' },
+                  h(Button, { size: 'sm', icon: ed.error ? 'refresh' : 'check' }, ed.error ? 'Повторить сохранение' : 'Сохранить'),
+                  h(Button, { variant: 'secondary', size: 'sm' }, 'Отменить')))
+            : r.text),
+          h('td', { className: 'kms-transcript__act' }, open ? null : h(Button, { variant: 'text', disabled: !!ed, ariaLabel: 'Исправить реплику ' + r.speaker + ', ' + r.time }, 'Исправить')));
+      })));
+  }
+
+  // An AI draft of the session recap: editable text, where to save it, and who can read the page.
+  function RecapDraft(props) {
+    return h('section', { className: 'kms-recap', 'aria-labelledby': 'kms-recap-t' },
+      h('h2', { id: 'kms-recap-t', className: 'kms-recap__title' }, props.title),
+      props.source ? h('p', { className: 'kms-recap__meta' }, renderParts(props.source)) : null,
+      h(Field, { kind: 'textarea', label: 'Текст рекапа', value: props.text, rows: props.rows || 4, hint: 'Черновик можно править до сохранения.' }),
+      h('div', { className: 'kms-recap__fields' },
+        h(Field, { kind: 'select', label: 'Сохранить под страницей', value: props.parent, options: props.parents }),
+        h(Field, { kind: 'select', label: 'Кто может читать', value: props.access, options: props.accessOptions, hint: props.accessHint || 'Доступ к аудиозаписи и транскрипту не меняется.' })),
+      h('div', { className: 'kms-actions' },
+        h(Button, { icon: 'check' }, 'Сохранить как страницу'),
+        h(Button, { variant: 'secondary' }, 'К транскрипту'),
+        h(Button, { variant: 'text', tone: 'danger', icon: 'trash' }, 'Удалить черновик')),
+      props.note ? h('p', { className: 'kms-recap__meta' }, renderParts(props.note)) : null);
+  }
+
   window.Kms = {
+    Field: Field, AudienceChoice: AudienceChoice, Stepper: Stepper, FieldMapping: FieldMapping, ImportReport: ImportReport, TaskProgress: TaskProgress, PdfViewer: PdfViewer, FragmentActions: FragmentActions, AudioPlayer: AudioPlayer, TranscriptTable: TranscriptTable, RecapDraft: RecapDraft,
     GoogleButton: GoogleButton, AuthCard: AuthCard, WorkspaceList: WorkspaceList, FileState: FileState, FileAccess: FileAccess,
     FileTable: FileTable, FilePeek: FilePeek, Dropzone: Dropzone, UploadQueue: UploadQueue, Dialog: Dialog, DeviceStatus: DeviceStatus,
     ModeChoice: ModeChoice, PairingCode: PairingCode, PagePicker: PagePicker, HelperWindow: HelperWindow, CodeField: CodeField, DeviceList: DeviceList, JobProgress: JobProgress,

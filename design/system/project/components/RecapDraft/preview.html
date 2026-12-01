@@ -1,0 +1,9 @@
+<!-- @dsCard group="Transcript" height=460 -->
+<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
+<div id="root" style="padding: 16px; background: var(--ground);"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('div', {style:{display:'flex', flexDirection:'column', gap:16}}, h('div',{style:{width:760}},h(K.RecapDraft,{title:'Сессия 14 · Северная переправа',source:'По исправленному транскрипту сессии 14',text:'Отряд передал смотрителю письмо из Вейрмута.',parent:'s',parents:[{value:'s',label:'Сессии › Сессия 14'},{value:'c',label:'Хроника кампании'}],access:'p',accessOptions:[{value:'p',label:'Игроки · могут читать'},{value:'g',label:'Только мастер'}]})))));
+})();
+</script>
