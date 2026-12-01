@@ -210,7 +210,7 @@
       "y": 7640
     },
     "DS-Page-Phone.dc.html": {
-      "h": 2600,
+      "h": 1700,
       "page": "kms-catalog",
       "title": "Страница · телефон · KMS Catalog",
       "w": 390,
@@ -234,10 +234,10 @@
   "designSystems": [
     {
       "artifact": "https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ",
-      "copiedAt": "2026-12-01T12:00:00Z",
+      "copiedAt": "2026-12-01T14:00:00Z",
       "namespace": "kms",
       "title": "KMS Catalog",
-      "version": "1796110811-7d47"
+      "version": "1796116351-2f32"
     }
   ],
   "launch": {

@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Claude",
-    "at": "2026-12-01T07:39:55Z",
+    "at": "2026-12-01T09:12:05Z",
     "via": "Claude Code",
-    "note": "Page and editor components for screen 3, restricted-block tokens (ADR 0027), role menu focus"
+    "note": "LinkedView: no trace for members without access, hiddenFor note for the author"
   },
   "layout": "files",
   "libraries": [

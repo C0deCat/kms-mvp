@@ -75,9 +75,9 @@ body{margin:0;background:var(--ground)}
       </div>
     </section>
     <section aria-labelledby="st-noview" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
-      <h2 id="st-noview" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Представление недоступно</h2>
+      <h2 id="st-noview" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Представление скрыто от части участников</h2>
       <div class="kms-page" style="margin: 0">
-      <x-import component-from-global-scope="Kms.LinkedView" title="Тайные союзники" href="{{nullHref}}" state="noaccess" no-access-text="Это представление вам недоступно. Остальная страница видна полностью."></x-import>
+      <x-import component-from-global-scope="Kms.LinkedView" title="Тайные союзники" subtitle="{{secretSub}}" hidden-for="Борис и Соня не видят это представление: у них нет доступа к базе «Фракции». Для них на странице его нет." columns="{{secretCols}}" rows="{{secretRows}}" count="{{two}}" footer="{{no}}"></x-import>
       </div>
     </section>
     <section aria-labelledby="st-offline" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
@@ -137,7 +137,51 @@ class Component extends DCLogic {
         "Локация: Вейрмут"
       ],
       "p62": 62,
-      "nullHref": null
+      "two": 2,
+      "secretSub": [
+        "Связанное представление",
+        {
+          "text": "База «Фракции»",
+          "href": "#"
+        },
+        "Тайные: да"
+      ],
+      "secretCols": [
+        {
+          "label": "Название",
+          "icon": "text"
+        },
+        {
+          "label": "Отношение",
+          "icon": "select"
+        }
+      ],
+      "secretRows": [
+        [
+          {
+            "kind": "title",
+            "text": "Пепельный круг",
+            "icon": "card"
+          },
+          {
+            "kind": "select",
+            "text": "Враждебен",
+            "tone": "danger"
+          }
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Братство Отлива",
+            "icon": "card"
+          },
+          {
+            "kind": "select",
+            "text": "Нейтрален",
+            "tone": "neutral"
+          }
+        ]
+      ]
     };
   }
 }

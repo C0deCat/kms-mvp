@@ -388,6 +388,7 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-linkedview__title a { color: var(--ink); text-decoration: none; }
 .kms-linkedview__title a:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
 .kms-linkedview__sub { font-size: 13px; color: var(--ink-muted); }
+.kms-linkedview__hidden { padding: var(--space-6) var(--space-10); border-radius: var(--radius-md); background: var(--tint-restricted); color: var(--restricted-ink); font-size: 13px; }
 .kms-linkedview .kms-tablewrap { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); overflow-x: auto; }
 .kms-lvcards { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-8); }
 .kms-lvcards > li { padding: var(--space-12) var(--space-14); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }

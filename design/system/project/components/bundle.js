@@ -704,9 +704,9 @@
   function LinkedView(props) {
     var id = React.useId ? React.useId() : 'kms-lv';
     var body;
-    if (props.state === 'noaccess') {
-      body = h('p', { className: 'kms-note', style: { padding: '12px 0' } }, h(Icon, { name: 'lock', color: 'var(--ink-muted)' }), props.noAccessText || 'Это представление вам недоступно.');
-    } else if (props.state === 'empty') {
+    // A member who cannot open the source gets no trace of the view (US-49, ADR 0027).
+    if (props.state === 'noaccess') return null;
+    if (props.state === 'empty') {
       body = h('p', { className: 'kms-note', style: { padding: '12px 0' } }, props.emptyText || 'Нет записей под этот фильтр.');
     } else if (props.layout === 'cards') {
       body = h('ul', { className: 'kms-lvcards' }, (props.cards || []).map(function (c, i) { return h('li', { key: i }, h(RecordCard, c)); }));
@@ -719,6 +719,7 @@
           h('h3', { id: id, className: 'kms-linkedview__title' }, h(Icon, { name: 'database', size: 16, strokeWidth: 1.6, color: 'var(--navy)' }),
             props.href === null ? props.title : h('a', { href: props.href || '#' }, props.title)),
           props.subtitle ? h('span', { className: 'kms-linkedview__sub' }, renderSubtitle(props.subtitle)) : null),
+        props.hiddenFor ? h('p', { className: 'kms-note kms-linkedview__hidden' }, h(Icon, { name: 'lock', color: 'var(--restricted-ink)' }), props.hiddenFor) : null,
         body));
   }
 
