@@ -13,6 +13,7 @@ Link canvas items in the records using the canvas URL plus a fragment. `#page-<i
 - [Note page and editor](iterations/2026-12-01-note-page.md)
 - [Sign-in and invitation](iterations/2026-12-01-sign-in.md)
 - [File library](iterations/2026-12-01-file-library.md)
+- [Notion import](iterations/2026-12-01-notion-import.md), [PDF viewer](iterations/2026-12-01-pdf-viewer.md) and [transcript and recap](iterations/2026-12-01-transcript-recap.md)
 - [Audio recording processing](iterations/2026-12-01-audio-processing.md)
 - [Campaign search design directions](iterations/2026-11-27-campaign-search-directions.md)
 - [Direction C refinement](iterations/2026-11-28-campaign-search-refinement.md)

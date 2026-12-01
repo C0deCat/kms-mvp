@@ -40,19 +40,21 @@ The current state of each screen on the [canvas](https://claude.ai/artifact/5P2R
 | No. | Screen | Style | States | Prototype | Acceptance |
 |---|---|---|---|---|---|
 | 1 | Workspace Home | Confirmed | Partial | None | Verification Needed |
-| 2 | Notion Import Wizard | Not started | Not started | None | Not started |
+| 2 | Notion Import Wizard | Confirmed | Complete | None | Accepted |
 | 3 | Note Page and Editor | Confirmed | Complete | None | Accepted |
 | 4 | Record Database and Entity Card | Not started | Not started | None | Not started |
 | 5 | File Library | Confirmed | Complete | None | Accepted |
-| 6 | PDF Viewer | Not started | Not started | None | Not started |
+| 6 | PDF Viewer | Confirmed | Complete | None | Accepted |
 | 7 | Workspace Search | Confirmed | Complete | None | Accepted |
 | 8 | Session Plan | Not started | Not started | None | Not started |
 | 9 | GM Screen and Group Canvas | Not started | Not started | None | Not started |
 | 10 | Audio Recording Processing | Confirmed | Complete | None | Accepted |
-| 11 | Audio Recording, Transcript, and Recap | Not started | Not started | None | Not started |
+| 11 | Audio Recording, Transcript, and Recap | Confirmed | Complete | None | Accepted |
 | 12 | Settings | Not started | Not started | None | Not started |
 | 13 | Sign-in and Invitation | Confirmed | Complete | None | Accepted |
 
 Screen 1's style was confirmed after round 2 ([ADR 0015](../decisions/0015-confirm-style-a.md)), and the home with its edit mode, account menu, reset dialog, and widget states is rebuilt from the KMS Catalog components on the page [1 · Workspace Home](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-01). The markup versions stay on the [round 2 page](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-round-2). Creating and switching workspaces and the empty home are still missing. Screen 3 is built from the same components, with the GM, editor, and reader views, access, the Replaces role, a personal note, phone reading, and its states, recorded in the [note page iteration](iterations/2026-12-01-note-page.md). It passed dialogue acceptance on its artboards. The workspace owner can view all content ([ADR 0028](../decisions/0028-workspace-owner-sees-all.md)). Screen 7 is built from the components on the same page, with its results, search by meaning, search without AI access, and its states, recorded in the [workspace search iteration](iterations/2026-12-01-workspace-search.md). It passed dialogue acceptance on its artboards under [ADR 0025](../decisions/0025-acceptance-on-artboards.md), with the behavior the artboards cannot show specified for the release. Screens 13, 5, and 10 are built from the components on their own pages, recorded in the [sign-in](iterations/2026-12-01-sign-in.md), [file library](iterations/2026-12-01-file-library.md), and [audio processing](iterations/2026-12-01-audio-processing.md) iterations. They passed an independent review and dialogue acceptance on their artboards. Files have their own access ([ADR 0031](../decisions/0031-file-access-hierarchy.md)), the local helper pairs once and works on this computer ([ADR 0030](../decisions/0030-local-helper-pairing.md), [ADR 0032](../decisions/0032-recognition-routes-and-retries.md)), and the Settings parts they depend on are tracked as F-16. No prototypes are built at this stage.
+
+Screens 2, 6 and 11 passed independent review and local dialogue acceptance. See [Notion import](iterations/2026-12-01-notion-import.md), [PDF viewer](iterations/2026-12-01-pdf-viewer.md) and [transcript and recap](iterations/2026-12-01-transcript-recap.md). Publication is pending.
 
 Source: V. A. Smolkin, *Product Design* (2026), pp. 6–12.

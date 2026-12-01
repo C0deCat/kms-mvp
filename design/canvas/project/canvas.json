@@ -369,6 +369,177 @@
       "w": 1440,
       "x": 7600,
       "y": 0
+    },
+    "DS-Import-Archive.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-02",
+      "title": "Импорт из Notion",
+      "w": 1440,
+      "x": 0,
+      "y": 0.0
+    },
+    "DS-Import-Reading.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-02",
+      "title": "Чтение архива",
+      "w": 1440,
+      "x": 1520,
+      "y": 0.0
+    },
+    "DS-Import-Error.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-02",
+      "title": "Не удалось прочитать архив",
+      "w": 1440,
+      "x": 3040,
+      "y": 0.0
+    },
+    "DS-Import-Mapping.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-02",
+      "title": "Сопоставление полей",
+      "w": 1440,
+      "x": 0,
+      "y": 1080.0
+    },
+    "DS-Import-Progress.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-02",
+      "title": "Импорт кампании",
+      "w": 1440,
+      "x": 1520,
+      "y": 1080.0
+    },
+    "DS-Import-Report.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-02",
+      "title": "Импорт завершён",
+      "w": 1440,
+      "x": 3040,
+      "y": 1080.0
+    },
+    "DS-PDF-Passage.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf",
+      "w": 1440,
+      "x": 0,
+      "y": 0.0
+    },
+    "DS-PDF-Region.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-06",
+      "title": "Путевой журнал.pdf",
+      "w": 1440,
+      "x": 1520,
+      "y": 0.0
+    },
+    "DS-PDF-Comment.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-06",
+      "title": "Комментарий к фрагменту",
+      "w": 1440,
+      "x": 3040,
+      "y": 0.0
+    },
+    "DS-PDF-Copied.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-06",
+      "title": "Ссылка на фрагмент скопирована",
+      "w": 1440,
+      "x": 0,
+      "y": 1080.0
+    },
+    "DS-PDF-Denied.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-06",
+      "title": "Нет доступа к файлу",
+      "w": 1440,
+      "x": 1520,
+      "y": 1080.0
+    },
+    "DS-Transcript-Server.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-11",
+      "title": "Сессия 14 · аудиозапись",
+      "w": 1440,
+      "x": 0,
+      "y": 0.0
+    },
+    "DS-Transcript-Local.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-11",
+      "title": "Сессия 14 · транскрипт",
+      "w": 1440,
+      "x": 1520,
+      "y": 0.0
+    },
+    "DS-Transcript-Edit.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-11",
+      "title": "Исправление реплики",
+      "w": 1440,
+      "x": 3040,
+      "y": 0.0
+    },
+    "DS-Transcript-Generating.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-11",
+      "title": "Краткое содержание",
+      "w": 1440,
+      "x": 0,
+      "y": 1080.0
+    },
+    "DS-Transcript-NoAI.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-11",
+      "title": "Краткое содержание недоступно",
+      "w": 1440,
+      "x": 1520,
+      "y": 1080.0
+    },
+    "DS-Transcript-Retry.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-11",
+      "title": "Не удалось подготовить черновик",
+      "w": 1440,
+      "x": 3040,
+      "y": 1080.0
+    },
+    "DS-Transcript-Draft.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-11",
+      "title": "Черновик рекапа",
+      "w": 1440,
+      "x": 0,
+      "y": 2160.0
+    },
+    "DS-Transcript-Saved.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-11",
+      "title": "Рекап · Северная переправа",
+      "w": 1440,
+      "x": 1520,
+      "y": 2160.0
     }
   },
   "createdOnFiles": {
@@ -503,7 +674,26 @@
     "DS-Audio-Settings.dc.html",
     "DS-Audio-Status.dc.html",
     "DS-Audio-States.dc.html",
-    "DS-Files-Access.dc.html"
+    "DS-Files-Access.dc.html",
+    "DS-Import-Archive.dc.html",
+    "DS-Import-Reading.dc.html",
+    "DS-Import-Error.dc.html",
+    "DS-Import-Mapping.dc.html",
+    "DS-Import-Progress.dc.html",
+    "DS-Import-Report.dc.html",
+    "DS-PDF-Passage.dc.html",
+    "DS-PDF-Region.dc.html",
+    "DS-PDF-Comment.dc.html",
+    "DS-PDF-Copied.dc.html",
+    "DS-PDF-Denied.dc.html",
+    "DS-Transcript-Server.dc.html",
+    "DS-Transcript-Local.dc.html",
+    "DS-Transcript-Edit.dc.html",
+    "DS-Transcript-Generating.dc.html",
+    "DS-Transcript-NoAI.dc.html",
+    "DS-Transcript-Retry.dc.html",
+    "DS-Transcript-Draft.dc.html",
+    "DS-Transcript-Saved.dc.html"
   ],
   "pages": [
     {
@@ -537,6 +727,18 @@
     {
       "id": "screen-13",
       "name": "13 · Sign-in and Invitation"
+    },
+    {
+      "id": "screen-02",
+      "name": "2 · Notion Import Wizard"
+    },
+    {
+      "id": "screen-06",
+      "name": "6 · PDF Viewer"
+    },
+    {
+      "id": "screen-11",
+      "name": "11 · Audio Recording, Transcript, and Recap"
     }
   ],
   "title": "KMS MVP"

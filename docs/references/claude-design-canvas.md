@@ -15,7 +15,7 @@ The source lives in `design/canvas/project/`, as decided in [ADR 0012](../decisi
 
 - Each screen has its own page with the id `screen-NN` and the name «N · <Screen name>», as decided in [ADR 0029](../decisions/0029-canvas-page-per-screen.md). Put a new screen's artboards on a new page of that kind, and a later iteration's artboards on the screen's existing page. When working on a screen, read only the `boards` entries and files of its page. The style rounds keep `round-1` and `round-2`.
 - Read `canvas.json` before changing the layout, and keep existing boards and notes.
-- Publish with `design/canvas` as the root so the served paths stay `project/...`. Write one artboard file and publish it before writing the next.
+- Publish with `design/canvas` as the root so the served paths stay `project/...`. Write one artboard file and publish it before writing the next, except for the local-first batch in [ADR 0035](../decisions/0035-publish-reviewed-screen-batch.md).
 - Do not verify the render on claude.ai unless the user asks. The user reviews the visuals there. Check renders locally with the [design workbench](../development/design-workbench.md): `npm run design:check` and `npm run test:design` must pass before publishing.
 - Publish the files that `npm run design:export -- canvas` lists, then record the version with `--mark`.
 - If the published canvas has a newer version, read the `project/` files into a scratch folder, compare them with `npm run design:import -- <dir> canvas`, apply them, then merge and publish.

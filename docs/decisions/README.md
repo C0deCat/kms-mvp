@@ -40,6 +40,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0032](0032-recognition-routes-and-retries.md) | Recognize locally only on this computer and retry only on request | Accepted |
 | [0033](0033-revoked-member-notes.md) | Keep a revoked member's personal notes in the workspace | Accepted |
 | [0034](0034-local-design-workbench.md) | Render and check designs locally with our own runtime | Accepted |
+| [0035](0035-publish-reviewed-screen-batch.md) | Publish screens 2, 6 and 11 together after local acceptance | Accepted |
 
 ## Writing an ADR
 
