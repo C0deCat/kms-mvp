@@ -810,7 +810,7 @@
     } else if (props.layout === 'cards') {
       body = h('ul', { className: 'kms-lvcards' }, (props.cards || []).map(function (c, i) { return h('li', { key: i }, h(RecordCard, c)); }));
     } else {
-      body = h(DataTable, { columns: props.columns, rows: props.rows, count: props.count, footer: props.footer, newLabel: props.newLabel, flush: false });
+      body = h(DataTable, { columns: props.columns, rows: props.rows, count: props.count, footer: props.footer, newLabel: props.newLabel, minWidth: props.minWidth, flush: false });
     }
     return h(Block, { kind: 'custom', editable: props.editable, active: props.active },
       h('section', { className: 'kms-linkedview', 'aria-labelledby': id },
@@ -863,7 +863,10 @@
     var q = (props.query || '').toLowerCase();
     var focused = props.focused || 0;
     var n = -1;
-    var groups = INSERT_GROUPS.map(function (g) {
+    var menuGroups = props.recordCards
+      ? INSERT_GROUPS.concat([{ label: 'Записи', items: [{ icon: 'card', title: 'Карточка записи', hint: 'Выбрать существующую запись из базы' }] }])
+      : INSERT_GROUPS;
+    var groups = menuGroups.map(function (g) {
       return { label: g.label, items: g.items.filter(function (it) { return !q || it.title.toLowerCase().indexOf(q) >= 0; }) };
     }).filter(function (g) { return g.items.length; });
     return h('div', { className: 'kms-menu kms-insert', style: { width: 320 } },
@@ -1126,7 +1129,7 @@
       h('label', { htmlFor: id, className: 'kms-picker__label' }, props.label || 'Привязать к странице'),
       h('input', { id: id, className: 'kms-access__input', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': id + '-l', 'aria-activedescendant': items.length ? id + '-o' + focused : undefined,
         defaultValue: props.query, placeholder: props.placeholder || 'Название страницы' }),
-      items.length ? h('ul', { id: id + '-l', role: 'listbox', 'aria-label': 'Страницы', className: 'kms-picker__list' }, items.map(function (it, i) {
+      items.length ? h('ul', { id: id + '-l', role: 'listbox', 'aria-label': props.resultsLabel || 'Страницы', className: 'kms-picker__list' }, items.map(function (it, i) {
         return h('li', { key: i, id: id + '-o' + i, role: 'option', 'aria-selected': String(i === focused), 'aria-disabled': it.disabled ? 'true' : undefined,
           className: cx('kms-menuitem', it.disabled && 'kms-picker__off'), 'data-focused': i === focused ? 'true' : undefined },
           h(Icon, { name: it.icon || 'page', size: 18, color: it.disabled ? 'var(--ink-muted)' : 'var(--navy)', strokeWidth: 1.5 }),

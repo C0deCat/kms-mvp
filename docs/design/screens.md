@@ -46,7 +46,7 @@ The current state of each screen on the [canvas](https://claude.ai/artifact/5P2R
 | 5 | File Library | Confirmed | Complete | None | Accepted |
 | 6 | PDF Viewer | Confirmed | Complete | None | Accepted |
 | 7 | Workspace Search | Confirmed | Complete | None | Accepted |
-| 8 | Session Plan | Not started | Not started | None | Not started |
+| 8 | Session Plan | Confirmed | Complete | None | Accepted |
 | 9 | GM Screen and Group Canvas | Not started | Not started | None | Not started |
 | 10 | Audio Recording Processing | Confirmed | Complete | None | Accepted |
 | 11 | Audio Recording, Transcript, and Recap | Confirmed | Complete | None | Accepted |
@@ -64,3 +64,5 @@ Source: V. A. Smolkin, *Product Design* (2026), pp. 6–12.
 Screen 12 is Accepted on the [Settings artboards](iterations/2026-12-01-settings.md), including both entry points, the owner and member views, and the parts that close F-16.
 
 Screen 4 is Accepted on the [database and entity artboards](iterations/2026-12-01-record-database.md), covering saved tables, linked records, templates, random draws, and player access.
+
+Screen 8 is Accepted on the [Session Plan artboards](iterations/2026-12-01-session-plan.md). Screen 9 owns the destination and return path of the GM-screen action, tracked as F-20.

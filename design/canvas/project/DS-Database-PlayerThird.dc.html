@@ -27,10 +27,10 @@ body{margin:0;background:var(--ground)}
       <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
     </x-import>
     <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
-      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="НПС" count="31" current="{{yes}}"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="22"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="НПС" count="31" href="#artboard-DS-Database-Player" current="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="22" href="#artboard-DS-Database-PlayerLocation"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции" href="#artboard-DS-Database-PlayerFaction"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14" href="#artboard-DS-Session-Player"></x-import>
       <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Случайные встречи"></x-import>
     </x-import>
     <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сессия 14 · карточка добавлена</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+      <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="НПС" count="48" href="#artboard-DS-Database-Table"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31" href="#artboard-DS-Database-Location"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции" href="#artboard-DS-Database-Faction"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14" href="#artboard-DS-Session-Database" current="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Случайные встречи" href="#artboard-DS-Database-Random"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="9"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="4" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Карты" count="2" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="3" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)">
+  <div style="max-width: 1040px; display: flex; flex-direction: column; gap: 24px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="Сессия 14" breadcrumbs="{{crumbs}}" menu="{{no}}" access="{{yes}}" save="saved">
+    <x-import component-from-global-scope="Kms.Button" icon="board" size="sm" variant="secondary">Открыть экран мастера</x-import>
+</x-import>
+<div style="max-width: 720px; display: flex; flex-direction: column; gap: 12px">
+    <x-import component-from-global-scope="Kms.PropertyList" items="{{properties}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" content="{{recLink}}" editable="{{yes}}"></x-import>
+</div><div style="max-width: 720px; display: flex; flex-direction: column; gap: 12px">
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="Сцены"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="ul" items="{{scenes}}" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="НПС"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="custom">
+    <x-import component-from-global-scope="Kms.RecordCard" call-number="NPC 017" title="Илмар Ворс" href="#artboard-DS-Database-Record" properties="{{leadCard}}"></x-import>
+</x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="custom">
+    <x-import component-from-global-scope="Kms.RecordCard" call-number="NPC 021" title="Лена Край" href="#artboard-DS-Database-SecondRecord" properties="{{addedCard}}"></x-import>
+</x-import>
+
+    <x-import component-from-global-scope="Kms.LinkedView" title="НПС сессии 14" href="#artboard-DS-Database-Table" subtitle="{{linkedSubtitle}}" columns="{{linkedCols}}" rows="{{linkedRows}}" min-width="{{tableWidth}}" editable="{{yes}}" footer="{{no}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="События"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="ul" items="{{events}}" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" content="Ночной дозорный знает про тайный ход под мостом." restricted="{{audience}}" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="Сюжетные зацепки"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="ul" items="{{hooks}}" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" content="Если отряд покажет печать, Илмар попросит отнести ответ гильдии." restricted="{{audience}}" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Backlinks" items="{{links}}"></x-import>
+</div>
+  </div>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "crumbs": [
+        {
+          "text": "Сессии",
+          "href": "#artboard-DS-Session-Database"
+        },
+        {
+          "text": "Сессия 14"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Дата",
+          "icon": "calendar",
+          "value": {
+            "kind": "date",
+            "text": "30 ноября 2026",
+            "dateTime": "2026-11-30"
+          }
+        },
+        {
+          "label": "Место",
+          "icon": "relation",
+          "value": {
+            "kind": "relation",
+            "text": "Северная переправа",
+            "href": "#artboard-DS-Database-Location"
+          }
+        },
+        {
+          "label": "Статус",
+          "icon": "select",
+          "value": {
+            "kind": "select",
+            "text": "Запланирована",
+            "tone": "info"
+          }
+        },
+        {
+          "label": "Участники",
+          "icon": "users",
+          "value": [
+            {
+              "kind": "person",
+              "text": "Вика"
+            },
+            {
+              "kind": "person",
+              "text": "Борис"
+            },
+            {
+              "kind": "person",
+              "text": "Олег"
+            }
+          ]
+        }
+      ],
+      "recLink": [
+        "Аудиозапись: ",
+        {
+          "page": "Сессия 14 · аудиозапись",
+          "icon": "audio",
+          "missing": true,
+          "href": "#artboard-DS-Session-Recording"
+        }
+      ],
+      "scenes": [
+        "Встреча у сторожки",
+        "Переход через мост на рассвете"
+      ],
+      "events": [
+        "Разбить лагерь у моста после разговора со смотрителем."
+      ],
+      "hooks": [
+        "Узнать, кто отправил письмо из Вейрмута."
+      ],
+      "audience": {
+        "names": [
+          "Вика"
+        ]
+      },
+      "linkedCols": [
+        {
+          "label": "Имя",
+          "icon": "text"
+        },
+        {
+          "label": "Локация",
+          "icon": "relation"
+        },
+        {
+          "label": "Отношение",
+          "icon": "select"
+        }
+      ],
+      "linkedRows": [
+        [
+          {
+            "kind": "title",
+            "text": "Илмар Ворс",
+            "href": "#artboard-DS-Database-Peek",
+            "icon": "card"
+          },
+          {
+            "kind": "relation",
+            "text": "Северная переправа",
+            "href": "#artboard-DS-Database-Location"
+          },
+          {
+            "kind": "select",
+            "text": "Союзник",
+            "tone": "success"
+          }
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Лена Край",
+            "href": "#artboard-DS-Database-SecondRecord",
+            "icon": "card"
+          },
+          "Нижний город",
+          {
+            "kind": "select",
+            "text": "Нейтральное",
+            "tone": "neutral"
+          }
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Саль Тихий",
+            "href": "#artboard-DS-Database-ThirdRecord",
+            "icon": "card"
+          },
+          "Вейрмут",
+          {
+            "kind": "select",
+            "text": "Нейтральное",
+            "tone": "neutral"
+          }
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Ночной дозорный",
+            "href": "#artboard-DS-Database-FourthRecord",
+            "icon": "card"
+          },
+          {
+            "kind": "relation",
+            "text": "Северная переправа",
+            "href": "#artboard-DS-Database-Location"
+          },
+          {
+            "kind": "select",
+            "text": "Враждебное",
+            "tone": "danger"
+          }
+        ]
+      ],
+      "tableWidth": 670,
+      "linkedSubtitle": [
+        {
+          "text": "База «НПС»",
+          "href": "#artboard-DS-Database-Table"
+        },
+        "Сессия: Сессия 14"
+      ],
+      "leadCard": [
+        {
+          "label": "Локация",
+          "value": {
+            "kind": "relation",
+            "text": "Северная переправа",
+            "href": "#artboard-DS-Database-Location"
+          }
+        },
+        {
+          "label": "Отношение",
+          "value": {
+            "kind": "select",
+            "text": "Союзник",
+            "tone": "success"
+          }
+        }
+      ],
+      "addedCard": [
+        {
+          "label": "Локация",
+          "value": "Нижний город"
+        },
+        {
+          "label": "Отношение",
+          "value": {
+            "kind": "select",
+            "text": "Нейтральное",
+            "tone": "neutral"
+          }
+        }
+      ],
+      "links": []
+    };
+  }
+}
+</script>
+</body>
+</html>

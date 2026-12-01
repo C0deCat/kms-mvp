@@ -31,9 +31,10 @@ export const ROW = 'style="display: flex; flex-wrap: wrap; align-items: center; 
 export const H2 = 'style="margin: 0; font: 600 19px/1.3 var(--font-serif)"';
 export const NOTE = 'style="margin: 0; font-size: 14px; color: var(--ink-muted)"';
 
-function nav(icon, label, { count, indent, current } = {}) {
+function nav(icon, label, { count, indent, current, href } = {}) {
   let a = `icon="${icon}" label="${label}"`;
   if (count !== undefined) a += ` count="${count}"`;
+  if (href) a += ' href="' + htmlAttribute(href) + '"';
   if (indent) a += ' indent="{{yes}}"';
   if (current) a += ' current="{{yes}}"';
   return `      <x-import component-from-global-scope="Kms.NavItem" ${a}></x-import>\n`;
@@ -47,10 +48,10 @@ const DATABASES = [
   { id: 'random', label: 'Случайные встречи' },
 ];
 
-export function databaseNav(current, player = false) {
+export function databaseNav(current, player = false, links = {}) {
   let group = '    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">\n';
   for (const { id, label, ownerCount, playerCount } of DATABASES) {
-    group += nav('database', label, { count: player ? playerCount : ownerCount, current: current === id });
+    group += nav('database', label, { count: player ? playerCount : ownerCount, current: current === id, href: links[id] });
   }
   return group + '    </x-import>\n';
 }
@@ -67,14 +68,14 @@ export function normalizeLegacyDatabaseNav(html) {
 
 // The one sidebar fixture of the campaign workspace. `state`:
 // full (campaign with files), imported (right after the Notion import), empty (new workspace).
-export function sidebar(current, state = 'full', account = 'Вика', accountMenu = false) {
+export function sidebar(current, state = 'full', account = 'Вика', accountMenu = false, navLinks) {
   let s = '  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">\n';
   s += nav('home', 'Главная', { current: current === 'home' });
   if (state === 'full' || state === 'imported') {
     s += '    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">\n';
     for (const p of ['Мир Вейрмута', 'Хроника кампании', 'Правила']) s += nav('page', p);
     s += '    </x-import>\n';
-    s += databaseNav(current, account === 'Борис');
+    s += databaseNav(current, account === 'Борис', navLinks);
     s += '    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">\n';
     s += nav('files', 'Все файлы', { count: state === 'imported' ? 6 : 9, current: current === 'files' });
     s += nav('folder', 'Правила', { count: 4, indent: true, current: current === 'rules' });
@@ -110,10 +111,10 @@ const strip = (s) => s.replace(/^\n+|\n+$/g, '');
 
 // Returns { file, html } for one full-page artboard. `height` is the board's preview height:
 // keep it equal to the rendered page so nothing is cut off.
-export function board(name, title, height, body, vals, { current, state = 'full', width = 880, account = 'Вика', accountMenu = false, showSidebar = true } = {}) {
+export function board(name, title, height, body, vals, { current, state = 'full', width = 880, account = 'Вика', accountMenu = false, showSidebar = true, navLinks } = {}) {
   const all = Object.assign({ yes: true, no: false }, vals);
   let html = HEAD.replace('%TITLE%', title);
-  if (showSidebar) html += sidebar(current, state, account, accountMenu);
+  if (showSidebar) html += sidebar(current, state, account, accountMenu, navLinks);
   const padding = showSidebar ? '; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)' : '';
   html += '  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box' + padding + '">\n';
   html += `  <div style="max-width: ${width}px; display: flex; flex-direction: column; gap: 24px">\n`;

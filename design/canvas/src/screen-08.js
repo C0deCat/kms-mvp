@@ -1,0 +1,181 @@
+// Screen 8 · Session Plan. Run npm run design:build -- --page screen-08.
+import { board, mount as k, ROW } from '../../../tools/design/lib/artboard.js';
+import { npcRows, playerNpcRows, npc, location } from './screen-04.js';
+
+export const page = 'screen-08';
+
+const to = (stem) => '#artboard-DS-Session-' + stem;
+const db = (stem) => '#artboard-DS-Database-' + stem;
+const recording = '#artboard-DS-Transcript-Server';
+const session = 'Сессия 14';
+const nextSession = 'Сессия 15';
+const ownerNav = { npc: db('Table'), locations: db('Location'), factions: db('Faction'), sessions: to('Database'), random: db('Random') };
+const playerNav = { npc: db('Player'), locations: db('PlayerLocation'), factions: db('PlayerFaction'), sessions: to('Player') };
+const shell = { width: 1040, current: 'sessions', navLinks: ownerNav };
+const playerShell = { ...shell, account: 'Борис', navLinks: playerNav };
+
+const button = (text, props) => k('Button', props, text);
+const block = (kind, content, props) => k('Block', { kind, ...(kind === 'ul' ? { items: content } : { content }), ...props });
+const actions = (...controls) => '<div ' + ROW + '>' + controls.join('') + '</div>';
+const inColumn = (content) => '<div style="max-width: 720px; display: flex; flex-direction: column; gap: 12px">' + content + '</div>';
+const artboard = (stem, title, height, body, vals, opts = shell) => board('DS-Session-' + stem, title, height, body, vals, opts);
+const heading = (title, props, children) => k('PageHeader', { title, breadcrumbs: '{{crumbs}}', menu: false, ...props }, children);
+const recordTitle = (text, href) => ({ kind: 'title', text, href, icon: 'calendar' });
+const sessionDate = { kind: 'date', text: '30 ноября 2026', dateTime: '2026-11-30' };
+const relation = (text, href) => ({ kind: 'relation', text, href });
+const status = (text, tone = 'neutral') => ({ kind: 'select', text, tone });
+const person = (text) => ({ kind: 'person', text });
+
+const planProperties = (player = false) => [
+  { label: 'Дата', icon: 'calendar', value: sessionDate },
+  { label: 'Место', icon: 'relation', value: relation(location, db(player ? 'PlayerLocation' : 'Location')) },
+  { label: 'Статус', icon: 'select', value: status('Запланирована', 'info') },
+  { label: 'Участники', icon: 'users', value: [person('Вика'), person('Борис'), person('Олег')] },
+];
+const templateProperties = [
+  { label: 'Дата', icon: 'calendar', value: null },
+  { label: 'Место', icon: 'relation', value: null },
+  { label: 'Статус', icon: 'select', value: status('Запланирована', 'info') },
+  { label: 'Участники', icon: 'users', value: [] },
+];
+const properties = k('PropertyList', { items: '{{properties}}' });
+const crumbs = (name, player = false) => [{ text: 'Сессии', href: to(player ? 'Player' : 'Database') }, { text: name }];
+const activeSession = [{ text: 'Базы' }, { text: 'Сессии' }];
+const makeRecLink = (name, linked = false) => ['Аудиозапись: ', {
+  page: name + ' · аудиозапись',
+  icon: 'audio',
+  ...(linked ? { href: recording } : { missing: true, href: to(name === nextSession ? 'RecordingNext' : 'Recording') }),
+}];
+const visibleScenes = ['Встреча у сторожки', 'Переход через мост на рассвете'];
+const visibleEvents = ['Разбить лагерь у моста после разговора со смотрителем.'];
+const visibleHooks = ['Узнать, кто отправил письмо из Вейрмута.'];
+const audience = { names: ['Вика'] };
+const privately = 'Если отряд покажет печать, Илмар попросит отнести ответ гильдии.';
+const secretScene = 'Ночной дозорный знает про тайный ход под мостом.';
+const dbColumns = [{ label: 'Имя', icon: 'text' }, { label: 'Локация', icon: 'relation' }, { label: 'Отношение', icon: 'select' }];
+const linkedRows = (player) => (player ? playerNpcRows : npcRows).map((row) => [row[0], row[1], row[5]]);
+const sourceTitle = 'НПС сессии 14';
+const linkCardProps = (row) => [
+  { label: 'Локация', value: row[1] },
+  { label: 'Отношение', value: row[5] },
+];
+const card = (titleText, href, label, data) => k('Block', { kind: 'custom' },
+  k('RecordCard', { callNumber: label, title: titleText, href, properties: data }));
+const lead = (player = false, actions = '', name = session) =>
+  heading(name, { access: !player, save: player ? undefined : 'saved' }, actions) + inColumn(properties + (player ? '' : block('p', '{{recLink}}', { editable: true })));
+const gmButton = button('Открыть экран мастера', { icon: 'board', size: 'sm', variant: 'secondary' });
+const linkedView = (player) => k('LinkedView', {
+  title: sourceTitle, href: db(player ? 'Player' : 'Table'), subtitle: '{{linkedSubtitle}}',
+  columns: '{{linkedCols}}', rows: '{{linkedRows}}', minWidth: '{{tableWidth}}', editable: !player, footer: false,
+});
+
+const pickerItems = [{ title: 'Лена Край', path: 'НПС · Нижний город', icon: 'card' }];
+const insertion = k('InsertMenu', { query: 'карточ', recordCards: true });
+const picker = (empty = false) => k('PagePicker', {
+  label: 'Вставить карточку записи', resultsLabel: 'Доступные записи', placeholder: 'Название записи', query: empty ? 'Ленна' : 'Лена',
+  items: empty ? '{{noRecords}}' : '{{pickerItems}}', emptyText: 'Нет доступных записей с таким названием.',
+  note: empty ? 'Исправьте запрос или очистите поле.' : '↑ ↓ выбрать · Enter вставить · Esc закрыть',
+});
+const linkedPicker = k('InsertMenu', { query: 'связанное', recordCards: true });
+const filter = k('FilterBuilder', { group: '{{group}}', applyHref: to('Plan'), cancelHref: to('Plan') });
+const activeBlock = (contents) => inColumn(block('p', null, { placeholder: 'Введите текст или «/» для выбора блока', editable: true, active: true }) + contents);
+
+function plan(stem, label, options = {}) {
+  const { player = false, inserted = false, panel, linked = false, configureView = false, height = player ? 1320 : 1580 } = options;
+  const rows = player ? playerNpcRows : npcRows;
+  const narrative = block('h2', 'Сцены') + block('ul', '{{scenes}}', { editable: !player }) +
+    block('h2', 'НПС') + card(npc, db(player ? 'PlayerRecord' : 'Record'), 'NPC 017', '{{leadCard}}') +
+    (inserted ? card('Лена Край', db('SecondRecord'), 'NPC 021', '{{addedCard}}') : '') +
+    (panel ? activeBlock(panel) : '') + (configureView ? '' : linkedView(player)) +
+    block('h2', 'События') + block('ul', '{{events}}', { editable: !player }) +
+    (player ? '' : block('p', secretScene, { restricted: '{{audience}}', editable: true })) +
+    block('h2', 'Сюжетные зацепки') + block('ul', '{{hooks}}', { editable: !player }) +
+    (player ? '' : block('p', privately, { restricted: '{{audience}}', editable: true })) +
+    k('Backlinks', { items: '{{links}}' });
+  return artboard(stem, label, height,
+    lead(player, player ? '' : gmButton) + inColumn(narrative), {
+      crumbs: crumbs(session, player), properties: planProperties(player), ...(!player && { recLink: makeRecLink(session, linked) }),
+      scenes: visibleScenes, events: visibleEvents, hooks: visibleHooks,
+      ...(!player && { audience }), linkedCols: dbColumns, linkedRows: linkedRows(player), tableWidth: 670,
+      linkedSubtitle: [{ text: 'База «НПС»', href: db(player ? 'Player' : 'Table') }, 'Сессия: Сессия 14'],
+      leadCard: linkCardProps(rows[0]), addedCard: linkCardProps(rows[1]),
+      ...(panel && { pickerItems, noRecords: [] }),
+      ...(configureView && { group, databases: ['НПС', 'Локации', 'Фракции'] }),
+      links: [],
+    }, player ? playerShell : shell);
+}
+
+const sessionCols = [{ label: 'Название', icon: 'text' }, { label: 'Дата', icon: 'calendar' }, { label: 'Статус', icon: 'select' }];
+const sessionRows = [
+  [recordTitle(session, to('Peek')), sessionDate, status('Запланирована', 'info')],
+];
+const sessionTemplates = [{ name: 'Сессия · план', createHref: to('Empty') }];
+const sessionTableVals = {
+  crumbs: activeSession, columns: sessionCols, rows: sessionRows, tableWidth: 550, properties: planProperties(),
+};
+const sessionTable = () => k('DataTable', { columns: '{{columns}}', rows: '{{rows}}', database: '{{database}}', minWidth: '{{tableWidth}}', flush: false });
+function list(stem, name, { peek = false, menu = false } = {}) {
+  const title = heading('Сессии');
+  const overlay = menu
+    ? '<div style="position: absolute; z-index: 3; top: 48px; right: 0">' +
+      k('TemplateMenu', { items: '{{templates}}' }) + '</div>' : '';
+  const table = '<div style="position: relative; flex: 1 1 560px; min-width: 0">' + sessionTable() + overlay + '</div>';
+  const preview = !peek ? '' : '<div style="flex: 0 1 338px">' +
+    k('RecordPeek', { title: session, icon: 'calendar', expandHref: to('Plan'), closeHref: to('Database') },
+      properties + block('h3', 'Сцены') + block('ul', '{{scenes}}') + block('p', '{{recLink}}')) + '</div>';
+  return artboard(stem, name, menu || peek ? 900 : 890, title +
+    '<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">' + table + preview + '</div>', {
+      ...sessionTableVals, scenes: visibleScenes, recLink: makeRecLink(session), templates: sessionTemplates,
+      database: {
+        label: 'Сессии', tabs: [{ label: 'Предстоящие', href: to('Database'), active: true }],
+        newLabel: 'Новая', newHref: to('Empty'), menuHref: to('Templates'), menuOpen: menu,
+        selectable: true, openRow: peek ? 0 : undefined, calculations: [{ label: 'Количество', value: sessionRows.length }],
+      },
+    });
+}
+
+const defaultSections = ['Сцены', 'НПС', 'События', 'Сюжетные зацепки'];
+const emptyBody = defaultSections.map((title) =>
+  block('h2', title) + block('p', null, { editable: true, placeholder: 'Введите текст или «/» для выбора блока' })).join('');
+const modes = [
+  { value: 'local', icon: 'monitor', title: 'На этом компьютере', description: 'Аудио останется на вашем компьютере. В KMS попадёт только транскрипт.',
+    status: { status: 'online', text: 'Помощник ПК Вики на связи' } },
+  { value: 'server', icon: 'server', title: 'На сервере KMS', description: 'Аудио загрузится в файлы. Распознавание оплачивается вашим ключом API.' },
+];
+const createRecording = (name, returnTo, route) => k('Dialog', {
+  title: 'Создать аудиозапись', description: 'Название файла в KMS: «' + name + ' · аудиозапись».', modal: false, width: '{{dialogWidth}}',
+}, k('Field', { label: 'Аудиофайл', kind: 'file', accept: 'audio/*' }) + k('ModeChoice', { legend: 'Где распознать', options: '{{modes}}', value: route }) +
+  actions(button('Создать и распознать', { unavailable: true, hint: 'Сначала выберите аудиофайл.' }),
+    button('Отмена', { variant: 'secondary', href: to(returnTo) })));
+
+const group = { operator: 'И', conditions: [{ property: 'Сессия', properties: ['Сессия'], operator: 'содержит', operators: ['содержит'], value: session }] };
+export function boards() {
+  return [
+    list('Database', 'Сессии · таблица'),
+    list('Templates', 'Сессии · шаблон плана', { menu: true }),
+    list('Peek', 'Сессия 14 · боковой просмотр', { peek: true }),
+    plan('Plan', 'Сессия 14 · план мастера'),
+    plan('Insert', 'Сессия 14 · меню вставки карточки', { panel: insertion, height: 1810 }),
+    plan('Picker', 'Сессия 14 · выбор карточки', { panel: picker(), height: 1840 }),
+    plan('PickerEmpty', 'Сессия 14 · поиск карточек без результатов', { panel: picker(true), height: 1820 }),
+    plan('CardAdded', 'Сессия 14 · карточка добавлена', { inserted: true, height: 1700 }),
+    plan('ViewInsert', 'Сессия 14 · вставка связанного представления', { panel: linkedPicker, configureView: true, height: 1600 }),
+    plan('ViewSettings', 'Сессия 14 · фильтр связанного представления', {
+      configureView: true, height: 1900,
+      panel: k('Field', { label: 'Исходная база', kind: 'select', options: '{{databases}}', value: 'НПС' }) + filter,
+    }),
+    artboard('Recording', 'Сессия 14 · создание аудиозаписи', 960, lead(false, gmButton) + createRecording(session, 'Plan', 'server'), {
+      crumbs: crumbs(session), properties: planProperties(), recLink: makeRecLink(session), modes, dialogWidth: 580,
+    }),
+    plan('RecordingLinked', 'Сессия 14 · ссылка на аудиозапись', { linked: true }),
+    artboard('Empty', 'Сессия 15 · план из шаблона', 1080,
+      lead(false, gmButton, nextSession) + inColumn(emptyBody), {
+        crumbs: crumbs(nextSession), properties: templateProperties, recLink: makeRecLink(nextSession),
+      }),
+    artboard('RecordingNext', 'Сессия 15 · создание аудиозаписи', 960,
+      lead(false, gmButton, nextSession) + createRecording(nextSession, 'Empty', 'local'), {
+        crumbs: crumbs(nextSession), properties: templateProperties, recLink: makeRecLink(nextSession), modes, dialogWidth: 580,
+      }),
+    plan('Player', 'Сессия 14 · план игрока', { player: true }),
+  ];
+}

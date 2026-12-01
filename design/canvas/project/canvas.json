@@ -1134,6 +1134,141 @@
       "w": 1440,
       "x": 0,
       "y": 10560
+    },
+    "DS-Session-Database.dc.html": {
+      "expand": "fill",
+      "h": 890,
+      "page": "screen-08",
+      "title": "Сессии · таблица",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Session-Templates.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-08",
+      "title": "Сессии · шаблон плана",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "DS-Session-Peek.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-08",
+      "title": "Сессия 14 · боковой просмотр",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "DS-Session-Plan.dc.html": {
+      "expand": "fill",
+      "h": 1580,
+      "page": "screen-08",
+      "title": "Сессия 14 · план мастера",
+      "w": 1440,
+      "x": 0,
+      "y": 1020
+    },
+    "DS-Session-Insert.dc.html": {
+      "expand": "fill",
+      "h": 1810,
+      "page": "screen-08",
+      "title": "Сессия 14 · меню вставки карточки",
+      "w": 1440,
+      "x": 1520,
+      "y": 1020
+    },
+    "DS-Session-Picker.dc.html": {
+      "expand": "fill",
+      "h": 1840,
+      "page": "screen-08",
+      "title": "Сессия 14 · выбор карточки",
+      "w": 1440,
+      "x": 3040,
+      "y": 1020
+    },
+    "DS-Session-PickerEmpty.dc.html": {
+      "expand": "fill",
+      "h": 1820,
+      "page": "screen-08",
+      "title": "Сессия 14 · поиск карточек без результатов",
+      "w": 1440,
+      "x": 0,
+      "y": 2980
+    },
+    "DS-Session-CardAdded.dc.html": {
+      "expand": "fill",
+      "h": 1700,
+      "page": "screen-08",
+      "title": "Сессия 14 · карточка добавлена",
+      "w": 1440,
+      "x": 1520,
+      "y": 2980
+    },
+    "DS-Session-ViewInsert.dc.html": {
+      "expand": "fill",
+      "h": 1600,
+      "page": "screen-08",
+      "title": "Сессия 14 · вставка связанного представления",
+      "w": 1440,
+      "x": 3040,
+      "y": 2980
+    },
+    "DS-Session-ViewSettings.dc.html": {
+      "expand": "fill",
+      "h": 1900,
+      "page": "screen-08",
+      "title": "Сессия 14 · фильтр связанного представления",
+      "w": 1440,
+      "x": 0,
+      "y": 4920
+    },
+    "DS-Session-Recording.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "page": "screen-08",
+      "title": "Сессия 14 · создание аудиозаписи",
+      "w": 1440,
+      "x": 1520,
+      "y": 4920
+    },
+    "DS-Session-RecordingLinked.dc.html": {
+      "expand": "fill",
+      "h": 1580,
+      "page": "screen-08",
+      "title": "Сессия 14 · ссылка на аудиозапись",
+      "w": 1440,
+      "x": 3040,
+      "y": 4920
+    },
+    "DS-Session-Empty.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "page": "screen-08",
+      "title": "Сессия 15 · план из шаблона",
+      "w": 1440,
+      "x": 0,
+      "y": 6940
+    },
+    "DS-Session-Player.dc.html": {
+      "expand": "fill",
+      "h": 1320,
+      "page": "screen-08",
+      "title": "Сессия 14 · план игрока",
+      "w": 1440,
+      "x": 3040,
+      "y": 6940
+    },
+    "DS-Session-RecordingNext.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "page": "screen-08",
+      "title": "Сессия 15 · создание аудиозаписи",
+      "w": 1440,
+      "x": 1520,
+      "y": 6940
     }
   },
   "createdOnFiles": {
@@ -1268,6 +1403,14 @@
       "maxW": 4480,
       "x": 0,
       "y": -300
+    },
+    "screen-08-title": {
+      "kind": "title1",
+      "page": "screen-08",
+      "text": "План сессии · подготовка и вид игрока",
+      "maxW": 4480,
+      "x": 0,
+      "y": -300
     }
   },
   "order": [
@@ -1396,7 +1539,22 @@
     "DS-Database-PlayerThird.dc.html",
     "DS-Database-PlayerLocation.dc.html",
     "DS-Database-PlayerFaction.dc.html",
-    "DS-Database-Empty.dc.html"
+    "DS-Database-Empty.dc.html",
+    "DS-Session-Database.dc.html",
+    "DS-Session-Templates.dc.html",
+    "DS-Session-Peek.dc.html",
+    "DS-Session-Plan.dc.html",
+    "DS-Session-Insert.dc.html",
+    "DS-Session-Picker.dc.html",
+    "DS-Session-PickerEmpty.dc.html",
+    "DS-Session-CardAdded.dc.html",
+    "DS-Session-ViewInsert.dc.html",
+    "DS-Session-ViewSettings.dc.html",
+    "DS-Session-Recording.dc.html",
+    "DS-Session-RecordingLinked.dc.html",
+    "DS-Session-Empty.dc.html",
+    "DS-Session-RecordingNext.dc.html",
+    "DS-Session-Player.dc.html"
   ],
   "pages": [
     {
@@ -1434,6 +1592,10 @@
     {
       "id": "screen-07",
       "name": "7 · Workspace Search"
+    },
+    {
+      "id": "screen-08",
+      "name": "8 · Session Plan"
     },
     {
       "id": "screen-10",

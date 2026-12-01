@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Codex",
-    "at": "2026-12-01T18:24:28Z",
+    "at": "2026-12-01T18:37:26Z",
     "via": "Codex",
-    "note": "ADR 0043: full DataTable controls and shared record view components"
+    "note": "ADR 0044: record-card insertion, role-safe picker labels and compact linked table support"
   },
   "layout": "files",
   "libraries": [

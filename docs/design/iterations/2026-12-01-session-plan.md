@@ -1,0 +1,59 @@
+# Session Plan
+
+## Scenario and Baseline
+
+Vika prepares Session 14 from the Sessions database, reuses an existing NPC card and a filtered view, and later has a named place to attach the session recording. Boris reads the shared plan. The first screen 8 iteration uses `e3a3e28` as the baseline for record navigation and the existing recording steps from screen 10.
+
+## Shaping
+
+- `$impeccable shape` used the approved brief and project context. The plan keeps properties above a one-column body, the recording link near the start of that body, and the GM screen entry in the page header.
+- `clarify` separates the NPC picker, linked view setup, and recording creation. The empty plan keeps the four section headings so the GM can start without rebuilding the outline.
+
+## Links and Scope
+
+[Screen 8 · Session Plan](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-08) has 15 artboards.
+
+| Scenario | Artboards |
+| --- | --- |
+| Open and expand a session record | [Sessions table](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-Database), [peek](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-Peek), [plan](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-Plan) |
+| Create a session from the template | [Template menu](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-Templates), [empty Session 15](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-Empty) |
+| Add an existing card | [Insert menu](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-Insert), [picker](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-Picker), [no results](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-PickerEmpty), [card added](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-CardAdded) |
+| Embed the NPCs for Session 14 | [Insert view](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-ViewInsert), [source and filter](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-ViewSettings), [embedded on the plan](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-Plan) |
+| Follow the recording link and create a file | [Session 14 prompt](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-Recording), [Session 15 prompt](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-RecordingNext), [chosen-file step on screen 10](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Audio-Start), [resolved link](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-RecordingLinked) |
+| Read the shared plan and enter the GM screen | [Player view](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-Player), [GM entry](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-Plan) |
+
+## Decisions
+
+[ADR 0044](../../decisions/0044-session-plan-catalog.md) records the reusable Catalog dialogue. [ADR 0038](../../decisions/0038-recordings-are-files-linked-from-template.md) governs the file name and unresolved link. [ADR 0027](../../decisions/0027-note-page-editor-and-restricted-blocks.md) governs in-place editing and hidden blocks. [ADR 0041](../../decisions/0041-screens-04-08-12-milestone.md) puts the GM screen destination in screen 9.
+
+## Independent Review
+
+A separate reviewer checked the local artboards against `e3a3e28` and the adjacent screen 4 and screen 10 transitions. The first review found a missing destination on the screen 10 unresolved link and a missing recording-to-plan backlink. It also noted that the illustrated route did not match the resolved file and that linked-view setup lost surrounding blocks. The new links connect both directions, the Session 14 prompt shows the server route, and view setup retains the plan. The reviewer accepted the corrected renders.
+
+## Dialogue Acceptance
+
+| Principle | Status | Evidence |
+| --- | --- | --- |
+| Suitability, 4.3.1–4.3.4 | PASS | The record holds properties, scenes, NPCs, events and hooks. The existing-card result and the linked table support distinct preparation tasks. |
+| Self-descriptiveness, 4.4.1 and 4.4.3 | PASS | The picker names its purpose, has a no-results state, and leaves the source visible on a card. Unresolved and resolved audio links are visually distinct. |
+| Expectations, 4.5.1, 4.5.7 and 4.5.8 | PASS / SPECIFIED | The Sessions table uses the same peek and record patterns as screen 4. The recording creation title inherits the correct session name. |
+| Learning, 4.6.2 and 4.6.4 | PASS | New plans show an editable outline. The linked view identifies its source and session filter. |
+| Control, 4.7.2 and 4.7.6 | PASS / SPECIFIED | Cancel is visible in recording and view setup. Focus handling and return behavior are specified below. |
+| Error tolerance, 4.8.1 and 4.8.3 | PASS / SPECIFIED | No matching cards prompts correction. Recording creation is unavailable until a file is chosen. The release handles duplicate names and preserves entered data. |
+| Individualization, 4.9.1 | PASS | The player view includes shared narrative and allowed record data. GM-only controls, blocks and private recording links are absent from that view. |
+
+## Specified Behavior
+
+- Enter on a Sessions row to open its peek. Expand the same record; close or go back to the originating row. Starting from the template copies the outline, gives the session a new ID, and substitutes its name in the missing recording link.
+- The slash menu opens at the active block. Selecting the card type opens the record picker and moves focus to search. Arrow keys and Enter select a visible record. Escape closes one level and returns focus to the editor. The resulting card references the record by ID, so edits to the original are reflected on the plan.
+- Configure a linked view with the source database and this session's record ID. Independent filters apply to the embed. Applying or cancelling the setup preserves the surrounding plan blocks. Add or edit operations affect the source only for authorized members. Recompute visible rows, links, and counts for the reader, and omit an inaccessible source and restricted blocks without a trace.
+- Opening the dashed link offers to create a recording named after the link. Cancel restores focus to the still-unresolved link. A successful create resolves it to the file and the recording lists the session under «Связанные страницы». The server example resolves to the uploaded file. The local route keeps the audio on this computer and resolves to the recording with only its transcript available in KMS. Reuse the selected-file, route validation, and retry behavior from the [audio iteration](2026-12-01-audio-processing.md#specified-behavior). If the name already exists, ask whether to link the existing authorized file.
+- The private GM screen action is available to the GM. The target, permissions, and return path require screen 9 acceptance.
+
+## Verdict
+
+Accepted on the local artboards under [ADR 0025](../../decisions/0025-acceptance-on-artboards.md), through the designed GM-screen entry point. Baseline `e3a3e28`. The reviewed version is the screen 8 milestone snapshot in this commit. The workbench found zero errors and warnings, and all 230 Chromium render tests passed.
+
+## Open Findings
+
+F-20 tracks the destination and return from «Открыть экран мастера». See [open findings](../../plans/open-findings.md).

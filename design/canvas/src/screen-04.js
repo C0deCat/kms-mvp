@@ -93,7 +93,10 @@ const frame = (main, side) => side ? '<div style="display: flex; flex-wrap: wrap
   '<div style="flex: 1 1 570px; min-width: 0">' + main + '</div><div style="flex: 0 1 350px; min-width: 0">' + side + '</div></div>' : main;
 const body = (html) => '<div style="max-width: 720px; display: flex; flex-direction: column; gap: 12px">' + html + '</div>';
 const crumbs = (name, database) => [{ text: 'Базы' }, ...(database ? [{ text: database, href: database === 'НПС' ? to('Table') : undefined }] : []), { text: name }];
-const shell = { current: 'npc', width: 1060 };
+const ownerNav = { npc: to('Table'), locations: to('Location'), factions: to('Faction'), sessions: '#artboard-DS-Session-Database', random: to('Random') };
+const playerNav = { npc: to('Player'), locations: to('PlayerLocation'), factions: to('PlayerFaction'), sessions: '#artboard-DS-Session-Player' };
+const shell = { current: 'npc', width: 1060, navLinks: ownerNav };
+const playerShell = { ...shell, account: 'Борис', navLinks: playerNav };
 const artboard = (name, label, height, html, values, opts = shell) => board('DS-Database-' + name, label, height, html, values, opts);
 
 const npcProperties = [
@@ -128,7 +131,7 @@ function npcTable(stem, label, { height = 890, data = rows, columns = npcCols, d
         '; width: min(100%, 610px); display: flex; justify-content: ' + (alignProperty ? 'flex-start' : 'flex-end') + '">' + popover + '</div>' : '') + '</div>' + after, {
     crumbs: crumbs('НПС'), columns: colsFor(columns, player), rows: data, database: dbConfig({ rows: data, readOnly: player, ...db }),
     tableWidth: side ? 810 : (player ? 750 : 970), ...values,
-  }, player ? { ...shell, account: 'Борис' } : shell);
+  }, player ? playerShell : shell);
 }
 
 const smallDialog = (titleText, children) => k('Dialog', { title: titleText, modal: false, scrim: false, closable: false }, children);
@@ -166,13 +169,13 @@ function secondaryRecord(stem, name, text, row, player = false, edit = false) {
   const breadcrumbs = player ? [{ text: 'НПС', href: to('Player') }, { text: name }] : crumbs(name, 'НПС');
   const content = propertyList + block('h2', 'История') + block('p', text, { editable: edit, active: edit });
   return artboard(stem, name, 900, heading(name, { access: !player, save: edit ? 'saved' : undefined }) + body(content),
-    { crumbs: breadcrumbs, properties }, player ? { ...shell, account: 'Борис' } : shell);
+    { crumbs: breadcrumbs, properties }, player ? playerShell : shell);
 }
 
 function playerRelated(stem, name, text, properties, current) {
   return artboard(stem, name, 900, heading(name, { access: false }) + body(propertyList + block('h2', 'Описание') + block('p', text)), {
     crumbs: [{ text: 'НПС', href: to('Player') }, { text: name }], properties,
-  }, { ...shell, current, account: 'Борис' });
+  }, { ...playerShell, current });
 }
 
 const random = 'Случайные встречи';
@@ -253,7 +256,7 @@ export function boards() {
       heading(npc, { access: false }) + body(propertyList + recordBody(true)), {
         properties: playerProps, links: [{ title: 'Сессия 14', icon: 'database', href: '#artboard-DS-Session-Player' }],
         crumbs: [{ text: 'Базы', href: to('Player') }, { text: 'НПС', href: to('Player') }, { text: npc }],
-      }, { ...shell, account: 'Борис' }),
+      }, playerShell),
     secondaryRecord('PlayerSecond', 'Лена Край', 'Выдаёт разрешения на перевозку у северных ворот.', playerRows[1], true, true),
     secondaryRecord('PlayerThird', 'Саль Тихий', 'Ведёт караван по северной дороге.', playerRows[2], true),
     playerRelated('PlayerLocation', location, 'Мост через реку на северной дороге из Вейрмута. Перед мостом стоит сторожка.',
@@ -267,3 +270,5 @@ export function boards() {
         button('Выбрать шаблон', { variant: 'secondary', href: to('Templates') })) }),
   ];
 }
+
+export { rows as npcRows, playerRows as playerNpcRows, npc, location, faction };

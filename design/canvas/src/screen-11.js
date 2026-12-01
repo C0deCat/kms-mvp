@@ -15,7 +15,7 @@ const rec = {
   crumbs: [{ text: 'Файлы', href: '#' }, { text: 'Аудиозаписи', href: '#' }, { text: T }],
   meta: ['M4A', '3 ч 12 мин', '184 МБ', 'транскрипт видите вы и владелец пространства'],
   rows, p10: 10,
-  related: [{ title: 'Сессия 14', icon: 'database', context: 'Сессии · «Аудиозапись: Сессия 14 · аудиозапись»' }],
+  related: [{ title: 'Сессия 14', icon: 'database', context: 'Сессии · «Аудиозапись: Сессия 14 · аудиозапись»', href: '#artboard-DS-Session-RecordingLinked' }],
 };
 const HINT = 'Черновик рекапа по исправленному транскрипту. Сохраните его как страницу, когда проверите. Нужен доступ к AI.';
 // «Краткое содержание» is the header's main action, its conditions in a hint (ADR 0039).

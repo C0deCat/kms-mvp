@@ -126,13 +126,13 @@ export interface AttachmentProps { name: string; meta?: string | string[]; icon?
 export declare function Attachment(props: AttachmentProps): React.ReactElement | null;
 export interface ChildPagesProps { items: { title: string; meta?: string; icon?: string; href?: string }[]; label?: string; editable?: boolean; active?: boolean; }
 export declare function ChildPages(props: ChildPagesProps): React.ReactElement | null;
-export interface LinkedViewProps { title: string; href?: string | null; subtitle?: string | (string | { text: string; href?: string })[]; columns?: DataTableProps['columns']; rows?: DataTableProps['rows']; count?: number; footer?: boolean; newLabel?: string; layout?: 'table' | 'cards'; cards?: RecordCardProps[]; state?: 'ready' | 'noaccess' | 'empty'; hiddenFor?: string; emptyText?: string; editable?: boolean; active?: boolean; }
+export interface LinkedViewProps { title: string; href?: string | null; subtitle?: string | (string | { text: string; href?: string })[]; columns?: DataTableProps['columns']; rows?: DataTableProps['rows']; count?: number; footer?: boolean; newLabel?: string; minWidth?: number; layout?: 'table' | 'cards'; cards?: RecordCardProps[]; state?: 'ready' | 'noaccess' | 'empty'; hiddenFor?: string; emptyText?: string; editable?: boolean; active?: boolean; }
 export declare function LinkedView(props: LinkedViewProps): React.ReactElement | null;
 export interface BacklinksProps { items: { title: string; href?: string; icon?: string; context?: string }[]; title?: string; emptyText?: string; }
 export declare function Backlinks(props: BacklinksProps): React.ReactElement | null;
 export interface BlockMenuProps { label?: string; focusAccess?: boolean; first?: boolean; last?: boolean; }
 export declare function BlockMenu(props: BlockMenuProps): React.ReactElement | null;
-export interface InsertMenuProps { query?: string; focused?: number; }
+export interface InsertMenuProps { query?: string; focused?: number; recordCards?: boolean; }
 export declare function InsertMenu(props: InsertMenuProps): React.ReactElement | null;
 export interface AccessMember { name: string; initial?: string; you?: boolean; level: string; hint?: string; fixed?: boolean; }
 export interface AccessPanelProps { title?: string; inherited?: string; members?: AccessMember[]; general?: { label: string; hint?: string; level: string }; footer?: string; addLabel?: string; addPlaceholder?: string; readOnly?: boolean; modal?: boolean; style?: React.CSSProperties; }
@@ -180,7 +180,7 @@ export declare function DeviceList(props: DeviceListProps): React.ReactElement |
 export interface JobProgressProps { route?: 'local' | 'server'; device?: string; stage?: 'queued' | 'waiting' | 'uploading' | 'recognizing' | 'done' | 'error'; failedStep?: number; progress?: number; started?: string; title: string; description?: InlinePart[] | string; children?: React.ReactNode; }
 export declare function JobProgress(props: JobProgressProps): React.ReactElement | null;
 
-export interface PagePickerProps { label?: string; query?: string; placeholder?: string; focused?: number; items: { title: string; path?: string; icon?: string; disabled?: boolean; note?: string }[]; emptyText?: string; note?: string; style?: React.CSSProperties; }
+export interface PagePickerProps { label?: string; resultsLabel?: string; query?: string; placeholder?: string; focused?: number; items: { title: string; path?: string; icon?: string; disabled?: boolean; note?: string }[]; emptyText?: string; note?: string; style?: React.CSSProperties; }
 export declare function PagePicker(props: PagePickerProps): React.ReactElement | null;
 
 // ---- Forms, import, PDF viewer, transcript (ADR 0036) ----
