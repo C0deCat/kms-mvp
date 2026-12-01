@@ -1,0 +1,3 @@
+# PagePicker
+
+PagePicker links a file to a page from the file panel. Typing filters pages by title; the list shows each page's place in the tree. Pages the member cannot edit stay in the list, disabled, with the reason, so the member is not left guessing why a page is missing. The foot says what linking does: the page shows the file only to members who can open both the page and the file (ADR 0031). It follows the combobox pattern: `aria-activedescendant` names the highlighted option.

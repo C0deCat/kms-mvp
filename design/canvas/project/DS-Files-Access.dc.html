@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Файлы · доступ к папке и привязка · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+    <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Персонажи игроков"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="48"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="9"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="4" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Карты" count="2" indent="{{yes}}" current="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="3" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 3vw, 40px) 56px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px">
+      <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+        <x-import component-from-global-scope="Kms.Breadcrumbs" items="{{crumbs}}" label="Путь к папке"></x-import>
+        <h1 class="kms-pagetitle" style="margin: 0">Карты</h1>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="users" has-popup="dialog" expanded="{{yes}}">Доступ к папке</x-import>
+        <x-import component-from-global-scope="Kms.Button" icon="upload">Загрузить</x-import>
+      </div>
+    </header>
+    <div style="display: flex; justify-content: flex-end">
+      <x-import component-from-global-scope="Kms.AccessPanel" title="Доступ к папке «Карты»" inherited="Действует для новых файлов и для всех файлов папки без своего доступа. По умолчанию — как в пространстве: все участники могут читать." add-label="Добавить участника" members="{{folderMembers}}" general="{{folderGeneral}}" footer="Не изменится 1 файл со своим доступом: «Карта побережья.png»."></x-import>
+    </div>
+    <x-import component-from-global-scope="Kms.FileTable" caption="Файлы в папке «Карты»" compact="{{yes}}" rows="{{rows}}" footer="2 файла · 15 МБ"></x-import>
+  </div>
+  </main>
+  <x-import component-from-global-scope="Kms.FilePeek" icon="image" name="Порт ночью.jpg" meta="{{meta}}" text="{{text}}" links="{{links}}" access="{{access}}" style="{{peekStyle}}">
+    <x-import component-from-global-scope="Kms.PagePicker" query="гав" items="{{pages}}" focused="{{zero}}" note="Страница покажет файл только тем, кто может открыть и страницу, и сам файл. Доступ к файлу от этого не меняется." style="{{pickerStyle}}"></x-import>
+  </x-import>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "zero": 0,
+      "peekStyle": { "flex": "none", "alignSelf": "stretch" },
+      "pickerStyle": { "width": "100%", "boxShadow": "var(--shadow-menu)" },
+      "crumbs": [{ "text": "Файлы", "href": "#" }, { "text": "Карты" }],
+      "folderMembers": [
+        { "name": "Вика", "you": true, "level": "Владелец", "hint": "Владелец пространства", "fixed": true },
+        { "name": "Аня", "level": "Может редактировать", "hint": "Добавляет карты, которые рисует" }
+      ],
+      "folderGeneral": { "label": "Все участники", "hint": "Борис, Дима", "level": "Может читать" },
+      "rows": [
+        { "name": "Карта побережья.png", "icon": "image", "kind": "4096 × 3072", "state": { "state": "done" }, "access": { "label": "Вы и Аня", "restricted": true }, "links": [{ "text": "Вейрмут" }] },
+        { "name": "Порт ночью.jpg", "icon": "image", "kind": "2400 × 1600", "state": { "state": "none" }, "access": { "label": "Все участники" }, "links": [{ "text": "Вейрмут" }], "selected": true }
+      ],
+      "meta": ["Изображение JPG", "2400 × 1600", "3,1 МБ"],
+      "text": { "state": "none", "label": "Без текста", "description": "На изображении нет надписей, которые нашёл бы поиск." },
+      "links": [{ "text": "Вейрмут", "context": "прикреплён к странице" }],
+      "access": { "label": "Все участники", "description": "Как у папки «Карты»." },
+      "pages": [
+        { "title": "Соляная гавань", "path": "Мир Вейрмута › Вейрмут" },
+        { "title": "Гавань контрабандистов", "path": "Хроника кампании › Сессия 9" },
+        { "title": "Гавань: подозрения", "disabled": true, "note": "Личная заметка Ани: файлы к ней привязывает только она" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

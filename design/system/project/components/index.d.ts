@@ -167,7 +167,7 @@ export declare function DeviceStatus(props: DeviceStatusProps): React.ReactEleme
 export interface ModeOption { value: string; title: string; description?: string; icon?: string; status?: { status: 'online' | 'busy' | 'offline'; text: string }; disabled?: boolean; reason?: InlinePart[] | string; action?: React.ReactNode; actionLabel?: string; actionIcon?: string; }
 export interface ModeChoiceProps { options: ModeOption[]; value?: string; legend?: string; }
 export declare function ModeChoice(props: ModeChoiceProps): React.ReactElement | null;
-export interface PairingCodeProps { code?: string; state?: 'waiting' | 'expired' | 'paired'; expiry?: string; device?: string; steps?: (InlinePart[] | string)[]; waitingText?: string; pairedNote?: string; }
+export interface PairingCodeProps { code?: string; copied?: boolean; state?: 'waiting' | 'expired' | 'paired'; expiry?: string; device?: string; steps?: (InlinePart[] | string)[]; waitingText?: string; pairedNote?: string; }
 export declare function PairingCode(props: PairingCodeProps): React.ReactElement | null;
 export interface HelperWindowProps { title?: string; style?: React.CSSProperties; children?: React.ReactNode; }
 export declare function HelperWindow(props: HelperWindowProps): React.ReactElement | null;
@@ -177,6 +177,9 @@ export interface DeviceListProps { label?: string; items: { name: string; status
 export declare function DeviceList(props: DeviceListProps): React.ReactElement | null;
 export interface JobProgressProps { route?: 'local' | 'server'; device?: string; stage?: 'queued' | 'waiting' | 'uploading' | 'recognizing' | 'done' | 'error'; failedStep?: number; progress?: number; started?: string; title: string; description?: InlinePart[] | string; children?: React.ReactNode; }
 export declare function JobProgress(props: JobProgressProps): React.ReactElement | null;
+
+export interface PagePickerProps { label?: string; query?: string; placeholder?: string; focused?: number; items: { title: string; path?: string; icon?: string; disabled?: boolean; note?: string }[]; emptyText?: string; note?: string; style?: React.CSSProperties; }
+export declare function PagePicker(props: PagePickerProps): React.ReactElement | null;
 
 export declare const iconNames: string[];
 export declare const widgetKinds: { name: string; desc: string; icon: string }[];

@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Claude",
-    "at": "2026-12-01T18:00:00Z",
+    "at": "2026-12-01T20:00:00Z",
     "via": "Claude Code",
-    "note": "17 components for sign-in, the file library, and audio processing (screens 13, 5, 10)"
+    "note": "Review fixes for screens 13, 5, 10: PagePicker, upload summary, pending sign-in focus, pairing code reading"
   },
   "layout": "files",
   "libraries": [

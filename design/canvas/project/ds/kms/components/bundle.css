@@ -611,3 +611,11 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
   .kms-google[aria-busy="true"] .kms-icon { animation: kms-spin 1.2s linear infinite; }
 }
 @keyframes kms-spin { to { transform: rotate(360deg); } }
+
+/* Page picker and upload summary (review fixes). */
+.kms-uploads__summary { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--ink-muted); }
+.kms-picker { width: 340px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-12); }
+.kms-picker__label { font-size: 13px; font-weight: 600; }
+.kms-picker__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.kms-picker__off { color: var(--ink-muted); cursor: default; }
+.kms-picker__off:hover { background: transparent; }

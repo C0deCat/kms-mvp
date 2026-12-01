@@ -20,29 +20,37 @@ body{margin:0;background:var(--ground)}
 <main style="min-height: 100vh; box-sizing: border-box; padding: 48px clamp(20px, 4vw, 56px) 64px; background: var(--ground)">
   <div style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); align-items: start; gap: 40px 40px">
     <section class="st-cell" aria-labelledby="s-offline" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
-      <h2 id="s-offline" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Помощник пропал из сети во время распознавания</h2>
-      <x-import component-from-global-scope="Kms.JobProgress" route="local" device="ПК Вики" stage="error" failed-step="{{one}}" started="Начато в 21:32" title="Распознавание остановилось: ПК Вики не в сети" description="Связь пропала в 21:58 на 71%. Когда компьютер снова будет в сети, распознавание продолжится с того же места. Аудио на сервер не отправлялось.">
+      <h2 id="s-offline" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Помощник закрылся во время распознавания</h2>
+      <x-import component-from-global-scope="Kms.JobProgress" route="local" device="ПК Вики" stage="error" failed-step="{{one}}" started="Начато в 21:32" title="Распознавание приостановлено: помощник не отвечает" description="Помощник на этом компьютере закрылся в 21:58 на 71%. Запустите его снова: он сохранил аудиозапись у себя и продолжит с того же места. Аудио на сервер не отправлялось.">
         <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="server">Распознать на сервере…</x-import>
-        <x-import component-from-global-scope="Kms.Button" variant="text">Отменить</x-import>
+        <x-import component-from-global-scope="Kms.Button" variant="text">Отменить распознавание…</x-import>
       </x-import>
     </section>
     <section class="st-cell" aria-labelledby="s-wait" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
-      <h2 id="s-wait" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Запись ждёт помощник</h2>
-      <x-import component-from-global-scope="Kms.JobProgress" route="local" device="ПК Вики" stage="waiting" title="Ждёт помощник: ПК Вики не в сети" description="Распознавание начнётся само, когда компьютер включится и помощник подключится. Последний раз он был в сети 2 часа назад.">
-        <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="server">Распознать на сервере…</x-import>
-        <x-import component-from-global-scope="Kms.Button" variant="text">Отменить</x-import>
+      <h2 id="s-wait" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Помощник подключён, но не запущен</h2>
+      <x-import component-from-global-scope="Kms.Dialog" modal="{{no}}" scrim="{{no}}" title="Распознать аудиозапись" description="Сессия 14.m4a · 3 ч 12 мин · 184 МБ">
+        <x-import component-from-global-scope="Kms.ModeChoice" legend="Где распознать" value="server" options="{{modesNotRunning}}"></x-import>
+        <div class="kms-dialog__actions">
+          <x-import component-from-global-scope="Kms.Button" variant="secondary">Отмена</x-import>
+          <x-import component-from-global-scope="Kms.Button">Начать распознавание</x-import>
+        </div>
       </x-import>
     </section>
     <section class="st-cell" aria-labelledby="s-format" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
-      <h2 id="s-format" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Формат не поддерживается</h2>
-      <x-import component-from-global-scope="Kms.JobProgress" route="server" stage="error" failed-step="{{one}}" title="Не распознано: формат WMA не поддерживается" description="Сохраните запись как M4A, MP3, WAV или OGG и загрузите её снова. Загруженный файл WMA удалится, чтобы не занимать место.">
-        <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="upload">Загрузить другой файл</x-import>
+      <h2 id="s-format" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Файл не подходит: проверено до загрузки</h2>
+      <x-import component-from-global-scope="Kms.Dialog" modal="{{no}}" scrim="{{no}}" title="Распознать аудиозапись" description="Выбран файл Сессия 14.wma">
+        <x-import component-from-global-scope="Kms.Notice" tone="warning" title="Формат WMA не поддерживается" description="Сохраните запись как M4A, MP3, WAV или OGG и выберите её снова. Файл никуда не загружался.">
+          <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="upload">Выбрать другой файл</x-import>
+        </x-import>
+        <x-import component-from-global-scope="Kms.Notice" tone="warning" title="Сессия 15.m4a больше 2 ГБ (2,6 ГБ)" description="Так выглядит та же проверка для слишком большого файла. Сожмите запись или разделите её на части по 2 ГБ: каждая станет отдельной аудиозаписью сессии.">
+          <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="upload">Выбрать другой файл</x-import>
+        </x-import>
       </x-import>
     </section>
     <section class="st-cell" aria-labelledby="s-server" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
       <h2 id="s-server" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Сбой распознавания на сервере</h2>
-      <x-import component-from-global-scope="Kms.JobProgress" route="server" stage="error" failed-step="{{one}}" started="Начато в 21:40" title="Сервис распознавания не ответил" description="Это сбой не на вашей стороне, запись сохранена. KMS повторит сам в 22:15. Можно повторить сейчас: повторная попытка не списывается с ключа API дважды.">
-        <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="refresh">Повторить сейчас</x-import>
+      <x-import component-from-global-scope="Kms.JobProgress" route="server" stage="error" failed-step="{{one}}" started="Начато в 21:40" title="Сервис распознавания не ответил" description="Это сбой не на вашей стороне. Аудиозапись сохранена в файлах, повторить можно в любой момент. KMS не повторяет сам: каждая попытка использует ваш ключ API.">
+        <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="refresh">Повторить</x-import>
       </x-import>
     </section>
     <section class="st-cell" aria-labelledby="s-noai" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
@@ -63,7 +71,7 @@ body{margin:0;background:var(--ground)}
     </section>
     <section class="st-cell" aria-labelledby="s-unpaired" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
       <h2 id="s-unpaired" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Помощник отключили с другого устройства</h2>
-      <x-import component-from-global-scope="Kms.JobProgress" route="local" device="ПК Вики" stage="error" failed-step="{{zero}}" title="Помощник на ПК Вики отключён" description="Его отключили в Настройках KMS 1 декабря в 22:10. Запись не распознана. Подключите помощник снова или распознайте запись на сервере.">
+      <x-import component-from-global-scope="Kms.JobProgress" route="local" device="ПК Вики" stage="error" failed-step="{{zero}}" title="Помощник на ПК Вики отключён" description="Его отключили в Настройках KMS › Локальный помощник 1 декабря в 22:10. Аудиозапись не распознана. Подключите помощник снова или распознайте запись на сервере.">
         <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="link">Подключить помощник</x-import>
         <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="server">Распознать на сервере…</x-import>
       </x-import>
@@ -78,16 +86,20 @@ body{margin:0;background:var(--ground)}
 </main>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
       "no": false,
       "zero": 0,
       "one": 1,
+      "modesNotRunning": [
+        { "value": "local", "icon": "monitor", "title": "На этом компьютере", "description": "Аудио не покидает ваш компьютер. Доступ к AI для этого не нужен.", "disabled": true, "status": { "status": "offline", "text": "ПК Вики · помощник не запущен" }, "reason": "Запустите помощник распознавания на этом компьютере: KMS увидит его сам, и вариант станет доступен." },
+        { "value": "server", "icon": "server", "title": "На сервере KMS", "description": "Аудио загрузится в файлы пространства, видеть его будете только вы. Оплачивается вашим ключом API." }
+      ],
       "modesNoAI": [
-        { "value": "local", "icon": "monitor", "title": "На этом компьютере", "description": "Аудио не покидает ваш компьютер. Доступ к AI для этого не нужен.", "status": { "status": "online", "text": "Помощник на ПК Вики · в сети" } },
-        { "value": "server", "icon": "server", "title": "На сервере KMS", "description": "Распознавание на сервере идёт через AI.", "disabled": true, "reason": "Нет доступа к AI: в аккаунте не подключён ключ API. Подключите его в Настройках › Аккаунт.", "actionLabel": "Подключить ключ API", "actionIcon": "key" }
+        { "value": "local", "icon": "monitor", "title": "На этом компьютере", "description": "Аудио не покидает ваш компьютер. Доступ к AI для этого не нужен.", "status": { "status": "online", "text": "Помощник на этом компьютере (ПК Вики) · в сети" } },
+        { "value": "server", "icon": "server", "title": "На сервере KMS", "description": "Распознавание на сервере идёт через AI.", "disabled": true, "reason": "Нет доступа к AI: в аккаунте не подключён ключ API. Подключите его в разделе Аккаунт › Ключ API.", "actionLabel": "Подключить ключ API", "actionIcon": "key" }
       ]
     };
   }

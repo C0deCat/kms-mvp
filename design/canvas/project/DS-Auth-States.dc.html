@@ -28,13 +28,19 @@ body{margin:0;background:var(--ground)}
     <section class="auth-cell" aria-labelledby="st-other" style="display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
       <h2 id="st-other" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Вошли не тем аккаунтом</h2>
       <x-import component-from-global-scope="Kms.AuthCard" brand="{{no}}" icon="mail" tone="warning" title="Приглашение отправлено на другой адрес" description="{{otherDesc}}" account="{{borisWork}}">
-        <x-import component-from-global-scope="Kms.GoogleButton">Войти как boris.kim@example.com</x-import>
+        <x-import component-from-global-scope="Kms.GoogleButton">Войти другим аккаунтом Google</x-import>
       </x-import>
     </section>
     <section class="auth-cell" aria-labelledby="st-used" style="display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
       <h2 id="st-used" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Приглашение уже принято</h2>
       <x-import component-from-global-scope="Kms.AuthCard" brand="{{no}}" icon="check" title="Вы уже участник «Пепел Вейрмута»" description="Вы приняли это приглашение 1 декабря. Повторно принимать его не нужно." account="{{boris}}">
         <x-import component-from-global-scope="Kms.Button" size="lg">Открыть пространство</x-import>
+      </x-import>
+    </section>
+    <section class="auth-cell" aria-labelledby="st-declined" style="display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-declined" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Приглашение отклонено</h2>
+      <x-import component-from-global-scope="Kms.AuthCard" brand="{{no}}" icon="close" title="Вы отклонили приглашение в «Пепел Вейрмута»" description="Ссылка больше не действует. Если передумаете, попросите Вику пригласить вас снова." account="{{boris}}">
+        <x-import component-from-global-scope="Kms.Button" variant="secondary" size="lg">К моим пространствам</x-import>
       </x-import>
     </section>
     <section class="auth-cell" aria-labelledby="st-pending" style="display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
@@ -59,7 +65,7 @@ body{margin:0;background:var(--ground)}
 </main>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1820}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
@@ -68,7 +74,7 @@ class Component extends DCLogic {
       "borisWork": { "name": "Борис Ким", "email": "b.kim@work.example", "switchLabel": false },
       "otherDesc": [
         "Вика пригласила ",
-        { "strong": "boris.kim@example.com" },
+        { "strong": "b•••@example.com" },
         ", а вы вошли как b.kim@work.example. Войдите нужным аккаунтом или попросите Вику пригласить этот адрес."
       ]
     };

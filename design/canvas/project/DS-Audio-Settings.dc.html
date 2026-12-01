@@ -22,7 +22,7 @@ body{margin:0;background:var(--ground)}
     <section aria-labelledby="set-helper" style="display: flex; flex-direction: column; gap: 16px; padding: 28px 32px 32px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface)">
       <x-import component-from-global-scope="Kms.Breadcrumbs" items="{{crumbs}}" label="Раздел настроек"></x-import>
       <h1 id="set-helper" style="margin: 0; font: 600 26px/1.2 var(--font-serif)">Локальный помощник</h1>
-      <p style="margin: 0; font-size: 15px; line-height: 1.5; max-width: 62ch">Помощник распознаёт аудиозаписи на вашем компьютере: аудио не уходит на сервер, в KMS попадает только транскрипт. Он подключается к аккаунту, а не к пространству, и работает во всех ваших пространствах.</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; max-width: 62ch">Помощник распознаёт аудиозаписи на том компьютере, где запущен: аудио не уходит на сервер, в KMS попадает только транскрипт. KMS предлагает его, только когда открыт на том же компьютере. Он подключается к аккаунту, а не к пространству, и работает во всех ваших пространствах.</p>
       <x-import component-from-global-scope="Kms.DeviceList" items="{{devices}}"></x-import>
       <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
         <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="plus">Подключить ещё компьютер</x-import>
@@ -40,7 +40,7 @@ class Component extends DCLogic {
     return {
       "crumbs": [{ "text": "Настройки KMS", "href": "#" }, { "text": "Локальный помощник" }],
       "devices": [
-        { "name": "ПК Вики", "status": "busy", "statusText": "Распознаёт «Сессия 14»", "meta": "Windows · подключён 1 дек.", "current": true },
+        { "name": "ПК Вики", "status": "busy", "statusText": "Распознаёт аудиозапись «Сессия 14»", "meta": "Windows · подключён 1 дек.", "current": true },
         { "name": "Ноутбук", "status": "offline", "statusText": "Не в сети", "meta": "macOS · был 20 нояб." }
       ]
     };

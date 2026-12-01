@@ -49,6 +49,13 @@ The validator searches the artboards on current canvas pages for the phrases in 
 | AI API key | Ключ API | API key | |
 | TTRPG module | Модуль НРИ | TTRPG module | |
 | Session (TTRPG database) | Сессия | Session | |
+| Folder (file library) | Папка | Folder | |
+| Text recognition (OCR) | Распознавание текста | Text recognition | |
+| Text layer (PDF) | Текстовый слой | Text layer | |
+| Invitation | Приглашение | Invitation | |
+| Local recognition helper | Локальный помощник, Помощник распознавания | Local helper | |
+| Pairing code | Код подключения | Pairing code | `Код задания` |
+| Recognize (speech) | Распознать | Recognize | `Обработать запись` |
 
 ## Archived Canvas Pages
 

@@ -53,15 +53,16 @@ body{margin:0;background:var(--ground)}
         <h1 class="kms-pagetitle" style="margin: 0">Правила</h1>
       </div>
       <div style="display: flex; gap: 8px">
+        <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="users">Доступ к папке</x-import>
         <x-import component-from-global-scope="Kms.Button" icon="upload">Загрузить</x-import>
       </div>
     </header>
     <div style="position: relative; min-height: 360px">
       <x-import component-from-global-scope="Kms.FileTable" caption="Файлы в папке «Правила»" rows="{{rows}}" footer="4 файла · 147 МБ"></x-import>
-      <x-import component-from-global-scope="Kms.Dropzone" active="{{yes}}" title="Отпустите, чтобы загрузить в «Правила»" hint="PDF, изображения и другие файлы до 50 МБ, аудиозаписи до 2 ГБ. Доступ к новым файлам — как у папки: все участники." style="{{overlay}}"></x-import>
+      <x-import component-from-global-scope="Kms.Dropzone" active="{{yes}}" title="Отпустите, чтобы загрузить в «Правила»" hint="Файлы до 50 МБ получат доступ папки «Правила»: все участники. Аудиозаписи до 2 ГБ сначала откроют выбор, где их распознать: на этом компьютере или на сервере." style="{{overlay}}"></x-import>
     </div>
   </div>
-  <x-import component-from-global-scope="Kms.UploadQueue" title="Загрузки · 2 из 4" items="{{uploads}}" style="{{queuePos}}"></x-import>
+  <x-import component-from-global-scope="Kms.UploadQueue" title="Загрузки" items="{{uploads}}" style="{{queuePos}}"></x-import>
   </main>
 </div>
 </x-import>
@@ -75,7 +76,7 @@ class Component extends DCLogic {
       "queuePos": { "position": "absolute", "right": "clamp(20px, 4vw, 56px)", "bottom": "40px", "zIndex": 5 },
       "crumbs": [{ "text": "Файлы", "href": "#" }, { "text": "Правила" }],
       "rows": [
-        { "name": "PHB 2024.pdf", "kind": "PDF, 384 с.", "state": { "state": "textLayer" }, "access": { "label": "Как у страниц" }, "links": [{ "text": "Отдых в пути" }, { "text": "Правила" }], "size": "46 МБ", "updated": "12 нояб." },
+        { "name": "PHB 2024.pdf", "kind": "PDF, 384 с.", "state": { "state": "textLayer" }, "access": { "label": "Все участники" }, "links": [{ "text": "Отдых в пути" }, { "text": "Правила" }], "size": "46 МБ", "updated": "12 нояб." },
         { "name": "DMG 2024.pdf", "kind": "PDF, 320 с.", "state": { "state": "textLayer" }, "access": { "label": "Только Вы", "restricted": true }, "links": [{ "text": "Правила" }], "size": "41 МБ", "updated": "12 нояб." },
         { "name": "Бестиарий побережья, скан.pdf", "kind": "Скан, 96 с.", "state": { "state": "progress", "progress": 40 }, "access": { "label": "Все участники" }, "size": "38 МБ", "updated": "сегодня" },
         { "name": "Заметки мастера, скан.pdf", "kind": "Скан, 52 с.", "state": { "state": "error" }, "access": { "label": "Только Вы", "restricted": true }, "size": "22 МБ", "updated": "вчера" }
@@ -83,7 +84,7 @@ class Component extends DCLogic {
       "uploads": [
         { "name": "Таверны побережья.pdf", "state": "uploading", "progress": 46 },
         { "name": "Гербы гильдий.png", "icon": "image", "state": "done", "meta": "Загружен · текст распознаётся" },
-        { "name": "Атлас Вейрмута.pdf", "state": "error", "error": "Не загружен: 72 МБ, а можно до 50 МБ. Уменьшите файл или разделите его на части." },
+        { "name": "Атлас Вейрмута.pdf", "state": "error", "error": "Не загружен: 72 МБ, а можно до 50 МБ. Проверено до загрузки. Уменьшите файл или разделите его на части." },
         { "name": "Музыка для боя.zip", "state": "error", "error": "Архивы не загружаются. Распакуйте его и загрузите файлы по отдельности." }
       ]
     };

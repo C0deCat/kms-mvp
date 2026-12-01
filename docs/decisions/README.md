@@ -36,6 +36,9 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0028](0028-workspace-owner-sees-all.md) | The workspace owner can view all content | Accepted |
 | [0029](0029-canvas-page-per-screen.md) | One canvas page per screen | Accepted |
 | [0030](0030-local-helper-pairing.md) | Pair the local helper with the account once | Accepted |
+| [0031](0031-file-access-hierarchy.md) | Give files their own access: workspace, folder, file | Accepted |
+| [0032](0032-recognition-routes-and-retries.md) | Recognize locally only on this computer and retry only on request | Accepted |
+| [0033](0033-revoked-member-notes.md) | Keep a revoked member's personal notes in the workspace | Accepted |
 
 ## Writing an ADR
 

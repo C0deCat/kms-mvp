@@ -35,7 +35,7 @@ body{margin:0;background:var(--ground)}
       </section>
       <section aria-labelledby="st-folder" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
         <h2 id="st-folder" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Пустая папка</h2>
-        <x-import component-from-global-scope="Kms.EmptyState" icon="folder" title="В папке «Карты» пока пусто" description="Новые файлы этой папки получат её доступ: все участники.">
+        <x-import component-from-global-scope="Kms.EmptyState" icon="folder" title="В папке «Карты» пока пусто" description="Новые файлы этой папки получат её доступ: все участники. Изменить его можно в «Доступ к папке».">
           <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="upload">Загрузить в «Карты»</x-import>
         </x-import>
       </section>
@@ -68,7 +68,7 @@ class Component extends DCLogic {
         "state": "error",
         "label": "Не распознано: файл защищён паролем",
         "description": "KMS не может прочитать страницы, пока на файле пароль. Снимите защиту в программе, где его сохранили, и загрузите файл снова. Старая версия заменится, ссылки на неё сохранятся.",
-        "buttons": [{ "label": "Заменить файл", "icon": "upload" }, { "label": "Повторить", "icon": "refresh", "variant": "text" }]
+        "buttons": [{ "label": "Заменить файл", "icon": "upload" }]
       },
       "progMeta": ["Скан PDF", "96 страниц", "38 МБ"],
       "progText": {

@@ -255,7 +255,7 @@
     },
     "DS-Auth-States.dc.html": {
       "expand": "fill",
-      "h": 1400,
+      "h": 1820,
       "page": "screen-13",
       "title": "Вход · состояния · KMS Catalog",
       "w": 1440,
@@ -327,7 +327,7 @@
     },
     "DS-Audio-Helper.dc.html": {
       "expand": "fill",
-      "h": 820,
+      "h": 1320,
       "page": "screen-10",
       "title": "Помощник распознавания · KMS Catalog",
       "w": 1440,
@@ -354,9 +354,18 @@
     },
     "DS-Audio-States.dc.html": {
       "expand": "fill",
-      "h": 1500,
+      "h": 2000,
       "page": "screen-10",
       "title": "Распознавание · состояния · KMS Catalog",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
+    },
+    "DS-Files-Access.dc.html": {
+      "expand": "fill",
+      "h": 1180,
+      "page": "screen-05",
+      "title": "Файлы · доступ к папке и привязка · KMS Catalog",
       "w": 1440,
       "x": 7600,
       "y": 0
@@ -369,10 +378,10 @@
   "designSystems": [
     {
       "artifact": "https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ",
-      "copiedAt": "2026-12-01T18:00:00Z",
+      "copiedAt": "2026-12-01T20:00:00Z",
       "namespace": "kms",
       "title": "KMS Catalog",
-      "version": "1796123222-89a8"
+      "version": "1796125784-e0a8"
     }
   ],
   "launch": {
@@ -436,9 +445,9 @@
     },
     "screen05title": {
       "kind": "title1",
-      "maxW": 7520,
+      "maxW": 9040,
       "page": "screen-05",
-      "text": "Файлы — список, загрузка, панель файла, вид игрока, состояния",
+      "text": "Файлы — список, загрузка, панель файла, доступ к папке и привязка, вид игрока, состояния",
       "w": 240,
       "x": 0,
       "y": -300
@@ -493,7 +502,8 @@
     "DS-Audio-Helper.dc.html",
     "DS-Audio-Settings.dc.html",
     "DS-Audio-Status.dc.html",
-    "DS-Audio-States.dc.html"
+    "DS-Audio-States.dc.html",
+    "DS-Files-Access.dc.html"
   ],
   "pages": [
     {

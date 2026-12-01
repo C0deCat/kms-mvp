@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -859,9 +859,12 @@
 
   function GoogleButton(props) {
     var pending = props.state === 'pending';
-    return h('button', { type: 'button', className: 'kms-btn kms-btn--secondary kms-btn--lg kms-google', disabled: props.disabled || pending, 'aria-busy': pending ? 'true' : undefined, onClick: props.onClick },
-      h(Icon, { name: pending ? 'refresh' : 'google', size: 20, strokeWidth: 2 }),
-      pending ? (props.pendingLabel || 'Открываем окно Google…') : (props.children || 'Войти через Google'));
+    // Pending keeps the button focusable (aria-disabled) so focus is not lost, and announces the state.
+    return h(Fragment, null,
+      h('button', { type: 'button', className: 'kms-btn kms-btn--secondary kms-btn--lg kms-google', disabled: props.disabled, 'aria-disabled': pending ? 'true' : undefined, 'aria-busy': pending ? 'true' : undefined, onClick: pending ? undefined : props.onClick },
+        h(Icon, { name: pending ? 'refresh' : 'google', size: 20, strokeWidth: 2 }),
+        pending ? (props.pendingLabel || 'Открыто окно Google…') : (props.children || 'Войти через Google')),
+      h('span', { role: 'status', className: 'kms-vh' }, pending ? 'Открыто окно входа Google. Завершите вход в нём.' : ''));
   }
 
   // A centered card for screens outside a workspace: sign-in, an invitation, lost access.
@@ -913,7 +916,7 @@
     transcribed: { icon: 'check', tone: 'success', text: 'Транскрипт готов' },
     transcribing: { icon: 'refresh', tone: 'info', text: 'Распознаётся' },
     waiting: { icon: 'clock', tone: 'neutral', text: 'Ждёт помощник' },
-    notStarted: { icon: 'audio', tone: 'neutral', text: 'Не распознано' },
+    notStarted: { icon: 'audio', tone: 'neutral', text: 'Не обработана' },
     audioError: { icon: 'warning', tone: 'danger', text: 'Ошибка распознавания' }
   };
 
@@ -1010,9 +1013,16 @@
   function UploadQueue(props) {
     var id = React.useId ? React.useId() : 'kms-uq';
     var items = props.items || [];
+    var n = { done: 0, uploading: 0, error: 0 };
+    items.forEach(function (it) { n[it.state] = (n[it.state] || 0) + 1; });
+    var parts = [];
+    if (n.done) parts.push(n.done + ' ' + plural(n.done, 'загружен', 'загружено', 'загружено'));
+    if (n.uploading) parts.push(n.uploading + ' ' + plural(n.uploading, 'загружается', 'загружаются', 'загружаются'));
+    if (n.error) parts.push(n.error + ' с ошибкой');
+    var summary = parts.join(', ');
     return h('section', { className: 'kms-uploads', 'aria-labelledby': id, style: props.style },
       h('div', { className: 'kms-uploads__head' },
-        h('h2', { id: id, className: 'kms-uploads__title' }, props.title || 'Загрузки'),
+        h('h2', { id: id, className: 'kms-uploads__title' }, props.title || 'Загрузки', summary ? h('span', { className: 'kms-uploads__summary', role: 'status' }, summary) : null),
         h(Button, { variant: 'ghost', icon: 'close', iconOnly: true, ariaLabel: 'Скрыть загрузки' })),
       h('ul', { className: 'kms-uploads__list' }, items.map(function (it, i) {
         var err = it.state === 'error', up = it.state === 'uploading';
@@ -1020,10 +1030,29 @@
           h(Icon, { name: err ? 'warning' : it.state === 'done' ? 'check' : (it.icon || 'pdf'), size: 18, strokeWidth: 1.6, className: 'kms-uploads__icon' }),
           h('span', { className: 'kms-uploads__text' },
             h('span', { className: 'kms-uploads__name' }, it.name),
-            h('span', { className: 'kms-uploads__meta', role: 'status' }, up ? 'Загружается… ' + (it.progress || 0) + '%' : err ? it.error : (it.meta || 'Загружен')),
+            h('span', { className: 'kms-uploads__meta' }, up ? 'Загружается… ' + (it.progress || 0) + '%' : err ? it.error : (it.meta || 'Загружен')),
             up ? h('span', { className: 'kms-attach__bar', 'aria-hidden': 'true' }, h('span', { style: { width: (it.progress || 0) + '%' } })) : null),
-          err ? h(Button, { variant: 'text' }, it.actionLabel || 'Убрать') : null);
+          err ? h(Button, { variant: 'text', ariaLabel: (it.actionLabel || 'Убрать') + ' «' + it.name + '»' }, it.actionLabel || 'Убрать') : null);
       })));
+  }
+
+  // Picks a page to link a file to. Pages the member cannot edit are listed disabled with the reason.
+  function PagePicker(props) {
+    var id = React.useId ? React.useId() : 'kms-pp';
+    var items = props.items || [];
+    var focused = props.focused === undefined ? 0 : props.focused;
+    return h('div', { className: 'kms-menu kms-picker', style: props.style },
+      h('label', { htmlFor: id, className: 'kms-picker__label' }, props.label || 'Привязать к странице'),
+      h('input', { id: id, className: 'kms-access__input', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': id + '-l', 'aria-activedescendant': items.length ? id + '-o' + focused : undefined,
+        defaultValue: props.query, placeholder: props.placeholder || 'Название страницы' }),
+      items.length ? h('ul', { id: id + '-l', role: 'listbox', 'aria-label': 'Страницы', className: 'kms-picker__list' }, items.map(function (it, i) {
+        return h('li', { key: i, id: id + '-o' + i, role: 'option', 'aria-selected': String(i === focused), 'aria-disabled': it.disabled ? 'true' : undefined,
+          className: cx('kms-menuitem', it.disabled && 'kms-picker__off'), 'data-focused': i === focused ? 'true' : undefined },
+          h(Icon, { name: it.icon || 'page', size: 18, color: it.disabled ? 'var(--ink-muted)' : 'var(--navy)', strokeWidth: 1.5 }),
+          h('span', null, h('span', { className: 'kms-menuitem__title' }, it.title),
+            it.path || it.note ? h('span', { className: 'kms-menuitem__hint' }, it.note || it.path) : null));
+      })) : h('p', { className: 'kms-note', style: { padding: '8px 4px' } }, props.emptyText || 'Нет страниц с таким названием.'),
+      props.note ? h('p', { className: 'kms-menu__foot' }, props.note) : null);
   }
 
   // ---- Audio processing and the local helper (screen 10, ADR 0030) ----
@@ -1083,21 +1112,22 @@
       return h('div', { className: 'kms-pairing kms-pairing--paired', role: 'status' },
         h(Icon, { name: 'check', size: 22, strokeWidth: 2, className: 'kms-pairing__ok' }),
         h('div', null, h('p', { className: 'kms-pairing__title' }, 'Помощник подключён: ', props.device),
-          h('p', { className: 'kms-peek__desc' }, props.pairedNote || 'Он появится в выборе «На этом компьютере». Отключить его можно в настройках KMS.')));
+          h('p', { className: 'kms-peek__desc' }, props.pairedNote || 'Теперь KMS отправляет ему записи сам. Отключить помощник можно в Настройках KMS › Локальный помощник.')));
     }
     var expired = state === 'expired';
     return h('div', { className: 'kms-pairing' },
       h('ol', { className: 'kms-pairing__steps' }, steps.map(function (s, i) { return h('li', { key: i }, renderParts(s)); })),
       h('div', { className: cx('kms-pairing__codebox', expired && 'kms-pairing__codebox--expired') },
         h('span', { className: 'kms-pairing__label' }, 'Код подключения'),
-        h('span', { className: 'kms-pairing__code', 'aria-label': expired ? 'Код истёк' : 'Код подключения: ' + String(props.code || '').split('').join(' ') }, props.code),
-        expired ? null : h(Button, { variant: 'secondary', size: 'sm', icon: 'copy' }, 'Скопировать')),
+        h('span', { className: 'kms-pairing__code', 'aria-hidden': 'true' }, props.code),
+        h('span', { className: 'kms-vh' }, expired ? 'Код истёк' : String(props.code || '').split('').join(' ')),
+        expired ? null : h(Button, { variant: 'secondary', size: 'sm', icon: props.copied ? 'check' : 'copy' }, props.copied ? 'Скопировано' : 'Скопировать')),
       h('p', { className: cx('kms-pairing__expiry', expired && 'kms-pairing__expiry--expired'), role: 'status' },
         h(Icon, { name: expired ? 'warning' : 'clock', size: 15, strokeWidth: 1.8 }),
         expired ? 'Код истёк. Получите новый: старый больше не подойдёт.' : (props.expiry || 'Одноразовый, действует 15 минут')),
       h('div', { className: 'kms-actions' },
         h(Button, { variant: expired ? 'primary' : 'text', icon: 'refresh', size: expired ? 'sm' : undefined }, 'Новый код'),
-        expired ? null : h('span', { className: 'kms-note', role: 'status' }, h(Icon, { name: 'refresh', size: 15, strokeWidth: 1.8 }), props.waitingText || 'Ждём, когда помощник введёт код…')));
+        expired ? null : h('span', { className: 'kms-note', role: 'status' }, h(Icon, { name: 'refresh', size: 15, strokeWidth: 1.8 }), props.waitingText || 'Ждём, когда вы введёте код в помощнике…')));
   }
 
   // A desktop window frame for the local helper (a separate small app, not a browser page).
@@ -1117,7 +1147,7 @@
     return h('form', { className: 'kms-codefield', onSubmit: function (e) { e.preventDefault(); } },
       h('label', { htmlFor: id, className: 'kms-codefield__label' }, props.label || 'Код подключения из KMS'),
       h('div', { className: 'kms-codefield__row' },
-        h('input', { id: id, className: cx('kms-codefield__input', err && 'kms-codefield__input--error'), defaultValue: props.value, placeholder: props.placeholder || 'Например, K7Q-42M',
+        h('input', { id: id, className: cx('kms-codefield__input', err && 'kms-codefield__input--error'), defaultValue: props.value, placeholder: props.placeholder || '6 букв и цифр из KMS',
           autoComplete: 'off', spellCheck: false, 'aria-invalid': err ? 'true' : undefined, 'aria-describedby': id + '-m' }),
         h(Button, { type: 'submit' }, props.submitLabel || 'Подключить')),
       h('p', { id: id + '-m', className: cx('kms-codefield__msg', err && 'kms-codefield__msg--error'), role: err ? 'alert' : undefined },
@@ -1167,7 +1197,7 @@
   window.Kms = {
     GoogleButton: GoogleButton, AuthCard: AuthCard, WorkspaceList: WorkspaceList, FileState: FileState, FileAccess: FileAccess,
     FileTable: FileTable, FilePeek: FilePeek, Dropzone: Dropzone, UploadQueue: UploadQueue, Dialog: Dialog, DeviceStatus: DeviceStatus,
-    ModeChoice: ModeChoice, PairingCode: PairingCode, HelperWindow: HelperWindow, CodeField: CodeField, DeviceList: DeviceList, JobProgress: JobProgress,
+    ModeChoice: ModeChoice, PairingCode: PairingCode, PagePicker: PagePicker, HelperWindow: HelperWindow, CodeField: CodeField, DeviceList: DeviceList, JobProgress: JobProgress,
     Root: Root, Icon: Icon, Button: Button, SplitButton: SplitButton, Chip: Chip, RelationChip: RelationChip, Select: Select,
     Avatar: Avatar, Person: Person, WorkspaceHeading: WorkspaceHeading, SearchField: SearchField, Sidebar: Sidebar, NavGroup: NavGroup,
     NavItem: NavItem, SidebarFooter: SidebarFooter, AccountMenu: AccountMenu, HomeIntro: HomeIntro, Widget: Widget, WidgetActionsMenu: WidgetActionsMenu,

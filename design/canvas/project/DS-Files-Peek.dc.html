@@ -58,7 +58,7 @@ body{margin:0;background:var(--ground)}
   </div>
   </main>
   <x-import component-from-global-scope="Kms.FilePeek" icon="image" name="Карта побережья.png" meta="{{meta}}" text="{{text}}" links="{{links}}" access="{{access}}" access-open="{{yes}}" style="{{peekStyle}}">
-    <x-import component-from-global-scope="Kms.AccessPanel" title="Доступ к файлу" inherited="Файл прикреплён к странице «Вейрмут». Здесь его доступ можно только сузить: открыть файл тем, кто не видит страницу, нельзя." add-label="Открыть файл участнику" add-placeholder="Имя участника, который видит «Вейрмут»" members="{{members}}" general="{{general}}" footer="Борис и Дима видят страницу «Вейрмут», но не увидят на ней этот файл и не найдут его в поиске." style="{{panelStyle}}"></x-import>
+    <x-import component-from-global-scope="Kms.AccessPanel" title="Доступ к файлу" inherited="Файлы папки «Карты» по умолчанию видят все участники. Для этого файла доступ задан отдельно и заменяет доступ папки." add-label="Открыть файл участнику" add-placeholder="Имя участника" members="{{members}}" general="{{general}}" footer="Борис и Дима не увидят этот файл ни в папке, ни на странице «Вейрмут», ни в поиске. Вернуть доступ папки можно в меню файла." style="{{panelStyle}}"></x-import>
   </x-import>
 </div>
 </x-import>
@@ -73,17 +73,17 @@ class Component extends DCLogic {
       "crumbs": [{ "text": "Файлы", "href": "#" }, { "text": "Карты" }],
       "rows": [
         { "name": "Карта побережья.png", "icon": "image", "kind": "4096 × 3072", "state": { "state": "done" }, "access": { "label": "Вы и Аня", "restricted": true }, "links": [{ "text": "Вейрмут" }], "size": "12 МБ", "updated": "28 нояб.", "selected": true },
-        { "name": "Порт ночью.jpg", "icon": "image", "kind": "2400 × 1600", "state": { "state": "none" }, "access": { "label": "Как у страниц" }, "links": [{ "text": "Вейрмут" }], "size": "3,1 МБ", "updated": "28 нояб." }
+        { "name": "Порт ночью.jpg", "icon": "image", "kind": "2400 × 1600", "state": { "state": "none" }, "access": { "label": "Все участники" }, "links": [{ "text": "Вейрмут" }], "size": "3,1 МБ", "updated": "28 нояб." }
       ],
       "meta": ["Изображение PNG", "4096 × 3072", "12 МБ", "загрузила Вика 28 нояб."],
       "text": { "state": "done", "description": "Подписи на карте распознаны: «Соляная гавань», «Маяк Отлива» и ещё 14. Поиск находит карту по ним." },
       "links": [{ "text": "Вейрмут", "context": "прикреплён к странице" }],
-      "access": { "label": "Вы и Аня", "restricted": true, "description": "Уже, чем у страницы «Вейрмут»: остальные участники файл не видят." },
+      "access": { "label": "Вы и Аня", "restricted": true, "description": "Задан для этого файла вместо доступа папки «Карты» (все участники)." },
       "members": [
         { "name": "Вика", "you": true, "level": "Владелец", "hint": "Владелец пространства", "fixed": true },
         { "name": "Аня", "level": "Может читать" }
       ],
-      "general": { "label": "Остальные, кто видит «Вейрмут»", "hint": "Борис, Дима", "level": "Нет доступа" }
+      "general": { "label": "Остальные участники", "hint": "Борис, Дима", "level": "Нет доступа" }
     };
   }
 }
