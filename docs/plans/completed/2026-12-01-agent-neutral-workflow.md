@@ -18,11 +18,11 @@ Acceptance:
 - [x] Add the project skills `$design-iteration`, `$design-system-component` and `$claude-design-sync`. Mirror the Claude Design type's guide as `$claude-design-canvas`, and vendor `$impeccable` 4.11.1 with its license.
 - [x] Record ADR 0040. Update `AGENTS.md`, `CLAUDE.md`, the agent workflow, the design workflow, the workbench, the canvas reference, the catalog page and the harness map. Require a `## Shaping` section in new iteration records.
 - [x] Verify, including the cold-start test: a fresh agent answered all seven workflow questions from repository files. It found one real gap, that the pre-commit hook skips design checks without Node, now stated in the agent workflow.
-- [ ] Commit the milestone.
+- [x] Commit the milestone as `ddecaed`.
 
 ## Current State
 
-Branch `main`. Latest verified commit `d3a819f`. Design output is unchanged: the generated boards are byte-identical, so no Claude Design sync is needed for this milestone. `design:check` reports one warning: an undefined class `heading-widget` on `DS-States`, screen 1.
+Branch `main`. Latest verified commit `ddecaed`. Design output is unchanged: the generated boards are byte-identical, so no Claude Design sync is needed for this milestone. `design:check` reports one warning: an undefined class `heading-widget` on `DS-States`, screen 1.
 
 ## Decision Log
 
@@ -31,4 +31,4 @@ Branch `main`. Latest verified commit `d3a819f`. Design output is unchanged: the
 
 ## Next Step
 
-Commit the milestone. Then move this plan to `docs/plans/completed/` and continue the [KMS MVP design plan](2026-11-27-kms-mvp-design.md).
+Done. Continue the [KMS MVP design plan](../active/2026-11-27-kms-mvp-design.md), running each iteration with `$design-iteration`.

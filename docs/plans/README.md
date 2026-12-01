@@ -9,8 +9,7 @@ Execution plans for work that spans sessions, in the spirit of versioned plans t
 ## Active
 
 - [KMS MVP design](active/2026-11-27-kms-mvp-design.md)
-- [Agent-neutral design workflow](active/2026-12-01-agent-neutral-workflow.md)
 
 ## Completed
 
-None yet.
+- [Agent-neutral design workflow](completed/2026-12-01-agent-neutral-workflow.md)
