@@ -46,7 +46,7 @@ export declare function NavGroup(props: NavGroupProps): React.ReactElement | nul
 export interface NavItemProps { label: string; icon?: string; count?: number | string; indent?: boolean; current?: boolean; href?: string; as?: 'a' | 'button'; variant?: 'account'; initial?: string; expanded?: boolean; ariaLabel?: string; onClick?: () => void; }
 export declare function NavItem(props: NavItemProps): React.ReactElement | null;
 
-export interface AccountMenuProps { name: string; email?: string; focused?: number; signOutLabel?: string; style?: React.CSSProperties; }
+export interface AccountMenuProps { name: string; email?: string; focused?: number; docked?: boolean; signOutLabel?: string; style?: React.CSSProperties; }
 export declare function AccountMenu(props: AccountMenuProps): React.ReactElement | null;
 
 export interface HomeIntroProps { children?: React.ReactNode; customizeLabel?: string; onCustomize?: () => void; }
@@ -88,7 +88,7 @@ export declare function EmptyState(props: EmptyStateProps): React.ReactElement |
 export interface SkeletonProps { lines?: number; label?: string; }
 export declare function Skeleton(props: SkeletonProps): React.ReactElement | null;
 
-export interface ConfirmDialogProps { title: string; description?: string; confirmLabel?: string; cancelLabel?: string; tone?: 'danger'; open?: boolean; contained?: boolean; }
+export interface ConfirmDialogProps { title: string; description?: string; confirmLabel?: string; cancelLabel?: string; tone?: 'danger'; open?: boolean; contained?: boolean; placement?: 'center' | 'top'; }
 export declare function ConfirmDialog(props: ConfirmDialogProps): React.ReactElement | null;
 
 export declare const iconNames: string[];

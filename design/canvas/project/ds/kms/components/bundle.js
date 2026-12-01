@@ -177,7 +177,7 @@
       { title: 'Аккаунт', hint: 'Профиль, вход через Google, ключ AI API', icon: 'user' },
       { title: 'Настройки KMS', hint: 'Язык, тема, помощник распознавания на этом компьютере', icon: 'settings' }
     ];
-    return h('div', { className: 'kms-menu', style: props.style },
+    return h('div', { className: cx('kms-menu', props.docked && 'kms-menu--docked'), style: props.style },
       h('div', { className: 'kms-menu__head' }, h(Avatar, { initial: (props.name || '?').charAt(0), size: 36, tone: 'amber' }),
         h('span', { style: { display: 'flex', flexDirection: 'column', minWidth: 0 } },
           h('span', { style: { fontWeight: 600, fontSize: 15 } }, props.name),
@@ -386,7 +386,7 @@
   function ConfirmDialog(props) {
     var id = React.useId ? React.useId() : 'kms-dlg';
     if (props.open === false) return null;
-    return h('div', { className: 'kms-scrim', style: props.contained ? { position: 'absolute' } : undefined },
+    return h('div', { className: cx('kms-scrim', props.placement === 'top' && 'kms-scrim--top'), style: props.contained ? { position: 'absolute' } : undefined },
       h('div', { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': id + '-t', 'aria-describedby': id + '-d', className: 'kms-dialog' },
         h('h2', { id: id + '-t', className: 'kms-dialog__title' }, props.title),
         h('p', { id: id + '-d', className: 'kms-dialog__desc' }, props.description),

@@ -105,6 +105,8 @@
 
 /* Menus */
 .kms-menu { width: 296px; padding: var(--space-6); border-radius: var(--radius-xl); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-popover); }
+/* Docked: the account menu above the sidebar footer, outside the scrolling middle so it is never clipped. */
+.kms-menu--docked { position: fixed; left: var(--space-12); bottom: 116px; z-index: 40; }
 .kms-menu--compact { width: 248px; border-radius: var(--radius-lg); box-shadow: var(--shadow-menu); }
 .kms-menu__head { display: flex; align-items: center; gap: var(--space-10); padding: var(--space-10) var(--space-10) var(--space-12); margin-bottom: var(--space-4); border-bottom: 1px solid var(--line-soft); }
 .kms-menu__sep { height: 1px; margin: var(--space-4); background: var(--line-soft); }
@@ -117,7 +119,9 @@
 
 /* Widget */
 .kms-widget { height: 100%; min-width: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); }
-.kms-widget--half { flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px); }
+.kms-widget--half { flex: 0 1 calc(50% - 10px); min-width: min(100%, 400px); }
+/* A half widget keeps half the row even when it is alone; on narrow screens it takes the whole row. */
+@media (max-width: 1100px) { .kms-widget--half { flex-grow: 1; } }
 .kms-widget--full { flex: 1 1 100%; }
 .kms-widget--editing { position: relative; border: 1.5px dashed var(--navy); }
 .kms-widget__body { flex: 1; display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-20) var(--space-22); }
@@ -217,6 +221,7 @@
 
 /* Dialog */
 .kms-scrim { position: fixed; inset: 0; z-index: 20; display: flex; justify-content: center; align-items: center; padding: var(--space-24) var(--space-16); background: var(--scrim); }
+.kms-scrim--top { align-items: flex-start; padding-top: 240px; }
 .kms-dialog { width: min(100%, 500px); display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-24) var(--space-24) var(--space-20); border-radius: var(--radius-card); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-dialog); }
 .kms-dialog__title { margin: 0; font-family: var(--font-serif); font-size: 22px; font-weight: 600; line-height: 1.25; }
 .kms-dialog__desc { margin: 0; font-size: 15px; line-height: 1.5; }

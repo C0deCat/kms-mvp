@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Главная · состояния виджетов · KMS Catalog</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+    <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная" current="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Нижний город" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Гильдии и ордена" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Персонажи игроков"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Домашние правила" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="48"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции" count="12"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Квесты" count="9"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
+      <x-import component-from-global-scope="Kms.NavItem" icon="lock" label="Ширма мастера"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Карта региона"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="126"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="18"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="13"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px">
+  <div style="max-width: 1120px; display: flex; flex-direction: column; gap: 32px">
+
+    <header style="display: flex; flex-direction: column; gap: 16px">
+      <x-import component-from-global-scope="Kms.WorkspaceHeading" workspace="Пепел Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.SearchField" label="Поиск в пространстве «Пепел Вейрмута»"></x-import>
+    </header>
+
+    <section aria-label="Главная" style="display: flex; flex-direction: column; gap: 14px">
+      <x-import component-from-global-scope="Kms.HomeIntro"></x-import>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px">
+
+        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="Ближайшая сессия" kind="Первая запись" subtitle="{{nextSub}}">
+          <x-import component-from-global-scope="Kms.EmptyState" icon="calendar" title="Нет предстоящих сессий" description="Здесь появится первая сессия с датой позже сегодняшней.">
+            <x-import component-from-global-scope="Kms.Button">Новая сессия</x-import>
+            <x-import component-from-global-scope="Kms.Button" variant="secondary">Изменить фильтр</x-import>
+          </x-import>
+        </x-import>
+
+        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="NPC сессии 15" kind="Представление базы" subtitle="{{npcSub}}">
+          <x-import component-from-global-scope="Kms.EmptyState" icon="filter" title="Нет записей" description="В базе «NPC» нет записей с фильтром «Сессия: Сессия 15».">
+            <x-import component-from-global-scope="Kms.Button">Новая запись</x-import>
+            <x-import component-from-global-scope="Kms.Button" variant="secondary">Изменить фильтр</x-import>
+          </x-import>
+        </x-import>
+
+        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="Открытые квесты" kind="Представление базы" subtitle="Представление базы · источник удалён">
+          <x-import component-from-global-scope="Kms.EmptyState" icon="trash" title="База «Квесты» удалена" description="Выберите для виджета другую базу или уберите его с главной.">
+            <x-import component-from-global-scope="Kms.Button">Выбрать источник</x-import>
+            <x-import component-from-global-scope="Kms.Button" variant="secondary">Убрать виджет</x-import>
+          </x-import>
+        </x-import>
+
+        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="Недоступный виджет" kind="Представление базы" subtitle="Источник закрыт для вас">
+          <x-import component-from-global-scope="Kms.EmptyState" icon="lock" title="Нет доступа к источнику" description="Доступ к материалу этого виджета закрыт. Попросите доступ у владельца пространства или выберите другой источник.">
+            <x-import component-from-global-scope="Kms.Button">Выбрать источник</x-import>
+            <x-import component-from-global-scope="Kms.Button" variant="secondary">Убрать виджет</x-import>
+          </x-import>
+        </x-import>
+
+        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" kind="Недавние материалы" subtitle="Только ваши · все типы">
+          <x-import component-from-global-scope="Kms.EmptyState" icon="clock" title="Пока пусто" description="Здесь появятся страницы, записи и файлы, которые вы открываете или меняете."></x-import>
+        </x-import>
+
+        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="Под рукой" kind="Закреплённые ссылки" subtitle="Закреплённые ссылки">
+          <x-import component-from-global-scope="Kms.PinnedLinks" items="{{pinsVisible}}" hidden-count="{{one}}"></x-import>
+        </x-import>
+
+        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="Хроника кампании" kind="Предпросмотр страницы" subtitle="Предпросмотр страницы">
+          <x-import component-from-global-scope="Kms.Skeleton" label="Загрузка предпросмотра"></x-import>
+        </x-import>
+
+        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="NPC сессии 14" kind="Представление базы" subtitle="{{npcSub14}}">
+          <x-import component-from-global-scope="Kms.EmptyState" tone="error" title="Не удалось загрузить записи" description="Нет связи с сервером KMS. Проверьте подключение и повторите. Остальные виджеты работают.">
+            <x-import component-from-global-scope="Kms.Button">Повторить</x-import>
+          </x-import>
+        </x-import>
+
+        <section aria-labelledby="s-home" style="flex: 1 1 100%; min-width: 0; box-sizing: border-box; border: 1.5px dashed var(--navy); border-radius: var(--radius-card); padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+          <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 4px">
+            <h3 id="s-home" class="heading-widget" style="margin: 0; color: var(--ink)">На главной нет виджетов</h3>
+            <p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-muted); max-width: 60ch">Добавьте виджеты сами или начните с главной по умолчанию, которую подготовили для пространства.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <x-import component-from-global-scope="Kms.Button">Добавить виджет</x-import>
+            <x-import component-from-global-scope="Kms.Button" variant="secondary">Вернуть главную по умолчанию</x-import>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+  </div>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      yes: true,
+      one: 1,
+      npcSub14: ['Представление базы', { text: 'База «NPC»', href: '#' }],
+      pinsVisible: [
+        { title: 'Правила', kind: 'Страница', icon: 'page' },
+        { title: 'Персонажи игроков', kind: 'Страница', icon: 'page' },
+        { title: 'Квесты', kind: 'База', icon: 'database' }
+      ],
+      nextSub: ['Первая запись', { text: 'База «Сессии»', href: '#' }, 'предстоящие, по дате'],
+      npcSub: ['Представление базы', { text: 'База «NPC»', href: '#' }],
+      four: 4,
+      sessionProps: [
+        { label: 'Дата', value: 'Сегодня, 19:00' },
+        { label: 'Статус', value: { kind: 'select', text: 'Запланирована', tone: 'info' } },
+        { label: 'Игроки', value: [{ kind: 'person', text: 'Аня' }, { kind: 'person', text: 'Дима' }, { kind: 'person', text: 'Лёша' }, { kind: 'person', text: 'Соня' }] },
+        { label: 'Локации', value: [{ kind: 'relation', text: 'Соляные ворота' }, { kind: 'relation', text: 'Затопленный архив' }] },
+        { label: 'NPC', value: '4 записи' }
+      ],
+      recent: [
+        { callNumber: 'NPC 017', title: 'Илмар Ворс', kind: 'Запись базы «NPC»', meta: 'изменено вчера' },
+        { callNumber: 'PHB 2024 с. 361', title: 'Захват (Grappled)', kind: 'Фрагмент PDF', meta: 'открыто сегодня в 12:40' },
+        { callNumber: 'ДП 03', title: 'Отдых в пути', kind: 'Страница', meta: 'заменяет PHB 2024 с. 181' },
+        { callNumber: 'АУД 013', title: 'Запись сессии 13', kind: 'Аудиозапись', meta: 'транскрипт готов' },
+        { callNumber: 'ЛОК 004', title: 'Соляные ворота', kind: 'Запись базы «Локации»', meta: 'изменено 3 дня назад' }
+      ],
+      cols: [
+        { label: 'Имя', icon: 'text' },
+        { label: 'Фракция', icon: 'relation' },
+        { label: 'Локация', icon: 'relation' },
+        { label: 'Отношение', icon: 'select' },
+        { label: 'Связан с', icon: 'user' },
+        { label: 'Изменено', icon: 'clock' }
+      ],
+      rows: [
+        [{ kind: 'title', text: 'Илмар Ворс' }, { kind: 'relation', text: 'Гильдия соли' }, { kind: 'relation', text: 'Соляные ворота' }, { kind: 'select', text: 'Нейтрален' }, { kind: 'person', text: 'Аня' }, { kind: 'muted', text: 'вчера' }],
+        [{ kind: 'title', text: 'Мара Кельд' }, { kind: 'relation', text: 'Речные клинки' }, { kind: 'relation', text: 'Затопленный архив' }, { kind: 'select', text: 'Враждебна', tone: 'danger' }, { kind: 'empty' }, { kind: 'muted', text: '3 дня назад' }],
+        [{ kind: 'title', text: 'Брат Отис' }, { kind: 'relation', text: 'Орден Пепла' }, { kind: 'relation', text: 'Часовня на сваях' }, { kind: 'select', text: 'Союзник', tone: 'success' }, { kind: 'person', text: 'Дима' }, { kind: 'muted', text: '21 нояб.' }],
+        [{ kind: 'title', text: 'Тесса Вейл' }, { kind: 'empty' }, { kind: 'relation', text: 'Причал у Соляных ворот' }, { kind: 'select', text: 'Неизвестно' }, { kind: 'empty' }, { kind: 'muted', text: '21 нояб.' }]
+      ],
+      pins: [
+        { title: 'Правила', kind: 'Страница', icon: 'page' },
+        { title: 'Ширма мастера', kind: 'Доска', icon: 'lock' },
+        { title: 'PHB 2024', kind: 'PDF · папка «Правила»', icon: 'pdf' },
+        { title: 'Карта нижнего города', kind: 'PDF', icon: 'pdf' },
+        { title: 'Квесты', kind: 'База', icon: 'database' },
+        { title: 'Персонажи игроков', kind: 'Страница', icon: 'page' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

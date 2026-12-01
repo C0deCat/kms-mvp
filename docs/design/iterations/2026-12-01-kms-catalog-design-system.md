@@ -36,6 +36,21 @@ The user also asked for a collapsible sidebar whose header and footer are always
 
 The [home on components](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Home) was checked in the built-in browser in the full-window view: labels, the full-height sidebar, collapsing and expanding, a 560px tall window with a scrolling sidebar middle, the database view header, and the table width. The design system's component previews were checked once before the fixes.
 
+## Home States on Components
+
+The user asked to move the remaining round 2 screens to the components. They are on the same canvas page, generated from the home artboard so the sidebar, header, and data stay identical:
+
+| Artboard | What it shows |
+| --- | --- |
+| [Главная · настройка · KMS Catalog](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Edit) | Edit mode with `EditBar`, `StatusLine` with undo, `Widget editing` for each widget with the NPC actions menu open, and `AddWidgetPanel`. |
+| [Главная · меню аккаунта · KMS Catalog](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Menu) | The home with `AccountMenu` docked above the sidebar footer and the account button pressed. |
+| [Главная · подтверждение сброса · KMS Catalog](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Reset) | Edit mode with `ConfirmDialog` open near the top over the scrim. |
+| [Главная · состояния виджетов · KMS Catalog](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-States) | Every widget state with `EmptyState`, `PinnedLinks` with a hidden link, `Skeleton`, an error, and the empty home. |
+
+Three component changes came with them. `AccountMenu` takes `docked`, so it sits above the sidebar footer outside the scrolling middle, which would clip it. `ConfirmDialog` takes `placement="top"`. A half-width widget no longer grows to fill a row when it is alone, which edit mode shows after a widget is removed; below 1100px it still takes the whole row. The empty home tile stays markup built from tokens and buttons.
+
+All four artboards were checked in the built-in browser at 1440 by 900. An open canvas may keep the previous stylesheet until the page is reloaded.
+
 ## Verdict
 
-Verification Needed. The user reviews the design system and the home on components. Dialogue acceptance starts once the prototype exists.
+Verification Needed. The user reviews the design system and the home with its states on components. Dialogue acceptance starts once the prototype exists.
