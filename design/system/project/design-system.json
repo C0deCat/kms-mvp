@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Claude",
-    "at": "2026-12-01T09:17:48Z",
+    "at": "2026-12-01T09:30:25Z",
     "via": "Claude Code",
-    "note": "Review fixes: audience label static for non-owners, popover disables members without page access, quote role names, lang on sources, visible add label"
+    "note": "Block access note: the workspace owner sees all blocks (ADR 0028)"
   },
   "layout": "files",
   "libraries": [

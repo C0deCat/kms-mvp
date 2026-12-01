@@ -836,7 +836,7 @@
             h('span', { className: 'kms-access__who' }, h('span', null, m.name, m.you ? ' (' + (m.youNote || 'вы') + ')' : ''),
               m.noAccess ? h('span', { className: 'kms-access__hint' }, 'Нет доступа к странице') : null)));
         }))),
-      h('p', { className: 'kms-access__note', style: { margin: 0 } }, props.note || 'Остальные не увидят блок и не узнают о нём: ни на странице, ни в поиске, ни в экспорте.'));
+      h('p', { className: 'kms-access__note', style: { margin: 0 } }, props.note || 'Остальные не увидят блок и не узнают о нём: ни на странице, ни в поиске, ни в экспорте. Владелец пространства видит все блоки.'));
   }
 
   function MobileBar(props) {

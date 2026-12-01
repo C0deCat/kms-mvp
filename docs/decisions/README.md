@@ -33,6 +33,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0025](0025-acceptance-on-artboards.md) | Accept dialogue on artboards and specify the behavior they cannot show | Accepted |
 | [0026](0026-replaces-link-in-editor.md) | Create Replaces references in the editor and the PDF viewer | Accepted |
 | [0027](0027-note-page-editor-and-restricted-blocks.md) | Edit pages in place and show restricted blocks only to their audience | Accepted |
+| [0028](0028-workspace-owner-sees-all.md) | The workspace owner can view all content | Accepted |
 
 ## Writing an ADR
 

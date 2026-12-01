@@ -31,6 +31,7 @@ The validator searches the artboards on current canvas pages for the phrases in 
 | Access (page, block, file) | Доступ | Access | `Разрешения` |
 | Can edit / Can read / No access | Может редактировать / Может читать / Нет доступа | Can edit / Can read / No access | |
 | Owner (access level) | Владелец | Owner | |
+| Workspace owner | Владелец пространства | Workspace owner | |
 | Restricted block | Скрытый блок | Restricted block | |
 | Personal note | Личная заметка | Personal note | |
 | House rule (TTRPG module) | Домашнее правило | House rule | |

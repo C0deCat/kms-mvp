@@ -48,9 +48,9 @@ body{margin:0;background:var(--ground)}
   </x-import>
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 72px clamp(48px, 6vw, 96px)">
   <article class="kms-page">
-    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Подозрения Сони" meta="{{meta}}" save="saved" access-label="Только Вы" access-icon="lock" access-open="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Подозрения Сони" meta="{{meta}}" save="saved" access-label="Личная" access-icon="lock" access-open="{{yes}}"></x-import>
     <div style="position: relative; height: 0; z-index: 6"><div style="position: absolute; right: 0; top: -8px">
-      <x-import component-from-global-scope="Kms.AccessPanel" title="Доступ к заметке «Подозрения Сони»" inherited="Личная заметка: её видите только вы, пока не откроете её участникам." members="{{members}}" general="{{general}}" add-label="Открыть заметку участнику" add-placeholder="Имя участника"></x-import>
+      <x-import component-from-global-scope="Kms.AccessPanel" title="Доступ к заметке «Подозрения Сони»" inherited="Личная заметка: её видите вы и владелец пространства. Другим участникам откройте её сами." members="{{members}}" general="{{general}}" add-label="Открыть заметку участнику" add-placeholder="Имя участника"></x-import>
     </div></div>
     <div class="kms-page__body">
     <x-import component-from-global-scope="Kms.Block" content="{{p1}}" editable="{{yes}}"></x-import>
@@ -109,11 +109,17 @@ class Component extends DCLogic {
           "level": "Владелец",
           "fixed": true,
           "hint": "Создала заметку"
+        },
+        {
+          "name": "Вика",
+          "level": "Может читать",
+          "fixed": true,
+          "hint": "Владелец пространства: видит всё в пространстве"
         }
       ],
       "general": {
         "label": "Остальные участники",
-        "hint": "Все, кроме вас",
+        "hint": "Все, кроме вас и владельца пространства",
         "level": "Нет доступа"
       }
     };
