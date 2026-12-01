@@ -42,7 +42,7 @@ The current state of each screen on the [canvas](https://claude.ai/artifact/5P2R
 | 1 | Workspace Home | Confirmed | Partial | None | Verification Needed |
 | 2 | Notion Import Wizard | Confirmed | Complete | None | Accepted |
 | 3 | Note Page and Editor | Confirmed | Complete | None | Accepted |
-| 4 | Record Database and Entity Card | Not started | Not started | None | Not started |
+| 4 | Record Database and Entity Card | Confirmed | Complete | None | Accepted |
 | 5 | File Library | Confirmed | Complete | None | Accepted |
 | 6 | PDF Viewer | Confirmed | Complete | None | Accepted |
 | 7 | Workspace Search | Confirmed | Complete | None | Accepted |
@@ -62,3 +62,5 @@ A third iteration treats recordings as ordinary files linked from the session te
 Source: V. A. Smolkin, *Product Design* (2026), pp. 6–12.
 
 Screen 12 is Accepted on the [Settings artboards](iterations/2026-12-01-settings.md), including both entry points, the owner and member views, and the parts that close F-16.
+
+Screen 4 is Accepted on the [database and entity artboards](iterations/2026-12-01-record-database.md), covering saved tables, linked records, templates, random draws, and player access.

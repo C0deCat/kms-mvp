@@ -846,6 +846,294 @@
       "w": 1440,
       "x": 3040,
       "y": 9240
+    },
+    "DS-Database-Table.dc.html": {
+      "expand": "fill",
+      "h": 890,
+      "page": "screen-04",
+      "title": "НПС · представление сессии",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Database-Allies.dc.html": {
+      "expand": "fill",
+      "h": 890,
+      "page": "screen-04",
+      "title": "НПС · сохранённое представление",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "DS-Database-Search.dc.html": {
+      "expand": "fill",
+      "h": 890,
+      "page": "screen-04",
+      "title": "НПС · поиск по таблице",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "DS-Database-Filter.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "page": "screen-04",
+      "title": "НПС · расширенный фильтр",
+      "w": 1440,
+      "x": 0,
+      "y": 1010
+    },
+    "DS-Database-NoResults.dc.html": {
+      "expand": "fill",
+      "h": 890,
+      "page": "screen-04",
+      "title": "НПС · фильтр без результатов",
+      "w": 1440,
+      "x": 3040,
+      "y": 1010
+    },
+    "DS-Database-Sort.dc.html": {
+      "expand": "fill",
+      "h": 940,
+      "page": "screen-04",
+      "title": "НПС · сортировка",
+      "w": 1440,
+      "x": 0,
+      "y": 2210
+    },
+    "DS-Database-View.dc.html": {
+      "expand": "fill",
+      "h": 940,
+      "page": "screen-04",
+      "title": "НПС · параметры представления",
+      "w": 1440,
+      "x": 1520,
+      "y": 2210
+    },
+    "DS-Database-Property.dc.html": {
+      "expand": "fill",
+      "h": 940,
+      "page": "screen-04",
+      "title": "НПС · меню свойства",
+      "w": 1440,
+      "x": 3040,
+      "y": 2210
+    },
+    "DS-Database-Selected.dc.html": {
+      "expand": "fill",
+      "h": 890,
+      "page": "screen-04",
+      "title": "НПС · выбранные строки",
+      "w": 1440,
+      "x": 0,
+      "y": 3270
+    },
+    "DS-Database-Peek.dc.html": {
+      "expand": "fill",
+      "h": 940,
+      "page": "screen-04",
+      "title": "НПС · боковой просмотр",
+      "w": 1440,
+      "x": 1520,
+      "y": 3270
+    },
+    "DS-Database-Record.dc.html": {
+      "expand": "fill",
+      "h": 950,
+      "page": "screen-04",
+      "title": "Илмар Ворс · карточка",
+      "w": 1440,
+      "x": 3040,
+      "y": 3270
+    },
+    "DS-Database-SecondRecord.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-04",
+      "title": "Лена Край",
+      "w": 1440,
+      "x": 0,
+      "y": 4340
+    },
+    "DS-Database-ThirdRecord.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-04",
+      "title": "Саль Тихий",
+      "w": 1440,
+      "x": 1520,
+      "y": 4340
+    },
+    "DS-Database-FourthRecord.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-04",
+      "title": "Ночной дозорный",
+      "w": 1440,
+      "x": 3040,
+      "y": 4340
+    },
+    "DS-Database-Location.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-04",
+      "title": "Северная переправа · карточка",
+      "w": 1440,
+      "x": 0,
+      "y": 5360
+    },
+    "DS-Database-Faction.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-04",
+      "title": "Гильдия паромщиков · карточка",
+      "w": 1440,
+      "x": 1520,
+      "y": 5360
+    },
+    "DS-Database-Templates.dc.html": {
+      "expand": "fill",
+      "h": 940,
+      "page": "screen-04",
+      "title": "НПС · меню шаблонов",
+      "w": 1440,
+      "x": 3040,
+      "y": 5360
+    },
+    "DS-Database-NewRecord.dc.html": {
+      "expand": "fill",
+      "h": 920,
+      "page": "screen-04",
+      "title": "НПС · запись из шаблона",
+      "w": 1440,
+      "x": 0,
+      "y": 6420
+    },
+    "DS-Database-BlankRecord.dc.html": {
+      "expand": "fill",
+      "h": 890,
+      "page": "screen-04",
+      "title": "НПС · пустая новая запись",
+      "w": 1440,
+      "x": 1520,
+      "y": 6420
+    },
+    "DS-Database-TemplateEdit.dc.html": {
+      "expand": "fill",
+      "h": 920,
+      "page": "screen-04",
+      "title": "НПС · редактирование шаблона",
+      "w": 1440,
+      "x": 3040,
+      "y": 6420
+    },
+    "DS-Database-TemplateNew.dc.html": {
+      "expand": "fill",
+      "h": 920,
+      "page": "screen-04",
+      "title": "НПС · новый шаблон",
+      "w": 1440,
+      "x": 0,
+      "y": 7460
+    },
+    "DS-Database-Random.dc.html": {
+      "expand": "fill",
+      "h": 890,
+      "page": "screen-04",
+      "title": "Случайные встречи · взвешенные строки",
+      "w": 1440,
+      "x": 1520,
+      "y": 7460
+    },
+    "DS-Database-RandomDraw.dc.html": {
+      "expand": "fill",
+      "h": 940,
+      "page": "screen-04",
+      "title": "Случайные встречи · результат броска",
+      "w": 1440,
+      "x": 3040,
+      "y": 7460
+    },
+    "DS-Database-RandomEmpty.dc.html": {
+      "expand": "fill",
+      "h": 890,
+      "page": "screen-04",
+      "title": "Случайные встречи · нет строк",
+      "w": 1440,
+      "x": 0,
+      "y": 8520
+    },
+    "DS-Database-Player.dc.html": {
+      "expand": "fill",
+      "h": 890,
+      "page": "screen-04",
+      "title": "НПС · вид игрока",
+      "w": 1440,
+      "x": 1520,
+      "y": 8520
+    },
+    "DS-Database-PlayerRecord.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-04",
+      "title": "Илмар Ворс · вид игрока",
+      "w": 1440,
+      "x": 3040,
+      "y": 8520
+    },
+    "DS-Database-Empty.dc.html": {
+      "expand": "fill",
+      "h": 890,
+      "page": "screen-04",
+      "title": "НПС · пустая база",
+      "w": 1440,
+      "x": 1520,
+      "y": 10560
+    },
+    "DS-Database-Filtered.dc.html": {
+      "expand": "fill",
+      "h": 890,
+      "page": "screen-04",
+      "title": "НПС · фильтр применён",
+      "w": 1440,
+      "x": 1520,
+      "y": 1010
+    },
+    "DS-Database-PlayerSecond.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-04",
+      "title": "Лена Край · редактирование игроком",
+      "w": 1440,
+      "x": 0,
+      "y": 9540
+    },
+    "DS-Database-PlayerThird.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-04",
+      "title": "Саль Тихий · вид игрока",
+      "w": 1440,
+      "x": 1520,
+      "y": 9540
+    },
+    "DS-Database-PlayerLocation.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-04",
+      "title": "Северная переправа · вид игрока",
+      "w": 1440,
+      "x": 3040,
+      "y": 9540
+    },
+    "DS-Database-PlayerFaction.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-04",
+      "title": "Гильдия паромщиков · вид игрока",
+      "w": 1440,
+      "x": 0,
+      "y": 10560
     }
   },
   "createdOnFiles": {
@@ -972,6 +1260,14 @@
       "maxW": 4480,
       "x": 0,
       "y": -300
+    },
+    "screen-04-title": {
+      "kind": "title1",
+      "page": "screen-04",
+      "text": "База и карточка записи · НПС",
+      "maxW": 4480,
+      "x": 0,
+      "y": -300
     }
   },
   "order": [
@@ -1068,7 +1364,39 @@
     "DS-Settings-MemberModule.dc.html",
     "DS-Settings-MemberAccount.dc.html",
     "DS-Settings-MemberKms.dc.html",
-    "DS-Settings-ModuleEmpty.dc.html"
+    "DS-Settings-ModuleEmpty.dc.html",
+    "DS-Database-Table.dc.html",
+    "DS-Database-Allies.dc.html",
+    "DS-Database-Search.dc.html",
+    "DS-Database-Filter.dc.html",
+    "DS-Database-Filtered.dc.html",
+    "DS-Database-NoResults.dc.html",
+    "DS-Database-Sort.dc.html",
+    "DS-Database-View.dc.html",
+    "DS-Database-Property.dc.html",
+    "DS-Database-Selected.dc.html",
+    "DS-Database-Peek.dc.html",
+    "DS-Database-Record.dc.html",
+    "DS-Database-SecondRecord.dc.html",
+    "DS-Database-ThirdRecord.dc.html",
+    "DS-Database-FourthRecord.dc.html",
+    "DS-Database-Location.dc.html",
+    "DS-Database-Faction.dc.html",
+    "DS-Database-Templates.dc.html",
+    "DS-Database-NewRecord.dc.html",
+    "DS-Database-BlankRecord.dc.html",
+    "DS-Database-TemplateEdit.dc.html",
+    "DS-Database-TemplateNew.dc.html",
+    "DS-Database-Random.dc.html",
+    "DS-Database-RandomDraw.dc.html",
+    "DS-Database-RandomEmpty.dc.html",
+    "DS-Database-Player.dc.html",
+    "DS-Database-PlayerRecord.dc.html",
+    "DS-Database-PlayerSecond.dc.html",
+    "DS-Database-PlayerThird.dc.html",
+    "DS-Database-PlayerLocation.dc.html",
+    "DS-Database-PlayerFaction.dc.html",
+    "DS-Database-Empty.dc.html"
   ],
   "pages": [
     {
@@ -1090,6 +1418,10 @@
     {
       "id": "screen-03",
       "name": "3 · Note Page and Editor"
+    },
+    {
+      "id": "screen-04",
+      "name": "4 · Record Database and Entity Card"
     },
     {
       "id": "screen-05",

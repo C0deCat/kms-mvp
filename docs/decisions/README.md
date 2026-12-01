@@ -48,6 +48,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0040](0040-agent-neutral-design-workflow.md) | Agent-neutral design workflow | Accepted |
 | [0041](0041-screens-04-08-12-milestone.md) | Screens 12, 4 and 8 as one sequential milestone | Accepted |
 | [0042](0042-settings-window-catalog.md) | Compose the Settings window from Catalog components | Accepted |
+| [0043](0043-record-database-catalog.md) | Build the record database dialogue from Catalog components | Accepted |
 
 ## Writing an ADR
 

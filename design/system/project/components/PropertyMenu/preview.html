@@ -1,0 +1,9 @@
+<!-- @dsCard group="Database" height=390 -->
+<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
+<div id="root" style="padding: 16px"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h(K.PropertyMenu,{title:'Локация',type:'Связь',items:[{label:'Переименовать',icon:'edit'},{label:'Фильтровать',icon:'filter'},{label:'Скрыть в представлении',icon:'eyeOff'}]})));
+})();
+</script>

@@ -1,9 +1,26 @@
-<!-- @dsCard group="Data" height=320 -->
+<!-- @dsCard group="Data" height=660 -->
 <style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
 <div id="root" style="padding: 16px; background: var(--ground);"></div>
 <script>
 (function () {
   var h = React.createElement, K = window.Kms;
-  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('div', {style:{background:'var(--surface)', padding:'0 22px', border:'1px solid var(--line)', borderRadius:14}}, h(K.DataTable, {columns:[{label:'Имя', icon:'text'}, {label:'Фракция', icon:'relation'}, {label:'Отношение', icon:'select'}, {label:'Связан с', icon:'user'}], rows:[[{kind:'title', text:'Илмар Ворс'}, {kind:'relation', text:'Гильдия соли'}, {kind:'select', text:'Нейтрален'}, {kind:'person', text:'Аня'}], [{kind:'title', text:'Мара Кельд'}, {kind:'relation', text:'Речные клинки'}, {kind:'select', text:'Враждебна', tone:'danger'}, {kind:'empty'}]]}))));
+  var columns = [
+    { label: 'Имя', icon: 'text' }, { label: 'Фракция', icon: 'relation' },
+    { label: 'Сессии', icon: 'list' }, { label: 'Следующая встреча', icon: 'calendar' }
+  ];
+  var rows = [[
+    { kind: 'title', text: 'Илмар Ворс' }, { kind: 'relation', text: 'Гильдия паромщиков' },
+    { kind: 'rollup', text: '3' }, { kind: 'date', text: '28 ноября', dateTime: '2026-11-28' }
+  ]];
+  var database = {
+    label: 'НПС', tabs: [{ label: 'Сессия 14', active: true }, { label: 'Союзники' }],
+    tools: [{ label: 'Фильтр', icon: 'filter' }, { label: 'Сортировка', icon: 'list' }],
+    selectable: true, selectedRows: [0], openRow: 0, addProperty: true, newLabel: 'Новая',
+    filters: [{ label: 'Сессия: Сессия 14' }], calculations: [{ label: 'Количество', value: 1 }, null, { label: 'Сумма', value: 3 }]
+  };
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null,
+    h('div', { style: { display: 'grid', gap: 24 } },
+      h(K.DataTable, { columns: columns, rows: rows, database: database }),
+      h(K.DataTable, { columns: columns, rows: rows, flush: false }))));
 })();
 </script>

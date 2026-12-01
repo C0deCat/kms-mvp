@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>НПС · редактирование шаблона</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+      <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="НПС" count="48" current="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Случайные встречи"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="9"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="4" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Карты" count="2" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="3" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)">
+  <div style="max-width: 1060px; display: flex; flex-direction: column; gap: 24px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="НПС · базовый" breadcrumbs="{{crumbs}}" menu="{{no}}" access="{{no}}" save="saved"></x-import>
+<div style="max-width: 720px; display: flex; flex-direction: column; gap: 12px">
+    <x-import component-from-global-scope="Kms.Field" label="Название шаблона" value="НПС · базовый"></x-import>
+
+    <x-import component-from-global-scope="Kms.Field" kind="select" label="Локация" value="Северная переправа" options="{{locations}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Field" kind="select" label="Отношение" value="Нейтральное" options="{{dispositions}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="История"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" content="Добавьте, где найти персонажа, чего он хочет и что готов рассказать." editable="{{yes}}"></x-import>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+    <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-Database-Table">Сохранить шаблон</x-import>
+
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" href="#artboard-DS-Database-Table">Отмена</x-import>
+</div></div>
+  </div>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":920}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "locations": [
+        "Северная переправа",
+        "Вейрмут",
+        "Нижний город"
+      ],
+      "dispositions": [
+        "Союзник",
+        "Нейтральное",
+        "Враждебное"
+      ],
+      "crumbs": [
+        {
+          "text": "Базы"
+        },
+        {
+          "text": "НПС",
+          "href": "#artboard-DS-Database-Table"
+        },
+        {
+          "text": "Редактирование шаблона"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

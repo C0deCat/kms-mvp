@@ -11,6 +11,7 @@ Link canvas items in the records using the canvas URL plus a fragment. The links
 - [KMS Catalog design system](iterations/2026-12-01-kms-catalog-design-system.md)
 - [Workspace search](iterations/2026-12-01-workspace-search.md)
 - [Note page and editor](iterations/2026-12-01-note-page.md)
+- [Record database and entity card](iterations/2026-12-01-record-database.md)
 - [Sign-in and invitation](iterations/2026-12-01-sign-in.md)
 - [Settings](iterations/2026-12-01-settings.md)
 - [File library](iterations/2026-12-01-file-library.md)

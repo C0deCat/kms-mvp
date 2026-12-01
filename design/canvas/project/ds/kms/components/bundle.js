@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"},{"name":"Field"},{"name":"AudienceChoice"},{"name":"Stepper"},{"name":"FieldMapping"},{"name":"ImportReport"},{"name":"TaskProgress"},{"name":"PdfViewer"},{"name":"FragmentActions"},{"name":"AudioPlayer"},{"name":"TranscriptTable"},{"name":"RecapDraft"},{"name":"SettingsWindow"},{"name":"SettingRow"},{"name":"MemberList"},{"name":"ApiKeyField"},{"name":"SourceVersionList"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"},{"name":"Field"},{"name":"AudienceChoice"},{"name":"Stepper"},{"name":"FieldMapping"},{"name":"ImportReport"},{"name":"TaskProgress"},{"name":"PdfViewer"},{"name":"FragmentActions"},{"name":"AudioPlayer"},{"name":"TranscriptTable"},{"name":"RecapDraft"},{"name":"SettingsWindow"},{"name":"SettingRow"},{"name":"MemberList"},{"name":"ApiKeyField"},{"name":"SourceVersionList"},{"name":"FilterBuilder"},{"name":"PropertyMenu"},{"name":"RecordPeek"},{"name":"PropertyList"},{"name":"TemplateMenu"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -41,6 +41,9 @@
     pin: 'M9 4h6 M10 4v6l-3 4h10l-3-4V4 M12 14v6',
     calendar: 'M4 6h16v14H4z M4 10h16 M8.5 3.5v4 M15.5 3.5v4',
     filter: 'M4 6h16 M7 12h10 M10 18h4',
+    dice: 'M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M8 8h.01 M12 12h.01 M16 16h.01',
+    number: 'M9 4L7 20 M17 4l-2 16 M4 9h16 M3 15h16',
+    eyeOff: 'M3 3l18 18 M10 10a3 3 0 0 0 4 4 M6 6a16 16 0 0 0-4 6s4 6 10 6c2 0 4-.7 5-1.5 M9 6.5c1-.3 2-.5 3-.5 6 0 10 6 10 6s-1 2-2.5 3',
     trash: 'M5 7h14 M10 7V4.5h4V7 M7 7l1 13h8l1-13',
     warning: 'M12 4l9 16H3z M12 10v4.5 M12 17.5h.01',
     relation: 'M7 17L17 7 M9 7h8v8',
@@ -117,8 +120,8 @@
 
   function SplitButton(props) {
     return h('div', { className: 'kms-split' },
-      h(Button, { size: 'sm', onClick: props.onClick }, props.children || 'Новая'),
-      h(Button, { size: 'sm', icon: 'chevronDown', iconOnly: true, hasPopup: 'menu', ariaLabel: props.menuLabel || 'Создать из шаблона' }));
+      h(Button, { size: 'sm', href: props.href, onClick: props.onClick }, props.children || 'Новая'),
+      h(Button, { size: 'sm', icon: 'chevronDown', iconOnly: true, hasPopup: 'menu', href: props.menuHref, expanded: props.expanded, ariaLabel: props.menuLabel || 'Создать из шаблона' }));
   }
 
   function Chip(props) {
@@ -317,25 +320,90 @@
       case 'relation': return h(RelationChip, { href: c.href }, c.text);
       case 'select': return h(Select, { tone: c.tone }, c.text);
       case 'person': return h(Person, { name: c.text, initial: c.initial, size: c.size });
+      case 'rollup': return h('span', { className: 'kms-db__rollup' }, c.text);
+      case 'date': return h('time', { className: 'kms-db__date', dateTime: c.dateTime }, c.text);
       case 'muted': return h('span', { className: 'kms-table__muted' }, c.text);
       default: return c.text;
     }
   }
 
+  function tableSelection(label, checked, onChange) {
+    return h('label', { className: 'kms-db__check' }, h('input', { type: 'checkbox', 'aria-label': label, defaultChecked: checked, onChange: onChange }));
+  }
+
+  function databaseControls(db) {
+    return h(Fragment, null,
+      h('div', { className: 'kms-db__bar' },
+        h('nav', { className: 'kms-db__tabs', 'aria-label': 'Представления базы' }, (db.tabs || []).map(function (tab) {
+          return h('a', { key: tab.label, href: tab.href || '#', 'aria-current': tab.active ? 'page' : undefined }, tab.label);
+        })),
+        h('div', { className: 'kms-db__tools' },
+          typeof db.search === 'string' ? h(Field, { label: 'Поиск в базе', kind: 'search', hideLabel: true, placeholder: 'Поиск в базе', value: db.search }) : null,
+          (db.tools || []).map(function (tool) {
+            return h(Button, { key: tool.label, size: 'sm', variant: tool.active ? 'secondary' : 'ghost',
+              icon: tool.icon, className: 'kms-db__tool', href: tool.href, ariaLabel: tool.label, onClick: tool.onClick }, tool.label);
+          }),
+          !db.readOnly && db.newLabel ? h(SplitButton, { href: db.newHref, menuHref: db.menuHref, expanded: db.menuOpen }, db.newLabel) : null)),
+      db.filters && db.filters.length ? h('div', { className: 'kms-db__filters', 'aria-label': 'Активные фильтры' },
+        db.filters.map(function (filter) { return h(Chip, { key: filter.label, active: true, icon: 'filter', onClick: filter.onClick }, filter.label); }),
+        db.clearHref ? h(Button, { size: 'sm', variant: 'text', href: db.clearHref }, 'Сбросить фильтры') : null) : null);
+  }
+
   function DataTable(props) {
     var cols = props.columns || [];
-    return h('div', { className: 'kms-tablewrap', style: props.flush === false ? { margin: 0 } : undefined },
-      h('table', { className: 'kms-table', style: props.minWidth ? { minWidth: props.minWidth } : undefined },
-        h('thead', null, h('tr', null, cols.map(function (c, i) {
-          return h('th', { key: i, scope: 'col' }, h('span', null, c.icon ? h(Icon, { name: c.icon, size: 14 }) : null, c.label));
-        }))),
-        h('tbody', null, (props.rows || []).map(function (r, i) {
-          return h('tr', { key: i }, r.map(function (c, j) { return h('td', { key: j }, renderCell(c)); }));
+    var rows = props.rows || [];
+    var db = props.database;
+    var selectable = db && db.selectable && !db.readOnly;
+    var extend = db && db.addProperty && !db.readOnly;
+    var calculations = db && db.calculations;
+    var table = h('div', { className: 'kms-tablewrap', style: props.flush === false ? { margin: 0 } : undefined,
+        tabIndex: db ? 0 : undefined, role: db ? 'region' : undefined, 'aria-label': db ? db.label : undefined },
+      h('table', { className: 'kms-table', style: props.minWidth ? { minWidth: props.minWidth } : undefined, 'aria-label': db ? db.label : undefined },
+        h('thead', null, h('tr', null,
+          selectable ? h('th', { className: 'kms-db__selection', scope: 'col' }, tableSelection('Выбрать все видимые записи', db.selectedRows && rows.length > 0 && db.selectedRows.length === rows.length, db.onSelectAll)) : null,
+          cols.map(function (c, i) {
+            return h('th', { key: i, scope: 'col' }, c.href || c.onOpen
+              ? h(Button, { variant: 'ghost', size: 'sm', icon: c.icon, href: c.href, onClick: c.onOpen, ariaLabel: 'Свойство: ' + c.label }, c.label)
+              : h('span', null, c.icon ? h(Icon, { name: c.icon, size: 14 }) : null, c.label));
+          }),
+          extend ? h('th', { scope: 'col' }, h(Button, { variant: 'ghost', size: 'sm', icon: 'plus', iconOnly: true, ariaLabel: 'Добавить свойство', onClick: db.onAddProperty })) : null)),
+        h('tbody', null, rows.map(function (r, i) {
+          var first = r[0];
+          var title = first && first.text || (typeof first === 'string' ? first : 'Запись');
+          var selected = !!(selectable && (db.selectedRows || []).indexOf(i) >= 0);
+          var open = db && db.openRow === i;
+          return h('tr', { key: i, 'data-selected': selected ? '' : undefined, 'data-open': open ? '' : undefined },
+            selectable ? h('td', { className: 'kms-db__selection' }, tableSelection('Выбрать «' + title + '»', selected, db.onSelectRow ? function (e) { db.onSelectRow(i, e.target.checked); } : undefined)) : null,
+            r.map(function (c, j) {
+              var cell = renderCell(c);
+              if (db && j === 0 && first && first.kind === 'title') {
+                cell = h('div', { className: 'kms-db__title' }, cell, h('span', { className: 'kms-db__open' },
+                  h(Button, { size: 'sm', variant: 'ghost', icon: 'externalLink', iconOnly: true, className: 'kms-db__open-button', href: first.href, ariaLabel: 'Открыть «' + title + '»' }, 'Открыть')));
+              }
+              return h('td', { key: j }, cell);
+            }),
+            extend ? h('td', null) : null);
         })),
-        props.footer === false ? null : h('tfoot', null, h('tr', null,
-          h('td', null, h('button', { type: 'button', className: 'kms-table__new' }, h(Icon, { name: 'plus', size: 15, strokeWidth: 1.8 }), props.newLabel || 'Новая запись')),
-          h('td', { colSpan: Math.max(1, cols.length - 1), className: 'kms-table__count' }, 'Количество ', h('b', null, String(props.count !== undefined ? props.count : (props.rows || []).length)))))));
+        props.footer === false ? null : h('tfoot', null, !db
+          ? h('tr', null,
+              h('td', null, h('button', { type: 'button', className: 'kms-table__new' }, h(Icon, { name: 'plus', size: 15, strokeWidth: 1.8 }), props.newLabel || 'Новая запись')),
+              h('td', { colSpan: Math.max(1, cols.length - 1), className: 'kms-table__count' }, 'Количество ', h('b', null, String(props.count !== undefined ? props.count : rows.length))))
+          : h(Fragment, null,
+              !db.readOnly ? h('tr', null, h('td', { colSpan: cols.length + Number(!!selectable) + Number(!!extend) },
+                h(Button, { size: 'sm', variant: 'text', icon: 'plus', href: db.newHref }, props.newLabel || 'Новая запись'))) : null,
+              calculations ? h('tr', null,
+                selectable ? h('td', null) : null,
+                cols.map(function (col, i) {
+                  var result = calculations[i];
+                  return h('td', { key: i, className: 'kms-db__calc' }, result
+                    ? h(Fragment, null, result.label, ' ', h('b', null, result.value))
+                    : null);
+                }),
+                extend ? h('td', null) : null) : null))));
+    if (!db) return table;
+    return h('div', { className: 'kms-db' }, databaseControls(db), table, props.children);
   }
+
 
   function PinnedLinks(props) {
     return h(Fragment, null,
@@ -1234,7 +1302,7 @@
       ? h('select', common, (props.options || []).map(function (o) { o = optionOf(o); return h('option', { key: o.value, value: o.value }, o.label); }))
       : kind === 'textarea'
         ? h('textarea', Object.assign({ rows: props.rows || 3 }, common))
-        : h('input', Object.assign({ type: kind === 'number' || kind === 'password' || kind === 'email' ? kind : 'text', autoComplete: props.autoComplete, inputMode: kind === 'number' ? 'numeric' : undefined, min: props.min, max: props.max, placeholder: props.placeholder }, common));
+        : h('input', Object.assign({ type: kind === 'number' || kind === 'password' || kind === 'email' || kind === 'search' ? kind : 'text', autoComplete: props.autoComplete, inputMode: kind === 'number' ? 'numeric' : undefined, min: props.min, max: props.max, placeholder: props.placeholder }, common));
     return h('div', { className: cx('kms-field', props.inline && 'kms-field--inline') },
       h('label', { htmlFor: id, className: cx('kms-field__label', props.hideLabel && 'kms-vh') }, props.label),
       props.inline ? h('span', { className: 'kms-field__row' }, control, props.suffix ? h('span', { className: 'kms-field__suffix' }, props.suffix) : null) : control,
@@ -1558,7 +1626,85 @@
       }));
   }
 
+  function filterCondition(condition, index) {
+    if (condition.conditions) return h(FilterGroup, { key: index, group: condition, depth: 1 });
+    var name = 'Условие ' + (index + 1);
+    return h('div', { key: index, className: 'kms-filterline', role: 'group', 'aria-label': name },
+      h(Field, { kind: 'select', label: 'Свойство', options: condition.properties, value: condition.property }),
+      h(Field, { kind: 'select', label: 'Условие', options: condition.operators, value: condition.operator }),
+      h(Field, { kind: condition.values ? 'select' : 'text', label: 'Значение', options: condition.values, value: condition.value }),
+      h(Button, { size: 'sm', variant: 'ghost', icon: 'close', iconOnly: true, ariaLabel: 'Удалить условие ' + (index + 1), onClick: condition.onRemove }));
+  }
+
+  function FilterGroup(props) {
+    var group = props.group;
+    return h('fieldset', { className: 'kms-filtergroup' },
+      h('legend', null, props.depth ? 'Вложенная группа' : 'Группа условий'),
+      h(Field, { label: 'Выполнены условия', kind: 'select', options: [{ value: 'И', label: 'И · все' }, { value: 'ИЛИ', label: 'ИЛИ · любое' }], value: group.operator }),
+      (group.conditions || []).map(filterCondition),
+      h('div', { className: 'kms-actions' },
+        h(Button, { size: 'sm', variant: 'text', icon: 'plus', onClick: group.onAdd }, 'Добавить условие'),
+        h(Button, { size: 'sm', variant: 'text', onClick: group.onAddGroup }, 'Добавить группу')));
+  }
+
+  function FilterBuilder(props) {
+    return h('section', { className: 'kms-dbpanel', 'aria-label': 'Расширенный фильтр' },
+      h('h2', null, 'Расширенный фильтр'),
+      h(FilterGroup, { group: props.group }),
+      h('div', { className: 'kms-actions' },
+        h(Button, { size: 'sm', href: props.applyHref, onClick: props.onApply }, 'Применить'),
+        h(Button, { size: 'sm', variant: 'secondary', href: props.cancelHref, onClick: props.onCancel }, 'Отмена')));
+  }
+
+  function PropertyMenu(props) {
+    return h('section', { className: 'kms-menu kms-dbmenu', 'aria-label': 'Свойство: ' + props.title },
+      h('div', { className: 'kms-dbmenu__head' }, h('h2', null, props.title), h('p', null, props.type)),
+      (props.items || []).map(function (item) {
+        return h(Button, { key: item.label, size: 'sm', variant: 'ghost', icon: item.icon, href: item.href,
+          unavailable: item.unavailable, hint: item.hint, onClick: item.onClick }, item.label);
+      }));
+  }
+
+  function PropertyList(props) {
+    var items = (props.items || []).filter(function (item) {
+      var empty = item.value == null || item.value === '' || (Array.isArray(item.value) && !item.value.length);
+      return item.visibility !== 'hidden' && (item.visibility !== 'whenFilled' || !empty);
+    });
+    return h('dl', { className: 'kms-propertylist', 'aria-label': props.label || 'Свойства записи' }, items.map(function (item) {
+      var values = Array.isArray(item.value) ? item.value : [item.value];
+      return h(Fragment, { key: item.label },
+        h('dt', null, item.icon ? h(Icon, { name: item.icon, size: 16, color: 'var(--navy)' }) : null, item.label),
+        h('dd', null, values.length ? values.map(function (value, index) { return h(Fragment, { key: index }, renderCell(value)); }) : renderCell(null)));
+    }));
+  }
+
+  function RecordPeek(props) {
+    var id = React.useId ? React.useId() : 'kms-record-peek';
+    return h('aside', { className: 'kms-recordpeek', 'aria-labelledby': id },
+      h('header', { className: 'kms-recordpeek__head' },
+        h('h2', { id: id }, h(Icon, { name: props.icon || 'card', size: 20, color: 'var(--navy)' }), props.title),
+        h('div', { className: 'kms-actions' },
+          h(Button, { size: 'sm', variant: 'ghost', icon: 'externalLink', iconOnly: true, ariaLabel: 'Открыть на весь экран', href: props.expandHref, onClick: props.onExpand }),
+          h(Button, { size: 'sm', variant: 'ghost', icon: 'close', iconOnly: true, ariaLabel: 'Закрыть боковой просмотр', href: props.closeHref, onClick: props.onClose }))),
+      props.children);
+  }
+
+  function TemplateMenu(props) {
+    return h('section', { className: 'kms-menu kms-dbmenu', 'aria-label': 'Шаблоны записей' },
+      h('div', { className: 'kms-dbmenu__head' }, h('h2', null, 'Создать запись')),
+      h(Button, { size: 'sm', variant: 'ghost', icon: 'plus', href: props.blankHref }, 'Пустая запись'),
+      h('div', { className: 'kms-menu__sep' }),
+      h('p', { className: 'kms-menu__foot' }, 'Шаблоны'),
+      (props.items || []).map(function (item) {
+        return h('div', { key: item.name, className: 'kms-dbtemplate' },
+          h(Button, { size: 'sm', variant: 'ghost', icon: 'page', href: item.createHref }, item.name),
+          props.readOnly ? null : h(Button, { size: 'sm', variant: 'ghost', icon: 'edit', iconOnly: true, ariaLabel: 'Изменить шаблон «' + item.name + '»', href: item.editHref }));
+      }),
+      props.readOnly ? null : h(Button, { size: 'sm', variant: 'text', icon: 'plus', href: props.createTemplateHref }, 'Новый шаблон'));
+  }
+
   window.Kms = {
+    FilterBuilder: FilterBuilder, PropertyMenu: PropertyMenu, RecordPeek: RecordPeek, PropertyList: PropertyList, TemplateMenu: TemplateMenu,
     SettingsWindow: SettingsWindow, SettingRow: SettingRow, MemberList: MemberList, ApiKeyField: ApiKeyField, SourceVersionList: SourceVersionList,
     Field: Field, AudienceChoice: AudienceChoice, Stepper: Stepper, FieldMapping: FieldMapping, ImportReport: ImportReport, TaskProgress: TaskProgress, PdfViewer: PdfViewer, FragmentActions: FragmentActions, AudioPlayer: AudioPlayer, TranscriptTable: TranscriptTable, RecapDraft: RecapDraft,
     GoogleButton: GoogleButton, AuthCard: AuthCard, WorkspaceList: WorkspaceList, FileState: FileState, FileAccess: FileAccess,

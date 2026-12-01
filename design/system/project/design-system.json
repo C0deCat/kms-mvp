@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Codex",
-    "at": "2026-12-01T18:13:47Z",
+    "at": "2026-12-01T18:24:28Z",
     "via": "Codex",
-    "note": "ADR 0042: settings navigation, setting rows, members, masked API keys and rules source versions"
+    "note": "ADR 0043: full DataTable controls and shared record view components"
   },
   "layout": "files",
   "libraries": [

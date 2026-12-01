@@ -1,0 +1,9 @@
+<!-- @dsCard group="Database" height=430 -->
+<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
+<div id="root" style="padding: 16px"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h(K.RecordPeek,{title:'Илмар Ворс',expandHref:'#',closeHref:'#'},h(K.PropertyList,{items:[{label:'Локация',value:{kind:'relation',text:'Вейрмут'}},{label:'Связанные сессии',value:{kind:'rollup',text:'3'}}]}),h(K.Block,{content:'Смотритель Северной переправы.'}))));
+})();
+</script>

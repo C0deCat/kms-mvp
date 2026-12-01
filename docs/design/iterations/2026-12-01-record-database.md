@@ -1,0 +1,59 @@
+# Record Database and Entity Card
+
+## Scenario and Baseline
+
+Vika prepares Session 14 by finding an NPC, checking related locations and factions, and creating one from a template. Boris reads the same database with the access granted to him and edits one shared record. This is the first screen 4 iteration. The accepted prerequisite is `1713b69`, which supplies the Catalog table, page, and sidebar conventions.
+
+## Shaping
+
+- `$impeccable shape` followed the product's table-only brief. Saved views and a toolbar prepare the table. The title takes the user into a non-modal peek, where expansion opens the full card.
+- `critique` focused the work on role-safe data and usable width. The desktop table keeps its last property visible, and the narrower peek explains horizontal scrolling.
+
+## Links and Scope
+
+[Screen 4 · Record Database and Entity Card](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-04) has 32 artboards.
+
+| Scenario | Artboards |
+| --- | --- |
+| Find and compare records | [Session view and calculations](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Table), [saved Allies view](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Allies), [search](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Search), [AND/OR group](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Filter), [applied](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Filtered), [no results](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-NoResults) |
+| Set the view and its properties | [Sort](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Sort), [view settings](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-View), [property menu](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Property), [selection](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Selected) |
+| Read an NPC and follow relations | [Peek](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Peek), [record](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Record), [location](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Location), [faction](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Faction) |
+| Start or edit a template | [New menu](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Templates), [create from template](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-NewRecord), [edit](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-TemplateEdit), [empty database](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Empty) |
+| Draw from weighted rows | [Table](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Random), [draw and linked card](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-RandomDraw), [no eligible rows](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-RandomEmpty) |
+| Open shared content with player access | [Player table](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Player), [readable card](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-PlayerRecord), [editable card](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-PlayerSecond) |
+
+## Decisions
+
+[ADR 0004](../../decisions/0004-notion-style-record-databases.md) and the [Notion behavior reference](../../references/notion-databases.md) determine the scope. [ADR 0043](../../decisions/0043-record-database-catalog.md) defines the Catalog extension and the shared permissions projection. The interaction decisions needed here are specified in those sources. [ADR 0027](../../decisions/0027-note-page-editor-and-restricted-blocks.md) defines the no-trace rules.
+
+## Independent Review
+
+A separate reviewer checked all 32 artboards. The first review found clipped right-hand properties and short titles wrapping inside the desktop table. It also noted a label wrap in the peek and the need for readable distinctions between text and linked relations. The row Open action now uses a compact named icon, tighter cell padding fits the table, and the peek keeps labels intact. Unlinked names use plain text, and linked names use permitted player destinations. The reviewer rechecked the corrected table, peek, and player states and accepted them.
+
+## Dialogue Acceptance
+
+| Principle | Status | Evidence |
+| --- | --- | --- |
+| Suitability, 4.3.1–4.3.4 | PASS | Saved views, typed cells, visible counts and template defaults support the preparation task. A draw names its result and opens the linked card. |
+| Self-descriptiveness, 4.4.1 and 4.4.5 | PASS | The advanced filter groups, badges, dates and calculation footer label what is displayed. Clear text distinguishes an empty source from a filter with no matches. |
+| Expectations, 4.5.2 and 4.5.7 | PASS / SPECIFIED | Tabs, table actions, peek, and full record use familiar positions and Catalog styles. Closing and restoring the table position is specified below. |
+| Learning, 4.6.4 | PASS | Each rule in an AND/OR group shows a property, operation and value. The random table explains what a higher weight does. |
+| Control, 4.7.2, 4.7.6 and 4.7.7 | PASS / SPECIFIED | The non-modal peek keeps table controls available. Creating, editing and cancelling are visibly separate actions. |
+| Error tolerance, 4.8.1 and 4.8.3 | PASS / SPECIFIED | Empty filters and a random table without eligible rows offer a path forward. The release validates weights and duplicate requests. |
+| Individualization, 4.9.1 | PASS | The player projection shows only permitted rows, properties and values, and has an editable example for a granted record. |
+
+## Specified Behavior
+
+- Opening any row opens a right-side peek without closing or disabling the table. Focus its heading for keyboard opening and then allow normal tabbing in both areas. The expand action opens that same record. Close or Back restores the view, filter, sort, horizontal offset, selection and originating row focus. Secondary static targets show the full card for comparison.
+- Store search and temporary filters in the current view context. Saving a view preserves its named filters, sorts, group and visible properties. Apply nested groups in order, with explicit AND/OR evaluation. Keyboard users can reach row Open, table scrolling, and the calculation footer. Select-all applies only to visible authorized rows.
+- The title stays first and cannot be removed. Property selection, resize, reorder, wrapping and ordered sorts work independently of the record peek. A newly created record has its own ID and copied default values. Editing the template affects subsequent creations and leaves existing records intact.
+- Apply read permissions before deriving table, search, calculations, embeds, pickers and weighted draws. A restricted property or row leaves no blank column, count, relation label or backlink revealing it. If a permitted text value refers to a destination the member cannot open, render it as plain text. Authorize record edits separately.
+- Draw only from eligible rows with a positive numeric weight and a usable link, in proportion to weight. The same draw produces one result and one linked card. With no eligible row, the action is unavailable and the board explains how to add a valid row.
+
+## Verdict
+
+Accepted on the local artboards under [ADR 0025](../../decisions/0025-acceptance-on-artboards.md). Baseline `1713b69`. The reviewed version is the screen 4 milestone snapshot in this commit. All 32 artboards were rendered and checked at their frame dimensions, with zero workbench errors and warnings. All 215 Chromium render tests passed.
+
+## Open Findings
+
+No open screen 4 findings. The linked Session 14 destinations are included in the next screen 8 phase.

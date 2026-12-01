@@ -10,7 +10,7 @@ export declare function Icon(props: IconProps): React.ReactElement | null;
 export interface ButtonProps { variant?: 'primary' | 'secondary' | 'danger' | 'text' | 'ghost'; tone?: 'danger'; size?: 'sm' | 'lg'; icon?: string; iconOnly?: boolean; ariaLabel?: string; href?: string; type?: 'button' | 'submit'; disabled?: boolean; hasPopup?: string; expanded?: boolean; controls?: string; tabIndex?: number; onClick?: () => void; children?: React.ReactNode; style?: React.CSSProperties; className?: string; hint?: React.ReactNode; hintOpen?: boolean; unavailable?: boolean; }
 export declare function Button(props: ButtonProps): React.ReactElement | null;
 
-export interface SplitButtonProps { children?: React.ReactNode; menuLabel?: string; onClick?: () => void; }
+export interface SplitButtonProps { children?: React.ReactNode; menuLabel?: string; href?: string; menuHref?: string; expanded?: boolean; onClick?: () => void; }
 export declare function SplitButton(props: SplitButtonProps): React.ReactElement | null;
 
 export interface ChipProps { active?: boolean; icon?: string; children: React.ReactNode; onClick?: () => void; }
@@ -64,7 +64,9 @@ export declare function CallNumberList(props: CallNumberListProps): React.ReactE
 export interface RecordCardProps { callNumber: string; title: string; href?: string; properties: { label: string; value: React.ReactNode | object | object[] }[]; }
 export declare function RecordCard(props: RecordCardProps): React.ReactElement | null;
 
-export interface DataTableProps { columns: { label: string; icon?: string }[]; rows: (null | string | { kind: 'title' | 'relation' | 'select' | 'person' | 'muted' | 'empty' | 'text'; text?: string; tone?: string; initial?: string; href?: string; icon?: string })[][]; count?: number; newLabel?: string; footer?: boolean; flush?: boolean; minWidth?: number; }
+export type DataTableCell = null | string | { kind: 'title' | 'relation' | 'select' | 'person' | 'muted' | 'empty' | 'text' | 'rollup' | 'date'; text?: string; tone?: string; initial?: string; size?: number; href?: string | null; icon?: string; dateTime?: string };
+export interface DataTableProps { columns: { label: string; icon?: string; href?: string; onOpen?: () => void }[]; rows: DataTableCell[][]; count?: number; newLabel?: string; footer?: boolean; flush?: boolean; minWidth?: number; children?: React.ReactNode; database?: DatabaseControls; }
+export interface DatabaseControls { label: string; readOnly?: boolean; selectable?: boolean; selectedRows?: number[]; openRow?: number; addProperty?: boolean; onAddProperty?: () => void; onSelectAll?: React.ChangeEventHandler<HTMLInputElement>; onSelectRow?: (index: number, selected: boolean) => void; search?: string; tabs?: { label: string; href?: string; active?: boolean }[]; tools?: { label: string; icon?: string; href?: string; active?: boolean; onClick?: () => void }[]; filters?: { label: string; onClick?: () => void }[]; clearHref?: string; newLabel?: string; newHref?: string; menuHref?: string; menuOpen?: boolean; calculations?: ({ label: string; value: string | number } | null)[]; }
 export declare function DataTable(props: DataTableProps): React.ReactElement | null;
 
 export interface PinnedLinksProps { items: { title: string; kind?: string; icon?: string; href?: string }[]; hiddenCount?: number; }
@@ -183,7 +185,7 @@ export declare function PagePicker(props: PagePickerProps): React.ReactElement |
 
 // ---- Forms, import, PDF viewer, transcript (ADR 0036) ----
 export type FieldOption = string | { value: string; label: string };
-export interface FieldProps { label: string; kind?: 'text' | 'number' | 'password' | 'email' | 'select' | 'textarea' | 'file'; autoComplete?: string; buttonLabel?: string; accept?: string; value?: string | number; options?: FieldOption[]; hint?: InlinePart[] | string; error?: InlinePart[] | string; hideLabel?: boolean; inline?: boolean; suffix?: string; width?: number; rows?: number; min?: number; max?: number; placeholder?: string; disabled?: boolean; }
+export interface FieldProps { label: string; kind?: 'text' | 'number' | 'password' | 'email' | 'search' | 'select' | 'textarea' | 'file'; autoComplete?: string; buttonLabel?: string; accept?: string; value?: string | number; options?: FieldOption[]; hint?: InlinePart[] | string; error?: InlinePart[] | string; hideLabel?: boolean; inline?: boolean; suffix?: string; width?: number; rows?: number; min?: number; max?: number; placeholder?: string; disabled?: boolean; }
 export declare function Field(props: FieldProps): React.ReactElement | null;
 export interface AudienceOption { value: string; title: string; description: string; }
 export interface AudienceChoiceProps { value?: 'private' | 'group' | string; legend?: string; options?: AudienceOption[]; }
@@ -224,3 +226,16 @@ export interface ApiKeyFieldProps { state: 'empty' | 'connected' | 'invalid'; su
 export declare function ApiKeyField(props: ApiKeyFieldProps): React.ReactElement;
 export interface SourceVersionListProps { readOnly?: boolean; emptyTitle?: string; emptyDescription?: string; items: { title: string; lang?: string; description?: string; version: string; versions: string[] }[]; }
 export declare function SourceVersionList(props: SourceVersionListProps): React.ReactElement;
+
+export interface DatabaseFilterCondition { property: string; properties: FieldOption[]; operator: string; operators: FieldOption[]; value: string; values?: FieldOption[]; onRemove?: () => void; }
+export interface DatabaseFilterGroup { operator: 'И' | 'ИЛИ'; conditions: (DatabaseFilterCondition | DatabaseFilterGroup)[]; onAdd?: () => void; onAddGroup?: () => void; }
+export interface FilterBuilderProps { group: DatabaseFilterGroup; applyHref?: string; cancelHref?: string; onApply?: () => void; onCancel?: () => void; }
+export declare function FilterBuilder(props: FilterBuilderProps): React.ReactElement;
+export interface PropertyMenuProps { title: string; type?: string; items: { label: string; icon?: string; href?: string; unavailable?: boolean; hint?: string; onClick?: () => void }[]; }
+export declare function PropertyMenu(props: PropertyMenuProps): React.ReactElement;
+export interface PropertyListProps { label?: string; items: { label: string; icon?: string; value?: DataTableCell | DataTableCell[]; visibility?: 'always' | 'whenFilled' | 'hidden' }[]; }
+export declare function PropertyList(props: PropertyListProps): React.ReactElement;
+export interface RecordPeekProps { title: string; icon?: string; expandHref?: string; closeHref?: string; onExpand?: () => void; onClose?: () => void; children?: React.ReactNode; }
+export declare function RecordPeek(props: RecordPeekProps): React.ReactElement;
+export interface TemplateMenuProps { blankHref?: string; readOnly?: boolean; createTemplateHref?: string; items: { name: string; createHref?: string; editHref?: string }[]; }
+export declare function TemplateMenu(props: TemplateMenuProps): React.ReactElement;
