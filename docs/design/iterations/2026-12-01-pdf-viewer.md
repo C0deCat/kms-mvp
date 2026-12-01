@@ -42,11 +42,11 @@ A check before publishing found hand-written markup, browser-styled radios, stat
 - After copying, the panel confirms the copy and shows the `QuoteBlock` that pasting will create. It says the GM assigns «Заменяет» in the editor.
 - The denied board does not name the file, and offers a way back to the search and to «Все файлы».
 
-Independent review: no blocking findings. Fixed minor findings: the keyboard hint and the «Выделить область» entry are added, and «Отмена» is renamed «Отменить». Field border contrast is tracked as F-17.
+Independent review: no blocking findings. Fixed minor findings: the keyboard hint and the «Выделить область» entry are added, and «Отмена» is renamed «Отменить». The review raised F-17 for field border contrast.
 
 Dialogue acceptance on the rebuilt artboards: PASS 4.3.1, 4.4.3, 4.4.5, 4.5.2, 4.6.1, 4.7.2 and 4.8.3. The earlier specified behavior still applies. Also SPECIFIED: «Отменить» closes the form and returns focus to «Комментировать», and the draft comment is discarded only by that action.
 
-Verdict: **Accepted** on [screen-06](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-06). No open design findings except F-17.
+Verdict: **Accepted** on [screen-06](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-06). The [shared control-border pass](2026-12-01-kms-catalog-design-system.md#shared-control-borders-and-sidebar) later closed F-17.
 
 ## Third iteration: toolbar and contents
 
@@ -68,4 +68,4 @@ Dialogue acceptance on local renders:
   - Pinning is kept per member and per device. With the contents pinned, selecting a fragment moves them to the overlay, and clearing the selection returns them to the column.
   - The page field accepts 1 to N, and Enter moves to that page.
 
-Verdict: **Accepted** on [screen-06](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-06). F-17 remains open.
+Verdict: **Accepted** on [screen-06](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-06). The [shared control-border pass](2026-12-01-kms-catalog-design-system.md#shared-control-borders-and-sidebar) later closed F-17.

@@ -42,8 +42,8 @@ A check before publishing found the six artboards built from hand-written markup
 - Mapping covers all three databases with aligned columns. Each relation targets a database in the same archive. Three skipped items are listed with their reasons before anything is written.
 - The archive failure is a warning `Notice` naming `Вейрмут.zip`. The workspace stays selected, the picker offers «Выбрать другой ZIP-файл», and the hint says what enables «Проверить архив». Reading can be cancelled, and the description says nothing is written yet.
 
-Independent review: no blocking findings. Fixed minor findings: the file picker is now `Field kind="file"`, with its label, status and hint wired to the input; the hint on the error board is corrected; the mapping columns align; and the file counts now agree across the summary, report and sidebar. Field border contrast is tracked as F-17.
+Independent review: no blocking findings. Fixed minor findings: the file picker is now `Field kind="file"`, with its label, status and hint wired to the input; the hint on the error board is corrected; the mapping columns align; and the file counts now agree across the summary, report and sidebar. The review raised F-17 for field border contrast.
 
 Dialogue acceptance on the rebuilt artboards: PASS 4.3.1, 4.3.6, 4.4.1, 4.4.3, 4.5.2, 4.7.2 and 4.8.3. The earlier specified behavior still applies. Also SPECIFIED: the file input takes focus on «Выбрать другой ZIP-файл», and the import cannot start twice.
 
-Verdict: **Accepted** on [screen-02](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-02). No open design findings except F-17.
+Verdict: **Accepted** on [screen-02](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-02). The [shared control-border pass](2026-12-01-kms-catalog-design-system.md#shared-control-borders-and-sidebar) later closed F-17.

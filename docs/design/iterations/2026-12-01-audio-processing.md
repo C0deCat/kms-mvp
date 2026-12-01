@@ -89,7 +89,7 @@ None for this screen. The Settings window, including Аккаунт › Ключ
 - [Status](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Audio-Status) is the recording's file page. «Краткое содержание» is unavailable until the transcript is ready, and «Связанные страницы» is shown. The transcript appears «здесь», with no promise about the session page.
 - Library rows are named after the files. «Голоса NPC · заготовки» shows that a recording with no session looks the same. The file library and home boards use the same names.
 
-Independent review found two blocking issues, both fixed: Status lacked the header action and «Связанные страницы», and the dialog variants used «Начать распознавание» with no way to choose another file. Fixed minor findings: the pairing return label, and «184 МБ» now stays on one line. Still open: F-18 (the name column in the library table wraps) and F-19 (sidebar fixtures differ between boards).
+Independent review found two blocking issues, both fixed: Status lacked the header action and «Связанные страницы», and the dialog variants used «Начать распознавание» with no way to choose another file. Fixed minor findings: the pairing return label, and «184 МБ» now stays on one line. F-18 remains open for library names that wrap. The [shared sidebar pass](2026-12-01-kms-catalog-design-system.md#shared-control-borders-and-sidebar) closed F-19.
 
 Dialogue acceptance on local renders:
 - PASS: 4.3.4, 4.4.1, 4.4.5, 4.5.1, 4.5.7, 4.7.2, 4.8.1.

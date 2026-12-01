@@ -45,11 +45,11 @@ A check before publishing found hand-written markup, a browser-styled seek bar, 
 - Generation shows progress with «Отменить», and the transcript stays usable. Missing AI access and a failed AI service are shown as `Notice`s that say what was saved.
 - The draft is its own page under «Сессии › Сессия 14». The GM chooses the parent page and the readers, then picks «Сохранить как страницу», «К транскрипту» or «Удалить черновик». The saved recap confirms where it was saved, keeps the recording private, and lists the records to update manually.
 
-Independent review: no blocking findings. Fixed minor findings: the access label is now «Игроки · могут читать», the current transcript line is marked, and only one correction can be pending. Draft deletion is specified below. Field border contrast is tracked as F-17.
+Independent review: no blocking findings. Fixed minor findings: the access label is now «Игроки · могут читать», the current transcript line is marked, and only one correction can be pending. Draft deletion is specified below. The review raised F-17 for field border contrast.
 
 Dialogue acceptance on the rebuilt artboards: PASS 4.3.1, 4.4.3, 4.5.2, 4.6.1, 4.7.2, 4.8.1 and 4.8.3. The earlier specified behavior still applies. Also SPECIFIED: «Удалить черновик» removes the draft and shows a status line with «Вернуть» for at least 10 seconds, and «Отменить» during generation keeps the transcript and returns focus to «Краткое содержание».
 
-Verdict: **Accepted** on [screen-11](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-11). No open design findings except F-17.
+Verdict: **Accepted** on [screen-11](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-11). The [shared control-border pass](2026-12-01-kms-catalog-design-system.md#shared-control-borders-and-sidebar) later closed F-17.
 
 ## Third iteration: recordings are files
 
@@ -70,4 +70,4 @@ Dialogue acceptance on local renders:
   - The page header stays in place while the transcript scrolls, so the action remains reachable.
   - During generation the bar is indeterminate until the service reports progress.
 
-Verdict: **Accepted** on [screen-11](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-11). F-17 remains open.
+Verdict: **Accepted** on [screen-11](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-11). The [shared control-border pass](2026-12-01-kms-catalog-design-system.md#shared-control-borders-and-sidebar) later closed F-17.

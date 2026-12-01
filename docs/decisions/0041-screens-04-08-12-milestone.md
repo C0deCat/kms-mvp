@@ -12,7 +12,7 @@ Screens 4 (Record Database and Entity Card), 8 (Session Plan) and 12 (Settings) 
 - A single session builds the screens in the order 12, 4, 8 and commits after each screen. Settings comes first because it closes F-16. Screen 8 reuses the table, peek and linked view from screen 4.
 - Before the screens, the milestone closes F-17 with a control border token of at least 3:1, and F-19 with the one sidebar fixture on every current board.
 - F-18 stays open. Screen 9 stays in the [KMS MVP design plan](../plans/active/2026-11-27-kms-mvp-design.md).
-- The plan is [Screens 12, 4 and 8](../plans/active/2026-12-01-screens-04-08-12.md).
+- The plan is [Screens 12, 4 and 8](../plans/completed/2026-12-01-screens-04-08-12.md).
 
 ## Alternatives
 
