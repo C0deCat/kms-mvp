@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -47,7 +47,12 @@
     text: 'M5 6h14 M12 6v13',
     select: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8.5 10.5l3.5 3.5 3.5-3.5',
     sidebarCollapse: 'M4 5h16v14H4z M9.5 5v14 M16 10l-2 2 2 2',
-    sidebarExpand: 'M4 5h16v14H4z M9.5 5v14 M14 10l2 2-2 2'
+    sidebarExpand: 'M4 5h16v14H4z M9.5 5v14 M14 10l2 2-2 2',
+    externalLink: 'M14 4h6v6 M20 4l-9 9 M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
+    comment: 'M4 5h16v11H9.5L5 20v-4H4z',
+    audio: 'M4 12h1.5 M8 8.5v7 M12 5v14 M16 8v8 M20 11v2',
+    refresh: 'M19.5 12a7.5 7.5 0 1 1-2.2-5.3 M19.5 4.5v4h-4',
+    translate: 'M4 5.5h8 M8 3.5v2 M10.5 5.5c-.6 3.4-2.7 6.2-6 7.5 M6 8.5c1 2 2.6 3.6 4.5 4.5 M13 20.5l3.8-9 3.7 9 M14.4 17.3h4.9'
   };
   var DOT_ICONS = { grip: 2.6, dots: 2.6 };
 
@@ -395,12 +400,147 @@
           h(Button, { variant: props.tone === 'danger' ? 'danger' : 'primary' }, props.confirmLabel || 'Подтвердить'))));
   }
 
+  // Search. Text parts are strings or { mark: 'text' } for the fragment that matched.
+  function renderMarked(parts) {
+    if (!Array.isArray(parts)) return parts;
+    return parts.map(function (p, i) {
+      if (typeof p === 'string') return h(Fragment, { key: i }, p);
+      if (p.mark) return h('mark', { key: i, className: 'kms-mark' }, p.mark);
+      return h(Fragment, { key: i }, p.text);
+    });
+  }
+
+  // A small Markdown subset for reference entry text: paragraphs, "- " lists, **bold**, *italic*.
+  function renderInline(text) {
+    var out = [], re = /(\*\*[^*]+\*\*|\*[^*]+\*)/g, last = 0, m, k = 0;
+    while ((m = re.exec(text))) {
+      if (m.index > last) out.push(text.slice(last, m.index));
+      var t = m[0];
+      out.push(t.charAt(1) === '*' ? h('strong', { key: k++ }, t.slice(2, -2)) : h('em', { key: k++ }, t.slice(1, -1)));
+      last = m.index + t.length;
+    }
+    if (last < text.length) out.push(text.slice(last));
+    return out;
+  }
+  function renderMarkdown(md) {
+    return String(md || '').split(/\n\s*\n/).map(function (block, i) {
+      var lines = block.split('\n');
+      if (lines.every(function (l) { return /^\s*- /.test(l); })) {
+        return h('ul', { key: i }, lines.map(function (l, j) { return h('li', { key: j }, renderInline(l.replace(/^\s*- /, ''))); }));
+      }
+      return h('p', { key: i }, renderInline(block.replace(/\n/g, ' ')));
+    });
+  }
+
+  var MATCH_NOTES = {
+    semantic: 'Совпадение по смыслу',
+    crossLanguage: 'Найдено в тексте на другом языке'
+  };
+
+  function SearchResult(props) {
+    var id = React.useId ? React.useId() : 'kms-r';
+    var external = !!props.service;
+    var exp = React.useState(!!props.expanded);
+    var expanded = exp[0], setExpanded = exp[1];
+    var badge = external
+      ? h('span', { className: 'kms-badge kms-badge--service' }, h(Icon, { name: 'externalLink', size: 13, strokeWidth: 1.8 }), 'Справочник ', props.service)
+      : h('span', { className: 'kms-badge' }, h(Icon, { name: props.icon || 'page', size: 13, strokeWidth: 1.8 }), props.type);
+    var matchNote = props.match && props.match !== 'exact'
+      ? h('p', { className: 'kms-result__match' },
+          h(Icon, { name: props.match === 'crossLanguage' ? 'translate' : 'search', size: 14, strokeWidth: 1.7 }),
+          props.matchNote || MATCH_NOTES[props.match])
+      : null;
+    var replaces = props.replaces ? h('p', { className: 'kms-result__replaces' },
+      h('span', { className: 'kms-select kms-select--info' }, 'Заменяет'),
+      h('span', null, props.replaces.text),
+      h('a', { href: props.replaces.href || '#' }, props.replaces.openLabel || 'Открыть оригинал')) : null;
+    var replacedBy = props.replacedBy ? h('p', { className: 'kms-result__replaced' },
+      h(Icon, { name: 'warning', size: 15, strokeWidth: 1.7 }),
+      h('span', null, 'В этом пространстве заменено правилом ', h('a', { href: props.replacedBy.href || '#' }, '«' + props.replacedBy.text + '»'))) : null;
+    var comments = (props.comments || []).length ? h('ul', { className: 'kms-result__comments', 'aria-label': 'Комментарии к фрагменту' },
+      props.comments.map(function (c, i) {
+        return h('li', { key: i, className: 'kms-comment' },
+          h(Avatar, { initial: (c.author || '?').charAt(0), size: 20 }),
+          h('div', { className: 'kms-comment__body' },
+            h('span', { className: 'kms-comment__meta' }, h('b', null, c.author), ' · ',
+              c.visibility === 'private' ? h(Fragment, null, h(Icon, { name: 'lock', size: 12, strokeWidth: 1.8 }), ' видно только вам') : 'для группы'),
+            h('span', null, renderMarked(c.text))));
+      })) : null;
+    var refs = (props.references || []).length ? h('p', { className: 'kms-result__refs' },
+      h('span', { className: 'kms-result__label' }, 'Ссылаются на фрагмент'),
+      props.references.map(function (r, i) { return h(RelationChip, { key: i, href: r.href }, r.text); })) : null;
+    var text = external && props.text ? h('div', { className: cx('kms-result__text', !expanded && 'kms-result__text--clamped'), id: id + '-text' },
+      renderMarkdown(props.text)) : null;
+    var actions = h('div', { className: 'kms-result__actions' },
+      external
+        ? h(Button, { variant: 'secondary', size: 'sm', icon: 'externalLink', href: props.href || '#' }, props.openLabel || 'Открыть в ' + props.service)
+        : h(Button, { variant: 'secondary', size: 'sm', href: props.href || '#' }, props.openLabel || 'Открыть в источнике'),
+      text ? h(Button, { variant: 'text', expanded: expanded, controls: id + '-text', onClick: function () { setExpanded(!expanded); } }, expanded ? 'Свернуть текст' : 'Показать полностью') : null,
+      props.extraAction || null);
+    return h('article', { className: cx('kms-result', props.replaces && 'kms-result--rule', external && 'kms-result--external'), 'aria-labelledby': id },
+      h('span', { className: 'kms-callnum kms-result__callnum' }, props.callNumber),
+      h('div', { className: 'kms-result__main' },
+        h('div', { className: 'kms-result__meta' }, badge,
+          props.source ? h('span', { className: 'kms-result__source' }, renderSubtitle(props.source)) : null),
+        h('h3', { id: id, className: 'kms-result__title' }, h('a', { href: props.href || '#' }, props.title)),
+        replaces, replacedBy,
+        props.excerpt ? h('p', { className: 'kms-result__excerpt', lang: props.lang }, renderMarked(props.excerpt)) : null,
+        matchNote, text, comments, refs, actions));
+  }
+
+  function SearchResults(props) {
+    return h('ol', { className: 'kms-results', 'aria-label': props.label || 'Результаты поиска' },
+      (props.items || []).map(function (it, i) { return h('li', { key: i }, h(SearchResult, it)); }));
+  }
+
+  function plural(n, one, few, many) {
+    var m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return one;
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+    return many;
+  }
+
+  function SearchSummary(props) {
+    var n = props.count || 0;
+    var shown = props.shown !== undefined && props.shown !== n
+      ? 'Показано ' + props.shown + ' из ' + n
+      : n + ' ' + plural(n, 'результат', 'результата', 'результатов');
+    return h('div', { className: 'kms-summary', role: 'status' },
+      h('h2', { className: 'kms-summary__title' }, shown, ' по запросу ', h('q', null, props.query)),
+      h('button', { type: 'button', className: 'kms-chip', 'aria-haspopup': 'listbox' },
+        props.sortLabel || 'Сначала самые подходящие', h(Icon, { name: 'chevronDown', size: 15 })));
+  }
+
+  function SearchFilters(props) {
+    var items = props.items || [];
+    var anyActive = items.some(function (f) { return f.active && !f.all; });
+    return h('div', { className: 'kms-filters', role: 'group', 'aria-label': props.label || 'Фильтр по типу' },
+      items.map(function (f, i) {
+        return h('button', { key: i, type: 'button', className: cx('kms-chip', f.active && 'kms-chip--active'), 'aria-pressed': String(!!f.active), disabled: f.count === 0 },
+          f.icon ? h(Icon, { name: f.icon, size: 15 }) : null, f.label,
+          f.count !== undefined ? h('span', { className: 'kms-chip__count' }, String(f.count)) : null);
+      }),
+      props.tags === false ? null : h('button', { type: 'button', className: 'kms-chip', 'aria-haspopup': 'listbox' }, 'Метки', h(Icon, { name: 'chevronDown', size: 15 })),
+      anyActive ? h(Button, { variant: 'text', icon: 'close' }, props.clearLabel || 'Сбросить фильтр') : null);
+  }
+
+  function Notice(props) {
+    var tone = props.tone || 'info';
+    return h('div', { className: cx('kms-notice', 'kms-notice--' + tone), role: tone === 'warning' ? 'alert' : 'status' },
+      h(Icon, { name: props.icon || (tone === 'warning' ? 'warning' : 'search'), size: 20, strokeWidth: 1.7, className: 'kms-notice__icon' }),
+      h('div', { className: 'kms-notice__text' },
+        h('p', { className: 'kms-notice__title' }, props.title),
+        props.description ? h('p', { className: 'kms-notice__desc' }, props.description) : null),
+      props.children ? h('div', { className: 'kms-notice__actions' }, props.children) : null);
+  }
+
   window.Kms = {
     Root: Root, Icon: Icon, Button: Button, SplitButton: SplitButton, Chip: Chip, RelationChip: RelationChip, Select: Select,
     Avatar: Avatar, Person: Person, WorkspaceHeading: WorkspaceHeading, SearchField: SearchField, Sidebar: Sidebar, NavGroup: NavGroup,
     NavItem: NavItem, SidebarFooter: SidebarFooter, AccountMenu: AccountMenu, HomeIntro: HomeIntro, Widget: Widget, WidgetActionsMenu: WidgetActionsMenu,
     CallNumberList: CallNumberList, RecordCard: RecordCard, DataTable: DataTable, PinnedLinks: PinnedLinks, PagePreview: PagePreview,
     EditBar: EditBar, StatusLine: StatusLine, AddWidgetPanel: AddWidgetPanel, EmptyState: EmptyState, Skeleton: Skeleton,
-    ConfirmDialog: ConfirmDialog, iconNames: Object.keys(PATHS), widgetKinds: WIDGET_KINDS
+    ConfirmDialog: ConfirmDialog, SearchResult: SearchResult, SearchResults: SearchResults, SearchSummary: SearchSummary,
+    SearchFilters: SearchFilters, Notice: Notice, iconNames: Object.keys(PATHS), widgetKinds: WIDGET_KINDS
   };
 })();

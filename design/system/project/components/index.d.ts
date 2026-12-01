@@ -91,5 +91,21 @@ export declare function Skeleton(props: SkeletonProps): React.ReactElement | nul
 export interface ConfirmDialogProps { title: string; description?: string; confirmLabel?: string; cancelLabel?: string; tone?: 'danger'; open?: boolean; contained?: boolean; placement?: 'center' | 'top'; }
 export declare function ConfirmDialog(props: ConfirmDialogProps): React.ReactElement | null;
 
+export type MarkedText = (string | { mark: string } | { text: string })[];
+export interface SearchResultProps { title: string; type?: string; icon?: string; service?: string; callNumber?: string; source?: (string | { text: string; href?: string })[]; href?: string; openLabel?: string; excerpt?: MarkedText; lang?: string; match?: 'exact' | 'semantic' | 'crossLanguage'; matchNote?: string; replaces?: { text: string; href?: string; openLabel?: string }; replacedBy?: { text: string; href?: string }; comments?: { author: string; visibility: 'group' | 'private'; text: MarkedText | string }[]; references?: { text: string; href?: string }[]; text?: string; expanded?: boolean; extraAction?: React.ReactNode; }
+export declare function SearchResult(props: SearchResultProps): React.ReactElement | null;
+
+export interface SearchResultsProps { items: SearchResultProps[]; label?: string; }
+export declare function SearchResults(props: SearchResultsProps): React.ReactElement | null;
+
+export interface SearchSummaryProps { query: string; count: number; shown?: number; sortLabel?: string; }
+export declare function SearchSummary(props: SearchSummaryProps): React.ReactElement | null;
+
+export interface SearchFiltersProps { items: { label: string; count?: number; active?: boolean; all?: boolean; icon?: string }[]; tags?: boolean; label?: string; clearLabel?: string; }
+export declare function SearchFilters(props: SearchFiltersProps): React.ReactElement | null;
+
+export interface NoticeProps { title: string; description?: string; tone?: 'info' | 'warning'; icon?: string; children?: React.ReactNode; }
+export declare function Notice(props: NoticeProps): React.ReactElement | null;
+
 export declare const iconNames: string[];
 export declare const widgetKinds: { name: string; desc: string; icon: string }[];

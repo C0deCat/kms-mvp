@@ -1,0 +1,12 @@
+<!-- @dsCard group="Search" height=220 -->
+<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
+<div id="root" style="padding: 16px; background: var(--ground);"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h(K.SearchResults, {items:[
+    {callNumber:'СЕС 013', type:'Страница', icon:'page', title:'Сессия 13 · Соляные ворота', source:[{text:'Хроника кампании'}], excerpt:['Отряд устроил ', {mark:'короткий отдых'}, ' у причала.']},
+    {callNumber:'АУД 013', type:'Аудиозапись', icon:'audio', title:'Запись сессии 13', source:['Транскрипт', '01:42:10'], excerpt:['— Делаем ', {mark:'короткий отдых'}, '?'], openLabel:'Открыть на 01:42:10'}
+  ]})));
+})();
+</script>

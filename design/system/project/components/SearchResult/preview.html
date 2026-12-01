@@ -1,0 +1,18 @@
+<!-- @dsCard group="Search" height=760 -->
+<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
+<div id="root" style="padding: 16px; background: var(--ground);"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h(K.SearchResults, {items:[
+    {callNumber:'ДП 03', type:'Страница', icon:'page', title:'Отдых в пути', source:[{text:'Правила'}, {text:'Домашние правила'}], replaces:{text:'PHB 2024 с. 181 · Short Rest'},
+     excerpt:[{mark:'Короткий отдых'}, ' в пути длится полчаса, если отряд не сходит с дороги и никто не стоит в дозоре.']},
+    {callNumber:'PHB 2024 с. 181', type:'PDF', icon:'pdf', title:'Short Rest', source:['Файлы', {text:'Правила'}, 'PHB 2024.pdf'], lang:'en', match:'crossLanguage',
+     matchNote:'Найдено в английском тексте: «короткий отдых» — Short Rest', replacedBy:{text:'Отдых в пути'},
+     excerpt:['A ', {mark:'Short Rest'}, ' is an hour of light activity: eating, talking, tending wounds.'],
+     comments:[{author:'Вика', visibility:'group', text:'У нас действует ДП 03.'}], references:[{text:'Отдых в пути'}, {text:'Сессия 13 · Соляные ворота'}]},
+    {callNumber:'XPHB', service:'5etools', title:'Short Rest', source:['Правило', 'Player’s Handbook (2024)'], match:'crossLanguage', matchNote:'Найдено по переводу запроса: Short Rest',
+     text:'Иллюстративный текст статьи справочника.\n\n- Длится **1 час**.\n- Можно потратить *Кости Хитов*.'}
+  ]})));
+})();
+</script>

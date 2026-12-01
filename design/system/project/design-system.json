@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Claude",
-    "at": "2026-12-01T04:23:40Z",
+    "at": "2026-12-01T04:54:58Z",
     "via": "Claude Code",
-    "note": "Docked AccountMenu, top placement for ConfirmDialog, half widgets keep their width"
+    "note": "Search results: SearchSummary, SearchFilters, SearchResult, SearchResults, Notice; five icons"
   },
   "layout": "files",
   "libraries": [
