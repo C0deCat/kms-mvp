@@ -73,13 +73,19 @@ Users can select text or a scanned region in a PDF and comment on it. A comment 
 
 Search results for a PDF passage show its visible comments and the pages that reference it. Comment text is searchable and leads to the fragment. A reference can carry a role defined by a module. The TTRPG module adds Replaces, which marks a house rule. Search shows a page with a Replaces reference ahead of the original passage within that workspace.
 
+### Reference Services
+
+A reference service is an external source that KMS looks up instead of importing, as decided in [ADR 0023](../decisions/0023-reference-services.md). The core defines the entity and its output. Each module defines its own instances, with an adapter for the service's API and query syntax. The TTRPG module defines 5etools.
+
+For each entry, a service returns the title, the entry kind, the book or version, and a link to the entry in the service. It may also return the entry's text as Markdown. KMS fetches the output with the query and does not store it. Search shows entries in the same ranked list as workspace material, marked with the service's name. Each service has its own state in search: results, nothing found, unavailable, or not connected. A house rule can reference an entry with Replaces.
+
 ### Settings
 
 One settings window covers three levels. The avatar menu opens it at the account section, and the Settings item at the bottom of the sidebar opens it at the workspace section.
 
 - **Account.** Profile, Google sign-in, the user's own AI API key, and sign-out.
 - **KMS.** Interface language, theme, the local recognition helper on this computer, and other interface preferences.
-- **Workspace.** Name and description, members, invitations and access revocation, default permissions, export, and enabled modules. Modules add their own sections. The TTRPG module adds the game-system pack, rules sources and versions, and connections to external reference services such as 5etools. KMS looks up their entries by title and links to the service. It does not import or store their content.
+- **Workspace.** Name and description, members, invitations and access revocation, default permissions, export, and enabled modules. Modules add their own sections. The TTRPG module adds the game-system pack, rules sources and versions, and its [reference services](#reference-services), such as 5etools.
 
 The interface does not use the word “campaign” outside the TTRPG module's templates and content.
 

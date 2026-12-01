@@ -19,3 +19,4 @@ KMS looks up entries in external reference services such as 5etools by title. A 
 
 - Validation scenario 5 keeps the unavailable-service check.
 - The import path for reference sets in the architecture draft is no longer needed. An open SRD can still be uploaded as an ordinary PDF and searched through OCR.
+- [ADR 0023](0023-reference-services.md) generalizes this lookup into a core reference service entity with module-defined instances, and allows an optional Markdown text that is fetched with the query and not stored.

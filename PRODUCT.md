@@ -34,7 +34,7 @@ KMS is a knowledge management system with a general-purpose core and modules. Th
 - Browser application in Russian and English. Note reading adapts to phones.
 - The interface uses core terms only. Module content may use domain words such as “кампания”. Terms are fixed in the [glossary](docs/design/glossary.md).
 - Access control reaches pages, files, and individual blocks. Restricted material stays hidden in search, tables, canvases, exports, AI output, and direct links.
-- External references such as 5etools are looked up by title and linked, never imported.
+- External references are reference services defined by modules, such as 5etools in the TTRPG module. They are looked up with the query and linked, never imported or stored.
 - Each member has a personal home of widgets, starting from the workspace default.
 - Undecided: the payment provider for AI through a subscription, and post-MVP features listed in the [user stories](docs/product/user-stories.md).
 

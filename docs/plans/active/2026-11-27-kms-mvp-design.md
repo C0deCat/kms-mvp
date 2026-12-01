@@ -16,17 +16,18 @@ Design the main MVP screens on the Claude Design canvas. First, choose the overa
 - [x] The user confirms style A ([ADR 0015](../../decisions/0015-confirm-style-a.md)).
 - [x] Create the [KMS Catalog design system](https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ), install it on the canvas, and rebuild the home with its components ([ADR 0021](../../decisions/0021-kms-catalog-design-system.md)).
 - [x] Move edit mode, the account menu, the reset dialog, and the widget states to the components, on the [KMS Catalog page](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-kms-catalog).
-- [ ] Build screens 2 to 13 with their states.
+- [x] Screen 7, Workspace Search, with its states on the [KMS Catalog page](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-kms-catalog), and reference services as a core entity ([ADR 0023](../../decisions/0023-reference-services.md), [ADR 0024](../../decisions/0024-search-results.md)).
+- [ ] Build screens 2 to 6 and 8 to 13 with their states.
 - [ ] Build the interactive search prototype, run the independent review, and run dialogue acceptance. Close the [open findings](../open-findings.md).
 
 ## Current State
 
-Branch `main`. Latest verified commit `11d76d7`. Harness checks pass. Round 2 is published on the canvas page `round-2` and recorded in the style exploration. The canvas source in `design/canvas/project/` matches the published canvas. Style A is confirmed in ADR 0015. The KMS Catalog design system is published, its source is in `design/system/project/`, and it is installed on the canvas in `ds/kms/`. The home and its edit mode, account menu, reset dialog, and widget states are rebuilt from its components on the canvas page `kms-catalog`, after fixes from the user's review and a collapsible sidebar ([ADR 0022](../../decisions/0022-collapsible-sidebar.md)). The default home and reset decisions are in ADR 0016, with edit mode updated and a reset dialog artboard added. The widget header convention is in ADR 0017. The `$impeccable` critique of round 2 scored 27 of 40. Its findings F-10 to F-14 are fixed on the canvas and recorded in ADR 0020. `PRODUCT.md` gives `$impeccable` the product context, and WCAG 2.2 AA is the accessibility standard.
+Branch `main`. Latest verified commit `23ea8f4`. Harness checks pass. Style A is confirmed in ADR 0015. The KMS Catalog design system is published, its source is in `design/system/project/`, and it is installed on the canvas in `ds/kms/`. The canvas source in `design/canvas/project/` matches the published canvas. On the canvas page `kms-catalog`, the home and its edit mode, account menu, reset dialog, and widget states are built from the components, with a collapsible sidebar (ADR 0022). Below them, screen 7 has four static artboards: results, search by meaning, search without AI access, and its states, recorded in the [workspace search iteration](../../design/iterations/2026-12-01-workspace-search.md). Reference services are a core entity with module-defined instances (ADR 0023), and search shows one ranked list with source badges (ADR 0024). The design system gained five search components for it. `PRODUCT.md` gives `$impeccable` the product context, and WCAG 2.2 AA is the accessibility standard.
 
 ## Decision Log
 
-Decisions are recorded as ADRs in the [decision index](../../decisions/README.md). This plan relies on ADR 0002 to ADR 0022.
+Decisions are recorded as ADRs in the [decision index](../../decisions/README.md). This plan relies on ADR 0002 to ADR 0024.
 
 ## Next Step
 
-Wait for the user's review of the home states on components, recorded in the [design system iteration](../../design/iterations/2026-12-01-kms-catalog-design-system.md#home-states-on-components). Then build screens 2 to 13 from the KMS Catalog components, starting with the search results screen (screen 7) and its open findings F-01 to F-04.
+Wait for the user's review of the search artboards in the [workspace search iteration](../../design/iterations/2026-12-01-workspace-search.md), and of the [home states on components](../../design/iterations/2026-12-01-kms-catalog-design-system.md#home-states-on-components). Then build the interactive search prototype: switching workspaces, submitting a query, opening a source and returning, and retrying an unavailable reference service. Run the independent review and dialogue acceptance on it to close F-01 to F-04. Then continue with the remaining screens.

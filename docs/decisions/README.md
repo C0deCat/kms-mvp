@@ -28,6 +28,8 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0020](0020-home-edit-mode-and-widget-states.md) | Refine home edit mode and define widget states | Accepted |
 | [0021](0021-kms-catalog-design-system.md) | Build the KMS Catalog design system from the round 2 artboards | Accepted |
 | [0022](0022-collapsible-sidebar.md) | Make the sidebar collapsible with a fixed header and footer | Accepted |
+| [0023](0023-reference-services.md) | Make reference services a core entity with module-defined instances | Accepted |
+| [0024](0024-search-results.md) | Show search results as one ranked list with source badges | Accepted |
 
 ## Writing an ADR
 

@@ -31,6 +31,10 @@ The validator searches the artboards on current canvas pages for the phrases in 
 | Fragment comment | Комментарий к фрагменту | Fragment comment | |
 | Fragment reference | Ссылка на фрагмент | Fragment reference | |
 | Replaces (reference role, TTRPG module) | Заменяет | Replaces | |
+| Reference service | Справочник, Внешний справочник | Reference service | |
+| Reference entry | Статья справочника | Reference entry | |
+| Search by meaning | Поиск по смыслу | Search by meaning | `Семантический поиск` |
+| TTRPG module | Модуль НРИ | TTRPG module | |
 | Session (TTRPG database) | Сессия | Session | |
 
 ## Archived Canvas Pages
