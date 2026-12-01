@@ -49,7 +49,9 @@ The user asked to move the remaining round 2 screens to the components. They are
 
 Three component changes came with them. `AccountMenu` takes `docked`, so it sits above the sidebar footer outside the scrolling middle, which would clip it. `ConfirmDialog` takes `placement="top"`. A half-width widget no longer grows to fill a row when it is alone, which edit mode shows after a widget is removed; below 1100px it still takes the whole row. The empty home tile stays markup built from tokens and buttons.
 
-All four artboards were checked in the built-in browser at 1440 by 900. An open canvas may keep the previous stylesheet until the page is reloaded.
+All four artboards were checked in the built-in browser at 1440 by 900.
+
+The user later found that the reset dialog showed only the scrim on the canvas. The canvas leaves modal dialogs (`[role="dialog"][aria-modal="true"]`) out of its renders. `ConfirmDialog` now takes `modal={false}`, which the [reset artboard](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Reset) uses. In the product the dialog stays modal. An open canvas may keep the previous stylesheet until the page is reloaded.
 
 ## Verdict
 

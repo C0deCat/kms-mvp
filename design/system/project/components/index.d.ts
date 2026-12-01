@@ -88,7 +88,7 @@ export declare function EmptyState(props: EmptyStateProps): React.ReactElement |
 export interface SkeletonProps { lines?: number; label?: string; }
 export declare function Skeleton(props: SkeletonProps): React.ReactElement | null;
 
-export interface ConfirmDialogProps { title: string; description?: string; confirmLabel?: string; cancelLabel?: string; tone?: 'danger'; open?: boolean; contained?: boolean; placement?: 'center' | 'top'; }
+export interface ConfirmDialogProps { title: string; description?: string; confirmLabel?: string; cancelLabel?: string; tone?: 'danger'; open?: boolean; contained?: boolean; placement?: 'center' | 'top'; modal?: boolean; }
 export declare function ConfirmDialog(props: ConfirmDialogProps): React.ReactElement | null;
 
 export type MarkedText = (string | { mark: string } | { text: string })[];

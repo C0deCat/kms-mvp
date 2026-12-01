@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Claude",
-    "at": "2026-12-01T05:06:00Z",
+    "at": "2026-12-01T05:07:58Z",
     "via": "Claude Code",
-    "note": "Search results components; an active type filter with no results stays enabled"
+    "note": "ConfirmDialog takes modal={false} for canvas artboards, where modal dialogs are left out of renders"
   },
   "layout": "files",
   "libraries": [

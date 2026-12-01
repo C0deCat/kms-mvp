@@ -392,7 +392,7 @@
     var id = React.useId ? React.useId() : 'kms-dlg';
     if (props.open === false) return null;
     return h('div', { className: cx('kms-scrim', props.placement === 'top' && 'kms-scrim--top'), style: props.contained ? { position: 'absolute' } : undefined },
-      h('div', { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': id + '-t', 'aria-describedby': id + '-d', className: 'kms-dialog' },
+      h('div', { role: 'dialog', 'aria-modal': props.modal === false ? undefined : 'true', 'aria-labelledby': id + '-t', 'aria-describedby': id + '-d', className: 'kms-dialog' },
         h('h2', { id: id + '-t', className: 'kms-dialog__title' }, props.title),
         h('p', { id: id + '-d', className: 'kms-dialog__desc' }, props.description),
         h('div', { className: 'kms-dialog__actions' },

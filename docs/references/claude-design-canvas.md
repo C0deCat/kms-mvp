@@ -18,6 +18,7 @@ The source lives in `design/canvas/project/`, as decided in [ADR 0012](../decisi
 - Publish with `design/canvas` as the root so the served paths stay `project/...`. Write one artboard file and publish it before writing the next.
 - Do not verify the render unless the user asks. The user reviews the visuals.
 - If the published canvas has a newer version, read the `project/` files back into the repository first, then merge and publish.
+- The canvas leaves elements that match `[role="dialog"][aria-modal="true"]` out of its renders, so a modal dialog shows as an empty scrim. Mount `Kms.ConfirmDialog` on an artboard with `modal="{{no}}"`, where `no` is `false` in `renderVals()`.
 - Interface copy follows the [glossary](../design/glossary.md). Archived pages are listed there and are not checked.
 
 ## Links

@@ -97,7 +97,7 @@ body{margin:0;background:var(--ground)}
   </div>
   </main>
 </div>
-<x-import component-from-global-scope="Kms.ConfirmDialog" placement="top" tone="danger" title="Вернуть главную по умолчанию?" description="Ваши виджеты, их порядок и ширина заменятся главной по умолчанию пространства «Пепел Вейрмута». Отменить это действие будет нельзя." confirm-label="Вернуть главную"></x-import>
+<x-import component-from-global-scope="Kms.ConfirmDialog" modal="{{no}}" placement="top" tone="danger" title="Вернуть главную по умолчанию?" description="Ваши виджеты, их порядок и ширина заменятся главной по умолчанию пространства «Пепел Вейрмута». Отменить это действие будет нельзя." confirm-label="Вернуть главную"></x-import>
 </x-import>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1720}}'>
@@ -105,6 +105,7 @@ class Component extends DCLogic {
   renderVals() {
     return {
       yes: true,
+      no: false,
       nextSub: ['Первая запись', { text: 'База «Сессии»', href: '#' }, 'предстоящие, по дате'],
       npcSub: ['Представление базы', { text: 'База «NPC»', href: '#' }],
       four: 4,
