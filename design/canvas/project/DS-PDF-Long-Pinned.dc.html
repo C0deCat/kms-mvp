@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Книга мастера.pdf · оглавление закреплено</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+      <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="48"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции" count="6"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="9"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="4" indent="{{yes}}" current="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Карты" count="2" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="3" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)">
+  <div style="max-width: 1140px; display: flex; flex-direction: column; gap: 24px">
+    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Хроники Вейрмута · книга мастера.pdf" access-label="Только мастер" access-icon="lock" meta="{{meta}}"></x-import>
+    <x-import component-from-global-scope="Kms.PdfViewer" paper="a4" source="Хроники Вейрмута · книга мастера · Глава 3" heading="Ловушки опор" before="{{before}}" passage="{{passage}}" plain="{{yes}}" after="{{after}}" next="{{next}}" page="{{p73}}" pages="{{p212}}" toc="{{toc}}" toc-count="{{n38}}" toc-mode="pinned"></x-import>
+  </div>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "crumbs": [
+        {
+          "text": "Файлы",
+          "href": "#"
+        },
+        {
+          "text": "Правила",
+          "href": "#"
+        },
+        {
+          "text": "Хроники Вейрмута · книга мастера.pdf"
+        }
+      ],
+      "meta": [
+        "PDF",
+        "A4",
+        "212 страниц",
+        "доступ: только мастер"
+      ],
+      "p73": 73,
+      "p212": 212,
+      "n38": 38,
+      "before": "Опоры моста стоят на камнях, которые вода обнажает только в отлив. Пепельный круг заложил в три из них ловушки, рассчитанные на тех, кто пойдёт к воротам ночью.",
+      "passage": "Каждая ловушка срабатывает, если на настил над опорой встать весом больше ста фунтов. Персонаж, который осматривает настил, замечает свежие следы смолы при успешной проверке Мудрости (Внимательность) Сл 14.",
+      "after": "Сработавшая ловушка обрушивает пролёт: все на нём падают в реку и получают 3к6 дробящего урона. Смотритель знает безопасную тропу по левому краю и покажет её, если отряд передал ему письмо из Вейрмута.",
+      "next": "74 · Ночной переход. Если отряд решит идти ночью, бросьте по таблице встреч у переправы на каждый час пути.",
+      "toc": [
+        {
+          "text": "Введение",
+          "page": 5,
+          "children": [
+            {
+              "text": "Как пользоваться книгой",
+              "page": 6
+            },
+            {
+              "text": "Вейрмут за пять минут",
+              "page": 8
+            },
+            {
+              "text": "Безопасность за столом",
+              "page": 11
+            }
+          ],
+          "collapsed": true
+        },
+        {
+          "text": "Глава 1. Соляная гавань",
+          "page": 15,
+          "children": [
+            {
+              "text": "Прибытие",
+              "page": 16
+            },
+            {
+              "text": "Кварталы",
+              "page": 19,
+              "children": [
+                {
+                  "text": "Причалы",
+                  "page": 20
+                },
+                {
+                  "text": "Рынок пряностей",
+                  "page": 23
+                },
+                {
+                  "text": "Маяк Отлива",
+                  "page": 27
+                }
+              ]
+            },
+            {
+              "text": "Фракции гавани",
+              "page": 31
+            },
+            {
+              "text": "Слухи и зацепки",
+              "page": 36
+            }
+          ]
+        },
+        {
+          "text": "Глава 2. Пепельный круг",
+          "page": 41,
+          "children": [
+            {
+              "text": "История ордена",
+              "page": 42
+            },
+            {
+              "text": "Иерархия",
+              "page": 45,
+              "children": [
+                {
+                  "text": "Пепельные братья",
+                  "page": 46
+                },
+                {
+                  "text": "Хранители углей",
+                  "page": 48
+                },
+                {
+                  "text": "Магистр",
+                  "page": 50
+                }
+              ]
+            },
+            {
+              "text": "Убежища",
+              "page": 53
+            },
+            {
+              "text": "Ритуалы",
+              "page": 57
+            }
+          ]
+        },
+        {
+          "text": "Глава 3. Северная переправа",
+          "page": 63,
+          "children": [
+            {
+              "text": "Дорога вдоль реки",
+              "page": 64
+            },
+            {
+              "text": "Смотритель",
+              "page": 67
+            },
+            {
+              "text": "Мост",
+              "page": 70,
+              "children": [
+                {
+                  "text": "Ворота",
+                  "page": 71
+                },
+                {
+                  "text": "Ловушки опор",
+                  "page": 73,
+                  "current": true
+                },
+                {
+                  "text": "Ночной переход",
+                  "page": 76
+                }
+              ]
+            },
+            {
+              "text": "Лагерь у моста",
+              "page": 79
+            }
+          ]
+        },
+        {
+          "text": "Глава 4. Катакомбы",
+          "page": 85,
+          "children": [
+            {
+              "text": "Вход под рынком",
+              "page": 86
+            },
+            {
+              "text": "Уровень первый",
+              "page": 90,
+              "children": [
+                {
+                  "text": "Затопленная галерея",
+                  "page": 91
+                },
+                {
+                  "text": "Склеп торговцев",
+                  "page": 95
+                }
+              ]
+            },
+            {
+              "text": "Уровень второй",
+              "page": 99
+            }
+          ]
+        },
+        {
+          "text": "Приложения",
+          "page": 180,
+          "children": [
+            {
+              "text": "Бестиарий",
+              "page": 181
+            },
+            {
+              "text": "Таблицы встреч",
+              "page": 196
+            },
+            {
+              "text": "Карты",
+              "page": 204
+            }
+          ]
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

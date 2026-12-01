@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сессия 14 · ссылка на аудиозапись</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="position: relative; min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+    <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14" current="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="48"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="9"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)">
+    <div class="kms-page" style="max-width: 760px">
+      <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Сессия 14" meta="{{pageMeta}}"></x-import>
+      <x-import component-from-global-scope="Kms.Block" content="{{recLink}}"></x-import>
+      <x-import component-from-global-scope="Kms.Block" content="{{recapLine}}"></x-import>
+      <x-import component-from-global-scope="Kms.Block" kind="h2" content="Сцены"></x-import>
+      <x-import component-from-global-scope="Kms.Block" kind="ul" items="{{scenes}}"></x-import>
+    </div>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "w": 600,
+      "noActions": null,
+      "crumbs": [{ "text": "Сессии", "href": "#" }, { "text": "Сессия 14" }],
+      "pageMeta": ["Сессия", "30 ноября"],
+      "recLink": ["Аудиозапись: ", { "page": "Сессия 14 · аудиозапись", "icon": "audio", "missing": true }],
+      "recapLine": "Отряд добрался до Маяка Отлива и узнал, кто платит Пепельному кругу.",
+      "scenes": ["Торг в Соляной гавани", "Ночь на маяке", "Погоня по крышам"],
+      "fileMeta": ["Выбран на этом компьютере", "3 ч 12 мин", "184 МБ"],
+      "modes": [
+        { "value": "local", "icon": "monitor", "title": "На этом компьютере", "description": "Аудио не покидает ваш компьютер: в KMS попадёт только транскрипт. Займёт около 40 минут.", "status": { "status": "online", "text": "Помощник на этом компьютере (ПК Вики) · в сети" } },
+        { "value": "server", "icon": "server", "title": "На сервере KMS", "description": "Аудио загрузится в файлы пространства, видеть его будете только вы. Займёт около 15 минут, оплачивается вашим ключом API." }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

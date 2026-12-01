@@ -7,7 +7,7 @@ export declare function Root(props: RootProps): React.ReactElement | null;
 export interface IconProps { name: string; size?: number; color?: string; strokeWidth?: number; label?: string; className?: string; style?: React.CSSProperties; }
 export declare function Icon(props: IconProps): React.ReactElement | null;
 
-export interface ButtonProps { variant?: 'primary' | 'secondary' | 'danger' | 'text' | 'ghost'; tone?: 'danger'; size?: 'sm' | 'lg'; icon?: string; iconOnly?: boolean; ariaLabel?: string; href?: string; type?: 'button' | 'submit'; disabled?: boolean; hasPopup?: string; expanded?: boolean; controls?: string; tabIndex?: number; onClick?: () => void; children?: React.ReactNode; style?: React.CSSProperties; }
+export interface ButtonProps { variant?: 'primary' | 'secondary' | 'danger' | 'text' | 'ghost'; tone?: 'danger'; size?: 'sm' | 'lg'; icon?: string; iconOnly?: boolean; ariaLabel?: string; href?: string; type?: 'button' | 'submit'; disabled?: boolean; hasPopup?: string; expanded?: boolean; controls?: string; tabIndex?: number; onClick?: () => void; children?: React.ReactNode; style?: React.CSSProperties; className?: string; hint?: React.ReactNode; hintOpen?: boolean; unavailable?: boolean; }
 export declare function Button(props: ButtonProps): React.ReactElement | null;
 
 export interface SplitButtonProps { children?: React.ReactNode; menuLabel?: string; onClick?: () => void; }
@@ -107,11 +107,11 @@ export declare function SearchFilters(props: SearchFiltersProps): React.ReactEle
 export interface NoticeProps { title: string; description?: string; tone?: 'info' | 'warning'; icon?: string; children?: React.ReactNode; }
 export declare function Notice(props: NoticeProps): React.ReactElement | null;
 
-export type InlinePart = string | { strong: string } | { em: string } | { page: string; href?: string; icon?: string } | { deleted: string } | { link: string; href?: string } | { lang: string; text: string };
+export type InlinePart = string | { strong: string } | { em: string } | { page: string; href?: string; icon?: string; missing?: boolean } | { deleted: string } | { link: string; href?: string } | { lang: string; text: string };
 export interface Audience { names: string[]; more?: number; canChange?: boolean; }
 export interface BreadcrumbsProps { items: { text: string; href?: string }[]; label?: string; }
 export declare function Breadcrumbs(props: BreadcrumbsProps): React.ReactElement | null;
-export interface PageHeaderProps { breadcrumbs?: { text: string; href?: string }[]; title?: string; placeholder?: string; meta?: React.ReactNode | (string | { text: string; href?: string })[]; save?: 'saved' | 'saving' | 'offline'; access?: boolean; accessLabel?: string; accessIcon?: string; accessOpen?: boolean; menu?: boolean; houseRule?: { text: string; href?: string; lang?: string }; }
+export interface PageHeaderProps { breadcrumbs?: { text: string; href?: string }[]; title?: string; placeholder?: string; meta?: React.ReactNode | (string | { text: string; href?: string })[]; save?: 'saved' | 'saving' | 'offline'; access?: boolean; accessLabel?: string; accessIcon?: string; accessOpen?: boolean; menu?: boolean; houseRule?: { text: string; href?: string; lang?: string }; actions?: React.ReactNode; children?: React.ReactNode; }
 export declare function PageHeader(props: PageHeaderProps): React.ReactElement | null;
 export interface BlockProps { kind?: 'p' | 'h2' | 'h3' | 'ul' | 'ol' | 'custom'; content?: InlinePart[] | string; items?: (InlinePart[] | string)[]; placeholder?: string; caret?: boolean; editable?: boolean; active?: boolean; selected?: boolean; menuOpen?: boolean; restricted?: Audience; accessOpen?: boolean; popover?: React.ReactNode; style?: React.CSSProperties; children?: React.ReactNode; }
 export declare function Block(props: BlockProps): React.ReactElement | null;
@@ -198,7 +198,8 @@ export interface ImportReportProps { summary: string; checksTitle?: string; chec
 export declare function ImportReport(props: ImportReportProps): React.ReactElement | null;
 export interface TaskProgressProps { title: string; description?: InlinePart[] | string; progress?: number; label?: string; children?: React.ReactNode; }
 export declare function TaskProgress(props: TaskProgressProps): React.ReactElement | null;
-export interface PdfViewerProps { page: number; pages: number; source?: string; sourceLang?: string; heading?: string; lang?: string; before?: InlinePart[] | string; passage?: InlinePart[] | string; after?: InlinePart[] | string; mode?: 'text' | 'region'; toc?: { text: string; href?: string; lang?: string; current?: boolean }[]; children?: React.ReactNode; }
+export interface PdfTocItem { text: string; page?: number | string; href?: string; lang?: string; current?: boolean; collapsed?: boolean; children?: PdfTocItem[]; }
+export interface PdfViewerProps { page: number; pages: number; source?: string; sourceLang?: string; heading?: string; lang?: string; before?: InlinePart[] | string; passage?: InlinePart[] | string; plain?: boolean; after?: InlinePart[] | string; next?: React.ReactNode; mode?: 'text' | 'region'; paper?: 'a4'; zoom?: string; toc?: PdfTocItem[]; tocCount?: number; tocMode?: 'hidden' | 'overlay' | 'pinned'; tocOpen?: boolean; children?: React.ReactNode; }
 export declare function PdfViewer(props: PdfViewerProps): React.ReactElement | null;
 export interface FragmentComment { author: string; audience: 'private' | 'group'; text: InlinePart[] | string; link?: { text: string; href?: string }; }
 export interface FragmentActionsProps { kind?: 'text' | 'region'; copied?: boolean; copiedHint?: string; composing?: boolean; comments?: FragmentComment[]; children?: React.ReactNode; }
@@ -208,7 +209,7 @@ export declare function AudioPlayer(props: AudioPlayerProps): React.ReactElement
 export interface TranscriptRow { time: string; speaker: string; text: string; found?: boolean; current?: boolean; }
 export interface TranscriptTableProps { rows: TranscriptRow[]; seek?: boolean; caption?: string; editing?: { index: number; value?: string; error?: InlinePart[] | string }; }
 export declare function TranscriptTable(props: TranscriptTableProps): React.ReactElement | null;
-export interface RecapDraftProps { title: string; source?: InlinePart[] | string; text?: string; rows?: number; parent?: string; parents: FieldOption[]; access?: string; accessOptions: FieldOption[]; accessHint?: string; note?: InlinePart[] | string; }
+export interface RecapDraftProps { title: string; source?: InlinePart[] | string; text?: string; rows?: number; parent?: string; parents: FieldOption[]; parentHint?: InlinePart[] | string; access?: string; accessOptions: FieldOption[]; accessHint?: string; note?: InlinePart[] | string; }
 export declare function RecapDraft(props: RecapDraftProps): React.ReactElement | null;
 export declare const iconNames: string[];
 export declare const widgetKinds: { name: string; desc: string; icon: string }[];

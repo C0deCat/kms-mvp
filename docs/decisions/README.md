@@ -43,6 +43,8 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0035](0035-publish-reviewed-screen-batch.md) | Publish screens 2, 6 and 11 together after local acceptance | Superseded |
 | [0036](0036-components-for-import-pdf-transcript.md) | Build screens 2, 6 and 11 from KMS Catalog components | Accepted |
 | [0037](0037-local-design-sync-at-milestones.md) | Design locally and sync Claude Design at milestone end | Accepted |
+| [0038](0038-recordings-are-files-linked-from-template.md) | Recordings are ordinary files, linked from the session template | Accepted |
+| [0039](0039-pdf-toolbar-contents-panel-recap-action.md) | PDF viewer toolbar and contents panel, recap action in the header | Accepted |
 
 ## Writing an ADR
 

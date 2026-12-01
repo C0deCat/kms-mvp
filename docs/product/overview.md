@@ -39,7 +39,7 @@ The core defines the kinds of content: pages, databases, boards, and files. A mo
 - sections in workspace settings, such as game-system packs and connections to external reference services;
 - domain features, such as dice rolls.
 
-Sessions and rules are not core entities. In the TTRPG module, Sessions is a database template. A session record links to NPCs, locations, quests, its audio recording, and its recap page. Its body holds the plan, linked views, and a link to the GM screen board. Rules are a folder in the file library and a section in the page tree, both created by the workspace template.
+Sessions and rules are not core entities. In the TTRPG module, Sessions is a database template. A session record links to NPCs, locations, quests, its audio recording, and its recap page. The Sessions template puts «Аудиозапись: [[{Название} · аудиозапись]]» in the body. Until that file exists, the link is unresolved, and following it offers to create the recording with that name ([ADR 0038](../decisions/0038-recordings-are-files-linked-from-template.md)). A session recording is an ordinary file. Its body holds the plan, linked views, and a link to the GM screen board. Rules are a folder in the file library and a section in the page tree, both created by the workspace template.
 
 Core actions keep their core names in the first release. A module does not rename them.
 
@@ -61,15 +61,15 @@ Widgets show only the content that the viewing member can access.
 
 ### Audio Recordings, Transcripts, and Summaries
 
-An audio recording is a file library item. The recording owns its transcript, just as a scanned PDF owns its OCR text. The recording page shows a player and the transcript, which lists speakers and timecodes. Selecting a line moves playback to that line. The GM can correct the transcript in place. Search indexes the transcript, and a result opens it at the matching timecode.
+An audio recording is a file library item. Its page is a file page: the file name, file facts, and the pages that link to it, as for any file. The recording owns its transcript, just as a scanned PDF owns its OCR text. The recording page shows a player and the transcript, which lists speakers and timecodes. Selecting a line moves playback to that line. The GM can correct the transcript in place. Search indexes the transcript, and a result opens it at the matching timecode.
 
 With local recognition, the audio stays on the GM's computer and KMS receives only the transcript. The recording then has a transcript and metadata but no player, and its page says where the audio is kept.
 
-The Summarize action on a recording generates a draft summary. The draft remains a processing result until the GM reviews it and saves it as a new page in a chosen location. The saved page keeps a link to the recording. A recording can have several summaries, for example a short one for players and a detailed one for the GM. Transcripts are private to the GM by default because they capture everything said at the table. A summary page gets its own permissions. In the TTRPG module, the session template saves the summary as a child page of the session record.
+The Summarize action on a recording generates a draft summary. The draft remains a processing result until the GM reviews it and saves it as a new page in a chosen location. The saved page keeps a link to the recording. A recording can have several summaries, for example a short one for players and a detailed one for the GM. Transcripts are private to the GM by default because they capture everything said at the table. A summary page gets its own permissions. The location defaults to the page that links to the recording, so a session recording's summary goes under the session. «Краткое содержание» is the page's main action in its header, with its conditions in a hint ([ADR 0039](../decisions/0039-pdf-toolbar-contents-panel-recap-action.md)).
 
 ### PDF Fragments
 
-Users can select text or a scanned region in a PDF and comment on it. A comment is private or visible to the group. A page can reference a fragment through a quote block that shows the excerpt, the file, and the page, and opens the passage. KMS keeps a copy of the excerpt with the reference.
+The PDF viewer has a toolbar above the page with page navigation, zoom, and the selection mode. The contents are hidden by default. They open over the page from the «Оглавление» toggle or the right edge, on hover, focus, or click, and can be pinned as a column. They are a tree of chapters, sections, and subsections with the current item marked ([ADR 0039](../decisions/0039-pdf-toolbar-contents-panel-recap-action.md)). Users can select text or a scanned region in a PDF and comment on it. A comment is private or visible to the group. A page can reference a fragment through a quote block that shows the excerpt, the file, and the page, and opens the passage. KMS keeps a copy of the excerpt with the reference.
 
 Search results for a PDF passage show its visible comments and the pages that reference it. Comment text is searchable and leads to the fragment. A reference can carry a role defined by a module. The TTRPG module adds Replaces, which marks a house rule. Search shows a page with a Replaces reference ahead of the original passage within that workspace.
 

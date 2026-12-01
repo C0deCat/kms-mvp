@@ -40,17 +40,18 @@ body{margin:0;background:var(--ground)}
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)">
     <div class="kms-page" style="max-width: 760px">
       <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Сессия 14" meta="{{pageMeta}}"></x-import>
+      <x-import component-from-global-scope="Kms.Block" content="{{recLink}}"></x-import>
       <x-import component-from-global-scope="Kms.Block" content="{{recapLine}}"></x-import>
       <x-import component-from-global-scope="Kms.Block" kind="h2" content="Сцены"></x-import>
       <x-import component-from-global-scope="Kms.Block" kind="ul" items="{{scenes}}"></x-import>
     </div>
   </main>
-  <x-import component-from-global-scope="Kms.Dialog" modal="{{no}}" contained="{{yes}}" width="{{w}}" title="Распознать аудиозапись" description="Файл станет аудиозаписью сессии «Сессия 14». Транскрипт со спикерами и таймкодами сначала видите только вы." actions="{{noActions}}">
-    <x-import component-from-global-scope="Kms.Attachment" name="Сессия 14.m4a" icon="audio" meta="{{fileMeta}}" open-label="Выбрать другой файл"></x-import>
+  <x-import component-from-global-scope="Kms.Dialog" modal="{{no}}" contained="{{yes}}" width="{{w}}" title="Создать аудиозапись «Сессия 14 · аудиозапись»" description="Название взято из ссылки на этой странице. Выберите аудиофайл и где распознать речь. Транскрипт со спикерами и таймкодами сначала видите только вы." actions="{{noActions}}">
+    <x-import component-from-global-scope="Kms.Attachment" name="Сессия 14.m4a" icon="audio" meta="{{fileMeta}}" open-label="Выбрать другой аудиофайл"></x-import>
     <x-import component-from-global-scope="Kms.ModeChoice" legend="Где распознать" value="local" options="{{modes}}"></x-import>
     <div class="kms-dialog__actions">
       <x-import component-from-global-scope="Kms.Button" variant="secondary">Отмена</x-import>
-      <x-import component-from-global-scope="Kms.Button">Начать распознавание</x-import>
+      <x-import component-from-global-scope="Kms.Button">Создать и распознать</x-import>
     </div>
   </x-import>
 </div>
@@ -65,10 +66,11 @@ class Component extends DCLogic {
       "w": 600,
       "noActions": null,
       "crumbs": [{ "text": "Сессии", "href": "#" }, { "text": "Сессия 14" }],
-      "pageMeta": ["Дата: 30 ноября", "Аудиозапись: —", "Рекап: —"],
+      "pageMeta": ["Сессия", "30 ноября"],
+      "recLink": ["Аудиозапись: ", { "page": "Сессия 14 · аудиозапись", "icon": "audio", "missing": true }],
       "recapLine": "Отряд добрался до Маяка Отлива и узнал, кто платит Пепельному кругу.",
       "scenes": ["Торг в Соляной гавани", "Ночь на маяке", "Погоня по крышам"],
-      "fileMeta": ["Выбран на этом компьютере", "3 ч 12 мин", "184 МБ"],
+      "fileMeta": ["Выбран на этом компьютере", "3 ч 12 мин", "184 МБ"],
       "modes": [
         { "value": "local", "icon": "monitor", "title": "На этом компьютере", "description": "Аудио не покидает ваш компьютер: в KMS попадёт только транскрипт. Займёт около 40 минут.", "status": { "status": "online", "text": "Помощник на этом компьютере (ПК Вики) · в сети" } },
         { "value": "server", "icon": "server", "title": "На сервере KMS", "description": "Аудио загрузится в файлы пространства, видеть его будете только вы. Займёт около 15 минут, оплачивается вашим ключом API." }

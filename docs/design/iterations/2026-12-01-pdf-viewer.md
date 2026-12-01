@@ -47,3 +47,25 @@ Independent review: no blocking findings. Fixed minor findings: the keyboard hin
 Dialogue acceptance on the rebuilt artboards: PASS 4.3.1, 4.4.3, 4.4.5, 4.5.2, 4.6.1, 4.7.2 and 4.8.3. The earlier specified behavior still applies. Also SPECIFIED: «Отменить» closes the form and returns focus to «Комментировать», and the draft comment is discarded only by that action.
 
 Verdict: **Accepted** on [screen-06](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-06). No open design findings except F-17.
+
+## Third iteration: toolbar and contents
+
+The user reviewed the published boards. Page navigation sat in the side panel with the contents, and the most common source was missing: a long A4 PDF with 30–40 chapters, sections and subsections. The decision is [ADR 0039](../../decisions/0039-pdf-toolbar-contents-panel-recap-action.md). The work was done locally under [ADR 0037](../../decisions/0037-local-design-sync-at-milestones.md).
+
+- A toolbar above the page holds the previous and next page buttons, the page field «из N», zoom, the selection mode («Выделить текст» or «Выделить область», each with its own icon) and the «Оглавление» toggle.
+- The contents are on the right. They are hidden by default ([Passage](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-PDF-Passage), [Region](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-PDF-Region), [Comment](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-PDF-Comment), [Copied](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-PDF-Copied)). They show as an overlay ([Long](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-PDF-Long)) or pinned as a column with the pin pressed ([Long-Pinned](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-PDF-Long-Pinned)).
+- The A4 boards show «Хроники Вейрмута · книга мастера.pdf», 212 pages, with a contents tree of 38 items on three levels, collapsed chapters, and the current subsection «Ловушки опор» marked. The next page shows below the current one.
+- While a fragment is selected, its panel takes the right column. The contents stay available as an overlay.
+
+Independent review on local renders found no blocking issues on this screen. The minor finding about the two forms of the mode label is fixed.
+
+Dialogue acceptance on local renders:
+- PASS: 4.3.2, 4.4.3, 4.4.5, 4.5.4, 4.5.7, 4.7.5, 4.9.9.
+- SPECIFIED:
+  - Hovering the toggle or the right edge of the page opens the overlay. So do focus and a click.
+  - The overlay closes on Escape or when the pointer or focus leaves it, and focus returns to the toggle.
+  - Focus enters the tree on the current item. Arrow keys move through the tree, and Left and Right collapse and expand.
+  - Pinning is kept per member and per device. With the contents pinned, selecting a fragment moves them to the overlay, and clearing the selection returns them to the column.
+  - The page field accepts 1 to N, and Enter moves to that page.
+
+Verdict: **Accepted** on [screen-06](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-06). F-17 remains open.

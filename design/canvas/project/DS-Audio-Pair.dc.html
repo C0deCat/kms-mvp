@@ -21,11 +21,12 @@ body{margin:0;background:var(--ground)}
   <div style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; gap: 40px 32px">
     <section class="pair-cell" aria-labelledby="p-none" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
       <h2 id="p-none" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">1. Помощник ещё не подключён</h2>
-      <x-import component-from-global-scope="Kms.Dialog" modal="{{no}}" scrim="{{no}}" title="Распознать аудиозапись" description="Сессия 14.m4a · 3 ч 12 мин · 184 МБ">
+      <x-import component-from-global-scope="Kms.Dialog" modal="{{no}}" scrim="{{no}}" title="Создать аудиозапись «Сессия 14 · аудиозапись»" description="Название взято из ссылки на странице сессии. Транскрипт сначала видите только вы.">
+        <x-import component-from-global-scope="Kms.Attachment" name="Сессия 14.m4a" icon="audio" meta="{{fileMeta}}" open-label="Выбрать другой аудиофайл"></x-import>
         <x-import component-from-global-scope="Kms.ModeChoice" legend="Где распознать" value="server" options="{{modesNone}}"></x-import>
         <div class="kms-dialog__actions">
           <x-import component-from-global-scope="Kms.Button" variant="secondary">Отмена</x-import>
-          <x-import component-from-global-scope="Kms.Button">Начать распознавание</x-import>
+          <x-import component-from-global-scope="Kms.Button">Создать и распознать</x-import>
         </div>
       </x-import>
     </section>
@@ -43,7 +44,7 @@ body{margin:0;background:var(--ground)}
       <x-import component-from-global-scope="Kms.Dialog" modal="{{no}}" scrim="{{no}}" title="Подключить помощник распознавания">
         <x-import component-from-global-scope="Kms.PairingCode" state="paired" device="ПК Вики (Windows)" paired-note="Теперь аудиозаписи можно распознавать на этом компьютере. Отключить помощник можно в Настройках KMS › Локальный помощник."></x-import>
         <div class="kms-dialog__actions">
-          <x-import component-from-global-scope="Kms.Button">Вернуться к аудиозаписи</x-import>
+          <x-import component-from-global-scope="Kms.Button">Вернуться к созданию аудиозаписи</x-import>
         </div>
       </x-import>
     </section>
@@ -56,6 +57,7 @@ class Component extends DCLogic {
   renderVals() {
     return {
       "no": false,
+      "fileMeta": ["Выбран на этом компьютере", "3 ч 12 мин", "184 МБ"],
       "modesNone": [
         { "value": "local", "icon": "monitor", "title": "На этом компьютере", "description": "Аудио не покидает ваш компьютер: в KMS попадёт только транскрипт.", "disabled": true, "reason": "На этом компьютере помощник не подключён. Подключите его один раз, и KMS будет отправлять ему аудиозаписи сам.", "actionLabel": "Подключить помощник", "actionIcon": "link" },
         { "value": "server", "icon": "server", "title": "На сервере KMS", "description": "Аудио загрузится в файлы пространства, видеть его будете только вы. Оплачивается вашим ключом API." }

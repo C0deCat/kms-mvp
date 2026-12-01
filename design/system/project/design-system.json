@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Claude",
-    "at": "2026-12-01T22:00:00Z",
+    "at": "2026-12-01T23:30:00Z",
     "via": "Claude Code",
-    "note": "Screens 2, 6, 11 (ADR 0036): Field, AudienceChoice, Stepper, FieldMapping, ImportReport, TaskProgress, PdfViewer, FragmentActions, AudioPlayer, TranscriptTable, RecapDraft; play, pause, chevronLeft icons"
+    "note": "ADR 0038, 0039: unresolved link in Block content, Button hint and unavailable, PageHeader actions, PdfViewer toolbar, A4 page and contents panel (hidden, overlay, pinned) with a nested tree, RecapDraft parentHint"
   },
   "layout": "files",
   "libraries": [

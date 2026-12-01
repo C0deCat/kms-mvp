@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Сессия 14 · черновик рекапа</title>
+<title>Сессия 14 · аудиозапись · черновик рекапа</title>
 <script src="./support.js">
 </script>
 <link rel="stylesheet" href="ds/kms/tokens.css">
@@ -27,7 +27,7 @@ body{margin:0;background:var(--ground)}
       <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
     </x-import>
     <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
-      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14" current="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14"></x-import>
       <x-import component-from-global-scope="Kms.NavItem" icon="database" label="NPC" count="48"></x-import>
       <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции" count="6"></x-import>
     </x-import>
@@ -35,7 +35,7 @@ body{margin:0;background:var(--ground)}
       <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="9"></x-import>
       <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="4" indent="{{yes}}"></x-import>
       <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Карты" count="2" indent="{{yes}}"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="3" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="3" indent="{{yes}}" current="{{yes}}"></x-import>
     </x-import>
     <x-import component-from-global-scope="Kms.SidebarFooter">
       <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
@@ -44,8 +44,8 @@ body{margin:0;background:var(--ground)}
   </x-import>
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)">
   <div style="max-width: 920px; display: flex; flex-direction: column; gap: 24px">
-    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Сессия 14 · черновик рекапа" access="{{no}}" menu="{{no}}" meta="{{meta}}"></x-import>
-    <x-import component-from-global-scope="Kms.RecapDraft" title="Северная переправа" source="{{src}}" text="{{text}}" parent="s" parents="{{parents}}" access="p" access-options="{{acc}}"></x-import>
+    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Черновик рекапа" access="{{no}}" menu="{{no}}" meta="{{meta}}"></x-import>
+    <x-import component-from-global-scope="Kms.RecapDraft" title="Северная переправа" source="{{src}}" text="{{text}}" parent="s" parents="{{parents}}" parent-hint="{{parentHint}}" access="p" access-options="{{acc}}"></x-import>
   </div>
   </main>
 </div>
@@ -59,11 +59,15 @@ class Component extends DCLogic {
       "no": false,
       "crumbs": [
         {
-          "text": "Сессии",
+          "text": "Файлы",
           "href": "#"
         },
         {
-          "text": "Сессия 14",
+          "text": "Аудиозаписи",
+          "href": "#"
+        },
+        {
+          "text": "Сессия 14 · аудиозапись",
           "href": "#"
         },
         {
@@ -79,13 +83,18 @@ class Component extends DCLogic {
       "parents": [
         {
           "value": "s",
-          "label": "Сессии › Сессия 14"
+          "label": "Сессия 14"
         },
         {
           "value": "c",
           "label": "Хроника кампании"
+        },
+        {
+          "value": "o",
+          "label": "Другая страница…"
         }
       ],
+      "parentHint": "Предложена страница, которая ссылается на эту аудиозапись.",
       "acc": [
         {
           "value": "p",

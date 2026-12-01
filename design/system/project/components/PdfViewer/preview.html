@@ -1,9 +1,19 @@
-<!-- @dsCard group="PDF" height=640 -->
+<!-- @dsCard group="PDF" height=1240 -->
 <style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
 <div id="root" style="padding: 16px; background: var(--ground);"></div>
 <script>
 (function () {
   var h = React.createElement, K = window.Kms;
-  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('div', {style:{display:'flex', flexDirection:'column', gap:16}}, h('div',{style:{width:960}},h(K.PdfViewer,{source:'PHB 2024 · Rules Glossary',sourceLang:'en',heading:'Short Rest',lang:'en',passage:'A Short Rest is a 1-hour period of downtime.',page:181,pages:384,toc:[{text:'Rules Glossary › Short Rest',lang:'en',current:true}]}, h(K.FragmentActions,{comments:[]}))))));
+  var toc = [
+    {text:'Введение', page:5, children:[{text:'Как пользоваться книгой', page:6},{text:'Вейрмут за пять минут', page:8}], collapsed:true},
+    {text:'Глава 1. Соляная гавань', page:15, children:[
+      {text:'Прибытие', page:16},
+      {text:'Кварталы', page:19, children:[{text:'Причалы', page:20},{text:'Рынок пряностей', page:23, current:true},{text:'Маяк Отлива', page:27}]},
+      {text:'Фракции гавани', page:31}]},
+    {text:'Глава 2. Пепельный круг', page:41, collapsed:true, children:[{text:'x', page:42}]}
+  ];
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('div', {style:{display:'flex', flexDirection:'column', gap:24}},
+    h('div',{style:{width:960}},h(K.PdfViewer,{paper:'a4', source:'Хроники Вейрмута · книга мастера', heading:'Рынок пряностей', before:'Рынок занимает три террасы над причалами. Днём здесь торгуют солью и перцем, ночью — сведениями.', passage:'Торговец Илмар Ворс продаёт карты катакомб под рынком.', plain:true, page:23, pages:212, toc:toc, tocMode:'pinned'})),
+    h('div',{style:{width:960}},h(K.PdfViewer,{source:'PHB 2024 · Rules Glossary',sourceLang:'en',heading:'Short Rest',lang:'en',passage:'A Short Rest is a 1-hour period of downtime.',page:181,pages:384,toc:toc,tocMode:'pinned'}, h(K.FragmentActions,{comments:[]}))))));
 })();
 </script>

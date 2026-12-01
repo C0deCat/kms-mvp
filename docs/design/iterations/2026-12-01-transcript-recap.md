@@ -50,3 +50,24 @@ Independent review: no blocking findings. Fixed minor findings: the access label
 Dialogue acceptance on the rebuilt artboards: PASS 4.3.1, 4.4.3, 4.5.2, 4.6.1, 4.7.2, 4.8.1 and 4.8.3. The earlier specified behavior still applies. Also SPECIFIED: «Удалить черновик» removes the draft and shows a status line with «Вернуть» for at least 10 seconds, and «Отменить» during generation keeps the transcript and returns focus to «Краткое содержание».
 
 Verdict: **Accepted** on [screen-11](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-11). No open design findings except F-17.
+
+## Third iteration: recordings are files
+
+The user reviewed the published boards and made two points. A recording is an ordinary file, and a link from a session is just a link ([ADR 0038](../../decisions/0038-recordings-are-files-linked-from-template.md)). «Краткое содержание» under a transcript several hours long is out of reach, and its caption belongs in a hint ([ADR 0039](../../decisions/0039-pdf-toolbar-contents-panel-recap-action.md)). The work was done locally under [ADR 0037](../../decisions/0037-local-design-sync-at-milestones.md).
+
+- Every recording board is a file page titled with the file name «Сессия 14 · аудиозапись». The meta holds file facts and who sees the transcript. «Связанные страницы» lists «Сессия 14» with the template line that links to it. There is no session link in the header.
+- «Краткое содержание» is the header's main action. Its conditions are a hint, open on [Server](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Transcript-Server). On [NoAI](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Transcript-NoAI) and [Generating](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Transcript-Generating) the button is unavailable but focusable, and its hint gives the reason.
+- The [draft](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Transcript-Draft) is under the recording. «Сохранить под страницей» defaults to «Сессия 14», with the hint «Предложена страница, которая ссылается на эту аудиозапись». The saved recap names its source as a link to the file.
+- The access label now reads «Только вы» on all boards.
+
+Independent review: two blocking findings were on screen 10 and are fixed there. The minor findings on this screen are fixed: the stray separator in the source meta, the capitalized «Вы», and the hint missing on NoAI. One finding is kept as specified behavior: the generation progress bar is indeterminate.
+
+Dialogue acceptance on local renders:
+- PASS: 4.3.1, 4.3.4, 4.4.1, 4.4.5, 4.5.1, 4.5.7, 4.7.2, 4.8.3.
+- SPECIFIED:
+  - The hint opens on hover and focus, stays while the pointer is on it, and closes on Escape.
+  - The unavailable button uses `aria-disabled` and stays in the tab order.
+  - The page header stays in place while the transcript scrolls, so the action remains reachable.
+  - During generation the bar is indeterminate until the service reports progress.
+
+Verdict: **Accepted** on [screen-11](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-11). F-17 remains open.

@@ -37,6 +37,10 @@ The validator searches the artboards on current canvas pages for the phrases in 
 | House rule (TTRPG module) | Домашнее правило | House rule | |
 | Child page | Вложенная страница | Subpage | `Подстраница` |
 | Backlinks | Ссылаются на эту страницу | Linked from | `Обратные ссылки` |
+| Related pages (of a file) | Связанные страницы | Related pages | `Аудиозапись сессии` |
+| Unresolved link | Ссылка на несозданный объект; marked «ещё не создана» | Unresolved link | `Битая ссылка` |
+| Contents (of a PDF) | Оглавление | Contents | `Содержание` |
+| Pin, unpin | Закрепить, открепить | Pin, unpin | |
 | Quote block | Цитата | Quote | |
 | Reference role | Роль ссылки | Reference role | |
 | Fragment comment | Комментарий к фрагменту | Fragment comment | |

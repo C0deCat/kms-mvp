@@ -95,18 +95,24 @@
   }
 
   function Button(props) {
+    var hintId = React.useId ? React.useId() : 'kms-hint';
     var variant = props.variant || 'primary';
-    var cls = cx('kms-btn', 'kms-btn--' + variant, props.tone === 'danger' && 'kms-btn--ghost-danger', props.size && 'kms-btn--' + props.size, props.className);
+    var cls = cx('kms-btn', 'kms-btn--' + variant, props.tone === 'danger' && 'kms-btn--ghost-danger', props.size && 'kms-btn--' + props.size, props.unavailable && 'kms-btn--unavailable', props.className);
     var content = h(Fragment, null,
       props.icon ? h(Icon, { name: props.icon, size: variant === 'ghost' ? 18 : 16 }) : null,
       props.iconOnly ? null : props.children);
     var common = {
       className: cls, style: props.style, 'aria-label': props.ariaLabel || props['aria-label'],
       'aria-haspopup': props.hasPopup, 'aria-expanded': props.expanded === undefined ? undefined : String(props.expanded),
-      'aria-controls': props.controls, tabIndex: props.tabIndex, onClick: props.onClick
+      'aria-controls': props.controls, tabIndex: props.tabIndex, onClick: props.onClick,
+      'aria-disabled': props.unavailable ? 'true' : undefined, 'aria-describedby': props.hint ? hintId : undefined
     };
-    if (props.href) return h('a', Object.assign({ href: props.href }, common), content);
-    return h('button', Object.assign({ type: props.type || 'button', disabled: props.disabled }, common), content);
+    var el = props.href ? h('a', Object.assign({ href: props.href }, common), content)
+      : h('button', Object.assign({ type: props.type || 'button', disabled: props.disabled }, common), content);
+    if (!props.hint) return el;
+    // The hint shows on hover and focus, stays while the pointer is on it, and Escape hides it (WCAG 1.4.13).
+    return h('span', { className: cx('kms-hint', props.hintOpen && 'kms-hint--open') }, el,
+      h('span', { id: hintId, role: 'tooltip', className: 'kms-hint__bubble' }, props.hint));
   }
 
   function SplitButton(props) {
@@ -569,6 +575,9 @@
       if (typeof p === 'string') return h(Fragment, { key: i }, p);
       if (p.strong) return h('strong', { key: i }, p.strong);
       if (p.em) return h('em', { key: i }, p.em);
+      // A link whose target does not exist yet. Following it offers to create the target with the link's name (ADR 0038).
+      if (p.page && p.missing) return h('a', { key: i, href: p.href || '#', className: 'kms-pagelink kms-pagelink--missing', 'aria-label': p.page + ' — ещё не создана, создать' },
+        h(Icon, { name: p.icon || 'page', size: 15, strokeWidth: 1.6 }), p.page, h('span', { className: 'kms-pagelink__note', 'aria-hidden': 'true' }, ' (ещё не создана)'));
       if (p.page) return h('a', { key: i, href: p.href || '#', className: 'kms-pagelink' }, h(Icon, { name: p.icon || 'page', size: 15, strokeWidth: 1.6 }), p.page);
       if (p.deleted) return h('span', { key: i, className: 'kms-pagelink kms-pagelink--deleted', title: 'Страница удалена' }, h(Icon, { name: 'page', size: 15, strokeWidth: 1.6 }), h('s', null, p.deleted), h('span', { className: 'kms-pagelink__note' }, ' (страница удалена)'));
       if (p.link) return h('a', { key: i, href: p.href || '#' }, p.link);
@@ -609,6 +618,7 @@
       h('div', { className: 'kms-pagehead__bar' },
         props.breadcrumbs ? h(Breadcrumbs, { items: props.breadcrumbs }) : h('span', null),
         h('div', { className: 'kms-pagehead__tools' },
+          props.actions || props.children || null,
           save ? h('span', { role: 'status', className: cx('kms-savestate', 'kms-savestate--' + props.save) }, h(Icon, { name: save.icon, size: 15, strokeWidth: 1.8 }), save.text) : null,
           props.access === false ? null : h(Button, { variant: 'secondary', size: 'sm', icon: props.accessIcon || 'users', hasPopup: 'dialog', expanded: props.accessOpen ? true : undefined }, props.accessLabel || 'Доступ'),
           props.menu === false ? null : h(Button, { variant: 'ghost', icon: 'dots', iconOnly: true, hasPopup: 'menu', ariaLabel: 'Действия со страницей' }))),
@@ -1325,32 +1335,70 @@
   }
 
   // A PDF page with the found or selected fragment, and a side panel with contents and page navigation.
+  function pdfTocItems(items, depth) {
+    return h('ul', { className: 'kms-pdf__toc', role: depth === 1 ? 'tree' : 'group', 'aria-label': depth === 1 ? 'Оглавление' : undefined },
+      items.map(function (t, i) {
+        var kids = t.children || [];
+        var open = kids.length && !t.collapsed;
+        return h('li', { key: i, role: 'treeitem', 'aria-level': depth, 'aria-expanded': kids.length ? String(!!open) : undefined, 'aria-current': t.current ? 'location' : undefined,
+            className: cx('kms-pdf__tocitem', 'kms-pdf__tocitem--l' + depth, t.current && 'kms-pdf__tocitem--current') },
+          h('span', { className: 'kms-pdf__tocrow' },
+            kids.length ? h('span', { className: 'kms-pdf__twisty', 'aria-hidden': 'true' }, h(Icon, { name: open ? 'chevronDown' : 'chevronRight', size: 14, strokeWidth: 1.8 })) : h('span', { className: 'kms-pdf__twisty' }),
+            h('a', { href: t.href || '#', lang: t.lang, tabIndex: t.current ? 0 : -1 }, h('span', { className: 'kms-pdf__toctext' }, t.text), t.page ? h('span', { className: 'kms-pdf__tocpage' }, t.page) : null)),
+          open ? pdfTocItems(kids, depth + 1) : null);
+      }));
+  }
+
+  // One PDF page under a toolbar, with a contents panel on the right (ADR 0039).
+  // `tocMode` is hidden, overlay (shown over the page on hover or focus of the toggle or the right edge) or pinned (a column).
+  // While a fragment is selected, its panel (children) takes the right column and the contents stay available as an overlay.
   function PdfViewer(props) {
     var region = props.mode === 'region';
     var toc = props.toc || [];
-    return h('div', { className: 'kms-pdf' },
-      h('article', { className: 'kms-pdf__sheet', 'aria-label': 'Страница ' + props.page + ' из ' + props.pages },
-        props.source ? h('p', { className: 'kms-pdf__source', lang: props.sourceLang }, props.source) : null,
-        props.heading ? h('h2', { className: 'kms-pdf__heading', lang: props.lang }, props.heading) : null,
-        props.before ? h('p', { className: 'kms-pdf__text', lang: props.lang }, renderParts(props.before)) : null,
-        h('div', { className: cx('kms-pdf__fragment', region && 'kms-pdf__fragment--region'), lang: props.lang, 'aria-label': region ? 'Выделенная область' : undefined },
-          props.passage ? h('mark', null, renderParts(props.passage)) : null,
-          region ? h('span', { className: 'kms-pdf__handle kms-pdf__handle--start', 'aria-hidden': 'true' }) : null,
-          region ? h('span', { className: 'kms-pdf__handle kms-pdf__handle--end', 'aria-hidden': 'true' }) : null),
-        props.after ? h('p', { className: 'kms-pdf__text', lang: props.lang }, renderParts(props.after)) : null,
-        h('p', { className: 'kms-pdf__folio' }, props.page)),
-      h('aside', { className: 'kms-pdf__side' },
-        h('nav', { className: 'kms-pdf__nav', 'aria-label': 'Навигация по документу' },
-          h('h2', { className: 'kms-pdf__label' }, 'Оглавление'),
-          toc.length ? h('ol', { className: 'kms-pdf__toc' }, toc.map(function (t, i) {
-            return h('li', { key: i }, h('a', { href: t.href || '#', lang: t.lang, 'aria-current': t.current ? 'location' : undefined }, t.text));
-          })) : h('p', { className: 'kms-pdf__none' }, 'В документе нет оглавления.'),
-          h('div', { className: 'kms-pdf__pages' },
-            h(Button, { variant: 'secondary', size: 'sm', icon: 'chevronLeft', iconOnly: true, ariaLabel: 'Предыдущая страница', disabled: props.page <= 1 }),
-            h(Field, { kind: 'number', label: 'Страница', inline: true, value: props.page, min: 1, max: props.pages, width: 76, suffix: 'из ' + props.pages }),
-            h(Button, { variant: 'secondary', size: 'sm', icon: 'chevronRight', iconOnly: true, ariaLabel: 'Следующая страница', disabled: props.page >= props.pages })),
-          h('div', null, h(Button, { variant: 'text', icon: 'layout' }, region ? 'Выделять текст' : 'Выделить область'))),
-        props.children));
+    var tocMode = props.tocMode || 'hidden';
+    var hasSide = !!props.children;
+    var pinned = tocMode === 'pinned' && !hasSide;
+    var overlay = tocMode === 'overlay' || (tocMode === 'pinned' && hasSide && props.tocOpen);
+    var tocId = 'kms-pdf-toc';
+    var a4 = props.paper === 'a4';
+    var tocPanel = h('nav', { id: tocId, className: cx('kms-pdf__contents', overlay && 'kms-pdf__contents--overlay'), 'aria-label': 'Оглавление документа' },
+      h('div', { className: 'kms-pdf__contentshead' },
+        h('h2', { className: 'kms-pdf__label' }, 'Оглавление', toc.length ? h('span', { className: 'kms-fragment__count' }, props.tocCount || toc.length) : null),
+        h('button', { type: 'button', className: cx('kms-btn kms-btn--ghost kms-pdf__pin', pinned && 'kms-pdf__pin--on'), 'aria-pressed': pinned ? 'true' : 'false', 'aria-label': 'Закрепить оглавление', title: pinned ? 'Открепить оглавление' : 'Закрепить оглавление' }, h(Icon, { name: 'pin', size: 18 })),
+        overlay ? h(Button, { variant: 'ghost', size: 'sm', icon: 'close', iconOnly: true, ariaLabel: 'Скрыть оглавление' }) : null),
+      toc.length ? pdfTocItems(toc, 1) : h('p', { className: 'kms-pdf__none' }, 'В документе нет оглавления.'));
+    var sheet = function (extra) {
+      return h('article', { className: cx('kms-pdf__sheet', a4 && 'kms-pdf__sheet--a4', extra && 'kms-pdf__sheet--next'), 'aria-label': extra ? 'Страница ' + (props.page + 1) + ' из ' + props.pages : 'Страница ' + props.page + ' из ' + props.pages },
+        extra ? extra : [
+          props.source ? h('p', { key: 's', className: 'kms-pdf__source', lang: props.sourceLang }, props.source) : null,
+          props.heading ? h('h2', { key: 'h', className: 'kms-pdf__heading', lang: props.lang }, props.heading) : null,
+          props.before ? h('p', { key: 'b', className: 'kms-pdf__text', lang: props.lang }, renderParts(props.before)) : null,
+          props.passage || region ? h('div', { key: 'f', className: cx('kms-pdf__fragment', region && 'kms-pdf__fragment--region'), lang: props.lang, 'aria-label': region ? 'Выделенная область' : undefined },
+            props.passage ? h(props.plain ? 'span' : 'mark', null, renderParts(props.passage)) : null,
+            region ? h('span', { className: 'kms-pdf__handle kms-pdf__handle--start', 'aria-hidden': 'true' }) : null,
+            region ? h('span', { className: 'kms-pdf__handle kms-pdf__handle--end', 'aria-hidden': 'true' }) : null) : null,
+          props.after ? h('p', { key: 'a', className: 'kms-pdf__text', lang: props.lang }, renderParts(props.after)) : null,
+          h('p', { key: 'n', className: 'kms-pdf__folio' }, props.page)]);
+    };
+    var toolbar = h('div', { className: 'kms-pdf__toolbar', role: 'toolbar', 'aria-label': 'Просмотр документа' },
+      h('div', { className: 'kms-pdf__pages' },
+        h(Button, { variant: 'secondary', size: 'sm', icon: 'chevronLeft', iconOnly: true, ariaLabel: 'Предыдущая страница', disabled: props.page <= 1 }),
+        h(Field, { kind: 'number', label: 'Страница', hideLabel: true, inline: true, value: props.page, min: 1, max: props.pages, width: 72, suffix: 'из ' + props.pages }),
+        h(Button, { variant: 'secondary', size: 'sm', icon: 'chevronRight', iconOnly: true, ariaLabel: 'Следующая страница', disabled: props.page >= props.pages })),
+      h(Field, { kind: 'select', label: 'Масштаб', hideLabel: true, value: 'fit', width: 150, options: [{ value: 'fit', label: props.zoom || 'По ширине' }, { value: 'page', label: 'Страница целиком' }, { value: '100', label: '100 %' }] }),
+      h(Button, { variant: 'text', icon: region ? 'text' : 'layout' }, region ? 'Выделить текст' : 'Выделить область'),
+      h('span', { className: 'kms-pdf__spacer' }),
+      h(Button, { variant: 'secondary', size: 'sm', icon: 'list', controls: tocId, expanded: pinned || overlay, className: cx('kms-pdf__toctoggle', (pinned || overlay) && 'kms-pdf__toctoggle--on') }, 'Оглавление'));
+    return h('div', { className: cx('kms-pdf', (pinned || hasSide) && 'kms-pdf--side') },
+      toolbar,
+      h('div', { className: 'kms-pdf__body' },
+        h('div', { className: 'kms-pdf__stage' },
+          sheet(),
+          a4 && props.next ? sheet(typeof props.next === 'string' ? h('p', { className: 'kms-pdf__text' }, props.next) : props.next) : null,
+          overlay ? tocPanel : null,
+          tocMode === 'overlay' || !hasSide ? h('span', { className: 'kms-pdf__edge', 'aria-hidden': 'true' }) : null),
+        pinned ? h('aside', { className: 'kms-pdf__side' }, tocPanel) : null,
+        hasSide ? h('aside', { className: 'kms-pdf__side' }, props.children) : null));
   }
 
   // Actions for a selected text fragment or scan region, the copied-reference confirmation, and fragment comments.
@@ -1432,7 +1480,7 @@
       props.source ? h('p', { className: 'kms-recap__meta' }, renderParts(props.source)) : null,
       h(Field, { kind: 'textarea', label: 'Текст рекапа', value: props.text, rows: props.rows || 4, hint: 'Черновик можно править до сохранения.' }),
       h('div', { className: 'kms-recap__fields' },
-        h(Field, { kind: 'select', label: 'Сохранить под страницей', value: props.parent, options: props.parents }),
+        h(Field, { kind: 'select', label: 'Сохранить под страницей', value: props.parent, options: props.parents, hint: props.parentHint }),
         h(Field, { kind: 'select', label: 'Кто может читать', value: props.access, options: props.accessOptions, hint: props.accessHint || 'Доступ к аудиозаписи и транскрипту не меняется.' })),
       h('div', { className: 'kms-actions' },
         h(Button, { icon: 'check' }, 'Сохранить как страницу'),

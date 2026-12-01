@@ -28,21 +28,22 @@ body{margin:0;background:var(--ground)}
     </section>
     <section class="st-cell" aria-labelledby="s-wait" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
       <h2 id="s-wait" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Помощник подключён, но не запущен</h2>
-      <x-import component-from-global-scope="Kms.Dialog" modal="{{no}}" scrim="{{no}}" title="Распознать аудиозапись" description="Сессия 14.m4a · 3 ч 12 мин · 184 МБ">
+      <x-import component-from-global-scope="Kms.Dialog" modal="{{no}}" scrim="{{no}}" title="Создать аудиозапись «Сессия 14 · аудиозапись»" description="Название взято из ссылки на странице сессии. Транскрипт сначала видите только вы.">
+        <x-import component-from-global-scope="Kms.Attachment" name="Сессия 14.m4a" icon="audio" meta="{{fileMeta}}" open-label="Выбрать другой аудиофайл"></x-import>
         <x-import component-from-global-scope="Kms.ModeChoice" legend="Где распознать" value="server" options="{{modesNotRunning}}"></x-import>
         <div class="kms-dialog__actions">
           <x-import component-from-global-scope="Kms.Button" variant="secondary">Отмена</x-import>
-          <x-import component-from-global-scope="Kms.Button">Начать распознавание</x-import>
+          <x-import component-from-global-scope="Kms.Button">Создать и распознать</x-import>
         </div>
       </x-import>
     </section>
     <section class="st-cell" aria-labelledby="s-format" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
       <h2 id="s-format" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Файл не подходит: проверено до загрузки</h2>
-      <x-import component-from-global-scope="Kms.Dialog" modal="{{no}}" scrim="{{no}}" title="Распознать аудиозапись" description="Выбран файл Сессия 14.wma">
+      <x-import component-from-global-scope="Kms.Dialog" modal="{{no}}" scrim="{{no}}" title="Создать аудиозапись «Сессия 14 · аудиозапись»" description="Выбран файл Сессия 14.wma">
         <x-import component-from-global-scope="Kms.Notice" tone="warning" title="Формат WMA не поддерживается" description="Сохраните запись как M4A, MP3, WAV или OGG и выберите её снова. Файл никуда не загружался.">
           <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="upload">Выбрать другой файл</x-import>
         </x-import>
-        <x-import component-from-global-scope="Kms.Notice" tone="warning" title="Сессия 15.m4a больше 2 ГБ (2,6 ГБ)" description="Так выглядит та же проверка для слишком большого файла. Сожмите запись или разделите её на части по 2 ГБ: каждая станет отдельной аудиозаписью сессии.">
+        <x-import component-from-global-scope="Kms.Notice" tone="warning" title="Сессия 15.m4a больше 2 ГБ (2,6 ГБ)" description="Так выглядит та же проверка для слишком большого файла. Сожмите запись или разделите её на части по 2 ГБ: каждая станет отдельной аудиозаписью.">
           <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="upload">Выбрать другой файл</x-import>
         </x-import>
       </x-import>
@@ -55,11 +56,12 @@ body{margin:0;background:var(--ground)}
     </section>
     <section class="st-cell" aria-labelledby="s-noai" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
       <h2 id="s-noai" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Нет доступа к AI: сервер недоступен, помощник работает</h2>
-      <x-import component-from-global-scope="Kms.Dialog" modal="{{no}}" scrim="{{no}}" title="Распознать аудиозапись" description="Сессия 14.m4a · 3 ч 12 мин · 184 МБ">
+      <x-import component-from-global-scope="Kms.Dialog" modal="{{no}}" scrim="{{no}}" title="Создать аудиозапись «Сессия 14 · аудиозапись»" description="Название взято из ссылки на странице сессии. Транскрипт сначала видите только вы.">
+        <x-import component-from-global-scope="Kms.Attachment" name="Сессия 14.m4a" icon="audio" meta="{{fileMeta}}" open-label="Выбрать другой аудиофайл"></x-import>
         <x-import component-from-global-scope="Kms.ModeChoice" legend="Где распознать" value="local" options="{{modesNoAI}}"></x-import>
         <div class="kms-dialog__actions">
           <x-import component-from-global-scope="Kms.Button" variant="secondary">Отмена</x-import>
-          <x-import component-from-global-scope="Kms.Button">Начать распознавание</x-import>
+          <x-import component-from-global-scope="Kms.Button">Создать и распознать</x-import>
         </div>
       </x-import>
     </section>
@@ -91,6 +93,7 @@ class Component extends DCLogic {
   renderVals() {
     return {
       "no": false,
+      "fileMeta": ["Выбран на этом компьютере", "3 ч 12 мин", "184 МБ"],
       "zero": 0,
       "one": 1,
       "modesNotRunning": [

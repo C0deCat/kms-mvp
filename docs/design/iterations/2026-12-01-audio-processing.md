@@ -79,3 +79,23 @@ Scenarios: Вика starts recognizing the session 14 recording on her computer;
 ## Open Findings
 
 None for this screen. The Settings window, including Аккаунт › Ключ API, is screen 12 ([F-16](../../plans/open-findings.md)).
+
+## Second iteration: recordings are files
+
+[ADR 0038](../../decisions/0038-recordings-are-files-linked-from-template.md) replaces the start from the session's «Аудиозапись» property. The work was done locally under [ADR 0037](../../decisions/0037-local-design-sync-at-milestones.md).
+
+- [Link](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Audio-Link): the session body shows «Аудиозапись: Сессия 14 · аудиозапись (ещё не создана)», a dashed, unresolved link that the Sessions template added.
+- [Start](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Audio-Start): following the link opens «Создать аудиозапись «Сессия 14 · аудиозапись»». The dialog has the chosen audio file with «Выбрать другой аудиофайл», where to recognize, «Отмена» and «Создать и распознать». Every variant in [States](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Audio-States) and [Pair](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Audio-Pair) uses the same dialog. After pairing, the helper returns the GM with «Вернуться к созданию аудиозаписи».
+- [Status](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Audio-Status) is the recording's file page. «Краткое содержание» is unavailable until the transcript is ready, and «Связанные страницы» is shown. The transcript appears «здесь», with no promise about the session page.
+- Library rows are named after the files. «Голоса NPC · заготовки» shows that a recording with no session looks the same. The file library and home boards use the same names.
+
+Independent review found two blocking issues, both fixed: Status lacked the header action and «Связанные страницы», and the dialog variants used «Начать распознавание» with no way to choose another file. Fixed minor findings: the pairing return label, and «184 МБ» now stays on one line. Still open: F-18 (the name column in the library table wraps) and F-19 (sidebar fixtures differ between boards).
+
+Dialogue acceptance on local renders:
+- PASS: 4.3.4, 4.4.1, 4.4.5, 4.5.1, 4.5.7, 4.7.2, 4.8.1.
+- SPECIFIED:
+  - Following an unresolved link opens the create dialog with the name filled in from the link. Cancelling leaves the link unresolved.
+  - After creation, the link resolves to the file, and the session appears in the file's «Связанные страницы».
+  - Creating a file whose name is already taken asks whether to link to the existing file instead.
+
+Verdict: **Accepted** on [screen-10](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-10).
