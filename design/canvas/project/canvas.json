@@ -2315,10 +2315,10 @@
   "designSystems": [
     {
       "artifact": "https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ",
-      "copiedAt": "2026-12-02T11:20:19Z",
+      "copiedAt": "2026-12-02T13:21:50Z",
       "namespace": "kms",
       "title": "KMS Catalog",
-      "version": "1796210415-4e87"
+      "version": "1796217706-505b"
     }
   ],
   "launch": {
