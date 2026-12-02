@@ -1,6 +1,6 @@
 // Screen 1 · Workspace Home: switching and creating workspaces, the empty home, a new member's first home.
 // Rebuild with `npm run design:build -- --page screen-01`. DS-Home, DS-Edit, DS-Menu, DS-Reset and DS-States stay hand-made.
-import { board, mount as k, ROW } from '../../../tools/design/lib/artboard.js';
+import { board, phoneBoard, mount as k, ROW } from '../../../tools/design/lib/artboard.js';
 
 export const page = 'screen-01';
 
@@ -167,6 +167,84 @@ const memberVals = {
   recent: campaignVals.recent.filter((item) => item.callNumber !== 'АУД 013'),
 };
 
+// ---- Phone (ADR 0053) ----
+// The root bar names the workspace and switches it; the drawer holds the sidebar; widgets stack in one column.
+const phoneTo = (name) => '#artboard-DS-Home-Phone' + (name ? '-' + name : '');
+const phoneBar = (extra = {}) => k('MobileBar', { workspace: 'Пепел Вейрмута', switcher: true, ...extra });
+const phoneField = k('SearchField', { layout: 'phone', label: 'Поиск в пространстве «Пепел Вейрмута»' });
+const W = 'flex: 1 1 100%; min-width: 0';
+const phoneNext = k('Widget', { style: W, title: 'Ближайшая сессия', kind: 'Первая запись', subtitle: '{{nextSub}}' },
+  k('RecordCard', { callNumber: 'СЕС 014', title: 'Сессия 14 · Затопленный архив', properties: '{{sessionProps}}' })
+  + '<div class="kms-actions">' + button('Открыть сессию', { href: '#' }) + button('Экран мастера', { variant: 'secondary', icon: 'board', href: '#artboard-DS-Board-Gm' }) + '</div>');
+const phoneRecent = k('Widget', { style: W, kind: 'Недавние материалы', subtitle: 'Все участники · все типы', actionLabel: 'Все изменения' }, k('CallNumberList', { items: '{{recent}}' }));
+const phoneNpc = k('Widget', { style: W, width: 'full', title: 'НПС сессии 14', kind: 'Представление базы', subtitle: '{{npcSub}}', toolsInHeader: true },
+  '<div class="kms-widget__tools">' + k('Chip', { active: true, icon: 'filter' }, 'Сессия: Сессия 14') + k('Chip', {}, 'Сортировка: изменено') + k('SplitButton', {}, 'Новая') + '</div>'
+  + k('DataTable', { layout: 'phone', columns: '{{cols}}', rows: '{{rows}}', count: '{{four}}' }));
+const phoneChronicle = k('Widget', { style: W, title: 'Хроника кампании', kind: 'Предпросмотр страницы', subtitle: 'Предпросмотр страницы · изменено 2 дня назад, Вика', actionLabel: 'Открыть страницу' },
+  k('PagePreview', { heading: 'Сессия 13 · Соляные ворота', more: 'Ещё 3 раздела на странице' },
+    '<p>Отряд добрался до Соляных ворот к закату. <a href="#">Илмар Ворс</a> согласился провести их в нижний город, но потребовал печать <a href="#">Гильдии соли</a> в обмен на молчание.</p>'));
+const phonePins = k('Widget', { style: W, title: 'Под рукой', kind: 'Закреплённые ссылки', subtitle: 'Закреплённые ссылки' }, k('PinnedLinks', { layout: 'phone', items: '{{pins}}' }));
+const phoneHome = phoneField + homeSection(k('HomeIntro'), phoneNext + phoneRecent + phoneNpc + phoneChronicle + phonePins);
+
+// Edit mode in one column: no width control; reorder through the widget's sheet or by dragging the handle.
+const phoneEditing = (attrs, inner) => k('Widget', { style: W, editing: true, layout: 'phone', ...attrs }, inner);
+const phoneEdit = (menuOpen) => '<section aria-labelledby="pe-home" style="display: flex; flex-direction: column; gap: 14px">'
+  + k('EditBar', { id: 'pe-home', layout: 'phone', moreOpen: menuOpen === 'bar' })
+  + k('StatusLine', { undoLabel: 'Вернуть' }, 'Виджет «Хроника кампании» убран.')
+  + '<ol aria-label="Виджеты главной" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">'
+  + phoneEditing({ title: 'Ближайшая сессия', kind: 'Первая запись', subtitle: '{{nextSub}}', first: true },
+    k('RecordCard', { callNumber: 'СЕС 014', title: 'Сессия 14 · Затопленный архив', properties: '{{sessionProps}}' }))
+  + phoneEditing({ kind: 'Недавние материалы', subtitle: 'Все участники · все типы', actionLabel: 'Все изменения' }, k('CallNumberList', { items: '{{recent}}' }))
+  + phoneEditing({ width: 'full', title: 'НПС сессии 14', kind: 'Представление базы', subtitle: '{{npcSub}}', menuOpen: menuOpen === 'widget' },
+    k('DataTable', { layout: 'phone', columns: '{{cols}}', rows: '{{rows}}', count: '{{four}}' }))
+  + phoneEditing({ title: 'Под рукой', kind: 'Закреплённые ссылки', subtitle: 'Закреплённые ссылки', last: true }, k('PinnedLinks', { layout: 'phone', items: '{{pins}}' }))
+  + '</ol>' + k('AddWidgetPanel') + '</section>';
+
+const phoneWorkspaces = [
+  { label: 'Пепел Вейрмута', hint: 'Владелец · модуль НРИ', checked: true },
+  { label: 'Заметки по ваншотам', hint: 'Владелец · пустое', checked: false },
+  { separator: true },
+  { icon: 'plus', label: 'Создать пространство' },
+];
+const navItem = (icon, label, extra = {}) => k('NavItem', { icon, label, ...extra });
+const drawer = k('MobileDrawer', {},
+  k('NavGroup', { label: 'Пространство' }, navItem('home', 'Главная', { current: true }) + navItem('search', 'Поиск', { href: '#artboard-DS-Search-Phone' }))
+  + k('NavGroup', { label: 'Страницы' }, navItem('page', 'Мир Вейрмута') + navItem('page', 'Хроника кампании') + navItem('page', 'Правила'))
+  + k('NavGroup', { label: 'Базы' }, navItem('database', 'НПС', { count: 48 }) + navItem('database', 'Локации', { count: 31 }) + navItem('database', 'Фракции')
+    + navItem('database', 'Сессии', { count: 14 }) + navItem('database', 'Случайные встречи'))
+  + k('NavGroup', { label: 'Доски' }, navItem('lock', 'Сессия 14 · экран мастера') + navItem('board', 'Карта региона'))
+  + k('NavGroup', { label: 'Файлы' }, navItem('files', 'Все файлы', { count: 126 }) + navItem('folder', 'Правила', { count: 18, indent: true }) + navItem('folder', 'Аудиозаписи', { count: 13, indent: true }))
+  + k('SidebarFooter', {}, k('NavItem', { as: 'button', icon: 'settings', label: 'Настройки', ariaLabel: 'Настройки пространства' }) + k('NavItem', { variant: 'account', label: 'Вика' })));
+
+const phoneCreate = k('BottomSheet', { title: 'Новое пространство', full: true,
+  description: 'Вы станете владельцем пространства. Участников можно пригласить потом в Настройках › Участники.' },
+  '<div style="display: flex; flex-direction: column; gap: 16px">'
+  + k('Field', { label: 'Название', value: 'Маяк Отлива', hint: 'Его увидят участники. Название можно изменить в Настройках.' })
+  + k('ModeChoice', { legend: 'С чего начать', options: '{{templates}}', value: 'ttrpg' }) + '</div>'
+  + k('SheetActions', {}, button('Отмена', { variant: 'secondary', href: phoneTo('Switch') }) + button('Создать пространство', { icon: 'plus' })));
+
+const widgetSheet = k('BottomSheet', { title: 'Виджет «НПС сессии 14»', description: 'Представление базы', flush: true },
+  k('SheetMenu', { label: 'Действия с виджетом «НПС сессии 14»', items: '{{widgetActions}}' }));
+const widgetActions = [
+  { icon: 'arrowUp', label: 'Переместить выше' },
+  { icon: 'arrowDown', label: 'Переместить ниже' },
+  { icon: 'settings', label: 'Параметры виджета…', chevron: true },
+  { separator: true },
+  { icon: 'close', label: 'Убрать виджет', hint: 'Вернуть его можно, пока открыта настройка', danger: true },
+];
+const editMore = k('BottomSheet', { title: 'Настройка главной', description: 'Изменения сохраняются сразу и видны только вам.', flush: true },
+  k('SheetMenu', { label: 'Настройка главной', items: '{{editActions}}' }));
+const editActions = [
+  { icon: 'home', label: 'Установить как главную по умолчанию', hint: 'Её получат новые участники и те, кто вернёт главную' },
+  { icon: 'undo', label: 'Вернуть главную по умолчанию', hint: 'Заменит ваши виджеты и их порядок' },
+];
+const resetSheet = k('BottomSheet', { role: 'alertdialog', title: 'Вернуть главную по умолчанию?', closable: false,
+  description: 'Ваши виджеты и их порядок заменятся главной по умолчанию пространства «Пепел Вейрмута». Отменить это действие будет нельзя.' },
+  k('SheetActions', { stack: true }, button('Отмена', { variant: 'secondary' }) + button('Вернуть главную', { variant: 'danger' })));
+
+const phoneVals = { ...campaignVals, pins: campaignVals.pins.concat([{ title: 'Квесты', kind: 'База', icon: 'database' }, { title: 'Персонажи игроков', kind: 'Страница', icon: 'page' }]) };
+const phoneEditBody = (menuOpen) => phoneField + phoneEdit(menuOpen);
+
 export function boards() {
   return [
     board('DS-Home-Switch', 'Смена пространства · меню', 1560, campaignHome(true), campaignVals, campaign),
@@ -176,5 +254,14 @@ export function boards() {
     board('DS-Home-CreateError', 'Новое пространство · ошибка', 1560, withDialog(createDialog('error')), { ...campaignVals, templates }, campaign),
     board('DS-Home-New', 'Новое пространство · главная из шаблона', 900, newHome, newVals, { sidebarHtml: templateSidebar, width: 1120, padding: MAIN_PADDING }),
     board('DS-Home-Member', 'Первая главная участника', 1060, memberHome, memberVals, { sidebarHtml: campaignSidebar(true), width: 1120, padding: MAIN_PADDING }),
+    phoneBoard('DS-Home-Phone', 'Главная · телефон', 3457, { bar: phoneBar(), body: phoneHome }, phoneVals),
+    phoneBoard('DS-Home-Phone-Drawer', 'Главная · телефон, боковая панель', 844, { bar: phoneBar({ drawerOpen: true }), body: phoneHome, overlay: drawer }, phoneVals),
+    phoneBoard('DS-Home-Phone-Switch', 'Главная · телефон, смена пространства', 844, { bar: phoneBar({ switcherOpen: true }), body: phoneHome,
+      overlay: k('BottomSheet', { title: 'Пространства', flush: true }, k('SheetMenu', { label: 'Ваши пространства', items: '{{phoneWorkspaces}}' })) }, { ...phoneVals, phoneWorkspaces }),
+    phoneBoard('DS-Home-Phone-Create', 'Главная · телефон, новое пространство', 844, { bar: phoneBar(), body: phoneHome, overlay: phoneCreate }, { ...phoneVals, templates }),
+    phoneBoard('DS-Home-Phone-Edit', 'Главная · телефон, настройка', 3810, { bar: phoneBar(), body: phoneEditBody() }, phoneVals),
+    phoneBoard('DS-Home-Phone-Widget', 'Главная · телефон, действия с виджетом', 844, { bar: phoneBar(), body: phoneEditBody('widget'), overlay: widgetSheet }, { ...phoneVals, widgetActions }),
+    phoneBoard('DS-Home-Phone-EditMore', 'Главная · телефон, главная по умолчанию', 844, { bar: phoneBar(), body: phoneEditBody('bar'), overlay: editMore }, { ...phoneVals, editActions }),
+    phoneBoard('DS-Home-Phone-Reset', 'Главная · телефон, вернуть главную', 844, { bar: phoneBar(), body: phoneEditBody(), overlay: resetSheet }, phoneVals),
   ];
 }

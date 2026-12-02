@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Главная · телефон, действия с виджетом</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden">
+    <x-import component-from-global-scope="Kms.MobileBar" workspace="Пепел Вейрмута" switcher="{{yes}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.SearchField" layout="phone" label="Поиск в пространстве «Пепел Вейрмута»"></x-import>
+<section aria-labelledby="pe-home" style="display: flex; flex-direction: column; gap: 14px">
+    <x-import component-from-global-scope="Kms.EditBar" id="pe-home" layout="phone" more-open="{{no}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.StatusLine" undo-label="Вернуть">Виджет «Хроника кампании» убран.</x-import>
+<ol aria-label="Виджеты главной" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" editing="{{yes}}" layout="phone" title="Ближайшая сессия" kind="Первая запись" subtitle="{{nextSub}}" first="{{yes}}">
+    <x-import component-from-global-scope="Kms.RecordCard" call-number="СЕС 014" title="Сессия 14 · Затопленный архив" properties="{{sessionProps}}"></x-import>
+</x-import>
+
+    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" editing="{{yes}}" layout="phone" kind="Недавние материалы" subtitle="Все участники · все типы" action-label="Все изменения">
+    <x-import component-from-global-scope="Kms.CallNumberList" items="{{recent}}"></x-import>
+</x-import>
+
+    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" editing="{{yes}}" layout="phone" width="full" title="НПС сессии 14" kind="Представление базы" subtitle="{{npcSub}}" menu-open="{{yes}}">
+    <x-import component-from-global-scope="Kms.DataTable" layout="phone" columns="{{cols}}" rows="{{rows}}" count="{{four}}"></x-import>
+</x-import>
+
+    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" editing="{{yes}}" layout="phone" title="Под рукой" kind="Закреплённые ссылки" subtitle="Закреплённые ссылки" last="{{yes}}">
+    <x-import component-from-global-scope="Kms.PinnedLinks" layout="phone" items="{{pins}}"></x-import>
+</x-import>
+</ol>
+    <x-import component-from-global-scope="Kms.AddWidgetPanel"></x-import>
+</section>
+  </div>
+  </main>
+    <x-import component-from-global-scope="Kms.BottomSheet" title="Виджет «НПС сессии 14»" description="Представление базы" flush="{{yes}}">
+    <x-import component-from-global-scope="Kms.SheetMenu" label="Действия с виджетом «НПС сессии 14»" items="{{widgetActions}}"></x-import>
+</x-import>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "one": 1,
+      "workspaces": [
+        {
+          "name": "Пепел Вейрмута",
+          "meta": "Владелец · модуль НРИ",
+          "href": "#artboard-DS-Home",
+          "current": true
+        },
+        {
+          "name": "Заметки по ваншотам",
+          "meta": "Владелец · пустое",
+          "href": "#artboard-DS-Home-Blank"
+        }
+      ],
+      "nextSub": [
+        "Первая запись",
+        {
+          "text": "База «Сессии»",
+          "href": "#"
+        },
+        "предстоящие, по дате"
+      ],
+      "npcSub": [
+        "Представление базы",
+        {
+          "text": "База «НПС»",
+          "href": "#"
+        }
+      ],
+      "four": 4,
+      "sessionProps": [
+        {
+          "label": "Дата",
+          "value": "Сегодня, 19:00"
+        },
+        {
+          "label": "Статус",
+          "value": {
+            "kind": "select",
+            "text": "Запланирована",
+            "tone": "info"
+          }
+        },
+        {
+          "label": "Игроки",
+          "value": [
+            {
+              "kind": "person",
+              "text": "Аня"
+            },
+            {
+              "kind": "person",
+              "text": "Дима"
+            },
+            {
+              "kind": "person",
+              "text": "Лёша"
+            },
+            {
+              "kind": "person",
+              "text": "Соня"
+            }
+          ]
+        },
+        {
+          "label": "Локации",
+          "value": [
+            {
+              "kind": "relation",
+              "text": "Соляные ворота"
+            },
+            {
+              "kind": "relation",
+              "text": "Затопленный архив"
+            }
+          ]
+        },
+        {
+          "label": "NPC",
+          "value": "4 записи"
+        }
+      ],
+      "recent": [
+        {
+          "callNumber": "NPC 017",
+          "title": "Илмар Ворс",
+          "kind": "Запись базы «НПС»",
+          "meta": "изменено вчера"
+        },
+        {
+          "callNumber": "PHB 2024 с. 361",
+          "title": "Захват (Grappled)",
+          "kind": "Фрагмент PDF",
+          "meta": "открыто сегодня в 12:40"
+        },
+        {
+          "callNumber": "ДП 03",
+          "title": "Отдых в пути",
+          "kind": "Страница",
+          "meta": "заменяет PHB 2024 с. 181"
+        },
+        {
+          "callNumber": "АУД 013",
+          "title": "Сессия 13 · аудиозапись",
+          "kind": "Аудиозапись",
+          "meta": "транскрипт готов"
+        },
+        {
+          "callNumber": "ЛОК 004",
+          "title": "Соляные ворота",
+          "kind": "Запись базы «Локации»",
+          "meta": "изменено 3 дня назад"
+        }
+      ],
+      "cols": [
+        {
+          "label": "Имя",
+          "icon": "text"
+        },
+        {
+          "label": "Фракция",
+          "icon": "relation"
+        },
+        {
+          "label": "Локация",
+          "icon": "relation"
+        },
+        {
+          "label": "Отношение",
+          "icon": "select"
+        },
+        {
+          "label": "Связан с",
+          "icon": "user"
+        },
+        {
+          "label": "Изменено",
+          "icon": "clock"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "kind": "title",
+            "text": "Илмар Ворс"
+          },
+          {
+            "kind": "relation",
+            "text": "Гильдия соли"
+          },
+          {
+            "kind": "relation",
+            "text": "Соляные ворота"
+          },
+          {
+            "kind": "select",
+            "text": "Нейтрален"
+          },
+          {
+            "kind": "person",
+            "text": "Аня"
+          },
+          {
+            "kind": "muted",
+            "text": "вчера"
+          }
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Мара Кельд"
+          },
+          {
+            "kind": "relation",
+            "text": "Речные клинки"
+          },
+          {
+            "kind": "relation",
+            "text": "Затопленный архив"
+          },
+          {
+            "kind": "select",
+            "text": "Враждебна",
+            "tone": "danger"
+          },
+          {
+            "kind": "empty"
+          },
+          {
+            "kind": "muted",
+            "text": "3 дня назад"
+          }
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Брат Отис"
+          },
+          {
+            "kind": "relation",
+            "text": "Орден Пепла"
+          },
+          {
+            "kind": "relation",
+            "text": "Часовня на сваях"
+          },
+          {
+            "kind": "select",
+            "text": "Союзник",
+            "tone": "success"
+          },
+          {
+            "kind": "person",
+            "text": "Дима"
+          },
+          {
+            "kind": "muted",
+            "text": "21 нояб."
+          }
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Тесса Вейл"
+          },
+          {
+            "kind": "empty"
+          },
+          {
+            "kind": "relation",
+            "text": "Причал у Соляных ворот"
+          },
+          {
+            "kind": "select",
+            "text": "Неизвестно"
+          },
+          {
+            "kind": "empty"
+          },
+          {
+            "kind": "muted",
+            "text": "21 нояб."
+          }
+        ]
+      ],
+      "pins": [
+        {
+          "title": "Правила",
+          "kind": "Страница",
+          "icon": "page"
+        },
+        {
+          "title": "Сессия 14 · экран мастера",
+          "kind": "Доска · только вы",
+          "icon": "lock"
+        },
+        {
+          "title": "PHB 2024",
+          "kind": "PDF · папка «Правила»",
+          "icon": "pdf"
+        },
+        {
+          "title": "Карта нижнего города",
+          "kind": "PDF",
+          "icon": "pdf"
+        },
+        {
+          "title": "Квесты",
+          "kind": "База",
+          "icon": "database"
+        },
+        {
+          "title": "Персонажи игроков",
+          "kind": "Страница",
+          "icon": "page"
+        }
+      ],
+      "widgetActions": [
+        {
+          "icon": "arrowUp",
+          "label": "Переместить выше"
+        },
+        {
+          "icon": "arrowDown",
+          "label": "Переместить ниже"
+        },
+        {
+          "icon": "settings",
+          "label": "Параметры виджета…",
+          "chevron": true
+        },
+        {
+          "separator": true
+        },
+        {
+          "icon": "close",
+          "label": "Убрать виджет",
+          "hint": "Вернуть его можно, пока открыта настройка",
+          "danger": true
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

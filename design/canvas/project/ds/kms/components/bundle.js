@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"WorkspaceMenu"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"MobileDrawer"},{"name":"BottomSheet"},{"name":"SheetMenu"},{"name":"KeyboardBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"},{"name":"Field"},{"name":"AudienceChoice"},{"name":"Stepper"},{"name":"FieldMapping"},{"name":"ImportReport"},{"name":"TaskProgress"},{"name":"PdfViewer"},{"name":"FragmentActions"},{"name":"AudioPlayer"},{"name":"TranscriptTable"},{"name":"RecapDraft"},{"name":"SettingsWindow"},{"name":"SettingRow"},{"name":"MemberList"},{"name":"AiConnection"},{"name":"SourceVersionList"},{"name":"FilterBuilder"},{"name":"PropertyMenu"},{"name":"RecordPeek"},{"name":"PropertyList"},{"name":"TemplateMenu"},{"name":"BoardCanvas"},{"name":"BoardToolbar"},{"name":"BoardItem"},{"name":"RollResult"},{"name":"ModuleBadge"},{"name":"DiceComposer"},{"name":"ChatMessage"},{"name":"ChatPanel"},{"name":"DiceBlock"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"WorkspaceMenu"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"MobileDrawer"},{"name":"BottomSheet"},{"name":"SheetActions"},{"name":"SheetMenu"},{"name":"KeyboardBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"},{"name":"Field"},{"name":"AudienceChoice"},{"name":"Stepper"},{"name":"FieldMapping"},{"name":"ImportReport"},{"name":"TaskProgress"},{"name":"PdfViewer"},{"name":"FragmentActions"},{"name":"AudioPlayer"},{"name":"TranscriptTable"},{"name":"RecapDraft"},{"name":"SettingsWindow"},{"name":"SettingRow"},{"name":"MemberList"},{"name":"AiConnection"},{"name":"SourceVersionList"},{"name":"FilterBuilder"},{"name":"PropertyMenu"},{"name":"RecordPeek"},{"name":"PropertyList"},{"name":"TemplateMenu"},{"name":"BoardCanvas"},{"name":"BoardToolbar"},{"name":"BoardItem"},{"name":"RollResult"},{"name":"ModuleBadge"},{"name":"DiceComposer"},{"name":"ChatMessage"},{"name":"ChatPanel"},{"name":"DiceBlock"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -193,13 +193,14 @@
 
   function SearchField(props) {
     var id = React.useId ? React.useId() : 'kms-q';
-    return h('form', { role: 'search', className: 'kms-search', onSubmit: function (e) { e.preventDefault(); } },
+    var phone = props.layout === 'phone';
+    return h('form', { role: 'search', className: cx('kms-search', phone && 'kms-search--phone'), onSubmit: function (e) { e.preventDefault(); } },
       h('label', { htmlFor: id, className: 'kms-vh' }, props.label || 'Поиск'),
       h('div', { className: 'kms-search__field' },
         h(Icon, { name: 'search', size: 20, strokeWidth: 1.7, className: 'kms-search__icon' }),
-        h('input', { id: id, type: 'search', className: 'kms-search__input', placeholder: props.placeholder || 'Страницы, записи баз, файлы и фрагменты PDF', defaultValue: props.defaultValue }),
-        props.shortcut === false ? null : h('kbd', { className: 'kms-kbd' }, props.shortcut || 'Ctrl K')),
-      h(Button, { type: 'submit', size: 'lg' }, props.submitLabel || 'Найти'));
+        h('input', { id: id, type: 'search', className: 'kms-search__input', placeholder: props.placeholder || (phone ? 'Поиск в пространстве' : 'Страницы, записи баз, файлы и фрагменты PDF'), defaultValue: props.defaultValue }),
+        props.shortcut === false || phone ? null : h('kbd', { className: 'kms-kbd' }, props.shortcut || 'Ctrl K')),
+      h(Button, { type: 'submit', size: phone ? undefined : 'lg' }, props.submitLabel || 'Найти'));
   }
 
   function Sidebar(props) {
@@ -269,7 +270,7 @@
   function HomeIntro(props) {
     return h('div', { className: 'kms-homeintro' },
       h('p', null, props.children || 'Ваша главная: её видите только вы.'),
-      h(Button, { variant: 'secondary', icon: 'layout', style: { minHeight: 36, padding: '0 14px' }, onClick: props.onCustomize }, props.customizeLabel || 'Настроить'));
+      h(Button, { variant: 'secondary', icon: 'layout', className: 'kms-btn--customize', onClick: props.onCustomize }, props.customizeLabel || 'Настроить'));
   }
 
   function WidgetActionsMenu(props) {
@@ -315,13 +316,14 @@
     if (!props.editing) {
       return h('section', { className: cls, 'aria-labelledby': props.hideHeader ? undefined : headingId, style: props.style }, body);
     }
-    var toolbar = h('div', { role: 'toolbar', 'aria-label': 'Виджет «' + name + '»', className: 'kms-toolbar' },
-      h(Button, { variant: 'ghost', icon: 'grip', iconOnly: true, tabIndex: 0, ariaLabel: 'Перетащить виджет «' + name + '». Пробел — взять, стрелки — переместить', style: { cursor: 'grab' } }),
-      h('span', { className: 'kms-toolbar__label' }, h('span', { className: 'kms-toolbar__kind' }, props.kind), ' · ', width === 'full' ? 'во всю ширину' : 'половина ширины'),
-      h(Button, { variant: 'ghost', icon: 'dots', iconOnly: true, tabIndex: -1, hasPopup: 'menu', expanded: !!props.menuOpen, controls: props.menuOpen ? menuId : undefined, ariaLabel: 'Действия с виджетом «' + name + '»' }),
+    var phone = props.layout === 'phone';
+    var toolbar = h('div', { role: 'toolbar', 'aria-label': 'Виджет «' + name + '»', className: cx('kms-toolbar', phone && 'kms-toolbar--phone') },
+      h(Button, { variant: 'ghost', icon: 'grip', iconOnly: true, tabIndex: 0, ariaLabel: phone ? 'Перетащить виджет «' + name + '». Удерживайте и ведите' : 'Перетащить виджет «' + name + '». Пробел — взять, стрелки — переместить', style: { cursor: 'grab' } }),
+      h('span', { className: 'kms-toolbar__label' }, h('span', { className: 'kms-toolbar__kind' }, props.kind), phone ? null : ' · ', phone ? null : (width === 'full' ? 'во всю ширину' : 'половина ширины')),
+      h(Button, { variant: 'ghost', icon: 'dots', iconOnly: true, tabIndex: -1, hasPopup: phone ? 'dialog' : 'menu', expanded: !!props.menuOpen, controls: props.menuOpen ? menuId : undefined, ariaLabel: 'Действия с виджетом «' + name + '»' }),
       h(Button, { variant: 'ghost', tone: 'danger', icon: 'close', iconOnly: true, tabIndex: -1, ariaLabel: 'Убрать виджет «' + name + '»' }));
     return h('li', { className: cls, style: props.style }, toolbar,
-      props.menuOpen ? h('div', { className: 'kms-toolbar__menu' }, h(WidgetActionsMenu, { id: menuId, label: 'Действия с виджетом «' + name + '»', width: width, focusChecked: true, first: props.first, last: props.last })) : null,
+      props.menuOpen && !phone ? h('div', { className: 'kms-toolbar__menu' }, h(WidgetActionsMenu, { id: menuId, label: 'Действия с виджетом «' + name + '»', width: width, focusChecked: true, first: props.first, last: props.last })) : null,
       body);
   }
 
@@ -387,6 +389,7 @@
   }
 
   function DataTable(props) {
+    if (props.layout === 'phone') return DataList(props);
     var cols = props.columns || [];
     var rows = props.rows || [];
     var db = props.database;
@@ -441,10 +444,35 @@
     return h('div', { className: 'kms-db' }, databaseControls(db), table, props.children);
   }
 
+  // The phone layout of DataTable (ADR 0053): each row is a card with its title and the view's properties,
+  // labelled by their column. Empty values read «—», as in the table.
+  function DataList(props) {
+    var cols = props.columns || [];
+    var rows = props.rows || [];
+    var db = props.database;
+    var list = h('ul', { className: 'kms-dtlist', 'aria-label': db ? db.label : props.label },
+      rows.map(function (r, i) {
+        var first = r[0];
+        var title = first && first.kind === 'title' ? first : { kind: 'title', text: typeof first === 'string' ? first : (first && first.text) || 'Запись' };
+        var open = db && db.openRow === i;
+        return h('li', { key: i, className: 'kms-dtcard', 'data-open': open ? '' : undefined },
+          h('h4', { className: 'kms-dtcard__title' }, renderCell(title)),
+          h('dl', { className: 'kms-dtcard__props' }, r.slice(1).map(function (c, j) {
+            var col = cols[j + 1] || {};
+            return h(Fragment, { key: j }, h('dt', null, col.icon ? h(Icon, { name: col.icon, size: 14 }) : null, col.label), h('dd', null, renderCell(c)));
+          })));
+      }));
+    var foot = props.footer === false ? null : h('div', { className: 'kms-dtlist__foot' },
+      db && db.readOnly ? h('span', null) : h(Button, { variant: 'text', icon: 'plus', href: db && db.newHref, className: 'kms-dtlist__new' }, props.newLabel || 'Новая запись'),
+      h('span', { className: 'kms-table__count' }, 'Количество ', h('b', null, String(props.count !== undefined ? props.count : rows.length))));
+    var body = h('div', { className: 'kms-dtlistwrap' }, list, foot);
+    if (!db) return body;
+    return h('div', { className: 'kms-db kms-db--phone' }, databaseControls(db), body, props.children);
+  }
 
   function PinnedLinks(props) {
     return h(Fragment, null,
-      h('ul', { className: 'kms-pins' }, (props.items || []).map(function (it, i) {
+      h('ul', { className: cx('kms-pins', props.layout === 'phone' && 'kms-pins--phone') }, (props.items || []).map(function (it, i) {
         return h('li', { key: i }, h('a', { href: it.href || '#', className: 'kms-pin' },
           h(Icon, { name: it.icon || 'page', color: 'var(--navy)', strokeWidth: 1.5 }),
           h('span', { className: 'kms-pin__text' }, h('span', { className: 'kms-pin__title' }, it.title), it.kind ? h('span', { className: 'kms-pin__kind' }, it.kind) : null)));
@@ -461,6 +489,14 @@
   }
 
   function EditBar(props) {
+    if (props.layout === 'phone') {
+      return h('div', { className: 'kms-editbar kms-editbar--phone' },
+        h('div', { className: 'kms-editbar__text' },
+          h('h2', { id: props.id, className: 'kms-editbar__title' }, props.title || 'Настройка главной'),
+          h('p', { className: 'kms-editbar__desc' }, props.description || 'Изменения сохраняются сразу и видны только вам.')),
+        h(Button, { variant: 'secondary', icon: 'dots', iconOnly: true, hasPopup: 'dialog', expanded: !!props.moreOpen, ariaLabel: 'Главная по умолчанию: установить или вернуть', className: 'kms-editbar__more' }),
+        h(Button, { style: { padding: '0 20px', fontWeight: 600, minHeight: 44 } }, props.doneLabel || 'Готово'));
+    }
     return h('div', { className: 'kms-editbar' },
       h(Icon, { name: 'layout', color: 'var(--navy)' }),
       h('div', { className: 'kms-editbar__text' },
@@ -640,7 +676,7 @@
       : n + ' ' + plural(n, 'результат', 'результата', 'результатов');
     // Only the count is a live region; the sort control stays outside it and is hidden when nothing is shown.
     var visible = props.shown !== undefined ? props.shown : n;
-    return h('div', { className: 'kms-summary' },
+    return h('div', { className: cx('kms-summary', props.layout === 'phone' && 'kms-summary--phone') },
       h('h2', { className: 'kms-summary__title' }, h('span', { role: 'status' }, shown, ' по запросу ', h('q', null, props.query))),
       visible > 0 ? h('button', { type: 'button', className: 'kms-chip', 'aria-haspopup': 'listbox' },
         props.sortLabel || 'Сначала самые подходящие', h(Icon, { name: 'chevronDown', size: 15 })) : null);
@@ -649,7 +685,15 @@
   function SearchFilters(props) {
     var items = props.items || [];
     var anyActive = items.some(function (f) { return f.active && !f.all; });
-    return h('div', { className: 'kms-filters', role: 'group', 'aria-label': props.label || 'Фильтр по типу' },
+    var strip = React.useRef();
+    // On a phone the strip scrolls sideways, so an active type filter is brought to its start edge.
+    React.useEffect(function () {
+      var el = strip.current;
+      if (props.layout !== 'phone' || !anyActive || !el) return;
+      var on = el.querySelector('.kms-chip--active');
+      if (on) el.scrollLeft = on.offsetLeft - el.offsetLeft - 16;
+    }, [props.layout, anyActive]);
+    return h('div', { ref: strip, className: cx('kms-filters', props.layout === 'phone' && 'kms-filters--phone'), role: 'group', 'aria-label': props.label || 'Фильтр по типу' },
       items.map(function (f, i) {
         return h('button', { key: i, type: 'button', className: cx('kms-chip', f.active && 'kms-chip--active'), 'aria-pressed': String(!!f.active), disabled: f.count === 0 && !f.active },
           f.icon ? h(Icon, { name: f.icon, size: 15 }) : null, f.label,
@@ -1010,12 +1054,38 @@
     }
     return h('header', { className: 'kms-mobilebar' },
       btn('menu', 'Открыть боковую панель', { 'aria-expanded': props.drawerOpen ? 'true' : 'false', 'aria-haspopup': 'dialog' }),
-      h('span', { className: 'kms-mobilebar__heading' }, h('span', { className: 'kms-mobilebar__title' }, props.workspace)),
+      props.switcher
+        ? h('button', { type: 'button', className: 'kms-mobilebar__heading kms-mobilebar__switcher', 'aria-haspopup': 'dialog', 'aria-expanded': props.switcherOpen ? 'true' : 'false' },
+            h('span', { className: 'kms-mobilebar__title' }, props.workspace, h('span', { className: 'kms-vh' }, ' (сменить пространство)')),
+            h(Icon, { name: props.switcherOpen ? 'chevronUp' : 'chevronDown', size: 18, strokeWidth: 1.8 }))
+        : h('span', { className: 'kms-mobilebar__heading' }, h('span', { className: 'kms-mobilebar__title' }, props.workspace)),
       props.search === false ? null : btn('search', 'Поиск в пространстве'));
+  }
+
+  // Split children into those of the given component type and the rest (artboards cannot pass markup in props).
+  function takeSlot(children, type) {
+    var slot = [], rest = [];
+    // A canvas runtime may wrap each component (an error boundary), so look one level in as well.
+    function is(c) {
+      if (!c || !c.type) return false;
+      if (c.type === type) return true;
+      var inner = c.props && c.props.children;
+      if (Array.isArray(inner)) inner = inner.length === 1 ? inner[0] : null;
+      return !!(inner && inner.type === type);
+    }
+    React.Children.toArray(children).forEach(function (c) { (is(c) ? slot : rest).push(c); });
+    return { slot: slot, rest: rest };
+  }
+
+  // The action row of a BottomSheet. Pass it as the sheet's last child.
+  function SheetActions(props) {
+    return h('div', { className: cx('kms-sheet__actions', props.stack && 'kms-sheet__actions--stack') }, props.children);
   }
 
   // The sidebar as a left drawer on a phone (ADR 0053). Children are NavGroup and NavItem, as in Sidebar.
   function MobileDrawer(props) {
+    var parts = takeSlot(props.children, SidebarFooter);
+    var footer = props.footer || (parts.slot.length ? parts.slot : null);
     var panel = h('nav', { className: 'kms-mobiledrawer__panel', 'aria-label': props.label || 'Навигация по пространству' },
       h('div', { className: 'kms-mobiledrawer__head' },
         h('span', { className: 'kms-sidebar__product' }, props.product || 'KMS'),
@@ -1023,8 +1093,8 @@
           h('button', { type: 'button', className: 'kms-mobilebar__btn', 'aria-label': props.createLabel || 'Создать', title: props.createLabel || 'Создать' }, h(Icon, { name: 'plus', size: 22 })),
           h('button', { type: 'button', className: 'kms-mobilebar__btn', 'aria-label': 'Закрыть боковую панель', title: 'Закрыть' }, h(Icon, { name: 'close', size: 22 })))),
       props.header ? h('div', { className: 'kms-mobiledrawer__header' }, props.header) : null,
-      h('div', { className: 'kms-mobiledrawer__scroll' }, props.children),
-      props.footer ? h('div', { className: 'kms-mobiledrawer__footer' }, props.footer) : null);
+      h('div', { className: 'kms-mobiledrawer__scroll' }, parts.rest),
+      footer ? h('div', { className: 'kms-mobiledrawer__footer' }, footer) : null);
     return h('div', { className: 'kms-mobiledrawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': props.label || 'Навигация по пространству', style: props.contained === false ? { position: 'fixed' } : undefined },
       panel,
       h('div', { className: 'kms-mobiledrawer__scrim', 'aria-hidden': 'true' }));
@@ -1033,6 +1103,7 @@
   // A bottom sheet for menus, pickers, panels and short dialogs on a phone (ADR 0053).
   function BottomSheet(props) {
     var id = React.useId ? React.useId() : 'kms-bs';
+    var parts = takeSlot(props.children, SheetActions);
     var sheet = h('section', { role: props.role || 'dialog', 'aria-modal': props.modal === false ? undefined : 'true', 'aria-labelledby': props.title ? id + '-t' : undefined, 'aria-label': props.title ? undefined : props.label,
       className: cx('kms-sheet', props.full && 'kms-sheet--full', props.flush && 'kms-sheet--flush'), style: props.style },
       h('span', { className: 'kms-sheet__grabber', 'aria-hidden': 'true' }),
@@ -1042,7 +1113,8 @@
           h('h2', { id: id + '-t', className: 'kms-sheet__title' }, props.title),
           props.description ? h('p', { className: 'kms-sheet__desc' }, renderParts(props.description)) : null),
         props.closable === false ? null : h('button', { type: 'button', className: 'kms-mobilebar__btn kms-sheet__close', 'aria-label': props.closeLabel || 'Закрыть', title: props.closeLabel || 'Закрыть' }, h(Icon, { name: 'close', size: 22 }))) : null,
-      h('div', { className: 'kms-sheet__body' }, props.children),
+      h('div', { className: 'kms-sheet__body' }, parts.rest),
+      parts.slot,
       props.actions ? h('div', { className: cx('kms-sheet__actions', props.stackActions && 'kms-sheet__actions--stack') }, props.actions) : null);
     if (props.scrim === false) return sheet;
     return h('div', { className: 'kms-sheet-layer', style: props.contained === false ? { position: 'fixed' } : undefined },
@@ -2305,6 +2377,6 @@
     SearchFilters: SearchFilters, Notice: Notice,
     Breadcrumbs: Breadcrumbs, PageHeader: PageHeader, Block: Block, QuoteBlock: QuoteBlock, RoleMenu: RoleMenu, Attachment: Attachment,
     ChildPages: ChildPages, LinkedView: LinkedView, Backlinks: Backlinks, BlockMenu: BlockMenu, InsertMenu: InsertMenu,
-    AccessPanel: AccessPanel, BlockAccessPopover: BlockAccessPopover, MobileBar: MobileBar, MobileDrawer: MobileDrawer, BottomSheet: BottomSheet, SheetMenu: SheetMenu, KeyboardBar: KeyboardBar, iconNames: Object.keys(PATHS), widgetKinds: WIDGET_KINDS
+    AccessPanel: AccessPanel, BlockAccessPopover: BlockAccessPopover, MobileBar: MobileBar, MobileDrawer: MobileDrawer, BottomSheet: BottomSheet, SheetActions: SheetActions, SheetMenu: SheetMenu, KeyboardBar: KeyboardBar, iconNames: Object.keys(PATHS), widgetKinds: WIDGET_KINDS
   };
 })();

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Phone" height=560 -->
+<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
+<div id="root" style="padding: 16px; background: var(--ground);"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  function phone(child) { return h('div', { style: { position: 'relative', width: 390, height: 520, overflow: 'hidden', background: 'var(--surface)', border: '1px solid var(--line)' } }, child); }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('div', { style: { display: 'flex', gap: 16, flexWrap: 'wrap' } },
+    phone(h(K.BottomSheet, { title: 'Переименовать страницу' },
+      h(K.Field, { label: 'Название', value: 'Вейрмут' }),
+      h(K.SheetActions, null, h(K.Button, { variant: 'secondary' }, 'Отмена'), h(K.Button, null, 'Сохранить')))),
+    phone(h(K.BottomSheet, { role: 'alertdialog', title: 'Отозвать доступ?', closable: false, description: 'Борис больше не откроет материалы пространства.' },
+      h(K.SheetActions, { stack: true }, h(K.Button, { variant: 'secondary' }, 'Отмена'), h(K.Button, { variant: 'danger' }, 'Отозвать доступ')))))));
+})();
+</script>

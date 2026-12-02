@@ -137,3 +137,24 @@ export function board(name, title, height, body, vals, { current, state = 'full'
   html += 'class Component extends DCLogic {\n  renderVals() {\n    return ' + JSON.stringify(all, null, 2).replace(/\n/g, '\n    ') + ';\n  }\n}\n</script>\n</body>\n</html>\n';
   return { file: name + '.dc.html', html };
 }
+
+// Returns { file, html } for one phone artboard at 390 px (ADR 0053). `bar` is the MobileBar markup,
+// `overlay` a drawer, sheet or keyboard bar over the screen. With an overlay the board is one screen tall
+// and its content is clipped, as on a phone; `height` is then 844.
+export function phoneBoard(name, title, height, { bar = '', body = '', overlay = '', after = '' }, vals) {
+  const all = Object.assign({ yes: true, no: false }, vals);
+  let html = HEAD.replace('%TITLE%', title);
+  html += '  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; '
+    + (overlay ? 'height: 100vh; overflow: hidden' : 'min-height: 100vh') + '">\n';
+  if (bar) html += strip(bar) + '\n';
+  html += '  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">\n';
+  html += '  <div style="display: flex; flex-direction: column; gap: 20px">\n';
+  html += strip(body) + '\n';
+  html += '  </div>\n  </main>\n';
+  if (after) html += strip(after) + '\n';
+  if (overlay) html += strip(overlay) + '\n';
+  html += '  </div>\n</div>\n</x-import>\n</x-dc>\n';
+  html += `<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":${height}}}'>\n`;
+  html += 'class Component extends DCLogic {\n  renderVals() {\n    return ' + JSON.stringify(all, null, 2).replace(/\n/g, '\n    ') + ';\n  }\n}\n</script>\n</body>\n</html>\n';
+  return { file: name + '.dc.html', html };
+}

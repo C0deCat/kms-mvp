@@ -23,7 +23,7 @@ Acceptance:
 
 - [x] **Phase 0: decisions.** ADR 0053, the overview, US-25, validation scenario 9, and the Phone column in the screen map and the validator.
 - [x] **Phase 1: phone foundation in KMS Catalog.** `MobileBar` gains nested and light variants with 44 px targets. New components are `MobileDrawer`, `BottomSheet`, `SheetMenu` and `KeyboardBar` (102 components). `DS-Page-Phone` was reshot with no regressions. The `layout="phone"` variants of existing components (`DataTable`, `RecordPeek`, `FilePeek`, `FileTable`, `SettingsWindow`, `TranscriptTable`, `ChatPanel`, `PdfViewer`, `BoardToolbar`) are built in the phase of the screen that first needs them, components first.
-- [ ] **Phase 2: shell and entry, screens 13, 1 and 7.**
+- [x] **Phase 2: shell and entry, screens 13, 1 and 7.** Accepted in the [iteration record](../../design/iterations/2026-12-02-phone-shell-entry.md): 21 boards, `SheetActions`, `layout="phone"` variants, and the `kms-phone` 44 px scope.
   - Sign-in, invitation, and the revoked state.
   - The home with the drawer and the workspace switch.
   - Home edit mode in one column: reorder, add, remove, and reset with its confirmation.
@@ -54,7 +54,7 @@ Acceptance:
 
 ## Current State
 
-Branch `main`. Latest verified commit `a42ab00`. Phases 0 and 1 are done. KMS Catalog has 102 components, with the phone shell: `MobileBar` (root, nested, light), `MobileDrawer`, `BottomSheet`, `SheetMenu` and `KeyboardBar`. They are installed locally and not yet synced. `design:check` reports 194 artboards with zero errors, and all 302 render tests pass. The phone boards so far are `DS-Page-Phone`. The screen map shows Phone Partial for screen 3, Out of scope for screen 2, and Not started for the rest.
+Branch `main`. Latest verified commit `a2a40e7`; Phase 2 is done and committed after it. KMS Catalog has 103 components, installed locally and not yet synced. Phone boards: `DS-Page-Phone` and 21 boards for screens 13, 1 and 7, generated from `design/canvas/src/screen-13.js`, `screen-01.js` and `screen-07.js` with `phoneBoard()`. `design:check` reports 215 artboards with zero errors, and all 324 render tests pass. The screen map shows Phone Accepted for 1, 7 and 13, Partial for 3, Out of scope for 2, and Not started for the rest. F-22 is open.
 
 ## Decision Log
 
@@ -62,4 +62,4 @@ Branch `main`. Latest verified commit `a42ab00`. Phases 0 and 1 are done. KMS Ca
 
 ## Next Step
 
-Phase 2: run `$design-iteration` for the shell and entry screens 13, 1 and 7 on phone, starting with sign-in.
+Phase 3: run `$design-iteration` for pages on phone, screens 3 and 8, starting with editing in place with `KeyboardBar`.

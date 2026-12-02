@@ -1746,6 +1746,174 @@
       "w": 1440,
       "x": 0,
       "y": 12580
+    },
+    "DS-Auth-Phone-SignIn.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Вход · телефон",
+      "w": 390,
+      "x": 0,
+      "y": 1940
+    },
+    "DS-Auth-Phone-Invite.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Приглашение · телефон, до входа",
+      "w": 390,
+      "x": 470,
+      "y": 1940
+    },
+    "DS-Auth-Phone-Accept.dc.html": {
+      "h": 921,
+      "page": "screen-13",
+      "title": "Приглашение · телефон, после входа",
+      "w": 390,
+      "x": 940,
+      "y": 1940
+    },
+    "DS-Auth-Phone-Error.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Вход · телефон, ошибка",
+      "w": 390,
+      "x": 1410,
+      "y": 1940
+    },
+    "DS-Auth-Phone-Revoked.dc.html": {
+      "h": 976,
+      "page": "screen-13",
+      "title": "Доступ отозван · телефон",
+      "w": 390,
+      "x": 1880,
+      "y": 1940
+    },
+    "DS-Home-Phone.dc.html": {
+      "h": 3457,
+      "page": "screen-01",
+      "title": "Главная · телефон",
+      "w": 390,
+      "x": 0,
+      "y": 3700
+    },
+    "DS-Home-Phone-Drawer.dc.html": {
+      "h": 844,
+      "page": "screen-01",
+      "title": "Главная · телефон, боковая панель",
+      "w": 390,
+      "x": 470,
+      "y": 3700
+    },
+    "DS-Home-Phone-Switch.dc.html": {
+      "h": 844,
+      "page": "screen-01",
+      "title": "Главная · телефон, смена пространства",
+      "w": 390,
+      "x": 940,
+      "y": 3700
+    },
+    "DS-Home-Phone-Create.dc.html": {
+      "h": 844,
+      "page": "screen-01",
+      "title": "Главная · телефон, новое пространство",
+      "w": 390,
+      "x": 1410,
+      "y": 3700
+    },
+    "DS-Home-Phone-Edit.dc.html": {
+      "h": 3810,
+      "page": "screen-01",
+      "title": "Главная · телефон, настройка",
+      "w": 390,
+      "x": 1880,
+      "y": 3700
+    },
+    "DS-Home-Phone-Widget.dc.html": {
+      "h": 844,
+      "page": "screen-01",
+      "title": "Главная · телефон, действия с виджетом",
+      "w": 390,
+      "x": 2350,
+      "y": 3700
+    },
+    "DS-Home-Phone-EditMore.dc.html": {
+      "h": 844,
+      "page": "screen-01",
+      "title": "Главная · телефон, главная по умолчанию",
+      "w": 390,
+      "x": 2820,
+      "y": 3700
+    },
+    "DS-Home-Phone-Reset.dc.html": {
+      "h": 844,
+      "page": "screen-01",
+      "title": "Главная · телефон, вернуть главную",
+      "w": 390,
+      "x": 3290,
+      "y": 3700
+    },
+    "DS-Search-Phone.dc.html": {
+      "h": 2683,
+      "page": "screen-07",
+      "title": "Поиск · телефон, результаты",
+      "w": 390,
+      "x": 0,
+      "y": 2840
+    },
+    "DS-Search-Phone-Sort.dc.html": {
+      "h": 844,
+      "page": "screen-07",
+      "title": "Поиск · телефон, сортировка",
+      "w": 390,
+      "x": 470,
+      "y": 2840
+    },
+    "DS-Search-Phone-NoAI.dc.html": {
+      "h": 1491,
+      "page": "screen-07",
+      "title": "Поиск · телефон, нет доступа к AI",
+      "w": 390,
+      "x": 940,
+      "y": 2840
+    },
+    "DS-Search-Phone-Loading.dc.html": {
+      "h": 844,
+      "page": "screen-07",
+      "title": "Поиск · телефон, загрузка",
+      "w": 390,
+      "x": 1410,
+      "y": 2840
+    },
+    "DS-Search-Phone-Empty.dc.html": {
+      "h": 844,
+      "page": "screen-07",
+      "title": "Поиск · телефон, ничего не найдено",
+      "w": 390,
+      "x": 1880,
+      "y": 2840
+    },
+    "DS-Search-Phone-Service.dc.html": {
+      "h": 2297,
+      "page": "screen-07",
+      "title": "Поиск · телефон, справочник недоступен",
+      "w": 390,
+      "x": 2350,
+      "y": 2840
+    },
+    "DS-Search-Phone-AIFail.dc.html": {
+      "h": 1491,
+      "page": "screen-07",
+      "title": "Поиск · телефон, сбой сервиса AI",
+      "w": 390,
+      "x": 2820,
+      "y": 2840
+    },
+    "DS-Search-Phone-Filtered.dc.html": {
+      "h": 844,
+      "page": "screen-07",
+      "title": "Поиск · телефон, ничего не найдено с фильтром",
+      "w": 390,
+      "x": 3290,
+      "y": 2840
     }
   },
   "createdOnFiles": {
@@ -2092,7 +2260,28 @@
     "DS-Database-PeekInsert.dc.html",
     "DS-Database-PeekResized.dc.html",
     "DS-Database-PlayerPeek.dc.html",
-    "DS-Settings-ModelManual.dc.html"
+    "DS-Settings-ModelManual.dc.html",
+    "DS-Auth-Phone-SignIn.dc.html",
+    "DS-Auth-Phone-Invite.dc.html",
+    "DS-Auth-Phone-Accept.dc.html",
+    "DS-Auth-Phone-Error.dc.html",
+    "DS-Auth-Phone-Revoked.dc.html",
+    "DS-Home-Phone.dc.html",
+    "DS-Home-Phone-Drawer.dc.html",
+    "DS-Home-Phone-Switch.dc.html",
+    "DS-Home-Phone-Create.dc.html",
+    "DS-Home-Phone-Edit.dc.html",
+    "DS-Home-Phone-Widget.dc.html",
+    "DS-Home-Phone-EditMore.dc.html",
+    "DS-Home-Phone-Reset.dc.html",
+    "DS-Search-Phone.dc.html",
+    "DS-Search-Phone-Sort.dc.html",
+    "DS-Search-Phone-NoAI.dc.html",
+    "DS-Search-Phone-Loading.dc.html",
+    "DS-Search-Phone-Empty.dc.html",
+    "DS-Search-Phone-Service.dc.html",
+    "DS-Search-Phone-AIFail.dc.html",
+    "DS-Search-Phone-Filtered.dc.html"
   ],
   "pages": [
     {

@@ -33,7 +33,7 @@ export declare function WorkspaceHeading(props: WorkspaceHeadingProps): React.Re
 export interface WorkspaceMenuProps { items: { name: string; meta?: string; href?: string; current?: boolean }[]; focused?: number; label?: string; createLabel?: string; createHref?: string; style?: React.CSSProperties; }
 export declare function WorkspaceMenu(props: WorkspaceMenuProps): React.ReactElement | null;
 
-export interface SearchFieldProps { label?: string; placeholder?: string; shortcut?: string | false; submitLabel?: string; defaultValue?: string; }
+export interface SearchFieldProps { layout?: 'phone'; label?: string; placeholder?: string; shortcut?: string | false; submitLabel?: string; defaultValue?: string; }
 export declare function SearchField(props: SearchFieldProps): React.ReactElement | null;
 
 export interface SidebarProps { children?: React.ReactNode; footer?: React.ReactNode; collapsed?: boolean; onToggle?: (collapsed: boolean) => void; product?: string; createLabel?: string; label?: string; style?: React.CSSProperties; }
@@ -54,7 +54,7 @@ export declare function AccountMenu(props: AccountMenuProps): React.ReactElement
 export interface HomeIntroProps { children?: React.ReactNode; customizeLabel?: string; onCustomize?: () => void; }
 export declare function HomeIntro(props: HomeIntroProps): React.ReactElement | null;
 
-export interface WidgetProps { kind: string; title?: string; subtitle?: React.ReactNode | (string | { text: string; href?: string })[]; action?: React.ReactNode; actionLabel?: string; actionHref?: string; toolsInHeader?: boolean; width?: 'half' | 'full'; editing?: boolean; menuOpen?: boolean; first?: boolean; last?: boolean; id?: string; hideHeader?: boolean; children?: React.ReactNode; style?: React.CSSProperties; bodyStyle?: React.CSSProperties; }
+export interface WidgetProps { layout?: 'phone'; kind: string; title?: string; subtitle?: React.ReactNode | (string | { text: string; href?: string })[]; action?: React.ReactNode; actionLabel?: string; actionHref?: string; toolsInHeader?: boolean; width?: 'half' | 'full'; editing?: boolean; menuOpen?: boolean; first?: boolean; last?: boolean; id?: string; hideHeader?: boolean; children?: React.ReactNode; style?: React.CSSProperties; bodyStyle?: React.CSSProperties; }
 export declare function Widget(props: WidgetProps): React.ReactElement | null;
 
 export interface WidgetActionsMenuProps { width?: 'half' | 'full'; first?: boolean; last?: boolean; focusChecked?: boolean; label?: string; id?: string; }
@@ -67,17 +67,17 @@ export interface RecordCardProps { callNumber: string; title: string; href?: str
 export declare function RecordCard(props: RecordCardProps): React.ReactElement | null;
 
 export type DataTableCell = null | string | { kind: 'title' | 'relation' | 'select' | 'person' | 'muted' | 'empty' | 'text' | 'rollup' | 'date'; text?: string; tone?: string; initial?: string; size?: number; href?: string | null; icon?: string; dateTime?: string };
-export interface DataTableProps { columns: { label: string; icon?: string; href?: string; onOpen?: () => void }[]; rows: DataTableCell[][]; count?: number; newLabel?: string; footer?: boolean; flush?: boolean; minWidth?: number; children?: React.ReactNode; database?: DatabaseControls; }
+export interface DataTableProps { layout?: 'phone'; columns: { label: string; icon?: string; href?: string; onOpen?: () => void }[]; rows: DataTableCell[][]; count?: number; newLabel?: string; footer?: boolean; flush?: boolean; minWidth?: number; children?: React.ReactNode; database?: DatabaseControls; }
 export interface DatabaseControls { label: string; readOnly?: boolean; selectable?: boolean; selectedRows?: number[]; openRow?: number; addProperty?: boolean; onAddProperty?: () => void; onSelectAll?: React.ChangeEventHandler<HTMLInputElement>; onSelectRow?: (index: number, selected: boolean) => void; search?: string; tabs?: { label: string; href?: string; active?: boolean }[]; tools?: { label: string; icon?: string; href?: string; active?: boolean; onClick?: () => void }[]; filters?: { label: string; onClick?: () => void }[]; clearHref?: string; newLabel?: string; newHref?: string; menuHref?: string; menuOpen?: boolean; calculations?: ({ label: string; value: string | number } | null)[]; }
 export declare function DataTable(props: DataTableProps): React.ReactElement | null;
 
-export interface PinnedLinksProps { items: { title: string; kind?: string; icon?: string; href?: string }[]; hiddenCount?: number; }
+export interface PinnedLinksProps { layout?: 'phone'; items: { title: string; kind?: string; icon?: string; href?: string }[]; hiddenCount?: number; }
 export declare function PinnedLinks(props: PinnedLinksProps): React.ReactElement | null;
 
 export interface PagePreviewProps { heading?: string; more?: string; children?: React.ReactNode; }
 export declare function PagePreview(props: PagePreviewProps): React.ReactElement | null;
 
-export interface EditBarProps { id?: string; title?: string; description?: string; canSetDefault?: boolean; resetOpen?: boolean; doneLabel?: string; }
+export interface EditBarProps { layout?: 'phone'; moreOpen?: boolean; id?: string; title?: string; description?: string; canSetDefault?: boolean; resetOpen?: boolean; doneLabel?: string; }
 export declare function EditBar(props: EditBarProps): React.ReactElement | null;
 
 export interface StatusLineProps { children: React.ReactNode; undoLabel?: string; onUndo?: () => void; }
@@ -102,10 +102,10 @@ export declare function SearchResult(props: SearchResultProps): React.ReactEleme
 export interface SearchResultsProps { items: SearchResultProps[]; label?: string; }
 export declare function SearchResults(props: SearchResultsProps): React.ReactElement | null;
 
-export interface SearchSummaryProps { query: string; count: number; shown?: number; sortLabel?: string; }
+export interface SearchSummaryProps { layout?: 'phone'; query: string; count: number; shown?: number; sortLabel?: string; }
 export declare function SearchSummary(props: SearchSummaryProps): React.ReactElement | null;
 
-export interface SearchFiltersProps { items: { label: string; count?: number; active?: boolean; all?: boolean; icon?: string }[]; tags?: boolean; label?: string; clearLabel?: string; }
+export interface SearchFiltersProps { layout?: 'phone'; items: { label: string; count?: number; active?: boolean; all?: boolean; icon?: string }[]; tags?: boolean; label?: string; clearLabel?: string; }
 export declare function SearchFilters(props: SearchFiltersProps): React.ReactElement | null;
 
 export interface NoticeProps { title: string; description?: string; tone?: 'info' | 'warning'; icon?: string; children?: React.ReactNode; dismissible?: boolean; dismissLabel?: string; onDismiss?: () => void;}
@@ -142,12 +142,14 @@ export declare function AccessPanel(props: AccessPanelProps): React.ReactElement
 export interface BlockAccessPopoverProps { restricted?: boolean; members?: { name: string; you?: boolean; youNote?: string; checked?: boolean; noAccess?: boolean }[]; note?: string; style?: React.CSSProperties; }
 export declare function BlockAccessPopover(props: BlockAccessPopoverProps): React.ReactElement | null;
 export interface MobileBarAction { icon?: string; label: string; text?: boolean; pressed?: boolean; popup?: boolean; }
-export interface MobileBarProps { workspace?: string; search?: boolean; drawerOpen?: boolean; title?: string; subtitle?: string; back?: boolean; backLabel?: string; backHref?: string; backIcon?: string; actions?: MobileBarAction[]; more?: boolean; moreLabel?: string; moreOpen?: boolean; light?: boolean; }
+export interface MobileBarProps { workspace?: string; switcher?: boolean; switcherOpen?: boolean; search?: boolean; drawerOpen?: boolean; title?: string; subtitle?: string; back?: boolean; backLabel?: string; backHref?: string; backIcon?: string; actions?: MobileBarAction[]; more?: boolean; moreLabel?: string; moreOpen?: boolean; light?: boolean; }
 export declare function MobileBar(props: MobileBarProps): React.ReactElement | null;
 export interface MobileDrawerProps { product?: string; label?: string; createLabel?: string; header?: React.ReactNode; footer?: React.ReactNode; contained?: boolean; children?: React.ReactNode; }
 export declare function MobileDrawer(props: MobileDrawerProps): React.ReactElement | null;
 export interface BottomSheetProps { title?: string; label?: string; description?: InlinePart[] | string; role?: 'dialog' | 'alertdialog'; modal?: boolean; scrim?: boolean; contained?: boolean; full?: boolean; flush?: boolean; closable?: boolean; closeLabel?: string; backLabel?: string; actions?: React.ReactNode; stackActions?: boolean; style?: React.CSSProperties; children?: React.ReactNode; }
 export declare function BottomSheet(props: BottomSheetProps): React.ReactElement | null;
+export interface SheetActionsProps { stack?: boolean; children?: React.ReactNode; }
+export declare function SheetActions(props: SheetActionsProps): React.ReactElement | null;
 export interface SheetMenuItem { label?: string; hint?: string; icon?: string; meta?: string; heading?: string; checked?: boolean; chevron?: boolean; danger?: boolean; unavailable?: boolean; separator?: boolean; }
 export interface SheetMenuProps { label?: string; items: SheetMenuItem[]; }
 export declare function SheetMenu(props: SheetMenuProps): React.ReactElement | null;

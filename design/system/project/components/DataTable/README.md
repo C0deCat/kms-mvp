@@ -7,3 +7,5 @@ Columns carry the property type icon: `text` for the title, `relation`, `select`
 Full pages pass a database config with tabs, tools, active filters, selectable rows, an optional open row and footer calculations. The caller provides rows and columns visible to the active reader. Rollup and date cells display a precomputed value. A linked or widget table can use its existing compact props. A database table without row selection insets its first column so text does not sit against the border.
 
 Cells do not wrap (ADR 0051). In a full-page database the title column, and the selection column before it, stay fixed on the left while a table wider than its box scrolls sideways; a thin line marks the fixed edge.
+
+On a phone ([ADR 0053](../../../../../docs/decisions/0053-phone-layout-scope.md)) pass `layout="phone"`: each row becomes a card with its title and the view's other properties, labelled by their column, and the footer keeps «Новая запись» and the count. A database config keeps its tabs and tools above the list.

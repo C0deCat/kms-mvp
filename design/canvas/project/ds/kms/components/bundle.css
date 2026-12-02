@@ -535,7 +535,7 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-auth { min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: var(--space-24); padding: clamp(40px, 10vh, 96px) var(--space-16) var(--space-40); }
 .kms-auth__brand { margin: 0; display: inline-flex; align-items: center; gap: var(--space-10); font: 600 20px/1 var(--font-serif); color: var(--navy); letter-spacing: 0.02em; }
 .kms-auth__mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-md); background: var(--navy); color: var(--amber); font: 600 18px/1 var(--font-serif); }
-.kms-auth__card { width: min(100%, 440px); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-32) var(--space-32) var(--space-24); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
+.kms-auth__card { width: min(100%, 440px); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-16); padding: clamp(20px, 6vw, 32px) clamp(20px, 6vw, 32px) var(--space-24); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
 .kms-auth__icon { color: var(--navy); }
 .kms-auth__card--warning .kms-auth__icon { color: var(--carrot-ink); }
 .kms-auth__title { margin: 0; font: 600 26px/1.2 var(--font-serif); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
@@ -543,8 +543,8 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-auth__details { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: var(--space-8) var(--space-16); padding: var(--space-14) 0; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); font-size: 14.5px; }
 .kms-auth__details dt { color: var(--ink-muted); }
 .kms-auth__details dd { margin: 0; font-weight: 500; }
-.kms-auth__account { display: flex; align-items: center; gap: var(--space-10); padding: var(--space-10) var(--space-12); border-radius: var(--radius-lg); background: var(--ground); }
-.kms-auth__who { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.kms-auth__account { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-10); padding: var(--space-10) var(--space-12); border-radius: var(--radius-lg); background: var(--ground); }
+.kms-auth__who { flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; }
 .kms-auth__name { font-size: 14.5px; font-weight: 500; }
 .kms-auth__email { font-size: 13px; color: var(--ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kms-auth__actions { display: flex; flex-direction: column; gap: var(--space-8); padding-top: var(--space-4); }
@@ -1161,3 +1161,44 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
   .kms-chat__menu { width: min(276px, calc(100vw - 112px)); }
   .kms-chat__menu .kms-btn { height: auto; white-space: normal; text-align: left; }
 }
+
+/* Phone layouts of shared components (ADR 0053) */
+.kms-mobilebar__switcher { flex-direction: row; align-items: center; gap: var(--space-4); min-height: 44px; border: 0; border-radius: var(--radius-md); background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.kms-mobilebar__switcher:hover, .kms-mobilebar__switcher[aria-expanded="true"] { background: var(--navy-hover); }
+.kms-mobilebar__switcher .kms-mobilebar__title { flex: 0 1 auto; }
+.kms-mobilebar__switcher .kms-icon { flex: none; }
+.kms-search--phone { flex-wrap: nowrap; gap: var(--space-8); }
+.kms-search--phone .kms-search__field { flex: 1 1 0; min-width: 0; }
+.kms-search--phone .kms-search__input { height: 48px; padding: 0 var(--space-12) 0 44px; font-size: 16px; }
+.kms-search--phone .kms-search__icon { left: var(--space-14); }
+.kms-search--phone .kms-btn { min-height: 48px; }
+.kms-summary--phone .kms-summary__title { font-size: 18px; }
+.kms-summary--phone .kms-chip, .kms-filters--phone .kms-chip { min-height: 44px; }
+.kms-filters--phone { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+.kms-filters--phone::-webkit-scrollbar { display: none; }
+.kms-filters--phone > * { flex: none; }
+.kms-pins--phone { grid-template-columns: minmax(0, 1fr); }
+.kms-editbar--phone { flex-wrap: nowrap; padding: var(--space-10) var(--space-10) var(--space-10) var(--space-14); }
+.kms-editbar--phone .kms-editbar__text { flex: 1 1 auto; min-width: 0; }
+.kms-editbar--phone .kms-editbar__more { width: 44px; min-height: 44px; padding: 0; }
+.kms-toolbar--phone .kms-btn--ghost { width: 44px; min-height: 44px; }
+.kms-toolbar--phone .kms-toolbar__label { flex: 1 1 auto; }
+.kms-dtlistwrap { margin: 0 calc(-1 * var(--space-22)); border-top: 1px solid var(--line); }
+.kms-dtlist { list-style: none; margin: 0; padding: 0; }
+.kms-dtcard { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-12) var(--space-22) var(--space-14); border-bottom: 1px solid var(--line-soft); }
+.kms-dtcard[data-open] { background: var(--tint-navy); }
+.kms-dtcard__title { margin: 0; font-size: 15px; }
+.kms-dtcard__title .kms-table__title { min-height: 32px; }
+.kms-dtcard__props { margin: 0; display: grid; grid-template-columns: minmax(88px, max-content) minmax(0, 1fr); align-items: center; gap: var(--space-6) var(--space-12); font-size: 14px; }
+.kms-dtcard__props dt { display: inline-flex; align-items: center; gap: var(--space-6); color: var(--ink-muted); font-size: 13px; }
+.kms-dtcard__props dd { margin: 0; min-width: 0; }
+.kms-dtlist__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-4) var(--space-22) 0; }
+.kms-dtlist__new { min-height: 44px; }
+
+
+/* Phone scope (ADR 0053): every board root on a phone carries .kms-phone, so controls outside a sentence get 44 px targets. */
+.kms-btn--customize { min-height: 36px; padding: 0 14px; }
+.kms-phone .kms-btn, .kms-phone .kms-chip { min-height: 44px; min-width: 44px; }
+.kms-phone .kms-field__control { min-height: 44px; }
+.kms-phone .kms-relation { border-block: 11px solid transparent; background-clip: padding-box; }
+.kms-phone .kms-widget__action, .kms-phone .kms-table__title, .kms-phone .kms-result__replaces > a { display: inline-flex; align-items: center; min-height: 44px; }

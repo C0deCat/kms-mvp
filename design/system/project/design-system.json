@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Claude",
-    "at": "2026-12-02T11:50:58Z",
+    "at": "2026-12-02T12:14:38Z",
     "via": "Claude Code",
-    "note": "Phone foundation (ADR 0053): MobileBar nested and light variants with 44 px targets, MobileDrawer, BottomSheet, SheetMenu and KeyboardBar"
+    "note": "Phone layouts for sign-in, home and search (ADR 0053): SheetActions, layout=\"phone\" variants, MobileBar switcher, kms-phone 44 px target scope"
   },
   "layout": "files",
   "libraries": [

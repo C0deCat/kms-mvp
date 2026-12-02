@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Поиск · телефон, ничего не найдено с фильтром</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh">
+    <x-import component-from-global-scope="Kms.MobileBar" title="Поиск" subtitle="Пространство «Пепел Вейрмута»" back-label="Назад" back-href="#artboard-DS-Home-Phone" more="{{no}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.SearchField" layout="phone" label="Поиск в пространстве «Пепел Вейрмута»" default-value="привал у ворот"></x-import>
+<section aria-label="Результаты поиска" style="display: flex; flex-direction: column; gap: 16px">
+    <x-import component-from-global-scope="Kms.SearchSummary" layout="phone" query="привал у ворот" count="{{four}}" shown="{{zero}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.SearchFilters" layout="phone" items="{{filters}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.EmptyState" icon="filter" title="В аудиозаписях ничего не найдено" description="По запросу «привал у ворот» есть 4 результата других типов.">
+    <x-import component-from-global-scope="Kms.Button">Показать все типы</x-import>
+</x-import>
+</section>
+  </div>
+  </main>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "four": 4,
+      "zero": 0,
+      "filters": [
+        {
+          "label": "Все",
+          "count": 4,
+          "all": true
+        },
+        {
+          "label": "Страницы",
+          "count": 1,
+          "icon": "page"
+        },
+        {
+          "label": "Записи баз",
+          "count": 2,
+          "icon": "database"
+        },
+        {
+          "label": "PDF",
+          "count": 0,
+          "icon": "pdf"
+        },
+        {
+          "label": "Аудиозаписи",
+          "count": 0,
+          "icon": "audio",
+          "active": true
+        },
+        {
+          "label": "Доски",
+          "count": 0,
+          "icon": "board"
+        },
+        {
+          "label": "Справочники",
+          "count": 1,
+          "icon": "externalLink"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

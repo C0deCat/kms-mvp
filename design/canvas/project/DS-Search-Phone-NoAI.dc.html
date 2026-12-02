@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Поиск · телефон, нет доступа к AI</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh">
+    <x-import component-from-global-scope="Kms.MobileBar" title="Поиск" subtitle="Пространство «Пепел Вейрмута»" back-label="Назад" back-href="#artboard-DS-Home-Phone" more="{{no}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.SearchField" layout="phone" label="Поиск в пространстве «Пепел Вейрмута»" default-value="короткий отдых"></x-import>
+<section aria-label="Результаты поиска" style="display: flex; flex-direction: column; gap: 16px">
+    <x-import component-from-global-scope="Kms.SearchSummary" layout="phone" query="{{query}}" count="{{count}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.SearchFilters" layout="phone" items="{{filters}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Notice" title="Поиск по смыслу и на другом языке недоступен" description="У вашего аккаунта нет доступа к AI, поэтому ниже только точные совпадения. Правила на английском и статьи справочников по русскому запросу не найдены. Подключите AI в Настройках › Аккаунт › Доступ к AI.">
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" href="#">Подключить AI</x-import>
+</x-import>
+
+    <x-import component-from-global-scope="Kms.SearchResults" items="{{items}}"></x-import>
+</section>
+  </div>
+  </main>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1491}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "query": "короткий отдых",
+      "count": 3,
+      "filters": [
+        {
+          "label": "Все",
+          "count": 3,
+          "all": true,
+          "active": true
+        },
+        {
+          "label": "Страницы",
+          "count": 1,
+          "icon": "page"
+        },
+        {
+          "label": "Записи баз",
+          "count": 1,
+          "icon": "database"
+        },
+        {
+          "label": "PDF",
+          "count": 0,
+          "icon": "pdf"
+        },
+        {
+          "label": "Аудиозаписи",
+          "count": 1,
+          "icon": "audio"
+        },
+        {
+          "label": "Доски",
+          "count": 0,
+          "icon": "board"
+        },
+        {
+          "label": "Справочники",
+          "count": 0,
+          "icon": "externalLink"
+        }
+      ],
+      "items": [
+        {
+          "callNumber": "ДП 03",
+          "type": "Страница",
+          "icon": "page",
+          "title": "Отдых в пути",
+          "source": [
+            {
+              "text": "Правила",
+              "href": "#"
+            },
+            {
+              "text": "Домашние правила",
+              "href": "#"
+            }
+          ],
+          "replaces": {
+            "text": "PHB 2024 с. 181 · Short Rest",
+            "href": "#"
+          },
+          "excerpt": [
+            {
+              "mark": "Короткий отдых"
+            },
+            " в пути длится полчаса, если отряд не сходит с дороги и никто не стоит в дозоре. В остальном действует правило книги."
+          ]
+        },
+        {
+          "callNumber": "СЕС 013",
+          "type": "Запись базы «Сессии»",
+          "icon": "database",
+          "title": "Сессия 13 · Соляные ворота",
+          "source": [
+            {
+              "text": "Сессии",
+              "href": "#"
+            },
+            "21 нояб."
+          ],
+          "excerpt": [
+            "Отряд устроил ",
+            {
+              "mark": "короткий отдых"
+            },
+            " у причала, пока Илмар Ворс искал лодку. Соня потратила две Кости Хитов."
+          ]
+        },
+        {
+          "callNumber": "АУД 013",
+          "type": "Аудиозапись",
+          "icon": "audio",
+          "title": "Сессия 13 · аудиозапись",
+          "source": [
+            {
+              "text": "Аудиозаписи",
+              "href": "#"
+            },
+            "транскрипт",
+            "01:42:10"
+          ],
+          "excerpt": [
+            "Аня: Делаем ",
+            {
+              "mark": "короткий отдых"
+            },
+            ", пока Илмар не вернулся?"
+          ],
+          "openLabel": "Открыть на 01:42:10"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

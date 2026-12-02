@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Поиск · телефон, загрузка</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh">
+    <x-import component-from-global-scope="Kms.MobileBar" title="Поиск" subtitle="Пространство «Пепел Вейрмута»" back-label="Назад" back-href="#artboard-DS-Home-Phone" more="{{no}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.SearchField" layout="phone" label="Поиск в пространстве «Пепел Вейрмута»" default-value="короткий отдых"></x-import>
+<p role="status" style="margin: 0; font-size: 15px; color: var(--ink)">Ищем «короткий отдых» в пространстве «Пепел Вейрмута»…</p>
+    <x-import component-from-global-scope="Kms.Skeleton" label="Загрузка результатов" lines="{{three}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Skeleton" label="Загрузка результатов" lines="{{two}}"></x-import>
+  </div>
+  </main>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "two": 2,
+      "three": 3
+    };
+  }
+}
+</script>
+</body>
+</html>
