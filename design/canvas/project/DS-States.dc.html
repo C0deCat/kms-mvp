@@ -37,7 +37,7 @@ body{margin:0;background:var(--ground)}
       <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Случайные встречи"></x-import>
     </x-import>
     <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
-      <x-import component-from-global-scope="Kms.NavItem" icon="lock" label="Ширма мастера"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="lock" label="Сессия 14 · экран мастера"></x-import>
       <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Карта региона"></x-import>
     </x-import>
     <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
@@ -70,7 +70,7 @@ body{margin:0;background:var(--ground)}
           </x-import>
         </x-import>
 
-        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="NPC сессии 15" kind="Представление базы" subtitle="{{npcSub}}">
+        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="НПС сессии 15" kind="Представление базы" subtitle="{{npcSub}}">
           <x-import component-from-global-scope="Kms.EmptyState" icon="filter" title="Нет записей" description="В базе «NPC» нет записей с фильтром «Сессия: Сессия 15».">
             <x-import component-from-global-scope="Kms.Button">Новая запись</x-import>
             <x-import component-from-global-scope="Kms.Button" variant="secondary">Изменить фильтр</x-import>
@@ -103,7 +103,7 @@ body{margin:0;background:var(--ground)}
           <x-import component-from-global-scope="Kms.Skeleton" label="Загрузка предпросмотра"></x-import>
         </x-import>
 
-        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="NPC сессии 14" kind="Представление базы" subtitle="{{npcSub14}}">
+        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="НПС сессии 14" kind="Представление базы" subtitle="{{npcSub14}}">
           <x-import component-from-global-scope="Kms.EmptyState" tone="error" title="Не удалось загрузить записи" description="Нет связи с сервером KMS. Проверьте подключение и повторите. Остальные виджеты работают.">
             <x-import component-from-global-scope="Kms.Button">Повторить</x-import>
           </x-import>
@@ -134,14 +134,14 @@ class Component extends DCLogic {
     return {
       yes: true,
       one: 1,
-      npcSub14: ['Представление базы', { text: 'База «NPC»', href: '#' }],
+      npcSub14: ['Представление базы', { text: 'База «НПС»', href: '#' }],
       pinsVisible: [
         { title: 'Правила', kind: 'Страница', icon: 'page' },
         { title: 'Персонажи игроков', kind: 'Страница', icon: 'page' },
         { title: 'Квесты', kind: 'База', icon: 'database' }
       ],
       nextSub: ['Первая запись', { text: 'База «Сессии»', href: '#' }, 'предстоящие, по дате'],
-      npcSub: ['Представление базы', { text: 'База «NPC»', href: '#' }],
+      npcSub: ['Представление базы', { text: 'База «НПС»', href: '#' }],
       four: 4,
       sessionProps: [
         { label: 'Дата', value: 'Сегодня, 19:00' },
@@ -151,7 +151,7 @@ class Component extends DCLogic {
         { label: 'NPC', value: '4 записи' }
       ],
       recent: [
-        { callNumber: 'NPC 017', title: 'Илмар Ворс', kind: 'Запись базы «NPC»', meta: 'изменено вчера' },
+        { callNumber: 'NPC 017', title: 'Илмар Ворс', kind: 'Запись базы «НПС»', meta: 'изменено вчера' },
         { callNumber: 'PHB 2024 с. 361', title: 'Захват (Grappled)', kind: 'Фрагмент PDF', meta: 'открыто сегодня в 12:40' },
         { callNumber: 'ДП 03', title: 'Отдых в пути', kind: 'Страница', meta: 'заменяет PHB 2024 с. 181' },
         { callNumber: 'АУД 013', title: 'Сессия 13 · аудиозапись', kind: 'Аудиозапись', meta: 'транскрипт готов' },
@@ -173,7 +173,7 @@ class Component extends DCLogic {
       ],
       pins: [
         { title: 'Правила', kind: 'Страница', icon: 'page' },
-        { title: 'Ширма мастера', kind: 'Доска', icon: 'lock' },
+        { title: 'Сессия 14 · экран мастера', kind: 'Доска · только вы', icon: 'lock' },
         { title: 'PHB 2024', kind: 'PDF · папка «Правила»', icon: 'pdf' },
         { title: 'Карта нижнего города', kind: 'PDF', icon: 'pdf' },
         { title: 'Квесты', kind: 'База', icon: 'database' },

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Новое пространство · главная из шаблона</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+    <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная" current="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="НПС" count="0"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="0"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции" count="0"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="0"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Случайные встречи" count="0"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="0"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="0"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px">
+  <div style="max-width: 1120px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 32px">
+    <x-import component-from-global-scope="Kms.Notice" icon="check" dismissible="{{yes}}" title="Пространство «Маяк Отлива» создано" description="Это главная по умолчанию из шаблона «Кампания НРИ». Пригласите участников, когда будете готовы.">
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="users" href="#artboard-DS-Settings-InviteStart">Пригласить участников</x-import>
+</x-import>
+<header style="display: flex; flex-direction: column; gap: 16px">
+    <x-import component-from-global-scope="Kms.WorkspaceHeading" workspace="Маяк Отлива"></x-import>
+
+    <x-import component-from-global-scope="Kms.SearchField" label="Поиск в пространстве «Маяк Отлива»"></x-import>
+</header><section aria-label="Главная" style="display: flex; flex-direction: column; gap: 14px">
+    <x-import component-from-global-scope="Kms.HomeIntro"></x-import>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="Ближайшая сессия" kind="Первая запись" subtitle="{{nextSub}}">
+    <x-import component-from-global-scope="Kms.EmptyState" icon="calendar" title="Нет предстоящих сессий" description="Здесь появится первая сессия с датой позже сегодняшней.">
+    <x-import component-from-global-scope="Kms.Button" icon="plus">Новая сессия</x-import>
+</x-import>
+</x-import>
+
+    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" kind="Недавние материалы" subtitle="Все участники · все типы">
+    <x-import component-from-global-scope="Kms.EmptyState" icon="clock" title="Пока пусто" description="Здесь появятся страницы, записи и файлы, которые участники открывают или меняют."></x-import>
+</x-import>
+
+    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="Под рукой" kind="Закреплённые ссылки" subtitle="Закреплённые ссылки">
+    <x-import component-from-global-scope="Kms.PinnedLinks" items="{{pins}}"></x-import>
+</x-import>
+</div></section></div>
+  </div>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "pins": [
+        {
+          "title": "Правила",
+          "kind": "Страница",
+          "icon": "page"
+        },
+        {
+          "title": "Сессии",
+          "kind": "База",
+          "icon": "database"
+        }
+      ],
+      "nextSub": [
+        "Первая запись",
+        {
+          "text": "База «Сессии»",
+          "href": "#"
+        },
+        "предстоящие, по дате"
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

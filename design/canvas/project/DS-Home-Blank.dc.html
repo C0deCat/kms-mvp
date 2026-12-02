@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Пустое пространство</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+      <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная" current="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="0"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px">
+  <div style="max-width: 1120px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 32px"><header style="display: flex; flex-direction: column; gap: 16px">
+    <x-import component-from-global-scope="Kms.WorkspaceHeading" workspace="Заметки по ваншотам"></x-import>
+
+    <x-import component-from-global-scope="Kms.SearchField" label="Поиск в пространстве «Заметки по ваншотам»"></x-import>
+</header><section aria-labelledby="start" style="display: flex; flex-direction: column; gap: 16px; padding: 28px; border: 1px dashed var(--line-control); border-radius: var(--radius-card)"><h2 id="start" style="margin: 0; font: 600 22px/1.25 var(--font-serif)">Пространство пока пустое</h2><p style="margin: 0; max-width: 62ch; color: var(--ink-muted)">Создайте первую страницу или базу, загрузите файлы или перенесите заметки из Notion. Когда материалы появятся, их можно будет вывести на главную виджетами.</p><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+    <x-import component-from-global-scope="Kms.Button" icon="page">Новая страница</x-import>
+
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="database">Новая база</x-import>
+
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="upload">Загрузить файлы</x-import>
+
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="download" href="#artboard-DS-Import-Archive">Импорт из Notion</x-import>
+</div></section></div>
+  </div>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "one": 1,
+      "workspaces": [
+        {
+          "name": "Пепел Вейрмута",
+          "meta": "Владелец · модуль НРИ",
+          "href": "#artboard-DS-Home",
+          "current": true
+        },
+        {
+          "name": "Заметки по ваншотам",
+          "meta": "Владелец · пустое",
+          "href": "#artboard-DS-Home-Blank"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

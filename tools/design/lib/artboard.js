@@ -111,11 +111,12 @@ const strip = (s) => s.replace(/^\n+|\n+$/g, '');
 
 // Returns { file, html } for one full-page artboard. `height` is the board's preview height:
 // keep it equal to the rendered page so nothing is cut off.
-export function board(name, title, height, body, vals, { current, state = 'full', width = 880, account = 'Вика', accountMenu = false, showSidebar = true, navLinks, aside } = {}) {
+export function board(name, title, height, body, vals, { current, state = 'full', width = 880, account = 'Вика', accountMenu = false, showSidebar = true, navLinks, aside, sidebarHtml, padding: pad } = {}) {
   const all = Object.assign({ yes: true, no: false }, vals);
   let html = HEAD.replace('%TITLE%', title);
-  if (showSidebar) html += sidebar(current, state, account, accountMenu, navLinks);
-  const padding = !showSidebar ? '' : aside ? '; padding: 40px 32px 56px 40px' : '; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)';
+  // `sidebarHtml` replaces the shared fixture when a screen keeps its own navigation (screen 1 home); `padding` overrides the main padding.
+  if (showSidebar) html += sidebarHtml ?? sidebar(current, state, account, accountMenu, navLinks);
+  const padding = pad !== undefined ? '; padding: ' + pad : !showSidebar ? '' : aside ? '; padding: 40px 32px 56px 40px' : '; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)';
   // With an aside (the half-screen record peek, ADR 0046) main and aside share the space beside the sidebar.
   html += '  <main style="' + (aside ? 'flex: 1 1 0; min-width: 420px' : 'flex: 999 1 560px; min-width: 0') + '; box-sizing: border-box' + padding + '">\n';
   html += `  <div style="max-width: ${width}px; display: flex; flex-direction: column; gap: 24px">\n`;

@@ -65,7 +65,7 @@ The validator searches the artboards on current canvas pages for the phrases in 
 | Local recognition helper | Локальный помощник, Помощник распознавания | Local helper | |
 | Pairing code | Код подключения | Pairing code | `Код задания` |
 | Recognize (speech) | Распознать | Recognize | `Обработать запись` |
-| GM screen (TTRPG board) | Экран мастера | GM screen | |
+| GM screen (TTRPG board) | Экран мастера | GM screen | `Ширма мастера` |
 | Board chat | Чат | Chat | `Комментарии доски` |
 | Dice roll (TTRPG module) | Бросок | Roll | `Ролл` |
 | Roll log | Только броски (chat filter) | Rolls only | `Лог бросков` |
@@ -77,3 +77,4 @@ The validator searches the artboards on current canvas pages for the phrases in 
 Artboards on these pages keep their original copy and are not checked.
 
 - `round-1`
+- `round-2`

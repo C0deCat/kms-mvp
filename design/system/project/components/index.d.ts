@@ -28,8 +28,10 @@ export declare function Avatar(props: AvatarProps): React.ReactElement | null;
 export interface PersonProps { name: string; initial?: string; size?: number; }
 export declare function Person(props: PersonProps): React.ReactElement | null;
 
-export interface WorkspaceHeadingProps { workspace: string; prefix?: string; }
+export interface WorkspaceHeadingProps { workspace: string; prefix?: string; /** The switcher's menu is open; pass WorkspaceMenu as children. */ expanded?: boolean; children?: React.ReactNode; }
 export declare function WorkspaceHeading(props: WorkspaceHeadingProps): React.ReactElement | null;
+export interface WorkspaceMenuProps { items: { name: string; meta?: string; href?: string; current?: boolean }[]; focused?: number; label?: string; createLabel?: string; createHref?: string; style?: React.CSSProperties; }
+export declare function WorkspaceMenu(props: WorkspaceMenuProps): React.ReactElement | null;
 
 export interface SearchFieldProps { label?: string; placeholder?: string; shortcut?: string | false; submitLabel?: string; defaultValue?: string; }
 export declare function SearchField(props: SearchFieldProps): React.ReactElement | null;
@@ -106,7 +108,7 @@ export declare function SearchSummary(props: SearchSummaryProps): React.ReactEle
 export interface SearchFiltersProps { items: { label: string; count?: number; active?: boolean; all?: boolean; icon?: string }[]; tags?: boolean; label?: string; clearLabel?: string; }
 export declare function SearchFilters(props: SearchFiltersProps): React.ReactElement | null;
 
-export interface NoticeProps { title: string; description?: string; tone?: 'info' | 'warning'; icon?: string; children?: React.ReactNode; }
+export interface NoticeProps { title: string; description?: string; tone?: 'info' | 'warning'; icon?: string; children?: React.ReactNode; dismissible?: boolean; dismissLabel?: string; onDismiss?: () => void;}
 export declare function Notice(props: NoticeProps): React.ReactElement | null;
 
 export type InlinePart = string | { strong: string } | { em: string } | { page: string; href?: string; icon?: string; missing?: boolean } | { deleted: string } | { link: string; href?: string } | { lang: string; text: string };

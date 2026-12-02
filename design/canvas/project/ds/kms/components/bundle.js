@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"},{"name":"Field"},{"name":"AudienceChoice"},{"name":"Stepper"},{"name":"FieldMapping"},{"name":"ImportReport"},{"name":"TaskProgress"},{"name":"PdfViewer"},{"name":"FragmentActions"},{"name":"AudioPlayer"},{"name":"TranscriptTable"},{"name":"RecapDraft"},{"name":"SettingsWindow"},{"name":"SettingRow"},{"name":"MemberList"},{"name":"AiConnection"},{"name":"SourceVersionList"},{"name":"FilterBuilder"},{"name":"PropertyMenu"},{"name":"RecordPeek"},{"name":"PropertyList"},{"name":"TemplateMenu"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"WorkspaceMenu"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"},{"name":"Field"},{"name":"AudienceChoice"},{"name":"Stepper"},{"name":"FieldMapping"},{"name":"ImportReport"},{"name":"TaskProgress"},{"name":"PdfViewer"},{"name":"FragmentActions"},{"name":"AudioPlayer"},{"name":"TranscriptTable"},{"name":"RecapDraft"},{"name":"SettingsWindow"},{"name":"SettingRow"},{"name":"MemberList"},{"name":"AiConnection"},{"name":"SourceVersionList"},{"name":"FilterBuilder"},{"name":"PropertyMenu"},{"name":"RecordPeek"},{"name":"PropertyList"},{"name":"TemplateMenu"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -23,6 +23,7 @@
     plus: 'M12 5v14 M5 12h14',
     search: 'M5 11a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M15.5 15.5L20 20',
     chevronDown: 'M6 9l6 6 6-6',
+    chevronUp: 'M6 15l6-6 6 6',
     chevronUpDown: 'M8 10l4-4 4 4 M8 14l4 4 4-4',
     chevronRight: 'M9 6l6 6-6 6',
     settings: 'M4 7h9 M17 7h3 M15 5v4 M4 17h3 M11 17h9 M9 15v4',
@@ -151,9 +152,33 @@
 
   function WorkspaceHeading(props) {
     var name = props.workspace || 'Пространство';
-    return h('h1', { className: 'kms-heading' }, props.prefix || 'Поиск в пространстве',
-      h('button', { type: 'button', className: 'kms-switcher', 'aria-haspopup': 'menu' },
-        '«' + name + '»', h('span', { className: 'kms-vh' }, ' (сменить пространство)'), h(Icon, { name: 'chevronDown', size: 22, strokeWidth: 1.8 })));
+    var open = !!(props.expanded && props.children);
+    var heading = h('h1', { className: 'kms-heading' }, props.prefix || 'Поиск в пространстве',
+      h('button', { type: 'button', className: 'kms-switcher', 'aria-haspopup': 'menu', 'aria-expanded': props.expanded ? 'true' : 'false' },
+        '«' + name + '»', h('span', { className: 'kms-vh' }, ' (сменить пространство)'), h(Icon, { name: open ? 'chevronUp' : 'chevronDown', size: 22, strokeWidth: 1.8 })));
+    if (!open) return heading;
+    // The open switcher: the workspace menu hangs under the heading, over the page.
+    return h('div', { className: 'kms-headingwrap' }, heading, h('div', { className: 'kms-headingwrap__menu' }, props.children));
+  }
+
+  // The workspace switcher's menu: the person's workspaces, the current one checked, and «Создать пространство».
+  function WorkspaceMenu(props) {
+    var items = props.items || [];
+    var focused = props.focused;
+    return h('div', { className: 'kms-menu kms-wsmenu', style: props.style },
+      h('div', { role: 'menu', 'aria-label': props.label || 'Пространства' },
+        h('div', { role: 'group', 'aria-label': 'Ваши пространства' },
+          h('p', { className: 'kms-wsmenu__label', 'aria-hidden': 'true' }, 'Ваши пространства'),
+          items.map(function (w, i) {
+            return h('a', { key: w.name, href: w.href || '#', role: 'menuitemradio', 'aria-checked': w.current ? 'true' : 'false',
+                className: 'kms-menuitem kms-wsmenu__item', 'data-focused': i === focused ? 'true' : undefined, tabIndex: i === focused ? 0 : -1 },
+              h('span', { className: 'kms-wslist__tile', 'aria-hidden': 'true' }, (w.name || '?').charAt(0)),
+              h('span', { className: 'kms-wsmenu__text' }, h('span', { className: 'kms-menuitem__title' }, w.name), w.meta ? h('span', { className: 'kms-menuitem__hint' }, w.meta) : null),
+              w.current ? h(Icon, { name: 'check', size: 18, strokeWidth: 2, color: 'var(--navy)' }) : h('span', null));
+          })),
+        h('div', { role: 'separator', className: 'kms-menu__sep' }),
+        h('a', { href: props.createHref || '#', role: 'menuitem', className: 'kms-menuitem kms-wsmenu__create', 'data-focused': focused === items.length ? 'true' : undefined, tabIndex: focused === items.length ? 0 : -1 },
+          h(Icon, { name: 'plus', size: 20, color: 'var(--navy)', strokeWidth: 1.6 }), h('span', { className: 'kms-menuitem__title' }, props.createLabel || 'Создать пространство'))));
   }
 
   function SearchField(props) {
@@ -631,7 +656,8 @@
       h('div', { className: 'kms-notice__text' },
         h('p', { className: 'kms-notice__title' }, props.title),
         props.description ? h('p', { className: 'kms-notice__desc' }, props.description) : null),
-      props.children ? h('div', { className: 'kms-notice__actions' }, props.children) : null);
+      props.children ? h('div', { className: 'kms-notice__actions' }, props.children) : null,
+      props.dismissible ? h(Button, { variant: 'ghost', size: 'sm', icon: 'close', iconOnly: true, ariaLabel: props.dismissLabel || 'Скрыть сообщение', className: 'kms-notice__close', onClick: props.onDismiss }) : null);
   }
 
   // ---- Page and editor (screen 3, ADR 0027) ----
@@ -1798,7 +1824,7 @@
     FileTable: FileTable, FilePeek: FilePeek, Dropzone: Dropzone, UploadQueue: UploadQueue, Dialog: Dialog, DeviceStatus: DeviceStatus,
     ModeChoice: ModeChoice, PairingCode: PairingCode, PagePicker: PagePicker, HelperWindow: HelperWindow, CodeField: CodeField, DeviceList: DeviceList, JobProgress: JobProgress,
     Root: Root, Icon: Icon, Button: Button, SplitButton: SplitButton, Chip: Chip, RelationChip: RelationChip, Select: Select,
-    Avatar: Avatar, Person: Person, WorkspaceHeading: WorkspaceHeading, SearchField: SearchField, Sidebar: Sidebar, NavGroup: NavGroup,
+    Avatar: Avatar, Person: Person, WorkspaceHeading: WorkspaceHeading, WorkspaceMenu: WorkspaceMenu, SearchField: SearchField, Sidebar: Sidebar, NavGroup: NavGroup,
     NavItem: NavItem, SidebarFooter: SidebarFooter, AccountMenu: AccountMenu, HomeIntro: HomeIntro, Widget: Widget, WidgetActionsMenu: WidgetActionsMenu,
     CallNumberList: CallNumberList, RecordCard: RecordCard, DataTable: DataTable, PinnedLinks: PinnedLinks, PagePreview: PagePreview,
     EditBar: EditBar, StatusLine: StatusLine, AddWidgetPanel: AddWidgetPanel, EmptyState: EmptyState, Skeleton: Skeleton,

@@ -85,7 +85,7 @@
     },
     "DS-Edit.dc.html": {
       "expand": "fill",
-      "h": 1720,
+      "h": 1900,
       "page": "screen-01",
       "title": "Главная · настройка · KMS Catalog",
       "w": 1440,
@@ -103,7 +103,7 @@
     },
     "DS-Reset.dc.html": {
       "expand": "fill",
-      "h": 1720,
+      "h": 1900,
       "page": "screen-01",
       "title": "Главная · подтверждение сброса · KMS Catalog",
       "w": 1440,
@@ -1350,6 +1350,69 @@
       "w": 1440,
       "x": 0,
       "y": 14950
+    },
+    "DS-Home-Switch.dc.html": {
+      "expand": "fill",
+      "h": 1560,
+      "page": "screen-01",
+      "title": "Смена пространства · меню",
+      "w": 1440,
+      "x": 0,
+      "y": 2020
+    },
+    "DS-Home-Blank.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-01",
+      "title": "Пустое пространство",
+      "w": 1440,
+      "x": 1520,
+      "y": 2020
+    },
+    "DS-Home-Create.dc.html": {
+      "expand": "fill",
+      "h": 1560,
+      "page": "screen-01",
+      "title": "Новое пространство · название и шаблон",
+      "w": 1440,
+      "x": 3040,
+      "y": 2020
+    },
+    "DS-Home-Creating.dc.html": {
+      "expand": "fill",
+      "h": 1560,
+      "page": "screen-01",
+      "title": "Новое пространство · создаётся",
+      "w": 1440,
+      "x": 4560,
+      "y": 2020
+    },
+    "DS-Home-CreateError.dc.html": {
+      "expand": "fill",
+      "h": 1560,
+      "page": "screen-01",
+      "title": "Новое пространство · ошибка",
+      "w": 1440,
+      "x": 6080,
+      "y": 2020
+    },
+    "DS-Home-New.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-01",
+      "title": "Новое пространство · главная из шаблона",
+      "w": 1440,
+      "x": 7600,
+      "y": 2020
+    },
+    "DS-Home-Member.dc.html": {
+      "expand": "fill",
+      "h": 1060,
+      "page": "screen-01",
+      "title": "Первая главная участника",
+      "w": 1440,
+      "x": 9120,
+      "y": 2020
     }
   },
   "createdOnFiles": {
@@ -1372,9 +1435,9 @@
   "notes": {
     "kmscatalogtitle": {
       "kind": "title1",
-      "maxW": 7520,
+      "maxW": 10560,
       "page": "screen-01",
-      "text": "Главная пространства — главная, настройка, меню аккаунта, сброс, состояния виджетов",
+      "text": "Главная — главная, настройка, меню аккаунта, сброс, состояния виджетов, смена и создание пространства, пустое пространство, первая главная участника",
       "w": 240,
       "x": 0,
       "y": -300
@@ -1508,6 +1571,13 @@
     "DS-Menu.dc.html",
     "DS-Reset.dc.html",
     "DS-States.dc.html",
+    "DS-Home-Switch.dc.html",
+    "DS-Home-Blank.dc.html",
+    "DS-Home-Create.dc.html",
+    "DS-Home-Creating.dc.html",
+    "DS-Home-CreateError.dc.html",
+    "DS-Home-New.dc.html",
+    "DS-Home-Member.dc.html",
     "DS-Search.dc.html",
     "DS-Search-Semantic.dc.html",
     "DS-Search-NoAI.dc.html",
