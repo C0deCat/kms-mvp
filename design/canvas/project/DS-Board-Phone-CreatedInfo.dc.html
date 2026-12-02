@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сессия 15 · экран мастера · только просмотр</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; height: 100dvh; overflow: clip">
+  <x-import component-from-global-scope="Kms.Root" class-name="kms-phone-board__backdrop" inert="{{yes}}">
+    <x-import component-from-global-scope="Kms.MobileBar" title="Сессия 15 · экран мастера" title-heading="{{yes}}" subtitle="Пепел Вейрмута" more="{{no}}" back-href="#artboard-DS-Session-Phone-Empty" back-label="К плану сессии" actions="{{headerActions}}"></x-import>
+  <main style="display: flex; flex: 1 1 0; min-height: 0; min-width: 0">
+    <x-import component-from-global-scope="Kms.BoardCanvas" layout="phone" items="{{items}}" camera="{{camera}}" camera-key="gm15/vika" label="Доска" mode-href="#artboard-DS-Board-Phone-CreatedInfo" empty-title="Доска создана" empty-description="Добавляйте элементы на компьютере. На телефоне доступен чат доски."></x-import>
+  </main>
+  </x-import>
+    <x-import component-from-global-scope="Kms.BottomSheet" title="Только просмотр" close-href="#artboard-DS-Board-Phone-Created" modal="{{no}}" description="Элементы доски можно добавлять и редактировать на компьютере. Чат и броски кубиков доступны на телефоне.">
+    <x-import component-from-global-scope="Kms.Notice" icon="lock" title="Доступ к доске" description="Эту доску видите только вы."></x-import>
+
+    <x-import component-from-global-scope="Kms.SheetActions">
+    <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-Board-Phone-Created" variant="secondary">К доске</x-import>
+</x-import>
+</x-import>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "items": [],
+      "camera": {
+        "x": -68,
+        "y": 38,
+        "scale": 1
+      },
+      "headerActions": [
+        {
+          "icon": "chat",
+          "label": "Открыть чат",
+          "popup": true,
+          "expanded": false,
+          "href": "#artboard-DS-Board-Phone-CreatedChat"
+        },
+        {
+          "icon": "menu",
+          "label": "Открыть навигацию пространства",
+          "popup": true,
+          "expanded": false,
+          "href": "#artboard-DS-Board-Phone-CreatedNav"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

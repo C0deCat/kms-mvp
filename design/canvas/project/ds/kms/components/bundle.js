@@ -32,6 +32,7 @@
     fit: 'M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5',
     send: 'M4 12l16-8-5 16-3-7z M12 13l8-9',
     chat: 'M4 5h16v11H10l-5 4v-4H4z',
+    move: 'M12 3v18 M3 12h18 M9 6l3-3 3 3 M9 18l3 3 3-3 M6 9l-3 3 3 3 M18 9l3 3-3 3',
     puzzle: 'M9 4a2 2 0 1 1 4 0v1h4v4h1a2 2 0 1 1 0 4h-1v5H13v-1a2 2 0 1 0-4 0v1H5v-5h1a2 2 0 1 0 0-4H5V5h4z',
     eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
     chevronUpDown: 'M8 10l4-4 4 4 M8 14l4 4 4-4',
@@ -105,7 +106,8 @@
   }
 
   function Root(props) {
-    return h('div', { className: cx('kms-root', props.className), style: props.style }, props.children);
+    return h('div', { className: cx('kms-root', props.className), style: props.style,
+      inert: props.inert ? '' : undefined, 'aria-hidden': props.inert ? 'true' : undefined }, props.children);
   }
 
   function Button(props) {
@@ -982,7 +984,7 @@
       ? INSERT_GROUPS.concat([{ label: 'Записи', items: [{ icon: 'card', title: 'Карточка записи', hint: 'Выбрать существующую запись из базы' }] }])
       : INSERT_GROUPS;
     // Module blocks come last, in a group named after the module (ADR 0050).
-    if (props.moduleBlocks) menuGroups = menuGroups.concat([{ label: 'Модуль НРИ', items: [{ icon: 'dice', title: 'Бросок кубиков', hint: 'Бросок по выражению NdM+K с историей' }] }]);
+    if (props.moduleBlocks) menuGroups = menuGroups.concat([{ label: 'Модуль НРИ', items: [{ icon: 'dice', title: 'Бросок кубиков', hint: 'Бросок по выражению NdM+K с историей', href: props.diceHref }] }]);
     var groups = menuGroups.map(function (g) {
       return { label: g.label, items: g.items.filter(function (it) { return !q || it.title.toLowerCase().indexOf(q) >= 0; }) };
     }).filter(function (g) { return g.items.length; });
@@ -994,7 +996,8 @@
           h('p', { className: 'kms-insert__group', 'aria-hidden': 'true' }, g.label),
           g.items.map(function (it) {
             n++;
-            return h('div', { key: it.title, role: 'option', 'aria-selected': String(n === focused), className: 'kms-menuitem', 'data-focused': n === focused ? 'true' : undefined },
+            return h(it.href ? 'a' : 'div', { href: it.href, key: it.title, role: 'option', 'aria-selected': String(n === focused),
+              className: 'kms-menuitem', 'data-focused': n === focused ? 'true' : undefined },
               h(Icon, { name: it.icon, size: 20, color: 'var(--navy)', strokeWidth: 1.5 }),
               h('span', null, h('span', { className: 'kms-menuitem__title' }, it.title), it.hint ? h('span', { className: 'kms-menuitem__hint' }, it.hint) : null));
           }));
@@ -1056,7 +1059,9 @@
   // Without it, it is the root bar: the sidebar drawer, the workspace name and search.
   function MobileBar(props) {
     function btn(icon, label, extra) {
-      return h('button', Object.assign({ type: 'button', className: 'kms-mobilebar__btn', 'aria-label': label, title: label }, extra), h(Icon, { name: icon, size: 22 }));
+      var href = extra && extra.href;
+      return h(href ? 'a' : 'button', Object.assign({ type: href ? undefined : 'button', className: 'kms-mobilebar__btn',
+        'aria-label': label, title: label }, extra), h(Icon, { name: icon, size: 22 }));
     }
     if (props.title) {
       var back = props.back === false ? null : props.backHref
@@ -1065,16 +1070,18 @@
       return h('header', { className: cx('kms-mobilebar', 'kms-mobilebar--nested', props.light && 'kms-mobilebar--light') },
         back,
         h('span', { className: 'kms-mobilebar__heading' },
-          h('span', { className: 'kms-mobilebar__title' }, props.title),
+          h(props.titleHeading ? 'h1' : 'span', { className: 'kms-mobilebar__title' }, props.title),
           props.subtitle ? h('span', { className: 'kms-mobilebar__subtitle' }, props.subtitle) : null),
         (props.actions || []).slice(0, 2).map(function (a, i) {
-          var extra = { key: i, 'aria-pressed': a.pressed === undefined ? undefined : String(!!a.pressed), 'aria-haspopup': a.popup ? 'dialog' : undefined };
-          return a.text ? h('button', Object.assign({ type: 'button', className: 'kms-mobilebar__text' }, extra), a.label) : btn(a.icon, a.label, extra);
+          var extra = { key: i, href: a.href, 'aria-pressed': a.pressed === undefined ? undefined : String(!!a.pressed),
+            'aria-haspopup': a.popup ? 'dialog' : undefined, 'aria-expanded': a.expanded === undefined ? undefined : String(!!a.expanded) };
+          return a.text ? h(a.href ? 'a' : 'button', Object.assign({ type: a.href ? undefined : 'button', className: 'kms-mobilebar__text' }, extra), a.label)
+            : btn(a.icon, a.label, extra);
         }),
         props.more === false ? null : btn('dots', props.moreLabel || 'Ещё', { 'aria-haspopup': 'menu', 'aria-expanded': props.moreOpen ? 'true' : 'false' }));
     }
     return h('header', { className: 'kms-mobilebar' },
-      btn('menu', 'Открыть боковую панель', { 'aria-expanded': props.drawerOpen ? 'true' : 'false', 'aria-haspopup': 'dialog' }),
+      btn('menu', 'Открыть боковую панель', { href: props.drawerHref, 'aria-expanded': props.drawerOpen ? 'true' : 'false', 'aria-haspopup': 'dialog' }),
       props.switcher
         ? h('button', { type: 'button', className: 'kms-mobilebar__heading kms-mobilebar__switcher', 'aria-haspopup': 'dialog', 'aria-expanded': props.switcherOpen ? 'true' : 'false' },
             h('span', { className: 'kms-mobilebar__title' }, props.workspace, h('span', { className: 'kms-vh' }, ' (сменить пространство)')),
@@ -1111,12 +1118,13 @@
       h('div', { className: 'kms-mobiledrawer__head' },
         h('span', { className: 'kms-sidebar__product' }, props.product || 'KMS'),
         h('span', { className: 'kms-mobiledrawer__tools' },
-          h('button', { type: 'button', className: 'kms-mobilebar__btn', 'aria-label': props.createLabel || 'Создать', title: props.createLabel || 'Создать' }, h(Icon, { name: 'plus', size: 22 })),
-          h('button', { type: 'button', className: 'kms-mobilebar__btn', 'aria-label': 'Закрыть боковую панель', title: 'Закрыть' }, h(Icon, { name: 'close', size: 22 })))),
+          props.create === false ? null : h('button', { type: 'button', className: 'kms-mobilebar__btn', 'aria-label': props.createLabel || 'Создать', title: props.createLabel || 'Создать' }, h(Icon, { name: 'plus', size: 22 })),
+          h(props.closeHref ? 'a' : 'button', { href: props.closeHref, type: props.closeHref ? undefined : 'button',
+            className: 'kms-mobilebar__btn', 'aria-label': 'Закрыть боковую панель', title: 'Закрыть' }, h(Icon, { name: 'close', size: 22 })))),
       props.header ? h('div', { className: 'kms-mobiledrawer__header' }, props.header) : null,
       h('div', { className: 'kms-mobiledrawer__scroll' }, parts.rest),
       footer ? h('div', { className: 'kms-mobiledrawer__footer' }, footer) : null);
-    return h('div', { className: 'kms-mobiledrawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': props.label || 'Навигация по пространству', style: props.contained === false ? { position: 'fixed' } : undefined },
+    return h('div', { className: 'kms-mobiledrawer', role: 'dialog', 'aria-modal': props.modal === false ? undefined : 'true', 'aria-label': props.label || 'Навигация по пространству', style: props.contained === false ? { position: 'fixed' } : undefined },
       panel,
       h('div', { className: 'kms-mobiledrawer__scrim', 'aria-hidden': 'true' }));
   }
@@ -2143,8 +2151,31 @@
     { id: 'page', icon: 'page', label: 'Страница или запись', key: 'P' }
   ];
 
-  // The board's tools: one tab stop, arrow keys between tools; readers get no toolbar.
+  // The phone toolbar controls the camera only. A directional pad is the single-tap alternative to dragging.
+  function PhoneBoardToolbar(props) {
+    var [open, setOpen] = React.useState(!!props.startPanOpen);
+    var directions = React.useId();
+    function tool(icon, label, action, extra) {
+      return h(Button, Object.assign({ variant: 'ghost', size: 'sm', icon: icon, iconOnly: true, ariaLabel: label, onClick: action }, extra));
+    }
+    function move(x, y) { return function () { if (props.onPan) props.onPan(x, y); }; }
+    return h('div', { className: 'kms-boardtools-phone' },
+      open ? h('div', { id: directions, className: 'kms-boardtools-phone__directions', role: 'group', 'aria-label': 'Перемещение по доске' },
+        tool('chevronUp', 'Перейти выше', move(0, PHONE_CAMERA_STEP), { className: 'kms-boardtools-phone__up' }),
+        tool('chevronLeft', 'Перейти левее', move(PHONE_CAMERA_STEP, 0)),
+        tool('chevronDown', 'Перейти ниже', move(0, -PHONE_CAMERA_STEP)),
+        tool('chevronRight', 'Перейти правее', move(-PHONE_CAMERA_STEP, 0))) : null,
+      h('div', { className: 'kms-board__zoom kms-board__zoom--phone', role: 'group', 'aria-label': 'Перемещение и масштаб' },
+        tool('move', 'Перемещение по доске', function () { setOpen(!open); }, { expanded: open, controls: open ? directions : undefined }),
+        tool('minus', 'Уменьшить', props.onZoomOut),
+        h('span', { ref: props.zoomRef, className: 'kms-board__zoomvalue' }, props.zoomLabel || '100 %'),
+        tool('plus', 'Увеличить', props.onZoomIn),
+        tool('fit', 'Показать всю доску', props.onFit)));
+  }
+
+  // The desktop board tools use one tab stop and letter shortcuts.
   function BoardToolbar(props) {
+    if (props.layout === 'phone') return h(PhoneBoardToolbar, props);
     var active = props.active || 'select';
     return h('div', { role: 'toolbar', 'aria-label': 'Инструменты доски', 'aria-orientation': 'vertical', className: 'kms-boardtools' },
       BOARD_TOOLS.map(function (t) {
@@ -2196,8 +2227,177 @@
     return h('div', { className: cls, style: style, role: 'note' }, h('p', null, props.text), props.author ? h('span', { className: 'kms-bitem__author' }, props.author) : null, handles);
   }
 
+  var PHONE_CAMERA_MIN = 0.4;
+  var PHONE_CAMERA_MAX = 2.5;
+  var PHONE_CAMERA_STEP = 80;
+
+  function phoneCameraScale(scale) {
+    return Math.max(PHONE_CAMERA_MIN, Math.min(PHONE_CAMERA_MAX, scale));
+  }
+
+  // The camera moves the whole scene. Board items keep their original coordinates and are always read-only here.
+  function PhoneBoardCanvas(props) {
+    var items = props.items || [];
+    var storageKey = props.cameraKey ? 'kms:preview:board-camera:' + props.cameraKey : '';
+    var [initial] = React.useState(function () {
+      var fallback = props.camera || {};
+      try {
+        var stored = storageKey ? JSON.parse(window.sessionStorage.getItem(storageKey)) : null;
+        if (stored && [stored.x, stored.y, stored.scale].every(Number.isFinite)) fallback = stored;
+      } catch (_) { /* Storage can be disabled in the preview. */ }
+      return { x: num(fallback.x, 0), y: num(fallback.y, 0), scale: phoneCameraScale(num(fallback.scale, 1)) };
+    });
+    var view = React.useRef(initial);
+    var viewport = React.useRef();
+    var surface = React.useRef();
+    var zoomText = React.useRef();
+    var liveText = React.useRef();
+    var points = React.useRef(new Map());
+    var gesture = React.useRef();
+    var moved = React.useRef(false);
+
+    function transform(camera) {
+      return 'translate3d(' + camera.x + 'px, ' + camera.y + 'px, 0) scale(' + camera.scale + ')';
+    }
+
+    function scaleLabel(scale) { return Math.round(scale * 100) + ' %'; }
+
+    function update(camera, settle) {
+      view.current = camera;
+      surface.current.style.transform = transform(camera);
+      if (zoomText.current) zoomText.current.textContent = scaleLabel(camera.scale);
+      if (!settle) return;
+      liveText.current.textContent = 'Масштаб: ' + scaleLabel(camera.scale);
+      if (storageKey) {
+        try { window.sessionStorage.setItem(storageKey, JSON.stringify(camera)); } catch (_) { /* Preview only. */ }
+      }
+    }
+
+    // Scale around the reference point in the viewport, keeping its underlying board point stationary.
+    function scaled(camera, scale, from, to) {
+      var ratio = scale / camera.scale;
+      return { x: to.x - (from.x - camera.x) * ratio, y: to.y - (from.y - camera.y) * ratio, scale: scale };
+    }
+
+    function zoomBy(factor) {
+      var anchor = { x: viewport.current.clientWidth / 2, y: viewport.current.clientHeight / 2 };
+      update(scaled(view.current, phoneCameraScale(view.current.scale * factor), anchor, anchor), true);
+    }
+
+    function fit() {
+      var bounds = Array.from(surface.current.children, function (node) { return node.getBoundingClientRect(); });
+      if (!bounds.length) return;
+      var area = viewport.current;
+      var box = area.getBoundingClientRect();
+      var camera = view.current;
+      var leftEdge = Math.min.apply(null, bounds.map(function (rect) { return rect.left; }));
+      var topEdge = Math.min.apply(null, bounds.map(function (rect) { return rect.top; }));
+      var rightEdge = Math.max.apply(null, bounds.map(function (rect) { return rect.right; }));
+      var bottomEdge = Math.max.apply(null, bounds.map(function (rect) { return rect.bottom; }));
+      function boardPixels(distance) { return Math.round(1000 * distance / camera.scale) / 1000; }
+      var left = boardPixels(leftEdge - box.left - camera.x);
+      var top = boardPixels(topEdge - box.top - camera.y);
+      var width = boardPixels(rightEdge - leftEdge);
+      var height = boardPixels(bottomEdge - topEdge);
+      var scale = phoneCameraScale(Math.min((area.clientWidth - 32) / width, (area.clientHeight - 150) / height, 1));
+      update({ x: (area.clientWidth - width * scale) / 2 - left * scale,
+        y: 54 + (Math.max(0, area.clientHeight - 150) - height * scale) / 2 - top * scale, scale: scale }, true);
+    }
+
+    function pan(dx, dy) {
+      var current = view.current;
+      update({ x: current.x + dx, y: current.y + dy, scale: current.scale }, true);
+    }
+
+    function metrics() {
+      var pair = Array.from(points.current.values());
+      var box = viewport.current.getBoundingClientRect();
+      var first = pair[0], second = pair[1] || first;
+      return { center: { x: (first.x + second.x) / 2 - box.left, y: (first.y + second.y) / 2 - box.top },
+        distance: Math.max(1, Math.hypot(first.x - second.x, first.y - second.y)) };
+    }
+
+    function begin(event) {
+      if (event.button !== 0 || points.current.size >= 2) return;
+      if (!points.current.size) moved.current = false;
+      points.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      gesture.current = { camera: view.current, start: metrics() };
+      if (points.current.size === 2) moved.current = true;
+      // Capture on the originating element so a plain tap can still activate its card link.
+      event.target.setPointerCapture(event.pointerId);
+    }
+
+    function drag(event) {
+      if (!points.current.has(event.pointerId)) return;
+      points.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      var current = metrics(), base = gesture.current;
+      var distance = Math.hypot(current.center.x - base.start.center.x, current.center.y - base.start.center.y);
+      if (!moved.current && distance < 6) return;
+      moved.current = true;
+      var scale = points.current.size === 2
+        ? phoneCameraScale(base.camera.scale * current.distance / base.start.distance) : base.camera.scale;
+      update(scaled(base.camera, scale, base.start.center, current.center), false);
+    }
+
+    function end(event) {
+      if (!points.current.delete(event.pointerId)) return;
+      if (points.current.size) gesture.current = { camera: view.current, start: metrics() };
+      else if (moved.current) update(view.current, true);
+    }
+
+    function cancelDragClick(event) {
+      if (event.detail && moved.current) {
+        event.preventDefault();
+        event.stopPropagation();
+        moved.current = false;
+      }
+    }
+
+    function keepFocusVisible(event) {
+      if (!event.target.matches('a:focus-visible')) return;
+      var card = event.target.getBoundingClientRect();
+      var area = viewport.current.getBoundingClientRect();
+      var dx = card.left < area.left + 16 ? area.left + 16 - card.left : Math.min(0, area.right - 16 - card.right);
+      var dy = card.top < area.top + 54 ? area.top + 54 - card.top : Math.min(0, area.bottom - 80 - card.bottom);
+      if (dx || dy) pan(dx, dy);
+    }
+
+    function keyboard(event) {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key === 'ArrowLeft') pan(PHONE_CAMERA_STEP, 0);
+      else if (event.key === 'ArrowRight') pan(-PHONE_CAMERA_STEP, 0);
+      else if (event.key === 'ArrowUp') pan(0, PHONE_CAMERA_STEP);
+      else if (event.key === 'ArrowDown') pan(0, -PHONE_CAMERA_STEP);
+      else if (event.key === '+' || event.key === '=') zoomBy(1.25);
+      else if (event.key === '-') zoomBy(0.8);
+      else if (event.key === '0') fit();
+      else return;
+      event.preventDefault();
+    }
+
+    var hintId = React.useId();
+    return h('section', { className: 'kms-board kms-board--phone', 'aria-label': props.label || 'Доска' },
+      h('div', { ref: viewport, className: 'kms-board__camera', 'data-board-camera': '', tabIndex: items.length ? 0 : undefined,
+          'aria-label': 'Полотно доски', 'aria-describedby': hintId,
+          onPointerDown: begin, onPointerMove: drag, onPointerUp: end, onPointerCancel: end, onLostPointerCapture: end,
+          onClickCapture: cancelDragClick, onFocus: keepFocusVisible, onKeyDown: keyboard, onDragStart: function (event) { event.preventDefault(); } },
+        h('p', { id: hintId, className: 'kms-vh' }, 'Стрелки перемещают вид. Плюс и минус меняют масштаб, 0 показывает всю доску.'),
+        h('div', { ref: surface, className: 'kms-board__surface', style: { transform: transform(view.current) } },
+          items.map(function (item, index) { return h(BoardItem, Object.assign({ key: index }, item, { readOnly: true })); }))),
+      h('div', { className: 'kms-board__phone-mode' },
+        h(Button, { variant: 'secondary', size: 'sm', icon: 'eye', href: props.modeHref, hasPopup: props.modeHref ? 'dialog' : undefined }, 'Только просмотр')),
+      !items.length && props.emptyTitle ? h('div', { className: 'kms-board__empty' },
+        h(EmptyState, { icon: 'board', title: props.emptyTitle, description: props.emptyDescription }, props.children)) : null,
+      items.length ? h(BoardToolbar, { layout: 'phone', startPanOpen: props.startPanOpen, onPan: pan,
+        onZoomIn: function () { zoomBy(1.25); }, onZoomOut: function () { zoomBy(0.8); }, onFit: fit, zoomRef: zoomText,
+        zoomLabel: scaleLabel(view.current.scale) }) : null,
+      h('span', { ref: liveText, className: 'kms-vh', role: 'status' }));
+  }
+
+
   // The board surface: a dotted canvas with its items, the toolbar for editors, zoom, and the empty state.
   function BoardCanvas(props) {
+    if (props.layout === 'phone') return h(PhoneBoardCanvas, props);
     var items = props.items || [];
     return h('section', { className: cx('kms-board', props.viewport && 'kms-board--viewport'), 'aria-label': props.label || 'Доска',
       style: props.viewport ? undefined : { height: num(props.height, 720) } },
@@ -2286,18 +2486,24 @@
 
   var ROLL_ERROR = 'Нужен вид NdM+K, например 2d20+5. Укажите от 1 до 100 кубиков, от 2 до 1000 граней и целый модификатор.';
 
-  // Local workbench demonstration. In the release the chat service validates and rolls on the server.
-  function previewRoll(expression) {
+  function parseRoll(expression) {
     var match = expression.trim().replace(/−/g, '-').match(/^(\d+)d(\d+)([+-]\d+)?$/i);
     if (!match) return null;
     var count = Number(match[1]);
     var sides = Number(match[2]);
     var modifier = Number(match[3] || 0);
     if (count < 1 || count > 100 || sides < 2 || sides > 1000 || !Number.isSafeInteger(modifier)) return null;
-    var dice = Array.from({ length: count }, function () { return 1 + Math.floor(Math.random() * sides); });
-    var total = dice.reduce(function (sum, value) { return sum + value; }, modifier);
+    return { expression: match[0], count: count, sides: sides, modifier: modifier };
+  }
+
+  // Local workbench demonstration. The production service validates and rolls on the server.
+  function previewRoll(expression) {
+    var parsed = parseRoll(expression);
+    if (!parsed) return null;
+    var dice = Array.from({ length: parsed.count }, function () { return 1 + Math.floor(Math.random() * parsed.sides); });
+    var total = dice.reduce(function (sum, value) { return sum + value; }, parsed.modifier);
     if (!Number.isSafeInteger(total)) return null;
-    return { kind: 'roll', expression: match[0], dice: dice, modifier: modifier, total: total };
+    return { kind: 'roll', expression: parsed.expression, dice: dice, modifier: parsed.modifier, total: total };
   }
 
   // Availability belongs to the module. Visibility and pinning belong to the member using the chat.
@@ -2314,11 +2520,16 @@
     var [temporary, setTemporary] = React.useState(!!dice && dice.view === 'temporary');
     var [menu, setMenu] = React.useState(!!(dice && dice.menuOpen));
     var [focusRequest, setFocusRequest] = React.useState(0);
-    var [draft, setDraft] = React.useState(props.draft || '');
+    var phone = props.layout === 'phone';
+    var conversationKey = props.conversationKey ? 'kms:preview:chat:' + props.conversationKey : '';
+    var draftKey = phone && conversationKey ? conversationKey + ':draft' : '';
+    var [draft, setDraft] = React.useState(function () {
+      if (props.draft !== undefined) return props.draft;
+      try { return draftKey ? window.sessionStorage.getItem(draftKey) || '' : ''; } catch (_) { return ''; }
+    });
     var [draftError, setDraftError] = React.useState(props.draftError || '');
     var [diceError, setDiceError] = React.useState(dice && dice.error);
     var [rollsOnly, setRollsOnly] = React.useState(props.filter === 'rolls');
-    var conversationKey = props.conversationKey ? 'kms:preview:chat:' + props.conversationKey : '';
     var [posted, setPosted] = React.useState(function () {
       if (!conversationKey) return [];
       try { return JSON.parse(window.sessionStorage.getItem(conversationKey)) || []; } catch (_) { return []; }
@@ -2327,7 +2538,7 @@
     var menuRef = React.useRef();
     var messageRef = React.useRef();
     var logRef = React.useRef();
-    var messageCount = React.useRef(messages.length);
+    var messageCount = React.useRef(phone ? -1 : messages.length);
     var visible = canRoll && (pinned || temporary);
     var shown = rollsOnly ? messages.filter(function (m) { return m.kind === 'roll'; }) : messages;
 
@@ -2335,6 +2546,11 @@
       if (messages.length > messageCount.current && logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
       messageCount.current = messages.length;
     }, [messages.length]);
+
+    React.useEffect(function () {
+      if (!draftKey) return;
+      try { window.sessionStorage.setItem(draftKey, draft); } catch (_) { /* Preview only. */ }
+    }, [draftKey, draft]);
 
     function openDice() {
       setMenu(false);
@@ -2413,7 +2629,7 @@
       event.stopPropagation();
     }
 
-    return h('aside', { className: cx('kms-chat', props.overlay && 'kms-chat--overlay'), 'aria-labelledby': id, onKeyDown: escape },
+    return h('aside', { className: cx('kms-chat', props.overlay && 'kms-chat--overlay', phone && 'kms-chat--phone'), 'aria-labelledby': id, onKeyDown: escape },
       h('div', { className: 'kms-chat__head' },
         h('div', null, h('h2', { id: id, className: 'kms-chat__title' }, props.title || 'Чат'),
           h('p', { className: 'kms-chat__audience' }, h(Icon, { name: props.private ? 'lock' : 'users', size: 14 }), props.audience || 'Все, кто может открыть доску')),
@@ -2457,21 +2673,85 @@
   // A dice block on a page (ADR 0050): label, expression, last result and the block's own history.
   function DiceBlock(props) {
     var id = React.useId ? React.useId() : 'kms-dk';
-    var last = props.last;
-    var history = props.history || [];
-    return h('section', { className: cx('kms-diceblock', props.editing && 'kms-diceblock--editing'), 'aria-labelledby': id },
+    var phone = props.layout === 'phone';
+    var key = phone && props.blockKey ? 'kms:preview:page-dice:' + props.blockKey : '';
+    var [stored] = React.useState(function () {
+      try { return key ? JSON.parse(window.sessionStorage.getItem(key)) : null; } catch (_) { return null; }
+    });
+    var [label, setLabel] = React.useState(!props.error && stored ? stored.label : props.label);
+    var [expression, setExpression] = React.useState(!props.error && stored ? stored.expression : props.expression);
+    var [error, setError] = React.useState(props.error);
+    var [labelError, setLabelError] = React.useState('');
+    var [rolled, setRolled] = React.useState(stored ? stored.rolled : []);
+    var last = rolled[0] || props.last;
+    var history = phone ? rolled.concat(props.history || []).slice(0, 5) : (props.history || []);
+
+    function persist(nextLabel, nextExpression, nextRolls) {
+      if (!key) return;
+      try {
+        window.sessionStorage.setItem(key, JSON.stringify({ label: nextLabel, expression: nextExpression, rolled: nextRolls }));
+      } catch (_) { /* Preview only. */ }
+    }
+
+    function expressionError(value) {
+      if (parseRoll(value)) return '';
+      return /[+−-]$/.test(value.trim()) ? 'После знака нужно целое число, например 1d8+3.' : ROLL_ERROR;
+    }
+
+    function save(event) {
+      var invalid = expressionError(expression);
+      var missing = label.trim() ? '' : 'Введите название блока.';
+      if (invalid || missing) {
+        event.preventDefault();
+        event.stopPropagation();
+        setError(invalid);
+        setLabelError(missing);
+        return;
+      }
+      persist(label.trim(), expression.trim(), rolled);
+    }
+
+    function roll() {
+      var result = previewRoll(expression);
+      if (!result) return;
+      var time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+      var entry = Object.assign({ author: props.author || 'Вика', time: time }, result);
+      var next = [entry].concat(rolled).slice(0, 5);
+      setRolled(next);
+      persist(label, expression, next);
+    }
+
+    var editActions = phone && props.editing && props.saveHref;
+    if (phone && props.onlyIfConfigured && !stored) return null;
+    return h('section', { className: cx('kms-diceblock', props.editing && 'kms-diceblock--editing', phone && 'kms-diceblock--phone'), 'aria-labelledby': id },
       h('div', { className: 'kms-ext__head' }, h(ModuleBadge, null, props.module), h('span', { className: 'kms-ext__title' }, 'Бросок кубиков')),
       props.editing
         ? h('div', { className: 'kms-diceblock__fields' },
-            h('h3', { id: id, className: 'kms-vh' }, props.label),
-            h(Field, { label: 'Название', value: props.label }),
-            h(Field, { label: 'Выражение', value: props.expression, error: props.error, hint: props.error ? undefined : 'Вид NdM+K, например 1d20+5.' }))
-        : h('div', { className: 'kms-diceblock__title' }, h('h3', { id: id }, props.label), h('code', null, props.expression)),
+            h('h3', { id: id, className: 'kms-vh' }, label),
+            h(Field, { label: 'Название', value: label, error: labelError || undefined,
+              onChange: phone ? function (event) {
+                setLabel(event.target.value);
+                if (labelError && event.target.value.trim()) setLabelError('');
+              } : undefined }),
+            h(Field, { label: 'Выражение', value: expression, error: error, hint: error ? undefined : 'Вид NdM+K, например 1d20+5.',
+              onChange: phone ? function (event) {
+                setExpression(event.target.value);
+                if (error) setError(expressionError(event.target.value));
+              } : undefined }))
+        : h('div', { className: 'kms-diceblock__title' }, h('h3', { id: id }, label), h('code', null, expression)),
+      editActions ? h('div', { className: 'kms-diceblock__actions' },
+        h(Button, { icon: 'check', href: error || labelError ? undefined : props.saveHref,
+          unavailable: !!(error || labelError), onClick: error || labelError ? undefined : save }, 'Сохранить блок'),
+        h(Button, { variant: 'secondary', href: props.cancelHref }, 'Отменить')) : null,
       h('div', { className: 'kms-diceblock__roll' },
-        h(Button, { icon: 'dice', unavailable: !!props.error, hint: props.error ? 'Исправьте выражение, чтобы бросить.' : undefined }, 'Бросить'),
-        last ? h('div', { className: 'kms-diceblock__last' }, h(RollResult, { expression: last.expression || props.expression, dice: last.dice, modifier: last.modifier, total: last.total, size: 'lg' }),
+        phone && props.editing ? null : h(Button, { icon: 'dice', unavailable: !!props.error,
+          hint: props.error ? 'Исправьте выражение, чтобы бросить.' : undefined,
+          onClick: phone && !props.error ? roll : undefined }, 'Бросить'),
+        phone && props.editHref ? h(Button, { variant: 'secondary', icon: 'edit', href: props.editHref }, 'Изменить блок') : null,
+        last ? h('div', { className: 'kms-diceblock__last', role: phone ? 'status' : undefined }, h(RollResult, { expression: last.expression || props.expression, dice: last.dice, modifier: last.modifier, total: last.total, size: 'lg' }),
           h('p', { className: 'kms-diceblock__meta' }, last.author + ' · ' + last.time))
-          : h('p', { className: 'kms-note' }, props.error ? 'Бросок станет доступен, когда выражение будет исправлено.' : 'Ещё не бросали.')),
+          : phone && props.editing ? null
+            : h('p', { className: 'kms-note' }, props.error ? 'Бросок станет доступен, когда выражение будет исправлено.' : 'Ещё не бросали.')),
       history.length ? h('div', { className: 'kms-diceblock__history' }, h('h4', null, 'История'),
         h('ol', null, history.map(function (r, i) {
           return h('li', { key: i }, h('span', null, r.author + ' · ' + r.time), h('code', null, r.expression), h('strong', null, r.total));

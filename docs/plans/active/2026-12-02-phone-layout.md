@@ -41,7 +41,7 @@ Acceptance:
   - PDF: navigation, the contents sheet, and the fragment selection, comment and reference.
   - Server processing, with the helper route shown as unavailable.
   - The transcript: correction, Summarize, and saving the recap.
-- [ ] **Phase 6: board view, screen 9.**
+- [x] **Phase 6: board view, screen 9.** Accepted in the [iteration record](../../design/iterations/2026-12-02-phone-boards.md): 51 phone artboards and phone entry points from Home and the Session Plan.
   - Pan and zoom, the peek, and the no-access placeholder.
   - Chat, dice, the pin, and the roll log.
   - The dice block on a page, moved from Phase 3 (its desktop boards are on the screen 9 page).
@@ -55,9 +55,9 @@ Acceptance:
 
 ## Current State
 
-Branch `main`. Latest verified design commit `613cacc` completes Phase 5. Phases 0–5 are done. The local canvas has 396 artboards and 103 components. The screen map shows Phone Accepted for 1, 3–8, 10, 11 and 13, Out of scope for 2, and Not started for 9 and 12. F-22 to F-26 are open.
+Branch `main`. Latest verified commit `b693919` is the comparison snapshot for Phase 6. Phases 0–6 are done. The local canvas has 447 artboards and 103 components. The screen map shows Phone Accepted for 1, 3–11 and 13, Out of scope for 2, and Not started for 12. F-22 to F-26 are open.
 
-Phase 5 sync pending until Phase 8. The Phase 4 interim sync under [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md) is still the published version: canvas `1796218007-9acf` and KMS Catalog `1796217706-505b`, both read back with no differences.
+Phases 5 and 6 sync pending until Phase 8. The Phase 4 interim sync under [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md) is the published version: canvas `1796218007-9acf` and KMS Catalog `1796217706-505b`, both read back with no differences.
 
 ## Decision Log
 
@@ -68,7 +68,7 @@ Phase 5 sync pending until Phase 8. The Phase 4 interim sync under [ADR 0054](..
 
 The milestone was paused here on purpose. Any runtime can continue it from this section.
 
-**Start.** Read [AGENTS.md](../../../AGENTS.md), [ADR 0053](../../decisions/0053-phone-layout-scope.md) and [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md), this plan, and the phone iteration records for [shell and entry](../../design/iterations/2026-12-02-phone-shell-entry.md), [pages](../../design/iterations/2026-12-02-phone-pages.md), [databases](../../design/iterations/2026-12-02-phone-databases.md) and [files and recordings](../../design/iterations/2026-12-02-phone-files.md). Then run `$design-iteration` for the next open phase.
+**Start.** Read [AGENTS.md](../../../AGENTS.md), [ADR 0053](../../decisions/0053-phone-layout-scope.md) and [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md), this plan, and the phone iteration records for [shell and entry](../../design/iterations/2026-12-02-phone-shell-entry.md), [pages](../../design/iterations/2026-12-02-phone-pages.md), [databases](../../design/iterations/2026-12-02-phone-databases.md), [files and recordings](../../design/iterations/2026-12-02-phone-files.md) and [boards, chat, and dice](../../design/iterations/2026-12-02-phone-boards.md). Then run `$design-iteration` for the next open phase.
 
 **Per-phase workflow.**
 
@@ -102,4 +102,4 @@ The milestone was paused here on purpose. Any runtime can continue it from this 
 
 ## Next Step
 
-Paused after Phase 5. On resume, start Phase 6 with the view-only phone board and its desktop baseline on screen 9. Cover pan, zoom, peek, chat and dice, including the page dice block carried over from Phase 3. Link the phone session plan to the phone GM board when that destination exists. Stop again after Phase 6 acceptance.
+Paused after Phase 6. On resume, start Phase 7 with the phone Settings section list and the accepted desktop baseline on screen 12. Include members, export, the AI connection and its errors, and the computer-only helper. Link the audio and transcript recovery actions under [F-26](../open-findings.md). Stop again after Phase 7 acceptance.

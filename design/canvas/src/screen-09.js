@@ -1,6 +1,6 @@
 // Screen 9 · GM Screen and Group Canvas: a board per session (ADR 0048), the board chat with the TTRPG dice
 // extension (ADR 0049, ADR 0052), and the dice block on pages (ADR 0050). Rebuild with `npm run design:build -- --page screen-09`.
-import { board, mount as k, sidebar } from '../../../tools/design/lib/artboard.js';
+import { board, phoneBoard, mount as k, sidebar, databaseNav } from '../../../tools/design/lib/artboard.js';
 
 export const page = 'screen-09';
 
@@ -186,7 +186,7 @@ const hp = { label: 'Хиты Илмара', expression: '4d8+8', last: { dice: 
 const insight = { label: 'Проницательность', expression: '1d20+3', last: { dice: [11], modifier: 3, total: 14, author: 'Вика', time: '19:42' },
   history: [{ author: 'Вика', time: '19:42', expression: '1d20+3', total: 14 }] };
 
-export function boards() {
+function desktopBoards() {
   return [
     boardView(created, 'Created', NEXT_GM + ' · создана', { created: true }),
     boardView(created, 'CreatedChat', NEXT_GM + ' · пустой чат', { overlay: 'chat' }),
@@ -259,3 +259,235 @@ export function boards() {
 }
 function hpAttrs() { return { label: hp.label, expression: hp.expression, last: '{{hpLast}}', history: '{{hpHistory}}' }; }
 function insightAttrs() { return { label: insight.label, expression: insight.expression, last: '{{inLast}}', history: '{{inHistory}}' }; }
+
+const phoneTo = (stem) => '#artboard-DS-Board-Phone-' + stem;
+const phoneSession = (stem = '') => '#artboard-DS-Session-Phone' + (stem ? '-' + stem : '');
+const phoneDatabase = (stem) => '#artboard-DS-Database-Phone-' + stem;
+const homePhone = '#artboard-DS-Home-Phone';
+const workspace = 'Пепел Вейрмута';
+const sessionCamera = { x: -68, y: 38, scale: 1 };
+const groupCamera = { x: -66, y: 38, scale: 1 };
+const playerCamera = { x: -396, y: 32, scale: 1 };
+const gmPhone = { ...gm, parent: phoneSession('Plan'), parentLabel: 'К плану сессии', camera: sessionCamera };
+const createdPhone = { ...created, parent: phoneSession('Empty'), parentLabel: 'К плану сессии', camera: sessionCamera,
+  empty: { emptyTitle: 'Доска создана', emptyDescription: 'Добавляйте элементы на компьютере. На телефоне доступен чат доски.' } };
+const groupPhone = { ...group, parent: '#artboard-DS-Home-Phone-Drawer', parentLabel: 'К списку досок', camera: groupCamera };
+const playerPhone = { ...player, parent: phoneSession('Player'), parentLabel: 'К плану сессии', camera: playerCamera };
+const plainPhone = { ...plain, parent: '#artboard-DS-Home-Phone-Drawer', parentLabel: 'К списку досок', camera: groupCamera };
+
+const sheet = (title, closeHref, content, options = {}) =>
+  k('BottomSheet', { title, closeHref, modal: false, ...options }, content);
+const actions = (...children) => k('SheetActions', {}, children.join(''));
+const toolbar = (data) => k('MobileBar', {
+  title: data.title, titleHeading: true, subtitle: workspace, more: false,
+  backHref: data.parent, backLabel: data.parentLabel, actions: '{{headerActions}}',
+});
+
+function boardItems(data) {
+  return data.items.map((item) => {
+    if (item.title === 'Илмар Ворс') return { ...item, href: phoneTo(data.peek) };
+    if (item.title === 'Захват (Grappled)') return { ...item, href: phoneTo('RulePeek') };
+    if (item.title === 'Вейрмут') return { ...item, href: phoneTo(data.readOnly ? 'PlayerPagePeek' : 'GroupPagePeek') };
+    if (item.title === 'Ночной дозорный') return { ...item, href: phoneTo('WatchPeek') };
+    return item;
+  });
+}
+
+function phoneChat(data, state) {
+  return k('BottomSheet', { label: 'Чат доски', full: true, flush: true, modal: false },
+    k('ChatPanel', { layout: 'phone', private: data.private, audience: data.private ? 'Видите только вы' : data.audience,
+      messages: '{{messages}}', dice: data.noModule ? undefined : '{{dice}}', author: data.readOnly ? 'Борис' : 'Вика',
+      preferenceKey: data.noModule ? undefined : 'weyrmouth/' + (data.readOnly ? 'boris' : 'vika'),
+      conversationKey: 'screen-09/phone/' + data.id + '/' + (data.readOnly ? 'boris' : 'vika'),
+      closeHref: phoneTo(data.base), filter: state.filter, draft: state.draft, draftError: state.draftError,
+      emptyDescription: data.private ? 'Здесь будут ваши заметки и броски. Этот чат видите только вы.' : undefined }));
+}
+
+function phoneChatMessages(data, state) {
+  const messages = state.messages || data.messages;
+  if (!data.peek) return messages;
+  const opening = [{ link: 'Открыть карточку «Илмар Ворс»', href: phoneTo(data.peek + 'FromChat') }];
+  const entry = { kind: 'text', author: 'Вика', you: !data.readOnly, time: '19:43', text: opening };
+  const later = messages.findIndex((message) => /^\d\d:\d\d$/.test(message.time) && message.time > entry.time);
+  return later === -1 ? messages.concat(entry) : [...messages.slice(0, later), entry, ...messages.slice(later)];
+}
+
+function phoneDrawer(data) {
+  const navItem = (icon, label, href, current) => k('NavItem', { icon, label, href, current });
+  const player = data.readOnly;
+  const boards = player ? [groupPhone] : data.noModule ? [plainPhone] : [gmPhone, groupPhone, ...(data === createdPhone ? [createdPhone] : [])];
+  const nav = k('NavGroup', { label: 'Пространство' }, player
+    ? navItem('calendar', 'Сессия 14', phoneSession('Player'))
+    : navItem('home', 'Главная', homePhone) + navItem('search', 'Поиск', '#artboard-DS-Search-Phone')
+      + navItem('chevronDown', 'Сменить пространство', '#artboard-DS-Home-Phone-Switch'));
+  return k('MobileDrawer', { modal: false, create: false, closeHref: phoneTo(data.base) },
+    k('NavGroup', { label: 'Доски' }, boards.map((entry) => navItem(entry.private ? 'lock' : 'board', entry.title,
+      phoneTo(player ? 'Player' : entry.base), entry.id === data.id)).join(''))
+    + nav + k('NavGroup', { label: 'Страницы' }, navItem('page', 'Вейрмут', '#artboard-DS-Page-Phone'))
+    + databaseNav('', !!player, player
+      ? { npc: phoneDatabase('Player'), locations: phoneDatabase('PlayerLocation'), sessions: phoneSession('Player') }
+      : { npc: '#artboard-DS-Database-Phone', locations: phoneDatabase('Location'),
+        sessions: phoneSession(), random: phoneDatabase('Random') })
+    + k('NavGroup', { label: 'Файлы' }, player ? navItem('folder', 'Правила', '#artboard-DS-Files-Phone-Player')
+      : navItem('files', 'Все файлы', '#artboard-DS-Files-Phone'))
+    + k('SidebarFooter', {}, k('NavItem', { variant: 'account', label: player ? 'Борис' : 'Вика' })));
+}
+
+function phoneBoardInfo(data) {
+  const editor = 'Элементы доски можно добавлять и редактировать на компьютере.';
+  const reader = 'Вы можете перемещать полотно, менять масштаб и открывать доступные карточки.';
+  const audience = data.private ? 'Эту доску видите только вы.' : data.audience + '.';
+  return sheet('Только просмотр', phoneTo(data.base), k('Notice', {
+    icon: data.private ? 'lock' : 'users', title: 'Доступ к доске', description: audience,
+  }) + actions(button('К доске', { href: phoneTo(data.base), variant: 'secondary' })), {
+    description: (data.readOnly ? reader + ' У вас доступ на чтение.' : editor) +
+      (data.noModule ? ' На телефоне доступен чат.' : ' Чат и броски кубиков доступны на телефоне.'),
+  });
+}
+
+function phoneBoardView(data, state = {}) {
+  const overlay = state.overlay === 'chat' ? phoneChat(data, state)
+    : state.overlay === 'nav' ? phoneDrawer(data)
+    : state.overlay === 'info' ? phoneBoardInfo(data) : undefined;
+  const member = data.readOnly ? 'boris' : 'vika';
+  const board = k('BoardCanvas', {
+    layout: 'phone', items: '{{items}}', camera: '{{camera}}', cameraKey: state.camera ? undefined : data.id + '/' + member,
+    label: 'Доска', modeHref: phoneTo(data.base + 'Info'), startPanOpen: state.pan, ...data.empty,
+  });
+  const headerActions = [
+    { icon: 'chat', label: 'Открыть чат', popup: true, expanded: state.overlay === 'chat', href: phoneTo(data.chat) },
+    { icon: 'menu', label: 'Открыть навигацию пространства', popup: true, expanded: state.overlay === 'nav', href: phoneTo(data.nav) },
+  ];
+  const vals = { items: boardItems(data), camera: state.camera || data.camera, headerActions };
+  if (state.overlay === 'chat') {
+    vals.messages = phoneChatMessages(data, state);
+    if (!data.noModule) vals.dice = state.dice || {};
+  }
+  return [{ bar: toolbar(data), body: board, overlay, fullViewport: true }, vals];
+}
+
+function phonePeek(data, backStem, expandHref) {
+  return {
+    bar: k('MobileBar', { title: 'Просмотр карточки', more: false, backHref: phoneTo(backStem),
+      backLabel: backStem.endsWith('Chat') ? 'К чату' : 'К доске' }),
+    body: k('PageHeader', { title: 'Илмар Ворс', access: false, menu: false, meta: 'Запись · НПС' })
+      + k('PropertyList', { items: '{{properties}}' })
+      + k('Block', { kind: 'p', content: 'Илмар следит за мостом через Северную переправу. Он пропускает отряд после разговора у сторожки.' })
+      + button('Открыть запись', { variant: 'secondary', icon: 'externalLink',
+        href: expandHref || phoneDatabase(data.readOnly ? 'PlayerRecord' : 'Record') }),
+  };
+}
+function materialPeek(title, meta, excerpt, backStem, openHref) {
+  return {
+    bar: k('MobileBar', { title: 'Просмотр карточки', more: false, backHref: phoneTo(backStem), backLabel: 'К доске' }),
+    body: k('PageHeader', { title, meta, access: false, menu: false }) + k('Block', { kind: 'p', content: excerpt })
+      + (openHref ? button('Открыть страницу', { variant: 'secondary', icon: 'externalLink', href: openHref }) : ''),
+  };
+}
+
+function phoneDicePage(inner, backStem = 'Peek', overlay) {
+  return { bar: k('MobileBar', { title: 'Запись НПС', more: false, backHref: phoneTo(backStem), backLabel: 'К карточке' }),
+    inertBackdrop: true,
+    body: k('PageHeader', { title: 'Илмар Ворс', breadcrumbs: '{{crumbs}}', menu: false, access: false })
+      + k('PropertyList', { items: '{{properties}}' }) + blockP('Смотритель моста через Северную переправу.') + inner, overlay };
+}
+const phoneNpcVals = (extra = {}) => ({
+  crumbs: [{ text: 'НПС', href: '#artboard-DS-Database-Phone' }, { text: 'Илмар Ворс' }],
+  properties: npcProps, ...extra,
+});
+const phoneDiceVals = phoneNpcVals({ hpLast: hp.last, hpHistory: hp.history, inLast: insight.last, inHistory: insight.history });
+const newBlock = { label: 'Урон копьём', expression: '1d8+3' };
+const diceButton = button('Добавить блок', { variant: 'secondary', icon: 'plus', href: phoneTo('DiceInsert') });
+const damageBlock = (showImmediately) => k('DiceBlock', { layout: 'phone', ...newBlock, blockKey: 'ilmar/damage',
+  editHref: phoneTo('DiceEdit'), onlyIfConfigured: !showImmediately });
+const diceBlocks = k('DiceBlock', { layout: 'phone', ...hpAttrs(), blockKey: 'ilmar/hp', editHref: phoneTo('DiceHpEdit') }) +
+  k('DiceBlock', { layout: 'phone', ...insightAttrs(), blockKey: 'ilmar/check' });
+const diceInsert = sheet('Вставить блок', phoneTo('DiceBlock'),
+  k('InsertMenu', { layout: 'phone', moduleBlocks: true, query: 'бросок', focused: '{{moduleIndex}}', diceHref: phoneTo('DiceSetup') }) +
+  actions(button('Отменить', { variant: 'secondary', href: phoneTo('DiceBlock') })), { full: true });
+const newDiceForm = (cancelTarget, error) => k('DiceBlock', { layout: 'phone', editing: true, ...newBlock, blockKey: 'ilmar/damage',
+  expression: error ? '1d8+' : newBlock.expression, error, saveHref: phoneTo('DiceAdded'), cancelHref: phoneTo(cancelTarget) });
+const editError = 'После «+» нужно целое число, например 1d8+3.';
+
+function phoneBoards() {
+  const pb = (stem, title, height, parts, vals) => phoneBoard('DS-Board-Phone-' + stem, title, height, parts, vals);
+  const scene = (data, stem, title, state) => pb(stem, title, 844, ...phoneBoardView(data, state));
+  return [
+    scene(gmPhone, 'Gm', GM + ' · телефон'),
+    scene(gmPhone, 'GmPan', GM + ' · кадр после перемещения', { camera: { x: -374, y: 40, scale: 1 } }),
+    scene(gmPhone, 'GmZoom', GM + ' · увеличенный вид', { camera: { x: -84, y: 40, scale: 1.25 } }),
+    scene(gmPhone, 'GmPanControls', GM + ' · кнопки перемещения', { pan: true }),
+    scene(gmPhone, 'GmInfo', GM + ' · только просмотр', { overlay: 'info' }),
+    scene(gmPhone, 'GmNav', GM + ' · навигация', { overlay: 'nav' }),
+    scene(createdPhone, 'Created', NEXT_GM + ' · доска создана'),
+    scene(createdPhone, 'CreatedInfo', NEXT_GM + ' · только просмотр', { overlay: 'info' }),
+    scene(createdPhone, 'CreatedNav', NEXT_GM + ' · навигация', { overlay: 'nav' }),
+    scene(createdPhone, 'CreatedChat', NEXT_GM + ' · пустой чат', { overlay: 'chat' }),
+
+    scene(gmPhone, 'GmChat', GM + ' · чат', { overlay: 'chat' }),
+    scene(gmPhone, 'ChatMenu', GM + ' · меню чата', { overlay: 'chat', dice: { menuOpen: true } }),
+    scene(gmPhone, 'DiceOpen', GM + ' · форма броска', { overlay: 'chat', dice: { view: 'temporary' } }),
+    scene(gmPhone, 'DicePinned', GM + ' · форма закреплена', { overlay: 'chat', dice: { view: 'pinned' } }),
+    scene(gmPhone, 'Roll', GM + ' · результат броска', { overlay: 'chat', messages: justRolled }),
+    scene(gmPhone, 'RollLog', GM + ' · журнал бросков', { overlay: 'chat', filter: 'rolls', messages: justRolled }),
+    scene(gmPhone, 'RollError', GM + ' · ошибка в форме броска', { overlay: 'chat', dice: { view: 'temporary', expression: 'd0+x', error: badRoll } }),
+    scene(gmPhone, 'RollCommandError', GM + ' · ошибка в команде', { overlay: 'chat', draft: '/roll d0+x', draftError: badRoll }),
+
+    scene(groupPhone, 'Group', GROUP + ' · телефон'),
+    scene(groupPhone, 'GroupInfo', GROUP + ' · только просмотр', { overlay: 'info' }),
+    scene(groupPhone, 'GroupNav', GROUP + ' · навигация', { overlay: 'nav' }),
+    scene(groupPhone, 'GroupChat', GROUP + ' · общий чат', { overlay: 'chat' }),
+    scene(playerPhone, 'Player', GROUP + ' · вид игрока'),
+    scene(playerPhone, 'PlayerInfo', GROUP + ' · режим игрока', { overlay: 'info' }),
+    scene(playerPhone, 'PlayerNav', GROUP + ' · навигация игрока', { overlay: 'nav' }),
+    scene(playerPhone, 'PlayerChat', GROUP + ' · чат игрока', { overlay: 'chat' }),
+    scene(playerPhone, 'PlayerDice', GROUP + ' · бросок игрока', { overlay: 'chat', dice: { view: 'temporary' } }),
+    scene(playerPhone, 'PlayerRollLog', GROUP + ' · журнал игрока', { overlay: 'chat', filter: 'rolls' }),
+    scene(plainPhone, 'Plain', PLOT + ' · телефон'),
+    scene(plainPhone, 'PlainInfo', PLOT + ' · только просмотр', { overlay: 'info' }),
+    scene(plainPhone, 'PlainNav', PLOT + ' · навигация', { overlay: 'nav' }),
+    scene(plainPhone, 'NoModule', 'Чат без модуля НРИ · телефон', { overlay: 'chat' }),
+
+    pb('Peek', 'Илмар Ворс · карточка с доски', 844, phonePeek(gmPhone, 'Gm', phoneTo('DiceBlock')), { properties: npcProps }),
+    pb('PeekFromChat', 'Илмар Ворс · карточка из личного чата', 844,
+      phonePeek(gmPhone, 'GmChat', phoneTo('DiceBlockFromChat')), { properties: npcProps }),
+    pb('GroupPeek', 'Илмар Ворс · карточка с общей доски', 844, phonePeek(groupPhone, 'Group'), { properties: npcProps }),
+    pb('GroupPeekFromChat', 'Илмар Ворс · карточка из общего чата', 844, phonePeek(groupPhone, 'GroupChat'), { properties: npcProps }),
+    pb('PlayerPeek', 'Илмар Ворс · карточка игрока', 844, phonePeek(playerPhone, 'Player'), { properties: npcProps }),
+    pb('PlayerPeekFromChat', 'Илмар Ворс · карточка из чата игрока', 844, phonePeek(playerPhone, 'PlayerChat'), { properties: npcProps }),
+    pb('GroupPagePeek', 'Вейрмут · страница с доски', 844, materialPeek('Вейрмут', 'Страница', 'Портовый город гильдий.',
+      'Group', '#artboard-DS-Page-Phone-Gm'), {}),
+    pb('PlayerPagePeek', 'Вейрмут · страница с доски игрока', 844, materialPeek('Вейрмут', 'Страница', 'Портовый город гильдий.',
+      'Player', '#artboard-DS-Page-Phone'), {}),
+    pb('WatchPeek', 'Ночной дозорный · карточка с доски', 844,
+      materialPeek('Ночной дозорный', 'Запись · НПС', 'Видели у моста ночью.', 'Group'), {}),
+    pb('RulePeek', 'Захват · фрагмент PDF с доски', 844,
+      materialPeek('Захват (Grappled)', 'Фрагмент PDF · PHB 2024 с. 361', 'Скорость схваченного существа становится 0.', 'Gm'), {}),
+    pb('NoAccess', 'Закрытая доска · телефон', 844, {
+      bar: k('MobileBar', { title: 'Доски', titleHeading: true, backHref: phoneSession('Player'), backLabel: 'К плану сессии', more: false }),
+      body: k('Notice', { icon: 'lock', title: 'Нет доступа к этой доске',
+        description: 'Доска закрыта для вас или удалена. Если она вам нужна, попросите доступ у владельца пространства.' },
+      button('К плану сессии', { variant: 'secondary', href: phoneSession('Player') })),
+    }, {}),
+
+    pb('DiceBlock', 'Илмар Ворс · блоки броска на странице', 1097, phoneDicePage(diceButton + damageBlock(false) + diceBlocks), phoneDiceVals),
+    pb('DiceBlockFromChat', 'Илмар Ворс · запись из чата', 1033, phoneDicePage(damageBlock(false) + diceBlocks, 'PeekFromChat'), phoneDiceVals),
+    pb('DiceInsert', 'Илмар Ворс · вставка броска кубиков', 844,
+      phoneDicePage(diceButton + damageBlock(false) + diceBlocks, 'Peek', diceInsert), { ...phoneDiceVals, moduleIndex: 0 }),
+    pb('DiceSetup', 'Илмар Ворс · новый блок броска', 844,
+      phoneDicePage(newDiceForm('DiceBlock')), phoneNpcVals()),
+    pb('DiceAdded', 'Илмар Ворс · блок броска добавлен', 1233,
+      phoneDicePage(damageBlock(true) + diceBlocks), phoneDiceVals),
+    pb('DiceHpEdit', 'Илмар Ворс · изменение блока хитов', 844,
+      phoneDicePage(k('DiceBlock', { layout: 'phone', editing: true, label: hp.label, expression: hp.expression, blockKey: 'ilmar/hp',
+        saveHref: phoneTo('DiceBlock'), cancelHref: phoneTo('DiceBlock') })), phoneNpcVals()),
+    pb('DiceEdit', 'Илмар Ворс · изменение блока', 844,
+      phoneDicePage(newDiceForm('DiceAdded')), phoneNpcVals()),
+    pb('DiceEditError', 'Илмар Ворс · неверное выражение блока', 844,
+      phoneDicePage(newDiceForm('DiceEdit', editError)), phoneNpcVals()),
+  ];
+}
+
+export function boards() {
+  return [...desktopBoards(), ...phoneBoards()];
+}

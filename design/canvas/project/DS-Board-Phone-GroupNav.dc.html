@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта региона · навигация</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; height: 100dvh; overflow: clip">
+  <x-import component-from-global-scope="Kms.Root" class-name="kms-phone-board__backdrop" inert="{{yes}}">
+    <x-import component-from-global-scope="Kms.MobileBar" title="Карта региона" title-heading="{{yes}}" subtitle="Пепел Вейрмута" more="{{no}}" back-href="#artboard-DS-Home-Phone-Drawer" back-label="К списку досок" actions="{{headerActions}}"></x-import>
+  <main style="display: flex; flex: 1 1 0; min-height: 0; min-width: 0">
+    <x-import component-from-global-scope="Kms.BoardCanvas" layout="phone" items="{{items}}" camera="{{camera}}" camera-key="group/vika" label="Доска" mode-href="#artboard-DS-Board-Phone-GroupInfo"></x-import>
+  </main>
+  </x-import>
+    <x-import component-from-global-scope="Kms.MobileDrawer" modal="{{no}}" create="{{no}}" close-href="#artboard-DS-Board-Phone-Group">
+    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
+    <x-import component-from-global-scope="Kms.NavItem" icon="lock" label="Сессия 14 · экран мастера" href="#artboard-DS-Board-Phone-Gm" current="{{no}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Карта региона" href="#artboard-DS-Board-Phone-Group" current="{{yes}}"></x-import>
+</x-import>
+
+    <x-import component-from-global-scope="Kms.NavGroup" label="Пространство">
+    <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная" href="#artboard-DS-Home-Phone"></x-import>
+
+    <x-import component-from-global-scope="Kms.NavItem" icon="search" label="Поиск" href="#artboard-DS-Search-Phone"></x-import>
+
+    <x-import component-from-global-scope="Kms.NavItem" icon="chevronDown" label="Сменить пространство" href="#artboard-DS-Home-Phone-Switch"></x-import>
+</x-import>
+
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+    <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Вейрмут" href="#artboard-DS-Page-Phone"></x-import>
+</x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="НПС" count="48" href="#artboard-DS-Database-Phone"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31" href="#artboard-DS-Database-Phone-Location"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14" href="#artboard-DS-Session-Phone"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Случайные встречи" href="#artboard-DS-Database-Phone-Random"></x-import>
+    </x-import>
+
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+    <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" href="#artboard-DS-Files-Phone"></x-import>
+</x-import>
+
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+    <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+</x-import>
+</x-import>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "items": [
+        {
+          "kind": "text",
+          "x": 90,
+          "y": 24,
+          "w": 600,
+          "text": "Побережье · что знает отряд"
+        },
+        {
+          "kind": "image",
+          "x": 90,
+          "y": 72,
+          "w": 300,
+          "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22%23dcecf4%22%2F%3E%0A%3Cpath%20d%3D%22M0%200h190c-10%2030%2018%2046%204%2072-14%2026-50%2022-44%2058%205%2030%2040%2034%2034%2070H0z%22%20fill%3D%22%23efe6cf%22%2F%3E%0A%3Cpath%20d%3D%22M150%20130c18-6%2030%204%2044-4%22%20stroke%3D%22%237a6a4f%22%20stroke-width%3D%222%22%20fill%3D%22none%22%2F%3E%0A%3Cpath%20d%3D%22M60%2040c20%2010%2040%206%2060%2020M40%20120c24-8%2044%202%2070-6%22%20stroke%3D%22%23b9a47c%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20stroke-dasharray%3D%224%204%22%2F%3E%0A%3Ccircle%20cx%3D%22120%22%20cy%3D%2260%22%20r%3D%225%22%20fill%3D%22%230d2c54%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22130%22%20r%3D%225%22%20fill%3D%22%23f6511d%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22150%22%20r%3D%225%22%20fill%3D%22%230d2c54%22%2F%3E%0A%3Ctext%20x%3D%22128%22%20y%3D%2256%22%20font-family%3D%22Georgia%22%20font-size%3D%2211%22%20fill%3D%22%231e2430%22%3E%D0%92%D0%B5%D0%B9%D1%80%D0%BC%D1%83%D1%82%3C%2Ftext%3E%0A%3Ctext%20x%3D%2296%22%20y%3D%22148%22%20font-family%3D%22Georgia%22%20font-size%3D%2211%22%20fill%3D%22%231e2430%22%3E%D0%A1%D0%B5%D0%B2.%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BF%D1%80%D0%B0%D0%B2%D0%B0%3C%2Ftext%3E%0A%3Ctext%20x%3D%2240%22%20y%3D%22172%22%20font-family%3D%22Georgia%22%20font-size%3D%2211%22%20fill%3D%22%231e2430%22%3E%D0%A1%D1%82%D0%BE%D1%80%D0%BE%D0%B6%D0%BA%D0%B0%3C%2Ftext%3E%0A%3C%2Fsvg%3E",
+          "alt": "Карта побережья: Вейрмут, Северная переправа и сторожка",
+          "caption": "Карта побережья.png"
+        },
+        {
+          "kind": "page",
+          "x": 420,
+          "y": 72,
+          "w": 280,
+          "title": "Вейрмут",
+          "kindLabel": "Страница",
+          "icon": "page",
+          "href": "#artboard-DS-Board-Phone-GroupPagePeek",
+          "excerpt": "Портовый город гильдий."
+        },
+        {
+          "kind": "page",
+          "x": 420,
+          "y": 206,
+          "w": 280,
+          "title": "Илмар Ворс",
+          "kindLabel": "Запись · НПС",
+          "icon": "card",
+          "href": "#artboard-DS-Board-Phone-GroupPeek",
+          "selected": false,
+          "excerpt": "Смотритель моста."
+        },
+        {
+          "kind": "page",
+          "x": 420,
+          "y": 340,
+          "w": 280,
+          "title": "Ночной дозорный",
+          "kindLabel": "Запись · НПС",
+          "icon": "card",
+          "href": "#artboard-DS-Board-Phone-WatchPeek",
+          "excerpt": "Видели у моста ночью."
+        },
+        {
+          "kind": "note",
+          "x": 90,
+          "y": 330,
+          "w": 300,
+          "h": 100,
+          "tone": "sky",
+          "text": "Встреча у сторожки на закате. Возьмите письмо из Вейрмута.",
+          "author": "Вика"
+        }
+      ],
+      "camera": {
+        "x": -66,
+        "y": 38,
+        "scale": 1
+      },
+      "headerActions": [
+        {
+          "icon": "chat",
+          "label": "Открыть чат",
+          "popup": true,
+          "expanded": false,
+          "href": "#artboard-DS-Board-Phone-GroupChat"
+        },
+        {
+          "icon": "menu",
+          "label": "Открыть навигацию пространства",
+          "popup": true,
+          "expanded": true,
+          "href": "#artboard-DS-Board-Phone-GroupNav"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

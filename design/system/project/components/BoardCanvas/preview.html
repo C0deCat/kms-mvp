@@ -1,9 +1,19 @@
-<!-- @dsCard group="Boards" height=520 -->
-<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
+<!-- @dsCard group="Boards" height=990 -->
+<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }#root .kms-board--viewport { height: 520px; }</style>
 <div id="root" style="--kms-board-top: var(--space-16);"></div>
 <script>
 (function () {
   var h = React.createElement, K = window.Kms;
   ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h(K.BoardCanvas, {"viewport": true, "tool": "note", "items": [{"kind": "text", "x": 90, "y": 28, "w": 360, "text": "Сцена 1 · Северная переправа"}, {"kind": "note", "x": 90, "y": 90, "w": 220, "h": 130, "text": "Смотритель просит письмо до заката.", "author": "Вика", "selected": true}, {"kind": "arrow", "x": 320, "y": 150, "x2": 420, "y2": 150}, {"kind": "page", "x": 430, "y": 90, "w": 260, "title": "Илмар Ворс", "kindLabel": "Запись · НПС", "icon": "card", "excerpt": "Смотритель моста, союзник."}, {"kind": "hidden", "x": 430, "y": 260, "w": 260}]})));
+})();
+</script>
+
+<div id="phone-preview" style="padding: 16px;"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('phone-preview')).render(
+    h(K.Root, null, h('div', {className:'kms-phone',style:{position:'relative',width:390,maxWidth:'100%',height:440}},
+      h(K.BoardCanvas,{layout:'phone',camera:{x:-48,y:50,scale:1},items:[{kind:'note',x:72,y:40,w:250,h:101,text:'Встреча у сторожки.',author:'Вика'},{kind:'page',x:72,y:159,w:260,title:'Илмар Ворс',excerpt:'Смотритель моста.'},{kind:'hidden',x:72,y:285,w:260}]}))));
 })();
 </script>

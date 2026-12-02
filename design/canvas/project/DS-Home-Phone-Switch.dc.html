@@ -20,7 +20,7 @@ body{margin:0;background:var(--ground)}
 <x-import component-from-global-scope="Kms.Root">
 <div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
   <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden">
-    <x-import component-from-global-scope="Kms.MobileBar" workspace="Пепел Вейрмута" switcher="{{yes}}" switcher-open="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.MobileBar" workspace="Пепел Вейрмута" switcher="{{yes}}" drawer-href="#artboard-DS-Home-Phone-Drawer" switcher-open="{{yes}}"></x-import>
   <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
   <div style="display: flex; flex-direction: column; gap: 20px">
     <x-import component-from-global-scope="Kms.SearchField" layout="phone" label="Поиск в пространстве «Пепел Вейрмута»"></x-import>
@@ -32,7 +32,7 @@ body{margin:0;background:var(--ground)}
 <div class="kms-actions">
     <x-import component-from-global-scope="Kms.Button" href="#">Открыть сессию</x-import>
 
-    <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="board" href="#artboard-DS-Board-Gm">Экран мастера</x-import>
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="board" href="#artboard-DS-Board-Phone-Gm">Экран мастера</x-import>
 </div></x-import>
 
     <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" kind="Недавние материалы" subtitle="Все участники · все типы" action-label="Все изменения">

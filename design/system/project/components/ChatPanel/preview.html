@@ -1,9 +1,19 @@
-<!-- @dsCard group="Board chat" height=720 -->
-<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
+<!-- @dsCard group="Board chat" height=1190 -->
+<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }#root .kms-chat { min-height: 650px; }</style>
 <div id="root" style="padding: 16px; background: var(--ground);"></div>
 <script>
 (function () {
   var h = React.createElement, K = window.Kms;
   ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h(K.ChatPanel, {"private": true, "audience": "Видите только вы", "dice": {"menuOpen": true}, "messages": [{"kind": "text", "author": "Вика", "time": "19:40", "you": true, "text": "Смотритель проверяет печать."}, {"kind": "roll", "author": "Вика", "time": "19:42", "you": true, "label": "Проницательность смотрителя", "expression": "2d20+5", "dice": [14, 7], "modifier": 5, "total": 26}]})));
+})();
+</script>
+
+<div id="phone-preview" style="padding: 16px;"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('phone-preview')).render(
+    h(K.Root, null, h('div', {className:'kms-phone',style:{position:'relative',width:390,maxWidth:'100%',height:440}},
+      h(K.BottomSheet,{label:'Чат доски',full:true,flush:true,modal:false},h(K.ChatPanel,{layout:'phone',private:true,dice:{view:'temporary'},messages:[{kind:'roll',author:'Вика',expression:'2d20+5',dice:[14,7],modifier:5,total:26,time:'19:44'}]})))));
 })();
 </script>

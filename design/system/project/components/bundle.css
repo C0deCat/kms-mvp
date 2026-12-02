@@ -1294,3 +1294,50 @@ a.kms-sheetmenu__item { text-decoration: none; }
 .kms-transcript-list__time { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .kms-transcript-list__line > p { margin: var(--space-4) 0 0; line-height: 1.55; overflow-wrap: anywhere; }
 .kms-phone .kms-recap__fields { grid-template-columns: minmax(0, 1fr); }
+
+/* Phone board viewing and chat (ADR 0053). */
+.kms-phone-board__backdrop { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; }
+.kms-mobilebar h1.kms-mobilebar__title { margin: 0; }
+.kms-mobilebar__text[href], .kms-phone .kms-insert a.kms-menuitem { color: inherit; text-decoration: none; }
+.kms-board--phone { flex: 1 1 0; width: 100%; height: 100%; min-height: 0; border: 0; border-radius: 0; }
+.kms-board__camera { position: absolute; inset: 0; overflow: clip; touch-action: none; user-select: none; cursor: grab; }
+.kms-board__camera:active { cursor: grabbing; }
+.kms-board__camera:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.kms-board--phone .kms-board__surface { transform-origin: 0 0; }
+.kms-board--phone .kms-bitem--page { min-height: 110px; }
+.kms-board--phone .kms-bitem img { pointer-events: none; }
+.kms-board--phone .kms-board__empty { pointer-events: none; }
+.kms-board__phone-mode { position: absolute; inset: var(--space-10) auto auto var(--space-12); z-index: 2; }
+.kms-boardtools-phone { position: absolute; display: flex; flex-direction: column; align-items: center; gap: var(--space-8);
+  bottom: max(var(--space-16), env(safe-area-inset-bottom)); left: 50%; z-index: 2; transform: translateX(-50%); }
+.kms-boardtools-phone .kms-board__zoom--phone { position: static; }
+.kms-boardtools-phone .kms-btn { width: 44px; min-height: 44px; }
+.kms-boardtools-phone__directions { display: grid; grid-template-columns: repeat(3, 44px); gap: var(--space-2);
+  padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-menu); }
+.kms-boardtools-phone__up { grid-column: 2; }
+.kms-boardtools-phone__up + .kms-btn { grid-column: 1; }
+.kms-boardtools-phone .kms-btn[aria-expanded="true"] { background: var(--tint-navy); }
+
+.kms-sheet__body:has(> .kms-chat--phone) { display: flex; min-height: 0; overflow: hidden; }
+.kms-chat--phone { flex: 1 1 0; width: 100%; min-height: 0; height: 100%; overflow: hidden; border: 0; }
+.kms-chat--phone .kms-chat__head { align-items: center; padding: var(--space-8) var(--space-16) var(--space-10); }
+.kms-chat--phone .kms-chat__filter { flex-wrap: wrap; padding: 0 var(--space-16) var(--space-8); }
+.kms-chat--phone .kms-chat__filter button { min-height: 44px; }
+.kms-chat--phone .kms-chat__log { overscroll-behavior: contain; padding: var(--space-12) var(--space-16); }
+.kms-chat--phone .kms-chatmsg__text { overflow-wrap: anywhere; }
+.kms-chat--phone .kms-chatmsg__text a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
+.kms-chat--phone .kms-chat__composer { flex: 0 0 auto; min-height: 0; max-height: 58%; overflow: hidden;
+  padding: var(--space-10) var(--space-16) var(--space-4); }
+.kms-chat--phone .kms-dicecomposer { flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.kms-chat--phone .kms-chat__write { flex: none; }
+.kms-chat--phone .kms-chat__input, .kms-chat--phone .kms-dicecomposer__input { min-height: 44px; font-size: 16px; }
+.kms-chat--phone .kms-dicecomposer__quick { display: grid; grid-template-columns: repeat(4, minmax(44px, 1fr)); }
+.kms-chat--phone .kms-dicecomposer:has(.kms-dicecomposer__help--error) .kms-dicecomposer__quick { order: 1; }
+.kms-chat--phone .kms-dicecomposer__die { height: 44px; }
+.kms-chat--phone .kms-chat__menu { right: -44px; }
+.kms-chat--phone .kms-chat__menu .kms-btn { min-height: 44px; }
+.kms-chat--phone .kms-dicecomposer .kms-ext__head .kms-btn { min-height: 44px; width: 44px; }
+.kms-diceblock--phone .kms-diceblock__fields { grid-template-columns: minmax(0, 1fr); }
+.kms-diceblock--phone .kms-diceblock__actions { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.kms-diceblock--phone .kms-diceblock__roll:empty { display: none; }
+.kms-diceblock--phone .kms-diceblock__fields .kms-field__control { font-size: 16px; }

@@ -29,7 +29,12 @@ try {
         const sel = 'a[href],button,input,select,textarea,[role=button],[role=menuitem],[role=option],[role=radio],[role=checkbox],[role=switch],[role=tab],summary,label';
         for (const el of document.querySelectorAll(sel)) {
           const b = el.getBoundingClientRect();
-          if (!b.width || !b.height || getComputedStyle(el).visibility === 'hidden') continue;
+          if (!b.width || !b.height || getComputedStyle(el).visibility === 'hidden' || el.closest('[inert]')) continue;
+          const camera = el.closest('[data-board-camera]');
+          if (camera) {
+            const clip = camera.getBoundingClientRect();
+            if (b.right <= clip.left || b.left >= clip.right || b.bottom <= clip.top || b.top >= clip.bottom) continue;
+          }
           const host = el.tagName === 'A' && el.closest('p,li');
           if (host && host.innerText.trim().length > el.innerText.trim().length + 3) continue;
           if (el.tagName === 'INPUT' && (el.type === 'checkbox' || el.type === 'radio') && el.closest('label')) continue;
@@ -47,7 +52,7 @@ try {
           const name = (el.getAttribute('aria-label') || labelledBy ||
             labels.map((label) => label.textContent).join(' ') || el.innerText || el.title || '').trim();
           if (!name && el.tagName !== 'INPUT') out.unnamed.push(el.outerHTML.slice(0, 80));
-          if (b.right > vw + 1) out.wide.push(el.outerHTML.slice(0, 60));
+          if (!camera && b.right > vw + 1) out.wide.push(el.outerHTML.slice(0, 60));
         }
         for (const el of document.querySelectorAll('body *')) {
           const b = el.getBoundingClientRect();

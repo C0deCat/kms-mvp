@@ -3362,6 +3362,414 @@
       "w": 390,
       "x": 12220,
       "y": 3280
+    },
+    "DS-Board-Phone-Gm.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · телефон",
+      "w": 390,
+      "x": 0,
+      "y": 13600
+    },
+    "DS-Board-Phone-GmPan.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · кадр после перемещения",
+      "w": 390,
+      "x": 470,
+      "y": 13600
+    },
+    "DS-Board-Phone-GmZoom.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · увеличенный вид",
+      "w": 390,
+      "x": 940,
+      "y": 13600
+    },
+    "DS-Board-Phone-GmPanControls.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · кнопки перемещения",
+      "w": 390,
+      "x": 1410,
+      "y": 13600
+    },
+    "DS-Board-Phone-GmInfo.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · только просмотр",
+      "w": 390,
+      "x": 1880,
+      "y": 13600
+    },
+    "DS-Board-Phone-GmNav.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · навигация",
+      "w": 390,
+      "x": 2350,
+      "y": 13600
+    },
+    "DS-Board-Phone-Created.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 15 · экран мастера · доска создана",
+      "w": 390,
+      "x": 2820,
+      "y": 13600
+    },
+    "DS-Board-Phone-CreatedInfo.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 15 · экран мастера · только просмотр",
+      "w": 390,
+      "x": 3290,
+      "y": 13600
+    },
+    "DS-Board-Phone-CreatedNav.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 15 · экран мастера · навигация",
+      "w": 390,
+      "x": 3760,
+      "y": 13600
+    },
+    "DS-Board-Phone-CreatedChat.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 15 · экран мастера · пустой чат",
+      "w": 390,
+      "x": 4230,
+      "y": 13600
+    },
+    "DS-Board-Phone-GmChat.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · чат",
+      "w": 390,
+      "x": 4700,
+      "y": 13600
+    },
+    "DS-Board-Phone-ChatMenu.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · меню чата",
+      "w": 390,
+      "x": 5170,
+      "y": 13600
+    },
+    "DS-Board-Phone-DiceOpen.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · форма броска",
+      "w": 390,
+      "x": 5640,
+      "y": 13600
+    },
+    "DS-Board-Phone-DicePinned.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · форма закреплена",
+      "w": 390,
+      "x": 6110,
+      "y": 13600
+    },
+    "DS-Board-Phone-Roll.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · результат броска",
+      "w": 390,
+      "x": 6580,
+      "y": 13600
+    },
+    "DS-Board-Phone-RollLog.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · журнал бросков",
+      "w": 390,
+      "x": 7050,
+      "y": 13600
+    },
+    "DS-Board-Phone-RollError.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · ошибка в форме броска",
+      "w": 390,
+      "x": 7520,
+      "y": 13600
+    },
+    "DS-Board-Phone-RollCommandError.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · ошибка в команде",
+      "w": 390,
+      "x": 7990,
+      "y": 13600
+    },
+    "DS-Board-Phone-Group.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · телефон",
+      "w": 390,
+      "x": 8460,
+      "y": 13600
+    },
+    "DS-Board-Phone-GroupInfo.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · только просмотр",
+      "w": 390,
+      "x": 8930,
+      "y": 13600
+    },
+    "DS-Board-Phone-GroupNav.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · навигация",
+      "w": 390,
+      "x": 9400,
+      "y": 13600
+    },
+    "DS-Board-Phone-GroupChat.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · общий чат",
+      "w": 390,
+      "x": 9870,
+      "y": 13600
+    },
+    "DS-Board-Phone-Player.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · вид игрока",
+      "w": 390,
+      "x": 10340,
+      "y": 13600
+    },
+    "DS-Board-Phone-PlayerInfo.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · режим игрока",
+      "w": 390,
+      "x": 10810,
+      "y": 13600
+    },
+    "DS-Board-Phone-PlayerNav.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · навигация игрока",
+      "w": 390,
+      "x": 11280,
+      "y": 13600
+    },
+    "DS-Board-Phone-PlayerChat.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · чат игрока",
+      "w": 390,
+      "x": 11750,
+      "y": 13600
+    },
+    "DS-Board-Phone-PlayerDice.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · бросок игрока",
+      "w": 390,
+      "x": 12220,
+      "y": 13600
+    },
+    "DS-Board-Phone-PlayerRollLog.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · журнал игрока",
+      "w": 390,
+      "x": 12690,
+      "y": 13600
+    },
+    "DS-Board-Phone-Plain.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Схема сюжета · телефон",
+      "w": 390,
+      "x": 13160,
+      "y": 13600
+    },
+    "DS-Board-Phone-PlainInfo.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Схема сюжета · только просмотр",
+      "w": 390,
+      "x": 13630,
+      "y": 13600
+    },
+    "DS-Board-Phone-PlainNav.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Схема сюжета · навигация",
+      "w": 390,
+      "x": 14100,
+      "y": 13600
+    },
+    "DS-Board-Phone-NoModule.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Чат без модуля НРИ · телефон",
+      "w": 390,
+      "x": 14570,
+      "y": 13600
+    },
+    "DS-Board-Phone-Peek.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · карточка с доски",
+      "w": 390,
+      "x": 15040,
+      "y": 13600
+    },
+    "DS-Board-Phone-PeekFromChat.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · карточка из личного чата",
+      "w": 390,
+      "x": 15510,
+      "y": 13600
+    },
+    "DS-Board-Phone-GroupPeek.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · карточка с общей доски",
+      "w": 390,
+      "x": 15980,
+      "y": 13600
+    },
+    "DS-Board-Phone-GroupPeekFromChat.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · карточка из общего чата",
+      "w": 390,
+      "x": 16450,
+      "y": 13600
+    },
+    "DS-Board-Phone-PlayerPeek.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · карточка игрока",
+      "w": 390,
+      "x": 16920,
+      "y": 13600
+    },
+    "DS-Board-Phone-PlayerPeekFromChat.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · карточка из чата игрока",
+      "w": 390,
+      "x": 17390,
+      "y": 13600
+    },
+    "DS-Board-Phone-GroupPagePeek.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Вейрмут · страница с доски",
+      "w": 390,
+      "x": 17860,
+      "y": 13600
+    },
+    "DS-Board-Phone-PlayerPagePeek.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Вейрмут · страница с доски игрока",
+      "w": 390,
+      "x": 18330,
+      "y": 13600
+    },
+    "DS-Board-Phone-WatchPeek.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Ночной дозорный · карточка с доски",
+      "w": 390,
+      "x": 18800,
+      "y": 13600
+    },
+    "DS-Board-Phone-RulePeek.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Захват · фрагмент PDF с доски",
+      "w": 390,
+      "x": 19270,
+      "y": 13600
+    },
+    "DS-Board-Phone-NoAccess.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Закрытая доска · телефон",
+      "w": 390,
+      "x": 19740,
+      "y": 13600
+    },
+    "DS-Board-Phone-DiceBlock.dc.html": {
+      "h": 1097,
+      "page": "screen-09",
+      "title": "Илмар Ворс · блоки броска на странице",
+      "w": 390,
+      "x": 20210,
+      "y": 13600
+    },
+    "DS-Board-Phone-DiceBlockFromChat.dc.html": {
+      "h": 1033,
+      "page": "screen-09",
+      "title": "Илмар Ворс · запись из чата",
+      "w": 390,
+      "x": 20680,
+      "y": 13600
+    },
+    "DS-Board-Phone-DiceInsert.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · вставка броска кубиков",
+      "w": 390,
+      "x": 21150,
+      "y": 13600
+    },
+    "DS-Board-Phone-DiceSetup.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · новый блок броска",
+      "w": 390,
+      "x": 21620,
+      "y": 13600
+    },
+    "DS-Board-Phone-DiceAdded.dc.html": {
+      "h": 1233,
+      "page": "screen-09",
+      "title": "Илмар Ворс · блок броска добавлен",
+      "w": 390,
+      "x": 22090,
+      "y": 13600
+    },
+    "DS-Board-Phone-DiceHpEdit.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · изменение блока хитов",
+      "w": 390,
+      "x": 22560,
+      "y": 13600
+    },
+    "DS-Board-Phone-DiceEdit.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · изменение блока",
+      "w": 390,
+      "x": 23030,
+      "y": 13600
+    },
+    "DS-Board-Phone-DiceEditError.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · неверное выражение блока",
+      "w": 390,
+      "x": 23500,
+      "y": 13600
     }
   },
   "createdOnFiles": {
@@ -3910,7 +4318,58 @@
     "DS-PDF-Phone-LibraryContentsNext.dc.html",
     "DS-PDF-Phone-ContentsPrevious.dc.html",
     "DS-PDF-Phone-ContentsNext.dc.html",
-    "DS-Transcript-Phone-StandaloneSavedNotes.dc.html"
+    "DS-Transcript-Phone-StandaloneSavedNotes.dc.html",
+    "DS-Board-Phone-Gm.dc.html",
+    "DS-Board-Phone-GmPan.dc.html",
+    "DS-Board-Phone-GmZoom.dc.html",
+    "DS-Board-Phone-GmPanControls.dc.html",
+    "DS-Board-Phone-GmInfo.dc.html",
+    "DS-Board-Phone-GmNav.dc.html",
+    "DS-Board-Phone-Created.dc.html",
+    "DS-Board-Phone-CreatedInfo.dc.html",
+    "DS-Board-Phone-CreatedNav.dc.html",
+    "DS-Board-Phone-CreatedChat.dc.html",
+    "DS-Board-Phone-GmChat.dc.html",
+    "DS-Board-Phone-ChatMenu.dc.html",
+    "DS-Board-Phone-DiceOpen.dc.html",
+    "DS-Board-Phone-DicePinned.dc.html",
+    "DS-Board-Phone-Roll.dc.html",
+    "DS-Board-Phone-RollLog.dc.html",
+    "DS-Board-Phone-RollError.dc.html",
+    "DS-Board-Phone-RollCommandError.dc.html",
+    "DS-Board-Phone-Group.dc.html",
+    "DS-Board-Phone-GroupInfo.dc.html",
+    "DS-Board-Phone-GroupNav.dc.html",
+    "DS-Board-Phone-GroupChat.dc.html",
+    "DS-Board-Phone-Player.dc.html",
+    "DS-Board-Phone-PlayerInfo.dc.html",
+    "DS-Board-Phone-PlayerNav.dc.html",
+    "DS-Board-Phone-PlayerChat.dc.html",
+    "DS-Board-Phone-PlayerDice.dc.html",
+    "DS-Board-Phone-PlayerRollLog.dc.html",
+    "DS-Board-Phone-Plain.dc.html",
+    "DS-Board-Phone-PlainInfo.dc.html",
+    "DS-Board-Phone-PlainNav.dc.html",
+    "DS-Board-Phone-NoModule.dc.html",
+    "DS-Board-Phone-Peek.dc.html",
+    "DS-Board-Phone-PeekFromChat.dc.html",
+    "DS-Board-Phone-GroupPeek.dc.html",
+    "DS-Board-Phone-GroupPeekFromChat.dc.html",
+    "DS-Board-Phone-PlayerPeek.dc.html",
+    "DS-Board-Phone-PlayerPeekFromChat.dc.html",
+    "DS-Board-Phone-GroupPagePeek.dc.html",
+    "DS-Board-Phone-PlayerPagePeek.dc.html",
+    "DS-Board-Phone-WatchPeek.dc.html",
+    "DS-Board-Phone-RulePeek.dc.html",
+    "DS-Board-Phone-NoAccess.dc.html",
+    "DS-Board-Phone-DiceBlock.dc.html",
+    "DS-Board-Phone-DiceBlockFromChat.dc.html",
+    "DS-Board-Phone-DiceInsert.dc.html",
+    "DS-Board-Phone-DiceSetup.dc.html",
+    "DS-Board-Phone-DiceAdded.dc.html",
+    "DS-Board-Phone-DiceHpEdit.dc.html",
+    "DS-Board-Phone-DiceEdit.dc.html",
+    "DS-Board-Phone-DiceEditError.dc.html"
   ],
   "pages": [
     {

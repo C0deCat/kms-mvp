@@ -48,7 +48,7 @@ The current state of each screen on the [canvas](https://claude.ai/artifact/5P2R
 | 6 | PDF Viewer | Confirmed | Complete | None | Accepted | Accepted |
 | 7 | Workspace Search | Confirmed | Complete | None | Accepted | Accepted |
 | 8 | Session Plan | Confirmed | Complete | None | Accepted | Accepted |
-| 9 | GM Screen and Group Canvas | Confirmed | Complete | None | Accepted | Not started |
+| 9 | GM Screen and Group Canvas | Confirmed | Complete | None | Accepted | Accepted |
 | 10 | Audio Recording Processing | Confirmed | Complete | None | Accepted | Accepted |
 | 11 | Audio Recording, Transcript, and Recap | Confirmed | Complete | None | Accepted | Accepted |
 | 12 | Settings | Confirmed | Complete | None | Accepted | Not started |
@@ -75,5 +75,7 @@ Screen 8 is Accepted on the [Session Plan artboards](iterations/2026-12-01-sessi
 The screens 12, 4 and 8 milestone has 78 new artboards and 88 Catalog components. It was synced as canvas version `1796154721-4e26` with KMS Catalog version `1796154610-c997`. After review, screen 12 gained an AI connection with a provider, an API address and a model per task ([ADR 0045](../decisions/0045-ai-connection-provider-address-models.md)), and screens 4 and 8 a half-screen editable side peek ([ADR 0046](../decisions/0046-side-peek-half-screen-page.md)). See [AI connection and side peek](iterations/2026-12-02-ai-connection-and-peek.md). Synced as canvas version `1796191606-40c4` with KMS Catalog version `1796191554-1002`. See the [completed milestone plan](../plans/completed/2026-12-01-screens-04-08-12.md).
 
 Screen 9’s [second iteration](iterations/2026-12-02-gm-screen-board.md#second-iteration-full-viewport-board-and-dice) is Accepted locally on 37 artboards. The board fills the viewport, chat opens on demand, and dice can be opened, rolled or pinned through the chat ([ADR 0052](../decisions/0052-full-viewport-boards-and-dice-on-demand.md)). It was synced as canvas version `1796210481-8c5c` with KMS Catalog version `1796210415-4e87`. See the [completed plan](../plans/completed/2026-12-02-screen-09-full-viewport.md).
+
+The [phone boards, chat, and dice iteration](iterations/2026-12-02-phone-boards.md) accepted 51 local phone artboards for screen 9. It covers the view-only camera, private and shared boards, card previews, board chat and dice, and a page dice block. The phone Home and Session Plan link to the new board states.
 
 The screens 9 and 1 milestone ([ADR 0047](../decisions/0047-screens-09-01-milestone.md)) completed every MVP screen. It added the switch, create and empty states of screen 1, built screen 9, and closed F-18, F-20 and F-21. It was synced as canvas version `1796194592-53a2` with KMS Catalog version `1796194575-a0ba`. See the [completed milestone plan](../plans/completed/2026-12-02-screens-09-01.md).

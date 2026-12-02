@@ -142,18 +142,27 @@ export function board(name, title, height, body, vals, { current, state = 'full'
 // `overlay` a drawer, sheet or keyboard bar over the screen. With an overlay the board is one screen tall
 // and its content is clipped, as on a phone; `height` is then 844.
 // `scroll` shows the page scrolled down by that many pixels under the bar, as when the keyboard or a sheet is open.
-export function phoneBoard(name, title, height, { bar = '', body = '', overlay = '', after = '', scroll = 0 }, vals) {
+// `fullViewport` gives a spatial canvas the area under the bar and makes its backdrop inert when a sheet is open.
+export function phoneBoard(name, title, height, { bar = '', body = '', overlay = '', after = '', scroll = 0, fullViewport = false, inertBackdrop = false }, vals) {
   const all = Object.assign({ yes: true, no: false }, vals);
   let html = HEAD.replace('%TITLE%', title);
+  if (fullViewport) html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">');
   html += '  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; '
-    + (overlay ? 'height: 100vh; overflow: hidden' : 'min-height: 100vh') + '">\n';
+    + (fullViewport ? 'height: 100dvh; overflow: clip' : overlay ? 'height: 100vh; overflow: hidden' : 'min-height: 100vh') + '">\n';
+  const backdrop = fullViewport || (overlay && inertBackdrop);
+  if (backdrop) html += '  <x-import component-from-global-scope="Kms.Root" class-name="kms-phone-board__backdrop"'
+    + (overlay ? ' inert="{{yes}}"' : '') + '>\n';
   if (bar) html += strip(bar) + '\n';
-  html += scroll
+  html += fullViewport
+    ? '  <main style="display: flex; flex: 1 1 0; min-height: 0; min-width: 0">\n'
+    : scroll
     ? '  <main style="flex: 1 1 0; min-height: 0; overflow: hidden; box-sizing: border-box; padding: 20px 16px 40px">\n'
     : '  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">\n';
-  html += '  <div style="display: flex; flex-direction: column; gap: 20px' + (scroll ? '; margin-top: -' + scroll + 'px' : '') + '">\n';
+  if (!fullViewport) html += '  <div style="display: flex; flex-direction: column; gap: 20px' + (scroll ? '; margin-top: -' + scroll + 'px' : '') + '">\n';
   html += strip(body) + '\n';
-  html += '  </div>\n  </main>\n';
+  if (!fullViewport) html += '  </div>\n';
+  html += '  </main>\n';
+  if (backdrop) html += '  </x-import>\n';
   if (after) html += strip(after) + '\n';
   if (overlay) html += strip(overlay) + '\n';
   html += '  </div>\n</div>\n</x-import>\n</x-dc>\n';

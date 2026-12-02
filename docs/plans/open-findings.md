@@ -33,4 +33,6 @@ One list of findings and gaps that are not closed yet. Iteration records keep th
 
 Independent review findings for screens 2, 6 and 11 were resolved in their iterations or in the shared control-border pass. The Settings iteration closed F-16.
 
+The [phone boards review](../design/iterations/2026-12-02-phone-boards.md#independent-review) closed its findings within Phase 6.
+
 Statuses are Open, Closed, and Dropped. A Closed or Dropped finding stays in the table so its ID is not reused.

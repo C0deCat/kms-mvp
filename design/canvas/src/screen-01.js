@@ -170,12 +170,12 @@ const memberVals = {
 // ---- Phone (ADR 0053) ----
 // The root bar names the workspace and switches it; the drawer holds the sidebar; widgets stack in one column.
 const phoneTo = (name) => '#artboard-DS-Home-Phone' + (name ? '-' + name : '');
-const phoneBar = (extra = {}) => k('MobileBar', { workspace: 'Пепел Вейрмута', switcher: true, ...extra });
+const phoneBar = (extra = {}) => k('MobileBar', { workspace: 'Пепел Вейрмута', switcher: true, drawerHref: phoneTo('Drawer'), ...extra });
 const phoneField = k('SearchField', { layout: 'phone', label: 'Поиск в пространстве «Пепел Вейрмута»' });
 const W = 'flex: 1 1 100%; min-width: 0';
 const phoneNext = k('Widget', { style: W, title: 'Ближайшая сессия', kind: 'Первая запись', subtitle: '{{nextSub}}' },
   k('RecordCard', { callNumber: 'СЕС 014', title: 'Сессия 14 · Затопленный архив', properties: '{{sessionProps}}' })
-  + '<div class="kms-actions">' + button('Открыть сессию', { href: '#' }) + button('Экран мастера', { variant: 'secondary', icon: 'board', href: '#artboard-DS-Board-Gm' }) + '</div>');
+  + '<div class="kms-actions">' + button('Открыть сессию', { href: '#' }) + button('Экран мастера', { variant: 'secondary', icon: 'board', href: '#artboard-DS-Board-Phone-Gm' }) + '</div>');
 const phoneRecent = k('Widget', { style: W, kind: 'Недавние материалы', subtitle: 'Все участники · все типы', actionLabel: 'Все изменения' }, k('CallNumberList', { items: '{{recent}}' }));
 const phoneNpc = k('Widget', { style: W, width: 'full', title: 'НПС сессии 14', kind: 'Представление базы', subtitle: '{{npcSub}}', toolsInHeader: true },
   '<div class="kms-widget__tools">' + k('Chip', { active: true, icon: 'filter' }, 'Сессия: Сессия 14') + k('Chip', {}, 'Сортировка: изменено') + k('SplitButton', {}, 'Новая') + '</div>'
@@ -207,12 +207,13 @@ const phoneWorkspaces = [
   { icon: 'plus', label: 'Создать пространство' },
 ];
 const navItem = (icon, label, extra = {}) => k('NavItem', { icon, label, ...extra });
-const drawer = k('MobileDrawer', {},
+const drawer = k('MobileDrawer', { closeHref: phoneTo() },
   k('NavGroup', { label: 'Пространство' }, navItem('home', 'Главная', { current: true }) + navItem('search', 'Поиск', { href: '#artboard-DS-Search-Phone' }))
   + k('NavGroup', { label: 'Страницы' }, navItem('page', 'Мир Вейрмута') + navItem('page', 'Хроника кампании') + navItem('page', 'Правила'))
   + k('NavGroup', { label: 'Базы' }, navItem('database', 'НПС', { count: 48 }) + navItem('database', 'Локации', { count: 31 }) + navItem('database', 'Фракции')
     + navItem('database', 'Сессии', { count: 14 }) + navItem('database', 'Случайные встречи'))
-  + k('NavGroup', { label: 'Доски' }, navItem('lock', 'Сессия 14 · экран мастера') + navItem('board', 'Карта региона'))
+  + k('NavGroup', { label: 'Доски' }, navItem('lock', 'Сессия 14 · экран мастера', { href: '#artboard-DS-Board-Phone-Gm' })
+    + navItem('board', 'Карта региона', { href: '#artboard-DS-Board-Phone-Group' }))
   + k('NavGroup', { label: 'Файлы' }, navItem('files', 'Все файлы', { count: 126, href: '#artboard-DS-Files-Phone' })
     + navItem('folder', 'Правила', { count: 18, indent: true, href: '#artboard-DS-Files-Phone-Rules' })
     + navItem('folder', 'Аудиозаписи', { count: 13, indent: true, href: '#artboard-DS-Files-Phone-Recordings' }))

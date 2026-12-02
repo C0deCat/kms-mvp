@@ -202,7 +202,7 @@ const phoneRecLink = (name, linked = false) => {
   return [label, { ...item, href: linked ? phoneCreatedRecording
     : name === session ? '#artboard-DS-Audio-Phone' : phoneTo('RecordingNext') }];
 };
-const phoneGmButton = (name) => button('Открыть экран мастера', { icon: 'board', variant: 'secondary', href: name === nextSession ? '#artboard-DS-Board-Created' : '#artboard-DS-Board-Gm' });
+const phoneGmButton = (name) => button('Открыть экран мастера', { icon: 'board', variant: 'secondary', href: name === nextSession ? '#artboard-DS-Board-Phone-Created' : '#artboard-DS-Board-Phone-Gm' });
 const phoneLead = (player = false, name = session) =>
   k('PageHeader', { title: name, breadcrumbs: '{{crumbs}}', menu: !player, access: !player, save: player ? undefined : 'saved' })
   + properties + (player ? '' : phoneGmButton(name) + block('p', '{{recLink}}', { editable: true }) + block('p', makeGmLinkAttr(name), { editable: true }));
@@ -264,7 +264,8 @@ const phoneRecording = k('BottomSheet', { title: 'Создать аудиоза�
 function phoneBoards() {
   // Session links in the phone boards go to their phone boards.
   const phoneSessionLinks = (b) => ({ ...b, html: b.html.replace(/#artboard-DS-Session-(Database|Empty|Plan|Player)(?![A-Za-z-])/g,
-    (m, stem) => phoneTo(stem === 'Database' ? '' : stem)) });
+    (m, stem) => phoneTo(stem === 'Database' ? '' : stem))
+    .replace(/#artboard-DS-Board-(Gm|Created)(?![A-Za-z-])/g, '#artboard-DS-Board-Phone-$1') });
   const pb = (stem, title, height, parts, vals) => phoneSessionLinks(phoneDatabaseLinks(phoneBoard('DS-Session-Phone' + (stem ? '-' + stem : ''), title, height, { bar: phoneBar, ...parts }, vals)));
   return [
     pb('', 'Сессии · телефон, список', 844, { body: phoneSessions }, phoneSessionVals()),
