@@ -52,6 +52,11 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0044](0044-session-plan-catalog.md) | Use the record and editor components for session plans | Accepted |
 | [0045](0045-ai-connection-provider-address-models.md) | AI connection: provider, address and a model per task | Accepted |
 | [0046](0046-side-peek-half-screen-page.md) | Side peek as a half-screen editable page | Accepted |
+| [0047](0047-screens-09-01-milestone.md) | Screen 9, screen 1 and the open findings as one milestone | Accepted |
+| [0048](0048-gm-screen-board-per-session.md) | The GM screen is a board per session | Accepted |
+| [0049](0049-board-chat-and-module-extensions.md) | Board chat with module extensions, and dice as a TTRPG extension | Accepted |
+| [0050](0050-dice-block.md) | Dice block on pages | Accepted |
+| [0051](0051-table-column-wrapping.md) | Names in tables stay on one line | Accepted |
 
 ## Writing an ADR
 

@@ -65,6 +65,12 @@ The validator searches the artboards on current canvas pages for the phrases in 
 | Local recognition helper | Локальный помощник, Помощник распознавания | Local helper | |
 | Pairing code | Код подключения | Pairing code | `Код задания` |
 | Recognize (speech) | Распознать | Recognize | `Обработать запись` |
+| GM screen (TTRPG board) | Экран мастера | GM screen | |
+| Board chat | Чат | Chat | `Комментарии доски` |
+| Dice roll (TTRPG module) | Бросок | Roll | `Ролл` |
+| Roll log | Только броски (chat filter) | Rolls only | `Лог бросков` |
+| Dice block (TTRPG module) | Бросок кубиков | Dice block | |
+| Board item preview without access | Нет доступа к материалу | No access to this item | |
 
 ## Archived Canvas Pages
 

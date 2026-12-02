@@ -1,6 +1,6 @@
 # User Stories
 
-The release groups retain the IDs and horizons from the product brief. The [screen map](../design/screens.md) maps first-release stories to design surfaces. US-46 to US-54 come from the architecture draft (practical work 2). [ADR 0011](../decisions/0011-triage-architecture-draft-stories.md) records which were accepted, deferred, or rejected. US-50 and US-51 were rejected and their IDs stay unused. US-55 to US-58 were added during design.
+The release groups retain the IDs and horizons from the product brief. The [screen map](../design/screens.md) maps first-release stories to design surfaces. US-46 to US-54 come from the architecture draft (practical work 2). [ADR 0011](../decisions/0011-triage-architecture-draft-stories.md) records which were accepted, deferred, or rejected. US-50 and US-51 were rejected and their IDs stay unused. US-55 to US-59 were added during design.
 
 ## First Release
 
@@ -100,7 +100,7 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 
 **Simple dice rolls.** As a participant, I want to make simple dice rolls so I can resolve game situations within KMS.
 
-**Scope.** Expressions take the form NdM with an optional integer modifier. A roll log records the author, time, expression, and result. An invalid expression is rejected with an explanation.
+**Scope.** Expressions take the form NdM with an optional integer modifier. A roll log records the author, time, expression, and result. An invalid expression is rejected with an explanation. Rolls are a TTRPG extension of the board chat ([US-59](#us-59), [ADR 0049](../decisions/0049-board-chat-and-module-extensions.md)) and a dice block on pages ([ADR 0050](../decisions/0050-dice-block.md)).
 
 ### US-22
 
@@ -181,6 +181,12 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 **Personal workspace home.** As a member, I want to arrange my workspace home from database views, recent materials, page previews, and links so the material I need is one step from search.
 
 **Scope.** New members start from the workspace default. Members with permission set the default from their own layout, and returning to the default asks for confirmation. See [Workspace Home](overview.md#workspace-home).
+
+### US-59
+
+**Board chat.** As a participant, I want a chat beside a board so the people looking at it can talk and roll dice in one place.
+
+**Scope.** Everyone who can open the board shares its chat. Modules extend the chat with their own controls and messages, marked as the module's. See [ADR 0049](../decisions/0049-board-chat-and-module-extensions.md).
 
 ## Later Releases
 
