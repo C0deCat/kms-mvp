@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Илмар Ворс · ошибка в выражении блока</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+      <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="НПС" count="48" href="#artboard-DS-Database-Table" current="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31" href="#artboard-DS-Database-Location"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции" href="#artboard-DS-Database-Faction"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14" href="#artboard-DS-Session-Database"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Случайные встречи" href="#artboard-DS-Database-Random"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
+      <x-import component-from-global-scope="Kms.NavItem" icon="lock" label="Сессия 14 · экран мастера" href="#artboard-DS-Board-Gm"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Карта региона" href="#artboard-DS-Board-Group"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="9"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="4" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Карты" count="2" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="3" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)">
+  <div style="max-width: 1040px; display: flex; flex-direction: column; gap: 24px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="Илмар Ворс" breadcrumbs="{{crumbs}}" save="saved" access-label="Вика и Аня" access-icon="users" menu="{{no}}"></x-import>
+<div style="max-width: 760px; display: flex; flex-direction: column; gap: 14px">
+    <x-import component-from-global-scope="Kms.PropertyList" items="{{properties}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" content="Смотритель моста через Северную переправу." editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.DiceBlock" label="Урон копьём" expression="1d8+" editing="{{yes}}" error="После «+» нужно целое число, например 1d8+3."></x-import>
+</div>
+  </div>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "crumbs": [
+        {
+          "text": "Базы",
+          "href": "#artboard-DS-Database-Table"
+        },
+        {
+          "text": "НПС",
+          "href": "#artboard-DS-Database-Table"
+        },
+        {
+          "text": "Илмар Ворс"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Локация",
+          "icon": "relation",
+          "value": {
+            "kind": "relation",
+            "text": "Северная переправа"
+          }
+        },
+        {
+          "label": "Отношение",
+          "icon": "select",
+          "value": {
+            "kind": "select",
+            "text": "Союзник",
+            "tone": "success"
+          }
+        },
+        {
+          "label": "КД",
+          "icon": "number",
+          "value": "15"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

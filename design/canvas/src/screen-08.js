@@ -61,9 +61,18 @@ const linkCardProps = (row) => [
 ];
 const card = (titleText, href, label, data) => k('Block', { kind: 'custom' },
   k('RecordCard', { callNumber: label, title: titleText, href, properties: data }));
+// The Sessions template also links the session's GM screen board, created on first use (ADR 0048).
+const makeGmLink = (name) => ['Экран мастера: ', name === nextSession
+  ? { page: name + ' · экран мастера', icon: 'board', missing: true, missingNote: 'ещё не создан', href: '#artboard-DS-Board-Created' }
+  : { page: name + ' · экран мастера', icon: 'board', href: '#artboard-DS-Board-Gm' }];
 const lead = (player = false, actions = '', name = session) =>
-  heading(name, { access: !player, save: player ? undefined : 'saved' }, actions) + inColumn(properties + (player ? '' : block('p', '{{recLink}}', { editable: true })));
-const gmButton = button('Открыть экран мастера', { icon: 'board', size: 'sm', variant: 'secondary' });
+  heading(name, { access: !player, save: player ? undefined : 'saved' }, actions)
+  + inColumn(properties + (player ? '' : block('p', '{{recLink}}', { editable: true }) + block('p', makeGmLinkAttr(name), { editable: true })));
+const makeGmLinkAttr = (name) => (name === nextSession ? '{{gmLinkNext}}' : '{{gmLink}}');
+const gmButtonFor = (name) => button('Открыть экран мастера', { icon: 'board', size: 'sm', variant: 'secondary', href: name === nextSession ? '#artboard-DS-Board-Created' : '#artboard-DS-Board-Gm' });
+const gmButton = gmButtonFor(session);
+const gmButtonNext = gmButtonFor(nextSession);
+const gmLinks = { gmLink: makeGmLink(session), gmLinkNext: makeGmLink(nextSession) };
 const linkedView = (player) => k('LinkedView', {
   title: sourceTitle, href: db(player ? 'Player' : 'Table'), subtitle: '{{linkedSubtitle}}',
   columns: '{{linkedCols}}', rows: '{{linkedRows}}', minWidth: '{{tableWidth}}', editable: !player, footer: false,
@@ -81,7 +90,7 @@ const filter = k('FilterBuilder', { group: '{{group}}', applyHref: to('Plan'), c
 const activeBlock = (contents) => inColumn(block('p', null, { placeholder: 'Введите текст или «/» для выбора блока', editable: true, active: true }) + contents);
 
 function plan(stem, label, options = {}) {
-  const { player = false, inserted = false, panel, linked = false, configureView = false, height = player ? 1320 : 1580 } = options;
+  const { player = false, inserted = false, panel, linked = false, configureView = false, height = player ? 1320 : 1610 } = options;
   const rows = player ? playerNpcRows : npcRows;
   const narrative = block('h2', 'Сцены') + block('ul', '{{scenes}}', { editable: !player }) +
     block('h2', 'НПС') + card(npc, db(player ? 'PlayerRecord' : 'Record'), 'NPC 017', '{{leadCard}}') +
@@ -94,7 +103,7 @@ function plan(stem, label, options = {}) {
     k('Backlinks', { items: '{{links}}' });
   return artboard(stem, label, height,
     lead(player, player ? '' : gmButton) + inColumn(narrative), {
-      crumbs: crumbs(session, player), properties: planProperties(player), ...(!player && { recLink: makeRecLink(session, linked) }),
+      ...(!player && gmLinks), crumbs: crumbs(session, player), properties: planProperties(player), ...(!player && { recLink: makeRecLink(session, linked) }),
       scenes: visibleScenes, events: visibleEvents, hooks: visibleHooks,
       ...(!player && { audience }), linkedCols: dbColumns, linkedRows: linkedRows(player), tableWidth: 670,
       linkedSubtitle: [{ text: 'База «НПС»', href: db(player ? 'Player' : 'Table') }, 'Сессия: Сессия 14'],
@@ -157,26 +166,26 @@ export function boards() {
     list('Templates', 'Сессии · шаблон плана', { menu: true }),
     list('Peek', 'Сессия 14 · боковой просмотр', { peek: true }),
     plan('Plan', 'Сессия 14 · план мастера'),
-    plan('Insert', 'Сессия 14 · меню вставки карточки', { panel: insertion, height: 1810 }),
-    plan('Picker', 'Сессия 14 · выбор карточки', { panel: picker(), height: 1840 }),
-    plan('PickerEmpty', 'Сессия 14 · поиск карточек без результатов', { panel: picker(true), height: 1820 }),
-    plan('CardAdded', 'Сессия 14 · карточка добавлена', { inserted: true, height: 1700 }),
+    plan('Insert', 'Сессия 14 · меню вставки карточки', { panel: insertion, height: 1830 }),
+    plan('Picker', 'Сессия 14 · выбор карточки', { panel: picker(), height: 1860 }),
+    plan('PickerEmpty', 'Сессия 14 · поиск карточек без результатов', { panel: picker(true), height: 1840 }),
+    plan('CardAdded', 'Сессия 14 · карточка добавлена', { inserted: true, height: 1720 }),
     plan('ViewInsert', 'Сессия 14 · вставка связанного представления', { panel: linkedPicker, configureView: true, height: 1600 }),
     plan('ViewSettings', 'Сессия 14 · фильтр связанного представления', {
       configureView: true, height: 1900,
       panel: k('Field', { label: 'Исходная база', kind: 'select', options: '{{databases}}', value: 'НПС' }) + filter,
     }),
     artboard('Recording', 'Сессия 14 · создание аудиозаписи', 960, lead(false, gmButton) + createRecording(session, 'Plan', 'server'), {
-      crumbs: crumbs(session), properties: planProperties(), recLink: makeRecLink(session), modes, dialogWidth: 580,
+      ...gmLinks, crumbs: crumbs(session), properties: planProperties(), recLink: makeRecLink(session), modes, dialogWidth: 580,
     }),
     plan('RecordingLinked', 'Сессия 14 · ссылка на аудиозапись', { linked: true }),
     artboard('Empty', 'Сессия 15 · план из шаблона', 1080,
-      lead(false, gmButton, nextSession) + inColumn(emptyBody), {
-        crumbs: crumbs(nextSession), properties: templateProperties, recLink: makeRecLink(nextSession),
+      lead(false, gmButtonNext, nextSession) + inColumn(emptyBody), {
+        ...gmLinks, crumbs: crumbs(nextSession), properties: templateProperties, recLink: makeRecLink(nextSession),
       }),
     artboard('RecordingNext', 'Сессия 15 · создание аудиозаписи', 960,
-      lead(false, gmButton, nextSession) + createRecording(nextSession, 'Empty', 'local'), {
-        crumbs: crumbs(nextSession), properties: templateProperties, recLink: makeRecLink(nextSession), modes, dialogWidth: 580,
+      lead(false, gmButtonNext, nextSession) + createRecording(nextSession, 'Empty', 'local'), {
+        ...gmLinks, crumbs: crumbs(nextSession), properties: templateProperties, recLink: makeRecLink(nextSession), modes, dialogWidth: 580,
       }),
     plan('Player', 'Сессия 14 · план игрока', { player: true }),
   ];

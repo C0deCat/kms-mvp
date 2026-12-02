@@ -1,0 +1,9 @@
+<!-- @dsCard group="Boards" height=220 -->
+<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
+<div id="root" style="padding: 16px; background: var(--ground);"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('div', { style: { position: 'relative', height: 180 } }, h(K.BoardItem, { kind: 'note', x: 0, y: 0, w: 200, h: 120, text: 'Сторожка у моста', tone: 'sky' }), h(K.BoardItem, { kind: 'hidden', x: 230, y: 0, w: 240 }))));
+})();
+</script>

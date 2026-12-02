@@ -1164,7 +1164,7 @@
     },
     "DS-Session-Plan.dc.html": {
       "expand": "fill",
-      "h": 1580,
+      "h": 1610,
       "page": "screen-08",
       "title": "Сессия 14 · план мастера",
       "w": 1440,
@@ -1173,7 +1173,7 @@
     },
     "DS-Session-Insert.dc.html": {
       "expand": "fill",
-      "h": 1810,
+      "h": 1830,
       "page": "screen-08",
       "title": "Сессия 14 · меню вставки карточки",
       "w": 1440,
@@ -1182,7 +1182,7 @@
     },
     "DS-Session-Picker.dc.html": {
       "expand": "fill",
-      "h": 1840,
+      "h": 1860,
       "page": "screen-08",
       "title": "Сессия 14 · выбор карточки",
       "w": 1440,
@@ -1191,21 +1191,21 @@
     },
     "DS-Session-PickerEmpty.dc.html": {
       "expand": "fill",
-      "h": 1820,
+      "h": 1840,
       "page": "screen-08",
       "title": "Сессия 14 · поиск карточек без результатов",
       "w": 1440,
       "x": 0,
-      "y": 2980
+      "y": 3000
     },
     "DS-Session-CardAdded.dc.html": {
       "expand": "fill",
-      "h": 1700,
+      "h": 1720,
       "page": "screen-08",
       "title": "Сессия 14 · карточка добавлена",
       "w": 1440,
       "x": 1520,
-      "y": 2980
+      "y": 3000
     },
     "DS-Session-ViewInsert.dc.html": {
       "expand": "fill",
@@ -1214,7 +1214,7 @@
       "title": "Сессия 14 · вставка связанного представления",
       "w": 1440,
       "x": 3040,
-      "y": 2980
+      "y": 3000
     },
     "DS-Session-ViewSettings.dc.html": {
       "expand": "fill",
@@ -1223,7 +1223,7 @@
       "title": "Сессия 14 · фильтр связанного представления",
       "w": 1440,
       "x": 0,
-      "y": 4920
+      "y": 4960
     },
     "DS-Session-Recording.dc.html": {
       "expand": "fill",
@@ -1232,16 +1232,16 @@
       "title": "Сессия 14 · создание аудиозаписи",
       "w": 1440,
       "x": 1520,
-      "y": 4920
+      "y": 4960
     },
     "DS-Session-RecordingLinked.dc.html": {
       "expand": "fill",
-      "h": 1580,
+      "h": 1610,
       "page": "screen-08",
       "title": "Сессия 14 · ссылка на аудиозапись",
       "w": 1440,
       "x": 3040,
-      "y": 4920
+      "y": 4960
     },
     "DS-Session-Empty.dc.html": {
       "expand": "fill",
@@ -1250,7 +1250,7 @@
       "title": "Сессия 15 · план из шаблона",
       "w": 1440,
       "x": 0,
-      "y": 6940
+      "y": 6980
     },
     "DS-Session-Player.dc.html": {
       "expand": "fill",
@@ -1259,7 +1259,7 @@
       "title": "Сессия 14 · план игрока",
       "w": 1440,
       "x": 3040,
-      "y": 6940
+      "y": 6980
     },
     "DS-Session-RecordingNext.dc.html": {
       "expand": "fill",
@@ -1268,7 +1268,7 @@
       "title": "Сессия 15 · создание аудиозаписи",
       "w": 1440,
       "x": 1520,
-      "y": 6940
+      "y": 6980
     },
     "DS-Settings-KeyChecking.dc.html": {
       "expand": "fill",
@@ -1413,6 +1413,141 @@
       "w": 1440,
       "x": 9120,
       "y": 2020
+    },
+    "DS-Board-Created.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "page": "screen-09",
+      "title": "Сессия 15 · экран мастера · создана",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Board-Gm.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "DS-Board-Edit.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Экран мастера · добавление карточки",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "DS-Board-Peek.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Экран мастера · карточка в боковом просмотре",
+      "w": 1440,
+      "x": 0,
+      "y": 1080
+    },
+    "DS-Board-Roll.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Экран мастера · бросок в чате",
+      "w": 1440,
+      "x": 1520,
+      "y": 1080
+    },
+    "DS-Board-RollLog.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Экран мастера · только броски",
+      "w": 1440,
+      "x": 3040,
+      "y": 1080
+    },
+    "DS-Board-RollError.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Экран мастера · ошибка в выражении",
+      "w": 1440,
+      "x": 0,
+      "y": 2100
+    },
+    "DS-Board-NoModule.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Чат без модуля НРИ",
+      "w": 1440,
+      "x": 1520,
+      "y": 2100
+    },
+    "DS-Board-Share.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Карта региона · доступ группе",
+      "w": 1440,
+      "x": 3040,
+      "y": 2100
+    },
+    "DS-Board-Group.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Карта региона",
+      "w": 1440,
+      "x": 0,
+      "y": 3120
+    },
+    "DS-Board-Player.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Карта региона · вид игрока",
+      "w": 1440,
+      "x": 1520,
+      "y": 3120
+    },
+    "DS-Board-NoAccess.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Ссылка на закрытую доску · вид игрока",
+      "w": 1440,
+      "x": 3040,
+      "y": 3120
+    },
+    "DS-Board-DiceInsert.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "page": "screen-09",
+      "title": "Илмар Ворс · вставка броска кубиков",
+      "w": 1440,
+      "x": 0,
+      "y": 4140
+    },
+    "DS-Board-DiceBlock.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "screen-09",
+      "title": "Илмар Ворс · блоки броска",
+      "w": 1440,
+      "x": 1520,
+      "y": 4140
+    },
+    "DS-Board-DiceEdit.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Илмар Ворс · ошибка в выражении блока",
+      "w": 1440,
+      "x": 3040,
+      "y": 4140
     }
   },
   "createdOnFiles": {
@@ -1552,6 +1687,14 @@
       "kind": "title1",
       "page": "screen-08",
       "text": "План сессии · подготовка и вид игрока",
+      "maxW": 4480,
+      "x": 0,
+      "y": -300
+    },
+    "screen-09-title": {
+      "kind": "title1",
+      "page": "screen-09",
+      "text": "Экран мастера и доска группы · доска сессии, чат с бросками модуля НРИ, блок броска кубиков",
       "maxW": 4480,
       "x": 0,
       "y": -300
@@ -1706,6 +1849,21 @@
     "DS-Session-Empty.dc.html",
     "DS-Session-RecordingNext.dc.html",
     "DS-Session-Player.dc.html",
+    "DS-Board-Created.dc.html",
+    "DS-Board-Gm.dc.html",
+    "DS-Board-Edit.dc.html",
+    "DS-Board-Peek.dc.html",
+    "DS-Board-Roll.dc.html",
+    "DS-Board-RollLog.dc.html",
+    "DS-Board-RollError.dc.html",
+    "DS-Board-NoModule.dc.html",
+    "DS-Board-Share.dc.html",
+    "DS-Board-Group.dc.html",
+    "DS-Board-Player.dc.html",
+    "DS-Board-NoAccess.dc.html",
+    "DS-Board-DiceInsert.dc.html",
+    "DS-Board-DiceBlock.dc.html",
+    "DS-Board-DiceEdit.dc.html",
     "DS-Settings-KeyChecking.dc.html",
     "DS-Settings-KeyCompatible.dc.html",
     "DS-Settings-KeyUnreachable.dc.html",
@@ -1756,6 +1914,10 @@
     {
       "id": "screen-08",
       "name": "8 · Session Plan"
+    },
+    {
+      "id": "screen-09",
+      "name": "9 · GM Screen and Group Canvas"
     },
     {
       "id": "screen-10",

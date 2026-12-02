@@ -134,7 +134,7 @@ export interface BacklinksProps { items: { title: string; href?: string; icon?: 
 export declare function Backlinks(props: BacklinksProps): React.ReactElement | null;
 export interface BlockMenuProps { label?: string; focusAccess?: boolean; first?: boolean; last?: boolean; }
 export declare function BlockMenu(props: BlockMenuProps): React.ReactElement | null;
-export interface InsertMenuProps { query?: string; focused?: number; recordCards?: boolean; }
+export interface InsertMenuProps { query?: string; focused?: number; recordCards?: boolean; /** Adds the TTRPG module's blocks in their own group (ADR 0050). */ moduleBlocks?: boolean; }
 export declare function InsertMenu(props: InsertMenuProps): React.ReactElement | null;
 export interface AccessMember { name: string; initial?: string; you?: boolean; level: string; hint?: string; fixed?: boolean; }
 export interface AccessPanelProps { title?: string; inherited?: string; members?: AccessMember[]; general?: { label: string; hint?: string; level: string }; footer?: string; addLabel?: string; addPlaceholder?: string; readOnly?: boolean; modal?: boolean; style?: React.CSSProperties; }
@@ -245,3 +245,23 @@ export interface RecordPeekProps { title: string; icon?: string; layout?: 'card'
 export declare function RecordPeek(props: RecordPeekProps): React.ReactElement;
 export interface TemplateMenuProps { blankHref?: string; readOnly?: boolean; createTemplateHref?: string; items: { name: string; createHref?: string; editHref?: string }[]; }
 export declare function TemplateMenu(props: TemplateMenuProps): React.ReactElement;
+
+/** Screen 9 (ADR 0048–0050). */
+export interface BoardItemProps { kind: 'note' | 'text' | 'shape' | 'arrow' | 'image' | 'page' | 'hidden'; x: number; y: number; w?: number; h?: number; x2?: number; y2?: number; tone?: 'amber' | 'sky' | 'moss'; shape?: 'rect' | 'ellipse'; text?: string; author?: string; title?: string; kindLabel?: string; icon?: string; excerpt?: InlinePart[] | string; properties?: { label: string; value: unknown }[]; href?: string; src?: string; alt?: string; caption?: string; label?: string; selected?: boolean; }
+export declare function BoardItem(props: BoardItemProps): React.ReactElement | null;
+export interface BoardToolbarProps { active?: 'select' | 'text' | 'note' | 'shape' | 'arrow' | 'image' | 'page'; }
+export declare function BoardToolbar(props: BoardToolbarProps): React.ReactElement | null;
+export interface BoardCanvasProps { items?: BoardItemProps[]; label?: string; height?: number; tool?: BoardToolbarProps['active']; readOnly?: boolean; modeLabel?: string; zoom?: string; emptyTitle?: string; emptyDescription?: string; children?: React.ReactNode; }
+export declare function BoardCanvas(props: BoardCanvasProps): React.ReactElement | null;
+export interface RollResultProps { expression: string; dice: number[]; modifier?: number; total: number; size?: 'md' | 'lg'; }
+export declare function RollResult(props: RollResultProps): React.ReactElement | null;
+export interface ModuleBadgeProps { children?: React.ReactNode; }
+export declare function ModuleBadge(props: ModuleBadgeProps): React.ReactElement | null;
+export interface DiceComposerProps { expression?: string; error?: InlinePart[] | string; module?: string; }
+export declare function DiceComposer(props: DiceComposerProps): React.ReactElement | null;
+export interface ChatMessageProps { kind?: 'text' | 'roll' | 'event'; author?: string; time: string; you?: boolean; text?: InlinePart[] | string; module?: string; label?: string; expression?: string; dice?: number[]; modifier?: number; total?: number; }
+export declare function ChatMessage(props: ChatMessageProps): React.ReactElement | null;
+export interface ChatPanelProps { title?: string; audience?: string; private?: boolean; messages?: ChatMessageProps[]; filter?: 'all' | 'rolls'; allHref?: string; rollsHref?: string; closeHref?: string; dice?: DiceComposerProps; draft?: string; readOnly?: boolean; readOnlyNote?: string; emptyTitle?: string; emptyDescription?: string; }
+export declare function ChatPanel(props: ChatPanelProps): React.ReactElement | null;
+export interface DiceBlockProps { label: string; expression: string; editing?: boolean; error?: InlinePart[] | string; module?: string; last?: { dice: number[]; modifier?: number; total: number; author: string; time: string; expression?: string }; history?: { author: string; time: string; expression: string; total: number }[]; }
+export declare function DiceBlock(props: DiceBlockProps): React.ReactElement | null;

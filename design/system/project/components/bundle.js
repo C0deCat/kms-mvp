@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"WorkspaceMenu"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"},{"name":"Field"},{"name":"AudienceChoice"},{"name":"Stepper"},{"name":"FieldMapping"},{"name":"ImportReport"},{"name":"TaskProgress"},{"name":"PdfViewer"},{"name":"FragmentActions"},{"name":"AudioPlayer"},{"name":"TranscriptTable"},{"name":"RecapDraft"},{"name":"SettingsWindow"},{"name":"SettingRow"},{"name":"MemberList"},{"name":"AiConnection"},{"name":"SourceVersionList"},{"name":"FilterBuilder"},{"name":"PropertyMenu"},{"name":"RecordPeek"},{"name":"PropertyList"},{"name":"TemplateMenu"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"WorkspaceMenu"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"},{"name":"Field"},{"name":"AudienceChoice"},{"name":"Stepper"},{"name":"FieldMapping"},{"name":"ImportReport"},{"name":"TaskProgress"},{"name":"PdfViewer"},{"name":"FragmentActions"},{"name":"AudioPlayer"},{"name":"TranscriptTable"},{"name":"RecapDraft"},{"name":"SettingsWindow"},{"name":"SettingRow"},{"name":"MemberList"},{"name":"AiConnection"},{"name":"SourceVersionList"},{"name":"FilterBuilder"},{"name":"PropertyMenu"},{"name":"RecordPeek"},{"name":"PropertyList"},{"name":"TemplateMenu"},{"name":"BoardCanvas"},{"name":"BoardToolbar"},{"name":"BoardItem"},{"name":"RollResult"},{"name":"ModuleBadge"},{"name":"DiceComposer"},{"name":"ChatMessage"},{"name":"ChatPanel"},{"name":"DiceBlock"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -24,6 +24,16 @@
     search: 'M5 11a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M15.5 15.5L20 20',
     chevronDown: 'M6 9l6 6 6-6',
     chevronUp: 'M6 15l6-6 6 6',
+    cursor: 'M6 3l12 7-5.5 1.5L10 17z',
+    note: 'M5 4h14v10l-6 6H5z M13 20v-6h6',
+    shape: 'M4 4h9v9H4z M14 17a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0',
+    arrowRight: 'M4 12h15 M13 6l6 6-6 6',
+    minus: 'M5 12h14',
+    fit: 'M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5',
+    send: 'M4 12l16-8-5 16-3-7z M12 13l8-9',
+    chat: 'M4 5h16v11H10l-5 4v-4H4z',
+    puzzle: 'M9 4a2 2 0 1 1 4 0v1h4v4h1a2 2 0 1 1 0 4h-1v5H13v-1a2 2 0 1 0-4 0v1H5v-5h1a2 2 0 1 0 0-4H5V5h4z',
+    eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
     chevronUpDown: 'M8 10l4-4 4 4 M8 14l4 4 4-4',
     chevronRight: 'M9 6l6 6-6 6',
     settings: 'M4 7h9 M17 7h3 M15 5v4 M4 17h3 M11 17h9 M9 15v4',
@@ -672,8 +682,9 @@
       if (p.strong) return h('strong', { key: i }, p.strong);
       if (p.em) return h('em', { key: i }, p.em);
       // A link whose target does not exist yet. Following it offers to create the target with the link's name (ADR 0038).
-      if (p.page && p.missing) return h('a', { key: i, href: p.href || '#', className: 'kms-pagelink kms-pagelink--missing', 'aria-label': p.page + ' — ещё не создана, создать' },
-        h(Icon, { name: p.icon || 'page', size: 15, strokeWidth: 1.6 }), p.page, h('span', { className: 'kms-pagelink__note', 'aria-hidden': 'true' }, ' (ещё не создана)'));
+      // `missingNote` agrees with the target's gender, for example «ещё не создан» for a GM screen board.
+      if (p.page && p.missing) return h('a', { key: i, href: p.href || '#', className: 'kms-pagelink kms-pagelink--missing', 'aria-label': p.page + ' — ' + (p.missingNote || 'ещё не создана') + ', создать' },
+        h(Icon, { name: p.icon || 'page', size: 15, strokeWidth: 1.6 }), p.page, h('span', { className: 'kms-pagelink__note', 'aria-hidden': 'true' }, ' (' + (p.missingNote || 'ещё не создана') + ')'));
       if (p.page) return h('a', { key: i, href: p.href || '#', className: 'kms-pagelink' }, h(Icon, { name: p.icon || 'page', size: 15, strokeWidth: 1.6 }), p.page);
       if (p.deleted) return h('span', { key: i, className: 'kms-pagelink kms-pagelink--deleted', title: 'Страница удалена' }, h(Icon, { name: 'page', size: 15, strokeWidth: 1.6 }), h('s', null, p.deleted), h('span', { className: 'kms-pagelink__note' }, ' (страница удалена)'));
       if (p.link) return h('a', { key: i, href: p.href || '#' }, p.link);
@@ -894,6 +905,8 @@
     var menuGroups = props.recordCards
       ? INSERT_GROUPS.concat([{ label: 'Записи', items: [{ icon: 'card', title: 'Карточка записи', hint: 'Выбрать существующую запись из базы' }] }])
       : INSERT_GROUPS;
+    // Module blocks come last, in a group named after the module (ADR 0050).
+    if (props.moduleBlocks) menuGroups = menuGroups.concat([{ label: 'Модуль НРИ', items: [{ icon: 'dice', title: 'Бросок кубиков', hint: 'Бросок по выражению NdM+K с историей' }] }]);
     var groups = menuGroups.map(function (g) {
       return { label: g.label, items: g.items.filter(function (it) { return !q || it.title.toLowerCase().indexOf(q) >= 0; }) };
     }).filter(function (g) { return g.items.length; });
@@ -1816,7 +1829,192 @@
       props.readOnly ? null : h(Button, { size: 'sm', variant: 'text', icon: 'plus', href: props.createTemplateHref }, 'Новый шаблон'));
   }
 
+  // ---- Boards, board chat and dice (screen 9, ADR 0048–0050) ----
+
+  var BOARD_TOOLS = [
+    { id: 'select', icon: 'cursor', label: 'Выбор', key: 'V' },
+    { id: 'text', icon: 'text', label: 'Текст', key: 'T' },
+    { id: 'note', icon: 'note', label: 'Заметка', key: 'N' },
+    { id: 'shape', icon: 'shape', label: 'Фигура', key: 'R' },
+    { id: 'arrow', icon: 'arrowRight', label: 'Стрелка', key: 'A' },
+    { id: 'image', icon: 'image', label: 'Изображение', key: 'I' },
+    { id: 'page', icon: 'page', label: 'Страница или запись', key: 'P' }
+  ];
+
+  // The board's tools: one tab stop, arrow keys between tools; readers get no toolbar.
+  function BoardToolbar(props) {
+    var active = props.active || 'select';
+    return h('div', { role: 'toolbar', 'aria-label': 'Инструменты доски', 'aria-orientation': 'vertical', className: 'kms-boardtools' },
+      BOARD_TOOLS.map(function (t) {
+        var on = t.id === active;
+        return h('button', { key: t.id, type: 'button', className: 'kms-boardtools__tool', 'aria-pressed': String(on), tabIndex: on ? 0 : -1,
+            'aria-label': t.label, 'aria-keyshortcuts': t.key, title: t.label + ' · ' + t.key },
+          h(Icon, { name: t.icon, size: 20, strokeWidth: 1.6 }));
+      }));
+  }
+
+  function num(v, d) { var n = Number(v); return v === undefined || v === null || isNaN(n) ? d : n; }
+
+  // One item on a board. Positions are in board pixels. A preview of a material the viewer cannot open
+  // is replaced by the neutral `hidden` placeholder: no title, type or excerpt (ADR 0048, US-49).
+  function BoardItem(props) {
+    var kind = props.kind || 'note';
+    var x = num(props.x, 0), y = num(props.y, 0);
+    var arrowId = React.useId ? React.useId() : 'kms-ar';
+    if (kind === 'arrow') {
+      var x2 = num(props.x2, x + 120), y2 = num(props.y2, y);
+      var left = Math.min(x, x2) - 10, top = Math.min(y, y2) - 10, w = Math.abs(x2 - x) + 20, hgt = Math.abs(y2 - y) + 20;
+      return h('svg', { className: cx('kms-bitem', 'kms-bitem--arrow', props.selected && 'kms-bitem--selected'), style: { left: left, top: top, width: w, height: hgt },
+          viewBox: '0 0 ' + w + ' ' + hgt, role: 'img', 'aria-label': props.label || 'Стрелка' },
+        h('defs', null, h('marker', { id: arrowId, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' },
+          h('path', { d: 'M0 0L10 5L0 10z', fill: 'currentColor' }))),
+        h('line', { x1: x - left, y1: y - top, x2: x2 - left, y2: y2 - top, stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', markerEnd: 'url(#' + arrowId + ')' }));
+    }
+    var style = { left: x, top: y, width: num(props.w, 200), height: num(props.h, undefined) };
+    var handles = props.selected ? ['nw', 'ne', 'sw', 'se'].map(function (c) { return h('span', { key: c, className: 'kms-bitem__handle kms-bitem__handle--' + c, 'aria-hidden': 'true' }); }) : null;
+    var cls = cx('kms-bitem', 'kms-bitem--' + kind, kind === 'note' && 'kms-bitem--tone-' + (props.tone || 'amber'), kind === 'shape' && props.shape === 'ellipse' && 'kms-bitem--ellipse', props.selected && 'kms-bitem--selected');
+    if (kind === 'hidden') {
+      return h('div', { className: cls, style: style, role: 'note' }, h(Icon, { name: 'lock', size: 18, color: 'var(--ink-muted)' }),
+        h('span', null, h('strong', null, 'Нет доступа к материалу'), h('span', null, 'Его видят участники с доступом.')), handles);
+    }
+    if (kind === 'page') {
+      return h('a', { className: cls, style: style, href: props.href || '#' },
+        h('span', { className: 'kms-bitem__kind' }, h(Icon, { name: props.icon || 'page', size: 15, color: 'var(--navy)' }), props.kindLabel || 'Страница'),
+        h('span', { className: 'kms-bitem__title' }, props.title),
+        props.excerpt ? h('span', { className: 'kms-bitem__excerpt' }, renderParts(props.excerpt)) : null,
+        props.properties ? h('span', { className: 'kms-bitem__props' }, props.properties.map(function (p) {
+          return h('span', { key: p.label }, h('span', null, p.label), ' ', renderCell(p.value));
+        })) : null, handles);
+    }
+    if (kind === 'image') {
+      return h('figure', { className: cls, style: style }, h('img', { src: props.src, alt: props.alt || '' }), props.caption ? h('figcaption', null, props.caption) : null, handles);
+    }
+    if (kind === 'text') return h('div', { className: cls, style: style }, h('p', null, props.text), handles);
+    if (kind === 'shape') return h('div', { className: cls, style: style, role: 'img', 'aria-label': props.label || props.text || 'Фигура' }, props.text ? h('span', null, props.text) : null, handles);
+    return h('div', { className: cls, style: style, role: 'note' }, h('p', null, props.text), props.author ? h('span', { className: 'kms-bitem__author' }, props.author) : null, handles);
+  }
+
+  // The board surface: a dotted canvas with its items, the toolbar for editors, zoom, and the empty state.
+  function BoardCanvas(props) {
+    var items = props.items || [];
+    return h('section', { className: 'kms-board', 'aria-label': props.label || 'Доска', style: { height: num(props.height, 720) } },
+      h('div', { className: 'kms-board__surface' }, items.map(function (it, i) { return h(BoardItem, Object.assign({ key: i }, it)); })),
+      props.readOnly ? h('span', { className: 'kms-board__mode' }, h(Icon, { name: 'eye', size: 15 }), props.modeLabel || 'Только просмотр')
+        : h(BoardToolbar, { active: props.tool }),
+      !items.length && props.emptyTitle ? h('div', { className: 'kms-board__empty' },
+        h(EmptyState, { icon: 'board', title: props.emptyTitle, description: props.emptyDescription }, props.children)) : (items.length ? props.children : null),
+      h('div', { className: 'kms-board__zoom', role: 'group', 'aria-label': 'Масштаб' },
+        h(Button, { variant: 'ghost', size: 'sm', icon: 'minus', iconOnly: true, ariaLabel: 'Уменьшить' }),
+        h('span', { className: 'kms-board__zoomvalue' }, props.zoom || '100 %'),
+        h(Button, { variant: 'ghost', size: 'sm', icon: 'plus', iconOnly: true, ariaLabel: 'Увеличить' }),
+        h(Button, { variant: 'ghost', size: 'sm', icon: 'fit', iconOnly: true, ariaLabel: 'Показать всю доску' })));
+  }
+
+  // A roll: the expression, each die, the modifier and the total, in words for screen readers too.
+  function RollResult(props) {
+    var dice = props.dice || [];
+    var mod = num(props.modifier, 0);
+    var words = props.expression + ': ' + dice.join(', ') + (mod ? (mod > 0 ? ', плюс ' : ', минус ') + Math.abs(mod) : '') + ', итого ' + props.total;
+    return h('div', { className: cx('kms-roll', props.size === 'lg' && 'kms-roll--lg'), role: 'group', 'aria-label': words },
+      h('code', { className: 'kms-roll__expr', 'aria-hidden': 'true' }, props.expression),
+      h('span', { className: 'kms-roll__dice', 'aria-hidden': 'true' }, dice.map(function (d, i) { return h('span', { key: i, className: 'kms-roll__die' }, d); }),
+        mod ? h('span', { className: 'kms-roll__mod' }, (mod > 0 ? '+ ' : '− ') + Math.abs(mod)) : null),
+      h('span', { className: 'kms-roll__eq', 'aria-hidden': 'true' }, '='),
+      h('strong', { className: 'kms-roll__total', 'aria-hidden': 'true' }, props.total));
+  }
+
+  // The mark of a module's addition to a core surface (ADR 0049): a puzzle piece and the module's name.
+  function ModuleBadge(props) {
+    return h('span', { className: 'kms-modbadge' }, h(Icon, { name: 'puzzle', size: 14, strokeWidth: 1.7 }), props.children || 'Модуль НРИ');
+  }
+
+  var QUICK_DICE = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', 'd100'];
+
+  // The TTRPG extension of the chat composer: an expression, quick dice and «Бросить».
+  function DiceComposer(props) {
+    var id = React.useId ? React.useId() : 'kms-dc';
+    var error = props.error;
+    return h('div', { className: 'kms-ext kms-dicecomposer', role: 'group', 'aria-labelledby': id + '-l' },
+      h('div', { className: 'kms-ext__head' }, h(ModuleBadge, null, props.module), h('span', { id: id + '-l', className: 'kms-ext__title' }, 'Бросок кубиков')),
+      h('div', { className: 'kms-dicecomposer__row' },
+        h('label', { htmlFor: id, className: 'kms-vh' }, 'Выражение броска'),
+        h('input', { id: id, className: cx('kms-dicecomposer__input', error && 'kms-dicecomposer__input--error'), defaultValue: props.expression, placeholder: '2d20+5',
+          'aria-invalid': error ? 'true' : undefined, 'aria-describedby': id + '-h', spellCheck: false, autoComplete: 'off' }),
+        h(Button, { icon: 'dice', size: 'sm', unavailable: !!error, hint: error ? 'Исправьте выражение.' : undefined }, 'Бросить')),
+      h('div', { className: 'kms-dicecomposer__quick', role: 'group', 'aria-label': 'Добавить кубик' },
+        QUICK_DICE.map(function (d) { return h('button', { key: d, type: 'button', className: 'kms-dicecomposer__die', 'aria-label': 'Добавить ' + d }, d); })),
+      h('p', { id: id + '-h', className: cx('kms-dicecomposer__help', error && 'kms-dicecomposer__help--error'), role: error ? 'alert' : undefined },
+        error ? h(Fragment, null, h(Icon, { name: 'warning', size: 15 }), renderParts(error)) : 'Вид NdM+K: 1d20, 2d6+3, 4d8−1.'));
+  }
+
+  // One chat message: text, or a module's roll in the extension frame.
+  function ChatMessage(props) {
+    var head = h('p', { className: 'kms-chatmsg__head' }, h(Avatar, { initial: (props.author || '?').charAt(0), size: 22, tone: props.you ? 'amber' : 'navy' }),
+      h('strong', null, props.author), props.you ? h('span', { className: 'kms-vh' }, ' (вы)') : null, h('time', null, props.time));
+    if (props.kind === 'roll') {
+      return h('li', { className: 'kms-chatmsg kms-chatmsg--roll' }, head,
+        h('div', { className: 'kms-ext kms-ext--message' },
+          h('div', { className: 'kms-ext__head' }, h(ModuleBadge, null, props.module), h('span', { className: 'kms-ext__title' }, props.label || 'Бросок')),
+          h(RollResult, { expression: props.expression, dice: props.dice, modifier: props.modifier, total: props.total })));
+    }
+    if (props.kind === 'event') return h('li', { className: 'kms-chatmsg kms-chatmsg--event' }, h('p', null, props.text, ' · ', h('time', null, props.time)));
+    return h('li', { className: 'kms-chatmsg' }, head, h('p', { className: 'kms-chatmsg__text' }, renderParts(props.text)));
+  }
+
+  // The board chat in a side panel (ADR 0049). Everyone who can open the board shares it.
+  // `dice` adds the TTRPG extension; without the module the chat is plain and has no roll filter.
+  function ChatPanel(props) {
+    var id = React.useId ? React.useId() : 'kms-ch';
+    var messages = props.messages || [];
+    var rollsOnly = props.filter === 'rolls';
+    var shown = rollsOnly ? messages.filter(function (m) { return m.kind === 'roll'; }) : messages;
+    return h('aside', { className: 'kms-chat', 'aria-labelledby': id },
+      h('div', { className: 'kms-chat__head' },
+        h('div', null, h('h2', { id: id, className: 'kms-chat__title' }, props.title || 'Чат'),
+          h('p', { className: 'kms-chat__audience' }, h(Icon, { name: props.private ? 'lock' : 'users', size: 14 }), props.audience || 'Все, кто может открыть доску')),
+        h(Button, { variant: 'ghost', size: 'sm', icon: 'close', iconOnly: true, ariaLabel: 'Закрыть чат', href: props.closeHref })),
+      props.dice ? h('nav', { className: 'kms-chat__filter', 'aria-label': 'Показать в чате' },
+        h('a', { href: props.allHref || '#', 'aria-current': rollsOnly ? undefined : 'true' }, 'Все сообщения'),
+        h('a', { href: props.rollsHref || '#', 'aria-current': rollsOnly ? 'true' : undefined }, h(Icon, { name: 'dice', size: 14 }), 'Только броски')) : null,
+      shown.length ? h('ol', { className: 'kms-chat__log', role: 'log', 'aria-label': rollsOnly ? 'Броски' : 'Сообщения' },
+        shown.map(function (m, i) { return h(ChatMessage, Object.assign({ key: i }, m)); }))
+        : h('div', { className: 'kms-chat__log' }, h(EmptyState, { icon: 'chat', title: props.emptyTitle || 'Сообщений пока нет',
+          description: props.emptyDescription || 'Напишите первым. Сообщения видят все, кто может открыть доску.' })),
+      h('div', { className: 'kms-chat__composer' },
+        props.dice ? h(DiceComposer, props.dice) : null,
+        props.readOnly ? h('p', { className: 'kms-note' }, props.readOnlyNote || 'Писать в чат могут участники с доступом к доске.')
+          : h('form', { className: 'kms-chat__write', onSubmit: function (e) { e.preventDefault(); } },
+            h('label', { htmlFor: id + '-m', className: 'kms-vh' }, 'Сообщение'),
+            h('textarea', { id: id + '-m', className: 'kms-chat__input', rows: 2, placeholder: 'Сообщение в чат доски', defaultValue: props.draft }),
+            h(Button, { type: 'submit', icon: 'send', iconOnly: true, ariaLabel: 'Отправить' }))));
+  }
+
+  // A dice block on a page (ADR 0050): label, expression, last result and the block's own history.
+  function DiceBlock(props) {
+    var id = React.useId ? React.useId() : 'kms-dk';
+    var last = props.last;
+    var history = props.history || [];
+    return h('section', { className: cx('kms-diceblock', props.editing && 'kms-diceblock--editing'), 'aria-labelledby': id },
+      h('div', { className: 'kms-ext__head' }, h(ModuleBadge, null, props.module), h('span', { className: 'kms-ext__title' }, 'Бросок кубиков')),
+      props.editing
+        ? h('div', { className: 'kms-diceblock__fields' },
+            h('h3', { id: id, className: 'kms-vh' }, props.label),
+            h(Field, { label: 'Название', value: props.label }),
+            h(Field, { label: 'Выражение', value: props.expression, error: props.error, hint: props.error ? undefined : 'Вид NdM+K, например 1d20+5.' }))
+        : h('div', { className: 'kms-diceblock__title' }, h('h3', { id: id }, props.label), h('code', null, props.expression)),
+      h('div', { className: 'kms-diceblock__roll' },
+        h(Button, { icon: 'dice', unavailable: !!props.error, hint: props.error ? 'Исправьте выражение, чтобы бросить.' : undefined }, 'Бросить'),
+        last ? h('div', { className: 'kms-diceblock__last' }, h(RollResult, { expression: last.expression || props.expression, dice: last.dice, modifier: last.modifier, total: last.total, size: 'lg' }),
+          h('p', { className: 'kms-diceblock__meta' }, last.author + ' · ' + last.time))
+          : h('p', { className: 'kms-note' }, props.error ? 'Бросок станет доступен, когда выражение будет исправлено.' : 'Ещё не бросали.')),
+      history.length ? h('div', { className: 'kms-diceblock__history' }, h('h4', null, 'История'),
+        h('ol', null, history.map(function (r, i) {
+          return h('li', { key: i }, h('span', null, r.author + ' · ' + r.time), h('code', null, r.expression), h('strong', null, r.total));
+        }))) : null);
+  }
+
   window.Kms = {
+    BoardCanvas: BoardCanvas, BoardToolbar: BoardToolbar, BoardItem: BoardItem, RollResult: RollResult, ModuleBadge: ModuleBadge, DiceComposer: DiceComposer, ChatMessage: ChatMessage, ChatPanel: ChatPanel, DiceBlock: DiceBlock,
     FilterBuilder: FilterBuilder, PropertyMenu: PropertyMenu, RecordPeek: RecordPeek, PropertyList: PropertyList, TemplateMenu: TemplateMenu,
     SettingsWindow: SettingsWindow, SettingRow: SettingRow, MemberList: MemberList, AiConnection: AiConnection, SourceVersionList: SourceVersionList,
     Field: Field, AudienceChoice: AudienceChoice, Stepper: Stepper, FieldMapping: FieldMapping, ImportReport: ImportReport, TaskProgress: TaskProgress, PdfViewer: PdfViewer, FragmentActions: FragmentActions, AudioPlayer: AudioPlayer, TranscriptTable: TranscriptTable, RecapDraft: RecapDraft,

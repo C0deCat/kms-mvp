@@ -47,7 +47,7 @@ The current state of each screen on the [canvas](https://claude.ai/artifact/5P2R
 | 6 | PDF Viewer | Confirmed | Complete | None | Accepted |
 | 7 | Workspace Search | Confirmed | Complete | None | Accepted |
 | 8 | Session Plan | Confirmed | Complete | None | Accepted |
-| 9 | GM Screen and Group Canvas | Not started | Not started | None | Not started |
+| 9 | GM Screen and Group Canvas | Confirmed | Complete | None | Accepted |
 | 10 | Audio Recording Processing | Confirmed | Complete | None | Accepted |
 | 11 | Audio Recording, Transcript, and Recap | Confirmed | Complete | None | Accepted |
 | 12 | Settings | Confirmed | Complete | None | Accepted |
@@ -65,6 +65,6 @@ Screen 12 is Accepted on the [Settings artboards](iterations/2026-12-01-settings
 
 Screen 4 is Accepted on the [database and entity artboards](iterations/2026-12-01-record-database.md), covering saved tables, linked records, templates, random draws, and player access.
 
-Screen 8 is Accepted on the [Session Plan artboards](iterations/2026-12-01-session-plan.md). Screen 9 owns the destination and return path of the GM-screen action, tracked as F-20.
+Screen 8 is Accepted on the [Session Plan artboards](iterations/2026-12-01-session-plan.md). Screen 9 owns the destination and return path of the GM-screen action. It is Accepted on its own page in the [GM screen and group board iteration](iterations/2026-12-02-gm-screen-board.md): a board per session, the board chat with the TTRPG dice extension, and the dice block ([ADR 0048](../decisions/0048-gm-screen-board-per-session.md) to [ADR 0050](../decisions/0050-dice-block.md)). It closes F-20.
 
 The screens 12, 4 and 8 milestone has 78 new artboards and 88 Catalog components. It was synced as canvas version `1796154721-4e26` with KMS Catalog version `1796154610-c997`. After review, screen 12 gained an AI connection with a provider, an API address and a model per task ([ADR 0045](../decisions/0045-ai-connection-provider-address-models.md)), and screens 4 and 8 a half-screen editable side peek ([ADR 0046](../decisions/0046-side-peek-half-screen-page.md)). See [AI connection and side peek](iterations/2026-12-02-ai-connection-and-peek.md). Synced as canvas version `1796191606-40c4` with KMS Catalog version `1796191554-1002`. See the [completed milestone plan](../plans/completed/2026-12-01-screens-04-08-12.md).

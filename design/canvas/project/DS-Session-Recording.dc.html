@@ -47,12 +47,14 @@ body{margin:0;background:var(--ground)}
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)">
   <div style="max-width: 1040px; display: flex; flex-direction: column; gap: 24px">
     <x-import component-from-global-scope="Kms.PageHeader" title="Сессия 14" breadcrumbs="{{crumbs}}" menu="{{no}}" access="{{yes}}" save="saved">
-    <x-import component-from-global-scope="Kms.Button" icon="board" size="sm" variant="secondary">Открыть экран мастера</x-import>
+    <x-import component-from-global-scope="Kms.Button" icon="board" size="sm" variant="secondary" href="#artboard-DS-Board-Gm">Открыть экран мастера</x-import>
 </x-import>
 <div style="max-width: 720px; display: flex; flex-direction: column; gap: 12px">
     <x-import component-from-global-scope="Kms.PropertyList" items="{{properties}}"></x-import>
 
     <x-import component-from-global-scope="Kms.Block" kind="p" content="{{recLink}}" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" content="{{gmLink}}" editable="{{yes}}"></x-import>
 </div>
     <x-import component-from-global-scope="Kms.Dialog" title="Создать аудиозапись" description="Название файла в KMS: «Сессия 14 · аудиозапись»." modal="{{no}}" width="{{dialogWidth}}">
     <x-import component-from-global-scope="Kms.Field" label="Аудиофайл" kind="file" accept="audio/*"></x-import>
@@ -74,6 +76,24 @@ class Component extends DCLogic {
     return {
       "yes": true,
       "no": false,
+      "gmLink": [
+        "Экран мастера: ",
+        {
+          "page": "Сессия 14 · экран мастера",
+          "icon": "board",
+          "href": "#artboard-DS-Board-Gm"
+        }
+      ],
+      "gmLinkNext": [
+        "Экран мастера: ",
+        {
+          "page": "Сессия 15 · экран мастера",
+          "icon": "board",
+          "missing": true,
+          "missingNote": "ещё не создан",
+          "href": "#artboard-DS-Board-Created"
+        }
+      ],
       "crumbs": [
         {
           "text": "Сессии",

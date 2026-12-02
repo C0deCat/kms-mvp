@@ -1,0 +1,9 @@
+<!-- @dsCard group="Board chat" height=720 -->
+<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
+<div id="root" style="padding: 16px; background: var(--ground);"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h(K.ChatPanel, {"private": true, "audience": "Видите только вы", "dice": {"expression": "2d20+5"}, "messages": [{"kind": "text", "author": "Вика", "time": "19:40", "you": true, "text": "Смотритель проверяет печать."}, {"kind": "roll", "author": "Вика", "time": "19:42", "you": true, "label": "Проницательность смотрителя", "expression": "2d20+5", "dice": [14, 7], "modifier": 5, "total": 26}]})));
+})();
+</script>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Чат без модуля НРИ</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+      <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
+      <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Схема сюжета" href="#artboard-DS-Board-NoModule" current="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="0"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 1 1 0; min-width: 420px; box-sizing: border-box; padding: 40px 32px 56px 40px">
+  <div style="max-width: 1400px; display: flex; flex-direction: column; gap: 24px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="Схема сюжета" breadcrumbs="{{crumbs}}" access-label="Вы и Аня" access-icon="users" save="saved" menu="{{no}}">
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="chat" icon-only="{{yes}}" aria-label="Закрыть чат" expanded="{{yes}}" href="#artboard-DS-Board-NoModule">Чат</x-import>
+</x-import>
+
+    <x-import component-from-global-scope="Kms.BoardCanvas" label="Доска" height="600" items="{{items}}"></x-import>
+  </div>
+  </main>
+    <x-import component-from-global-scope="Kms.ChatPanel" audience="Вика и Аня — все, кто может открыть доску" messages="{{chat}}"></x-import>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "crumbs": [
+        {
+          "text": "Доски"
+        },
+        {
+          "text": "Схема сюжета"
+        }
+      ],
+      "chat": [
+        {
+          "kind": "text",
+          "author": "Вика",
+          "you": true,
+          "time": "10:12",
+          "text": "Сюда складываю идеи для ваншота «Маяк»."
+        },
+        {
+          "kind": "text",
+          "author": "Аня",
+          "time": "10:20",
+          "text": "Добавила две ссылки на референсы."
+        }
+      ],
+      "items": [
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 28,
+          "w": 300,
+          "text": "Маяк Отлива"
+        },
+        {
+          "kind": "note",
+          "x": 96,
+          "y": 84,
+          "w": 220,
+          "h": 110,
+          "tone": "amber",
+          "text": "Завязка: маяк погас.",
+          "author": "Вика"
+        },
+        {
+          "kind": "arrow",
+          "x": 316,
+          "y": 140,
+          "x2": 386,
+          "y2": 140
+        },
+        {
+          "kind": "note",
+          "x": 396,
+          "y": 84,
+          "w": 220,
+          "h": 110,
+          "tone": "sky",
+          "text": "Смотритель исчез три дня назад.",
+          "author": "Аня"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

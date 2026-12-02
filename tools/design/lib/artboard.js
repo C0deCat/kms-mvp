@@ -66,9 +66,16 @@ export function normalizeLegacyDatabaseNav(html) {
   });
 }
 
+// The «Доски» group: the boards the member can open (screen 9 passes them; other screens leave it out).
+function boardsNav(current, boards) {
+  let group = '    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">\n';
+  for (const b of boards) group += nav(b.icon || 'board', b.label, { current: current === b.id, href: b.href });
+  return group + '    </x-import>\n';
+}
+
 // The one sidebar fixture of the campaign workspace. `state`:
 // full (campaign with files), imported (right after the Notion import), empty (new workspace).
-export function sidebar(current, state = 'full', account = 'Вика', accountMenu = false, navLinks) {
+export function sidebar(current, state = 'full', account = 'Вика', accountMenu = false, navLinks, boards) {
   let s = '  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">\n';
   s += nav('home', 'Главная', { current: current === 'home' });
   if (state === 'full' || state === 'imported') {
@@ -76,6 +83,8 @@ export function sidebar(current, state = 'full', account = 'Вика', accountMe
     for (const p of ['Мир Вейрмута', 'Хроника кампании', 'Правила']) s += nav('page', p);
     s += '    </x-import>\n';
     s += databaseNav(current, account === 'Борис', navLinks);
+    // Screen 9 passes the boards the member can open; other screens keep the group out.
+    if (boards) s += boardsNav(current, boards);
     s += '    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">\n';
     s += nav('files', 'Все файлы', { count: state === 'imported' ? 6 : 9, current: current === 'files' });
     s += nav('folder', 'Правила', { count: 4, indent: true, current: current === 'rules' });
@@ -83,6 +92,7 @@ export function sidebar(current, state = 'full', account = 'Вика', accountMe
     if (state !== 'imported') s += nav('folder', 'Аудиозаписи', { count: 3, indent: true, current: current === 'audio' });
     s += '    </x-import>\n';
   } else {
+    if (boards) s += boardsNav(current, boards);
     s += '    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">\n';
     s += nav('files', 'Все файлы', { count: 0 });
     s += '    </x-import>\n';
@@ -111,11 +121,11 @@ const strip = (s) => s.replace(/^\n+|\n+$/g, '');
 
 // Returns { file, html } for one full-page artboard. `height` is the board's preview height:
 // keep it equal to the rendered page so nothing is cut off.
-export function board(name, title, height, body, vals, { current, state = 'full', width = 880, account = 'Вика', accountMenu = false, showSidebar = true, navLinks, aside, sidebarHtml, padding: pad } = {}) {
+export function board(name, title, height, body, vals, { current, state = 'full', width = 880, account = 'Вика', accountMenu = false, showSidebar = true, navLinks, aside, sidebarHtml, padding: pad, boards } = {}) {
   const all = Object.assign({ yes: true, no: false }, vals);
   let html = HEAD.replace('%TITLE%', title);
   // `sidebarHtml` replaces the shared fixture when a screen keeps its own navigation (screen 1 home); `padding` overrides the main padding.
-  if (showSidebar) html += sidebarHtml ?? sidebar(current, state, account, accountMenu, navLinks);
+  if (showSidebar) html += sidebarHtml ?? sidebar(current, state, account, accountMenu, navLinks, boards);
   const padding = pad !== undefined ? '; padding: ' + pad : !showSidebar ? '' : aside ? '; padding: 40px 32px 56px 40px' : '; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)';
   // With an aside (the half-screen record peek, ADR 0046) main and aside share the space beside the sidebar.
   html += '  <main style="' + (aside ? 'flex: 1 1 0; min-width: 420px' : 'flex: 999 1 560px; min-width: 0') + '; box-sizing: border-box' + padding + '">\n';

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сессия 14 · экран мастера · только броски</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+      <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="НПС" count="48" href="#artboard-DS-Database-Table"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31" href="#artboard-DS-Database-Location"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции" href="#artboard-DS-Database-Faction"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14" href="#artboard-DS-Session-Database"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Случайные встречи" href="#artboard-DS-Database-Random"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
+      <x-import component-from-global-scope="Kms.NavItem" icon="lock" label="Сессия 14 · экран мастера" href="#artboard-DS-Board-Gm" current="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Карта региона" href="#artboard-DS-Board-Group"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="9"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="4" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Карты" count="2" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="3" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 1 1 0; min-width: 420px; box-sizing: border-box; padding: 40px 32px 56px 40px">
+  <div style="max-width: 1400px; display: flex; flex-direction: column; gap: 24px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="Сессия 14 · экран мастера" breadcrumbs="{{crumbs}}" access-label="Только вы" access-icon="lock" save="saved" menu="{{no}}" meta="{{meta}}">
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="chevronLeft" href="#artboard-DS-Session-Plan" hint="Вернуться к плану сессии">К плану</x-import>
+
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="chat" icon-only="{{yes}}" aria-label="Закрыть чат" expanded="{{yes}}" href="#artboard-DS-Board-Edit">Чат</x-import>
+</x-import>
+
+    <x-import component-from-global-scope="Kms.BoardCanvas" label="Доска" height="600" items="{{items}}"></x-import>
+  </div>
+  </main>
+    <x-import component-from-global-scope="Kms.ChatPanel" private="{{yes}}" audience="Видите только вы" messages="{{chat}}" dice="{{dice}}" filter="rolls" all-href="#artboard-DS-Board-Gm" rolls-href="#artboard-DS-Board-RollLog" close-href="#artboard-DS-Board-Edit"></x-import>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "crumbs": [
+        {
+          "text": "Сессии",
+          "href": "#artboard-DS-Session-Database"
+        },
+        {
+          "text": "Сессия 14",
+          "href": "#artboard-DS-Session-Plan"
+        },
+        {
+          "text": "Сессия 14 · экран мастера"
+        }
+      ],
+      "meta": [
+        "Доска",
+        "создана из плана «Сессия 14»"
+      ],
+      "items": [
+        {
+          "kind": "text",
+          "x": 90,
+          "y": 24,
+          "w": 600,
+          "text": "Сессия 14 · Северная переправа"
+        },
+        {
+          "kind": "note",
+          "x": 90,
+          "y": 72,
+          "w": 260,
+          "h": 122,
+          "tone": "amber",
+          "text": "Сцена 1. Смотритель у сторожки ждёт письмо до заката.",
+          "author": "Вика",
+          "selected": false
+        },
+        {
+          "kind": "arrow",
+          "x": 352,
+          "y": 132,
+          "x2": 394,
+          "y2": 132,
+          "label": "Стрелка от сцены 1 к карточке Илмара"
+        },
+        {
+          "kind": "page",
+          "x": 400,
+          "y": 72,
+          "w": 300,
+          "selected": false,
+          "title": "Илмар Ворс",
+          "kindLabel": "Запись · НПС",
+          "icon": "card",
+          "href": "#artboard-DS-Board-Peek",
+          "excerpt": "Смотритель моста. Союзник, ждёт ответ на письмо."
+        },
+        {
+          "kind": "image",
+          "x": 90,
+          "y": 218,
+          "w": 260,
+          "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22%23dcecf4%22%2F%3E%0A%3Cpath%20d%3D%22M0%200h190c-10%2030%2018%2046%204%2072-14%2026-50%2022-44%2058%205%2030%2040%2034%2034%2070H0z%22%20fill%3D%22%23efe6cf%22%2F%3E%0A%3Cpath%20d%3D%22M150%20130c18-6%2030%204%2044-4%22%20stroke%3D%22%237a6a4f%22%20stroke-width%3D%222%22%20fill%3D%22none%22%2F%3E%0A%3Cpath%20d%3D%22M60%2040c20%2010%2040%206%2060%2020M40%20120c24-8%2044%202%2070-6%22%20stroke%3D%22%23b9a47c%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20stroke-dasharray%3D%224%204%22%2F%3E%0A%3Ccircle%20cx%3D%22120%22%20cy%3D%2260%22%20r%3D%225%22%20fill%3D%22%230d2c54%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22130%22%20r%3D%225%22%20fill%3D%22%23f6511d%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22150%22%20r%3D%225%22%20fill%3D%22%230d2c54%22%2F%3E%0A%3Ctext%20x%3D%22128%22%20y%3D%2256%22%20font-family%3D%22Georgia%22%20font-size%3D%2211%22%20fill%3D%22%231e2430%22%3E%D0%92%D0%B5%D0%B9%D1%80%D0%BC%D1%83%D1%82%3C%2Ftext%3E%0A%3Ctext%20x%3D%2296%22%20y%3D%22148%22%20font-family%3D%22Georgia%22%20font-size%3D%2211%22%20fill%3D%22%231e2430%22%3E%D0%A1%D0%B5%D0%B2.%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BF%D1%80%D0%B0%D0%B2%D0%B0%3C%2Ftext%3E%0A%3Ctext%20x%3D%2240%22%20y%3D%22172%22%20font-family%3D%22Georgia%22%20font-size%3D%2211%22%20fill%3D%22%231e2430%22%3E%D0%A1%D1%82%D0%BE%D1%80%D0%BE%D0%B6%D0%BA%D0%B0%3C%2Ftext%3E%0A%3C%2Fsvg%3E",
+          "alt": "Карта побережья: Вейрмут, Северная переправа и сторожка",
+          "caption": "Карта побережья.png"
+        },
+        {
+          "kind": "page",
+          "x": 400,
+          "y": 218,
+          "w": 300,
+          "title": "Захват (Grappled)",
+          "kindLabel": "Фрагмент PDF · PHB 2024 с. 361",
+          "icon": "pdf",
+          "href": "#artboard-DS-PDF-Passage",
+          "excerpt": "Скорость схваченного существа становится 0."
+        },
+        {
+          "kind": "note",
+          "x": 400,
+          "y": 352,
+          "w": 300,
+          "h": 84,
+          "tone": "moss",
+          "text": "КС 13 на Проницательность — смотритель лжёт про ход.",
+          "author": "Вика"
+        },
+        {
+          "kind": "shape",
+          "x": 90,
+          "y": 440,
+          "w": 130,
+          "h": 76,
+          "text": "Мост закрыт до рассвета",
+          "shape": "rect"
+        },
+        {
+          "kind": "arrow",
+          "x": 222,
+          "y": 478,
+          "x2": 256,
+          "y2": 478,
+          "label": "Стрелка от моста к тайному ходу"
+        },
+        {
+          "kind": "shape",
+          "x": 262,
+          "y": 440,
+          "w": 104,
+          "h": 76,
+          "text": "Тайный ход",
+          "shape": "ellipse"
+        },
+        {
+          "kind": "note",
+          "x": 400,
+          "y": 456,
+          "w": 300,
+          "h": 76,
+          "tone": "sky",
+          "text": "Если отряд покажет печать — Илмар просит отнести ответ гильдии."
+        }
+      ],
+      "chat": [
+        {
+          "kind": "event",
+          "text": "Вика создала доску",
+          "time": "вчера, 21:05"
+        },
+        {
+          "kind": "text",
+          "author": "Вика",
+          "you": true,
+          "time": "19:02",
+          "text": "Напомнить себе: Олег опаздывает к началу."
+        },
+        {
+          "kind": "roll",
+          "author": "Вика",
+          "you": true,
+          "time": "19:31",
+          "label": "Хиты Илмара",
+          "expression": "4d8+8",
+          "dice": [
+            6,
+            3,
+            8,
+            5
+          ],
+          "modifier": 8,
+          "total": 30
+        },
+        {
+          "kind": "roll",
+          "author": "Вика",
+          "you": true,
+          "time": "19:42",
+          "label": "Проницательность смотрителя",
+          "expression": "1d20+3",
+          "dice": [
+            11
+          ],
+          "modifier": 3,
+          "total": 14
+        },
+        {
+          "kind": "roll",
+          "author": "Вика",
+          "you": true,
+          "time": "19:44",
+          "label": "Бросок",
+          "expression": "2d20+5",
+          "dice": [
+            14,
+            7
+          ],
+          "modifier": 5,
+          "total": 26
+        }
+      ],
+      "dice": {
+        "expression": ""
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
