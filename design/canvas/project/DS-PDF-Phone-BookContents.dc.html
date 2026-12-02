@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Книга мастера · трёхуровневое оглавление</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden">
+    <x-import component-from-global-scope="Kms.MobileBar" title="Просмотр PDF" back-href="#artboard-DS-Files-Phone" back-label="К файлам" more="{{no}}" light="{{yes}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="Хроники Вейрмута · книга мастера.pdf" meta="{{facts}}" access="{{no}}" menu="{{no}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.PdfViewer" layout="phone" page="{{pageNumber}}" pages="{{pageTotal}}" source="{{source}}" source-lang="{{lang}}" lang="{{lang}}" heading="{{heading}}" passage="{{passage}}" before="{{before}}" after="{{after}}" paper="{{paper}}" plain="{{yes}}" mode="text" toc-href="#artboard-DS-PDF-Phone-BookContents" toc-open="{{yes}}"></x-import>
+  </div>
+  </main>
+    <x-import component-from-global-scope="Kms.BottomSheet" title="Оглавление" close-href="#artboard-DS-PDF-Phone-Book" modal="{{no}}" full="{{yes}}" description="38 разделов · 212 страниц">
+    <x-import component-from-global-scope="Kms.PdfViewer" layout="phone" contents-only="{{yes}}" page="{{pageNumber}}" pages="{{pageTotal}}" toc="{{toc}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.SheetActions">
+    <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-PDF-Phone-Book" variant="secondary">К документу</x-import>
+</x-import>
+</x-import>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "before": "Опоры моста стоят на камнях, которые вода обнажает только в отлив. Пепельный круг заложил в три из них ловушки, рассчитанные на тех, кто пойдёт к воротам ночью.",
+      "after": "Сработавшая ловушка обрушивает пролёт: все на нём падают в реку и получают 3к6 дробящего урона. Смотритель знает безопасную тропу по левому краю и покажет её, если отряд передал ему письмо из Вейрмута.",
+      "paper": "a4",
+      "lang": null,
+      "facts": [
+        "PDF",
+        "A4",
+        "212 страниц",
+        "Только мастер"
+      ],
+      "pageNumber": 73,
+      "pageTotal": 212,
+      "source": "Хроники Вейрмута · Глава 3",
+      "heading": "Ловушки опор",
+      "passage": "Каждая ловушка срабатывает, если на настил над опорой встать весом больше ста фунтов. Персонаж, который осматривает настил, замечает свежие следы смолы при успешной проверке Мудрости (Внимательность) Сл 14.",
+      "toc": [
+        {
+          "text": "Введение",
+          "page": 5,
+          "children": [
+            {
+              "text": "Как пользоваться книгой",
+              "page": 6
+            },
+            {
+              "text": "Вейрмут за пять минут",
+              "page": 8
+            },
+            {
+              "text": "Безопасность за столом",
+              "page": 11
+            }
+          ],
+          "collapsed": true
+        },
+        {
+          "text": "Глава 1. Соляная гавань",
+          "page": 15,
+          "children": [
+            {
+              "text": "Прибытие",
+              "page": 16
+            },
+            {
+              "text": "Кварталы",
+              "page": 19,
+              "children": [
+                {
+                  "text": "Причалы",
+                  "page": 20
+                },
+                {
+                  "text": "Рынок пряностей",
+                  "page": 23
+                },
+                {
+                  "text": "Маяк Отлива",
+                  "page": 27
+                }
+              ]
+            },
+            {
+              "text": "Фракции гавани",
+              "page": 31
+            },
+            {
+              "text": "Слухи и зацепки",
+              "page": 36
+            }
+          ],
+          "collapsed": true
+        },
+        {
+          "text": "Глава 2. Пепельный круг",
+          "page": 41,
+          "children": [
+            {
+              "text": "История ордена",
+              "page": 42
+            },
+            {
+              "text": "Иерархия",
+              "page": 45,
+              "children": [
+                {
+                  "text": "Пепельные братья",
+                  "page": 46
+                },
+                {
+                  "text": "Хранители углей",
+                  "page": 48
+                },
+                {
+                  "text": "Магистр",
+                  "page": 50
+                }
+              ]
+            },
+            {
+              "text": "Убежища",
+              "page": 53
+            },
+            {
+              "text": "Ритуалы",
+              "page": 57
+            }
+          ],
+          "collapsed": true
+        },
+        {
+          "text": "Глава 3. Северная переправа",
+          "page": 63,
+          "children": [
+            {
+              "text": "Дорога вдоль реки",
+              "page": 64
+            },
+            {
+              "text": "Смотритель",
+              "page": 67
+            },
+            {
+              "text": "Мост",
+              "page": 70,
+              "children": [
+                {
+                  "text": "Ворота",
+                  "page": 71
+                },
+                {
+                  "text": "Ловушки опор",
+                  "page": 73,
+                  "current": true,
+                  "href": "#artboard-DS-PDF-Phone-Book"
+                },
+                {
+                  "text": "Ночной переход",
+                  "page": 76
+                }
+              ]
+            },
+            {
+              "text": "Лагерь у моста",
+              "page": 79
+            }
+          ]
+        },
+        {
+          "text": "Глава 4. Катакомбы",
+          "page": 85,
+          "children": [
+            {
+              "text": "Вход под рынком",
+              "page": 86
+            },
+            {
+              "text": "Уровень первый",
+              "page": 90,
+              "children": [
+                {
+                  "text": "Затопленная галерея",
+                  "page": 91
+                },
+                {
+                  "text": "Склеп торговцев",
+                  "page": 95
+                }
+              ]
+            },
+            {
+              "text": "Уровень второй",
+              "page": 99
+            }
+          ],
+          "collapsed": true
+        },
+        {
+          "text": "Приложения",
+          "page": 180,
+          "children": [
+            {
+              "text": "Бестиарий",
+              "page": 181
+            },
+            {
+              "text": "Таблицы встреч",
+              "page": 196
+            },
+            {
+              "text": "Карты",
+              "page": 204
+            }
+          ],
+          "collapsed": true
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

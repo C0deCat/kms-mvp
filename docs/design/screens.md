@@ -44,13 +44,13 @@ The current state of each screen on the [canvas](https://claude.ai/artifact/5P2R
 | 2 | Notion Import Wizard | Confirmed | Complete | None | Accepted | Out of scope |
 | 3 | Note Page and Editor | Confirmed | Complete | None | Accepted | Accepted |
 | 4 | Record Database and Entity Card | Confirmed | Complete | None | Accepted | Accepted |
-| 5 | File Library | Confirmed | Complete | None | Accepted | Not started |
-| 6 | PDF Viewer | Confirmed | Complete | None | Accepted | Not started |
+| 5 | File Library | Confirmed | Complete | None | Accepted | Accepted |
+| 6 | PDF Viewer | Confirmed | Complete | None | Accepted | Accepted |
 | 7 | Workspace Search | Confirmed | Complete | None | Accepted | Accepted |
 | 8 | Session Plan | Confirmed | Complete | None | Accepted | Accepted |
 | 9 | GM Screen and Group Canvas | Confirmed | Complete | None | Accepted | Not started |
-| 10 | Audio Recording Processing | Confirmed | Complete | None | Accepted | Not started |
-| 11 | Audio Recording, Transcript, and Recap | Confirmed | Complete | None | Accepted | Not started |
+| 10 | Audio Recording Processing | Confirmed | Complete | None | Accepted | Accepted |
+| 11 | Audio Recording, Transcript, and Recap | Confirmed | Complete | None | Accepted | Accepted |
 | 12 | Settings | Confirmed | Complete | None | Accepted | Not started |
 | 13 | Sign-in and Invitation | Confirmed | Complete | None | Accepted | Accepted |
 
@@ -59,6 +59,8 @@ Screen 1's style was confirmed after round 2 ([ADR 0015](../decisions/0015-confi
 The phone layouts of screens 13, 1 and 7 are on their pages as `DS-Auth-Phone-*`, `DS-Home-Phone-*` and `DS-Search-Phone-*`, 21 boards at 390 px. They passed an independent review and dialogue acceptance in the [phone sign-in, home and search iteration](iterations/2026-12-02-phone-shell-entry.md). The phone layouts of screens 3 and 8, `DS-Page-Phone-*` and `DS-Session-Phone-*` (23 boards), passed review and acceptance in the [phone pages iteration](iterations/2026-12-02-phone-pages.md). The phone layout of screen 4, `DS-Database-Phone-*` (27 boards), passed review and acceptance in the [phone databases iteration](iterations/2026-12-02-phone-databases.md). These 71 phone boards were synced while the phone milestone paused after Phase 4 ([ADR 0054](../decisions/0054-interim-sync-at-milestone-pause.md)), as canvas version `1796218007-9acf` with KMS Catalog version `1796217706-505b`. The milestone still ends with its own sync.
 
 Screens 2, 6 and 11 are rebuilt from KMS Catalog components on their own pages ([ADR 0036](../decisions/0036-components-for-import-pdf-transcript.md)), using eleven new components. They passed a second independent review and dialogue acceptance on their artboards. See [Notion import](iterations/2026-12-01-notion-import.md#second-iteration-components), [PDF viewer](iterations/2026-12-01-pdf-viewer.md#second-iteration-components) and [transcript and recap](iterations/2026-12-01-transcript-recap.md#second-iteration-components). The [shared control-border pass](iterations/2026-12-01-kms-catalog-design-system.md#shared-control-borders-and-sidebar) closed F-17. They are published on the canvas (version `1796135857-db0f`) with KMS Catalog version `1796135789-e483`.
+
+The [phone files, PDF, and recordings iteration](iterations/2026-12-02-phone-files.md) accepted 130 local phone artboards for screens 5, 6, 10 and 11. It also added phone links from Home, Search and the Session Plan. Phase 8 carries the local work to the shared canvas and catalog.
 
 A third iteration treats recordings as ordinary files linked from the session template ([ADR 0038](../decisions/0038-recordings-are-files-linked-from-template.md)). It moves «Краткое содержание» into the recording header and gives the PDF viewer a toolbar and a contents panel, with two boards for a long A4 book ([ADR 0039](../decisions/0039-pdf-toolbar-contents-panel-recap-action.md)). See [PDF viewer](iterations/2026-12-01-pdf-viewer.md#third-iteration-toolbar-and-contents), [transcript and recap](iterations/2026-12-01-transcript-recap.md#third-iteration-recordings-are-files) and [audio processing](iterations/2026-12-01-audio-processing.md#second-iteration-recordings-are-files). From this milestone on, design work is local and the canvas is synced at milestone end ([ADR 0037](../decisions/0037-local-design-sync-at-milestones.md)). This milestone was synced as canvas version `1796145207-0f40` with KMS Catalog version `1796145119-ef6e`.
 

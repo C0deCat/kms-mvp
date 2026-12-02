@@ -14,9 +14,9 @@ const results = (filters, items, notice = '') => section(
   + notice + k('SearchResults', { items }));
 
 const page03 = { callNumber: 'ДП 03', type: 'Страница', icon: 'page', title: 'Отдых в пути', source: [{ text: 'Правила', href: '#' }, { text: 'Домашние правила', href: '#' }],
-  replaces: { text: 'PHB 2024 с. 181 · Short Rest', href: '#' },
+  replaces: { text: 'PHB 2024 с. 181 · Short Rest', href: '#artboard-DS-PDF-Phone-Passage' },
   excerpt: [{ mark: 'Короткий отдых' }, ' в пути длится полчаса, если отряд не сходит с дороги и никто не стоит в дозоре. В остальном действует правило книги.'] };
-const phb = { callNumber: 'PHB 2024 с. 181', type: 'PDF', icon: 'pdf', title: 'Short Rest', source: ['Файлы', { text: 'Правила', href: '#' }, 'PHB 2024.pdf'],
+const phb = { callNumber: 'PHB 2024 с. 181', type: 'PDF', icon: 'pdf', title: 'Short Rest', href: '#artboard-DS-PDF-Phone-Passage', source: ['Файлы', { text: 'Правила', href: '#' }, 'PHB 2024.pdf'],
   lang: 'en', match: 'crossLanguage', matchNote: 'Найдено в английском тексте: «короткий отдых» — Short Rest',
   replacedBy: { text: 'Отдых в пути', href: '#' },
   excerpt: ['A ', { mark: 'Short Rest' }, ' is an hour of light activity: eating, reading, tending wounds. At its end, characters may spend Hit Point Dice.'],

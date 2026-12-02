@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сессия 15 · телефон, создание аудиозаписи</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden">
+    <x-import component-from-global-scope="Kms.MobileBar" workspace="Пепел Вейрмута" switcher="{{yes}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="Сессия 15" breadcrumbs="{{crumbs}}" menu="{{yes}}" access="{{yes}}" save="saved"></x-import>
+
+    <x-import component-from-global-scope="Kms.PropertyList" items="{{properties}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Button" icon="board" variant="secondary" href="#artboard-DS-Board-Created">Открыть экран мастера</x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" content="{{recLink}}" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" content="{{gmLinkNext}}" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="Сцены"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" editable="{{yes}}" placeholder="Введите текст или нажмите «+»"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="НПС"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" editable="{{yes}}" placeholder="Введите текст или нажмите «+»"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="События"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" editable="{{yes}}" placeholder="Введите текст или нажмите «+»"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="Сюжетные зацепки"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" editable="{{yes}}" placeholder="Введите текст или нажмите «+»"></x-import>
+  </div>
+  </main>
+    <x-import component-from-global-scope="Kms.BottomSheet" title="Создать аудиозапись" description="Сессия 15 · аудиозапись" full="{{yes}}" close-href="#artboard-DS-Session-Phone-Empty">
+    <x-import component-from-global-scope="Kms.Field" label="Аудиофайл" kind="file" accept="audio/*"></x-import>
+
+    <x-import component-from-global-scope="Kms.ModeChoice" legend="Где распознать" options="{{phoneModes}}" value="server"></x-import>
+
+    <x-import component-from-global-scope="Kms.SheetActions">
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" href="#artboard-DS-Session-Phone-Empty">Отменить</x-import>
+
+    <x-import component-from-global-scope="Kms.Button" unavailable="{{yes}}" hint="Сначала выберите аудиофайл.">Создать и распознать</x-import>
+</x-import>
+</x-import>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "gmLink": [
+        "Экран мастера: ",
+        {
+          "page": "Сессия 14 · экран мастера",
+          "icon": "board",
+          "href": "#artboard-DS-Board-Gm"
+        }
+      ],
+      "gmLinkNext": [
+        "Экран мастера: ",
+        {
+          "page": "Сессия 15 · экран мастера",
+          "icon": "board",
+          "missing": true,
+          "missingNote": "ещё не создан",
+          "href": "#artboard-DS-Board-Created"
+        }
+      ],
+      "crumbs": [
+        {
+          "text": "Сессии",
+          "href": "#artboard-DS-Session-Phone"
+        },
+        {
+          "text": "Сессия 15"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Дата",
+          "icon": "calendar",
+          "value": null
+        },
+        {
+          "label": "Место",
+          "icon": "relation",
+          "value": null
+        },
+        {
+          "label": "Статус",
+          "icon": "select",
+          "value": {
+            "kind": "select",
+            "text": "Запланирована",
+            "tone": "info"
+          }
+        },
+        {
+          "label": "Участники",
+          "icon": "users",
+          "value": []
+        }
+      ],
+      "recLink": [
+        "Аудиозапись: ",
+        {
+          "page": "Сессия 15 · аудиозапись",
+          "icon": "audio",
+          "missing": true,
+          "href": "#artboard-DS-Session-Phone-RecordingNext"
+        }
+      ],
+      "phoneModes": [
+        {
+          "value": "local",
+          "icon": "monitor",
+          "title": "На этом компьютере",
+          "description": "Аудио останется на вашем компьютере. В KMS попадёт только транскрипт.",
+          "disabled": true,
+          "reason": "Доступно на компьютере с помощником. На телефоне аудио распознаётся на сервере."
+        },
+        {
+          "value": "server",
+          "icon": "server",
+          "title": "На сервере KMS",
+          "description": "Аудио загрузится в файлы. Распознавание оплачивается через ваш доступ к AI."
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,9 +1,19 @@
-<!-- @dsCard group="Files" height=640 -->
+<!-- @dsCard group="Files" height=1265 -->
 <style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
 <div id="root" style="padding: 16px; background: var(--ground);"></div>
 <script>
 (function () {
   var h = React.createElement, K = window.Kms;
   ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h(K.FilePeek,{name:'PHB 2024.pdf',meta:['PDF','384 страницы','112 МБ'],text:{state:'done',description:'Текст всех 384 страниц ищется.'},links:[{text:'Отдых в пути',context:'цитата, с. 181'}],access:{label:'Как у страниц',description:'Открывают все, кто видит страницы, где файл прикреплён.'}})));
+})();
+</script>
+
+<div id="phone-preview" style="padding: 16px; background: var(--ground);"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('phone-preview')).render(
+    h(K.Root, null, h('div', {className:'kms-phone', style:{width:358, maxWidth:'100%'}},
+      h(K.FilePeek, {layout:'phone', name:'Карта побережья.png', icon:'image', meta:['PNG','12 МБ','4096 × 3072'], text:{state:'done',description:'Текст на карте доступен в поиске.'},links:[{text:'Вейрмут'}],access:{label:'Вы и Аня',restricted:true},linkHref:'#link',accessHref:'#access'}))));
 })();
 </script>

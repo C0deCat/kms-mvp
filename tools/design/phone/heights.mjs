@@ -4,7 +4,7 @@
 // differs from its content (at least 844). --fix writes the content height into the screen source
 // (phoneBoard('<id>', '<title>', <h> or pb('<stem>', '<title>', <h>) and into canvas.json.
 // After --fix, run `npm run design:build -- --page <screen>` and this script again.
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
@@ -44,24 +44,23 @@ await server.close();
 
 if (fix && changes.length) {
   const srcDir = path.join(root, 'design/canvas/src');
-  const sources = readdirSync(srcDir).filter((f) => /^screen-\d+\.js$/.test(f)).map((f) => path.join(srcDir, f));
   const canvasPath = path.join(root, 'design/canvas/project/canvas.json');
   const canvas = JSON.parse(readFileSync(canvasPath, 'utf8'));
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   for (const [id, h] of changes) {
     const stem = id.replace(/^DS-[A-Za-z]+-Phone-?/, '');
     const patterns = [new RegExp("(phoneBoard\\('" + esc(id) + "', '[^']*', )\\d+"), new RegExp("(pb\\('" + esc(stem) + "', '[^']*', )\\d+")];
-    let done = false;
-    for (const file of sources) {
-      let text = readFileSync(file, 'utf8');
-      if (!text.includes(id.replace(/-Phone.*/, '-Phone'))) continue;
-      for (const p of patterns) {
-        if (p.test(text)) { text = text.replace(p, (m, head) => head + h); writeFileSync(file, text); done = true; break; }
-      }
-      if (done) { console.log('fixed', id, '->', h, 'in', path.basename(file)); break; }
+    const board = canvas.boards[id + '.dc.html'];
+    const source = path.join(srcDir, board.page + '.js');
+    const text = existsSync(source) ? readFileSync(source, 'utf8') : '';
+    const pattern = patterns.find((p) => p.test(text));
+    if (pattern) {
+      writeFileSync(source, text.replace(pattern, (match, head) => head + h));
+      board.h = h;
+      console.log('fixed', id, '->', h, 'in', path.basename(source));
+    } else {
+      console.log('not found in source:', id, '(set the height by hand)');
     }
-    if (!done) console.log('not found in sources:', id, '(set the height by hand)');
-    if (canvas.boards[id + '.dc.html']) canvas.boards[id + '.dc.html'].h = h;
   }
   writeFileSync(canvasPath, JSON.stringify(canvas, null, 2) + '\n');
 }

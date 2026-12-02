@@ -34,10 +34,18 @@ try {
           if (host && host.innerText.trim().length > el.innerText.trim().length + 3) continue;
           if (el.tagName === 'INPUT' && (el.type === 'checkbox' || el.type === 'radio') && el.closest('label')) continue;
           if (el.tagName === 'LABEL') continue;
+          const labels = Array.from(el.labels || []);
+          if (el.tagName === 'INPUT' && el.type === 'file' && labels.some((label) => {
+            const target = label.getBoundingClientRect();
+            return target.width >= 44 && target.height >= 44;
+          })) continue;
           if (b.width < 44 || b.height < 44) {
             out.small.push(`${el.tagName.toLowerCase()} "${(el.innerText || el.getAttribute('aria-label') || el.value || '').trim().slice(0, 30)}" ${Math.round(b.width)}x${Math.round(b.height)} @${Math.round(b.top)}`);
           }
-          const name = (el.getAttribute('aria-label') || el.innerText || el.title || '').trim();
+          const labelledBy = (el.getAttribute('aria-labelledby') || '').split(/\s+/)
+            .map((id) => document.getElementById(id)?.textContent).filter(Boolean).join(' ');
+          const name = (el.getAttribute('aria-label') || labelledBy ||
+            labels.map((label) => label.textContent).join(' ') || el.innerText || el.title || '').trim();
           if (!name && el.tagName !== 'INPUT') out.unnamed.push(el.outerHTML.slice(0, 80));
           if (b.right > vw + 1) out.wide.push(el.outerHTML.slice(0, 60));
         }

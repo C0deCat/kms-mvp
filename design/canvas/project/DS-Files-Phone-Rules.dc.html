@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Файлы · Правила</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh">
+    <x-import component-from-global-scope="Kms.MobileBar" workspace="Пепел Вейрмута" switcher="{{yes}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="Правила" menu="{{no}}" access="{{no}}"></x-import>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+    <x-import component-from-global-scope="Kms.Button" icon="upload" href="#artboard-DS-Files-Phone-Upload">Загрузить</x-import>
+
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="folder" href="#artboard-DS-Files-Phone-Folders" has-popup="dialog">Правила</x-import>
+
+    <x-import component-from-global-scope="Kms.Button" icon="filter" variant="secondary" href="#artboard-DS-Files-Phone-RulesFilter">Тип файла</x-import>
+</div>
+    <x-import component-from-global-scope="Kms.FileTable" layout="phone" rows="{{files}}"></x-import>
+  </div>
+  </main>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "files": [
+        {
+          "name": "PHB 2024.pdf",
+          "kind": "Правила · PDF, 384 с.",
+          "state": {
+            "state": "textLayer"
+          },
+          "access": {
+            "label": "Все участники"
+          },
+          "href": "#artboard-DS-Files-Phone-Book"
+        },
+        {
+          "name": "Заметки мастера, скан.pdf",
+          "kind": "Правила · скан, 52 с.",
+          "state": {
+            "state": "error"
+          },
+          "access": {
+            "label": "Только вы",
+            "restricted": true
+          },
+          "href": "#artboard-DS-Files-Phone-OcrError"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

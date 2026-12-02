@@ -12,6 +12,8 @@ The local Catalog includes the Settings, record database and Session Plan update
 
 Phone boards ([ADR 0053](../decisions/0053-phone-layout-scope.md)) put the class `kms-phone` on their root, which `phoneBoard()` in `tools/design/lib/artboard.js` does. Inside it, buttons, chips, fields, relation chips and standalone links get 44 px touch targets; links inside a sentence keep their size. Components with a different phone structure take `layout="phone"`. Menus, pickers and panels that open in a `BottomSheet` drop their own frame, heading and close button in that layout, since the sheet supplies them.
 
+The phone file library uses `FileTable` as a file list and `FilePeek` as a full page. `PdfViewer` wraps its toolbar and supplies the outline content for a sheet. `TranscriptTable` puts the correction directly below its line. See the [phone files and recordings iteration](../design/iterations/2026-12-02-phone-files.md).
+
 Screen 9 uses the viewport `BoardCanvas` with the board layout of `PageHeader`. Its overlay `ChatPanel` can show a hidden, temporary or pinned dice form. [ADR 0052](../decisions/0052-full-viewport-boards-and-dice-on-demand.md)
 
 ## Using It on the Canvas

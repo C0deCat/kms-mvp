@@ -168,13 +168,13 @@ export declare function FileState(props: FileStateProps): React.ReactElement | n
 export interface FileAccessProps { label: string; restricted?: boolean; description?: string; }
 export declare function FileAccess(props: FileAccessProps): React.ReactElement | null;
 export interface FileRow { name: string; kind?: string; icon?: string; href?: string; state?: FileStateProps; access?: FileAccessProps; links?: { text: string; href?: string }[]; size?: string; updated?: string; selected?: boolean; }
-export interface FileTableProps { rows: FileRow[]; compact?: boolean; caption?: string; count?: number; footer?: string | false; }
+export interface FileTableProps { layout?: 'phone'; rows: FileRow[]; compact?: boolean; caption?: string; count?: number; footer?: string | false; }
 export declare function FileTable(props: FileTableProps): React.ReactElement | null;
-export interface FilePeekProps { name: string; icon?: string; meta?: string | string[]; href?: string; canOpen?: boolean; openLabel?: string; canEdit?: boolean; text?: { state: FileStateProps['state']; progress?: number; label?: string; title?: string; description?: InlinePart[] | string; actions?: React.ReactNode; buttons?: { label: string; icon?: string; variant?: 'primary' | 'secondary' | 'text' }[] }; links?: { text: string; href?: string; icon?: string; context?: string }[]; linksEmpty?: string; access?: FileAccessProps; accessOpen?: boolean; style?: React.CSSProperties; children?: React.ReactNode; }
+export interface FilePeekProps { layout?: 'phone'; name: string; menuHref?: string; accessHref?: string; linkHref?: string; icon?: string; meta?: string | string[]; href?: string; canOpen?: boolean; openLabel?: string; canEdit?: boolean; text?: { state: FileStateProps['state']; progress?: number; label?: string; title?: string; description?: InlinePart[] | string; actions?: React.ReactNode; buttons?: { label: string; href?: string; icon?: string; variant?: 'primary' | 'secondary' | 'text' }[] }; links?: { text: string; href?: string; icon?: string; context?: string }[]; linksEmpty?: string; access?: FileAccessProps; accessOpen?: boolean; style?: React.CSSProperties; children?: React.ReactNode; }
 export declare function FilePeek(props: FilePeekProps): React.ReactElement | null;
 export interface DropzoneProps { active?: boolean; title?: string; hint?: string; style?: React.CSSProperties; }
 export declare function Dropzone(props: DropzoneProps): React.ReactElement | null;
-export interface UploadQueueProps { title?: string; items: { name: string; icon?: string; state: 'uploading' | 'done' | 'error'; progress?: number; meta?: string; error?: string; actionLabel?: string }[]; style?: React.CSSProperties; }
+export interface UploadQueueProps { title?: string; closeHref?: string; items: { name: string; icon?: string; state: 'uploading' | 'done' | 'error'; progress?: number; meta?: string; error?: string; actionLabel?: string }[]; style?: React.CSSProperties; }
 export declare function UploadQueue(props: UploadQueueProps): React.ReactElement | null;
 export interface DialogProps { title: string; description?: InlinePart[] | string; actions?: React.ReactNode; modal?: boolean; scrim?: boolean; placement?: 'center' | 'top'; contained?: boolean; closable?: boolean; width?: number; style?: React.CSSProperties; children?: React.ReactNode; }
 export declare function Dialog(props: DialogProps): React.ReactElement | null;
@@ -194,12 +194,12 @@ export declare function DeviceList(props: DeviceListProps): React.ReactElement |
 export interface JobProgressProps { route?: 'local' | 'server'; device?: string; stage?: 'queued' | 'waiting' | 'uploading' | 'recognizing' | 'done' | 'error'; failedStep?: number; progress?: number; started?: string; title: string; description?: InlinePart[] | string; children?: React.ReactNode; }
 export declare function JobProgress(props: JobProgressProps): React.ReactElement | null;
 
-export interface PagePickerProps { layout?: 'phone'; label?: string; resultsLabel?: string; query?: string; placeholder?: string; focused?: number; items: { title: string; path?: string; icon?: string; disabled?: boolean; note?: string }[]; emptyText?: string; note?: string; style?: React.CSSProperties; }
+export interface PagePickerProps { layout?: 'phone'; label?: string; resultsLabel?: string; query?: string; placeholder?: string; focused?: number; items: { title: string; path?: string; icon?: string; disabled?: boolean; note?: string; href?: string }[]; emptyText?: string; note?: string; style?: React.CSSProperties; }
 export declare function PagePicker(props: PagePickerProps): React.ReactElement | null;
 
 // ---- Forms, import, PDF viewer, transcript (ADR 0036) ----
 export type FieldOption = string | { value: string; label: string };
-export interface FieldProps { label: string; kind?: 'text' | 'number' | 'password' | 'email' | 'search' | 'select' | 'textarea' | 'file'; autoComplete?: string; buttonLabel?: string; accept?: string; value?: string | number; options?: FieldOption[]; hint?: InlinePart[] | string; error?: InlinePart[] | string; hideLabel?: boolean; inline?: boolean; suffix?: string; width?: number | string; rows?: number; min?: number; max?: number; placeholder?: string; disabled?: boolean; readOnly?: boolean; }
+export interface FieldProps { label: string; kind?: 'text' | 'number' | 'password' | 'email' | 'search' | 'select' | 'textarea' | 'file'; autoComplete?: string; buttonLabel?: string; accept?: string; multiple?: boolean; onChange?: React.ChangeEventHandler<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>; value?: string | number; options?: FieldOption[]; hint?: InlinePart[] | string; error?: InlinePart[] | string; hideLabel?: boolean; inline?: boolean; suffix?: string; width?: number | string; rows?: number; min?: number; max?: number; placeholder?: string; disabled?: boolean; readOnly?: boolean; }
 export declare function Field(props: FieldProps): React.ReactElement | null;
 export interface AudienceOption { value: string; title: string; description: string; }
 export interface AudienceChoiceProps { value?: 'private' | 'group' | string; legend?: string; options?: AudienceOption[]; }
@@ -215,17 +215,17 @@ export declare function ImportReport(props: ImportReportProps): React.ReactEleme
 export interface TaskProgressProps { title: string; description?: InlinePart[] | string; progress?: number; label?: string; children?: React.ReactNode; }
 export declare function TaskProgress(props: TaskProgressProps): React.ReactElement | null;
 export interface PdfTocItem { text: string; page?: number | string; href?: string; lang?: string; current?: boolean; collapsed?: boolean; children?: PdfTocItem[]; }
-export interface PdfViewerProps { page: number; pages: number; source?: string; sourceLang?: string; heading?: string; lang?: string; before?: InlinePart[] | string; passage?: InlinePart[] | string; plain?: boolean; after?: InlinePart[] | string; next?: React.ReactNode; mode?: 'text' | 'region'; paper?: 'a4'; zoom?: string; toc?: PdfTocItem[]; tocCount?: number; tocMode?: 'hidden' | 'overlay' | 'pinned'; tocOpen?: boolean; children?: React.ReactNode; }
+export interface PdfViewerProps { layout?: 'phone'; contentsOnly?: boolean; previousHref?: string; nextHref?: string; tocHref?: string; modeHref?: string; page: number; pages: number; source?: string; sourceLang?: string; heading?: string; lang?: string; before?: InlinePart[] | string; passage?: InlinePart[] | string; plain?: boolean; after?: InlinePart[] | string; next?: React.ReactNode; mode?: 'text' | 'region'; paper?: 'a4'; zoom?: string; toc?: PdfTocItem[]; tocCount?: number; tocMode?: 'hidden' | 'overlay' | 'pinned'; tocOpen?: boolean; children?: React.ReactNode; }
 export declare function PdfViewer(props: PdfViewerProps): React.ReactElement | null;
 export interface FragmentComment { author: string; audience: 'private' | 'group'; text: InlinePart[] | string; link?: { text: string; href?: string }; }
-export interface FragmentActionsProps { kind?: 'text' | 'region'; copied?: boolean; copiedHint?: string; composing?: boolean; comments?: FragmentComment[]; children?: React.ReactNode; }
+export interface FragmentActionsProps { commentHref?: string; copyHref?: string; adjustHref?: string; regionHint?: string; kind?: 'text' | 'region'; copied?: boolean; copiedHint?: string; composing?: boolean; comments?: FragmentComment[]; children?: React.ReactNode; }
 export declare function FragmentActions(props: FragmentActionsProps): React.ReactElement | null;
 export interface AudioPlayerProps { title?: string; position?: string; duration?: string; value?: number; playing?: boolean; local?: boolean; device?: string; note?: string; }
 export declare function AudioPlayer(props: AudioPlayerProps): React.ReactElement | null;
-export interface TranscriptRow { time: string; speaker: string; text: string; found?: boolean; current?: boolean; }
-export interface TranscriptTableProps { rows: TranscriptRow[]; seek?: boolean; caption?: string; editing?: { index: number; value?: string; error?: InlinePart[] | string }; }
+export interface TranscriptRow { time: string; seekHref?: string; editHref?: string; speaker: string; text: string; found?: boolean; current?: boolean; }
+export interface TranscriptTableProps { layout?: 'phone'; rows: TranscriptRow[]; seek?: boolean; caption?: string; editing?: { index: number; saveHref?: string; cancelHref?: string; value?: string; error?: InlinePart[] | string }; }
 export declare function TranscriptTable(props: TranscriptTableProps): React.ReactElement | null;
-export interface RecapDraftProps { title: string; source?: InlinePart[] | string; text?: string; rows?: number; parent?: string; parents: FieldOption[]; parentHint?: InlinePart[] | string; access?: string; accessOptions: FieldOption[]; accessHint?: string; note?: InlinePart[] | string; }
+export interface RecapDraftProps { title: string; saveHref?: string; saveByParent?: Record<string, string>; backHref?: string; deleteHref?: string; source?: InlinePart[] | string; text?: string; rows?: number; parent?: string; parents: FieldOption[]; parentHint?: InlinePart[] | string; access?: string; accessOptions: FieldOption[]; accessHint?: string; note?: InlinePart[] | string; }
 export declare function RecapDraft(props: RecapDraftProps): React.ReactElement | null;
 export declare const iconNames: string[];
 export declare const widgetKinds: { name: string; desc: string; icon: string }[];

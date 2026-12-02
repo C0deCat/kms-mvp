@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Аудиозапись · сервер выбран</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden">
+    <x-import component-from-global-scope="Kms.MobileBar" title="Аудиозапись" back-href="#artboard-DS-Session-Phone-Plan" back-label="К сессии" more="{{no}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="Сессия 14" menu="{{no}}" access="{{no}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Notice" icon="audio" title="Аудиозапись ещё не создана"></x-import>
+  </div>
+  </main>
+    <x-import component-from-global-scope="Kms.BottomSheet" title="Создать аудиозапись" close-href="#artboard-DS-Session-Phone-Plan" modal="{{no}}" full="{{yes}}" description="«Сессия 14 · аудиозапись». Транскрипт видите вы и владелец пространства.">
+    <x-import component-from-global-scope="Kms.Field" kind="file" label="Аудиофайл" value="{{file}}" error="{{error}}" accept="audio/*" button-label="Выбрать аудиофайл" hint="M4A, MP3, WAV или OGG, до 2 ГБ."></x-import>
+
+    <x-import component-from-global-scope="Kms.ModeChoice" legend="Где распознать" options="{{routes}}" value="{{route}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.SheetActions">
+    <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-Audio-Phone-Uploading">Создать и распознать</x-import>
+
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" href="#artboard-DS-Session-Phone-Plan">Отменить</x-import>
+</x-import>
+</x-import>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "title": "Сессия 14 · аудиозапись",
+      "recapHref": "#artboard-DS-Transcript-Phone-Generating",
+      "file": "Сессия 14.m4a · 184 МБ",
+      "error": null,
+      "route": "server",
+      "routes": [
+        {
+          "value": "server",
+          "title": "На сервере KMS",
+          "icon": "server",
+          "description": "Аудио загрузится в «Файлы». Распознавание использует ваш доступ к AI."
+        },
+        {
+          "value": "local",
+          "title": "На этом компьютере",
+          "icon": "monitor",
+          "disabled": true,
+          "reason": "Доступно на компьютере с помощником."
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

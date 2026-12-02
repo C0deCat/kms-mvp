@@ -36,7 +36,7 @@ Acceptance:
   - The record list with view tabs, and filter, sort and calculation in sheets.
   - The full-screen record page with «Добавить свойство», and templates.
   - The random table draw and the empty table.
-- [ ] **Phase 5: files, screens 5, 6, 10 and 11.**
+- [x] **Phase 5: files, screens 5, 6, 10 and 11.** Accepted in the [iteration record](../../design/iterations/2026-12-02-phone-files.md): 130 phone boards and two adjacent session states.
   - Library: upload, link to a page, access, and OCR states.
   - PDF: navigation, the contents sheet, and the fragment selection, comment and reference.
   - Server processing, with the helper route shown as unavailable.
@@ -49,13 +49,15 @@ Acceptance:
 - [ ] **Phase 7: settings, screen 12.**
   - The section list and its sections.
   - Members, revoking a member, and export.
-  - The AI connection and its failures.
+  - The AI connection and its failures. Resolve [F-26](../open-findings.md) by linking the recording and recap recovery actions and checking their return paths.
   - The local helper shown as available on a computer only.
 - [ ] **Phase 8: milestone.** Update the screen map, the open findings, [kms-catalog.md](../../design-system/kms-catalog.md) and the [KMS MVP design plan](2026-11-27-kms-mvp-design.md). Run `$doc-gardening` and `$claude-design-sync`, then move this plan to `completed/`.
 
 ## Current State
 
-Branch `main`. Latest verified commit `3dd0d4e`; the sync records after it are documentation only. Phases 0–4 are done. The milestone is paused after Phase 4 and was synced to Claude Design in an interim sync ([ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md)): canvas version `1796218007-9acf` with KMS Catalog version `1796217706-505b`, both read back with no differences. KMS Catalog has 103 components. Phone boards: 21 for screens 13, 1 and 7, 23 for screens 3 and 8, and 27 for screen 4, generated from `design/canvas/src/screen-NN.js` with `phoneBoard()`. `design:check` reports 264 artboards with zero errors, and all 373 render tests pass with one worker. The screen map shows Phone Accepted for 1, 3, 4, 7, 8 and 13, Out of scope for 2, and Not started for the rest. F-22 to F-25 are open.
+Branch `main`. Latest verified commit `a308f05` is the baseline for Phase 5. Phases 0–5 are done. The local canvas has 396 artboards and 103 components. The screen map shows Phone Accepted for 1, 3–8, 10, 11 and 13, Out of scope for 2, and Not started for 9 and 12. F-22 to F-26 are open.
+
+Phase 5 sync pending until Phase 8. The Phase 4 interim sync under [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md) is still the published version: canvas `1796218007-9acf` and KMS Catalog `1796217706-505b`, both read back with no differences.
 
 ## Decision Log
 
@@ -66,7 +68,7 @@ Branch `main`. Latest verified commit `3dd0d4e`; the sync records after it are d
 
 The milestone was paused here on purpose. Any runtime can continue it from this section.
 
-**Start.** Read [AGENTS.md](../../../AGENTS.md), [ADR 0053](../../decisions/0053-phone-layout-scope.md) and [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md), this plan, and the three phone iteration records: [shell and entry](../../design/iterations/2026-12-02-phone-shell-entry.md), [pages](../../design/iterations/2026-12-02-phone-pages.md) and [databases](../../design/iterations/2026-12-02-phone-databases.md). Then run `$design-iteration` for the next open phase.
+**Start.** Read [AGENTS.md](../../../AGENTS.md), [ADR 0053](../../decisions/0053-phone-layout-scope.md) and [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md), this plan, and the phone iteration records for [shell and entry](../../design/iterations/2026-12-02-phone-shell-entry.md), [pages](../../design/iterations/2026-12-02-phone-pages.md), [databases](../../design/iterations/2026-12-02-phone-databases.md) and [files and recordings](../../design/iterations/2026-12-02-phone-files.md). Then run `$design-iteration` for the next open phase.
 
 **Per-phase workflow.**
 
@@ -100,4 +102,4 @@ The milestone was paused here on purpose. Any runtime can continue it from this 
 
 ## Next Step
 
-Phase 5: run `$design-iteration` for files on phone, screens 5, 6, 10 and 11, starting with the file library and uploading from the phone. To resume in a new thread, paste: «Resume the phone layout plan from docs/plans/active/2026-12-02-phone-layout.md, Phase 5».
+Paused after Phase 5. On resume, start Phase 6 with the view-only phone board and its desktop baseline on screen 9. Cover pan, zoom, peek, chat and dice, including the page dice block carried over from Phase 3. Link the phone session plan to the phone GM board when that destination exists. Stop again after Phase 6 acceptance.

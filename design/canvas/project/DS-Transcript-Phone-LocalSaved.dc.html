@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Рекап из транскрипта без аудио · сохранён</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh">
+    <x-import component-from-global-scope="Kms.MobileBar" title="Страница" back-href="#artboard-DS-Session-Phone-Plan" back-label="К сессии" more="{{no}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="Рекап · Северная переправа" menu="{{no}}" access="{{no}}" meta="{{meta}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Notice" icon="check" title="Рекап сохранён под страницей «Сессия 14»" description="Игроки могут читать рекап. Доступ к транскрипту не изменился."></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" content="{{body}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Backlinks" title="Обновите вручную" items="{{links}}"></x-import>
+  </div>
+  </main>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":871}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "body": "У Северной переправы отряд передал смотрителю письмо из Вейрмута и печать гильдии. Смотритель согласился провести отряд через мост на рассвете, и отряд разбил лагерь у моста.",
+      "links": [
+        {
+          "title": "Смотритель",
+          "icon": "card",
+          "context": "NPC: отметьте, что отряд ему знаком",
+          "href": "#artboard-DS-Database-Phone-Record"
+        },
+        {
+          "title": "Северная переправа",
+          "icon": "card",
+          "context": "Локация: мост открыт на рассвете",
+          "href": "#artboard-DS-Database-Phone-Location"
+        },
+        {
+          "title": "Письмо из Вейрмута",
+          "icon": "page",
+          "context": "Сюжетная зацепка: письмо доставлено"
+        }
+      ],
+      "meta": [
+        "Игроки · могут читать",
+        {
+          "text": "Источник: Сессия 14 · аудиозапись",
+          "href": "#artboard-DS-Transcript-Phone-LocalCorrected"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -2306,6 +2306,1062 @@
       "w": 390,
       "x": 12220,
       "y": 13700
+    },
+    "DS-Files-Phone.dc.html": {
+      "h": 995,
+      "page": "screen-05",
+      "title": "Файлы · телефон",
+      "w": 390,
+      "x": 0,
+      "y": 1360
+    },
+    "DS-Files-Phone-Folders.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · папки",
+      "w": 390,
+      "x": 470,
+      "y": 1360
+    },
+    "DS-Files-Phone-Rules.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · Правила",
+      "w": 390,
+      "x": 940,
+      "y": 1360
+    },
+    "DS-Files-Phone-Maps.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · Карты",
+      "w": 390,
+      "x": 1410,
+      "y": 1360
+    },
+    "DS-Files-Phone-Recordings.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · Аудиозаписи",
+      "w": 390,
+      "x": 1880,
+      "y": 1360
+    },
+    "DS-Files-Phone-UploadAll.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · загрузка в корень",
+      "w": 390,
+      "x": 2350,
+      "y": 1360
+    },
+    "DS-Files-Phone-QueueAll.dc.html": {
+      "h": 1378,
+      "page": "screen-05",
+      "title": "Файлы · ход загрузки в корень",
+      "w": 390,
+      "x": 2820,
+      "y": 1360
+    },
+    "DS-Files-Phone-Upload.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · выбор файла",
+      "w": 390,
+      "x": 3290,
+      "y": 1360
+    },
+    "DS-Files-Phone-UploadMaps.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · загрузка в Карты",
+      "w": 390,
+      "x": 3760,
+      "y": 1360
+    },
+    "DS-Files-Phone-Queue.dc.html": {
+      "h": 926,
+      "page": "screen-05",
+      "title": "Файлы · ход загрузки и ошибки",
+      "w": 390,
+      "x": 4230,
+      "y": 1360
+    },
+    "DS-Files-Phone-QueueMaps.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · загрузка изображения",
+      "w": 390,
+      "x": 4700,
+      "y": 1360
+    },
+    "DS-Files-Phone-UploadAudio.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · выбор аудиофайла",
+      "w": 390,
+      "x": 5170,
+      "y": 1360
+    },
+    "DS-Files-Phone-Map.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · Карта побережья.png",
+      "w": 390,
+      "x": 5640,
+      "y": 1360
+    },
+    "DS-Files-Phone-Image.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · Порт ночью.jpg",
+      "w": 390,
+      "x": 6110,
+      "y": 1360
+    },
+    "DS-Files-Phone-Book.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · PHB 2024.pdf",
+      "w": 390,
+      "x": 6580,
+      "y": 1360
+    },
+    "DS-Files-Phone-Access.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · свой доступ",
+      "w": 390,
+      "x": 7050,
+      "y": 1360
+    },
+    "DS-Files-Phone-FolderAccess.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · доступ к папке",
+      "w": 390,
+      "x": 7520,
+      "y": 1360
+    },
+    "DS-Files-Phone-ImageAccess.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл JPG · доступ",
+      "w": 390,
+      "x": 7990,
+      "y": 1360
+    },
+    "DS-Files-Phone-ScanAccess.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Путевой журнал · доступ",
+      "w": 390,
+      "x": 8460,
+      "y": 1360
+    },
+    "DS-Files-Phone-ErrorAccess.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Заметки мастера · доступ",
+      "w": 390,
+      "x": 8930,
+      "y": 1360
+    },
+    "DS-Files-Phone-Link.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · привязка к странице",
+      "w": 390,
+      "x": 9400,
+      "y": 1360
+    },
+    "DS-Files-Phone-Linked.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · страница привязана",
+      "w": 390,
+      "x": 9870,
+      "y": 1360
+    },
+    "DS-Files-Phone-LinkMap.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Карта · привязка к странице",
+      "w": 390,
+      "x": 10340,
+      "y": 1360
+    },
+    "DS-Files-Phone-MapLinked.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Карта · страница привязана",
+      "w": 390,
+      "x": 10810,
+      "y": 1360
+    },
+    "DS-Files-Phone-LinkScan.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Скан · привязка к странице",
+      "w": 390,
+      "x": 11280,
+      "y": 1360
+    },
+    "DS-Files-Phone-ScanLinked.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Скан · страница привязана",
+      "w": 390,
+      "x": 11750,
+      "y": 1360
+    },
+    "DS-Files-Phone-LinkError.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Заметки мастера · привязка к странице",
+      "w": 390,
+      "x": 12220,
+      "y": 1360
+    },
+    "DS-Files-Phone-ErrorLinked.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Заметки мастера · страница привязана",
+      "w": 390,
+      "x": 12690,
+      "y": 1360
+    },
+    "DS-Files-Phone-MapMenu.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Карта · действия с файлом",
+      "w": 390,
+      "x": 13160,
+      "y": 1360
+    },
+    "DS-Files-Phone-ImageMenu.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Изображение · действия с файлом",
+      "w": 390,
+      "x": 13630,
+      "y": 1360
+    },
+    "DS-Files-Phone-ScanMenu.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Путевой журнал · действия с файлом",
+      "w": 390,
+      "x": 14100,
+      "y": 1360
+    },
+    "DS-Files-Phone-ErrorMenu.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Заметки мастера · действия с файлом",
+      "w": 390,
+      "x": 14570,
+      "y": 1360
+    },
+    "DS-Files-Phone-MapInherited.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Карта · восстановлен доступ папки",
+      "w": 390,
+      "x": 15040,
+      "y": 1360
+    },
+    "DS-Files-Phone-OcrProgress.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · распознаётся текст",
+      "w": 390,
+      "x": 15510,
+      "y": 1360
+    },
+    "DS-Files-Phone-OcrError.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · ошибка распознавания",
+      "w": 390,
+      "x": 15980,
+      "y": 1360
+    },
+    "DS-Files-Phone-Replace.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · заменить защищённый PDF",
+      "w": 390,
+      "x": 16450,
+      "y": 1360
+    },
+    "DS-Files-Phone-Player.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Правила · файлы игрока",
+      "w": 390,
+      "x": 16920,
+      "y": 1360
+    },
+    "DS-Files-Phone-PlayerBook.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "PHB 2024.pdf · игрок",
+      "w": 390,
+      "x": 17390,
+      "y": 1360
+    },
+    "DS-Files-Phone-PlayerGuide.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Памятка игрока.pdf · игрок",
+      "w": 390,
+      "x": 17860,
+      "y": 1360
+    },
+    "DS-PDF-Phone-Passage.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · фрагмент из поиска",
+      "w": 390,
+      "x": 0,
+      "y": 5000
+    },
+    "DS-PDF-Phone-Library.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · открыт из библиотеки",
+      "w": 390,
+      "x": 470,
+      "y": 5000
+    },
+    "DS-PDF-Phone-Previous.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · предыдущая страница",
+      "w": 390,
+      "x": 940,
+      "y": 5000
+    },
+    "DS-PDF-Phone-Next.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · следующая страница",
+      "w": 390,
+      "x": 1410,
+      "y": 5000
+    },
+    "DS-PDF-Phone-Contents.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · оглавление",
+      "w": 390,
+      "x": 1880,
+      "y": 5000
+    },
+    "DS-PDF-Phone-Fragment.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · действия с фрагментом",
+      "w": 390,
+      "x": 2350,
+      "y": 5000
+    },
+    "DS-PDF-Phone-Comment.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · новый комментарий",
+      "w": 390,
+      "x": 2820,
+      "y": 5000
+    },
+    "DS-PDF-Phone-CommentSaved.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · комментарий сохранён",
+      "w": 390,
+      "x": 3290,
+      "y": 5000
+    },
+    "DS-PDF-Phone-Copied.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · ссылка скопирована",
+      "w": 390,
+      "x": 3760,
+      "y": 5000
+    },
+    "DS-PDF-Phone-PhbRegion.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · выделение области",
+      "w": 390,
+      "x": 4230,
+      "y": 5000
+    },
+    "DS-PDF-Phone-Region.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "Путевой журнал.pdf · выделена область",
+      "w": 390,
+      "x": 4700,
+      "y": 5000
+    },
+    "DS-PDF-Phone-ScanText.dc.html": {
+      "h": 1020,
+      "page": "screen-06",
+      "title": "Путевой журнал.pdf · текст",
+      "w": 390,
+      "x": 5170,
+      "y": 5000
+    },
+    "DS-PDF-Phone-RegionActions.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "Путевой журнал.pdf · действия с областью",
+      "w": 390,
+      "x": 5640,
+      "y": 5000
+    },
+    "DS-PDF-Phone-Adjust.dc.html": {
+      "h": 1000,
+      "page": "screen-06",
+      "title": "Путевой журнал.pdf · границы области",
+      "w": 390,
+      "x": 6110,
+      "y": 5000
+    },
+    "DS-PDF-Phone-ScanComment.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "Путевой журнал.pdf · комментарий",
+      "w": 390,
+      "x": 6580,
+      "y": 5000
+    },
+    "DS-PDF-Phone-ScanCommentSaved.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "Путевой журнал.pdf · комментарий сохранён",
+      "w": 390,
+      "x": 7050,
+      "y": 5000
+    },
+    "DS-PDF-Phone-ScanCopied.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "Путевой журнал.pdf · ссылка скопирована",
+      "w": 390,
+      "x": 7520,
+      "y": 5000
+    },
+    "DS-PDF-Phone-Book.dc.html": {
+      "h": 1078,
+      "page": "screen-06",
+      "title": "Книга мастера · длинный PDF",
+      "w": 390,
+      "x": 7990,
+      "y": 5000
+    },
+    "DS-PDF-Phone-BookContents.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "Книга мастера · трёхуровневое оглавление",
+      "w": 390,
+      "x": 8460,
+      "y": 5000
+    },
+    "DS-PDF-Phone-Player.dc.html": {
+      "h": 968,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · чтение игроком",
+      "w": 390,
+      "x": 8930,
+      "y": 5000
+    },
+    "DS-PDF-Phone-PlayerContents.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · оглавление игрока",
+      "w": 390,
+      "x": 9400,
+      "y": 5000
+    },
+    "DS-PDF-Phone-Denied.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "Файл недоступен · телефон",
+      "w": 390,
+      "x": 9870,
+      "y": 5000
+    },
+    "DS-Audio-Phone.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · выбор файла из сессии",
+      "w": 390,
+      "x": 0,
+      "y": 3100
+    },
+    "DS-Audio-Phone-Start.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · сервер выбран",
+      "w": 390,
+      "x": 470,
+      "y": 3100
+    },
+    "DS-Audio-Phone-FileStart.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · создание из библиотеки",
+      "w": 390,
+      "x": 940,
+      "y": 3100
+    },
+    "DS-Audio-Phone-FormatError.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · неподдерживаемый формат",
+      "w": 390,
+      "x": 1410,
+      "y": 3100
+    },
+    "DS-Audio-Phone-TooLarge.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · превышен размер",
+      "w": 390,
+      "x": 1880,
+      "y": 3100
+    },
+    "DS-Audio-Phone-NoAI.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · нет доступа к AI",
+      "w": 390,
+      "x": 2350,
+      "y": 3100
+    },
+    "DS-Audio-Phone-Uploading.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · загрузка",
+      "w": 390,
+      "x": 2820,
+      "y": 3100
+    },
+    "DS-Audio-Phone-Status.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · распознавание",
+      "w": 390,
+      "x": 3290,
+      "y": 3100
+    },
+    "DS-Audio-Phone-Cancel.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · подтверждение отмены",
+      "w": 390,
+      "x": 3760,
+      "y": 3100
+    },
+    "DS-Audio-Phone-Cancelled.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · распознавание отменено",
+      "w": 390,
+      "x": 4230,
+      "y": 3100
+    },
+    "DS-Audio-Phone-Retry.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · сбой сервера",
+      "w": 390,
+      "x": 4700,
+      "y": 3100
+    },
+    "DS-Audio-Phone-Done.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · транскрипт готов",
+      "w": 390,
+      "x": 5170,
+      "y": 3100
+    },
+    "DS-Transcript-Phone-Server.dc.html": {
+      "h": 1132,
+      "page": "screen-11",
+      "title": "Транскрипт · аудио на сервере",
+      "w": 390,
+      "x": 0,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-Seek.dc.html": {
+      "h": 1132,
+      "page": "screen-11",
+      "title": "Транскрипт · к началу реплики",
+      "w": 390,
+      "x": 470,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-Local.dc.html": {
+      "h": 1122,
+      "page": "screen-11",
+      "title": "Транскрипт · аудио на компьютере",
+      "w": 390,
+      "x": 940,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-Edit.dc.html": {
+      "h": 1242,
+      "page": "screen-11",
+      "title": "Транскрипт · исправление",
+      "w": 390,
+      "x": 1410,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-EditRetry.dc.html": {
+      "h": 1269,
+      "page": "screen-11",
+      "title": "Транскрипт · исправление не сохранено",
+      "w": 390,
+      "x": 1880,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-Corrected.dc.html": {
+      "h": 1254,
+      "page": "screen-11",
+      "title": "Транскрипт · исправление сохранено",
+      "w": 390,
+      "x": 2350,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-LocalEdit.dc.html": {
+      "h": 1210,
+      "page": "screen-11",
+      "title": "Транскрипт без аудио · исправление",
+      "w": 390,
+      "x": 2820,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-LocalCorrected.dc.html": {
+      "h": 1244,
+      "page": "screen-11",
+      "title": "Транскрипт без аудио · исправление сохранено",
+      "w": 390,
+      "x": 3290,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-Generating.dc.html": {
+      "h": 1382,
+      "page": "screen-11",
+      "title": "Транскрипт · готовится рекап",
+      "w": 390,
+      "x": 3760,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-NoAI.dc.html": {
+      "h": 1308,
+      "page": "screen-11",
+      "title": "Транскрипт · нет доступа к AI",
+      "w": 390,
+      "x": 4230,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-Retry.dc.html": {
+      "h": 1331,
+      "page": "screen-11",
+      "title": "Транскрипт · сбой подготовки рекапа",
+      "w": 390,
+      "x": 4700,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-Draft.dc.html": {
+      "h": 958,
+      "page": "screen-11",
+      "title": "Рекап · проверка черновика",
+      "w": 390,
+      "x": 5170,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-DraftDiscard.dc.html": {
+      "h": 844,
+      "page": "screen-11",
+      "title": "Рекап · удалить черновик",
+      "w": 390,
+      "x": 5640,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-DraftDeleted.dc.html": {
+      "h": 1308,
+      "page": "screen-11",
+      "title": "Рекап · черновик удалён",
+      "w": 390,
+      "x": 6110,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-Saved.dc.html": {
+      "h": 871,
+      "page": "screen-11",
+      "title": "Рекап · сохранённая страница",
+      "w": 390,
+      "x": 6580,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-Player.dc.html": {
+      "h": 844,
+      "page": "screen-11",
+      "title": "Рекап · страница игрока",
+      "w": 390,
+      "x": 7050,
+      "y": 3280
+    },
+    "DS-Session-Phone-RecordingLinked.dc.html": {
+      "h": 2363,
+      "page": "screen-08",
+      "title": "Сессия 14 · телефон, аудиозапись связана",
+      "w": 390,
+      "x": 5170,
+      "y": 8420
+    },
+    "DS-Session-Phone-RecordingNext.dc.html": {
+      "h": 844,
+      "page": "screen-08",
+      "title": "Сессия 15 · телефон, создание аудиозаписи",
+      "w": 390,
+      "x": 5640,
+      "y": 8420
+    },
+    "DS-Files-Phone-Filter.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · фильтр типа",
+      "w": 390,
+      "x": 18330,
+      "y": 1360
+    },
+    "DS-Files-Phone-OnlyPdf.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · PDF",
+      "w": 390,
+      "x": 18800,
+      "y": 1360
+    },
+    "DS-Files-Phone-OnlyImages.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · изображения",
+      "w": 390,
+      "x": 19270,
+      "y": 1360
+    },
+    "DS-Files-Phone-RulesFilter.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Правила · тип файла",
+      "w": 390,
+      "x": 19740,
+      "y": 1360
+    },
+    "DS-Files-Phone-RulesNoAudio.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Правила · нет аудио",
+      "w": 390,
+      "x": 20210,
+      "y": 1360
+    },
+    "DS-Files-Phone-RulesNoImages.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Правила · нет изображений",
+      "w": 390,
+      "x": 20680,
+      "y": 1360
+    },
+    "DS-Files-Phone-UploadSelected.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · выбраны файлы",
+      "w": 390,
+      "x": 21150,
+      "y": 1360
+    },
+    "DS-Files-Phone-QueueInterrupted.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · загрузка прервана",
+      "w": 390,
+      "x": 21620,
+      "y": 1360
+    },
+    "DS-Files-Phone-BookMenu.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "PHB 2024.pdf · действия с файлом",
+      "w": 390,
+      "x": 22090,
+      "y": 1360
+    },
+    "DS-Files-Phone-BookAccess.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "PHB 2024.pdf · доступ",
+      "w": 390,
+      "x": 22560,
+      "y": 1360
+    },
+    "DS-Files-Phone-LinkBook.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "PHB 2024.pdf · привязка к странице",
+      "w": 390,
+      "x": 23030,
+      "y": 1360
+    },
+    "DS-Files-Phone-BookLinked.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "PHB 2024.pdf · страница привязана",
+      "w": 390,
+      "x": 23500,
+      "y": 1360
+    },
+    "DS-PDF-Phone-LibraryPrevious.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · предыдущая страница из библиотеки",
+      "w": 390,
+      "x": 10340,
+      "y": 5000
+    },
+    "DS-PDF-Phone-LibraryNext.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · следующая страница из библиотеки",
+      "w": 390,
+      "x": 10810,
+      "y": 5000
+    },
+    "DS-PDF-Phone-LibraryContents.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · оглавление из библиотеки",
+      "w": 390,
+      "x": 11280,
+      "y": 5000
+    },
+    "DS-PDF-Phone-LibraryRegion.dc.html": {
+      "h": 1167,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · область из библиотеки",
+      "w": 390,
+      "x": 11750,
+      "y": 5000
+    },
+    "DS-PDF-Phone-PhbArea.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · действия с областью",
+      "w": 390,
+      "x": 12220,
+      "y": 5000
+    },
+    "DS-PDF-Phone-PhbAdjust.dc.html": {
+      "h": 889,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · уточнение границ",
+      "w": 390,
+      "x": 12690,
+      "y": 5000
+    },
+    "DS-PDF-Phone-PhbAreaComment.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · комментарий к области",
+      "w": 390,
+      "x": 13160,
+      "y": 5000
+    },
+    "DS-PDF-Phone-PhbAreaSaved.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · комментарий к области сохранён",
+      "w": 390,
+      "x": 13630,
+      "y": 5000
+    },
+    "DS-PDF-Phone-PhbAreaCopied.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · ссылка на область скопирована",
+      "w": 390,
+      "x": 14100,
+      "y": 5000
+    },
+    "DS-Audio-Phone-StandaloneUploading.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись из файлов · загрузка",
+      "w": 390,
+      "x": 5640,
+      "y": 3100
+    },
+    "DS-Audio-Phone-StandaloneStatus.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись из файлов · распознавание",
+      "w": 390,
+      "x": 6110,
+      "y": 3100
+    },
+    "DS-Audio-Phone-StandaloneCancel.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись из файлов · подтверждение отмены",
+      "w": 390,
+      "x": 6580,
+      "y": 3100
+    },
+    "DS-Audio-Phone-StandaloneCancelled.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись из файлов · отменено",
+      "w": 390,
+      "x": 7050,
+      "y": 3100
+    },
+    "DS-Audio-Phone-StandaloneDone.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись из файлов · транскрипт готов",
+      "w": 390,
+      "x": 7520,
+      "y": 3100
+    },
+    "DS-Transcript-Phone-LocalGenerating.dc.html": {
+      "h": 1372,
+      "page": "screen-11",
+      "title": "Транскрипт без аудио · готовится рекап",
+      "w": 390,
+      "x": 7520,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-LocalReady.dc.html": {
+      "h": 1298,
+      "page": "screen-11",
+      "title": "Транскрипт без аудио · черновик готов",
+      "w": 390,
+      "x": 7990,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-LocalDraft.dc.html": {
+      "h": 958,
+      "page": "screen-11",
+      "title": "Рекап · черновик из транскрипта без аудио",
+      "w": 390,
+      "x": 8460,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-LocalDraftDiscard.dc.html": {
+      "h": 844,
+      "page": "screen-11",
+      "title": "Рекап · удалить черновик из транскрипта без аудио",
+      "w": 390,
+      "x": 8930,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-LocalDraftDeleted.dc.html": {
+      "h": 1298,
+      "page": "screen-11",
+      "title": "Рекап из транскрипта без аудио · черновик удалён",
+      "w": 390,
+      "x": 9400,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-LocalSaved.dc.html": {
+      "h": 871,
+      "page": "screen-11",
+      "title": "Рекап из транскрипта без аудио · сохранён",
+      "w": 390,
+      "x": 9870,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-Ready.dc.html": {
+      "h": 1308,
+      "page": "screen-11",
+      "title": "Транскрипт · черновик готов",
+      "w": 390,
+      "x": 10340,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-Standalone.dc.html": {
+      "h": 844,
+      "page": "screen-11",
+      "title": "Транскрипт · из библиотеки",
+      "w": 390,
+      "x": 10810,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-StandaloneDraft.dc.html": {
+      "h": 844,
+      "page": "screen-11",
+      "title": "Рекап · выбор страницы для файла из библиотеки",
+      "w": 390,
+      "x": 11280,
+      "y": 3280
+    },
+    "DS-Transcript-Phone-StandaloneSaved.dc.html": {
+      "h": 844,
+      "page": "screen-11",
+      "title": "Рекап · файл из библиотеки сохранён",
+      "w": 390,
+      "x": 11750,
+      "y": 3280
+    },
+    "DS-PDF-Phone-LibraryContentsPrevious.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · оглавление на с. 380",
+      "w": 390,
+      "x": 14570,
+      "y": 5000
+    },
+    "DS-PDF-Phone-LibraryContentsNext.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · оглавление на с. 382",
+      "w": 390,
+      "x": 15040,
+      "y": 5000
+    },
+    "DS-PDF-Phone-ContentsPrevious.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · оглавление при переходе на с. 380",
+      "w": 390,
+      "x": 15510,
+      "y": 5000
+    },
+    "DS-PDF-Phone-ContentsNext.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · оглавление при переходе на с. 382",
+      "w": 390,
+      "x": 15980,
+      "y": 5000
+    },
+    "DS-Transcript-Phone-StandaloneSavedNotes.dc.html": {
+      "h": 844,
+      "page": "screen-11",
+      "title": "Рекап · сохранён в хронике",
+      "w": 390,
+      "x": 12220,
+      "y": 3280
     }
   },
   "createdOnFiles": {
@@ -2722,7 +3778,139 @@
     "DS-Database-Phone-Player.dc.html",
     "DS-Database-Phone-PlayerRecord.dc.html",
     "DS-Database-Phone-PlayerLocation.dc.html",
-    "DS-Database-Phone-Empty.dc.html"
+    "DS-Database-Phone-Empty.dc.html",
+    "DS-Files-Phone.dc.html",
+    "DS-Files-Phone-Folders.dc.html",
+    "DS-Files-Phone-Rules.dc.html",
+    "DS-Files-Phone-Maps.dc.html",
+    "DS-Files-Phone-Recordings.dc.html",
+    "DS-Files-Phone-UploadAll.dc.html",
+    "DS-Files-Phone-QueueAll.dc.html",
+    "DS-Files-Phone-Upload.dc.html",
+    "DS-Files-Phone-UploadMaps.dc.html",
+    "DS-Files-Phone-Queue.dc.html",
+    "DS-Files-Phone-QueueMaps.dc.html",
+    "DS-Files-Phone-UploadAudio.dc.html",
+    "DS-Files-Phone-Map.dc.html",
+    "DS-Files-Phone-Image.dc.html",
+    "DS-Files-Phone-Book.dc.html",
+    "DS-Files-Phone-Access.dc.html",
+    "DS-Files-Phone-FolderAccess.dc.html",
+    "DS-Files-Phone-ImageAccess.dc.html",
+    "DS-Files-Phone-ScanAccess.dc.html",
+    "DS-Files-Phone-ErrorAccess.dc.html",
+    "DS-Files-Phone-Link.dc.html",
+    "DS-Files-Phone-Linked.dc.html",
+    "DS-Files-Phone-LinkMap.dc.html",
+    "DS-Files-Phone-MapLinked.dc.html",
+    "DS-Files-Phone-LinkScan.dc.html",
+    "DS-Files-Phone-ScanLinked.dc.html",
+    "DS-Files-Phone-LinkError.dc.html",
+    "DS-Files-Phone-ErrorLinked.dc.html",
+    "DS-Files-Phone-MapMenu.dc.html",
+    "DS-Files-Phone-ImageMenu.dc.html",
+    "DS-Files-Phone-ScanMenu.dc.html",
+    "DS-Files-Phone-ErrorMenu.dc.html",
+    "DS-Files-Phone-MapInherited.dc.html",
+    "DS-Files-Phone-OcrProgress.dc.html",
+    "DS-Files-Phone-OcrError.dc.html",
+    "DS-Files-Phone-Replace.dc.html",
+    "DS-Files-Phone-Player.dc.html",
+    "DS-Files-Phone-PlayerBook.dc.html",
+    "DS-Files-Phone-PlayerGuide.dc.html",
+    "DS-PDF-Phone-Passage.dc.html",
+    "DS-PDF-Phone-Library.dc.html",
+    "DS-PDF-Phone-Previous.dc.html",
+    "DS-PDF-Phone-Next.dc.html",
+    "DS-PDF-Phone-Contents.dc.html",
+    "DS-PDF-Phone-Fragment.dc.html",
+    "DS-PDF-Phone-Comment.dc.html",
+    "DS-PDF-Phone-CommentSaved.dc.html",
+    "DS-PDF-Phone-Copied.dc.html",
+    "DS-PDF-Phone-PhbRegion.dc.html",
+    "DS-PDF-Phone-Region.dc.html",
+    "DS-PDF-Phone-ScanText.dc.html",
+    "DS-PDF-Phone-RegionActions.dc.html",
+    "DS-PDF-Phone-Adjust.dc.html",
+    "DS-PDF-Phone-ScanComment.dc.html",
+    "DS-PDF-Phone-ScanCommentSaved.dc.html",
+    "DS-PDF-Phone-ScanCopied.dc.html",
+    "DS-PDF-Phone-Book.dc.html",
+    "DS-PDF-Phone-BookContents.dc.html",
+    "DS-PDF-Phone-Player.dc.html",
+    "DS-PDF-Phone-PlayerContents.dc.html",
+    "DS-PDF-Phone-Denied.dc.html",
+    "DS-Audio-Phone.dc.html",
+    "DS-Audio-Phone-Start.dc.html",
+    "DS-Audio-Phone-FileStart.dc.html",
+    "DS-Audio-Phone-FormatError.dc.html",
+    "DS-Audio-Phone-TooLarge.dc.html",
+    "DS-Audio-Phone-NoAI.dc.html",
+    "DS-Audio-Phone-Uploading.dc.html",
+    "DS-Audio-Phone-Status.dc.html",
+    "DS-Audio-Phone-Cancel.dc.html",
+    "DS-Audio-Phone-Cancelled.dc.html",
+    "DS-Audio-Phone-Retry.dc.html",
+    "DS-Audio-Phone-Done.dc.html",
+    "DS-Transcript-Phone-Server.dc.html",
+    "DS-Transcript-Phone-Seek.dc.html",
+    "DS-Transcript-Phone-Local.dc.html",
+    "DS-Transcript-Phone-Edit.dc.html",
+    "DS-Transcript-Phone-EditRetry.dc.html",
+    "DS-Transcript-Phone-Corrected.dc.html",
+    "DS-Transcript-Phone-LocalEdit.dc.html",
+    "DS-Transcript-Phone-LocalCorrected.dc.html",
+    "DS-Transcript-Phone-Generating.dc.html",
+    "DS-Transcript-Phone-NoAI.dc.html",
+    "DS-Transcript-Phone-Retry.dc.html",
+    "DS-Transcript-Phone-Draft.dc.html",
+    "DS-Transcript-Phone-DraftDiscard.dc.html",
+    "DS-Transcript-Phone-DraftDeleted.dc.html",
+    "DS-Transcript-Phone-Saved.dc.html",
+    "DS-Transcript-Phone-Player.dc.html",
+    "DS-Session-Phone-RecordingLinked.dc.html",
+    "DS-Session-Phone-RecordingNext.dc.html",
+    "DS-Files-Phone-Filter.dc.html",
+    "DS-Files-Phone-OnlyPdf.dc.html",
+    "DS-Files-Phone-OnlyImages.dc.html",
+    "DS-Files-Phone-RulesFilter.dc.html",
+    "DS-Files-Phone-RulesNoAudio.dc.html",
+    "DS-Files-Phone-RulesNoImages.dc.html",
+    "DS-Files-Phone-UploadSelected.dc.html",
+    "DS-Files-Phone-QueueInterrupted.dc.html",
+    "DS-Files-Phone-BookMenu.dc.html",
+    "DS-Files-Phone-BookAccess.dc.html",
+    "DS-Files-Phone-LinkBook.dc.html",
+    "DS-Files-Phone-BookLinked.dc.html",
+    "DS-PDF-Phone-LibraryPrevious.dc.html",
+    "DS-PDF-Phone-LibraryNext.dc.html",
+    "DS-PDF-Phone-LibraryContents.dc.html",
+    "DS-PDF-Phone-LibraryRegion.dc.html",
+    "DS-PDF-Phone-PhbArea.dc.html",
+    "DS-PDF-Phone-PhbAdjust.dc.html",
+    "DS-PDF-Phone-PhbAreaComment.dc.html",
+    "DS-PDF-Phone-PhbAreaSaved.dc.html",
+    "DS-PDF-Phone-PhbAreaCopied.dc.html",
+    "DS-Audio-Phone-StandaloneUploading.dc.html",
+    "DS-Audio-Phone-StandaloneStatus.dc.html",
+    "DS-Audio-Phone-StandaloneCancel.dc.html",
+    "DS-Audio-Phone-StandaloneCancelled.dc.html",
+    "DS-Audio-Phone-StandaloneDone.dc.html",
+    "DS-Transcript-Phone-LocalGenerating.dc.html",
+    "DS-Transcript-Phone-LocalReady.dc.html",
+    "DS-Transcript-Phone-LocalDraft.dc.html",
+    "DS-Transcript-Phone-LocalDraftDiscard.dc.html",
+    "DS-Transcript-Phone-LocalDraftDeleted.dc.html",
+    "DS-Transcript-Phone-LocalSaved.dc.html",
+    "DS-Transcript-Phone-Ready.dc.html",
+    "DS-Transcript-Phone-Standalone.dc.html",
+    "DS-Transcript-Phone-StandaloneDraft.dc.html",
+    "DS-Transcript-Phone-StandaloneSaved.dc.html",
+    "DS-PDF-Phone-LibraryContentsPrevious.dc.html",
+    "DS-PDF-Phone-LibraryContentsNext.dc.html",
+    "DS-PDF-Phone-ContentsPrevious.dc.html",
+    "DS-PDF-Phone-ContentsNext.dc.html",
+    "DS-Transcript-Phone-StandaloneSavedNotes.dc.html"
   ],
   "pages": [
     {

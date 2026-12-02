@@ -196,6 +196,12 @@ function desktopBoards() {
 // the recording dialog are bottom sheets. Recognition on this computer needs the helper, so the phone offers the server only.
 const phoneTo = (stem) => '#artboard-DS-Session-Phone' + (stem ? '-' + stem : '');
 const phoneBar = k('MobileBar', { workspace: 'Пепел Вейрмута', switcher: true });
+const phoneCreatedRecording = '#artboard-DS-Transcript-Phone-Server';
+const phoneRecLink = (name, linked = false) => {
+  const [label, item] = makeRecLink(name, linked);
+  return [label, { ...item, href: linked ? phoneCreatedRecording
+    : name === session ? '#artboard-DS-Audio-Phone' : phoneTo('RecordingNext') }];
+};
 const phoneGmButton = (name) => button('Открыть экран мастера', { icon: 'board', variant: 'secondary', href: name === nextSession ? '#artboard-DS-Board-Created' : '#artboard-DS-Board-Gm' });
 const phoneLead = (player = false, name = session) =>
   k('PageHeader', { title: name, breadcrumbs: '{{crumbs}}', menu: !player, access: !player, save: player ? undefined : 'saved' })
@@ -217,7 +223,7 @@ function phoneNarrative({ player = false, inserted = false, active = '' } = {}) 
     + k('Backlinks', { items: '{{links}}' });
 }
 const phonePlanVals = (player = false, extra = {}) => ({
-  ...(!player && gmLinks), crumbs: crumbs(session, player), properties: planProperties(player), ...(!player && { recLink: makeRecLink(session) }),
+  ...(!player && gmLinks), crumbs: crumbs(session, player), properties: planProperties(player), ...(!player && { recLink: phoneRecLink(session) }),
   scenes: visibleScenes, events: visibleEvents, hooks: visibleHooks, ...(!player && { audience }),
   linkedCols: dbColumns, linkedRows: linkedRows(player), linkedCount: (player ? playerNpcRows : npcRows).length,
   linkedSubtitle: [{ text: 'База «НПС»', href: db(player ? 'Player' : 'Table') }, 'Сессия: Сессия 14'],
@@ -272,8 +278,16 @@ function phoneBoards() {
     pb('ViewSettings', 'Сессия 14 · телефон, фильтр связанного представления', 844, { body: phonePlan(), overlay: phoneViewSettings },
       phonePlanVals(false, { group, databases: ['НПС', 'Локации', 'Фракции'] })),
     pb('Recording', 'Сессия 14 · телефон, создание аудиозаписи', 844, { body: phonePlan(), overlay: phoneRecording }, phonePlanVals(false, { phoneModes })),
+    pb('RecordingLinked', 'Сессия 14 · телефон, аудиозапись связана', 2363, { body: phonePlan() },
+      phonePlanVals(false, { recLink: phoneRecLink(session, true) })),
+    pb('RecordingNext', 'Сессия 15 · телефон, создание аудиозаписи', 844, { body: phoneLead(false, nextSession) + phoneEmptyBody,
+      overlay: k('BottomSheet', { title: 'Создать аудиозапись', description: 'Сессия 15 · аудиозапись', full: true, closeHref: phoneTo('Empty') },
+        k('Field', { label: 'Аудиофайл', kind: 'file', accept: 'audio/*' }) + k('ModeChoice', { legend: 'Где распознать', options: '{{phoneModes}}', value: 'server' }) +
+        k('SheetActions', {}, button('Отменить', { variant: 'secondary', href: phoneTo('Empty') }) +
+          button('Создать и распознать', { unavailable: true, hint: 'Сначала выберите аудиофайл.' }))) },
+      { ...gmLinks, crumbs: crumbs(nextSession), properties: templateProperties, recLink: phoneRecLink(nextSession), phoneModes }),
     pb('Empty', 'Сессия 15 · телефон, план из шаблона', 1176, { body: phoneLead(false, nextSession) + phoneEmptyBody }, {
-      ...gmLinks, crumbs: crumbs(nextSession), properties: templateProperties, recLink: makeRecLink(nextSession) }),
+      ...gmLinks, crumbs: crumbs(nextSession), properties: templateProperties, recLink: phoneRecLink(nextSession) }),
     pb('Player', 'Сессия 14 · телефон, план игрока', 1710, { body: phonePlan({ player: true }) }, phonePlanVals(true)),
   ];
 }

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Путевой журнал.pdf · комментарий сохранён</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden">
+    <x-import component-from-global-scope="Kms.MobileBar" title="Просмотр PDF" back-href="#artboard-DS-Files-Phone-OcrProgress" back-label="К файлу" more="{{no}}" light="{{yes}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="Путевой журнал.pdf" meta="{{facts}}" access="{{no}}" menu="{{no}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.PdfViewer" layout="phone" page="{{pageNumber}}" pages="{{pageTotal}}" source="{{source}}" source-lang="{{lang}}" lang="{{lang}}" heading="{{heading}}" passage="{{passage}}" before="{{before}}" after="{{after}}" paper="{{paper}}" plain="{{no}}" mode="region" toc-open="{{no}}"></x-import>
+  </div>
+  </main>
+    <x-import component-from-global-scope="Kms.BottomSheet" title="Фрагмент" close-href="#artboard-DS-PDF-Phone-Region" modal="{{no}}" full="{{yes}}">
+    <x-import component-from-global-scope="Kms.Notice" icon="check" title="Комментарий сохранён"></x-import>
+
+    <x-import component-from-global-scope="Kms.FragmentActions" comments="{{comments}}" kind="region" region-hint="Перетащите угол рамки для уточнения границ. С клавиатуры используйте стрелки и Enter." adjust-href="#artboard-DS-PDF-Phone-Adjust" comment-href="#artboard-DS-PDF-Phone-ScanComment" copy-href="#artboard-DS-PDF-Phone-ScanCopied"></x-import>
+
+    <x-import component-from-global-scope="Kms.SheetActions">
+    <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-PDF-Phone-Region">Готово</x-import>
+</x-import>
+</x-import>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "before": null,
+      "after": "Наутро смотритель открыл ворота. До города оставался день пути.",
+      "paper": null,
+      "lang": null,
+      "facts": [
+        "PDF · скан",
+        "24 страницы"
+      ],
+      "pageNumber": 7,
+      "pageTotal": 24,
+      "source": "Архив Вейрмута · путевой журнал",
+      "heading": "Северная переправа",
+      "passage": "До переправы отряд шёл вдоль реки. У старого моста остановились на короткий отдых.",
+      "comments": [
+        {
+          "author": "Вика",
+          "audience": "group",
+          "text": "Уточнить место на карте."
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Рекап · черновик удалён</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh">
+    <x-import component-from-global-scope="Kms.MobileBar" title="Аудиозапись" back-href="#artboard-DS-Files-Phone-Recordings" back-label="К аудиозаписям" more="{{no}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="Сессия 14 · аудиозапись" meta="{{meta}}" menu="{{no}}" access="{{no}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Button" icon="list" href="#artboard-DS-Transcript-Phone-Generating" hint="Черновик рекапа по исправленному транскрипту. Сохраните его как страницу, когда проверите. Нужен доступ к AI." unavailable="{{no}}">Краткое содержание</x-import>
+
+    <x-import component-from-global-scope="Kms.Notice" icon="check" title="Черновик удалён">
+    <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-Transcript-Phone-Draft" variant="text" icon="undo">Вернуть</x-import>
+</x-import>
+
+    <x-import component-from-global-scope="Kms.AudioPlayer" title="Сессия 14.m4a" position="{{position}}" duration="3:12:00" value="{{p10}}"></x-import>
+<section aria-labelledby="phone-transcript" style="display: flex; flex-direction: column; gap: 12px"><h2 id="phone-transcript" style="margin: 0; font: 600 19px/1.3 var(--font-serif)">Транскрипт</h2>
+    <x-import component-from-global-scope="Kms.TranscriptTable" layout="phone" seek="{{yes}}" rows="{{rows}}"></x-import>
+</section>    <x-import component-from-global-scope="Kms.Backlinks" title="Связанные страницы" items="{{related}}"></x-import>
+  </div>
+  </main>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1308}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "crumbs": [
+        {
+          "text": "Файлы",
+          "href": "#"
+        },
+        {
+          "text": "Аудиозаписи",
+          "href": "#"
+        },
+        {
+          "text": "Сессия 14 · аудиозапись"
+        }
+      ],
+      "meta": [
+        "M4A",
+        "3 ч 12 мин",
+        "184 МБ",
+        "транскрипт видите вы и владелец пространства"
+      ],
+      "rows": [
+        {
+          "time": "00:18:42",
+          "speaker": "Вика",
+          "text": "У переправы вас ждёт смотритель.",
+          "current": false,
+          "seekHref": "#artboard-DS-Transcript-Phone-Seek"
+        },
+        {
+          "time": "00:18:55",
+          "speaker": "Ира",
+          "text": "Я передаю ему письмо из Вейрмута и печать гильдии.",
+          "current": true,
+          "editHref": "#artboard-DS-Transcript-Phone-Edit"
+        },
+        {
+          "time": "00:19:10",
+          "speaker": "Вика",
+          "text": "Смотритель читает письмо и кивает: «Проведу через мост на рассвете».",
+          "current": false
+        },
+        {
+          "time": "00:19:31",
+          "speaker": "Олег",
+          "text": "Тогда разбиваем лагерь у моста.",
+          "current": false
+        }
+      ],
+      "p10": 10,
+      "related": [
+        {
+          "title": "Сессия 14",
+          "icon": "database",
+          "context": "Сессии · «Аудиозапись: Сессия 14 · аудиозапись»",
+          "href": "#artboard-DS-Session-Phone-RecordingLinked"
+        }
+      ],
+      "position": "00:18:55"
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -213,7 +213,9 @@ const drawer = k('MobileDrawer', {},
   + k('NavGroup', { label: 'Базы' }, navItem('database', 'НПС', { count: 48 }) + navItem('database', 'Локации', { count: 31 }) + navItem('database', 'Фракции')
     + navItem('database', 'Сессии', { count: 14 }) + navItem('database', 'Случайные встречи'))
   + k('NavGroup', { label: 'Доски' }, navItem('lock', 'Сессия 14 · экран мастера') + navItem('board', 'Карта региона'))
-  + k('NavGroup', { label: 'Файлы' }, navItem('files', 'Все файлы', { count: 126 }) + navItem('folder', 'Правила', { count: 18, indent: true }) + navItem('folder', 'Аудиозаписи', { count: 13, indent: true }))
+  + k('NavGroup', { label: 'Файлы' }, navItem('files', 'Все файлы', { count: 126, href: '#artboard-DS-Files-Phone' })
+    + navItem('folder', 'Правила', { count: 18, indent: true, href: '#artboard-DS-Files-Phone-Rules' })
+    + navItem('folder', 'Аудиозаписи', { count: 13, indent: true, href: '#artboard-DS-Files-Phone-Recordings' }))
   + k('SidebarFooter', {}, k('NavItem', { as: 'button', icon: 'settings', label: 'Настройки', ariaLabel: 'Настройки пространства' }) + k('NavItem', { variant: 'account', label: 'Вика' })));
 
 const phoneCreate = k('BottomSheet', { title: 'Новое пространство', full: true,
