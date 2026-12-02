@@ -48,7 +48,7 @@ body{margin:0;background:var(--ground)}
   <div style="max-width: 920px; display: flex; flex-direction: column; gap: 24px">
     <x-import component-from-global-scope="Kms.PageHeader" title="Пепел Вейрмута" access="{{no}}" menu="{{no}}" meta="{{homeMeta}}"></x-import>
 
-    <x-import component-from-global-scope="Kms.SettingsWindow" title="Настройки" active="account" section-label="Аккаунт" sections="{{navigation}}" modal="{{no}}"><h3>Аккаунт</h3>    <section aria-label="Профиль"><h4>Профиль</h4>
+    <x-import component-from-global-scope="Kms.SettingsWindow" title="Настройки" active="account" section-label="Аккаунт" sections="{{navigation}}" modal="{{no}}" placement="top"><h3>Аккаунт</h3>    <section aria-label="Профиль"><h4>Профиль</h4>
     <x-import component-from-global-scope="Kms.SettingRow" label="Вика" description="vika@example.test · вход через Google">
     <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="logout" href="#artboard-DS-Settings-SignedOut">Выйти</x-import>
 </x-import>
@@ -60,7 +60,7 @@ body{margin:0;background:var(--ground)}
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1030}}'>
 class Component extends DCLogic {
   renderVals() {
     return {

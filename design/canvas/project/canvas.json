@@ -377,7 +377,7 @@
       "title": "Импорт · архив · KMS Catalog",
       "w": 1440,
       "x": 0,
-      "y": 0.0
+      "y": 0
     },
     "DS-Import-Reading.dc.html": {
       "expand": "fill",
@@ -386,7 +386,7 @@
       "title": "Импорт · чтение архива · KMS Catalog",
       "w": 1440,
       "x": 1520,
-      "y": 0.0
+      "y": 0
     },
     "DS-Import-Error.dc.html": {
       "expand": "fill",
@@ -395,7 +395,7 @@
       "title": "Импорт · архив не прочитан · KMS Catalog",
       "w": 1440,
       "x": 3040,
-      "y": 0.0
+      "y": 0
     },
     "DS-Import-Mapping.dc.html": {
       "expand": "fill",
@@ -404,7 +404,7 @@
       "title": "Импорт · сопоставление · KMS Catalog",
       "w": 1440,
       "x": 0,
-      "y": 1080.0
+      "y": 1080
     },
     "DS-Import-Progress.dc.html": {
       "expand": "fill",
@@ -413,7 +413,7 @@
       "title": "Импорт · перенос · KMS Catalog",
       "w": 1440,
       "x": 1520,
-      "y": 1080.0
+      "y": 1080
     },
     "DS-Import-Report.dc.html": {
       "expand": "fill",
@@ -422,7 +422,7 @@
       "title": "Импорт · отчёт · KMS Catalog",
       "w": 1440,
       "x": 3040,
-      "y": 1080.0
+      "y": 1080
     },
     "DS-PDF-Passage.dc.html": {
       "expand": "fill",
@@ -431,7 +431,7 @@
       "title": "PDF · отрывок из поиска · KMS Catalog",
       "w": 1440,
       "x": 0,
-      "y": 0.0
+      "y": 0
     },
     "DS-PDF-Region.dc.html": {
       "expand": "fill",
@@ -440,7 +440,7 @@
       "title": "PDF · область скана · KMS Catalog",
       "w": 1440,
       "x": 1520,
-      "y": 0.0
+      "y": 0
     },
     "DS-PDF-Comment.dc.html": {
       "expand": "fill",
@@ -449,7 +449,7 @@
       "title": "PDF · комментарий к фрагменту · KMS Catalog",
       "w": 1440,
       "x": 3040,
-      "y": 0.0
+      "y": 0
     },
     "DS-PDF-Copied.dc.html": {
       "expand": "fill",
@@ -458,7 +458,7 @@
       "title": "PDF · ссылка скопирована · KMS Catalog",
       "w": 1440,
       "x": 0,
-      "y": 1080.0
+      "y": 1080
     },
     "DS-PDF-Denied.dc.html": {
       "expand": "fill",
@@ -467,7 +467,7 @@
       "title": "PDF · нет доступа · KMS Catalog",
       "w": 1440,
       "x": 1520,
-      "y": 1080.0
+      "y": 1080
     },
     "DS-Transcript-Server.dc.html": {
       "expand": "fill",
@@ -476,7 +476,7 @@
       "title": "Транскрипт · аудио в KMS · KMS Catalog",
       "w": 1440,
       "x": 0,
-      "y": 0.0
+      "y": 0
     },
     "DS-Transcript-Local.dc.html": {
       "expand": "fill",
@@ -485,7 +485,7 @@
       "title": "Транскрипт · аудио на ПК мастера · KMS Catalog",
       "w": 1440,
       "x": 1520,
-      "y": 0.0
+      "y": 0
     },
     "DS-Transcript-Edit.dc.html": {
       "expand": "fill",
@@ -494,7 +494,7 @@
       "title": "Транскрипт · исправление не сохранено · KMS Catalog",
       "w": 1440,
       "x": 3040,
-      "y": 0.0
+      "y": 0
     },
     "DS-Transcript-Generating.dc.html": {
       "expand": "fill",
@@ -503,7 +503,7 @@
       "title": "Рекап · черновик готовится · KMS Catalog",
       "w": 1440,
       "x": 0,
-      "y": 1080.0
+      "y": 1080
     },
     "DS-Transcript-NoAI.dc.html": {
       "expand": "fill",
@@ -512,7 +512,7 @@
       "title": "Рекап · нет доступа к AI · KMS Catalog",
       "w": 1440,
       "x": 1520,
-      "y": 1080.0
+      "y": 1080
     },
     "DS-Transcript-Retry.dc.html": {
       "expand": "fill",
@@ -521,7 +521,7 @@
       "title": "Рекап · сервис AI не ответил · KMS Catalog",
       "w": 1440,
       "x": 3040,
-      "y": 1080.0
+      "y": 1080
     },
     "DS-Transcript-Draft.dc.html": {
       "expand": "fill",
@@ -530,7 +530,7 @@
       "title": "Рекап · черновик · KMS Catalog",
       "w": 1440,
       "x": 0,
-      "y": 2160.0
+      "y": 2160
     },
     "DS-Transcript-Saved.dc.html": {
       "expand": "fill",
@@ -539,7 +539,7 @@
       "title": "Рекап · сохранён · KMS Catalog",
       "w": 1440,
       "x": 1520,
-      "y": 2160.0
+      "y": 2160
     },
     "DS-PDF-Long.dc.html": {
       "expand": "fill",
@@ -548,7 +548,7 @@
       "title": "PDF · книга A4 · оглавление поверх страницы · KMS Catalog",
       "w": 1440,
       "x": 3040,
-      "y": 1300.0
+      "y": 1300
     },
     "DS-PDF-Long-Pinned.dc.html": {
       "expand": "fill",
@@ -557,7 +557,7 @@
       "title": "PDF · книга A4 · оглавление закреплено · KMS Catalog",
       "w": 1440,
       "x": 0,
-      "y": 3380.0
+      "y": 3380
     },
     "DS-Audio-Link.dc.html": {
       "expand": "fill",
@@ -566,7 +566,7 @@
       "title": "Аудио · ссылка из шаблона сессии · KMS Catalog",
       "w": 1440,
       "x": 0,
-      "y": 2080.0
+      "y": 2080
     },
     "DS-Settings-Entry.dc.html": {
       "expand": "fill",
@@ -579,7 +579,7 @@
     },
     "DS-Settings-Account.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Аккаунт · AI не подключён",
       "w": 1440,
@@ -588,7 +588,7 @@
     },
     "DS-Settings-KeyConnected.dc.html": {
       "expand": "fill",
-      "h": 1060,
+      "h": 1030,
       "page": "screen-12",
       "title": "Аккаунт · AI подключён, модели по задачам",
       "w": 1440,
@@ -597,12 +597,12 @@
     },
     "DS-Settings-KeyInvalid.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Аккаунт · ключ отклонён",
       "w": 1440,
       "x": 0,
-      "y": 1020
+      "y": 1150
     },
     "DS-Settings-SignedOut.dc.html": {
       "expand": "fill",
@@ -611,241 +611,241 @@
       "title": "Аккаунт · выход и вход через Google",
       "w": 1440,
       "x": 1520,
-      "y": 1020
+      "y": 1150
     },
     "DS-Settings-Kms.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "KMS · устройства",
       "w": 1440,
       "x": 3040,
-      "y": 1020
+      "y": 1150
     },
     "DS-Settings-KmsEmpty.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "KMS · нет устройств",
       "w": 1440,
       "x": 0,
-      "y": 2040
+      "y": 2300
     },
     "DS-Settings-Workspace.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Пространство · общие настройки",
       "w": 1440,
       "x": 1520,
-      "y": 2040
+      "y": 2300
     },
     "DS-Settings-Rename.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Пространство · переименование",
       "w": 1440,
       "x": 3040,
-      "y": 2040
+      "y": 2300
     },
     "DS-Settings-Renamed.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Пространство · имя сохранено",
       "w": 1440,
       "x": 0,
-      "y": 3060
+      "y": 3450
     },
     "DS-Settings-Members.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Участники и ожидающие приглашения",
       "w": 1440,
       "x": 1520,
-      "y": 3060
+      "y": 3450
     },
     "DS-Settings-Invite.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Приглашение · адрес с ошибкой",
       "w": 1440,
       "x": 0,
-      "y": 4080
+      "y": 4600
     },
     "DS-Settings-InviteSent.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Приглашение отправлено",
       "w": 1440,
       "x": 1520,
-      "y": 4080
+      "y": 4600
     },
     "DS-Settings-InviteCancelled.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Приглашение отменено",
       "w": 1440,
       "x": 3040,
-      "y": 4080
+      "y": 4600
     },
     "DS-Settings-Revoke.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Отзыв доступа · подтверждение",
       "w": 1440,
       "x": 0,
-      "y": 5100
+      "y": 5750
     },
     "DS-Settings-Files.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Доступ к файлам и видимость папок",
       "w": 1440,
       "x": 3040,
-      "y": 5100
+      "y": 5750
     },
     "DS-Settings-Export.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Экспорт пространства · подготовка",
       "w": 1440,
       "x": 1520,
-      "y": 6120
+      "y": 6900
     },
     "DS-Settings-ExportDone.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Экспорт пространства · архив готов",
       "w": 1440,
       "x": 0,
-      "y": 7140
+      "y": 8050
     },
     "DS-Settings-Module.dc.html": {
       "expand": "fill",
-      "h": 960,
+      "h": 1030,
       "page": "screen-12",
       "title": "Модуль НРИ · пак и источники",
       "w": 1440,
       "x": 1520,
-      "y": 7140
+      "y": 8050
     },
     "DS-Settings-ModuleOffline.dc.html": {
       "expand": "fill",
-      "h": 960,
+      "h": 1030,
       "page": "screen-12",
       "title": "Модуль НРИ · справочник недоступен",
       "w": 1440,
       "x": 3040,
-      "y": 7140
+      "y": 8050
     },
     "DS-Settings-Member.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Пространство · вид участника",
       "w": 1440,
       "x": 0,
-      "y": 8220
+      "y": 9200
     },
     "DS-Settings-ModuleEmpty.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Модуль НРИ · источников нет",
       "w": 1440,
       "x": 0,
-      "y": 10260
+      "y": 11500
     },
     "DS-Settings-InviteStart.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Приглашение · новый участник",
       "w": 1440,
       "x": 3040,
-      "y": 3060
+      "y": 3450
     },
     "DS-Settings-Revoked.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Доступ отозван",
       "w": 1440,
       "x": 1520,
-      "y": 5100
+      "y": 5750
     },
     "DS-Settings-ExportStart.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Экспорт пространства · начать",
       "w": 1440,
       "x": 0,
-      "y": 6120
+      "y": 6900
     },
     "DS-Settings-ExportError.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Экспорт пространства · ошибка",
       "w": 1440,
       "x": 3040,
-      "y": 6120
+      "y": 6900
     },
     "DS-Settings-MemberPeople.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Участники · только просмотр",
       "w": 1440,
       "x": 1520,
-      "y": 8220
+      "y": 9200
     },
     "DS-Settings-MemberFiles.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Доступ к файлам · только просмотр",
       "w": 1440,
       "x": 3040,
-      "y": 8220
+      "y": 9200
     },
     "DS-Settings-MemberModule.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Модуль НРИ · только просмотр",
       "w": 1440,
       "x": 0,
-      "y": 9240
+      "y": 10350
     },
     "DS-Settings-MemberAccount.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Аккаунт участника",
       "w": 1440,
       "x": 1520,
-      "y": 9240
+      "y": 10350
     },
     "DS-Settings-MemberKms.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "KMS · настройки участника",
       "w": 1440,
       "x": 3040,
-      "y": 9240
+      "y": 10350
     },
     "DS-Database-Table.dc.html": {
       "expand": "fill",
@@ -1272,39 +1272,39 @@
     },
     "DS-Settings-KeyChecking.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Аккаунт · проверка подключения",
       "w": 1440,
       "x": 0,
-      "y": 11280
+      "y": 12650
     },
     "DS-Settings-KeyCompatible.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Аккаунт · совместимый провайдер",
       "w": 1440,
       "x": 1520,
-      "y": 11280
+      "y": 12650
     },
     "DS-Settings-KeyUnreachable.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1030,
       "page": "screen-12",
       "title": "Аккаунт · адрес не отвечает",
       "w": 1440,
       "x": 3040,
-      "y": 11280
+      "y": 12650
     },
     "DS-Settings-ModelUnsupported.dc.html": {
       "expand": "fill",
-      "h": 1060,
+      "h": 1030,
       "page": "screen-12",
       "title": "Аккаунт · у провайдера нет модели для задачи",
       "w": 1440,
       "x": 0,
-      "y": 12300
+      "y": 13800
     },
     "DS-Database-PeekEdit.dc.html": {
       "expand": "fill",
@@ -1344,12 +1344,12 @@
     },
     "DS-Settings-ModelManual.dc.html": {
       "expand": "fill",
-      "h": 1060,
+      "h": 1030,
       "page": "screen-12",
       "title": "Аккаунт · модель введена вручную",
       "w": 1440,
       "x": 0,
-      "y": 13480
+      "y": 14950
     }
   },
   "createdOnFiles": {

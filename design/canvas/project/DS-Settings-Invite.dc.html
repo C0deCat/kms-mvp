@@ -48,7 +48,7 @@ body{margin:0;background:var(--ground)}
   <div style="max-width: 920px; display: flex; flex-direction: column; gap: 24px">
     <x-import component-from-global-scope="Kms.PageHeader" title="Пепел Вейрмута" access="{{no}}" menu="{{no}}" meta="{{homeMeta}}"></x-import>
 
-    <x-import component-from-global-scope="Kms.SettingsWindow" title="Настройки" active="members" section-label="Участники" sections="{{navigation}}" modal="{{no}}"><h3>Участники</h3>    <section aria-label="Новое приглашение"><h4>Новое приглашение</h4>
+    <x-import component-from-global-scope="Kms.SettingsWindow" title="Настройки" active="members" section-label="Участники" sections="{{navigation}}" modal="{{no}}" placement="top"><h3>Участники</h3>    <section aria-label="Новое приглашение"><h4>Новое приглашение</h4>
     <x-import component-from-global-scope="Kms.Field" kind="email" label="Электронная почта" value="ira@" auto-complete="email" placeholder="name@example.test" error="Введите полный адрес, например ira@example.test."></x-import>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
     <x-import component-from-global-scope="Kms.Button" icon="mail" href="#artboard-DS-Settings-InviteSent">Отправить приглашение</x-import>
@@ -62,7 +62,7 @@ body{margin:0;background:var(--ground)}
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1030}}'>
 class Component extends DCLogic {
   renderVals() {
     return {

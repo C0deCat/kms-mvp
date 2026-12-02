@@ -1152,7 +1152,7 @@
       props.children,
       props.actions ? h('div', { className: 'kms-dialog__actions' }, props.actions) : null);
     if (props.scrim === false) return box;
-    return h('div', { className: 'kms-scrim', style: props.contained ? { position: 'absolute' } : undefined }, box);
+    return h('div', { className: cx('kms-scrim', props.placement === 'top' && 'kms-scrim--top'), style: props.contained ? { position: 'absolute' } : undefined }, box);
   }
 
   var STATUS_DOTS = { online: 'kms-dot--online', offline: 'kms-dot--offline', busy: 'kms-dot--busy' };
@@ -1576,7 +1576,7 @@
       return h('div', { className: 'kms-settings__background', inert: '', 'aria-hidden': 'true' },
         h('p', { className: 'kms-dialog__title' }, props.title || 'Настройки'), interior);
     }
-    return h(Dialog, { title: props.title || 'Настройки', width: 880, modal: props.modal, scrim: props.scrim,
+    return h(Dialog, { title: props.title || 'Настройки', width: 880, modal: props.modal, scrim: props.scrim, placement: props.placement,
       style: { boxSizing: 'border-box', maxHeight: 'calc(100vh - 48px)', overflow: 'auto' } }, interior);
   }
 

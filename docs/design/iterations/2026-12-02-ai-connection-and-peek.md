@@ -64,3 +64,7 @@ Accepted on the local artboards under [ADR 0025](../../decisions/0025-acceptance
 ## Open Findings
 
 [F-21](../../plans/open-findings.md) tracks the backdrop that differs between screen 12 boards. F-18 still covers relation chips that wrap in the narrower table beside the peek.
+
+## Settings Backdrop
+
+F-21 closed in the [screens 9 and 1 milestone](../../plans/active/2026-12-02-screens-09-01.md). `SettingsWindow` takes `placement="top"`, which `Dialog` passes to the scrim. Every Settings board in `design/canvas/src/screen-12.js` opens the window at the same height, under the workspace heading, in one 1030 px frame. Before, the centred window showed the heading on short boards and hid it on tall ones, so KeyConnected, ModelManual and ModelUnsupported looked as if they had a different page behind them. The revoke board keeps the window in place behind the confirmation. Behaviour is unchanged, so acceptance stands.

@@ -162,7 +162,7 @@ export interface DropzoneProps { active?: boolean; title?: string; hint?: string
 export declare function Dropzone(props: DropzoneProps): React.ReactElement | null;
 export interface UploadQueueProps { title?: string; items: { name: string; icon?: string; state: 'uploading' | 'done' | 'error'; progress?: number; meta?: string; error?: string; actionLabel?: string }[]; style?: React.CSSProperties; }
 export declare function UploadQueue(props: UploadQueueProps): React.ReactElement | null;
-export interface DialogProps { title: string; description?: InlinePart[] | string; actions?: React.ReactNode; modal?: boolean; scrim?: boolean; contained?: boolean; closable?: boolean; width?: number; style?: React.CSSProperties; children?: React.ReactNode; }
+export interface DialogProps { title: string; description?: InlinePart[] | string; actions?: React.ReactNode; modal?: boolean; scrim?: boolean; placement?: 'center' | 'top'; contained?: boolean; closable?: boolean; width?: number; style?: React.CSSProperties; children?: React.ReactNode; }
 export declare function Dialog(props: DialogProps): React.ReactElement | null;
 export interface DeviceStatusProps { status: 'online' | 'busy' | 'offline'; children?: React.ReactNode; }
 export declare function DeviceStatus(props: DeviceStatusProps): React.ReactElement | null;
@@ -216,7 +216,7 @@ export declare function RecapDraft(props: RecapDraftProps): React.ReactElement |
 export declare const iconNames: string[];
 export declare const widgetKinds: { name: string; desc: string; icon: string }[];
 
-export interface SettingsWindowProps { title?: string; sections: { label?: string; items: { id: string; label: string; href?: string }[] }[]; active: string; sectionLabel?: string; modal?: boolean; scrim?: boolean; background?: boolean; children?: React.ReactNode; }
+export interface SettingsWindowProps { title?: string; sections: { label?: string; items: { id: string; label: string; href?: string }[] }[]; active: string; sectionLabel?: string; modal?: boolean; scrim?: boolean; placement?: 'center' | 'top'; background?: boolean; children?: React.ReactNode; }
 export declare function SettingsWindow(props: SettingsWindowProps): React.ReactElement;
 export interface SettingRowProps { label: string; description?: string | InlinePart[]; lang?: string; children?: React.ReactNode; }
 export declare function SettingRow(props: SettingRowProps): React.ReactElement;

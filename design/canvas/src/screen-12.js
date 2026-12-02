@@ -55,10 +55,13 @@ const memberOpts = { current: 'settings', account: 'Борис' };
 const memberValsBase = { navigation: memberNavigation };
 const visiblePeople = members.map(({ name, role }) => ({ name, role, you: name === 'Борис', meta: name === 'Борис' ? 'Вы' : undefined }));
 
+// One frame for every Settings board, so the window opens at the same place over the same backdrop (F-21).
+const SETTINGS_HEIGHT = 1030;
+
 function settings(stem, caption, active, heading, content, vals = {}, opts = {}) {
-  const props = { title: 'Настройки', active, sectionLabel: heading, sections: '{{navigation}}', modal: false, background: opts.confirm ? true : undefined };
+  const props = { title: 'Настройки', active, sectionLabel: heading, sections: '{{navigation}}', modal: false, placement: 'top', background: opts.confirm ? true : undefined };
   const body = home(opts.renamed ? nextName : workspace) + k('SettingsWindow', props, '<h3>' + heading + '</h3>' + content) + (opts.confirm || '');
-  return board('DS-Settings-' + stem, caption, opts.height || 900, body,
+  return board('DS-Settings-' + stem, caption, SETTINGS_HEIGHT, body,
     { ...common, ...vals }, { current: opts.current || 'home', account: opts.account || 'Вика', width: 920 });
 }
 
@@ -137,11 +140,11 @@ export function boards() {
     settings('KeyInvalid', 'Аккаунт · ключ отклонён', 'account', 'Аккаунт', account('invalid', { provider: 'openai', value: 'sk-пример-ключа', error: 'Провайдер отклонил ключ. Проверьте, что ключ скопирован полностью и не отозван.' })),
     settings('KeyUnreachable', 'Аккаунт · адрес не отвечает', 'account', 'Аккаунт', account('unreachable', { provider: 'compatible', address: compatibleAddress + '/', value: 'sk-or-пример', cancelHref: target('KeyConnected'),
       error: 'Адрес не отвечает. Уберите косую черту в конце адреса и проверьте, что сервер доступен.' })),
-    settings('KeyConnected', 'Аккаунт · AI подключён, модели по задачам', 'account', 'Аккаунт', account('connected', { provider: 'openai', suffix: '9F2A', models: '{{models}}' }), { models: openaiModels }, { height: 1060 }),
+    settings('KeyConnected', 'Аккаунт · AI подключён, модели по задачам', 'account', 'Аккаунт', account('connected', { provider: 'openai', suffix: '9F2A', models: '{{models}}' }), { models: openaiModels }),
     settings('ModelManual', 'Аккаунт · модель введена вручную', 'account', 'Аккаунт', account('connected', { provider: 'compatible', address: compatibleAddress, suffix: '4B8E', models: '{{models}}' }),
       { models: [{ task: 'speech', value: 'openai/whisper-large-v3', manual: true }, { task: 'text', value: 'meta-llama/llama-3.3-70b-instruct', options: ['meta-llama/llama-3.3-70b-instruct'] },
-        { task: 'search', value: 'openai/text-embedding-3-small', options: ['openai/text-embedding-3-small'] }] }, { height: 1060 }),
-    settings('ModelUnsupported', 'Аккаунт · у провайдера нет модели для задачи', 'account', 'Аккаунт', account('connected', { provider: 'anthropic', suffix: '7C1D', models: '{{models}}' }), { models: anthropicModels }, { height: 1060 }),
+        { task: 'search', value: 'openai/text-embedding-3-small', options: ['openai/text-embedding-3-small'] }] }),
+    settings('ModelUnsupported', 'Аккаунт · у провайдера нет модели для задачи', 'account', 'Аккаунт', account('connected', { provider: 'anthropic', suffix: '7C1D', models: '{{models}}' }), { models: anthropicModels }),
     board('DS-Settings-SignedOut', 'Аккаунт · выход и вход через Google', 900,
       k('AuthCard', { title: 'Вход в KMS', description: 'Вы вышли из аккаунта. Войдите через Google, чтобы открыть свои пространства.' }, k('GoogleButton')), {}, { showSidebar: false, width: 1440 }),
     settings('Kms', 'KMS · устройства', 'kms', 'KMS', preferences + helper(false), { devices }),
@@ -169,8 +172,8 @@ export function boards() {
     settings('Export', 'Экспорт пространства · подготовка', 'export', 'Экспорт', exportIntro + k('TaskProgress', { title: 'Готовим архив', description: 'Собираем записи и проверяем связи. Можно закрыть настройки и вернуться позже.', progress: '{{progress}}' }), { progress: 60 }),
     settings('ExportError', 'Экспорт пространства · ошибка', 'export', 'Экспорт', exportIntro + notice('Не удалось подготовить архив', 'Нет связи с сервером. Данные пространства сохранены. Повторите, когда связь восстановится.', { tone: 'warning', icon: 'warning' }, button('Повторить', { variant: 'secondary', icon: 'refresh', href: target('Export') }))),
     settings('ExportDone', 'Экспорт пространства · архив готов', 'export', 'Экспорт', exportIntro + notice('Архив готов', workspace + ' · ZIP', { icon: 'check' }, button('Скачать архив', { icon: 'download' }))),
-    settings('Module', 'Модуль НРИ · пак и источники', 'module', 'Модуль НРИ', module('online'), { sources, serviceOptions: ['Включён', 'Выключен'] }, { height: 960 }),
-    settings('ModuleOffline', 'Модуль НРИ · справочник недоступен', 'module', 'Модуль НРИ', module('offline'), { sources, serviceOptions: ['Включён', 'Выключен'] }, { height: 960 }),
+    settings('Module', 'Модуль НРИ · пак и источники', 'module', 'Модуль НРИ', module('online'), { sources, serviceOptions: ['Включён', 'Выключен'] }),
+    settings('ModuleOffline', 'Модуль НРИ · справочник недоступен', 'module', 'Модуль НРИ', module('offline'), { sources, serviceOptions: ['Включён', 'Выключен'] }),
     settings('Member', 'Пространство · вид участника', 'workspace', 'Общие настройки',
       readOnly + workspaceDetail(workspace, true), memberValsBase, memberOpts),
     settings('MemberPeople', 'Участники · только просмотр', 'members', 'Участники',

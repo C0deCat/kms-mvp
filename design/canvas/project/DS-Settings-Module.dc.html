@@ -48,7 +48,7 @@ body{margin:0;background:var(--ground)}
   <div style="max-width: 920px; display: flex; flex-direction: column; gap: 24px">
     <x-import component-from-global-scope="Kms.PageHeader" title="Пепел Вейрмута" access="{{no}}" menu="{{no}}" meta="{{homeMeta}}"></x-import>
 
-    <x-import component-from-global-scope="Kms.SettingsWindow" title="Настройки" active="module" section-label="Модуль НРИ" sections="{{navigation}}" modal="{{no}}"><h3>Модуль НРИ</h3>    <section aria-label="Пак игровой системы"><h4>Пак игровой системы</h4>
+    <x-import component-from-global-scope="Kms.SettingsWindow" title="Настройки" active="module" section-label="Модуль НРИ" sections="{{navigation}}" modal="{{no}}" placement="top"><h3>Модуль НРИ</h3>    <section aria-label="Пак игровой системы"><h4>Пак игровой системы</h4>
     <x-import component-from-global-scope="Kms.SettingRow" label="D&amp;D 2024" lang="en">
     <x-import component-from-global-scope="Kms.Select" tone="success">Активен</x-import>
 </x-import>
@@ -68,7 +68,7 @@ body{margin:0;background:var(--ground)}
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1030}}'>
 class Component extends DCLogic {
   renderVals() {
     return {

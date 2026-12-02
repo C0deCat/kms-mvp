@@ -48,7 +48,7 @@ body{margin:0;background:var(--ground)}
   <div style="max-width: 920px; display: flex; flex-direction: column; gap: 24px">
     <x-import component-from-global-scope="Kms.PageHeader" title="Пепел Вейрмута" access="{{no}}" menu="{{no}}" meta="{{homeMeta}}"></x-import>
 
-    <x-import component-from-global-scope="Kms.SettingsWindow" title="Настройки" active="files" section-label="Доступ к файлам" sections="{{navigation}}" modal="{{no}}"><h3>Доступ к файлам</h3>    <section aria-label="Правила доступа"><h4>Правила доступа</h4>
+    <x-import component-from-global-scope="Kms.SettingsWindow" title="Настройки" active="files" section-label="Доступ к файлам" sections="{{navigation}}" modal="{{no}}" placement="top"><h3>Доступ к файлам</h3>    <section aria-label="Правила доступа"><h4>Правила доступа</h4>
     <x-import component-from-global-scope="Kms.Field" label="Доступ к файлам по умолчанию" kind="select" options="{{accessOptions}}" value="read" hint="Свой доступ файла переопределяет доступ папки. Доступ папки переопределяет настройку пространства. Владелец пространства может открыть любой файл."></x-import>
 
     <x-import component-from-global-scope="Kms.Field" label="Папки без доступных файлов" kind="select" options="{{folderOptions}}" value="creators" hint="Участники без права создавать папки видят только папки с файлами, к которым у них есть доступ."></x-import>
@@ -60,7 +60,7 @@ body{margin:0;background:var(--ground)}
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1030}}'>
 class Component extends DCLogic {
   renderVals() {
     return {

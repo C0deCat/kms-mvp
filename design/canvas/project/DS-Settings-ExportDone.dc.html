@@ -48,7 +48,7 @@ body{margin:0;background:var(--ground)}
   <div style="max-width: 920px; display: flex; flex-direction: column; gap: 24px">
     <x-import component-from-global-scope="Kms.PageHeader" title="Пепел Вейрмута" access="{{no}}" menu="{{no}}" meta="{{homeMeta}}"></x-import>
 
-    <x-import component-from-global-scope="Kms.SettingsWindow" title="Настройки" active="export" section-label="Экспорт" sections="{{navigation}}" modal="{{no}}"><h3>Экспорт</h3>    <section aria-label="Архив пространства"><h4>Архив пространства</h4><p style="margin: 0; font-size: 14px; color: var(--ink-muted)">В архив входят страницы, записи и связи между ними. Записи сохраняют свои идентификаторы.</p></section>
+    <x-import component-from-global-scope="Kms.SettingsWindow" title="Настройки" active="export" section-label="Экспорт" sections="{{navigation}}" modal="{{no}}" placement="top"><h3>Экспорт</h3>    <section aria-label="Архив пространства"><h4>Архив пространства</h4><p style="margin: 0; font-size: 14px; color: var(--ink-muted)">В архив входят страницы, записи и связи между ними. Записи сохраняют свои идентификаторы.</p></section>
     <x-import component-from-global-scope="Kms.Notice" title="Архив готов" description="Пепел Вейрмута · ZIP" icon="check">
     <x-import component-from-global-scope="Kms.Button" icon="download">Скачать архив</x-import>
 </x-import>
@@ -58,7 +58,7 @@ body{margin:0;background:var(--ground)}
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1030}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
