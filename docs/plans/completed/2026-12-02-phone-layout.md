@@ -51,19 +51,21 @@ Acceptance:
   - Members, revoking a member, and export.
   - The AI connection and its failures. Linked the recording and recap recovery actions and verified their return paths, closing [F-26](../open-findings.md).
   - The local helper shown as available on a computer only.
-- [ ] **Phase 8: milestone.** Update the screen map, the open findings, [kms-catalog.md](../../design-system/kms-catalog.md) and the [KMS MVP design plan](2026-11-27-kms-mvp-design.md). Run `$doc-gardening` and `$claude-design-sync`, then move this plan to `completed/`.
+- [x] **Phase 8: milestone.** Update the screen map, the open findings, [kms-catalog.md](../../design-system/kms-catalog.md) and the [KMS MVP design plan](../active/2026-11-27-kms-mvp-design.md). Run `$doc-gardening` and `$claude-design-sync`, then move this plan to `completed/`.
   - Accepted in the [iteration record](../../design/iterations/2026-12-02-phone-milestone.md): six phone sign-in states close F-22, the phone filter sheet gives values a full-width row and closes F-23, and the 44 px block-access labels close F-25. F-24 stays open for its own desktop and phone iteration.
+  - Synced. The 514 artboards exceed the 512-file limit of one canvas, so the phone boards moved to their own local folder and canvas ([ADR 0055](../../decisions/0055-separate-phone-canvas.md)).
 
 ## Current State
 
-Branch `main`. Latest verified design commit `6f83d85`; the Phase 8 design work is committed on top of it. Phases 0–7 are done, and Phase 8's findings are accepted. The local canvas has 514 artboards, 321 of them phone boards, and 103 components. The screen map shows Phone Accepted for 1 and 3–13, and Out of scope for 2. F-22, F-23, F-25 and F-26 are closed. F-24 is open.
+Branch `main`. Latest verified commit `32c2474`. Phases 0–8 are done. KMS MVP has 514 artboards on two canvases ([ADR 0055](../../decisions/0055-separate-phone-canvas.md)): 193 desktop boards in `design/canvas/project/` and 321 phone boards in `design/canvas-phone/project/`. KMS Catalog has 103 components. The screen map shows Phone Accepted for 1 and 3–13, and Out of scope for 2. F-22, F-23, F-25 and F-26 are closed. F-24 is open.
 
-Phases 5–8 sync pending. The Phase 4 interim sync under [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md) is the published version: canvas `1796218007-9acf` and KMS Catalog `1796217706-505b`, both read back with no differences.
+Synced at milestone end: the [KMS MVP canvas](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri) as `1796234715-0121`, the [KMS MVP · Phone canvas](https://claude.ai/artifact/P3xgF6MMWr6J8AUPUQBrck) as `1796234676-8357`, and KMS Catalog as `1796232684-ae03`. All were read back with no differences.
 
 ## Decision Log
 
 - [ADR 0053](../../decisions/0053-phone-layout-scope.md): phone layout scope and shared phone patterns.
 - [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md): interim sync at this pause; Phase 8 still syncs.
+- [ADR 0055](../../decisions/0055-separate-phone-canvas.md): phone boards on a separate local folder and canvas.
 
 ## Resuming in a new thread
 
@@ -103,4 +105,4 @@ The milestone was paused here on purpose. Any runtime can continue it from this 
 
 ## Next Step
 
-Run `$doc-gardening` and the final `$claude-design-sync`, record the sync versions, update the [KMS MVP design plan](2026-11-27-kms-mvp-design.md), and move this plan to `completed/`.
+None. The milestone is complete. F-24, the selection bar with bulk actions, needs its own iteration for desktop and phone record lists. The [KMS MVP design plan](../active/2026-11-27-kms-mvp-design.md) holds the next step.

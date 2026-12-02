@@ -9,10 +9,10 @@ Execution plans for work that spans sessions, in the spirit of versioned plans t
 ## Active
 
 - [KMS MVP design](active/2026-11-27-kms-mvp-design.md)
-- [Phone layout](active/2026-12-02-phone-layout.md)
 
 ## Completed
 
+- [Phone layout](completed/2026-12-02-phone-layout.md)
 - [Screen 9 full-viewport board and dice](completed/2026-12-02-screen-09-full-viewport.md)
 - [Screens 9 and 1](completed/2026-12-02-screens-09-01.md)
 - [AI connection and side peek](completed/2026-12-02-ai-connection-and-peek.md)

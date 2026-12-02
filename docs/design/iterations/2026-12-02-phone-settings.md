@@ -2,7 +2,7 @@
 
 ## Scenario and Baseline
 
-Phase 7 of the [phone layout plan](../../plans/active/2026-12-02-phone-layout.md) adapts screen 12 to 390 × 844 under [ADR 0053](../../decisions/0053-phone-layout-scope.md). The accepted desktop scenarios are in [Settings](2026-12-01-settings.md) and [AI connection](2026-12-02-ai-connection-and-peek.md). The comparison snapshot is `61d6132`. The last accepted desktop Settings change is `6bfdcfe`.
+Phase 7 of the [phone layout plan](../../plans/completed/2026-12-02-phone-layout.md) adapts screen 12 to 390 × 844 under [ADR 0053](../../decisions/0053-phone-layout-scope.md). The accepted desktop scenarios are in [Settings](2026-12-01-settings.md) and [AI connection](2026-12-02-ai-connection-and-peek.md). The comparison snapshot is `61d6132`. The last accepted desktop Settings change is `6bfdcfe`.
 
 Vika opens Settings from Home, manages members and invitations, and checks workspace rules and export. Boris can manage his own account and preferences and read the workspace settings available to him. A member whose task needs AI can visit the account settings and return to its original context.
 

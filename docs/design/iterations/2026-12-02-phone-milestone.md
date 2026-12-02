@@ -2,7 +2,7 @@
 
 ## Scenario and Baseline
 
-Phase 8 of the [phone layout plan](../../plans/active/2026-12-02-phone-layout.md) settles the open phone findings F-22 to F-25 before the milestone sync, under [ADR 0053](../../decisions/0053-phone-layout-scope.md). The baseline is `6f83d85`, the end of Phase 7.
+Phase 8 of the [phone layout plan](../../plans/completed/2026-12-02-phone-layout.md) settles the open phone findings F-22 to F-25 before the milestone sync, under [ADR 0053](../../decisions/0053-phone-layout-scope.md). The baseline is `6f83d85`, the end of Phase 7.
 
 Boris opens an invitation link on his phone and meets any of the sign-in states the desktop already covers: an expired or declined invitation, a different signed-in address, an invitation he already accepted, the Google window still open, or no connection. Vika builds an advanced filter for the НПС table on her phone and reads every condition value in full. Vika restricts a page block to chosen members with touch-sized choices.
 

@@ -2,7 +2,7 @@
 
 ## Scenario and Baseline
 
-Phase 4 of the [phone layout plan](../../plans/active/2026-12-02-phone-layout.md) ([ADR 0053](../../decisions/0053-phone-layout-scope.md)).
+Phase 4 of the [phone layout plan](../../plans/completed/2026-12-02-phone-layout.md) ([ADR 0053](../../decisions/0053-phone-layout-scope.md)).
 
 - **Вика**, the GM, prepares Session 14 on her phone. She opens the NPC database, switches between saved views, searches, builds an advanced filter, sorts, changes the view settings and a property, and selects two records.
 - She opens «Илмар Ворс», changes his disposition, follows his location, creates an NPC from the template and edits the template.

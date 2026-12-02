@@ -24,4 +24,4 @@ Every MVP screen was accepted for the desktop. The first release only promised r
 
 ## Consequences
 
-US-25 widens to working on a phone, and validation scenario 9 checks it. The screen map gains a Phone column. US-36, a dedicated mobile app, stays a later release. The phone milestone is planned in [the phone layout plan](../plans/active/2026-12-02-phone-layout.md).
+US-25 widens to working on a phone, and validation scenario 9 checks it. The screen map gains a Phone column. US-36, a dedicated mobile app, stays a later release. The phone milestone is planned in [the phone layout plan](../plans/completed/2026-12-02-phone-layout.md).

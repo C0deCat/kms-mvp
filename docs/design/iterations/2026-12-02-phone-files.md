@@ -2,7 +2,7 @@
 
 ## Scenario and Baseline
 
-Phase 5 of the [phone layout plan](../../plans/active/2026-12-02-phone-layout.md) adapts screens 5, 6, 10, and 11 to 390 × 844 under [ADR 0053](../../decisions/0053-phone-layout-scope.md). The accepted desktop baseline is commit `a308f05`. The [file library](2026-12-01-file-library.md), [PDF viewer](2026-12-01-pdf-viewer.md#third-iteration-toolbar-and-contents), [audio processing](2026-12-01-audio-processing.md#second-iteration-recordings-are-files), and [transcript and recap](2026-12-01-transcript-recap.md#third-iteration-recordings-are-files) establish the content and behavior.
+Phase 5 of the [phone layout plan](../../plans/completed/2026-12-02-phone-layout.md) adapts screens 5, 6, 10, and 11 to 390 × 844 under [ADR 0053](../../decisions/0053-phone-layout-scope.md). The accepted desktop baseline is commit `a308f05`. The [file library](2026-12-01-file-library.md), [PDF viewer](2026-12-01-pdf-viewer.md#third-iteration-toolbar-and-contents), [audio processing](2026-12-01-audio-processing.md#second-iteration-recordings-are-files), and [transcript and recap](2026-12-01-transcript-recap.md#third-iteration-recordings-are-files) establish the content and behavior.
 
 The GM uploads and organizes files, checks what OCR made searchable, follows a PDF passage back to its source, and records a comment or reference. After a session, the GM transcribes an audio file on the server, corrects its transcript, and saves an independently permissioned recap. A player reads permitted files and recaps and receives a generic message for other direct file links.
 

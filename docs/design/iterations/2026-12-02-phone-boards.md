@@ -2,7 +2,7 @@
 
 ## Scenario and Baseline
 
-Phase 6 of the [phone layout plan](../../plans/active/2026-12-02-phone-layout.md) adapts screen 9 to 390 × 844 under [ADR 0053](../../decisions/0053-phone-layout-scope.md). The accepted full-viewport desktop design is [the second board iteration](2026-12-02-gm-screen-board.md#second-iteration-full-viewport-board-and-dice) at `410c9e3`. The comparison snapshot for this phase is `b693919`.
+Phase 6 of the [phone layout plan](../../plans/completed/2026-12-02-phone-layout.md) adapts screen 9 to 390 × 844 under [ADR 0053](../../decisions/0053-phone-layout-scope.md). The accepted full-viewport desktop design is [the second board iteration](2026-12-02-gm-screen-board.md#second-iteration-full-viewport-board-and-dice) at `410c9e3`. The comparison snapshot for this phase is `b693919`.
 
 On a phone, Vika opens the private GM screen from Session 14, or follows the first-use link from Session 15. She moves around the scene, opens a record and returns to the same board view or chat. Boris opens the shared board, sees only permitted previews, and rolls in its chat. Vika can also configure and use reusable dice blocks on the NPC page.
 

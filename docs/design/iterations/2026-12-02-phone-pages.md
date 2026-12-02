@@ -2,7 +2,7 @@
 
 ## Scenario and Baseline
 
-Phase 3 of the [phone layout plan](../../plans/active/2026-12-02-phone-layout.md) ([ADR 0053](../../decisions/0053-phone-layout-scope.md)).
+Phase 3 of the [phone layout plan](../../plans/completed/2026-12-02-phone-layout.md) ([ADR 0053](../../decisions/0053-phone-layout-scope.md)).
 
 - **Вика**, the GM, keeps «Вейрмут» current from her phone. She edits a block in place, restricts it to Аня, changes who can open the page, and marks a 5etools quote as replaced by her house rule.
 - **Аня** adds a block to the shared page and keeps a personal note. **Борис** reads the page and sees nothing restricted.

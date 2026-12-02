@@ -2,7 +2,7 @@
 
 ## Scenario and Baseline
 
-Phase 2 of the [phone layout plan](../../plans/active/2026-12-02-phone-layout.md) ([ADR 0053](../../decisions/0053-phone-layout-scope.md)).
+Phase 2 of the [phone layout plan](../../plans/completed/2026-12-02-phone-layout.md) ([ADR 0053](../../decisions/0053-phone-layout-scope.md)).
 
 - **Борис**, a player, opens his invitation on a phone, signs in with Google and accepts. If he can no longer enter a workspace, he is told why and sees his other workspaces.
 - **Вика**, the GM, opens the workspace home on her phone. She switches or creates a workspace, reaches every part of the workspace through the drawer, and adjusts her home in one column.
