@@ -4315,10 +4315,10 @@
   "designSystems": [
     {
       "artifact": "https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ",
-      "copiedAt": "2026-12-02T17:06:41Z",
+      "copiedAt": "2026-12-02T17:31:27Z",
       "namespace": "kms",
       "title": "KMS Catalog",
-      "version": "1796217706-505b"
+      "version": "1796232684-ae03"
     }
   ],
   "launch": {
