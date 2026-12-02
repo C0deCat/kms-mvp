@@ -53,7 +53,7 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="logout" href="#artboard-DS-Settings-SignedOut">Выйти</x-import>
 </x-import>
 </section>    <section aria-label="Доступ к AI"><h4>Доступ к AI</h4>
-    <x-import component-from-global-scope="Kms.AiConnection" state="unreachable" edit-href="#artboard-DS-Settings-KeyCompatible" remove-href="#artboard-DS-Settings-Account" provider="compatible" address="https://openrouter.ai/api/v1/" value="sk-or-пример" error="Адрес не отвечает. Уберите косую черту в конце адреса и проверьте, что сервер доступен."></x-import>
+    <x-import component-from-global-scope="Kms.AiConnection" state="unreachable" edit-href="#artboard-DS-Settings-KeyCompatible" remove-href="#artboard-DS-Settings-Account" provider="compatible" address="https://openrouter.ai/api/v1/" value="sk-or-пример" cancel-href="#artboard-DS-Settings-KeyConnected" error="Адрес не отвечает. Уберите косую черту в конце адреса и проверьте, что сервер доступен."></x-import>
 </section></x-import>
   </div>
   </main>

@@ -1341,6 +1341,15 @@
       "w": 1440,
       "x": 0,
       "y": 12680
+    },
+    "DS-Settings-ModelManual.dc.html": {
+      "expand": "fill",
+      "h": 1060,
+      "page": "screen-12",
+      "title": "Аккаунт · модель введена вручную",
+      "w": 1440,
+      "x": 0,
+      "y": 13480
     }
   },
   "createdOnFiles": {
@@ -1634,7 +1643,8 @@
     "DS-Database-PeekEdit.dc.html",
     "DS-Database-PeekInsert.dc.html",
     "DS-Database-PeekResized.dc.html",
-    "DS-Database-PlayerPeek.dc.html"
+    "DS-Database-PlayerPeek.dc.html",
+    "DS-Settings-ModelManual.dc.html"
   ],
   "pages": [
     {

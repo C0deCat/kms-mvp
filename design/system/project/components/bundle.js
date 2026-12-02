@@ -1639,10 +1639,10 @@
                 h(Select, null, 'Недоступно'));
             }
             var options = (m.options || []).concat([{ value: '__manual', label: 'Ввести вручную…' }]);
-            return h(SettingRow, { key: task.task, label: task.label, description: task.description },
+            return h(SettingRow, { key: task.task, label: task.label, description: m.manual ? task.description + ' · ID модели введён вручную' : task.description },
               m.manual
-                ? h(Field, { label: task.label + ' · ID модели', hideLabel: true, value: m.value, width: '240px', placeholder: 'ID модели' })
-                : h(Field, { kind: 'select', label: task.label + ' · модель', hideLabel: true, value: m.value, options: options, width: '240px' }));
+                ? h(Field, { label: task.label + ' · ID модели', hideLabel: true, value: m.value, width: '300px', placeholder: 'ID модели' })
+                : h(Field, { kind: 'select', label: task.label + ' · модель', hideLabel: true, value: m.value, options: options, width: '300px' }));
           })));
     }
     var checking = state === 'checking';
@@ -1655,7 +1655,7 @@
       h(Field, { label: compatible ? 'Ключ API (необязательно)' : 'Ключ API', kind: 'password', value: props.value, placeholder: 'Вставьте ключ', autoComplete: 'off',
         hint: keyHint, error: state === 'invalid' ? props.error || 'Провайдер отклонил ключ. Проверьте его и повторите.' : undefined }),
       h('div', { className: 'kms-actions' },
-        h(Button, { type: 'submit', icon: checking ? undefined : 'link', disabled: checking, onClick: props.onCheck }, checking ? 'Проверяем подключение…' : 'Проверить подключение'),
+        h(Button, { type: 'submit', icon: checking ? 'refresh' : 'link', disabled: checking, className: checking ? 'kms-ai__checking' : undefined, onClick: props.onCheck }, checking ? 'Проверяем подключение…' : 'Проверить подключение'),
         props.cancelHref || props.onCancel ? h(Button, { variant: 'secondary', href: props.cancelHref, onClick: props.onCancel }, 'Отмена') : null),
       h('p', { className: 'kms-settingrow__detail', role: 'status' },
         checking ? 'Отправляем пробный запрос и получаем список моделей. Введённые данные сохранятся.' : 'Подключение сохранится, только когда проверка пройдёт.'));
@@ -1762,7 +1762,7 @@
     return h('aside', { className: 'kms-recordpeek kms-recordpeek--split', 'aria-labelledby': id,
       style: props.width ? { flex: '0 0 ' + width + '%' } : undefined },
       h('div', { className: 'kms-recordpeek__resize', role: 'separator', tabIndex: 0, 'aria-orientation': 'vertical',
-        'aria-label': 'Ширина бокового просмотра', 'aria-valuemin': 25, 'aria-valuemax': 70, 'aria-valuenow': width,
+        'aria-label': 'Ширина бокового просмотра', 'aria-valuemin': 30, 'aria-valuemax': 70, 'aria-valuenow': width,
         'aria-valuetext': width + '% окна', 'data-active': props.resizing ? 'true' : undefined }),
       h('div', { className: 'kms-recordpeek__bar' },
         props.breadcrumbs ? h(Breadcrumbs, { items: props.breadcrumbs }) : h('span', null),

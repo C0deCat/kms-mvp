@@ -142,7 +142,7 @@ const emptyBody = defaultSections.map((title) =>
 const modes = [
   { value: 'local', icon: 'monitor', title: 'На этом компьютере', description: 'Аудио останется на вашем компьютере. В KMS попадёт только транскрипт.',
     status: { status: 'online', text: 'Помощник ПК Вики на связи' } },
-  { value: 'server', icon: 'server', title: 'На сервере KMS', description: 'Аудио загрузится в файлы. Распознавание оплачивается вашим ключом API.' },
+  { value: 'server', icon: 'server', title: 'На сервере KMS', description: 'Аудио загрузится в файлы. Распознавание оплачивается через ваш доступ к AI.' },
 ];
 const createRecording = (name, returnTo, route) => k('Dialog', {
   title: 'Создать аудиозапись', description: 'Название файла в KMS: «' + name + ' · аудиозапись».', modal: false, width: '{{dialogWidth}}',

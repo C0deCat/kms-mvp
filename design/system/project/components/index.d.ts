@@ -238,7 +238,7 @@ export declare function PropertyMenu(props: PropertyMenuProps): React.ReactEleme
 export interface PropertyValueEditor { label?: string; searchLabel?: string; query?: string; options: { label: string; tone?: string; selected?: boolean }[]; }
 export interface PropertyListProps { label?: string; editable?: boolean; addHref?: string; onAdd?: () => void; items: { label: string; icon?: string; value?: DataTableCell | DataTableCell[]; visibility?: 'always' | 'whenFilled' | 'hidden'; locked?: boolean; editing?: PropertyValueEditor }[]; }
 export declare function PropertyList(props: PropertyListProps): React.ReactElement;
-/** `layout="split"` is the half-screen editable record page with a resize separator (ADR 0046). `width` is a percentage of the window, 25 to 70. */
+/** `layout="split"` is the half-screen editable record page with a resize separator (ADR 0046). `width` is a percentage of the window, 30 to 70. */
 export interface RecordPeekProps { title: string; icon?: string; layout?: 'card' | 'split'; width?: number; resizing?: boolean; save?: 'saving' | 'saved' | 'offline'; breadcrumbs?: { text: string; href?: string }[]; expandHref?: string; closeHref?: string; onExpand?: () => void; onClose?: () => void; children?: React.ReactNode; }
 export declare function RecordPeek(props: RecordPeekProps): React.ReactElement;
 export interface TemplateMenuProps { blankHref?: string; readOnly?: boolean; createTemplateHref?: string; items: { name: string; createHref?: string; editHref?: string }[]; }
