@@ -67,7 +67,7 @@ A general-purpose subagent reviewed the 27 boards against eight criteria: width,
 | 7 | [Random](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Phone-Random): «Вес: сумма весов 6» repeated itself. | Minor | Fixed: a calculation whose label already names its value drops the property prefix: «Сумма весов 6». |
 | 8 | `DS-Page-Phone-BlockAccess` has a 16 × 16 checkbox. | Minor, earlier | Kept as [F-25](../../plans/open-findings.md); this change did not touch it. |
 
-The checks also found four search and two invitation phone boards whose frames had been 23–65 px taller than their content since Phase 2; their heights were corrected. After the fixes every phone frame equals its content height. `design:check` reports 264 artboards with 0 errors and 0 warnings. All 373 render tests pass with one worker; a parallel run on the loaded machine timed out loading the stylesheet.
+The checks also found four search phone boards whose frames had been 23–65 px taller than their content since Phase 2; their heights were corrected. The helpers used for these checks are now in `tools/design/phone/`. After the fixes every phone frame equals its content height. `design:check` reports 264 artboards with 0 errors and 0 warnings. All 373 render tests pass with one worker; a parallel run on the loaded machine timed out loading the stylesheet.
 
 ## Dialogue Acceptance
 

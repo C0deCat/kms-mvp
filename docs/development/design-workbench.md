@@ -44,6 +44,14 @@ Design work stays local. Claude Design is synced once, at the end of a milestone
 
 After a design system publish, run `design:install-ds -- --version <id>` and publish the canvas copy, as described in the [KMS Catalog page](../design-system/kms-catalog.md).
 
+## Phone Boards
+
+Phone boards (ADR 0053) are generated with `phoneBoard()` from `design/canvas/src/screen-NN.js`. Three helpers in `tools/design/phone/` keep them in shape:
+
+- `python tools/design/phone/place.py <prefix>…` places new boards in a row on their page in `canvas.json`. Pipe in the board files in source order, one per line.
+- `node tools/design/phone/heights.mjs '<regex>' [--fix]` prints each board whose frame differs from its content height. `--fix` writes the height into the screen source and `canvas.json`; then rebuild the page and run it again.
+- `node tools/design/phone/targets.mjs '<regex>'` lists targets under 44 px, unnamed controls, content wider than the frame and overflow. Links inside running text are exempt.
+
 ## Independent Checks by Helper Agents
 
 A helper agent can work from the repository alone: start the server or use `design:shots` for the boards in scope, read `design:check` and `test:design`, and look at screenshots. Reviews and acceptance in the [design workflow](../design/design-workflow.md) use these local renders.
