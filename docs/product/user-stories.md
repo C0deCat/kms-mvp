@@ -168,7 +168,7 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 
 **Own AI API key.** As a KMS user, I want to connect my own AI API key so I can pay for processing with a supported provider of my choice.
 
-**Scope.** The key is an account setting. When no AI access is available, recognition, summaries, and semantic search explain why and how to enable it, and exact search keeps working.
+**Scope.** The connection is an account setting: a provider, an API address, a key and a model for each AI task ([ADR 0045](../decisions/0045-ai-connection-provider-address-models.md)). When no AI access is available, recognition, summaries, and semantic search explain why and how to enable it, and exact search keeps working.
 
 ### US-56
 

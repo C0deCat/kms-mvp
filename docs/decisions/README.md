@@ -50,6 +50,8 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0042](0042-settings-window-catalog.md) | Compose the Settings window from Catalog components | Accepted |
 | [0043](0043-record-database-catalog.md) | Build the record database dialogue from Catalog components | Accepted |
 | [0044](0044-session-plan-catalog.md) | Use the record and editor components for session plans | Accepted |
+| [0045](0045-ai-connection-provider-address-models.md) | AI connection: provider, address and a model per task | Accepted |
+| [0046](0046-side-peek-half-screen-page.md) | Side peek as a half-screen editable page | Accepted |
 
 ## Writing an ADR
 

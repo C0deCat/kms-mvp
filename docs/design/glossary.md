@@ -51,6 +51,11 @@ The validator searches the artboards on current canvas pages for the phrases in 
 | Search by meaning | Поиск по смыслу | Search by meaning | `Семантический поиск` |
 | Tag | Метка | Tag | `Тег` |
 | AI API key | Ключ API | API key | |
+| AI connection (account setting) | Доступ к AI | AI access | `Интеграция с AI` |
+| AI provider | Провайдер | Provider | `Поставщик` |
+| API address | Адрес API | API address | `Эндпоинт`, `Роут` |
+| Model (AI) | Модель | Model | |
+| Check connection | Проверить подключение | Check connection | `Тест` |
 | TTRPG module | Модуль НРИ | TTRPG module | |
 | Session (TTRPG database) | Сессия | Session | |
 | Folder (file library) | Папка | Folder | |

@@ -83,7 +83,7 @@ For each entry, a service returns the title, the entry kind, the book or version
 
 One settings window covers three levels. The avatar menu opens it at the account section, and the Settings item at the bottom of the sidebar opens it at the workspace section.
 
-- **Account.** Profile, Google sign-in, the user's own AI API key, and sign-out.
+- **Account.** Profile, Google sign-in, the user's own AI connection, and sign-out. The connection is a provider, an API address and a key, checked before it is saved, with a model for each AI task: speech recognition, texts and recaps, and search by meaning ([ADR 0045](../decisions/0045-ai-connection-provider-address-models.md)).
 - **KMS.** Interface language, theme, the local recognition helper on this computer, and other interface preferences.
 - **Workspace.** Name and description, members, invitations and access revocation, default permissions, export, and enabled modules. Modules add their own sections. The TTRPG module adds the game-system pack, rules sources and versions, and its [reference services](#reference-services), such as 5etools.
 
@@ -98,7 +98,7 @@ Record databases follow Notion's behavior and layout. KMS applies its own visual
 - **Filters and sorts.** Simple filters appear as chips. Advanced filters combine conditions in AND/OR groups. Multiple sorts apply in a user-defined order.
 - **Property types.** Text, number, select, multi-select, date, checkbox, URL, files, relation, rollup, person (a campaign member), and created or last edited time.
 - **Relations and rollups.** A relation links records in another database or in the same one. It is one-way by default and can show a matching property in the target database. Related records appear as clickable chips, and the GM chooses which of their properties the relation displays. A rollup aggregates a property of related records, for example by counting or listing them.
-- **Opening a record.** A row opens in a side peek on the right while the table stays usable. The peek expands to the full entity page. The page shows an icon and optional cover, the title, a property list where each property is always shown, hidden when empty, or hidden, and the page body below.
+- **Opening a record.** A row opens in a side peek, a full-height panel on the right half of the window that can be resized, while the table stays usable. The peek is the editable record page and expands to the full entity page ([ADR 0046](../decisions/0046-side-peek-half-screen-page.md)). The page shows an icon and optional cover, the title, a property list where each property is always shown, hidden when empty, or hidden, and the page body below.
 - **Linked views.** A page or session plan can embed a view of an existing database with its own filter, for example the NPCs of the current location.
 - **Templates.** The New menu creates a record from a template. Templates can prefill properties and the page body, and the GM can edit them.
 
