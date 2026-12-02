@@ -59,6 +59,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0051](0051-table-column-wrapping.md) | Names in tables stay on one line | Accepted |
 | [0052](0052-full-viewport-boards-and-dice-on-demand.md) | Full-viewport boards and dice on demand | Accepted |
 | [0053](0053-phone-layout-scope.md) | Phone layout scope | Accepted |
+| [0054](0054-interim-sync-at-milestone-pause.md) | Interim sync when a long milestone pauses | Accepted |
 
 ## Writing an ADR
 

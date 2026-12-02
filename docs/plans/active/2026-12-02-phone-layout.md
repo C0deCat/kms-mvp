@@ -55,12 +55,49 @@ Acceptance:
 
 ## Current State
 
-Branch `main`. Latest verified commit `371c7f3`; Phase 4 is done and committed after it. KMS Catalog has 103 components, installed locally and not yet synced. Phone boards: 21 for screens 13, 1 and 7, 23 for screens 3 and 8, and 27 for screen 4, generated from `design/canvas/src/screen-NN.js` with `phoneBoard()`. `design:check` reports 264 artboards with zero errors, and all 373 render tests pass. The screen map shows Phone Accepted for 1, 3, 4, 7, 8 and 13, Out of scope for 2, and Not started for the rest. F-22 to F-25 are open.
+Branch `main`. Latest verified commit `3dd0d4e`; the sync records after it are documentation only. Phases 0–4 are done. The milestone is paused after Phase 4 and was synced to Claude Design in an interim sync ([ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md)): canvas version `1796218007-9acf` with KMS Catalog version `1796217706-505b`, both read back with no differences. KMS Catalog has 103 components. Phone boards: 21 for screens 13, 1 and 7, 23 for screens 3 and 8, and 27 for screen 4, generated from `design/canvas/src/screen-NN.js` with `phoneBoard()`. `design:check` reports 264 artboards with zero errors, and all 373 render tests pass with one worker. The screen map shows Phone Accepted for 1, 3, 4, 7, 8 and 13, Out of scope for 2, and Not started for the rest. F-22 to F-25 are open.
 
 ## Decision Log
 
 - [ADR 0053](../../decisions/0053-phone-layout-scope.md): phone layout scope and shared phone patterns.
+- [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md): interim sync at this pause; Phase 8 still syncs.
+
+## Resuming in a new thread
+
+The milestone was paused here on purpose. Any runtime can continue it from this section.
+
+**Start.** Read [AGENTS.md](../../../AGENTS.md), [ADR 0053](../../decisions/0053-phone-layout-scope.md) and [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md), this plan, and the three phone iteration records: [shell and entry](../../design/iterations/2026-12-02-phone-shell-entry.md), [pages](../../design/iterations/2026-12-02-phone-pages.md) and [databases](../../design/iterations/2026-12-02-phone-databases.md). Then run `$design-iteration` for the next open phase.
+
+**Per-phase workflow.**
+
+1. Shape the phase with `$impeccable adapt`, against the accepted desktop boards.
+2. Build the phone component variants first with `$design-system-component`: `layout="phone"`, the README, `index.d.ts`, then `npm run design:install-ds`.
+3. Add `phoneBoards()` to `design/canvas/src/screen-NN.js` and return `[...desktopBoards(), ...phoneBoards()]` from `boards()`. Use a local `pb(stem, title, height, parts, vals)` that calls `phoneBoard()` from `tools/design/lib/artboard.js`. Build with `npm run design:build -- --page screen-NN`.
+4. Place new boards with `tools/design/phone/place.py`, fix heights with `tools/design/phone/heights.mjs --fix`, and check targets with `tools/design/phone/targets.mjs`. See [Phone Boards](../../development/design-workbench.md#phone-boards).
+5. Reshoot with `npm run design:shots -- --page screen-NN`, then run `design:check` and `test:design` (`--workers=1` on a loaded machine).
+6. Run the independent review as a general-purpose subagent with the filled-in [review brief](../../../.agents/skills/design-iteration/references/review-brief.md), and fix what it finds.
+7. Run `$iso-9241-dialogue-review` against the accepted desktop boards.
+8. Write the iteration record `docs/design/iterations/2026-12-02-phone-<area>.md` with a `## Scenario and Baseline` section.
+9. Update the screen map's Phone column, the open findings and this plan, then commit.
+
+**Conventions from Phases 2–4.**
+
+- Every screen has the root `MobileBar` with the workspace switcher.
+- Menus, pickers, access panels and short dialogs are a `BottomSheet`, with `SheetActions` as its last child. Flows link through `backHref`, `closeHref` and `SheetMenu` item `href`s.
+- Each role's vals carry only what that role may see. Search the generated player and reader markup for restricted text before review.
+- Phone boards link only to phone boards. Map desktop links as `phoneDatabaseLinks()` in `screen-04.js` and `phoneSessionLinks` in `screen-08.js` do.
+- Targets are at least 44 px through the `kms-phone` scope. Links inside running text are exempt.
+- A feature that needs the PC helper is shown as unavailable with «Доступно на компьютере с помощником».
+- Commit messages end with the Co-Authored-By line. The pre-commit hook runs the harness checks and `design:check`.
+- Write scripts with non-ASCII text to files, not shell heredocs, and run Python with `PYTHONIOENCODING=utf-8`.
+
+**Phase briefs.**
+
+- **Phase 5, files.** Screen 5: `DS-Files*`, 6 hand-made boards; vary `FileTable` and `FilePeek`. Screen 6: `DS-PDF-*`, 7 boards from `screen-06.js`; vary `PdfViewer`. Screen 10: `DS-Audio-*`, 7 hand-made boards; server processing only, with no pairing or helper boards on a phone. Screen 11: `DS-Transcript-*`, 8 boards from `screen-11.js`; vary `TranscriptTable`. Screens 5 and 10 have no source file yet, so add `screen-05.js` and `screen-10.js` for their phone boards only and keep the hand-made desktop boards.
+- **Phase 6, board view.** Screen 9: `DS-Board-*`, 37 boards. View only: pan and zoom, the peek, the no-access placeholder, chat as a full `ChatPanel` sheet, and dice open, roll, error, pin and log. Add the dice block on a page and the view-only notice. `BoardToolbar` gets the view-only set.
+- **Phase 7, settings.** Screen 12: `DS-Settings-*`, 36 boards. `SettingsWindow` becomes a section list that opens each section. The local helper section says it works on a computer only.
+- **Phase 8, milestone.** Update the docs listed in the Phase 8 item, run `$doc-gardening` and the final `$claude-design-sync`, and move this plan to `completed/`. Settle F-22, and F-23 to F-25 where cheap.
 
 ## Next Step
 
-Phase 5: run `$design-iteration` for files on phone, screens 5, 6, 10 and 11, starting with the file library and uploading from the phone.
+Phase 5: run `$design-iteration` for files on phone, screens 5, 6, 10 and 11, starting with the file library and uploading from the phone. To resume in a new thread, paste: «Resume the phone layout plan from docs/plans/active/2026-12-02-phone-layout.md, Phase 5».
