@@ -61,6 +61,15 @@ The user later found that the reset dialog showed only the scrim on the canvas. 
 - F-19: the database group in the shared sidebar fixture lists НПС, Локации, Фракции, Сессии, and Случайные встречи in the campaign workspace. Current hand-authored boards use the same group and retain role-specific counts and current destinations. The empty import workspace still has no databases. Style archives keep their historical navigation.
 - Verification: Chromium rendered screens 1, 2, 3, 5, 6, 7, 10, and 11 and the Field, CodeField, and AccessPanel previews. The screenshots were checked for control boundaries, sidebar consistency, and clipping around changed content. All 142 render tests passed.
 
+## Names in Tables
+
+[ADR 0051](../../decisions/0051-table-column-wrapping.md) closes F-18 in the [screens 9 and 1 milestone](../../plans/active/2026-12-02-screens-09-01.md). The baseline is `6bfdcfe`.
+
+- `RelationChip` stays on one line. A name wider than 15 em ends in an ellipsis, and the full name stays in the `title` tooltip and the link text.
+- `DataTable` cells in a full-page database don't wrap. The selection and title columns stay fixed on the left while the table scrolls sideways, with a thin line at the fixed edge, an opaque background, and the hover, selected and open tints.
+- The name label in `FileTable` keeps at least 216 px (158 px when compact). Table cells ignore `min-width`, so the label carries it. Cell padding drops from 22 to 14 px, keeping the first cell's 22 px. «Сессия 14 · аудиозапись» and «Карта побережья.png» stay on one line, and only longer names such as «Бестиарий побережья, скан.pdf» may wrap. The library and the compact table beside the side panel fit without scrolling sideways.
+- Verification: Chromium rendered screens 1, 4, 5, 8 and 10. The screenshots were checked for wrapped names, clipped columns and the fixed column. `design:check` reported 150 artboards with zero errors and warnings, and all 239 render tests passed. Behaviour is unchanged, so acceptance stands.
+
 ## Verdict
 
 Verification Needed. The user reviews the design system and the home with its states on components. Dialogue acceptance runs on the artboards, as decided in [ADR 0025](../../decisions/0025-acceptance-on-artboards.md).

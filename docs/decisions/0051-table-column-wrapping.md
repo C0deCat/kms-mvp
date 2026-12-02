@@ -9,8 +9,8 @@ F-18: `FileTable` wraps two-word file names such as «Сессия 14 · ауд�
 
 ## Decision
 
-- Names and chips in table cells do not wrap.
-- The name column of `FileTable` and the title column of `DataTable` get a minimum width that fits a typical two-word name, and take the spare width first.
+- Record titles and chips in database cells do not wrap.
+- The title column of `DataTable` and the name column of `FileTable` get a minimum width that fits a typical two-word name. In `FileTable`, only a file name longer than that wraps, so the library still fits its page without scrolling sideways.
 - A relation chip stays on one line. A name longer than the column is cut with an ellipsis, and the full name appears as a tooltip on hover and keyboard focus and stays in the accessible name.
 - A table wider than its container scrolls horizontally inside its box, with the title column fixed on the left and a shadow on the scrolled edge.
 

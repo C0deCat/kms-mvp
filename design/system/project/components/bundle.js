@@ -130,8 +130,10 @@
   }
 
   function RelationChip(props) {
-    var inner = h(Fragment, null, h(Icon, { name: 'relation', size: 12, strokeWidth: 2 }), props.children);
-    return props.href === null ? h('span', { className: 'kms-relation' }, inner) : h('a', { className: 'kms-relation', href: props.href || '#' }, inner);
+    // One line: a long name is cut with an ellipsis and stays whole in the tooltip and the accessible name (ADR 0051).
+    var full = typeof props.children === 'string' ? props.children : undefined;
+    var inner = h(Fragment, null, h(Icon, { name: 'relation', size: 12, strokeWidth: 2 }), h('span', { className: 'kms-relation__text' }, props.children));
+    return props.href === null ? h('span', { className: 'kms-relation', title: full }, inner) : h('a', { className: 'kms-relation', href: props.href || '#', title: full }, inner);
   }
 
   function Select(props) {
@@ -356,13 +358,13 @@
     var selectable = db && db.selectable && !db.readOnly;
     var extend = db && db.addProperty && !db.readOnly;
     var calculations = db && db.calculations;
-    var table = h('div', { className: 'kms-tablewrap', style: props.flush === false ? { margin: 0 } : undefined,
+    var table = h('div', { className: cx('kms-tablewrap', selectable && 'kms-tablewrap--selectable'), style: props.flush === false ? { margin: 0 } : undefined,
         tabIndex: db ? 0 : undefined, role: db ? 'region' : undefined, 'aria-label': db ? db.label : undefined },
       h('table', { className: 'kms-table', style: props.minWidth ? { minWidth: props.minWidth } : undefined, 'aria-label': db ? db.label : undefined },
         h('thead', null, h('tr', null,
           selectable ? h('th', { className: 'kms-db__selection', scope: 'col' }, tableSelection('Выбрать все видимые записи', db.selectedRows && rows.length > 0 && db.selectedRows.length === rows.length, db.onSelectAll)) : null,
           cols.map(function (c, i) {
-            return h('th', { key: i, scope: 'col' }, c.href || c.onOpen
+            return h('th', { key: i, scope: 'col', className: db && i === 0 ? 'kms-db__titlecell' : undefined }, c.href || c.onOpen
               ? h(Button, { variant: 'ghost', size: 'sm', icon: c.icon, href: c.href, onClick: c.onOpen, ariaLabel: 'Свойство: ' + c.label }, c.label)
               : h('span', null, c.icon ? h(Icon, { name: c.icon, size: 14 }) : null, c.label));
           }),
@@ -380,7 +382,7 @@
                 cell = h('div', { className: 'kms-db__title' }, cell, h('span', { className: 'kms-db__open' },
                   h(Button, { size: 'sm', variant: 'ghost', icon: 'externalLink', iconOnly: true, className: 'kms-db__open-button', href: first.href, ariaLabel: 'Открыть «' + title + '»' }, 'Открыть')));
               }
-              return h('td', { key: j }, cell);
+              return h('td', { key: j, className: db && j === 0 ? 'kms-db__titlecell' : undefined }, cell);
             }),
             extend ? h('td', null) : null);
         })),

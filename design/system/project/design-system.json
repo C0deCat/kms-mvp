@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Claude",
-    "at": "2026-12-02T14:00:00Z",
+    "at": "2026-12-02T15:00:00Z",
     "via": "Claude Code",
-    "note": "F-21: Dialog and SettingsWindow take placement=\"top\""
+    "note": "ADR 0051 (F-18): RelationChip one line with ellipsis and tooltip; DataTable fixed title column and no wrapping; FileTable name column minimum width"
   },
   "layout": "files",
   "libraries": [
