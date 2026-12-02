@@ -62,7 +62,7 @@ All 36 desktop Settings artboards match the comparison snapshot. The phone check
 
 ## Verdict
 
-**Accepted locally.** Independent Chromium review and dialogue acceptance covered the owner and member Settings paths, invitations and access changes, export, the computer-only helper, workspace rules and AI task recovery. The reviewed phone states show no regressions against the accepted desktop scenarios. `npm run design:check` reported 508 artboards and 103 components, with zero errors or warnings. Chromium passed 11 focused Settings tests and all 634 tests in the full design suite. All 95 Settings screenshots rendered without issues. The staged documentation harness passed.
+**Accepted locally** at commit `7365664`. Independent Chromium review and dialogue acceptance covered the owner and member Settings paths, invitations and access changes, export, the computer-only helper, workspace rules and AI task recovery. The reviewed phone states show no regressions against the accepted desktop scenarios. `npm run design:check` reported 508 artboards and 103 components, with zero errors or warnings. Chromium passed 11 focused Settings tests and all 634 tests in the full design suite. All 95 Settings screenshots rendered without issues. The staged documentation harness passed.
 
 ## Open Findings
 
