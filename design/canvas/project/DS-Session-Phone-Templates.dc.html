@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сессии · телефон, создание из шаблона</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden">
+    <x-import component-from-global-scope="Kms.MobileBar" workspace="Пепел Вейрмута" switcher="{{yes}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="Сессии" breadcrumbs="{{crumbs}}" menu="{{no}}" access="{{no}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.DataTable" columns="{{columns}}" rows="{{rows}}" database="{{database}}" layout="phone" flush="{{no}}"></x-import>
+  </div>
+  </main>
+    <x-import component-from-global-scope="Kms.BottomSheet" title="Создать запись" flush="{{yes}}">
+    <x-import component-from-global-scope="Kms.TemplateMenu" layout="phone" items="{{templates}}"></x-import>
+</x-import>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "crumbs": [
+        {
+          "text": "Базы"
+        },
+        {
+          "text": "Сессии"
+        }
+      ],
+      "columns": [
+        {
+          "label": "Название",
+          "icon": "text"
+        },
+        {
+          "label": "Дата",
+          "icon": "calendar"
+        },
+        {
+          "label": "Статус",
+          "icon": "select"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "kind": "title",
+            "text": "Сессия 14",
+            "href": "#artboard-DS-Session-Phone-Plan",
+            "icon": "calendar"
+          },
+          {
+            "kind": "date",
+            "text": "30 ноября 2026",
+            "dateTime": "2026-11-30"
+          },
+          {
+            "kind": "select",
+            "text": "Запланирована",
+            "tone": "info"
+          }
+        ]
+      ],
+      "tableWidth": 550,
+      "properties": [
+        {
+          "label": "Дата",
+          "icon": "calendar",
+          "value": {
+            "kind": "date",
+            "text": "30 ноября 2026",
+            "dateTime": "2026-11-30"
+          }
+        },
+        {
+          "label": "Место",
+          "icon": "relation",
+          "value": {
+            "kind": "relation",
+            "text": "Северная переправа",
+            "href": "#artboard-DS-Database-Location"
+          }
+        },
+        {
+          "label": "Статус",
+          "icon": "select",
+          "value": {
+            "kind": "select",
+            "text": "Запланирована",
+            "tone": "info"
+          }
+        },
+        {
+          "label": "Участники",
+          "icon": "users",
+          "value": [
+            {
+              "kind": "person",
+              "text": "Вика"
+            },
+            {
+              "kind": "person",
+              "text": "Борис"
+            },
+            {
+              "kind": "person",
+              "text": "Олег"
+            }
+          ]
+        }
+      ],
+      "database": {
+        "label": "Сессии",
+        "tabs": [
+          {
+            "label": "Предстоящие",
+            "href": "#artboard-DS-Session-Phone",
+            "active": true
+          }
+        ],
+        "newLabel": "Новая",
+        "newHref": "#artboard-DS-Session-Phone-Empty",
+        "menuHref": "#artboard-DS-Session-Phone-Templates",
+        "menuOpen": true,
+        "calculations": [
+          {
+            "label": "Количество",
+            "value": 1
+          }
+        ]
+      },
+      "templates": [
+        {
+          "name": "Сессия · план",
+          "createHref": "#artboard-DS-Session-Empty"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

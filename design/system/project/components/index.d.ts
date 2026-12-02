@@ -122,24 +122,24 @@ export declare function Block(props: BlockProps): React.ReactElement | null;
 export interface QuoteSource { kind: 'pdf' | 'reference'; file?: string; page?: number | string; service?: string; title?: string; lang?: string; href?: string; }
 export interface QuoteBlockProps { excerpt: InlinePart[] | string; lang?: string; source: QuoteSource; role?: 'none' | 'replaces'; editable?: boolean; active?: boolean; roleMenuOpen?: boolean; roleFocus?: 'none' | 'replaces'; restricted?: Audience; }
 export declare function QuoteBlock(props: QuoteBlockProps): React.ReactElement | null;
-export interface RoleMenuProps { value?: 'none' | 'replaces'; focus?: 'none' | 'replaces'; focusChecked?: boolean; }
+export interface RoleMenuProps { layout?: 'phone'; value?: 'none' | 'replaces'; focus?: 'none' | 'replaces'; focusChecked?: boolean; }
 export declare function RoleMenu(props: RoleMenuProps): React.ReactElement | null;
 export interface AttachmentProps { name: string; meta?: string | string[]; icon?: string; href?: string; state?: 'ready' | 'uploading' | 'error'; progress?: number; error?: string; openLabel?: string; editable?: boolean; active?: boolean; }
 export declare function Attachment(props: AttachmentProps): React.ReactElement | null;
 export interface ChildPagesProps { items: { title: string; meta?: string; icon?: string; href?: string }[]; label?: string; editable?: boolean; active?: boolean; }
 export declare function ChildPages(props: ChildPagesProps): React.ReactElement | null;
-export interface LinkedViewProps { title: string; href?: string | null; subtitle?: string | (string | { text: string; href?: string })[]; columns?: DataTableProps['columns']; rows?: DataTableProps['rows']; count?: number; footer?: boolean; newLabel?: string; minWidth?: number; layout?: 'table' | 'cards'; cards?: RecordCardProps[]; state?: 'ready' | 'noaccess' | 'empty'; hiddenFor?: string; emptyText?: string; editable?: boolean; active?: boolean; }
+export interface LinkedViewProps { title: string; href?: string | null; subtitle?: string | (string | { text: string; href?: string })[]; columns?: DataTableProps['columns']; rows?: DataTableProps['rows']; count?: number; footer?: boolean; newLabel?: string; minWidth?: number; layout?: 'table' | 'cards' | 'phone'; cards?: RecordCardProps[]; state?: 'ready' | 'noaccess' | 'empty'; hiddenFor?: string; emptyText?: string; editable?: boolean; active?: boolean; }
 export declare function LinkedView(props: LinkedViewProps): React.ReactElement | null;
 export interface BacklinksProps { items: { title: string; href?: string; icon?: string; context?: string }[]; title?: string; emptyText?: string; }
 export declare function Backlinks(props: BacklinksProps): React.ReactElement | null;
-export interface BlockMenuProps { label?: string; focusAccess?: boolean; first?: boolean; last?: boolean; }
+export interface BlockMenuProps { layout?: 'phone'; label?: string; focusAccess?: boolean; first?: boolean; last?: boolean; }
 export declare function BlockMenu(props: BlockMenuProps): React.ReactElement | null;
-export interface InsertMenuProps { query?: string; focused?: number; recordCards?: boolean; /** Adds the TTRPG module's blocks in their own group (ADR 0050). */ moduleBlocks?: boolean; }
+export interface InsertMenuProps { layout?: 'phone'; query?: string; focused?: number; recordCards?: boolean; /** Adds the TTRPG module's blocks in their own group (ADR 0050). */ moduleBlocks?: boolean; }
 export declare function InsertMenu(props: InsertMenuProps): React.ReactElement | null;
 export interface AccessMember { name: string; initial?: string; you?: boolean; level: string; hint?: string; fixed?: boolean; }
-export interface AccessPanelProps { closeHref?: string; title?: string; inherited?: string; members?: AccessMember[]; general?: { label: string; hint?: string; level: string }; footer?: string; addLabel?: string; addPlaceholder?: string; readOnly?: boolean; modal?: boolean; style?: React.CSSProperties; }
+export interface AccessPanelProps { layout?: 'phone'; closeHref?: string; title?: string; inherited?: string; members?: AccessMember[]; general?: { label: string; hint?: string; level: string }; footer?: string; addLabel?: string; addPlaceholder?: string; readOnly?: boolean; modal?: boolean; style?: React.CSSProperties; }
 export declare function AccessPanel(props: AccessPanelProps): React.ReactElement | null;
-export interface BlockAccessPopoverProps { restricted?: boolean; members?: { name: string; you?: boolean; youNote?: string; checked?: boolean; noAccess?: boolean }[]; note?: string; style?: React.CSSProperties; }
+export interface BlockAccessPopoverProps { layout?: 'phone'; restricted?: boolean; members?: { name: string; you?: boolean; youNote?: string; checked?: boolean; noAccess?: boolean }[]; note?: string; style?: React.CSSProperties; }
 export declare function BlockAccessPopover(props: BlockAccessPopoverProps): React.ReactElement | null;
 export interface MobileBarAction { icon?: string; label: string; text?: boolean; pressed?: boolean; popup?: boolean; }
 export interface MobileBarProps { workspace?: string; switcher?: boolean; switcherOpen?: boolean; search?: boolean; drawerOpen?: boolean; title?: string; subtitle?: string; back?: boolean; backLabel?: string; backHref?: string; backIcon?: string; actions?: MobileBarAction[]; more?: boolean; moreLabel?: string; moreOpen?: boolean; light?: boolean; }
@@ -194,7 +194,7 @@ export declare function DeviceList(props: DeviceListProps): React.ReactElement |
 export interface JobProgressProps { route?: 'local' | 'server'; device?: string; stage?: 'queued' | 'waiting' | 'uploading' | 'recognizing' | 'done' | 'error'; failedStep?: number; progress?: number; started?: string; title: string; description?: InlinePart[] | string; children?: React.ReactNode; }
 export declare function JobProgress(props: JobProgressProps): React.ReactElement | null;
 
-export interface PagePickerProps { label?: string; resultsLabel?: string; query?: string; placeholder?: string; focused?: number; items: { title: string; path?: string; icon?: string; disabled?: boolean; note?: string }[]; emptyText?: string; note?: string; style?: React.CSSProperties; }
+export interface PagePickerProps { layout?: 'phone'; label?: string; resultsLabel?: string; query?: string; placeholder?: string; focused?: number; items: { title: string; path?: string; icon?: string; disabled?: boolean; note?: string }[]; emptyText?: string; note?: string; style?: React.CSSProperties; }
 export declare function PagePicker(props: PagePickerProps): React.ReactElement | null;
 
 // ---- Forms, import, PDF viewer, transcript (ADR 0036) ----
@@ -245,7 +245,7 @@ export declare function SourceVersionList(props: SourceVersionListProps): React.
 
 export interface DatabaseFilterCondition { property: string; properties: FieldOption[]; operator: string; operators: FieldOption[]; value: string; values?: FieldOption[]; onRemove?: () => void; }
 export interface DatabaseFilterGroup { operator: 'И' | 'ИЛИ'; conditions: (DatabaseFilterCondition | DatabaseFilterGroup)[]; onAdd?: () => void; onAddGroup?: () => void; }
-export interface FilterBuilderProps { group: DatabaseFilterGroup; applyHref?: string; cancelHref?: string; onApply?: () => void; onCancel?: () => void; }
+export interface FilterBuilderProps { layout?: 'phone'; group: DatabaseFilterGroup; applyHref?: string; cancelHref?: string; onApply?: () => void; onCancel?: () => void; }
 export declare function FilterBuilder(props: FilterBuilderProps): React.ReactElement;
 export interface PropertyMenuProps { title: string; type?: string; items: { label: string; icon?: string; href?: string; unavailable?: boolean; hint?: string; onClick?: () => void }[]; }
 export declare function PropertyMenu(props: PropertyMenuProps): React.ReactElement;
@@ -255,7 +255,7 @@ export declare function PropertyList(props: PropertyListProps): React.ReactEleme
 /** `layout="split"` is the half-screen editable record page with a resize separator (ADR 0046). `width` is a percentage of the window, 30 to 70. */
 export interface RecordPeekProps { title: string; icon?: string; layout?: 'card' | 'split'; width?: number; resizing?: boolean; save?: 'saving' | 'saved' | 'offline'; breadcrumbs?: { text: string; href?: string }[]; expandHref?: string; closeHref?: string; onExpand?: () => void; onClose?: () => void; children?: React.ReactNode; }
 export declare function RecordPeek(props: RecordPeekProps): React.ReactElement;
-export interface TemplateMenuProps { blankHref?: string; readOnly?: boolean; createTemplateHref?: string; items: { name: string; createHref?: string; editHref?: string }[]; }
+export interface TemplateMenuProps { layout?: 'phone'; blankHref?: string; readOnly?: boolean; createTemplateHref?: string; items: { name: string; createHref?: string; editHref?: string }[]; }
 export declare function TemplateMenu(props: TemplateMenuProps): React.ReactElement;
 
 /** Screen 9 (ADR 0048–0050). */

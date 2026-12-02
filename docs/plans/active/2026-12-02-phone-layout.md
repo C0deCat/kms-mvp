@@ -28,7 +28,7 @@ Acceptance:
   - The home with the drawer and the workspace switch.
   - Home edit mode in one column: reorder, add, remove, and reset with its confirmation.
   - Search with filters in a sheet, opening the source and returning, and the no-AI and service-unavailable states.
-- [ ] **Phase 3: pages, screens 3 and 8.**
+- [x] **Phase 3: pages, screens 3 and 8.** Accepted in the [iteration record](../../design/iterations/2026-12-02-phone-pages.md): 23 boards and `layout="phone"` sheet variants of the page menus, access panels, picker, template menu and filter. The dice block moved to Phase 6.
   - The GM, editor and reader views, and editing in place.
   - The access sheet, restricting a block, the Replaces role, a personal note, and the dice block.
   - The session plan with its linked view and the GM-screen link.
@@ -44,6 +44,7 @@ Acceptance:
 - [ ] **Phase 6: board view, screen 9.**
   - Pan and zoom, the peek, and the no-access placeholder.
   - Chat, dice, the pin, and the roll log.
+  - The dice block on a page, moved from Phase 3 (its desktop boards are on the screen 9 page).
   - The view-only notice.
 - [ ] **Phase 7: settings, screen 12.**
   - The section list and its sections.
@@ -54,7 +55,7 @@ Acceptance:
 
 ## Current State
 
-Branch `main`. Latest verified commit `a2a40e7`; Phase 2 is done and committed after it. KMS Catalog has 103 components, installed locally and not yet synced. Phone boards: `DS-Page-Phone` and 21 boards for screens 13, 1 and 7, generated from `design/canvas/src/screen-13.js`, `screen-01.js` and `screen-07.js` with `phoneBoard()`. `design:check` reports 215 artboards with zero errors, and all 324 render tests pass. The screen map shows Phone Accepted for 1, 7 and 13, Partial for 3, Out of scope for 2, and Not started for the rest. F-22 is open.
+Branch `main`. Latest verified commit `dd1a530`; Phase 3 is done and committed after it. KMS Catalog has 103 components, installed locally and not yet synced. Phone boards: 21 for screens 13, 1 and 7, and 23 for screens 3 and 8, generated from `design/canvas/src/screen-NN.js` with `phoneBoard()`. `design:check` reports 237 artboards with zero errors, and all 346 render tests pass. The screen map shows Phone Accepted for 1, 3, 7, 8 and 13, Out of scope for 2, and Not started for the rest. F-22 is open.
 
 ## Decision Log
 
@@ -62,4 +63,4 @@ Branch `main`. Latest verified commit `a2a40e7`; Phase 2 is done and committed a
 
 ## Next Step
 
-Phase 3: run `$design-iteration` for pages on phone, screens 3 and 8, starting with editing in place with `KeyboardBar`.
+Phase 4: run `$design-iteration` for databases on phone, screen 4, starting with the record list, its view tabs, and filter and sort in sheets.

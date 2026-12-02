@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Страница · телефон, состояния</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh">
+    <x-import component-from-global-scope="Kms.MobileBar" workspace="Пепел Вейрмута" switcher="{{yes}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+<section style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)"><h2 style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Новая страница</h2>
+    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbsNew}}" placeholder="Без названия" save="saved"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" placeholder="Начните писать или нажмите «+» на панели над клавиатурой, чтобы вставить блок" caret="{{yes}}" editable="{{yes}}" active="{{yes}}"></x-import>
+</section><section style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)"><h2 style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Страница недоступна по ссылке</h2>
+    <x-import component-from-global-scope="Kms.EmptyState" icon="lock" title="Эта страница вам недоступна" description="Её нет, или у вас нет к ней доступа. Если ссылку прислал участник, попросите его открыть вам страницу.">
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" href="#artboard-DS-Home-Phone">На главную</x-import>
+</x-import>
+</section><section style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)"><h2 style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Ссылка на удалённую страницу</h2>
+    <x-import component-from-global-scope="Kms.Block" content="{{deleted}}"></x-import>
+</section><section style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)"><h2 style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Загрузка файла и ошибка</h2>
+    <x-import component-from-global-scope="Kms.Attachment" name="Порт ночью.jpg" state="uploading" progress="{{p62}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Attachment" name="Таблица слухов.xlsx" state="error" error="Не загружено: файл больше 50 МБ. Уменьшите его или загрузите по частям."></x-import>
+</section><section style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)"><h2 style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Представление скрыто от части участников</h2>
+    <x-import component-from-global-scope="Kms.LinkedView" title="Тайные союзники" subtitle="{{secretSub}}" layout="phone" columns="{{secretCols}}" rows="{{secretRows}}" count="{{two}}" footer="{{no}}" hidden-for="Борис не видит это представление: у него нет доступа к базе «Фракции». Для него на странице его нет."></x-import>
+</section><section style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)"><h2 style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Нет связи</h2>
+    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Вейрмут" save="offline"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" content="Правит городом Совет гильдий. Решения объявляют на Соляной площади в полдень, кроме дней шторма." caret="{{yes}}" editable="{{yes}}"></x-import>
+</section>
+  </div>
+  </main>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1903}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "crumbs": [
+        {
+          "text": "Мир Вейрмута",
+          "href": "#"
+        },
+        {
+          "text": "Вейрмут"
+        }
+      ],
+      "crumbsNew": [
+        {
+          "text": "Мир Вейрмута",
+          "href": "#"
+        },
+        {
+          "text": "Без названия"
+        }
+      ],
+      "deleted": [
+        "Старый рынок перенесли в ",
+        {
+          "deleted": "Старая гавань"
+        },
+        " после пожара. Подробности — у ",
+        {
+          "page": "Марта Сол",
+          "href": "#"
+        },
+        "."
+      ],
+      "secretSub": [
+        "Связанное представление",
+        {
+          "text": "База «Фракции»",
+          "href": "#"
+        },
+        "Тайные: да"
+      ],
+      "secretCols": [
+        {
+          "label": "Название",
+          "icon": "text"
+        },
+        {
+          "label": "Отношение",
+          "icon": "select"
+        }
+      ],
+      "secretRows": [
+        [
+          {
+            "kind": "title",
+            "text": "Пепельный круг",
+            "icon": "card"
+          },
+          {
+            "kind": "select",
+            "text": "Враждебен",
+            "tone": "danger"
+          }
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Братство Отлива",
+            "icon": "card"
+          },
+          {
+            "kind": "select",
+            "text": "Нейтрален",
+            "tone": "neutral"
+          }
+        ]
+      ],
+      "two": 2,
+      "p62": 62
+    };
+  }
+}
+</script>
+</body>
+</html>

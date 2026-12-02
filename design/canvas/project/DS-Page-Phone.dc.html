@@ -2,11 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Страница · телефон · KMS Catalog</title>
-<script src="./support.js"></script>
+<title>Страница · телефон, читатель</title>
+<script src="./support.js">
+</script>
 <link rel="stylesheet" href="ds/kms/tokens.css">
 <link rel="stylesheet" href="ds/kms/components/bundle.css">
-<script src="ds/kms/components/bundle.js"></script>
+<script src="ds/kms/components/bundle.js">
+</script>
 </head>
 <body>
 <x-dc>
@@ -16,32 +18,55 @@ body{margin:0;background:var(--ground)}
 </style>
 </helmet>
 <x-import component-from-global-scope="Kms.Root">
-<div style="width: 100%; min-height: 100vh; background: var(--ground)">
-  <x-import component-from-global-scope="Kms.MobileBar" workspace="Пепел Вейрмута"></x-import>
-  <main style="box-sizing: border-box; padding: 20px 16px 48px">
-  <article class="kms-page">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh">
+    <x-import component-from-global-scope="Kms.MobileBar" workspace="Пепел Вейрмута" switcher="{{yes}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+<article class="kms-page">
     <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Вейрмут" meta="{{meta}}" access-label="Может читать" access-icon="page"></x-import>
-    <div class="kms-page__body">
-    <x-import component-from-global-scope="Kms.Block" content="{{intro}}"></x-import>
-    <x-import component-from-global-scope="Kms.Block" kind="h2" content="Что известно всем"></x-import>
-    <x-import component-from-global-scope="Kms.Block" kind="ul" items="{{known}}"></x-import>
-    <x-import component-from-global-scope="Kms.Attachment" name="Карта Вейрмута.pdf" meta="{{mapMeta}}"></x-import>
-    <x-import component-from-global-scope="Kms.Block" kind="h2" content="Кварталы"></x-import>
-    <x-import component-from-global-scope="Kms.ChildPages" items="{{children}}"></x-import>
-    <x-import component-from-global-scope="Kms.LinkedView" title="NPC в Вейрмуте" subtitle="{{npcSub}}" columns="{{npcCols}}" layout="cards" cards="{{cards}}"></x-import>
+<div class="kms-page__body">
+    <x-import component-from-global-scope="Kms.Block" content="{{intro}}" editable="{{no}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="Что известно всем" editable="{{no}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="ul" items="{{known}}" editable="{{no}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Attachment" name="Карта Вейрмута.pdf" meta="{{mapMeta}}" editable="{{no}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="Кварталы" editable="{{no}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.ChildPages" items="{{children}}" editable="{{no}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.LinkedView" title="NPC в Вейрмуте" subtitle="{{npcSub}}" layout="phone" columns="{{npcCols}}" rows="{{npcRows}}" count="{{npcCount}}" footer="{{no}}" editable="{{no}}"></x-import>
+
     <x-import component-from-global-scope="Kms.Backlinks" items="{{backlinks}}"></x-import>
-    </div>
-  </article>
+</div></article>
+  </div>
   </main>
+  </div>
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1700}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1566}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
       "yes": true,
       "no": false,
+      "crumbs": [
+        {
+          "text": "Мир Вейрмута",
+          "href": "#"
+        },
+        {
+          "text": "Вейрмут"
+        }
+      ],
+      "meta": [
+        "Локация",
+        "Изменила Вика 28 нояб."
+      ],
       "intro": [
         "Портовый город в устье Пепельной реки. Здесь отряд начал кампанию, и сюда он возвращается между экспедициями. Карта города — во вложении, кварталы — на ",
         {
@@ -116,22 +141,39 @@ class Component extends DCLogic {
           "icon": "select"
         }
       ],
-      "crumbs": [
-        {
-          "text": "Мир Вейрмута",
-          "href": "#"
-        },
-        {
-          "text": "Вейрмут"
-        }
+      "npcRows": [
+        [
+          {
+            "kind": "title",
+            "text": "Илмар Ворс"
+          },
+          {
+            "kind": "muted",
+            "text": "—"
+          },
+          {
+            "kind": "select",
+            "text": "Нейтрален",
+            "tone": "neutral"
+          }
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Марта Сол"
+          },
+          {
+            "kind": "relation",
+            "text": "Совет гильдий"
+          },
+          {
+            "kind": "select",
+            "text": "Союзница",
+            "tone": "success"
+          }
+        ]
       ],
-      "meta": [
-        "Локация",
-        "Изменила Вика 28 нояб."
-      ],
-      "npcRows": [],
       "npcCount": 2,
-      "npcFooter": false,
       "backlinks": [
         {
           "title": "Сессия 13 · Соляные ворота",
@@ -141,50 +183,6 @@ class Component extends DCLogic {
         {
           "title": "Соня",
           "context": "выросла в Нижнем городе Вейрмута"
-        }
-      ],
-      "cards": [
-        {
-          "callNumber": "NPC 017",
-          "title": "Илмар Ворс",
-          "properties": [
-            {
-              "label": "Фракция",
-              "value": {
-                "kind": "muted",
-                "text": "—"
-              }
-            },
-            {
-              "label": "Отношение",
-              "value": {
-                "kind": "select",
-                "text": "Нейтрален",
-                "tone": "neutral"
-              }
-            }
-          ]
-        },
-        {
-          "callNumber": "NPC 004",
-          "title": "Марта Сол",
-          "properties": [
-            {
-              "label": "Фракция",
-              "value": {
-                "kind": "relation",
-                "text": "Совет гильдий"
-              }
-            },
-            {
-              "label": "Отношение",
-              "value": {
-                "kind": "select",
-                "text": "Союзница",
-                "tone": "success"
-              }
-            }
-          ]
         }
       ]
     };

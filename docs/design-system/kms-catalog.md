@@ -10,7 +10,7 @@ KMS Catalog is the design system for the KMS interface in style A, as decided in
 
 The local Catalog includes the Settings, record database and Session Plan updates. The [milestone plan](../plans/completed/2026-12-01-screens-04-08-12.md) records the pending Claude Design sync and the previously published versions.
 
-Phone boards ([ADR 0053](../decisions/0053-phone-layout-scope.md)) put the class `kms-phone` on their root, which `phoneBoard()` in `tools/design/lib/artboard.js` does. Inside it, buttons, chips, fields, relation chips and standalone links get 44 px touch targets; links inside a sentence keep their size. Components with a different phone structure take `layout="phone"`.
+Phone boards ([ADR 0053](../decisions/0053-phone-layout-scope.md)) put the class `kms-phone` on their root, which `phoneBoard()` in `tools/design/lib/artboard.js` does. Inside it, buttons, chips, fields, relation chips and standalone links get 44 px touch targets; links inside a sentence keep their size. Components with a different phone structure take `layout="phone"`. Menus, pickers and panels that open in a `BottomSheet` drop their own frame, heading and close button in that layout, since the sheet supplies them.
 
 Screen 9 uses the viewport `BoardCanvas` with the board layout of `PageHeader`. Its overlay `ChatPanel` can show a hidden, temporary or pinned dice form. [ADR 0052](../decisions/0052-full-viewport-boards-and-dice-on-demand.md)
 

@@ -503,7 +503,7 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-sheet__desc { margin: var(--space-4) 0 0; font-size: 14px; line-height: 1.45; color: var(--ink-muted); }
 .kms-sheet__close:hover, .kms-sheet__back:hover { background: var(--surface-hover); }
 .kms-sheet__close:focus-visible, .kms-sheet__back:focus-visible { outline-color: var(--focus); }
-.kms-sheet__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 var(--space-16); }
+.kms-sheet__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 var(--space-16); display: flex; flex-direction: column; gap: var(--space-16); }
 .kms-sheet--flush .kms-sheet__body { padding: 0; }
 .kms-sheet__actions { display: flex; gap: var(--space-8); padding: var(--space-12) var(--space-16) 0; }
 .kms-sheet__actions > * { flex: 1 1 0; min-height: 48px; }
@@ -1183,7 +1183,8 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-editbar--phone .kms-editbar__more { width: 44px; min-height: 44px; padding: 0; }
 .kms-toolbar--phone .kms-btn--ghost { width: 44px; min-height: 44px; }
 .kms-toolbar--phone .kms-toolbar__label { flex: 1 1 auto; }
-.kms-dtlistwrap { margin: 0 calc(-1 * var(--space-22)); border-top: 1px solid var(--line); }
+.kms-dtlistwrap { margin: 0; border-top: 1px solid var(--line); }
+.kms-widget .kms-dtlistwrap { margin: 0 calc(-1 * var(--space-22)); }
 .kms-dtlist { list-style: none; margin: 0; padding: 0; }
 .kms-dtcard { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-12) var(--space-22) var(--space-14); border-bottom: 1px solid var(--line-soft); }
 .kms-dtcard[data-open] { background: var(--tint-navy); }
@@ -1193,6 +1194,8 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-dtcard__props dt { display: inline-flex; align-items: center; gap: var(--space-6); color: var(--ink-muted); font-size: 13px; }
 .kms-dtcard__props dd { margin: 0; min-width: 0; }
 .kms-dtlist__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-4) var(--space-22) 0; }
+/* Outside a widget the record list lines up with the page text. */
+.kms-dtlistwrap:not(.kms-widget .kms-dtlistwrap) .kms-dtcard, .kms-dtlistwrap:not(.kms-widget .kms-dtlistwrap) .kms-dtlist__foot { padding-inline: 0; }
 .kms-dtlist__new { min-height: 44px; }
 
 
@@ -1202,3 +1205,19 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-phone .kms-field__control { min-height: 44px; }
 .kms-phone .kms-relation { border-block: 11px solid transparent; background-clip: padding-box; }
 .kms-phone .kms-widget__action, .kms-phone .kms-table__title, .kms-phone .kms-result__replaces > a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Menus and panels inside a BottomSheet (ADR 0053): the sheet supplies the frame, title and close button. */
+.kms-menu--sheet { width: auto; padding: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.kms-access.kms-menu--sheet { width: auto; padding: 0; }
+.kms-insert.kms-menu--sheet .kms-insert__query { margin-top: 0; }
+.kms-phone .kms-block__gutter { display: none; }
+.kms-phone .kms-menuitem, .kms-phone .kms-access__level, .kms-phone .kms-access__input, .kms-phone .kms-access__check, .kms-phone .kms-restricted__label { min-height: 44px; }
+.kms-phone .kms-access__level { padding-inline: var(--space-10); }
+.kms-phone .kms-access__check { align-items: center; }
+.kms-dbpanel--sheet { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.kms-phone .kms-crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-block: -10px; }
+.kms-phone .kms-record__title, .kms-phone .kms-attach__name, .kms-phone .kms-attach__open, .kms-phone .kms-quote__open, .kms-phone .kms-linkedview__title a, .kms-phone .kms-db__tabs a { display: inline-flex; align-items: center; min-height: 44px; }
+.kms-phone .kms-rolebtn { min-height: 44px; }
+.kms-phone .kms-pagehead__rule a { display: inline-flex; align-items: center; min-height: 44px; }
+.kms-phone .kms-pagehead__tools { flex-wrap: wrap; justify-content: flex-end; }
+.kms-phone .kms-pagehead__tools .kms-btn { flex-shrink: 0; }

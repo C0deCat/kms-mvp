@@ -1,5 +1,5 @@
 // Screen 8 · Session Plan. Run npm run design:build -- --page screen-08.
-import { board, mount as k, ROW } from '../../../tools/design/lib/artboard.js';
+import { board, phoneBoard, mount as k, ROW } from '../../../tools/design/lib/artboard.js';
 import { npcRows, playerNpcRows, npc, location } from './screen-04.js';
 
 export const page = 'screen-08';
@@ -160,7 +160,7 @@ const createRecording = (name, returnTo, route) => k('Dialog', {
     button('Отмена', { variant: 'secondary', href: to(returnTo) })));
 
 const group = { operator: 'И', conditions: [{ property: 'Сессия', properties: ['Сессия'], operator: 'содержит', operators: ['содержит'], value: session }] };
-export function boards() {
+function desktopBoards() {
   return [
     list('Database', 'Сессии · таблица'),
     list('Templates', 'Сессии · шаблон плана', { menu: true }),
@@ -189,4 +189,92 @@ export function boards() {
       }),
     plan('Player', 'Сессия 14 · план игрока', { player: true }),
   ];
+}
+
+// ---- Phone layout (ADR 0053) ----
+// A session row opens the plan as a full page: the phone has no side peek. Menus, pickers, the view setup and
+// the recording dialog are bottom sheets. Recognition on this computer needs the helper, so the phone offers the server only.
+const phoneTo = (stem) => '#artboard-DS-Session-Phone' + (stem ? '-' + stem : '');
+const phoneBar = k('MobileBar', { workspace: 'Пепел Вейрмута', switcher: true });
+const phoneGmButton = (name) => button('Открыть экран мастера', { icon: 'board', variant: 'secondary', href: name === nextSession ? '#artboard-DS-Board-Created' : '#artboard-DS-Board-Gm' });
+const phoneLead = (player = false, name = session) =>
+  k('PageHeader', { title: name, breadcrumbs: '{{crumbs}}', menu: !player, access: !player, save: player ? undefined : 'saved' })
+  + properties + (player ? '' : phoneGmButton(name) + block('p', '{{recLink}}', { editable: true }) + block('p', makeGmLinkAttr(name), { editable: true }));
+const phoneLinkedView = (player) => k('LinkedView', {
+  title: sourceTitle, href: db(player ? 'Player' : 'Table'), subtitle: '{{linkedSubtitle}}', layout: 'phone',
+  columns: '{{linkedCols}}', rows: '{{linkedRows}}', count: '{{linkedCount}}', editable: !player, footer: false,
+});
+function phoneNarrative({ player = false, inserted = false, active = '' } = {}) {
+  const rows = player ? playerNpcRows : npcRows;
+  return block('h2', 'Сцены') + block('ul', '{{scenes}}', { editable: !player })
+    + block('h2', 'НПС') + card(npc, db(player ? 'PlayerRecord' : 'Record'), 'NPC 017', '{{leadCard}}')
+    + (inserted ? card('Лена Край', db('SecondRecord'), 'NPC 021', '{{addedCard}}') : '')
+    + active + phoneLinkedView(player)
+    + block('h2', 'События') + block('ul', '{{events}}', { editable: !player })
+    + (player ? '' : block('p', secretScene, { restricted: '{{audience}}', editable: true }))
+    + block('h2', 'Сюжетные зацепки') + block('ul', '{{hooks}}', { editable: !player })
+    + (player ? '' : block('p', privately, { restricted: '{{audience}}', editable: true }))
+    + k('Backlinks', { items: '{{links}}' });
+}
+const phonePlanVals = (player = false, extra = {}) => ({
+  ...(!player && gmLinks), crumbs: crumbs(session, player), properties: planProperties(player), ...(!player && { recLink: makeRecLink(session) }),
+  scenes: visibleScenes, events: visibleEvents, hooks: visibleHooks, ...(!player && { audience }),
+  linkedCols: dbColumns, linkedRows: linkedRows(player), linkedCount: (player ? playerNpcRows : npcRows).length,
+  linkedSubtitle: [{ text: 'База «НПС»', href: db(player ? 'Player' : 'Table') }, 'Сессия: Сессия 14'],
+  leadCard: linkCardProps((player ? playerNpcRows : npcRows)[0]), addedCard: linkCardProps(npcRows[1]), links: [], ...extra,
+});
+const phonePlan = (opts) => phoneLead(opts && opts.player) + phoneNarrative(opts);
+const phoneEmptyBody = defaultSections.map((title) =>
+  block('h2', title) + block('p', null, { editable: true, placeholder: 'Введите текст или нажмите «+»' })).join('');
+const phoneActive = block('p', null, { placeholder: 'Введите текст или нажмите «+»', editable: true, active: true, caret: true });
+
+const phoneSessions = k('PageHeader', { title: 'Сессии', breadcrumbs: '{{crumbs}}', menu: false, access: false })
+  + k('DataTable', { columns: '{{columns}}', rows: '{{rows}}', database: '{{database}}', layout: 'phone', flush: false });
+const phoneSessionVals = (menuOpen = false) => ({
+  ...sessionTableVals, rows: [[recordTitle(session, phoneTo('Plan')), sessionDate, status('Запланирована', 'info')]],
+  database: {
+    label: 'Сессии', tabs: [{ label: 'Предстоящие', href: phoneTo(), active: true }],
+    newLabel: 'Новая', newHref: phoneTo('Empty'), menuHref: phoneTo('Templates'), menuOpen,
+    calculations: [{ label: 'Количество', value: 1 }],
+  },
+  templates: sessionTemplates,
+});
+
+const phoneInsert = k('BottomSheet', { title: 'Вставить блок', full: true }, k('InsertMenu', { layout: 'phone', query: 'карточ', recordCards: true, focused: -1 }));
+const phonePicker = (empty = false) => k('BottomSheet', { title: 'Вставить карточку записи', full: true, backLabel: 'К вставке блока' },
+  k('PagePicker', { layout: 'phone', label: 'Название записи', resultsLabel: 'Доступные записи', placeholder: 'Название записи', query: empty ? 'Ленна' : 'Лена',
+    items: empty ? '{{noRecords}}' : '{{pickerItems}}', emptyText: 'Нет доступных записей с таким названием. Исправьте запрос или очистите поле.' }));
+const phoneViewSettings = k('BottomSheet', { title: 'Связанное представление', description: 'Таблица из базы со своим фильтром', full: true },
+  k('Field', { label: 'Исходная база', kind: 'select', options: '{{databases}}', value: 'НПС' }) + k('FilterBuilder', { layout: 'phone', group: '{{group}}' })
+  + k('SheetActions', {}, button('Отмена', { variant: 'secondary', href: phoneTo('Plan') }) + button('Применить', { href: phoneTo('Plan') })));
+const phoneModes = [
+  { ...modes[0], disabled: true, status: undefined, reason: 'Доступно на компьютере с помощником. На телефоне аудио распознаётся на сервере.' },
+  modes[1],
+];
+const phoneRecording = k('BottomSheet', { title: 'Создать аудиозапись', description: 'Название файла в KMS: «' + session + ' · аудиозапись».', full: true },
+  k('Field', { label: 'Аудиофайл', kind: 'file', accept: 'audio/*' }) + k('ModeChoice', { legend: 'Где распознать', options: '{{phoneModes}}', value: 'server' })
+  + k('SheetActions', {}, button('Отмена', { variant: 'secondary', href: phoneTo('Plan') }) + button('Создать и распознать', { unavailable: true, hint: 'Сначала выберите аудиофайл.' })));
+
+function phoneBoards() {
+  const pb = (stem, title, height, parts, vals) => phoneBoard('DS-Session-Phone' + (stem ? '-' + stem : ''), title, height, { bar: phoneBar, ...parts }, vals);
+  return [
+    pb('', 'Сессии · телефон, список', 844, { body: phoneSessions }, phoneSessionVals()),
+    pb('Templates', 'Сессии · телефон, создание из шаблона', 844, { body: phoneSessions,
+      overlay: k('BottomSheet', { title: 'Создать запись', flush: true }, k('TemplateMenu', { layout: 'phone', items: '{{templates}}' })) }, phoneSessionVals(true)),
+    pb('Plan', 'Сессия 14 · телефон, план мастера', 2389, { body: phonePlan() }, phonePlanVals()),
+    pb('Insert', 'Сессия 14 · телефон, вставка карточки', 844, { body: phonePlan({ active: phoneActive }), overlay: phoneInsert }, phonePlanVals()),
+    pb('Picker', 'Сессия 14 · телефон, выбор карточки', 844, { body: phonePlan({ active: phoneActive }), overlay: phonePicker() }, phonePlanVals(false, { pickerItems })),
+    pb('PickerEmpty', 'Сессия 14 · телефон, карточка не найдена', 844, { body: phonePlan({ active: phoneActive }), overlay: phonePicker(true) }, phonePlanVals(false, { noRecords: [] })),
+    pb('CardAdded', 'Сессия 14 · телефон, карточка добавлена', 2527, { body: phonePlan({ inserted: true }) }, phonePlanVals()),
+    pb('ViewSettings', 'Сессия 14 · телефон, фильтр связанного представления', 844, { body: phonePlan(), overlay: phoneViewSettings },
+      phonePlanVals(false, { group, databases: ['НПС', 'Локации', 'Фракции'] })),
+    pb('Recording', 'Сессия 14 · телефон, создание аудиозаписи', 844, { body: phonePlan(), overlay: phoneRecording }, phonePlanVals(false, { phoneModes })),
+    pb('Empty', 'Сессия 15 · телефон, план из шаблона', 1176, { body: phoneLead(false, nextSession) + phoneEmptyBody }, {
+      ...gmLinks, crumbs: crumbs(nextSession), properties: templateProperties, recLink: makeRecLink(nextSession) }),
+    pb('Player', 'Сессия 14 · телефон, план игрока', 1710, { body: phonePlan({ player: true }) }, phonePlanVals(true)),
+  ];
+}
+
+export function boards() {
+  return [...desktopBoards(), ...phoneBoards()];
 }

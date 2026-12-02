@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Claude",
-    "at": "2026-12-02T12:14:38Z",
+    "at": "2026-12-02T12:35:00Z",
     "via": "Claude Code",
-    "note": "Phone layouts for sign-in, home and search (ADR 0053): SheetActions, layout=\"phone\" variants, MobileBar switcher, kms-phone 44 px target scope"
+    "note": "Phone pages and session plan (ADR 0053): layout=\"phone\" sheet variants of BlockMenu, InsertMenu, AccessPanel, BlockAccessPopover, RoleMenu, PagePicker, TemplateMenu, FilterBuilder and LinkedView; wider kms-phone target scope"
   },
   "layout": "files",
   "libraries": [

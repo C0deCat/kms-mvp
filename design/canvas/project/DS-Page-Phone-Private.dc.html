@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Страница · телефон, личная заметка</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh">
+    <x-import component-from-global-scope="Kms.MobileBar" workspace="Пепел Вейрмута" switcher="{{yes}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+<article class="kms-page">
+    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Подозрения Сони" meta="{{meta}}" save="saved" access-label="Личная" access-icon="lock"></x-import>
+<div class="kms-page__body">
+    <x-import component-from-global-scope="Kms.Block" content="{{p1}}" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="ul" items="{{list}}" editable="{{yes}}"></x-import>
+</div></article>
+  </div>
+  </main>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "crumbs": [
+        {
+          "text": "Персонажи игроков",
+          "href": "#"
+        },
+        {
+          "text": "Соня",
+          "href": "#"
+        },
+        {
+          "text": "Подозрения Сони"
+        }
+      ],
+      "meta": [
+        "Личная заметка",
+        "Создала Аня 29 нояб."
+      ],
+      "p1": [
+        "Что Соня думает, но пока не говорит отряду."
+      ],
+      "list": [
+        [
+          "Илмар Ворс слишком много знает о карте архива. Спросить у ",
+          {
+            "page": "Марта Сол",
+            "href": "#"
+          },
+          ", кому он продаёт лодки."
+        ],
+        [
+          "Пароль «Соль помнит» — проверить на третьем причале ночью."
+        ],
+        [
+          "Брат Кельм видел Соню в детстве? Он назвал её по фамилии матери."
+        ]
+      ],
+      "members": [
+        {
+          "name": "Аня",
+          "you": true,
+          "level": "Владелец",
+          "fixed": true,
+          "hint": "Создала заметку"
+        },
+        {
+          "name": "Вика",
+          "level": "Может читать",
+          "fixed": true,
+          "hint": "Владелец пространства"
+        }
+      ],
+      "general": {
+        "label": "Остальные участники",
+        "hint": "Все, кроме вас и владельца пространства",
+        "level": "Нет доступа"
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

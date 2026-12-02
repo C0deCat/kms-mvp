@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Страница · телефон, домашнее правило</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh">
+    <x-import component-from-global-scope="Kms.MobileBar" workspace="Пепел Вейрмута" switcher="{{yes}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+<article class="kms-page">
+    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Отдых в пути" meta="{{meta}}" save="saved" house-rule="{{rule}}"></x-import>
+<div class="kms-page__body">
+    <x-import component-from-global-scope="Kms.Block" content="{{p1}}" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" content="{{p2}}" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h3" content="Что заменяет" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.QuoteBlock" excerpt="{{q1}}" lang="en" source="{{src1}}" role="replaces" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.QuoteBlock" excerpt="{{q2}}" lang="en" source="{{src2}}" role="none" editable="{{yes}}" active="{{no}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Backlinks" items="{{back}}"></x-import>
+</div></article>
+  </div>
+  </main>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1255}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "crumbs": [
+        {
+          "text": "Правила",
+          "href": "#"
+        },
+        {
+          "text": "Домашние правила",
+          "href": "#"
+        },
+        {
+          "text": "Отдых в пути"
+        }
+      ],
+      "meta": [
+        "ДП 03",
+        "Изменила Вика 30 нояб."
+      ],
+      "rule": {
+        "text": "PHB 2024 с. 181 · Short Rest",
+        "href": "#",
+        "lang": "en"
+      },
+      "p1": [
+        "В пути ",
+        {
+          "strong": "короткий отдых"
+        },
+        " длится полчаса, если отряд не сходит с дороги и никто не стоит в дозоре. Кости Хитов тратятся как обычно. В остальном действует правило книги."
+      ],
+      "p2": [
+        "Правило заменяет текст книги и статью 5etools. В поиске по «Пепел Вейрмута» оно стоит первым, а оригиналы открываются из цитат ниже."
+      ],
+      "q1": "A Short Rest is a 1-hour period of downtime, during which a character does nothing more strenuous than eating, drinking, reading, and tending to wounds.",
+      "src1": {
+        "kind": "pdf",
+        "file": "PHB 2024.pdf",
+        "page": 181,
+        "href": "#"
+      },
+      "q2": "A Short Rest takes about an hour of light activity: eating, reading, tending wounds.",
+      "src2": {
+        "kind": "reference",
+        "service": "5etools",
+        "title": "Short Rest · XPHB",
+        "lang": "en",
+        "href": "#"
+      },
+      "back": [
+        {
+          "title": "Сессия 13 · Соляные ворота",
+          "icon": "database",
+          "context": "короткий отдых у причала по ДП 03"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -864,7 +864,8 @@
         on ? h(Icon, { name: 'check', size: 18, strokeWidth: 2, color: 'var(--navy)' }) : h('span', null),
         h('span', null, h('span', { className: 'kms-menuitem__title' }, title), hint ? h('span', { className: 'kms-menuitem__hint' }, hint) : null));
     }
-    return h('div', { role: 'menu', 'aria-label': 'Роль ссылки', className: 'kms-menu', style: { width: 340 } },
+    var phone = props.layout === 'phone';
+    return h('div', { role: 'menu', 'aria-label': 'Роль ссылки', className: cx('kms-menu', phone && 'kms-menu--sheet'), style: phone ? undefined : { width: 340 } },
       item('none', 'Без роли', 'Обычная цитата с ссылкой на источник.'),
       item('replaces', 'Заменяет', 'Страница становится домашним правилом. В поиске по этому пространству она стоит выше оригинала.'),
       h('p', { className: 'kms-menu__foot' }, 'Роль «Заменяет» добавляет модуль НРИ.'));
@@ -907,7 +908,7 @@
     } else if (props.layout === 'cards') {
       body = h('ul', { className: 'kms-lvcards' }, (props.cards || []).map(function (c, i) { return h('li', { key: i }, h(RecordCard, c)); }));
     } else {
-      body = h(DataTable, { columns: props.columns, rows: props.rows, count: props.count, footer: props.footer, newLabel: props.newLabel, minWidth: props.minWidth, flush: false });
+      body = h(DataTable, { columns: props.columns, rows: props.rows, count: props.count, footer: props.footer, newLabel: props.newLabel, minWidth: props.minWidth, flush: false, layout: props.layout === 'phone' ? 'phone' : undefined });
     }
     return h(Block, { kind: 'custom', editable: props.editable, active: props.active },
       h('section', { className: 'kms-linkedview', 'aria-labelledby': id },
@@ -931,6 +932,16 @@
   }
 
   function BlockMenu(props) {
+    if (props.layout === 'phone') return h(SheetMenu, { label: props.label || 'Действия с блоком', items: [
+      { icon: 'text', label: 'Превратить в…', chevron: true },
+      { icon: 'lock', label: 'Кто видит блок…', chevron: true },
+      { icon: 'copy', label: 'Дублировать' },
+      { icon: 'link', label: 'Скопировать ссылку на блок' },
+      { separator: true },
+      { icon: 'arrowUp', label: 'Переместить выше', unavailable: props.first },
+      { icon: 'arrowDown', label: 'Переместить ниже', unavailable: props.last },
+      { separator: true },
+      { icon: 'trash', label: 'Удалить блок', danger: true }] });
     function item(icon, label, extra) {
       return h('button', Object.assign({ type: 'button', role: 'menuitem', className: 'kms-menuitem', tabIndex: -1 }, extra),
         h(Icon, { name: icon, size: 16, color: extra && extra.danger ? 'var(--danger)' : 'var(--navy)', strokeWidth: 1.7 }), label);
@@ -968,7 +979,8 @@
     var groups = menuGroups.map(function (g) {
       return { label: g.label, items: g.items.filter(function (it) { return !q || it.title.toLowerCase().indexOf(q) >= 0; }) };
     }).filter(function (g) { return g.items.length; });
-    return h('div', { className: 'kms-menu kms-insert', style: { width: 320 } },
+    var phone = props.layout === 'phone';
+    return h('div', { className: cx('kms-menu kms-insert', phone && 'kms-menu--sheet'), style: phone ? undefined : { width: 320 } },
       h('p', { className: 'kms-insert__query' }, '/', props.query ? null : ' ', props.query || h('span', { className: 'kms-insert__hint' }, 'Выберите тип блока или продолжайте печатать')),
       groups.length ? h('div', { role: 'listbox', 'aria-label': 'Вставить блок' }, groups.map(function (g) {
         return h('div', { key: g.label, role: 'group', 'aria-label': g.label },
@@ -980,15 +992,16 @@
               h('span', null, h('span', { className: 'kms-menuitem__title' }, it.title), it.hint ? h('span', { className: 'kms-menuitem__hint' }, it.hint) : null));
           }));
       })) : h('p', { className: 'kms-note', style: { padding: '8px 10px' } }, 'Нет такого блока. Нажмите Esc, чтобы оставить «/» в тексте.'),
-      h('p', { className: 'kms-menu__foot' }, '↑ ↓ выбрать · Enter вставить · Esc закрыть'));
+      phone ? null : h('p', { className: 'kms-menu__foot' }, '↑ ↓ выбрать · Enter вставить · Esc закрыть'));
   }
 
   var ACCESS_LEVELS = ['Может редактировать', 'Может читать', 'Нет доступа'];
 
   function AccessPanel(props) {
     var id = React.useId ? React.useId() : 'kms-ap';
-    return h('div', { role: 'dialog', 'aria-modal': props.modal ? 'true' : undefined, 'aria-labelledby': id, className: 'kms-menu kms-access', style: props.style },
-      h('div', { className: 'kms-access__head' },
+    var phone = props.layout === 'phone';
+    return h('div', { role: phone ? undefined : 'dialog', 'aria-modal': props.modal && !phone ? 'true' : undefined, 'aria-labelledby': phone ? undefined : id, className: cx('kms-menu kms-access', phone && 'kms-menu--sheet'), style: props.style },
+      phone ? null : h('div', { className: 'kms-access__head' },
         h('h2', { id: id, className: 'kms-access__title' }, props.title || 'Доступ к странице'),
         h(Button, { variant: 'ghost', icon: 'close', iconOnly: true, ariaLabel: props.closeHref ? 'Закрыть настройки доступа' : 'Закрыть', href: props.closeHref })),
       props.inherited ? h('p', { className: 'kms-access__note' }, props.inherited) : null,
@@ -1013,8 +1026,9 @@
 
   function BlockAccessPopover(props) {
     var id = React.useId ? React.useId() : 'kms-ba';
-    return h('div', { role: 'dialog', 'aria-labelledby': id, className: 'kms-menu kms-access', style: Object.assign({ width: 340 }, props.style) },
-      h('div', { className: 'kms-access__head' },
+    var phone = props.layout === 'phone';
+    return h('div', { role: phone ? undefined : 'dialog', 'aria-labelledby': phone ? undefined : id, className: cx('kms-menu kms-access', phone && 'kms-menu--sheet'), style: phone ? props.style : Object.assign({ width: 340 }, props.style) },
+      phone ? null : h('div', { className: 'kms-access__head' },
         h('h2', { id: id, className: 'kms-access__title' }, 'Кто видит этот блок'),
         h(Button, { variant: 'ghost', icon: 'close', iconOnly: true, ariaLabel: 'Закрыть' })),
       h('fieldset', { className: 'kms-access__checks' },
@@ -1349,8 +1363,9 @@
   function PagePicker(props) {
     var id = React.useId ? React.useId() : 'kms-pp';
     var items = props.items || [];
-    var focused = props.focused === undefined ? 0 : props.focused;
-    return h('div', { className: 'kms-menu kms-picker', style: props.style },
+    var phone = props.layout === 'phone';
+    var focused = props.focused === undefined ? (phone ? -1 : 0) : props.focused;
+    return h('div', { className: cx('kms-menu kms-picker', phone && 'kms-menu--sheet'), style: props.style },
       h('label', { htmlFor: id, className: 'kms-picker__label' }, props.label || 'Привязать к странице'),
       h('input', { id: id, className: 'kms-access__input', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': id + '-l', 'aria-activedescendant': items.length ? id + '-o' + focused : undefined,
         defaultValue: props.query, placeholder: props.placeholder || 'Название страницы' }),
@@ -1919,6 +1934,8 @@
   }
 
   function FilterBuilder(props) {
+    // On a phone the BottomSheet gives the title, and its SheetActions carry «Применить» and «Отмена» (ADR 0053).
+    if (props.layout === 'phone') return h('section', { className: 'kms-dbpanel kms-dbpanel--sheet', 'aria-label': 'Расширенный фильтр' }, h(FilterGroup, { group: props.group }));
     return h('section', { className: 'kms-dbpanel', 'aria-label': 'Расширенный фильтр' },
       h('h2', null, 'Расширенный фильтр'),
       h(FilterGroup, { group: props.group }),
@@ -2000,6 +2017,9 @@
   }
 
   function TemplateMenu(props) {
+    if (props.layout === 'phone') return h(SheetMenu, { label: 'Создать запись', items: [{ icon: 'plus', label: 'Пустая запись' }, { heading: 'Шаблоны' }]
+      .concat((props.items || []).map(function (item) { return { icon: 'page', label: item.name }; }))
+      .concat(props.readOnly ? [] : [{ separator: true }, { icon: 'edit', label: 'Изменить шаблоны', chevron: true }, { icon: 'plus', label: 'Новый шаблон' }]) });
     return h('section', { className: 'kms-menu kms-dbmenu', 'aria-label': 'Шаблоны записей' },
       h('div', { className: 'kms-dbmenu__head' }, h('h2', null, 'Создать запись')),
       h(Button, { size: 'sm', variant: 'ghost', icon: 'plus', href: props.blankHref }, 'Пустая запись'),
