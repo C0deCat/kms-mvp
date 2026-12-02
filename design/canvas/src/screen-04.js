@@ -113,10 +113,18 @@ const playerProps = npcProperties.slice(0, -1).map((property) =>
 const summary = 'Илмар следит за мостом через Северную переправу. Он пропускает отряд после разговора у сторожки.';
 const gmOnly = 'Попросит отряд передать ответ гильдии, если ему покажут печать.';
 const propertyList = k('PropertyList', { items: '{{properties}}' });
-const peek = (close, children = '') => k('RecordPeek', { title: npc, expandHref: to('Record'), closeHref: to(close) },
-  propertyList + block('p', summary) + children);
 const recordBody = (player = false) => block('h2', 'История') + block('p', summary, { editable: !player }) +
   (player ? '' : block('p', gmOnly, { editable: true, restricted: '{{gmOnly}}' })) + k('Backlinks', { items: '{{links}}' });
+// The half-screen record peek is the editable record page (ADR 0046).
+const peek = (close, { width, resizing, player = false, properties = '{{properties}}', body } = {}) => k('RecordPeek', {
+  layout: 'split', title: npc, save: player ? undefined : 'saved', width, resizing,
+  expandHref: to(player ? 'PlayerRecord' : 'Record'), closeHref: to(close),
+}, k('PropertyList', { items: properties, editable: !player, addHref: player ? undefined : to('PeekEdit') }) + (body ?? recordBody(player)));
+const insertBody = block('h2', 'История') + block('p', summary, { editable: true }) +
+  block('p', '/', { editable: true, active: true, caret: true }) +
+  '<div style="margin: -4px 0 0 28px">' + k('InsertMenu', { recordCards: true }) + '</div>';
+const dispositionEditor = { label: 'Отношение', options: [
+  { label: 'Союзник', tone: 'success', selected: true }, { label: 'Нейтральное', tone: 'neutral' }, { label: 'Враждебное', tone: 'danger' }] };
 const npcValues = {
   properties: npcProperties,
   gmOnly: { names: ['Вика'] },
@@ -125,13 +133,13 @@ const npcValues = {
 
 function npcTable(stem, label, { height = 890, data = rows, columns = npcCols, db = {}, after = '', side, popover, alignProperty = false, values = {}, player = false } = {}) {
   return artboard(stem, label, height, heading('НПС', { access: !player }) +
-    '<div style="position: relative">' + frame(table() +
-      (side ? '<p ' + NOTE + '>Прокрутите таблицу вправо, чтобы увидеть все свойства.</p>' : ''), side) + (popover
+    '<div style="position: relative">' + table() +
+      (side ? '<p ' + NOTE + '>Прокрутите таблицу вправо, чтобы увидеть все свойства.</p>' : '') + (popover
       ? '<div style="position: absolute; z-index: 3; top: ' + (alignProperty ? '130px; left: min(20%, 180px)' : '50px; right: 0') +
         '; width: min(100%, 610px); display: flex; justify-content: ' + (alignProperty ? 'flex-start' : 'flex-end') + '">' + popover + '</div>' : '') + '</div>' + after, {
     crumbs: crumbs('НПС'), columns: colsFor(columns, player), rows: data, database: dbConfig({ rows: data, readOnly: player, ...db }),
-    tableWidth: side ? 810 : (player ? 750 : 970), ...values,
-  }, player ? playerShell : shell);
+    tableWidth: player ? 750 : 970, ...values,
+  }, { ...(player ? playerShell : shell), aside: side });
 }
 
 const smallDialog = (titleText, children) => k('Dialog', { title: titleText, modal: false, scrim: false, closable: false }, children);
@@ -194,11 +202,11 @@ function randomTable(stem, name, { drawn = false, emptyList = false } = {}) {
   }));
   const result = drawn ? k('Notice', { title: 'Выпало: Письмо у моста', description: 'Открыта связанная карточка «Илмар Ворс».', icon: 'check' }) : '';
   return artboard(stem, name, drawn ? 940 : 890,
-    header + result + frame(table(), drawn ? peek('Random') : '') +
+    header + result + table() +
     (emptyList ? empty('Таблица пуста', 'Бросок появится после добавления строки с весом и связанной карточкой.', 'database') : ''), {
       ...npcValues, crumbs: crumbs(random), columns: randomCols, rows: data, tableWidth: 460,
       database: { label: random, tabs: [{ label: 'Встречи', active: true, href: to('Random') }], calculations },
-    }, { ...shell, current: 'random' });
+    }, { ...shell, current: 'random', aside: drawn ? peek('Random') : undefined });
 }
 
 export function boards() {
@@ -223,7 +231,13 @@ export function boards() {
     npcTable('Property', 'НПС · меню свойства', { height: 940,
       alignProperty: true, popover: k('PropertyMenu', { title: 'Локация', type: 'Связь', items: '{{propertyActions}}' }), values: { propertyActions } }),
     npcTable('Selected', 'НПС · выбранные строки', { db: { selectedRows: [0, 1] }, after: k('StatusLine', {}, 'Выбрано записей: 2') }),
-    npcTable('Peek', 'НПС · боковой просмотр', { height: 940, db: { openRow: 0 }, side: peek('Table'), values: npcValues }),
+    npcTable('Peek', 'НПС · боковой просмотр', { height: 900, db: { openRow: 0 }, side: peek('Table'), values: npcValues }),
+    npcTable('PeekEdit', 'НПС · боковой просмотр, изменение свойства', { height: 900, db: { openRow: 0 }, side: peek('Table', { properties: '{{editProperties}}' }),
+      values: { ...npcValues, editProperties: npcProperties.map((p) => (p.label === 'Отношение' ? { ...p, editing: dispositionEditor } : p)) } }),
+    npcTable('PeekInsert', 'НПС · боковой просмотр, вставка блока', { height: 1320, db: { openRow: 0 }, side: peek('Table', { body: insertBody }), values: npcValues }),
+    npcTable('PeekResized', 'НПС · боковой просмотр уже', { height: 900, db: { openRow: 0 }, side: peek('Table', { width: 30, resizing: true }), values: npcValues }),
+    npcTable('PlayerPeek', 'НПС · боковой просмотр игрока', { height: 900, player: true, data: playerRows, db: { openRow: 0 },
+      side: peek('Player', { player: true, properties: '{{playerProperties}}' }), values: { ...npcValues, playerProperties: playerProps } }),
     artboard('Record', 'Илмар Ворс · карточка', 950, heading(npc, { save: 'saved' }) + body(propertyList + recordBody()),
       { ...npcValues, crumbs: crumbs(npc, 'НПС') }),
     secondaryRecord('SecondRecord', 'Лена Край', 'Выдаёт разрешения на перевозку у северных ворот.', rows[1]),

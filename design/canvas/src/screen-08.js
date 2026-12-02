@@ -120,18 +120,20 @@ function list(stem, name, { peek = false, menu = false } = {}) {
     ? '<div style="position: absolute; z-index: 3; top: 48px; right: 0">' +
       k('TemplateMenu', { items: '{{templates}}' }) + '</div>' : '';
   const table = '<div style="position: relative; flex: 1 1 560px; min-width: 0">' + sessionTable() + overlay + '</div>';
-  const preview = !peek ? '' : '<div style="flex: 0 1 338px">' +
-    k('RecordPeek', { title: session, icon: 'calendar', expandHref: to('Plan'), closeHref: to('Database') },
-      properties + block('h3', 'Сцены') + block('ul', '{{scenes}}') + block('p', '{{recLink}}')) + '</div>';
-  return artboard(stem, name, menu || peek ? 900 : 890, title +
-    '<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">' + table + preview + '</div>', {
-      ...sessionTableVals, scenes: visibleScenes, recLink: makeRecLink(session), templates: sessionTemplates,
+  // The half-screen session peek is the editable session page (ADR 0046).
+  const preview = !peek ? undefined : k('RecordPeek', { layout: 'split', title: session, save: 'saved', expandHref: to('Plan'), closeHref: to('Database') },
+    k('PropertyList', { items: '{{properties}}', editable: true }) + block('p', '{{recLink}}') +
+    block('h2', 'Сцены') + block('ul', '{{scenes}}', { editable: true }) +
+    block('h2', 'События') + block('ul', '{{events}}', { editable: true }) +
+    block('h2', 'Сюжетные зацепки') + block('ul', '{{hooks}}', { editable: true }) + k('Backlinks', { items: '{{links}}' }));
+  return artboard(stem, name, menu || peek ? 900 : 890, title + table, {
+      ...sessionTableVals, scenes: visibleScenes, events: visibleEvents, hooks: visibleHooks, links: [], recLink: makeRecLink(session), templates: sessionTemplates,
       database: {
         label: 'Сессии', tabs: [{ label: 'Предстоящие', href: to('Database'), active: true }],
         newLabel: 'Новая', newHref: to('Empty'), menuHref: to('Templates'), menuOpen: menu,
         selectable: true, openRow: peek ? 0 : undefined, calculations: [{ label: 'Количество', value: sessionRows.length }],
       },
-    });
+    }, { ...shell, aside: preview });
 }
 
 const defaultSections = ['Сцены', 'НПС', 'События', 'Сюжетные зацепки'];

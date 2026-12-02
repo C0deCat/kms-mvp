@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>НПС · боковой просмотр, изменение свойства</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
+      <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="НПС" count="48" href="#artboard-DS-Database-Table" current="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="31" href="#artboard-DS-Database-Location"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции" href="#artboard-DS-Database-Faction"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14" href="#artboard-DS-Session-Database"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Случайные встречи" href="#artboard-DS-Database-Random"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
+      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="9"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="4" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Карты" count="2" indent="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="3" indent="{{yes}}"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="Kms.SidebarFooter">
+      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
+      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
+    </x-import>
+  </x-import>
+  <main style="flex: 1 1 0; min-width: 420px; box-sizing: border-box; padding: 40px 32px 56px 40px">
+  <div style="max-width: 1060px; display: flex; flex-direction: column; gap: 24px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="НПС" breadcrumbs="{{crumbs}}" menu="{{no}}" access="{{yes}}"></x-import>
+<div style="position: relative">
+    <x-import component-from-global-scope="Kms.DataTable" columns="{{columns}}" rows="{{rows}}" database="{{database}}" flush="{{no}}" min-width="{{tableWidth}}"></x-import>
+<p style="margin: 0; font-size: 14px; color: var(--ink-muted)">Прокрутите таблицу вправо, чтобы увидеть все свойства.</p></div>
+  </div>
+  </main>
+    <x-import component-from-global-scope="Kms.RecordPeek" layout="split" title="Илмар Ворс" save="saved" expand-href="#artboard-DS-Database-Record" close-href="#artboard-DS-Database-Table">
+    <x-import component-from-global-scope="Kms.PropertyList" items="{{editProperties}}" editable="{{yes}}" add-href="#artboard-DS-Database-PeekEdit"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="История"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" content="Илмар следит за мостом через Северную переправу. Он пропускает отряд после разговора у сторожки." editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" content="Попросит отряд передать ответ гильдии, если ему покажут печать." editable="{{yes}}" restricted="{{gmOnly}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Backlinks" items="{{links}}"></x-import>
+</x-import>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "crumbs": [
+        {
+          "text": "Базы"
+        },
+        {
+          "text": "НПС"
+        }
+      ],
+      "columns": [
+        {
+          "label": "Имя",
+          "icon": "text"
+        },
+        {
+          "label": "Локация",
+          "icon": "relation",
+          "href": "#artboard-DS-Database-Property"
+        },
+        {
+          "label": "Фракция",
+          "icon": "relation"
+        },
+        {
+          "label": "Сессии",
+          "icon": "list"
+        },
+        {
+          "label": "Ответственный",
+          "icon": "user"
+        },
+        {
+          "label": "Отношение",
+          "icon": "select"
+        },
+        {
+          "label": "Встреча",
+          "icon": "calendar"
+        },
+        {
+          "label": "Заметки мастера",
+          "icon": "lock"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "kind": "title",
+            "text": "Илмар Ворс",
+            "href": "#artboard-DS-Database-Peek",
+            "icon": "card"
+          },
+          {
+            "kind": "relation",
+            "text": "Северная переправа",
+            "href": "#artboard-DS-Database-Location"
+          },
+          {
+            "kind": "relation",
+            "text": "Гильдия паромщиков",
+            "href": "#artboard-DS-Database-Faction"
+          },
+          {
+            "kind": "rollup",
+            "text": "3"
+          },
+          {
+            "kind": "person",
+            "text": "Вика"
+          },
+          {
+            "kind": "select",
+            "text": "Союзник",
+            "tone": "success"
+          },
+          {
+            "kind": "date",
+            "text": "28 ноя",
+            "dateTime": "2026-11-28"
+          },
+          "Ждёт ответ на письмо"
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Лена Край",
+            "href": "#artboard-DS-Database-SecondRecord",
+            "icon": "card"
+          },
+          "Нижний город",
+          {
+            "kind": "relation",
+            "text": "Гильдия паромщиков",
+            "href": "#artboard-DS-Database-Faction"
+          },
+          {
+            "kind": "rollup",
+            "text": "2"
+          },
+          {
+            "kind": "person",
+            "text": "Борис"
+          },
+          {
+            "kind": "select",
+            "text": "Нейтральное",
+            "tone": "neutral"
+          },
+          {
+            "kind": "date",
+            "text": "28 ноя",
+            "dateTime": "2026-11-28"
+          },
+          ""
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Саль Тихий",
+            "href": "#artboard-DS-Database-ThirdRecord",
+            "icon": "card"
+          },
+          "Вейрмут",
+          "Орден Фонаря",
+          {
+            "kind": "rollup",
+            "text": "1"
+          },
+          {
+            "kind": "person",
+            "text": "Олег"
+          },
+          {
+            "kind": "select",
+            "text": "Нейтральное",
+            "tone": "neutral"
+          },
+          {
+            "kind": "date",
+            "text": "29 ноя",
+            "dateTime": "2026-11-29"
+          },
+          ""
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Ночной дозорный",
+            "href": "#artboard-DS-Database-FourthRecord",
+            "icon": "card"
+          },
+          {
+            "kind": "relation",
+            "text": "Северная переправа",
+            "href": "#artboard-DS-Database-Location"
+          },
+          null,
+          {
+            "kind": "rollup",
+            "text": "1"
+          },
+          {
+            "kind": "person",
+            "text": "Вика"
+          },
+          {
+            "kind": "select",
+            "text": "Враждебное",
+            "tone": "danger"
+          },
+          {
+            "kind": "date",
+            "text": "30 ноя",
+            "dateTime": "2026-11-30"
+          },
+          "Знает про тайный ход"
+        ]
+      ],
+      "database": {
+        "label": "Записи базы НПС",
+        "tabs": [
+          {
+            "label": "Сессия 14",
+            "href": "#artboard-DS-Database-Table",
+            "active": true
+          },
+          {
+            "label": "Союзники",
+            "href": "#artboard-DS-Database-Allies",
+            "active": false
+          }
+        ],
+        "tools": [
+          {
+            "label": "Поиск",
+            "icon": "search",
+            "href": "#artboard-DS-Database-Search",
+            "active": false
+          },
+          {
+            "label": "Фильтр",
+            "icon": "filter",
+            "href": "#artboard-DS-Database-Filter",
+            "active": false
+          },
+          {
+            "label": "Сортировка",
+            "icon": "list",
+            "href": "#artboard-DS-Database-Sort",
+            "active": false
+          },
+          {
+            "label": "Вид",
+            "icon": "settings",
+            "href": "#artboard-DS-Database-View",
+            "active": false
+          }
+        ],
+        "selectable": true,
+        "addProperty": true,
+        "readOnly": false,
+        "newLabel": "Новая",
+        "newHref": "#artboard-DS-Database-BlankRecord",
+        "menuHref": "#artboard-DS-Database-Templates",
+        "filters": [
+          {
+            "label": "Сессия: Сессия 14"
+          }
+        ],
+        "calculations": [
+          {
+            "label": "Количество",
+            "value": 4
+          },
+          null,
+          null,
+          {
+            "label": "Сумма",
+            "value": 7
+          }
+        ],
+        "openRow": 0
+      },
+      "tableWidth": 970,
+      "properties": [
+        {
+          "icon": "relation",
+          "label": "Локация",
+          "value": {
+            "kind": "relation",
+            "text": "Северная переправа",
+            "href": "#artboard-DS-Database-Location"
+          }
+        },
+        {
+          "icon": "relation",
+          "label": "Фракция",
+          "value": {
+            "kind": "relation",
+            "text": "Гильдия паромщиков",
+            "href": "#artboard-DS-Database-Faction"
+          }
+        },
+        {
+          "icon": "list",
+          "label": "Сессии",
+          "value": {
+            "kind": "rollup",
+            "text": "3"
+          }
+        },
+        {
+          "icon": "user",
+          "label": "Ответственный",
+          "value": {
+            "kind": "person",
+            "text": "Вика"
+          }
+        },
+        {
+          "icon": "select",
+          "label": "Отношение",
+          "value": {
+            "kind": "select",
+            "text": "Союзник",
+            "tone": "success"
+          }
+        },
+        {
+          "icon": "calendar",
+          "label": "Встреча",
+          "value": {
+            "kind": "date",
+            "text": "28 ноября 2026",
+            "dateTime": "2026-11-28"
+          }
+        },
+        {
+          "icon": "lock",
+          "label": "Заметки мастера",
+          "value": "Ждёт ответ на письмо"
+        }
+      ],
+      "gmOnly": {
+        "names": [
+          "Вика"
+        ]
+      },
+      "links": [
+        {
+          "title": "Сессия 14",
+          "icon": "database",
+          "context": "План встречи у Северной переправы",
+          "href": "#artboard-DS-Session-Plan"
+        }
+      ],
+      "editProperties": [
+        {
+          "icon": "relation",
+          "label": "Локация",
+          "value": {
+            "kind": "relation",
+            "text": "Северная переправа",
+            "href": "#artboard-DS-Database-Location"
+          }
+        },
+        {
+          "icon": "relation",
+          "label": "Фракция",
+          "value": {
+            "kind": "relation",
+            "text": "Гильдия паромщиков",
+            "href": "#artboard-DS-Database-Faction"
+          }
+        },
+        {
+          "icon": "list",
+          "label": "Сессии",
+          "value": {
+            "kind": "rollup",
+            "text": "3"
+          }
+        },
+        {
+          "icon": "user",
+          "label": "Ответственный",
+          "value": {
+            "kind": "person",
+            "text": "Вика"
+          }
+        },
+        {
+          "icon": "select",
+          "label": "Отношение",
+          "value": {
+            "kind": "select",
+            "text": "Союзник",
+            "tone": "success"
+          },
+          "editing": {
+            "label": "Отношение",
+            "options": [
+              {
+                "label": "Союзник",
+                "tone": "success",
+                "selected": true
+              },
+              {
+                "label": "Нейтральное",
+                "tone": "neutral"
+              },
+              {
+                "label": "Враждебное",
+                "tone": "danger"
+              }
+            ]
+          }
+        },
+        {
+          "icon": "calendar",
+          "label": "Встреча",
+          "value": {
+            "kind": "date",
+            "text": "28 ноября 2026",
+            "dateTime": "2026-11-28"
+          }
+        },
+        {
+          "icon": "lock",
+          "label": "Заметки мастера",
+          "value": "Ждёт ответ на письмо"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

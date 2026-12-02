@@ -1711,28 +1711,67 @@
       }));
   }
 
+  function propertyPicker(editing) {
+    return h('div', { className: 'kms-menu kms-propertylist__picker', role: 'dialog', 'aria-label': editing.label || 'Выбор значения' },
+      h(Field, { kind: 'search', label: editing.searchLabel || 'Найдите или создайте вариант', hideLabel: true, placeholder: editing.searchLabel || 'Найдите или создайте вариант', value: editing.query }),
+      h('ul', { className: 'kms-propertylist__options', role: 'listbox', 'aria-label': editing.label || 'Варианты' },
+        (editing.options || []).map(function (o, i) {
+          return h('li', { key: i, role: 'option', 'aria-selected': o.selected ? 'true' : 'false', className: cx('kms-propertylist__option', o.selected && 'kms-propertylist__option--on') },
+            h(Select, { tone: o.tone }, o.label), o.selected ? h(Icon, { name: 'check', size: 16, color: 'var(--navy)' }) : null);
+        })));
+  }
+
+  // Record properties as a definition list. `editable` turns each value into an edit target and adds «Добавить свойство» (ADR 0046).
   function PropertyList(props) {
     var items = (props.items || []).filter(function (item) {
       var empty = item.value == null || item.value === '' || (Array.isArray(item.value) && !item.value.length);
       return item.visibility !== 'hidden' && (item.visibility !== 'whenFilled' || !empty);
     });
-    return h('dl', { className: 'kms-propertylist', 'aria-label': props.label || 'Свойства записи' }, items.map(function (item) {
+    var list = h('dl', { className: cx('kms-propertylist', props.editable && 'kms-propertylist--editable'), 'aria-label': props.label || 'Свойства записи' }, items.map(function (item) {
       var values = Array.isArray(item.value) ? item.value : [item.value];
+      var empty = item.value == null || item.value === '' || (Array.isArray(item.value) && !item.value.length);
+      var shown = empty ? (props.editable ? h('span', { className: 'kms-table__muted' }, 'Пусто') : renderCell(null))
+        : values.map(function (value, index) { return h(Fragment, { key: index }, renderCell(value)); });
       return h(Fragment, { key: item.label },
         h('dt', null, item.icon ? h(Icon, { name: item.icon, size: 16, color: 'var(--navy)' }) : null, item.label),
-        h('dd', null, values.length ? values.map(function (value, index) { return h(Fragment, { key: index }, renderCell(value)); }) : renderCell(null)));
+        h('dd', { 'data-editing': item.editing ? 'true' : undefined },
+          props.editable && !item.locked ? h('button', { type: 'button', className: 'kms-propertylist__edit', 'aria-label': 'Изменить «' + item.label + '»',
+            'aria-haspopup': 'dialog', 'aria-expanded': item.editing ? 'true' : 'false' }) : null,
+          h('span', { className: 'kms-propertylist__value' }, shown),
+          item.editing ? propertyPicker(item.editing) : null));
     }));
+    if (!props.editable) return list;
+    return h('div', { className: 'kms-propertylist__wrap' }, list,
+      h(Button, { size: 'sm', variant: 'ghost', icon: 'plus', href: props.addHref, onClick: props.onAdd, className: 'kms-propertylist__add' }, 'Добавить свойство'));
   }
 
+  // A record opened beside its database. `layout="split"` is the half-screen editable page with a resize separator (ADR 0046).
   function RecordPeek(props) {
     var id = React.useId ? React.useId() : 'kms-record-peek';
-    return h('aside', { className: 'kms-recordpeek', 'aria-labelledby': id },
-      h('header', { className: 'kms-recordpeek__head' },
-        h('h2', { id: id }, h(Icon, { name: props.icon || 'card', size: 20, color: 'var(--navy)' }), props.title),
-        h('div', { className: 'kms-actions' },
-          h(Button, { size: 'sm', variant: 'ghost', icon: 'externalLink', iconOnly: true, ariaLabel: 'Открыть на весь экран', href: props.expandHref, onClick: props.onExpand }),
-          h(Button, { size: 'sm', variant: 'ghost', icon: 'close', iconOnly: true, ariaLabel: 'Закрыть боковой просмотр', href: props.closeHref, onClick: props.onClose }))),
-      props.children);
+    var close = h(Button, { size: 'sm', variant: 'ghost', icon: 'close', iconOnly: true, ariaLabel: 'Закрыть боковой просмотр', href: props.closeHref, onClick: props.onClose });
+    var expand = h(Button, { size: 'sm', variant: 'ghost', icon: 'externalLink', iconOnly: true, ariaLabel: 'Открыть как страницу', href: props.expandHref, onClick: props.onExpand });
+    if (props.layout !== 'split') {
+      return h('aside', { className: 'kms-recordpeek', 'aria-labelledby': id },
+        h('header', { className: 'kms-recordpeek__head' },
+          h('h2', { id: id }, h(Icon, { name: props.icon || 'card', size: 20, color: 'var(--navy)' }), props.title),
+          h('div', { className: 'kms-actions' }, expand, close)),
+        props.children);
+    }
+    var width = props.width || 50;
+    var save = props.save ? SAVE_STATES[props.save] : null;
+    return h('aside', { className: 'kms-recordpeek kms-recordpeek--split', 'aria-labelledby': id,
+      style: props.width ? { flex: '0 0 ' + width + '%' } : undefined },
+      h('div', { className: 'kms-recordpeek__resize', role: 'separator', tabIndex: 0, 'aria-orientation': 'vertical',
+        'aria-label': 'Ширина бокового просмотра', 'aria-valuemin': 25, 'aria-valuemax': 70, 'aria-valuenow': width,
+        'aria-valuetext': width + '% окна', 'data-active': props.resizing ? 'true' : undefined }),
+      h('div', { className: 'kms-recordpeek__bar' },
+        props.breadcrumbs ? h(Breadcrumbs, { items: props.breadcrumbs }) : h('span', null),
+        h('div', { className: 'kms-recordpeek__tools' },
+          save ? h('span', { role: 'status', className: cx('kms-savestate', 'kms-savestate--' + props.save) }, h(Icon, { name: save.icon, size: 15, strokeWidth: 1.8 }), save.text) : null,
+          expand, close)),
+      h('div', { className: 'kms-recordpeek__page' },
+        h('h2', { id: id, className: 'kms-pagetitle kms-recordpeek__title' }, props.title),
+        props.children));
   }
 
   function TemplateMenu(props) {

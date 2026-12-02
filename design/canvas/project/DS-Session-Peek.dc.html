@@ -44,24 +44,33 @@ body{margin:0;background:var(--ground)}
       <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
     </x-import>
   </x-import>
-  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)">
+  <main style="flex: 1 1 0; min-width: 420px; box-sizing: border-box; padding: 40px 32px 56px 40px">
   <div style="max-width: 1040px; display: flex; flex-direction: column; gap: 24px">
     <x-import component-from-global-scope="Kms.PageHeader" title="Сессии" breadcrumbs="{{crumbs}}" menu="{{no}}"></x-import>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start"><div style="position: relative; flex: 1 1 560px; min-width: 0">
+<div style="position: relative; flex: 1 1 560px; min-width: 0">
     <x-import component-from-global-scope="Kms.DataTable" columns="{{columns}}" rows="{{rows}}" database="{{database}}" min-width="{{tableWidth}}" flush="{{no}}"></x-import>
-</div><div style="flex: 0 1 338px">
-    <x-import component-from-global-scope="Kms.RecordPeek" title="Сессия 14" icon="calendar" expand-href="#artboard-DS-Session-Plan" close-href="#artboard-DS-Session-Database">
-    <x-import component-from-global-scope="Kms.PropertyList" items="{{properties}}"></x-import>
-
-    <x-import component-from-global-scope="Kms.Block" kind="h3" content="Сцены"></x-import>
-
-    <x-import component-from-global-scope="Kms.Block" kind="ul" items="{{scenes}}"></x-import>
-
-    <x-import component-from-global-scope="Kms.Block" kind="p" content="{{recLink}}"></x-import>
-</x-import>
-</div></div>
+</div>
   </div>
   </main>
+    <x-import component-from-global-scope="Kms.RecordPeek" layout="split" title="Сессия 14" save="saved" expand-href="#artboard-DS-Session-Plan" close-href="#artboard-DS-Session-Database">
+    <x-import component-from-global-scope="Kms.PropertyList" items="{{properties}}" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" content="{{recLink}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="Сцены"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="ul" items="{{scenes}}" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="События"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="ul" items="{{events}}" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="Сюжетные зацепки"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="ul" items="{{hooks}}" editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Backlinks" items="{{links}}"></x-import>
+</x-import>
 </div>
 </x-import>
 </x-dc>
@@ -165,6 +174,13 @@ class Component extends DCLogic {
         "Встреча у сторожки",
         "Переход через мост на рассвете"
       ],
+      "events": [
+        "Разбить лагерь у моста после разговора со смотрителем."
+      ],
+      "hooks": [
+        "Узнать, кто отправил письмо из Вейрмута."
+      ],
+      "links": [],
       "recLink": [
         "Аудиозапись: ",
         {

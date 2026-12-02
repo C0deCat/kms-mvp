@@ -870,4 +870,26 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-recordpeek { min-width: 0; min-height: 300px; display: flex; flex-direction: column; gap: var(--space-16); align-self: stretch; padding: var(--space-16); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
 .kms-recordpeek__head { display: flex; align-items: flex-start; flex-wrap: wrap; justify-content: space-between; gap: var(--space-8); }
 .kms-recordpeek__head h2 { display: flex; align-items: center; gap: var(--space-8); min-width: 0; }
+.kms-recordpeek--split { position: relative; flex: 1 1 0; min-width: 360px; max-width: 70%; min-height: 100vh; gap: 0; padding: 0; border: 0; border-left: 1px solid var(--line); border-radius: 0; box-shadow: -8px 0 24px rgba(13, 44, 84, 0.06); }
+.kms-recordpeek__resize { position: absolute; top: 0; bottom: 0; left: -12px; width: 24px; z-index: 2; cursor: col-resize; }
+.kms-recordpeek__resize::after { content: ""; position: absolute; top: 0; bottom: 0; left: 11px; width: 2px; background: transparent; }
+.kms-recordpeek__resize:hover::after, .kms-recordpeek__resize[data-active]::after { background: var(--navy); }
+.kms-recordpeek__resize:focus-visible { outline: none; }
+.kms-recordpeek__resize:focus-visible::after { left: 10px; width: 4px; background: var(--focus); }
+.kms-recordpeek__bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); padding: var(--space-12) var(--space-20); background: var(--surface); }
+.kms-recordpeek__tools { display: flex; align-items: center; gap: var(--space-4); }
+.kms-recordpeek__page { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-8) clamp(24px, 4vw, 56px) var(--space-40); }
+.kms-recordpeek .kms-recordpeek__title { margin: 0 0 var(--space-8); font: 600 30px/1.15 var(--font-serif); letter-spacing: -0.01em; }
+.kms-propertylist__wrap { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.kms-propertylist__wrap .kms-propertylist { align-self: stretch; }
+.kms-propertylist--editable dd { position: relative; }
+.kms-propertylist__edit { position: absolute; inset: 2px; border: 0; border-radius: var(--radius-sm); background: transparent; cursor: pointer; }
+.kms-propertylist__edit:hover, .kms-propertylist dd[data-editing] .kms-propertylist__edit { background: var(--surface-hover); }
+.kms-propertylist__value { position: relative; display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-6); pointer-events: none; }
+.kms-propertylist__value a { pointer-events: auto; }
+.kms-propertylist__picker { position: absolute; z-index: 3; top: calc(100% + 4px); left: 0; width: min(320px, 100%); min-width: 240px; display: grid; gap: var(--space-8); padding: var(--space-8); }
+.kms-propertylist__options { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+.kms-propertylist__option { display: flex; align-items: center; justify-content: space-between; min-height: 32px; padding: 0 var(--space-8); border-radius: var(--radius-sm); }
+.kms-propertylist__option--on { background: var(--tint-navy); }
+.kms-propertylist__wrap .kms-propertylist__add.kms-btn--ghost { width: auto; margin: 0; padding-inline: var(--space-6); color: var(--ink-muted); }
 @media (max-width: 600px) { .kms-filterline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -44,24 +44,28 @@ body{margin:0;background:var(--ground)}
       <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
     </x-import>
   </x-import>
-  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)">
+  <main style="flex: 1 1 0; min-width: 420px; box-sizing: border-box; padding: 40px 32px 56px 40px">
   <div style="max-width: 1060px; display: flex; flex-direction: column; gap: 24px">
     <x-import component-from-global-scope="Kms.PageHeader" title="Случайные встречи" breadcrumbs="{{crumbs}}" menu="{{no}}">
     <x-import component-from-global-scope="Kms.Button" icon="dice" href="#artboard-DS-Database-RandomDraw" unavailable="{{no}}" hint="Чем выше вес, тем вероятнее встреча.">Бросить</x-import>
 </x-import>
 
     <x-import component-from-global-scope="Kms.Notice" title="Выпало: Письмо у моста" description="Открыта связанная карточка «Илмар Ворс»." icon="check"></x-import>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start"><div style="flex: 1 1 570px; min-width: 0">
-    <x-import component-from-global-scope="Kms.DataTable" columns="{{columns}}" rows="{{rows}}" database="{{database}}" flush="{{no}}" min-width="{{tableWidth}}"></x-import>
-</div><div style="flex: 0 1 350px; min-width: 0">
-    <x-import component-from-global-scope="Kms.RecordPeek" title="Илмар Ворс" expand-href="#artboard-DS-Database-Record" close-href="#artboard-DS-Database-Random">
-    <x-import component-from-global-scope="Kms.PropertyList" items="{{properties}}"></x-import>
 
-    <x-import component-from-global-scope="Kms.Block" kind="p" content="Илмар следит за мостом через Северную переправу. Он пропускает отряд после разговора у сторожки."></x-import>
-</x-import>
-</div></div>
+    <x-import component-from-global-scope="Kms.DataTable" columns="{{columns}}" rows="{{rows}}" database="{{database}}" flush="{{no}}" min-width="{{tableWidth}}"></x-import>
   </div>
   </main>
+    <x-import component-from-global-scope="Kms.RecordPeek" layout="split" title="Илмар Ворс" save="saved" expand-href="#artboard-DS-Database-Record" close-href="#artboard-DS-Database-Random">
+    <x-import component-from-global-scope="Kms.PropertyList" items="{{properties}}" editable="{{yes}}" add-href="#artboard-DS-Database-PeekEdit"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="История"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" content="Илмар следит за мостом через Северную переправу. Он пропускает отряд после разговора у сторожки." editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" content="Попросит отряд передать ответ гильдии, если ему покажут печать." editable="{{yes}}" restricted="{{gmOnly}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Backlinks" items="{{links}}"></x-import>
+</x-import>
 </div>
 </x-import>
 </x-dc>

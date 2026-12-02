@@ -930,7 +930,7 @@
     },
     "DS-Database-Peek.dc.html": {
       "expand": "fill",
-      "h": 940,
+      "h": 900,
       "page": "screen-04",
       "title": "НПС · боковой просмотр",
       "w": 1440,
@@ -1103,7 +1103,7 @@
       "expand": "fill",
       "h": 900,
       "page": "screen-04",
-      "title": "Лена Край · редактирование игроком",
+      "title": "Лена Край",
       "w": 1440,
       "x": 0,
       "y": 9540
@@ -1112,7 +1112,7 @@
       "expand": "fill",
       "h": 900,
       "page": "screen-04",
-      "title": "Саль Тихий · вид игрока",
+      "title": "Саль Тихий",
       "w": 1440,
       "x": 1520,
       "y": 9540
@@ -1121,7 +1121,7 @@
       "expand": "fill",
       "h": 900,
       "page": "screen-04",
-      "title": "Северная переправа · вид игрока",
+      "title": "Северная переправа",
       "w": 1440,
       "x": 3040,
       "y": 9540
@@ -1130,7 +1130,7 @@
       "expand": "fill",
       "h": 900,
       "page": "screen-04",
-      "title": "Гильдия паромщиков · вид игрока",
+      "title": "Гильдия паромщиков",
       "w": 1440,
       "x": 0,
       "y": 10560
@@ -1305,6 +1305,42 @@
       "w": 1440,
       "x": 0,
       "y": 12300
+    },
+    "DS-Database-PeekEdit.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-04",
+      "title": "НПС · боковой просмотр, изменение свойства",
+      "w": 1440,
+      "x": 0,
+      "y": 11580
+    },
+    "DS-Database-PeekInsert.dc.html": {
+      "expand": "fill",
+      "h": 1320,
+      "page": "screen-04",
+      "title": "НПС · боковой просмотр, вставка блока",
+      "w": 1440,
+      "x": 1520,
+      "y": 11580
+    },
+    "DS-Database-PeekResized.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-04",
+      "title": "НПС · боковой просмотр уже",
+      "w": 1440,
+      "x": 3040,
+      "y": 11580
+    },
+    "DS-Database-PlayerPeek.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-04",
+      "title": "НПС · боковой просмотр игрока",
+      "w": 1440,
+      "x": 0,
+      "y": 12680
     }
   },
   "createdOnFiles": {
@@ -1594,7 +1630,11 @@
     "DS-Settings-KeyChecking.dc.html",
     "DS-Settings-KeyCompatible.dc.html",
     "DS-Settings-KeyUnreachable.dc.html",
-    "DS-Settings-ModelUnsupported.dc.html"
+    "DS-Settings-ModelUnsupported.dc.html",
+    "DS-Database-PeekEdit.dc.html",
+    "DS-Database-PeekInsert.dc.html",
+    "DS-Database-PeekResized.dc.html",
+    "DS-Database-PlayerPeek.dc.html"
   ],
   "pages": [
     {

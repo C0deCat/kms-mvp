@@ -235,9 +235,11 @@ export interface FilterBuilderProps { group: DatabaseFilterGroup; applyHref?: st
 export declare function FilterBuilder(props: FilterBuilderProps): React.ReactElement;
 export interface PropertyMenuProps { title: string; type?: string; items: { label: string; icon?: string; href?: string; unavailable?: boolean; hint?: string; onClick?: () => void }[]; }
 export declare function PropertyMenu(props: PropertyMenuProps): React.ReactElement;
-export interface PropertyListProps { label?: string; items: { label: string; icon?: string; value?: DataTableCell | DataTableCell[]; visibility?: 'always' | 'whenFilled' | 'hidden' }[]; }
+export interface PropertyValueEditor { label?: string; searchLabel?: string; query?: string; options: { label: string; tone?: string; selected?: boolean }[]; }
+export interface PropertyListProps { label?: string; editable?: boolean; addHref?: string; onAdd?: () => void; items: { label: string; icon?: string; value?: DataTableCell | DataTableCell[]; visibility?: 'always' | 'whenFilled' | 'hidden'; locked?: boolean; editing?: PropertyValueEditor }[]; }
 export declare function PropertyList(props: PropertyListProps): React.ReactElement;
-export interface RecordPeekProps { title: string; icon?: string; expandHref?: string; closeHref?: string; onExpand?: () => void; onClose?: () => void; children?: React.ReactNode; }
+/** `layout="split"` is the half-screen editable record page with a resize separator (ADR 0046). `width` is a percentage of the window, 25 to 70. */
+export interface RecordPeekProps { title: string; icon?: string; layout?: 'card' | 'split'; width?: number; resizing?: boolean; save?: 'saving' | 'saved' | 'offline'; breadcrumbs?: { text: string; href?: string }[]; expandHref?: string; closeHref?: string; onExpand?: () => void; onClose?: () => void; children?: React.ReactNode; }
 export declare function RecordPeek(props: RecordPeekProps): React.ReactElement;
 export interface TemplateMenuProps { blankHref?: string; readOnly?: boolean; createTemplateHref?: string; items: { name: string; createHref?: string; editHref?: string }[]; }
 export declare function TemplateMenu(props: TemplateMenuProps): React.ReactElement;

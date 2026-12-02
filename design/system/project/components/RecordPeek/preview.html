@@ -1,9 +1,14 @@
-<!-- @dsCard group="Database" height=430 -->
+<!-- @dsCard group="Database" height=720 -->
 <style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
-<div id="root" style="padding: 16px"></div>
+<div id="root"></div>
 <script>
 (function () {
   var h = React.createElement, K = window.Kms;
-  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h(K.RecordPeek,{title:'Илмар Ворс',expandHref:'#',closeHref:'#'},h(K.PropertyList,{items:[{label:'Локация',value:{kind:'relation',text:'Вейрмут'}},{label:'Связанные сессии',value:{kind:'rollup',text:'3'}}]}),h(K.Block,{content:'Смотритель Северной переправы.'}))));
+  var items = [{ icon: 'relation', label: 'Локация', value: { kind: 'relation', text: 'Вейрмут' } }, { icon: 'list', label: 'Сессии', value: { kind: 'rollup', text: '3' } }, { icon: 'select', label: 'Отношение', value: { kind: 'select', text: 'Союзник', tone: 'success' } }];
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null,
+    h('div', { style: { display: 'flex', minHeight: 680 } },
+      h('div', { style: { flex: '1 1 0', padding: 24 } }, h(K.RecordPeek, { title: 'Илмар Ворс', expandHref: '#', closeHref: '#' }, h(K.PropertyList, { items: items }))),
+      h(K.RecordPeek, { layout: 'split', title: 'Илмар Ворс', save: 'saved', expandHref: '#', closeHref: '#' },
+        h(K.PropertyList, { items: items, editable: true }), h(K.Block, { kind: 'h2', content: 'История' }), h(K.Block, { content: 'Смотритель Северной переправы.', editable: true })))));
 })();
 </script>
