@@ -16,6 +16,8 @@ The phone file library uses `FileTable` as a file list and `FilePeek` as a full 
 
 On phone boards, `BoardCanvas` preserves item positions and applies pan and zoom to the whole scene. `BoardToolbar` offers directional controls and Fit. `ChatPanel` fills a sheet and keeps the message row in view when the dice form opens. `DiceBlock` stacks its fields and retains the five latest rolls with their own block. See the [phone boards iteration](../design/iterations/2026-12-02-phone-boards.md).
 
+On a phone, `SettingsWindow` renders linked section rows or one section. `AiConnection` stacks provider and model fields and offers the task's return link once the required model is available. See the [phone Settings iteration](../design/iterations/2026-12-02-phone-settings.md).
+
 Screen 9 uses the viewport `BoardCanvas` with the board layout of `PageHeader`. Its overlay `ChatPanel` can show a hidden, temporary or pinned dice form. [ADR 0052](../decisions/0052-full-viewport-boards-and-dice-on-demand.md)
 
 ## Using It on the Canvas

@@ -1341,3 +1341,33 @@ a.kms-sheetmenu__item { text-decoration: none; }
 .kms-diceblock--phone .kms-diceblock__actions { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 .kms-diceblock--phone .kms-diceblock__roll:empty { display: none; }
 .kms-diceblock--phone .kms-diceblock__fields .kms-field__control { font-size: 16px; }
+
+/* Single-column phone settings (ADR 0053). */
+.kms-settings--phone { min-width: 0; }
+.kms-settings--phone .kms-settings__nav { padding: 0; border: 0; }
+.kms-settings--phone .kms-settings__group p { margin-bottom: var(--space-8); padding: 0; }
+.kms-settings--phone .kms-settings__group ul { display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
+.kms-settings--phone .kms-settings__group li + li { border-top: 1px solid var(--line); }
+.kms-settings--phone .kms-settings__group a { display: grid; grid-template-columns: 20px minmax(0, 1fr) 18px; gap: var(--space-12);
+  min-height: 54px; padding-inline: var(--space-16); font-weight: 600; }
+.kms-settings--phone .kms-settings__group a .kms-icon:first-child { color: var(--navy); }
+.kms-settings--phone .kms-settings__content { padding: 0; }
+.kms-settings--phone .kms-settings__content h2 { margin: 0; color: var(--ink); font: 600 20px/1.25 var(--font-serif); }
+.kms-settings--phone .kms-settingrow { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+.kms-settings--phone .kms-settingrow__text, .kms-settings--phone .kms-settingslist__row { overflow-wrap: anywhere; }
+.kms-settings--phone .kms-settingrow__value { min-width: 0; }
+.kms-settings--phone .kms-settingslist__row { display: grid; grid-template-columns: auto minmax(0, 1fr);
+  justify-content: stretch; gap: var(--space-6) var(--space-10); }
+.kms-settings--phone .kms-settingslist__row > :nth-child(n+3) { grid-column: 2; justify-self: start; text-align: left; }
+.kms-settings--phone .kms-memberlist__person { min-width: 0; }
+.kms-settings--phone .kms-field__control { max-width: 100%; font-size: 16px; }
+.kms-ai--phone .kms-field__control { width: 100%; font-size: 16px; }
+.kms-ai-recovery > .kms-ai--phone { padding: var(--space-20) var(--space-16) var(--space-40); }
+.kms-ai--phone .kms-settingrow { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+.kms-ai--phone .kms-settingrow__text { overflow-wrap: anywhere; }
+.kms-ai--phone .kms-ai__models { gap: var(--space-8); }
+.kms-ai--phone .kms-ai__manual { display: grid; justify-items: start; gap: var(--space-8); }
+.kms-ai--phone .kms-ai__manual .kms-field { width: 100%; }
+.kms-ai__disconnect { width: 100%; max-width: none; border: 0; padding: 0; margin: auto 0 0; bottom: 0; background: transparent; }
+.kms-ai__disconnect::backdrop { background: var(--scrim); }
+.kms-ai__disconnect .kms-sheet { max-height: none; }

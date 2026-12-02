@@ -68,7 +68,7 @@ export function boards() {
       bar, body: field('короткий отдых') + results('{{filters}}', '{{items}}',
         k('Notice', { title: 'Поиск по смыслу и на другом языке недоступен',
           description: 'У вашего аккаунта нет доступа к AI, поэтому ниже только точные совпадения. Правила на английском и статьи справочников по русскому запросу не найдены. Подключите AI в Настройках › Аккаунт › Доступ к AI.' },
-        k('Button', { variant: 'secondary', href: '#' }, 'Подключить AI'))),
+        k('Button', { variant: 'secondary', href: '#artboard-DS-Settings-Phone-SearchAI' }, 'Подключить AI'))),
     }, { query: 'короткий отдых', count: 3, filters: filters([3, 1, 1, 0, 1, 0, 0]), items: [page03, ses13, aud13] }),
 
     phoneBoard('DS-Search-Phone-Loading', 'Поиск · телефон, загрузка', 844, {

@@ -199,7 +199,7 @@ export declare function PagePicker(props: PagePickerProps): React.ReactElement |
 
 // ---- Forms, import, PDF viewer, transcript (ADR 0036) ----
 export type FieldOption = string | { value: string; label: string };
-export interface FieldProps { label: string; kind?: 'text' | 'number' | 'password' | 'email' | 'search' | 'select' | 'textarea' | 'file'; autoComplete?: string; buttonLabel?: string; accept?: string; multiple?: boolean; onChange?: React.ChangeEventHandler<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>; value?: string | number; options?: FieldOption[]; hint?: InlinePart[] | string; error?: InlinePart[] | string; hideLabel?: boolean; inline?: boolean; suffix?: string; width?: number | string; rows?: number; min?: number; max?: number; placeholder?: string; disabled?: boolean; readOnly?: boolean; }
+export interface FieldProps { label: string; kind?: 'text' | 'number' | 'password' | 'email' | 'search' | 'select' | 'textarea' | 'file'; autoComplete?: string; autoFocus?: boolean; buttonLabel?: string; accept?: string; multiple?: boolean; onChange?: React.ChangeEventHandler<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>; value?: string | number; options?: FieldOption[]; hint?: InlinePart[] | string; error?: InlinePart[] | string; hideLabel?: boolean; inline?: boolean; suffix?: string; width?: number | string; rows?: number; min?: number; max?: number; placeholder?: string; disabled?: boolean; readOnly?: boolean; }
 export declare function Field(props: FieldProps): React.ReactElement | null;
 export interface AudienceOption { value: string; title: string; description: string; }
 export interface AudienceChoiceProps { value?: 'private' | 'group' | string; legend?: string; options?: AudienceOption[]; }
@@ -230,17 +230,18 @@ export declare function RecapDraft(props: RecapDraftProps): React.ReactElement |
 export declare const iconNames: string[];
 export declare const widgetKinds: { name: string; desc: string; icon: string }[];
 
-export interface SettingsWindowProps { title?: string; sections: { label?: string; items: { id: string; label: string; href?: string }[] }[]; active: string; sectionLabel?: string; modal?: boolean; scrim?: boolean; placement?: 'center' | 'top'; background?: boolean; children?: React.ReactNode; }
+export interface SettingsPhoneForm { key: string; prefill?: boolean; submitHref: string; cancelHref: string; submitLabel: string; icon?: string; fields: (FieldProps & { id: string; required?: boolean })[]; }
+export interface SettingsWindowProps { layout?: 'phone'; form?: SettingsPhoneForm; clearPreview?: string; title?: string; sections: { label?: string; items: { id: string; label: string; href?: string; icon?: string }[] }[]; active?: string; sectionLabel?: string; modal?: boolean; scrim?: boolean; placement?: 'center' | 'top'; background?: boolean; children?: React.ReactNode; }
 export declare function SettingsWindow(props: SettingsWindowProps): React.ReactElement;
-export interface SettingRowProps { label: string; description?: string | InlinePart[]; lang?: string; children?: React.ReactNode; }
+export interface SettingRowProps { label: string; preview?: { key: string; field: string; labels?: Record<string, string> }; description?: string | InlinePart[]; lang?: string; children?: React.ReactNode; }
 export declare function SettingRow(props: SettingRowProps): React.ReactElement;
-export interface MemberListProps { label: string; readOnly?: boolean; emptyTitle?: string; emptyDescription?: string; items: { name: string; meta?: string; role?: string; you?: boolean; pending?: boolean; actionLabel?: string; danger?: boolean; onAction?: () => void }[]; }
+export interface MemberListProps { label: string; invitePreview?: { key: string; cancelHref: string }; readOnly?: boolean; emptyTitle?: string; emptyDescription?: string; items: { name: string; meta?: string; role?: string; you?: boolean; pending?: boolean; actionLabel?: string; actionHref?: string; danger?: boolean; onAction?: () => void }[]; }
 export declare function MemberList(props: MemberListProps): React.ReactElement;
 export interface AiTaskModel { task: 'speech' | 'text' | 'search'; value?: string; options?: FieldOption[]; manual?: boolean; unsupported?: boolean; note?: string; }
 /** The account's AI connection (ADR 0045). The form states keep what was typed. */
-export interface AiConnectionProps { state: 'empty' | 'checking' | 'connected' | 'invalid' | 'unreachable'; provider?: 'openai' | 'anthropic' | 'google' | 'compatible'; address?: string; value?: string; suffix?: string; error?: string; models?: AiTaskModel[]; readOnly?: boolean; editHref?: string; removeHref?: string; cancelHref?: string; onCheck?: () => void; onEdit?: () => void; onRemove?: () => void; onCancel?: () => void; }
+export interface AiConnectionProps { layout?: 'phone'; disconnectDescription?: string; presets?: Record<string, AiTaskModel[]>; recoveryTask?: AiTaskModel['task']; successHref?: string; successLabel?: string; returnDescription?: string; state: 'empty' | 'checking' | 'connected' | 'invalid' | 'unreachable'; provider?: 'openai' | 'anthropic' | 'google' | 'compatible'; address?: string; value?: string; suffix?: string; error?: string; models?: AiTaskModel[]; readOnly?: boolean; editHref?: string; removeHref?: string; cancelHref?: string; onCheck?: () => void; onEdit?: () => void; onRemove?: () => void; onCancel?: () => void; }
 export declare function AiConnection(props: AiConnectionProps): React.ReactElement;
-export interface SourceVersionListProps { readOnly?: boolean; emptyTitle?: string; emptyDescription?: string; items: { title: string; lang?: string; description?: string; version: string; versions: string[] }[]; }
+export interface SourceVersionListProps { moduleForm?: Pick<SettingsPhoneForm, 'key' | 'submitHref' | 'cancelHref'>; readOnly?: boolean; emptyTitle?: string; emptyDescription?: string; items: { title: string; lang?: string; description?: string; version: string; versions: string[] }[]; }
 export declare function SourceVersionList(props: SourceVersionListProps): React.ReactElement;
 
 export interface DatabaseFilterCondition { property: string; properties: FieldOption[]; operator: string; operators: FieldOption[]; value: string; values?: FieldOption[]; onRemove?: () => void; }

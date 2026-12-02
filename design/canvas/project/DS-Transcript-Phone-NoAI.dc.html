@@ -28,7 +28,7 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.Button" icon="list" hint="Нет доступа к AI. Подключите его в Настройках › Аккаунт › Доступ к AI." unavailable="{{yes}}">Краткое содержание</x-import>
 
     <x-import component-from-global-scope="Kms.Notice" icon="key" title="Для краткого содержания нужен доступ к AI" description="Транскрипт и исправления сохранены.">
-    <x-import component-from-global-scope="Kms.Button" icon="key" variant="secondary">Подключить AI</x-import>
+    <x-import component-from-global-scope="Kms.Button" icon="key" variant="secondary" href="#artboard-DS-Settings-Phone-RecapAI">Подключить AI</x-import>
 </x-import>
 
     <x-import component-from-global-scope="Kms.AudioPlayer" title="Сессия 14.m4a" position="{{position}}" duration="3:12:00" value="{{p10}}"></x-import>
@@ -41,7 +41,7 @@ body{margin:0;background:var(--ground)}
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1308}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1331}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
@@ -77,7 +77,7 @@ class Component extends DCLogic {
         {
           "time": "00:18:55",
           "speaker": "Ира",
-          "text": "Я передаю ему письмо из Вейрмута.",
+          "text": "Я передаю ему письмо из Вейрмута и печать гильдии.",
           "current": true,
           "editHref": "#artboard-DS-Transcript-Phone-Edit"
         },

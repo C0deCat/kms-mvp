@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>AI · возвращение к аудиозаписи сессии</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh">
+  <main style="flex: 1 0 auto; box-sizing: border-box">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.AiConnection" layout="phone" state="connected" presets="{{presets}}" cancel-href="#artboard-DS-Audio-Phone-NoAI" success-href="#artboard-DS-Audio-Phone-Start" recovery-task="speech" success-label="Вернуться к аудиофайлу" return-description="Файл «Сессия 14.m4a» остался выбран." models="{{models}}" suffix="9F2A"></x-import>
+  </div>
+  </main>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":865}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "presets": {
+        "openai": [
+          {
+            "task": "speech",
+            "value": "gpt-4o-transcribe",
+            "options": [
+              "gpt-4o-transcribe",
+              "whisper-1"
+            ]
+          },
+          {
+            "task": "text",
+            "value": "gpt-4.1-mini",
+            "options": [
+              "gpt-4.1-mini",
+              "gpt-4.1"
+            ]
+          },
+          {
+            "task": "search",
+            "value": "text-embedding-3-small",
+            "options": [
+              "text-embedding-3-small",
+              "text-embedding-3-large"
+            ]
+          }
+        ],
+        "compatible": [
+          {
+            "task": "speech",
+            "value": "openai/whisper-large-v3",
+            "manual": true
+          },
+          {
+            "task": "text",
+            "value": "meta-llama/llama-3.3-70b-instruct",
+            "options": [
+              "meta-llama/llama-3.3-70b-instruct"
+            ]
+          },
+          {
+            "task": "search",
+            "value": "openai/text-embedding-3-small",
+            "options": [
+              "openai/text-embedding-3-small"
+            ]
+          }
+        ],
+        "anthropic": [
+          {
+            "task": "speech",
+            "unsupported": true,
+            "note": "Для распознавания речи на телефоне выберите провайдера с моделью для речи."
+          },
+          {
+            "task": "text",
+            "value": "claude-sonnet",
+            "options": [
+              "claude-sonnet",
+              "claude-haiku"
+            ]
+          },
+          {
+            "task": "search",
+            "unsupported": true,
+            "note": "У Anthropic нет моделей для поиска по смыслу. Точный поиск работает."
+          }
+        ],
+        "google": [
+          {
+            "task": "speech",
+            "value": "gemini-2.5-flash",
+            "manual": true
+          },
+          {
+            "task": "text",
+            "value": "gemini-2.5-flash",
+            "options": [
+              "gemini-2.5-flash"
+            ]
+          },
+          {
+            "task": "search",
+            "value": "gemini-embedding-001",
+            "options": [
+              "gemini-embedding-001"
+            ]
+          }
+        ]
+      },
+      "models": [
+        {
+          "task": "speech",
+          "value": "gpt-4o-transcribe",
+          "options": [
+            "gpt-4o-transcribe",
+            "whisper-1"
+          ]
+        },
+        {
+          "task": "text",
+          "value": "gpt-4.1-mini",
+          "options": [
+            "gpt-4.1-mini",
+            "gpt-4.1"
+          ]
+        },
+        {
+          "task": "search",
+          "value": "text-embedding-3-small",
+          "options": [
+            "text-embedding-3-small",
+            "text-embedding-3-large"
+          ]
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

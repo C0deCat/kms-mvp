@@ -1568,7 +1568,7 @@
     var err = !!props.error;
     var msg = props.error || props.hint;
     var common = { id: id, className: cx('kms-field__control', 'kms-field__control--' + kind, err && 'kms-field__control--error', props.readOnly && 'kms-field__control--readonly'), defaultValue: props.value, onChange: props.onChange,
-      disabled: props.disabled, readOnly: props.readOnly, 'aria-invalid': err ? 'true' : undefined, 'aria-describedby': msg ? id + '-m' : undefined, style: props.width ? { width: props.width } : undefined };
+      disabled: props.disabled, autoFocus: props.autoFocus, readOnly: props.readOnly, 'aria-invalid': err ? 'true' : undefined, 'aria-describedby': msg ? id + '-m' : undefined, style: props.width ? { width: props.width } : undefined };
     if (kind === 'file') {
       var desc = [id + '-s', msg ? id + '-m' : null].filter(Boolean).join(' ');
       return h('div', { className: 'kms-field' },
@@ -1903,8 +1903,78 @@
       props.note ? h('p', { className: 'kms-recap__meta' }, renderParts(props.note)) : null);
   }
 
+  function readSettingsPreview(key) {
+    try { return JSON.parse(window.sessionStorage.getItem('kms:preview:settings:' + key)) || {}; } catch (_) { return {}; }
+  }
+
+  function PhoneSettingsForm(props) {
+    var config = props.config;
+    var [values, setValues] = React.useState(function () {
+      var previous = config.prefill === false ? {} : readSettingsPreview(config.key);
+      return Object.fromEntries(config.fields.map(function (field) {
+        return [field.id, field.error ? field.value : previous[field.id] ?? field.value ?? ''];
+      }));
+    });
+    var [errors, setErrors] = React.useState(function () {
+      return Object.fromEntries(config.fields.map(function (field) { return [field.id, field.error]; }));
+    });
+    var follow = React.useRef();
+
+    function save(event) {
+      event.preventDefault();
+      var next = {}, invalid = {};
+      config.fields.forEach(function (field) {
+        var text = values[field.id].trim();
+        next[field.id] = text;
+        if (field.kind === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) invalid[field.id] = 'Введите полный адрес, например ira@example.test.';
+        else if (field.required && !text) invalid[field.id] = 'Заполните поле «' + field.label + '».';
+      });
+      setErrors(invalid);
+      if (Object.keys(invalid).length) {
+        var inputs = event.currentTarget.querySelectorAll('input, select, textarea');
+        var first = config.fields.findIndex(function (field) { return invalid[field.id]; });
+        inputs[first]?.focus();
+        return;
+      }
+      try { window.sessionStorage.setItem('kms:preview:settings:' + config.key, JSON.stringify(next)); } catch (_) { /* Preview only. */ }
+      follow.current.click();
+    }
+
+    return h('form', { className: 'kms-settings__content', noValidate: true, onSubmit: save, 'aria-label': props.label },
+      config.fields.map(function (field) {
+        return h(Field, Object.assign({}, field, { key: field.id, value: values[field.id], error: errors[field.id],
+          onChange: function (event) {
+            var value = event.target.value;
+            setValues(function (previous) { return Object.assign({}, previous, { [field.id]: value }); });
+            setErrors(function (previous) { return Object.assign({}, previous, { [field.id]: undefined }); });
+          } }));
+      }),
+      h('div', { className: 'kms-actions' },
+        h(Button, { type: 'submit', icon: config.icon }, config.submitLabel),
+        h(Button, { variant: 'secondary', href: config.cancelHref }, 'Отменить')),
+      h('a', { hidden: true, tabIndex: -1, ref: follow, href: config.submitHref }));
+  }
+
   function SettingsWindow(props) {
     var sections = props.sections || [];
+    React.useEffect(function () {
+      if (!props.clearPreview) return;
+      try { window.sessionStorage.removeItem('kms:preview:settings:' + props.clearPreview); } catch (_) { /* Preview only. */ }
+    }, [props.clearPreview]);
+    if (props.layout === 'phone') {
+      return h('div', { className: 'kms-settings--phone' }, props.form
+        ? h(PhoneSettingsForm, { config: props.form, label: props.sectionLabel })
+        : props.children
+        ? h('section', { className: 'kms-settings__content', 'aria-label': props.sectionLabel }, props.children)
+        : h('nav', { className: 'kms-settings__nav', 'aria-label': 'Разделы настроек' }, sections.map(function (section, index) {
+            return h('div', { key: section.label || index, className: 'kms-settings__group' },
+              section.label ? h('p', null, section.label) : null,
+              h('ul', null, section.items.map(function (item) {
+                return h('li', { key: item.id }, h('a', { href: item.href },
+                  h(Icon, { name: item.icon, size: 19 }), item.label, h(Icon, { name: 'chevronRight', size: 18 })));
+              })));
+          })));
+    }
     var interior = h('div', { className: 'kms-settings' },
       h('nav', { className: 'kms-settings__nav', 'aria-label': 'Разделы настроек' },
         sections.map(function (section, index) {
@@ -1924,15 +1994,22 @@
   }
 
   function SettingRow(props) {
+    var preview = props.preview;
+    var value = preview ? readSettingsPreview(preview.key)[preview.field] : undefined;
+    var description = value === undefined ? props.description : (preview.labels ? preview.labels[value] : value);
     return h('div', { className: 'kms-settingrow' },
       h('div', { className: 'kms-settingrow__text' },
         h('p', { lang: props.lang, className: 'kms-settingrow__label' }, props.label),
-        props.description ? h('p', { className: 'kms-settingrow__detail' }, renderParts(props.description)) : null),
+        description ? h('p', { className: 'kms-settingrow__detail' }, renderParts(description)) : null),
       props.children ? h('div', { className: 'kms-settingrow__value' }, props.children) : null);
   }
 
   function MemberList(props) {
     var items = props.items || [];
+    var invite = props.invitePreview;
+    var address = invite && readSettingsPreview(invite.key).email;
+    if (address) items = [{ name: address, meta: 'Ожидает ответа', pending: true,
+      actionLabel: 'Отменить приглашение', actionHref: invite.cancelHref }];
     if (!items.length) return h(EmptyState, { icon: 'users', title: props.emptyTitle || 'Нет участников', description: props.emptyDescription });
     return h('ul', { className: 'kms-settingslist', 'aria-label': props.label }, items.map(function (item) {
       return h('li', { key: item.name, className: 'kms-settingslist__row' },
@@ -1941,7 +2018,7 @@
         h('div', { className: 'kms-memberlist__person' },
           h('strong', null, item.name), item.meta ? h('span', null, item.meta) : null),
         item.role ? h('span', { className: 'kms-settingrow__detail' }, item.role) : null,
-        !props.readOnly && item.actionLabel ? h(Button, { variant: 'text', tone: item.danger ? 'danger' : undefined, onClick: item.onAction,
+        !props.readOnly && item.actionLabel ? h(Button, { variant: 'text', tone: item.danger ? 'danger' : undefined, onClick: item.onAction, href: item.actionHref,
           ariaLabel: item.actionLabel + ': ' + item.name }, item.actionLabel) : null);
     }));
   }
@@ -1958,8 +2035,177 @@
     { task: 'search', label: 'Поиск по смыслу', description: 'Поиск по смыслу и на других языках' }
   ];
 
+  // The workbench exercises these phone states locally. Production checks run with the selected provider.
+  function PhoneAiConnection(props) {
+    var [providerId, setProvider] = React.useState(props.provider || 'openai');
+    var [customAddress, setCustomAddress] = React.useState(props.address || '');
+    var [stage, setStage] = React.useState(props.state || 'empty');
+    var [message, setMessage] = React.useState(props.error || '');
+    var [models, setModels] = React.useState(props.models || []);
+    var provider = AI_PROVIDERS.find(function (item) { return item.value === providerId; });
+    var address = provider.address || customAddress;
+    var checking = stage === 'checking';
+    var form = React.useRef();
+    var timer = React.useRef();
+    var checked = React.useRef(false);
+    var usedKey = React.useRef(false);
+    var connectedHeading = React.useRef();
+    var disconnectDialog = React.useRef();
+    var disconnected = React.useRef(false);
+
+    React.useEffect(function () {
+      return function () { clearTimeout(timer.current); };
+    }, []);
+    React.useEffect(function () {
+      if (stage === 'empty' && disconnected.current) {
+        disconnected.current = false;
+        form.current?.querySelector('select')?.focus();
+      }
+      if (!checked.current) return;
+      if (stage === 'connected') connectedHeading.current?.focus();
+      else if (stage === 'invalid' || stage === 'unreachable') form.current?.querySelector('[aria-invalid=true]')?.focus();
+    }, [stage]);
+
+    function clearError() {
+      if (stage === 'invalid' || stage === 'unreachable') setStage('empty');
+    }
+
+    function selectProvider(event) {
+      setProvider(event.target.value);
+      clearError();
+    }
+
+    function check(event) {
+      event.preventDefault();
+      if (checking) return;
+      checked.current = true;
+      var key = event.currentTarget.querySelector('input[type=password]').value.trim();
+      var url;
+      try { url = new URL(address); } catch (_) { /* Invalid address stays available for correction. */ }
+      if (!url || !['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
+        setMessage('Введите полный адрес API, например https://example.test/v1.');
+        setStage('unreachable');
+        return;
+      }
+      var local = /^(localhost$|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)|\.local$/i.test(url.hostname);
+      if (!key && (providerId !== 'compatible' || !local)) {
+        setMessage('Введите ключ API для этого провайдера.');
+        setStage('invalid');
+        return;
+      }
+      usedKey.current = !!key;
+      setStage('checking');
+      timer.current = setTimeout(function () {
+        if (url.hostname.endsWith('.invalid')) {
+          setMessage('Адрес не отвечает. Проверьте адрес API и повторите.');
+          setStage('unreachable');
+        } else if (key === 'demo-rejected') {
+          setMessage('Провайдер отклонил ключ. Проверьте его и повторите.');
+          setStage('invalid');
+        } else {
+          setModels((props.presets || {})[providerId] || []);
+          setStage('connected');
+        }
+      }, 280);
+    }
+
+    function updateModel(task, changes) {
+      setModels(function (earlier) {
+        var row = earlier.find(function (item) { return item.task === task; }) || { task: task };
+        return earlier.filter(function (item) { return item.task !== task; }).concat(Object.assign({}, row, changes));
+      });
+    }
+
+    function closeDisconnect() {
+      disconnectDialog.current.close();
+    }
+
+    function disconnect() {
+      closeDisconnect();
+      checked.current = false;
+      usedKey.current = false;
+      disconnected.current = true;
+      setModels([]);
+      setStage('empty');
+    }
+
+    function withRecoveryBar(content, canResume) {
+      return props.recoveryTask ? h('div', { className: 'kms-ai-recovery' },
+        h(MobileBar, { title: 'Доступ к AI', subtitle: 'Аккаунт', titleHeading: true, more: false,
+          backLabel: 'К исходному экрану', backHref: canResume ? props.successHref : props.cancelHref }),
+        content) : content;
+    }
+
+    if (stage === 'connected') {
+      var recoveryModel = models.find(function (item) { return item.task === props.recoveryTask; });
+      var canResume = recoveryModel && !recoveryModel.unsupported && !!(recoveryModel.value || '').trim();
+      return withRecoveryBar(h('div', { className: 'kms-ai kms-ai--phone' },
+        h('div', { ref: connectedHeading, role: 'status', tabIndex: -1 },
+          h(SettingRow, { label: provider.label, description: address + (checked.current ? (usedKey.current ? ' · ключ скрыт' : ' · без ключа') : props.suffix ? ' · ключ •••• ' + props.suffix : '') },
+            h(Select, { tone: 'success' }, 'Подключено'))),
+        props.recoveryTask ? canResume
+          ? h(Notice, { title: 'Доступ к AI настроен', description: props.returnDescription, icon: 'check' },
+              h(Button, { href: props.successHref }, props.successLabel))
+          : h(Notice, { title: 'Для этой задачи нужна модель', description: 'Выберите модель ниже или подключите другого провайдера.', icon: 'warning', tone: 'warning' })
+          : null,
+        h('div', { className: 'kms-actions' },
+          h(Button, { variant: 'secondary', onClick: function () { checked.current = false; setStage('empty'); } }, 'Изменить подключение'),
+          props.disconnectDescription ? h(Button, { variant: 'text', tone: 'danger', hasPopup: 'dialog',
+            onClick: function () {
+              disconnectDialog.current.showModal();
+              disconnectDialog.current.querySelector('.kms-btn--primary')?.focus();
+            } }, 'Отключить')
+            : props.removeHref ? h(Button, { variant: 'text', tone: 'danger', href: props.removeHref }, 'Отключить') : null),
+        props.disconnectDescription ? h('dialog', { ref: disconnectDialog, className: 'kms-ai__disconnect',
+          role: 'alertdialog', 'aria-label': 'Отключить AI?' },
+          h(BottomSheet, { title: 'Отключить AI?', description: props.disconnectDescription,
+            role: 'presentation', modal: false, scrim: false, closable: false },
+            h('p', { className: 'kms-settingrow__detail' }, provider.label),
+            h(SheetActions, { stack: true },
+              h(Button, { variant: 'secondary', tone: 'danger', onClick: disconnect }, 'Отключить AI'),
+              h(Button, { onClick: closeDisconnect }, 'Отменить')))) : null,
+        h('div', { className: 'kms-ai__models', role: 'group', 'aria-label': 'Модели по задачам' },
+          h('p', { className: 'kms-ai__heading' }, 'Модели по задачам'),
+          AI_TASKS.map(function (task) {
+            var model = models.find(function (item) { return item.task === task.task; }) || {};
+            if (model.unsupported) return h(SettingRow, { key: task.task, label: task.label, description: model.note },
+              h(Select, null, 'Недоступно'));
+            var options = model.options || [];
+            var manual = model.manual || !options.length;
+            var label = task.label + (manual ? ' · ID модели' : ' · модель');
+            return h(SettingRow, { key: task.task, label: task.label, description: task.description },
+              manual ? h('div', { className: 'kms-ai__manual' },
+                h(Field, { key: 'manual', label: label, hideLabel: true, placeholder: 'ID модели', value: model.value, autoFocus: !!model.justOpened,
+                  onChange: function (event) { updateModel(task.task, { value: event.target.value }); } }),
+                options.length ? h(Button, { variant: 'text', onClick: function () { updateModel(task.task, { manual: false, value: options[0] }); } }, 'Выбрать из списка') : null)
+                : h(Field, { key: 'list', kind: 'select', label: label, hideLabel: true, value: model.value,
+                    options: options.concat([{ value: '__manual', label: 'Ввести вручную…' }]),
+                    onChange: function (event) {
+                      var value = event.target.value;
+                      updateModel(task.task, value === '__manual' ? { manual: true, justOpened: true, value: '' } : { value: value });
+                    } }));
+          }))), canResume);
+    }
+
+    return withRecoveryBar(h('form', { ref: form, className: 'kms-ai kms-ai--phone', 'aria-label': 'Подключение AI', 'aria-busy': checking ? 'true' : undefined, onSubmit: check },
+      h(Field, { kind: 'select', label: 'Провайдер', value: providerId, options: AI_PROVIDERS, disabled: checking, onChange: selectProvider }),
+      h(Field, { key: 'address-' + providerId, label: 'Адрес API', value: address, readOnly: !!provider.address, disabled: checking,
+        placeholder: 'https://', hint: provider.address ? 'Адрес задан провайдером.' : 'Введите адрес сервера API.',
+        error: stage === 'unreachable' ? message : undefined, onChange: function (event) { setCustomAddress(event.target.value); clearError(); } }),
+      h(Field, { key: 'key-' + providerId, label: 'Ключ API', kind: 'password', value: props.value, placeholder: 'Вставьте ключ',
+        autoComplete: 'off', disabled: checking, hint: providerId === 'compatible' ? 'Для сервера в локальной сети ключ можно не указывать.' : 'После сохранения ключ будет скрыт.',
+        error: stage === 'invalid' ? message : undefined, onChange: clearError }),
+      h('div', { className: 'kms-actions' },
+        h(Button, { type: 'submit', icon: checking ? 'refresh' : 'link', disabled: checking }, checking ? 'Проверяем подключение…' : 'Проверить подключение'),
+        props.cancelHref ? h(Button, { variant: 'secondary', href: props.cancelHref }, 'Отменить') : null),
+      h('p', { className: 'kms-settingrow__detail', role: 'status' }, checking
+        ? 'Проверяем адрес и ключ. Введённые данные сохранятся.'
+        : 'Подключение сохранится после успешной проверки.')));
+  }
+
   // The account's AI connection: provider, API address and key, checked before saving, then a model per task (ADR 0045).
   function AiConnection(props) {
+    if (props.layout === 'phone') return h(PhoneAiConnection, props);
     var state = props.state || 'empty';
     var provider = AI_PROVIDERS.filter(function (p) { return p.value === (props.provider || 'openai'); })[0] || AI_PROVIDERS[0];
     var compatible = provider.value === 'compatible';
@@ -2007,6 +2253,11 @@
   function SourceVersionList(props) {
     var items = props.items || [];
     if (!items.length) return h(EmptyState, { icon: 'page', title: props.emptyTitle || 'Источников правил нет', description: props.emptyDescription });
+    if (props.moduleForm) return h(PhoneSettingsForm, { label: 'Версии источников правил',
+      config: Object.assign({}, props.moduleForm, { icon: 'check', submitLabel: 'Сохранить версии',
+        fields: items.map(function (item) {
+          return { id: item.title, label: item.title + ' · версия', kind: 'select', value: item.version, options: item.versions };
+        }) }) });
     return h('ul', { className: 'kms-settingslist', 'aria-label': 'Источники правил' },
       items.map(function (item) {
         return h('li', { key: item.title },

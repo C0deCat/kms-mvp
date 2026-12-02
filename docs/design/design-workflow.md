@@ -20,6 +20,7 @@ Link canvas items in the records using the canvas URL plus a fragment. The links
 - [Audio recording processing](iterations/2026-12-01-audio-processing.md)
 - [Phone files, PDF, and recordings](iterations/2026-12-02-phone-files.md)
 - [Phone boards, chat, and dice](iterations/2026-12-02-phone-boards.md)
+- [Phone Settings and AI recovery](iterations/2026-12-02-phone-settings.md)
 - [Campaign search design directions](iterations/2026-11-27-campaign-search-directions.md)
 - [Direction C refinement](iterations/2026-11-28-campaign-search-refinement.md)
 

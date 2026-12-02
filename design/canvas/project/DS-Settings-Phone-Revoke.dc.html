@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Участники · подтвердить отзыв доступа Бориса</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden">
+  <x-import component-from-global-scope="Kms.Root" class-name="kms-phone-board__backdrop" inert="{{yes}}">
+    <x-import component-from-global-scope="Kms.MobileBar" title="Участники" title-heading="{{yes}}" back-href="#artboard-DS-Settings-Phone" back-label="К настройкам" more="{{no}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.SettingsWindow" layout="phone" section-label="Участники">
+    <x-import component-from-global-scope="Kms.Button" icon="mail" href="#artboard-DS-Settings-Phone-InviteStart">Пригласить участника</x-import>
+
+    <x-import component-from-global-scope="Kms.MemberList" label="Участники пространства" items="{{people}}" read-only="{{no}}"></x-import>
+<section aria-label="Приглашения"><h2>Приглашения</h2>
+    <x-import component-from-global-scope="Kms.MemberList" label="Ожидающие приглашения" items="{{pending}}" invite-preview="{{invitePreview}}" empty-title="Нет ожидающих приглашений" empty-description="Они появятся здесь после отправки."></x-import>
+</section></x-import>
+  </div>
+  </main>
+  </x-import>
+    <x-import component-from-global-scope="Kms.BottomSheet" title="Отозвать доступ у Бориса?" description="Борис больше не сможет открыть материалы пространства. Его личные заметки останутся в пространстве." close-href="#artboard-DS-Settings-Phone-Members" modal="{{no}}" role="alertdialog">
+    <x-import component-from-global-scope="Kms.SheetActions" stack="{{yes}}">
+    <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-Settings-Phone-Revoked" variant="secondary" tone="danger">Отозвать доступ</x-import>
+
+    <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-Settings-Phone-Members">Отменить</x-import>
+</x-import>
+</x-import>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "people": [
+        {
+          "name": "Вика",
+          "role": "Владелец пространства",
+          "meta": "Вы",
+          "you": true
+        },
+        {
+          "name": "Борис",
+          "role": "Участник",
+          "actionLabel": "Отозвать доступ",
+          "danger": true,
+          "actionHref": "#artboard-DS-Settings-Phone-Revoke"
+        },
+        {
+          "name": "Олег",
+          "role": "Участник",
+          "actionLabel": "Отозвать доступ",
+          "danger": true,
+          "actionHref": "#artboard-DS-Settings-Phone-RevokeOleg"
+        }
+      ],
+      "pending": [],
+      "invitePreview": {
+        "key": "weyrmouth/invite",
+        "cancelHref": "#artboard-DS-Settings-Phone-InviteCancelledAsk"
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

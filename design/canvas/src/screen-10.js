@@ -43,7 +43,7 @@ const creation = (returnTo, { unavailable, hint, next, aiRecovery } = {}) => she
   k('Field', { kind: 'file', label: 'Аудиофайл', value: '{{file}}', error: '{{error}}', accept: 'audio/*',
     buttonLabel: 'Выбрать аудиофайл', hint: 'M4A, MP3, WAV или OGG, до 2 ГБ.' }) +
   k('ModeChoice', { legend: 'Где распознать', options: '{{routes}}', value: '{{route}}' }) +
-  (aiRecovery ? button('Подключить AI', { icon: 'key', variant: 'secondary' }) : '') +
+  (aiRecovery ? button('Подключить AI', { icon: 'key', variant: 'secondary', href: aiRecovery }) : '') +
   actions(button('Создать и распознать', { href: next, unavailable, hint }),
     button('Отменить', { variant: 'secondary', href: returnTo })),
 { full: true, description: '«' + (returnTo === session ? title : standalone) + '». Транскрипт видите вы и владелец пространства.' });
@@ -84,8 +84,11 @@ export function boards() {
       { ...invalid, route: 'server' }),
     pb('TooLarge', 'Аудиозапись · превышен размер', 844, start(session, { unavailable: true, hint: 'Выберите файл не больше 2 ГБ.' }),
       { ...tooLarge, route: 'server' }),
-    pb('NoAI', 'Аудиозапись · нет доступа к AI', 844, start(session, { unavailable: true, hint: 'Подключите AI, чтобы распознать аудио на телефоне.', aiRecovery: true }),
+    pb('NoAI', 'Аудиозапись · нет доступа к AI', 844, start(session, { unavailable: true, hint: 'Подключите AI, чтобы распознать аудио на телефоне.', aiRecovery: '#artboard-DS-Settings-Phone-AudioAI' }),
       { ...selected, routes: noAI }),
+    pb('FileNoAI', 'Аудиозапись из библиотеки · нет доступа к AI', 844, start(list, {
+      unavailable: true, hint: 'Подключите AI, чтобы распознать аудио на телефоне.', aiRecovery: '#artboard-DS-Settings-Phone-FileAI',
+    }), { file: 'Голоса NPC.m4a · 22 МБ', routes: noAI }),
     pb('Uploading', 'Аудиозапись · загрузка', 844, { body: job('uploading', 'Загружается аудиофайл · 62%',
       'Распознавание начнётся, когда аудио загрузится.', button('К состоянию распознавания', { href: to('Status'), variant: 'secondary' }),
       { progress: '{{progress}}' }) }, info),

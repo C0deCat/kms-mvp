@@ -143,7 +143,7 @@ export function board(name, title, height, body, vals, { current, state = 'full'
 // and its content is clipped, as on a phone; `height` is then 844.
 // `scroll` shows the page scrolled down by that many pixels under the bar, as when the keyboard or a sheet is open.
 // `fullViewport` gives a spatial canvas the area under the bar and makes its backdrop inert when a sheet is open.
-export function phoneBoard(name, title, height, { bar = '', body = '', overlay = '', after = '', scroll = 0, fullViewport = false, inertBackdrop = false }, vals) {
+export function phoneBoard(name, title, height, { bar = '', body = '', overlay = '', after = '', scroll = 0, fullViewport = false, inertBackdrop = false, flushBody = false }, vals) {
   const all = Object.assign({ yes: true, no: false }, vals);
   let html = HEAD.replace('%TITLE%', title);
   if (fullViewport) html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">');
@@ -157,7 +157,7 @@ export function phoneBoard(name, title, height, { bar = '', body = '', overlay =
     ? '  <main style="display: flex; flex: 1 1 0; min-height: 0; min-width: 0">\n'
     : scroll
     ? '  <main style="flex: 1 1 0; min-height: 0; overflow: hidden; box-sizing: border-box; padding: 20px 16px 40px">\n'
-    : '  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">\n';
+    : '  <main style="flex: 1 0 auto; box-sizing: border-box' + (flushBody ? '' : '; padding: 20px 16px 40px') + '">\n';
   if (!fullViewport) html += '  <div style="display: flex; flex-direction: column; gap: 20px' + (scroll ? '; margin-top: -' + scroll + 'px' : '') + '">\n';
   html += strip(body) + '\n';
   if (!fullViewport) html += '  </div>\n';

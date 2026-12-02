@@ -1,9 +1,18 @@
-<!-- @dsCard group="Settings" height=430 -->
+<!-- @dsCard group="Settings" height=970 -->
 <style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
 <div id="root" style="padding: 16px"></div>
 <script>
 (function () {
   var h = React.createElement, K = window.Kms;
   ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h(K.SettingsWindow, { title:'Настройки', modal:false, scrim:false, active:'account', sections:[{ label:'', items:[{ id:'account', label:'Аккаунт' }, { id:'kms', label:'KMS' }] }, { label:'Пространство', items:[{ id:'workspace', label:'Общие' }] }] }, h('h3', null, 'Аккаунт'), h(K.SettingRow, { label:'Профиль', description:'Вика' }, h(K.Button, { variant:'secondary' }, 'Выйти')))));
+})();
+</script>
+
+<div id="phone-preview" style="padding: 16px;"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('phone-preview')).render(
+    h(K.Root, null, h('div', {className:'kms-phone',style:{width:358,maxWidth:'100%'}}, h(K.SettingsWindow,{layout:'phone',sections:[{items:[{id:'account',label:'Аккаунт',icon:'users',href:'#account'},{id:'kms',label:'KMS',icon:'settings',href:'#kms'}]},{label:'Пространство',items:[{id:'people',label:'Участники',icon:'users',href:'#people'}]}]}))));
 })();
 </script>

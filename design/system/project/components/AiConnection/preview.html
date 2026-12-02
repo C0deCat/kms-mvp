@@ -1,4 +1,4 @@
-<!-- @dsCard group="Settings" height=1180 -->
+<!-- @dsCard group="Settings" height=1720 -->
 <style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
 <div id="root" style="padding: 16px"></div>
 <script>
@@ -17,5 +17,14 @@
       { task: 'speech', unsupported: true, note: 'У Anthropic нет моделей распознавания речи. Распознавайте записи локальным помощником.' },
       { task: 'text', value: 'claude-sonnet', options: ['claude-sonnet', 'claude-haiku'] },
       { task: 'search', unsupported: true, note: 'У Anthropic нет моделей для поиска по смыслу. Точный поиск работает.' }] }))));
+})();
+</script>
+
+<div id="phone-preview" style="padding: 16px;"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  ReactDOM.createRoot(document.getElementById('phone-preview')).render(
+    h(K.Root, null, h('div', {className:'kms-phone',style:{width:358,maxWidth:'100%'}}, h(K.SettingsWindow,{layout:'phone',sectionLabel:'Доступ к AI'},h(K.AiConnection,{layout:'phone',state:'invalid',error:'Провайдер отклонил ключ. Проверьте его и повторите.'})))));
 })();
 </script>

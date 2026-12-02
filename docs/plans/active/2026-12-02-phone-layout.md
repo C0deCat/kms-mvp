@@ -46,18 +46,18 @@ Acceptance:
   - Chat, dice, the pin, and the roll log.
   - The dice block on a page, moved from Phase 3 (its desktop boards are on the screen 9 page).
   - The view-only notice.
-- [ ] **Phase 7: settings, screen 12.**
+- [x] **Phase 7: settings, screen 12.** Accepted in the [iteration record](../../design/iterations/2026-12-02-phone-settings.md): 59 phone Settings artboards and two adjacent recovery states.
   - The section list and its sections.
   - Members, revoking a member, and export.
-  - The AI connection and its failures. Resolve [F-26](../open-findings.md) by linking the recording and recap recovery actions and checking their return paths.
+  - The AI connection and its failures. Linked the recording and recap recovery actions and verified their return paths, closing [F-26](../open-findings.md).
   - The local helper shown as available on a computer only.
 - [ ] **Phase 8: milestone.** Update the screen map, the open findings, [kms-catalog.md](../../design-system/kms-catalog.md) and the [KMS MVP design plan](2026-11-27-kms-mvp-design.md). Run `$doc-gardening` and `$claude-design-sync`, then move this plan to `completed/`.
 
 ## Current State
 
-Branch `main`. Latest verified design commit `9c2e423` completes Phase 6. Phases 0–6 are done. The local canvas has 447 artboards and 103 components. The screen map shows Phone Accepted for 1, 3–11 and 13, Out of scope for 2, and Not started for 12. F-22 to F-26 are open.
+Branch `main`. Latest verified commit `61d6132` is the comparison snapshot for Phase 7. Phases 0–7 are done. The local canvas has 508 artboards and 103 components. The screen map shows Phone Accepted for 1 and 3–13, and Out of scope for 2. F-22 to F-25 are open. F-26 is closed.
 
-Phases 5 and 6 sync pending until Phase 8. The Phase 4 interim sync under [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md) is the published version: canvas `1796218007-9acf` and KMS Catalog `1796217706-505b`, both read back with no differences.
+Phases 5–7 sync pending until Phase 8. The Phase 4 interim sync under [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md) is the published version: canvas `1796218007-9acf` and KMS Catalog `1796217706-505b`, both read back with no differences.
 
 ## Decision Log
 
@@ -68,7 +68,7 @@ Phases 5 and 6 sync pending until Phase 8. The Phase 4 interim sync under [ADR 0
 
 The milestone was paused here on purpose. Any runtime can continue it from this section.
 
-**Start.** Read [AGENTS.md](../../../AGENTS.md), [ADR 0053](../../decisions/0053-phone-layout-scope.md) and [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md), this plan, and the phone iteration records for [shell and entry](../../design/iterations/2026-12-02-phone-shell-entry.md), [pages](../../design/iterations/2026-12-02-phone-pages.md), [databases](../../design/iterations/2026-12-02-phone-databases.md), [files and recordings](../../design/iterations/2026-12-02-phone-files.md) and [boards, chat, and dice](../../design/iterations/2026-12-02-phone-boards.md). Then run `$design-iteration` for the next open phase.
+**Start.** Read [AGENTS.md](../../../AGENTS.md), [ADR 0053](../../decisions/0053-phone-layout-scope.md) and [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md), this plan, and the phone iteration records for [shell and entry](../../design/iterations/2026-12-02-phone-shell-entry.md), [pages](../../design/iterations/2026-12-02-phone-pages.md), [databases](../../design/iterations/2026-12-02-phone-databases.md), [files and recordings](../../design/iterations/2026-12-02-phone-files.md), [boards, chat, and dice](../../design/iterations/2026-12-02-phone-boards.md) and [Settings and AI recovery](../../design/iterations/2026-12-02-phone-settings.md). Then follow the next open phase.
 
 **Per-phase workflow.**
 
@@ -102,4 +102,4 @@ The milestone was paused here on purpose. Any runtime can continue it from this 
 
 ## Next Step
 
-Paused after Phase 6. On resume, start Phase 7 with the phone Settings section list and the accepted desktop baseline on screen 12. Include members, export, the AI connection and its errors, and the computer-only helper. Link the audio and transcript recovery actions under [F-26](../open-findings.md). Stop again after Phase 7 acceptance.
+Paused after Phase 7. On resume, start Phase 8 with the milestone review of F-22 to F-25, the final harness checks, and the main KMS design plan update. Run `$doc-gardening` and the final `$claude-design-sync` using a runtime that can read and publish the Claude Design artifacts. Record the sync versions and move the plan to `completed/` when the milestone is accepted.

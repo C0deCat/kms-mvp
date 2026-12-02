@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Модуль НРИ · только просмотр</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh">
+    <x-import component-from-global-scope="Kms.MobileBar" title="Модуль НРИ" title-heading="{{yes}}" back-href="#artboard-DS-Settings-Phone-MemberList" back-label="К настройкам" more="{{no}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.SettingsWindow" layout="phone" section-label="Модуль НРИ">
+    <x-import component-from-global-scope="Kms.Notice" title="Только просмотр" description="Изменять настройки пространства может Вика, владелец пространства." icon="lock"></x-import>
+<section aria-label="Пак игровой системы"><h2>Пак игровой системы</h2>
+    <x-import component-from-global-scope="Kms.SettingRow" label="D&amp;D 2024" lang="en">
+    <x-import component-from-global-scope="Kms.Select" tone="success">Активен</x-import>
+</x-import>
+</section><section aria-label="Источники правил"><h2>Источники правил</h2>
+    <x-import component-from-global-scope="Kms.SourceVersionList" items="{{sources}}" read-only="{{yes}}" empty-description="Добавьте источник, чтобы выбрать его версию."></x-import>
+</section><section aria-label="Внешние справочники"><h2>Внешние справочники</h2>
+    <x-import component-from-global-scope="Kms.SettingRow" label="5etools" description="Поиск по заголовкам статей.">
+    <x-import component-from-global-scope="Kms.Select" tone="success">Включён</x-import>
+</x-import>
+</section></x-import>
+  </div>
+  </main>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "sources": [
+        {
+          "title": "Player’s Handbook",
+          "lang": "en",
+          "description": "Основные правила персонажей",
+          "version": "2024",
+          "versions": [
+            "2024",
+            "2014"
+          ]
+        },
+        {
+          "title": "Basic Rules",
+          "lang": "en",
+          "description": "Базовые правила",
+          "version": "2024",
+          "versions": [
+            "2024",
+            "2014"
+          ]
+        }
+      ],
+      "empty": [],
+      "serviceOptions": [
+        "Включён",
+        "Выключен"
+      ],
+      "moduleForm": {
+        "key": "weyrmouth/versions",
+        "submitHref": "#artboard-DS-Settings-Phone-ModuleSaved",
+        "cancelHref": "#artboard-DS-Settings-Phone-Module"
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

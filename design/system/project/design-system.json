@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Codex",
-    "at": "2026-12-02T15:58:04Z",
     "via": "Codex",
-    "note": "Phone boards (ADR 0053): camera-only board toolbar, pannable canvas, full-height chat and the phone page dice block"
+    "at": "2026-12-02T16:37:50Z",
+    "note": "Phone Settings page and account AI recovery (ADR 0053, ADR 0045)"
   },
   "layout": "files",
   "libraries": [

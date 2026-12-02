@@ -142,7 +142,7 @@ const making = (backHref) => k('TaskProgress', { title: 'Готовим черн
   description: 'Обычно до минуты. Черновик строится по сохранённым исправлениям. Транскрипт можно читать и редактировать.' },
 button('Отменить', { href: backHref, variant: 'secondary' }));
 const noAi = k('Notice', { icon: 'key', title: 'Для краткого содержания нужен доступ к AI',
-  description: 'Транскрипт и исправления сохранены.' }, button('Подключить AI', { icon: 'key', variant: 'secondary' }));
+  description: 'Транскрипт и исправления сохранены.' }, button('Подключить AI', { icon: 'key', variant: 'secondary', href: '#artboard-DS-Settings-Phone-RecapAI' }));
 const failed = k('Notice', { tone: 'warning', title: 'Сервис AI не ответил', description: 'Исправления в транскрипте сохранены.' },
 button('Повторить', { href: trTo('Generating'), variant: 'secondary', icon: 'refresh' }));
 const draftPhone = {
@@ -227,7 +227,11 @@ function phoneBoards() {
       head: { next: trTo('Draft'), hint: 'Открыть подготовленный черновик.' },
       notice: k('Notice', { icon: 'check', title: 'Черновик рекапа готов' }, button('Открыть черновик', { href: trTo('Draft') })),
     }) }, { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('NoAI', 'Транскрипт · нет доступа к AI', 1308, { body: recordingPage({ notice: noAi, head: { unavailable: true, hint: noAiHint } }) }, serverPhone),
+    pb('NoAI', 'Транскрипт · нет доступа к AI', 1331, { body: recordingPage({ notice: noAi, head: { unavailable: true, hint: noAiHint } }) },
+      { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
+    pb('AIRestored', 'Транскрипт · AI подключён', 1298, { body: recordingPage({ notice: k('Notice', {
+      icon: 'check', title: 'Доступ к AI настроен', description: 'Можно подготовить краткое содержание по сохранённым исправлениям.',
+    }) }) }, { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
     pb('Retry', 'Транскрипт · сбой подготовки рекапа', 1331, { body: recordingPage({ notice: failed }) },
       { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
     pb('Draft', 'Рекап · проверка черновика', 958, { bar: draftBar, body: draftPage() }, { ...draftPhone, draftRows: 7 }),

@@ -2964,7 +2964,7 @@
       "y": 3280
     },
     "DS-Transcript-Phone-NoAI.dc.html": {
-      "h": 1308,
+      "h": 1331,
       "page": "screen-11",
       "title": "Транскрипт · нет доступа к AI",
       "w": 390,
@@ -3770,6 +3770,494 @@
       "w": 390,
       "x": 23500,
       "y": 13600
+    },
+    "DS-Settings-Phone.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Настройки · разделы",
+      "w": 390,
+      "x": 0,
+      "y": 16100
+    },
+    "DS-Settings-Phone-MemberList.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Настройки участника · разделы",
+      "w": 390,
+      "x": 470,
+      "y": 16100
+    },
+    "DS-Settings-Phone-Account.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · профиль и AI",
+      "w": 390,
+      "x": 940,
+      "y": 16100
+    },
+    "DS-Settings-Phone-MemberAccount.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · профиль участника",
+      "w": 390,
+      "x": 1410,
+      "y": 16100
+    },
+    "DS-Settings-Phone-SignedOut.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Выход из аккаунта",
+      "w": 390,
+      "x": 1880,
+      "y": 16100
+    },
+    "DS-Settings-Phone-AI.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · подключение AI",
+      "w": 390,
+      "x": 2350,
+      "y": 16100
+    },
+    "DS-Settings-Phone-KeyCompatible.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · совместимый провайдер",
+      "w": 390,
+      "x": 2820,
+      "y": 16100
+    },
+    "DS-Settings-Phone-KeyChecking.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · проверка подключения",
+      "w": 390,
+      "x": 3290,
+      "y": 16100
+    },
+    "DS-Settings-Phone-KeyInvalid.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · ключ отклонён",
+      "w": 390,
+      "x": 3760,
+      "y": 16100
+    },
+    "DS-Settings-Phone-KeyUnreachable.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · адрес не отвечает",
+      "w": 390,
+      "x": 4230,
+      "y": 16100
+    },
+    "DS-Settings-Phone-KeyConnected.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · AI подключён",
+      "w": 390,
+      "x": 4700,
+      "y": 16100
+    },
+    "DS-Settings-Phone-ModelManual.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · ручной ввод модели",
+      "w": 390,
+      "x": 5170,
+      "y": 16100
+    },
+    "DS-Settings-Phone-ModelUnsupported.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · задача недоступна",
+      "w": 390,
+      "x": 5640,
+      "y": 16100
+    },
+    "DS-Settings-Phone-AIDisconnect.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · подтвердить отключение AI",
+      "w": 390,
+      "x": 6110,
+      "y": 16100
+    },
+    "DS-Settings-Phone-MemberAI.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт участника · подключение AI",
+      "w": 390,
+      "x": 6580,
+      "y": 16100
+    },
+    "DS-Settings-Phone-AudioAI.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "AI · переход из аудиозаписи сессии",
+      "w": 390,
+      "x": 7050,
+      "y": 16100
+    },
+    "DS-Settings-Phone-AudioAIConnected.dc.html": {
+      "h": 865,
+      "page": "screen-12",
+      "title": "AI · возвращение к аудиозаписи сессии",
+      "w": 390,
+      "x": 7520,
+      "y": 16100
+    },
+    "DS-Settings-Phone-FileAI.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "AI · переход из выбранного файла",
+      "w": 390,
+      "x": 7990,
+      "y": 16100
+    },
+    "DS-Settings-Phone-RecapAI.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "AI · переход из транскрипта",
+      "w": 390,
+      "x": 8460,
+      "y": 16100
+    },
+    "DS-Settings-Phone-RecapAIConnected.dc.html": {
+      "h": 886,
+      "page": "screen-12",
+      "title": "AI · возвращение к транскрипту",
+      "w": 390,
+      "x": 8930,
+      "y": 16100
+    },
+    "DS-Settings-Phone-SearchAI.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "AI · переход из поиска",
+      "w": 390,
+      "x": 9400,
+      "y": 16100
+    },
+    "DS-Settings-Phone-Kms.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "KMS · настройки интерфейса",
+      "w": 390,
+      "x": 9870,
+      "y": 16100
+    },
+    "DS-Settings-Phone-MemberKms.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "KMS · настройки участника",
+      "w": 390,
+      "x": 10340,
+      "y": 16100
+    },
+    "DS-Settings-Phone-Helper.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "KMS · локальный помощник",
+      "w": 390,
+      "x": 10810,
+      "y": 16100
+    },
+    "DS-Settings-Phone-MemberHelper.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "KMS · локальный помощник участника",
+      "w": 390,
+      "x": 11280,
+      "y": 16100
+    },
+    "DS-Settings-Phone-Workspace.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Пространство · общие настройки",
+      "w": 390,
+      "x": 11750,
+      "y": 16100
+    },
+    "DS-Settings-Phone-Rename.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Пространство · название и описание",
+      "w": 390,
+      "x": 12220,
+      "y": 16100
+    },
+    "DS-Settings-Phone-Renamed.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Пространство · имя сохранено",
+      "w": 390,
+      "x": 12690,
+      "y": 16100
+    },
+    "DS-Settings-Phone-MemberWorkspace.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Пространство · вид участника",
+      "w": 390,
+      "x": 13160,
+      "y": 16100
+    },
+    "DS-Settings-Phone-Members.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники и приглашения",
+      "w": 390,
+      "x": 13630,
+      "y": 16100
+    },
+    "DS-Settings-Phone-InviteStart.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · новое приглашение",
+      "w": 390,
+      "x": 14100,
+      "y": 16100
+    },
+    "DS-Settings-Phone-InviteError.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · адрес с ошибкой",
+      "w": 390,
+      "x": 14570,
+      "y": 16100
+    },
+    "DS-Settings-Phone-InviteSent.dc.html": {
+      "h": 861,
+      "page": "screen-12",
+      "title": "Участники · приглашение отправлено",
+      "w": 390,
+      "x": 15040,
+      "y": 16100
+    },
+    "DS-Settings-Phone-InviteCancelledAsk.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · отменить приглашение",
+      "w": 390,
+      "x": 15510,
+      "y": 16100
+    },
+    "DS-Settings-Phone-InviteCancelled.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · приглашение отменено",
+      "w": 390,
+      "x": 15980,
+      "y": 16100
+    },
+    "DS-Settings-Phone-Revoke.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · подтвердить отзыв доступа Бориса",
+      "w": 390,
+      "x": 16450,
+      "y": 16100
+    },
+    "DS-Settings-Phone-Revoked.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · доступ Бориса отозван",
+      "w": 390,
+      "x": 16920,
+      "y": 16100
+    },
+    "DS-Settings-Phone-RevokeOleg.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · подтвердить отзыв доступа Олега",
+      "w": 390,
+      "x": 17390,
+      "y": 16100
+    },
+    "DS-Settings-Phone-RevokedOleg.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · доступ Олега отозван",
+      "w": 390,
+      "x": 17860,
+      "y": 16100
+    },
+    "DS-Settings-Phone-MemberPeople.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · только просмотр",
+      "w": 390,
+      "x": 18330,
+      "y": 16100
+    },
+    "DS-Settings-Phone-Files.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Пространство · доступ к файлам",
+      "w": 390,
+      "x": 18800,
+      "y": 16100
+    },
+    "DS-Settings-Phone-FilesSaved.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Пространство · правила доступа сохранены",
+      "w": 390,
+      "x": 19270,
+      "y": 16100
+    },
+    "DS-Settings-Phone-MemberFiles.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Доступ к файлам · только просмотр",
+      "w": 390,
+      "x": 19740,
+      "y": 16100
+    },
+    "DS-Settings-Phone-ExportStart.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Экспорт · начать",
+      "w": 390,
+      "x": 20210,
+      "y": 16100
+    },
+    "DS-Settings-Phone-Export.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Экспорт · подготовка",
+      "w": 390,
+      "x": 20680,
+      "y": 16100
+    },
+    "DS-Settings-Phone-ExportError.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Экспорт · ошибка",
+      "w": 390,
+      "x": 21150,
+      "y": 16100
+    },
+    "DS-Settings-Phone-ExportDone.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Экспорт · архив готов",
+      "w": 390,
+      "x": 21620,
+      "y": 16100
+    },
+    "DS-Settings-Phone-Module.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · пак и источники",
+      "w": 390,
+      "x": 22090,
+      "y": 16100
+    },
+    "DS-Settings-Phone-ModuleEmpty.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · источников нет",
+      "w": 390,
+      "x": 22560,
+      "y": 16100
+    },
+    "DS-Settings-Phone-ModuleOffline.dc.html": {
+      "h": 873,
+      "page": "screen-12",
+      "title": "Модуль НРИ · справочник недоступен",
+      "w": 390,
+      "x": 23030,
+      "y": 16100
+    },
+    "DS-Settings-Phone-MemberModule.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · только просмотр",
+      "w": 390,
+      "x": 23500,
+      "y": 16100
+    },
+    "DS-Audio-Phone-FileNoAI.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись из библиотеки · нет доступа к AI",
+      "w": 390,
+      "x": 7990,
+      "y": 3100
+    },
+    "DS-Transcript-Phone-AIRestored.dc.html": {
+      "h": 1298,
+      "page": "screen-11",
+      "title": "Транскрипт · AI подключён",
+      "w": 390,
+      "x": 12690,
+      "y": 3280
+    },
+    "DS-Settings-Phone-ModuleSaved.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · версии сохранены",
+      "w": 390,
+      "x": 23970,
+      "y": 16100
+    },
+    "DS-Settings-Phone-ModuleSource.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · выбор источника",
+      "w": 390,
+      "x": 24440,
+      "y": 16100
+    },
+    "DS-Settings-Phone-ModuleAddedBook.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · добавлена книга правил",
+      "w": 390,
+      "x": 24910,
+      "y": 16100
+    },
+    "DS-Settings-Phone-ModuleAddedBasic.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · добавлены базовые правила",
+      "w": 390,
+      "x": 25380,
+      "y": 16100
+    },
+    "DS-Settings-Phone-ModuleBookSaved.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · версия книги сохранена",
+      "w": 390,
+      "x": 25850,
+      "y": 16100
+    },
+    "DS-Settings-Phone-ModuleBasicSaved.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · версия базовых правил сохранена",
+      "w": 390,
+      "x": 26320,
+      "y": 16100
+    },
+    "DS-Settings-Phone-MemberAIConnected.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт участника · AI подключён",
+      "w": 390,
+      "x": 26790,
+      "y": 16100
+    },
+    "DS-Settings-Phone-MemberAIDisconnect.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт участника · подтвердить отключение AI",
+      "w": 390,
+      "x": 27260,
+      "y": 16100
     }
   },
   "createdOnFiles": {
@@ -3779,7 +4267,7 @@
   "designSystems": [
     {
       "artifact": "https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ",
-      "copiedAt": "2026-12-02T13:21:50Z",
+      "copiedAt": "2026-12-02T17:06:41Z",
       "namespace": "kms",
       "title": "KMS Catalog",
       "version": "1796217706-505b"
@@ -4369,7 +4857,68 @@
     "DS-Board-Phone-DiceAdded.dc.html",
     "DS-Board-Phone-DiceHpEdit.dc.html",
     "DS-Board-Phone-DiceEdit.dc.html",
-    "DS-Board-Phone-DiceEditError.dc.html"
+    "DS-Board-Phone-DiceEditError.dc.html",
+    "DS-Settings-Phone.dc.html",
+    "DS-Settings-Phone-MemberList.dc.html",
+    "DS-Settings-Phone-Account.dc.html",
+    "DS-Settings-Phone-MemberAccount.dc.html",
+    "DS-Settings-Phone-SignedOut.dc.html",
+    "DS-Settings-Phone-AI.dc.html",
+    "DS-Settings-Phone-KeyCompatible.dc.html",
+    "DS-Settings-Phone-KeyChecking.dc.html",
+    "DS-Settings-Phone-KeyInvalid.dc.html",
+    "DS-Settings-Phone-KeyUnreachable.dc.html",
+    "DS-Settings-Phone-KeyConnected.dc.html",
+    "DS-Settings-Phone-ModelManual.dc.html",
+    "DS-Settings-Phone-ModelUnsupported.dc.html",
+    "DS-Settings-Phone-AIDisconnect.dc.html",
+    "DS-Settings-Phone-MemberAI.dc.html",
+    "DS-Settings-Phone-AudioAI.dc.html",
+    "DS-Settings-Phone-AudioAIConnected.dc.html",
+    "DS-Settings-Phone-FileAI.dc.html",
+    "DS-Settings-Phone-RecapAI.dc.html",
+    "DS-Settings-Phone-RecapAIConnected.dc.html",
+    "DS-Settings-Phone-SearchAI.dc.html",
+    "DS-Settings-Phone-Kms.dc.html",
+    "DS-Settings-Phone-MemberKms.dc.html",
+    "DS-Settings-Phone-Helper.dc.html",
+    "DS-Settings-Phone-MemberHelper.dc.html",
+    "DS-Settings-Phone-Workspace.dc.html",
+    "DS-Settings-Phone-Rename.dc.html",
+    "DS-Settings-Phone-Renamed.dc.html",
+    "DS-Settings-Phone-MemberWorkspace.dc.html",
+    "DS-Settings-Phone-Members.dc.html",
+    "DS-Settings-Phone-InviteStart.dc.html",
+    "DS-Settings-Phone-InviteError.dc.html",
+    "DS-Settings-Phone-InviteSent.dc.html",
+    "DS-Settings-Phone-InviteCancelledAsk.dc.html",
+    "DS-Settings-Phone-InviteCancelled.dc.html",
+    "DS-Settings-Phone-Revoke.dc.html",
+    "DS-Settings-Phone-Revoked.dc.html",
+    "DS-Settings-Phone-RevokeOleg.dc.html",
+    "DS-Settings-Phone-RevokedOleg.dc.html",
+    "DS-Settings-Phone-MemberPeople.dc.html",
+    "DS-Settings-Phone-Files.dc.html",
+    "DS-Settings-Phone-FilesSaved.dc.html",
+    "DS-Settings-Phone-MemberFiles.dc.html",
+    "DS-Settings-Phone-ExportStart.dc.html",
+    "DS-Settings-Phone-Export.dc.html",
+    "DS-Settings-Phone-ExportError.dc.html",
+    "DS-Settings-Phone-ExportDone.dc.html",
+    "DS-Settings-Phone-Module.dc.html",
+    "DS-Settings-Phone-ModuleEmpty.dc.html",
+    "DS-Settings-Phone-ModuleOffline.dc.html",
+    "DS-Settings-Phone-MemberModule.dc.html",
+    "DS-Audio-Phone-FileNoAI.dc.html",
+    "DS-Transcript-Phone-AIRestored.dc.html",
+    "DS-Settings-Phone-ModuleSaved.dc.html",
+    "DS-Settings-Phone-ModuleSource.dc.html",
+    "DS-Settings-Phone-ModuleAddedBook.dc.html",
+    "DS-Settings-Phone-ModuleAddedBasic.dc.html",
+    "DS-Settings-Phone-ModuleBookSaved.dc.html",
+    "DS-Settings-Phone-ModuleBasicSaved.dc.html",
+    "DS-Settings-Phone-MemberAIConnected.dc.html",
+    "DS-Settings-Phone-MemberAIDisconnect.dc.html"
   ],
   "pages": [
     {

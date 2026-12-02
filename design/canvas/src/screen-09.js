@@ -330,7 +330,8 @@ function phoneDrawer(data) {
         sessions: phoneSession(), random: phoneDatabase('Random') })
     + k('NavGroup', { label: 'Файлы' }, player ? navItem('folder', 'Правила', '#artboard-DS-Files-Phone-Player')
       : navItem('files', 'Все файлы', '#artboard-DS-Files-Phone'))
-    + k('SidebarFooter', {}, k('NavItem', { variant: 'account', label: player ? 'Борис' : 'Вика' })));
+    + k('SidebarFooter', {}, (player ? navItem('settings', 'Настройки', '#artboard-DS-Settings-Phone-MemberList') : '')
+      + k('NavItem', { variant: 'account', label: player ? 'Борис' : 'Вика' })));
 }
 
 function phoneBoardInfo(data) {

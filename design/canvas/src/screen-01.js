@@ -217,7 +217,7 @@ const drawer = k('MobileDrawer', { closeHref: phoneTo() },
   + k('NavGroup', { label: 'Файлы' }, navItem('files', 'Все файлы', { count: 126, href: '#artboard-DS-Files-Phone' })
     + navItem('folder', 'Правила', { count: 18, indent: true, href: '#artboard-DS-Files-Phone-Rules' })
     + navItem('folder', 'Аудиозаписи', { count: 13, indent: true, href: '#artboard-DS-Files-Phone-Recordings' }))
-  + k('SidebarFooter', {}, k('NavItem', { as: 'button', icon: 'settings', label: 'Настройки', ariaLabel: 'Настройки пространства' }) + k('NavItem', { variant: 'account', label: 'Вика' })));
+  + k('SidebarFooter', {}, k('NavItem', { icon: 'settings', label: 'Настройки', href: '#artboard-DS-Settings-Phone' }) + k('NavItem', { variant: 'account', label: 'Вика' })));
 
 const phoneCreate = k('BottomSheet', { title: 'Новое пространство', full: true,
   description: 'Вы станете владельцем пространства. Участников можно пригласить потом в Настройках › Участники.' },
