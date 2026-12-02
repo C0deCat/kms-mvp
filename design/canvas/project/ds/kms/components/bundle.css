@@ -1215,6 +1215,8 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-phone .kms-access__level { padding-inline: var(--space-10); }
 .kms-phone .kms-access__check { align-items: center; }
 .kms-dbpanel--sheet { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.kms-dbpanel--sheet .kms-filterline { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto; }
+.kms-dbpanel--sheet .kms-filterline > :nth-child(3) { grid-column: 1 / -1; grid-row: 2; }
 .kms-phone .kms-crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-block: -10px; }
 .kms-phone .kms-record__title, .kms-phone .kms-attach__name, .kms-phone .kms-attach__open, .kms-phone .kms-quote__open, .kms-phone .kms-linkedview__title a, .kms-phone .kms-db__tabs a { display: inline-flex; align-items: center; min-height: 44px; }
 .kms-phone .kms-rolebtn { min-height: 44px; }

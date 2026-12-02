@@ -1,5 +1,6 @@
 // Screen 13 · Sign-in and Invitation on a phone (ADR 0053). Rebuild with `npm run design:build -- --page screen-13`.
 // DS-Auth-SignIn, DS-Auth-Invite, DS-Auth-Revoked and DS-Auth-States stay hand-made.
+// The six DS-Auth-States cards have their own phone boards (F-22).
 import { phoneBoard, mount as k } from '../../../tools/design/lib/artboard.js';
 
 export const page = 'screen-13';
@@ -54,5 +55,42 @@ export function boards() {
       account: { ...account, switchLabel: 'Войти другим аккаунтом' },
       workspaces: [{ name: 'Хроники Тальмара', meta: 'Участник · 6 участников' }, { name: 'Личные заметки', meta: 'Владелец' }],
     }),
+    // The other sign-in and invitation states of DS-Auth-States (F-22).
+    phoneBoard('DS-Auth-Phone-Expired', 'Приглашение истекло · телефон', 844, {
+      body: card({ icon: 'clock', title: 'Это приглашение больше не действует',
+        description: 'Приглашения действуют 7 дней, и владелец пространства может отменить их раньше. Попросите Вику прислать новое.', account: '{{account}}' },
+        k('Button', { variant: 'secondary', size: 'lg', href: '#artboard-DS-Home-Phone' }, 'К моим пространствам')),
+    }, { account }),
+
+    phoneBoard('DS-Auth-Phone-OtherAccount', 'Приглашение на другой адрес · телефон', 844, {
+      body: card({ icon: 'mail', tone: 'warning', title: 'Приглашение отправлено на другой адрес', description: '{{otherDesc}}', account: '{{account}}' },
+        k('GoogleButton', {}, 'Войти другим аккаунтом')),
+    }, {
+      account: { name: 'Борис Ким', email: 'b.kim@work.example', switchLabel: false },
+      otherDesc: ['Вика пригласила ', { strong: 'b•••@example.com' }, ', а вы вошли как b.kim@work.example. Войдите нужным аккаунтом или попросите Вику пригласить этот адрес.'],
+    }),
+
+    phoneBoard('DS-Auth-Phone-AlreadyMember', 'Приглашение уже принято · телефон', 844, {
+      body: card({ icon: 'check', title: 'Вы уже участник «Пепел Вейрмута»',
+        description: 'Вы приняли это приглашение 1 декабря. Повторно принимать его не нужно.', account: '{{account}}' },
+        k('Button', { size: 'lg', href: '#artboard-DS-Home-Phone' }, 'Открыть пространство')),
+    }, { account }),
+
+    phoneBoard('DS-Auth-Phone-Declined', 'Приглашение отклонено · телефон', 844, {
+      body: card({ icon: 'close', title: 'Вы отклонили приглашение в «Пепел Вейрмута»',
+        description: 'Ссылка больше не действует. Если передумаете, попросите Вику пригласить вас снова.', account: '{{account}}' },
+        k('Button', { variant: 'secondary', size: 'lg', href: '#artboard-DS-Home-Phone' }, 'К моим пространствам')),
+    }, { account }),
+
+    phoneBoard('DS-Auth-Phone-Pending', 'Вход · телефон, окно Google', 844, {
+      body: card({ title: 'Вход в KMS', description: 'Завершите вход в окне Google. Если окна не видно, вернитесь на вкладку с ним.' },
+        k('GoogleButton', { state: 'pending' })),
+    }, {}),
+
+    phoneBoard('DS-Auth-Phone-Offline', 'Нет связи · телефон', 844, {
+      body: card({ icon: 'cloudOff', tone: 'warning', title: 'Нет связи с KMS',
+        description: 'Проверьте интернет и повторите. Ссылка из приглашения остаётся действительной до 8 декабря.' },
+        k('Button', { variant: 'secondary', size: 'lg', icon: 'refresh', href: '#artboard-DS-Auth-Phone-Invite' }, 'Повторить')),
+    }, {}),
   ];
 }

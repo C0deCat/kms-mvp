@@ -52,12 +52,13 @@ Acceptance:
   - The AI connection and its failures. Linked the recording and recap recovery actions and verified their return paths, closing [F-26](../open-findings.md).
   - The local helper shown as available on a computer only.
 - [ ] **Phase 8: milestone.** Update the screen map, the open findings, [kms-catalog.md](../../design-system/kms-catalog.md) and the [KMS MVP design plan](2026-11-27-kms-mvp-design.md). Run `$doc-gardening` and `$claude-design-sync`, then move this plan to `completed/`.
+  - Accepted in the [iteration record](../../design/iterations/2026-12-02-phone-milestone.md): six phone sign-in states close F-22, the phone filter sheet gives values a full-width row and closes F-23, and the 44 px block-access labels close F-25. F-24 stays open for its own desktop and phone iteration.
 
 ## Current State
 
-Branch `main`. Latest verified design commit `7365664` completes Phase 7. Phases 0–7 are done. The local canvas has 508 artboards and 103 components. The screen map shows Phone Accepted for 1 and 3–13, and Out of scope for 2. F-22 to F-25 are open. F-26 is closed.
+Branch `main`. Latest verified design commit `6f83d85`; the Phase 8 design work is committed on top of it. Phases 0–7 are done, and Phase 8's findings are accepted. The local canvas has 514 artboards, 321 of them phone boards, and 103 components. The screen map shows Phone Accepted for 1 and 3–13, and Out of scope for 2. F-22, F-23, F-25 and F-26 are closed. F-24 is open.
 
-Phases 5–7 sync pending until Phase 8. The Phase 4 interim sync under [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md) is the published version: canvas `1796218007-9acf` and KMS Catalog `1796217706-505b`, both read back with no differences.
+Phases 5–8 sync pending. The Phase 4 interim sync under [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md) is the published version: canvas `1796218007-9acf` and KMS Catalog `1796217706-505b`, both read back with no differences.
 
 ## Decision Log
 
@@ -102,4 +103,4 @@ The milestone was paused here on purpose. Any runtime can continue it from this 
 
 ## Next Step
 
-Paused after Phase 7. On resume, start Phase 8 with the milestone review of F-22 to F-25, the final harness checks, and the main KMS design plan update. Run `$doc-gardening` and the final `$claude-design-sync` using a runtime that can read and publish the Claude Design artifacts. Record the sync versions and move the plan to `completed/` when the milestone is accepted.
+Run `$doc-gardening` and the final `$claude-design-sync`, record the sync versions, update the [KMS MVP design plan](2026-11-27-kms-mvp-design.md), and move this plan to `completed/`.

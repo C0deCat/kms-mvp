@@ -12,10 +12,10 @@
   },
   "groups": [],
   "lastChange": {
-    "by": "Codex",
-    "via": "Codex",
-    "at": "2026-12-02T16:37:50Z",
-    "note": "Phone Settings page and account AI recovery (ADR 0053, ADR 0045)"
+    "by": "Claude",
+    "via": "Claude Code",
+    "at": "2026-12-02T17:19:19Z",
+    "note": "FilterBuilder phone sheet gives the value a full-width row (F-23, ADR 0053)"
   },
   "layout": "files",
   "libraries": [

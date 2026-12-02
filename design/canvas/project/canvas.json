@@ -4258,6 +4258,54 @@
       "w": 390,
       "x": 27260,
       "y": 16100
+    },
+    "DS-Auth-Phone-Expired.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Приглашение истекло · телефон",
+      "w": 390,
+      "x": 2350,
+      "y": 1940
+    },
+    "DS-Auth-Phone-OtherAccount.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Приглашение на другой адрес · телефон",
+      "w": 390,
+      "x": 2820,
+      "y": 1940
+    },
+    "DS-Auth-Phone-AlreadyMember.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Приглашение уже принято · телефон",
+      "w": 390,
+      "x": 3290,
+      "y": 1940
+    },
+    "DS-Auth-Phone-Declined.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Приглашение отклонено · телефон",
+      "w": 390,
+      "x": 3760,
+      "y": 1940
+    },
+    "DS-Auth-Phone-Pending.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Вход · телефон, окно Google",
+      "w": 390,
+      "x": 4230,
+      "y": 1940
+    },
+    "DS-Auth-Phone-Offline.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Нет связи · телефон",
+      "w": 390,
+      "x": 4700,
+      "y": 1940
     }
   },
   "createdOnFiles": {
@@ -4918,7 +4966,13 @@
     "DS-Settings-Phone-ModuleBookSaved.dc.html",
     "DS-Settings-Phone-ModuleBasicSaved.dc.html",
     "DS-Settings-Phone-MemberAIConnected.dc.html",
-    "DS-Settings-Phone-MemberAIDisconnect.dc.html"
+    "DS-Settings-Phone-MemberAIDisconnect.dc.html",
+    "DS-Auth-Phone-Expired.dc.html",
+    "DS-Auth-Phone-OtherAccount.dc.html",
+    "DS-Auth-Phone-AlreadyMember.dc.html",
+    "DS-Auth-Phone-Declined.dc.html",
+    "DS-Auth-Phone-Pending.dc.html",
+    "DS-Auth-Phone-Offline.dc.html"
   ],
   "pages": [
     {
