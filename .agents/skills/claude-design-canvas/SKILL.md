@@ -7,7 +7,7 @@ description: Author and edit KMS MVP artboards in the Claude Design canvas forma
 
 The canvas in `design/canvas/project/` uses the Claude Design canvas format. The `references/` folder is a verbatim copy of the format guide that the Design artifact type publishes next to the canvas, so every agent can read it without claude.ai access ([ADR 0040](../../../docs/decisions/0040-agent-neutral-design-workflow.md)).
 
-- **Source:** the `SKILL.md` and `artifact-type/reference/*.md` files of the [KMS MVP canvas](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri), copied at canvas version `1796191606-40c4` and checked unchanged at `1796194592-53a2` (type release `1796193933-22a0`). `$claude-design-sync` refreshes the copy at each milestone sync. Do not edit the copies by hand.
+- **Source:** the `SKILL.md` and `artifact-type/reference/*.md` files of the [KMS MVP canvas](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri), copied at canvas version `1796191606-40c4` and checked unchanged at `1796210481-8c5c` (type release `1796193933-22a0`). `$claude-design-sync` refreshes the copy at each milestone sync. Do not edit the copies by hand.
 - **Scope:** the copies are written for an agent that works on claude.ai through the Artifact tool. Here the canvas is edited locally and synced at milestone end ([ADR 0037](../../../docs/decisions/0037-local-design-sync-at-milestones.md)). Read them for the file format and design craft. Skip what concerns publishing calls, the artifact database, comments, rooms, uploads by id and `type_url`: `$claude-design-sync` covers publishing.
 
 ## What to Read

@@ -10,11 +10,11 @@ Revise the GM screen and group board using the local artboards. Vika can open or
 - [x] Update KMS Catalog and rebuild screen 9.
 - [x] Inspect local renders and verify the affected states and handoffs.
 - [x] Complete independent review and dialogue acceptance and record the findings.
-- [ ] Publish and read back the artifacts in a sync-capable runtime.
+- [x] Publish and read back the artifacts in a sync-capable runtime.
 
 ## Current State
 
-Branch `main`. Latest verified design commit `410c9e3`. Screen 9 is Accepted locally on 37 artboards. All 298 tests passed. Sync pending since `410c9e3`. This runtime has no Claude Design artifact read and publish tool. The prior published canvas is `1796194592-53a2` with KMS Catalog `1796194575-a0ba`.
+Branch `main`. Latest verified design commit `2237444`. Screen 9 is Accepted on 37 artboards. `design:check` reports 194 artboards with zero errors and warnings, and all 298 tests pass. The revision is synced as canvas `1796210481-8c5c` and KMS Catalog `1796210415-4e87`. Neither artifact had edits made on claude.ai since the last sync, and every published file reads back with the same sha256 as the repository. The canvas type is still release `1796193933-22a0`, and its reference files are unchanged.
 
 ## Decision Log
 
@@ -23,4 +23,4 @@ Branch `main`. Latest verified design commit `410c9e3`. Screen 9 is Accepted loc
 
 ## Next Step
 
-Publish the Catalog and canvas and read them back using the [milestone sync workflow](../../development/design-workbench.md#syncing-with-claude-design).
+None. The plan is complete. The [KMS MVP design plan](../active/2026-11-27-kms-mvp-design.md) holds the next step.

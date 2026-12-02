@@ -86,7 +86,7 @@ The `$impeccable` shape pass fixed the desk workflow around the canvas. The user
 
 ### Links and Scope
 
-- [Screen 9 local canvas page](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-09) contains 37 artboards. The milestone sync makes the new fragments available in Claude Design.
+- [Screen 9 local canvas page](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-09) contains 37 artboards, published in canvas `1796210481-8c5c`.
 - [Created](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-Created), [workspace navigation](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-GmNav), and [private access](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-GmAccess) cover the GM entry, navigation and privacy. The session handoff uses [Session 14](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-Plan) and [Session 15](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-Empty).
 - [Chat with the dice form hidden](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-GmChat), [menu](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-ChatMenu), [temporary](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-DiceOpen) and [pinned](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-DicePinned) forms, [a result](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-Roll), [command error](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-RollCommandError), [form error](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-RollError), [roll log](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-RollLog), and [plain chat](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-NoModule) cover the dice extension.
 - [Group access](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-Share), [player chat](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-PlayerChat), [the player's peek from chat](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-PlayerPeekFromChat), and [closed board](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-NoAccess) cover roles and return paths.
@@ -124,4 +124,4 @@ Accepted on local artboards under [ADR 0025](../../decisions/0025-acceptance-on-
 
 ### Open Findings
 
-None new. Claude Design publication is pending and tracked in the [active milestone plan](../../plans/active/2026-12-02-screen-09-full-viewport.md).
+None new. Synced to Claude Design as canvas `1796210481-8c5c` with KMS Catalog `1796210415-4e87`. See the [completed plan](../../plans/completed/2026-12-02-screen-09-full-viewport.md).
