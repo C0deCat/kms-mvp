@@ -66,7 +66,7 @@ A phase is done when:
 
 ## Current State
 
-Branch `main`. Latest verified commit `1c66779`. Phase 0 is in progress: the decisions, the registry and the plan are written, and no code exists yet. The registry lists 102 desktop items: 98 `auto`, 1 `manual` and 3 `release`. The harness map gains rows for `apps/`, `packages/` and `tests/e2e/` in the phases that create them, because every row must match a tracked file.
+Branch `main`. Latest verified commit `5b4c048`. Phase 0 is done: the decisions, the registry, the plan and the validator check are committed, and harness checks pass. No code exists yet. The registry lists 102 desktop items: 98 `auto`, 1 `manual` and 3 `release`. The harness map gains rows for `apps/`, `packages/` and `tests/e2e/` in the phases that create them, because every row must match a tracked file.
 
 ## Decision Log
 
