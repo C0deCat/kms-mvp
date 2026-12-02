@@ -88,7 +88,9 @@ stacks are on the brand colors and typography pages). Where the design
 carries the Claude or Anthropic marks: the Claude Spark appears once per
 surface, never rotated, distorted or in a lockup; the Claude logo is dark
 on light and light on dark, with clearspace, at its native aspect ratio;
-Claude and Anthropic marks appear in sequence, never combined.
+Claude and Anthropic marks appear in sequence, never combined. In a mockup
+of Claude's own app, the Spark is never on a button or input that asks
+Claude, on something Claude made, or where Claude is working.
 
 ### Hi-fi mockups are rooted in context
 

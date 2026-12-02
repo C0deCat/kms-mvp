@@ -18,19 +18,19 @@ Acceptance:
 ## Progress
 
 - [x] **Phase 0: decisions.** ADR 0045 and ADR 0046, the overview, US-53, the glossary and the screen map.
-- [ ] **Phase 1: screen 12.**
+- [x] **Phase 1: screen 12.**
   - Add `AiConnection` in place of `ApiKeyField`, with states empty, checking, connected, invalid, unreachable and a task without a model.
   - Rebuild the account boards in `design/canvas/src/screen-12.js`, and add boards for a compatible address, the check in progress, an address that does not answer, and a task without a model.
   - Point the degraded-state copy on screens 7, 10 and 11 to «Настройки › Аккаунт › Доступ к AI».
-- [ ] **Phase 2: screen 4.**
+- [x] **Phase 2: screen 4.**
   - Add a split layout with a resize separator to `RecordPeek`, an editable mode to `PropertyList`, and an `aside` option to the artboard shell.
   - Rebuild the Peek and RandomDraw boards, and add boards for editing a property, the «/» menu in the peek and a resized peek.
-- [ ] **Phase 3: screen 8.** Move the session peek to the same layout, with the session body editable.
-- [ ] **Phase 4: milestone.** Records, open findings, the Catalog count, `$doc-gardening`, and `$claude-design-sync`.
+- [x] **Phase 3: screen 8.** Move the session peek to the same layout, with the session body editable.
+- [x] **Phase 4: milestone.** Records, open findings, the Catalog count, `$doc-gardening`, and `$claude-design-sync`.
 
 ## Current State
 
-Branch `main`. Latest verified design commit `12ffb46`. The decisions are recorded. Screens 12, 4 and 8 are marked Changes Required until they are rebuilt and accepted again.
+Branch `main`. Latest verified design commit `936e37d`. Screens 12, 4 and 8 are Accepted again after an independent review and the ISO 9241-110 acceptance in the [iteration record](../../design/iterations/2026-12-02-ai-connection-and-peek.md). F-21 tracks a backdrop that differs on three Settings boards. KMS Catalog still has 88 components, because `AiConnection` replaced `ApiKeyField`. The milestone is synced as canvas `1796191606-40c4` and KMS Catalog `1796191554-1002`, and both read back with no differences. The format mirror was refreshed with the new canvas type release.
 
 ## Decision Log
 
@@ -39,4 +39,4 @@ Branch `main`. Latest verified design commit `12ffb46`. The decisions are record
 
 ## Next Step
 
-Build `AiConnection` and rebuild the screen 12 account boards.
+None. The work continues in the [KMS MVP design plan](../active/2026-11-27-kms-mvp-design.md#next-step).
