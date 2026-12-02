@@ -71,11 +71,11 @@ export function boards() {
 ` + player + transcript('seek="{{yes}}"') + related,
       { ...R, hint: 'Черновик уже готовится. Дождитесь его или отмените подготовку.' }, audio),
 
-    board('DS-Transcript-NoAI', T + ' · нет доступа к AI', 1000, recHead(' unavailable="{{yes}}" hint-open="{{yes}}"') + `    <x-import component-from-global-scope="Kms.Notice" icon="key" title="Краткое содержание недоступно: нет доступа к AI" description="Транскрипт сохранён. Подключите свой ключ API в настройках аккаунта и вернитесь: запись и исправления останутся на месте.">
+    board('DS-Transcript-NoAI', T + ' · нет доступа к AI', 1000, recHead(' unavailable="{{yes}}" hint-open="{{yes}}"') + `    <x-import component-from-global-scope="Kms.Notice" icon="key" title="Краткое содержание недоступно: нет доступа к AI" description="Транскрипт сохранён. Подключите AI в Настройках › Аккаунт › Доступ к AI и вернитесь: запись и исправления останутся на месте.">
       <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="key">Открыть настройки ключа</x-import>
     </x-import>
 ` + player + transcript('seek="{{yes}}"') + related,
-      { ...R, hint: 'Недоступно: нет доступа к AI. Подключите ключ API в настройках аккаунта.' }, audio),
+      { ...R, hint: 'Недоступно: нет доступа к AI. Подключите AI в Настройках › Аккаунт › Доступ к AI.' }, audio),
 
     board('DS-Transcript-Retry', T + ' · ошибка черновика', 1000, recHead() + `    <x-import component-from-global-scope="Kms.Notice" tone="warning" title="Не удалось подготовить черновик: сервис AI не ответил" description="Исправления в транскрипте сохранены. Повторите попытку: черновик подготовится заново.">
       <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="refresh">Повторить</x-import>

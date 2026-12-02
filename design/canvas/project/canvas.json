@@ -581,16 +581,16 @@
       "expand": "fill",
       "h": 900,
       "page": "screen-12",
-      "title": "Аккаунт · пустой ключ",
+      "title": "Аккаунт · AI не подключён",
       "w": 1440,
       "x": 1520,
       "y": 0
     },
     "DS-Settings-KeyConnected.dc.html": {
       "expand": "fill",
-      "h": 900,
+      "h": 1060,
       "page": "screen-12",
-      "title": "Аккаунт · ключ подключён",
+      "title": "Аккаунт · AI подключён, модели по задачам",
       "w": 1440,
       "x": 3040,
       "y": 0
@@ -599,7 +599,7 @@
       "expand": "fill",
       "h": 900,
       "page": "screen-12",
-      "title": "Аккаунт · неверный ключ",
+      "title": "Аккаунт · ключ отклонён",
       "w": 1440,
       "x": 0,
       "y": 1020
@@ -1269,6 +1269,42 @@
       "w": 1440,
       "x": 1520,
       "y": 6940
+    },
+    "DS-Settings-KeyChecking.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Аккаунт · проверка подключения",
+      "w": 1440,
+      "x": 0,
+      "y": 11280
+    },
+    "DS-Settings-KeyCompatible.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Аккаунт · совместимый провайдер",
+      "w": 1440,
+      "x": 1520,
+      "y": 11280
+    },
+    "DS-Settings-KeyUnreachable.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-12",
+      "title": "Аккаунт · адрес не отвечает",
+      "w": 1440,
+      "x": 3040,
+      "y": 11280
+    },
+    "DS-Settings-ModelUnsupported.dc.html": {
+      "expand": "fill",
+      "h": 1060,
+      "page": "screen-12",
+      "title": "Аккаунт · у провайдера нет модели для задачи",
+      "w": 1440,
+      "x": 0,
+      "y": 12300
     }
   },
   "createdOnFiles": {
@@ -1554,7 +1590,11 @@
     "DS-Session-RecordingLinked.dc.html",
     "DS-Session-Empty.dc.html",
     "DS-Session-RecordingNext.dc.html",
-    "DS-Session-Player.dc.html"
+    "DS-Session-Player.dc.html",
+    "DS-Settings-KeyChecking.dc.html",
+    "DS-Settings-KeyCompatible.dc.html",
+    "DS-Settings-KeyUnreachable.dc.html",
+    "DS-Settings-ModelUnsupported.dc.html"
   ],
   "pages": [
     {

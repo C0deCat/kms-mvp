@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Аккаунт · ключ подключён</title>
+<title>Аккаунт · AI подключён, модели по задачам</title>
 <script src="./support.js">
 </script>
 <link rel="stylesheet" href="ds/kms/tokens.css">
@@ -53,14 +53,14 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="logout" href="#artboard-DS-Settings-SignedOut">Выйти</x-import>
 </x-import>
 </section>    <section aria-label="Доступ к AI"><h4>Доступ к AI</h4>
-    <x-import component-from-global-scope="Kms.ApiKeyField" state="connected" suffix="9F2A"></x-import>
+    <x-import component-from-global-scope="Kms.AiConnection" state="connected" edit-href="#artboard-DS-Settings-KeyCompatible" remove-href="#artboard-DS-Settings-Account" provider="openai" suffix="9F2A" models="{{models}}"></x-import>
 </section></x-import>
   </div>
   </main>
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
@@ -123,6 +123,32 @@ class Component extends DCLogic {
         "Системная",
         "Светлая",
         "Тёмная"
+      ],
+      "models": [
+        {
+          "task": "speech",
+          "value": "gpt-4o-transcribe",
+          "options": [
+            "gpt-4o-transcribe",
+            "whisper-1"
+          ]
+        },
+        {
+          "task": "text",
+          "value": "gpt-4.1-mini",
+          "options": [
+            "gpt-4.1-mini",
+            "gpt-4.1"
+          ]
+        },
+        {
+          "task": "search",
+          "value": "text-embedding-3-small",
+          "options": [
+            "text-embedding-3-small",
+            "text-embedding-3-large"
+          ]
+        }
       ]
     };
   }

@@ -53,7 +53,7 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="logout" href="#artboard-DS-Settings-SignedOut">Выйти</x-import>
 </x-import>
 </section>    <section aria-label="Доступ к AI"><h4>Доступ к AI</h4>
-    <x-import component-from-global-scope="Kms.ApiKeyField" state="empty"></x-import>
+    <x-import component-from-global-scope="Kms.AiConnection" state="empty" edit-href="#artboard-DS-Settings-MemberAccount" remove-href="#artboard-DS-Settings-MemberAccount" provider="google"></x-import>
 </section></x-import>
   </div>
   </main>

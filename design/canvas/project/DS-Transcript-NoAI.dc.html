@@ -49,7 +49,7 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Сессия 14 · аудиозапись" access-label="Только вы" access-icon="lock" meta="{{meta}}">
       <x-import component-from-global-scope="Kms.Button" size="sm" icon="list" hint="{{hint}}" unavailable="{{yes}}" hint-open="{{yes}}">Краткое содержание</x-import>
     </x-import>
-    <x-import component-from-global-scope="Kms.Notice" icon="key" title="Краткое содержание недоступно: нет доступа к AI" description="Транскрипт сохранён. Подключите свой ключ API в настройках аккаунта и вернитесь: запись и исправления останутся на месте.">
+    <x-import component-from-global-scope="Kms.Notice" icon="key" title="Краткое содержание недоступно: нет доступа к AI" description="Транскрипт сохранён. Подключите AI в Настройках › Аккаунт › Доступ к AI и вернитесь: запись и исправления останутся на месте.">
       <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="key">Открыть настройки ключа</x-import>
     </x-import>
     <x-import component-from-global-scope="Kms.AudioPlayer" title="Сессия 14.m4a" position="00:18:55" duration="3:12:00" value="{{p10}}"></x-import>
@@ -120,7 +120,7 @@ class Component extends DCLogic {
           "href": "#artboard-DS-Session-RecordingLinked"
         }
       ],
-      "hint": "Недоступно: нет доступа к AI. Подключите ключ API в настройках аккаунта."
+      "hint": "Недоступно: нет доступа к AI. Подключите AI в Настройках › Аккаунт › Доступ к AI."
     };
   }
 }

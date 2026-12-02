@@ -1,0 +1,5 @@
+# AiConnection
+
+AiConnection is the account's connection to an AI provider in Settings › Аккаунт › Доступ к AI ([ADR 0045](../../../../../docs/decisions/0045-ai-connection-provider-address-models.md)). The form asks for a provider (OpenAI, Anthropic, Google or «Совместимый с OpenAI»), the API address and the key. For the named providers the address is filled in and read-only. For a compatible provider it is editable, and the key is optional for a server on the local network. «Проверить подключение» saves the connection only when the check passes.
+
+States: `empty`; `checking`, which keeps the typed values and announces progress; `invalid`, when the provider rejected the key; `unreachable`, when the address did not answer; and `connected`, which shows the provider, the address and the key masked to `suffix`, with «Изменить подключение» and «Отключить». A connected connection lists a model for each task in `models`: `speech`, `text` and `search`. Each model has a select of `options` with «Ввести вручную…», a `manual` text field for a model ID, or `unsupported` with a `note` explaining what still works. `readOnly` hides the actions. Errors keep the entered values.

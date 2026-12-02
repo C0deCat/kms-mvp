@@ -13,9 +13,9 @@
   "groups": [],
   "lastChange": {
     "by": "Claude",
-    "at": "2026-12-02T09:00:00Z",
+    "at": "2026-12-02T10:30:00Z",
     "via": "Claude Code",
-    "note": "ADR 0043: database tables inset the first column when rows have no selection"
+    "note": "ADR 0045: AiConnection replaces ApiKeyField with provider, API address, key, connection check and a model per task; Field readOnly"
   },
   "layout": "files",
   "libraries": [

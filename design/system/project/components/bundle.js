@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"},{"name":"Field"},{"name":"AudienceChoice"},{"name":"Stepper"},{"name":"FieldMapping"},{"name":"ImportReport"},{"name":"TaskProgress"},{"name":"PdfViewer"},{"name":"FragmentActions"},{"name":"AudioPlayer"},{"name":"TranscriptTable"},{"name":"RecapDraft"},{"name":"SettingsWindow"},{"name":"SettingRow"},{"name":"MemberList"},{"name":"ApiKeyField"},{"name":"SourceVersionList"},{"name":"FilterBuilder"},{"name":"PropertyMenu"},{"name":"RecordPeek"},{"name":"PropertyList"},{"name":"TemplateMenu"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"},{"name":"Field"},{"name":"AudienceChoice"},{"name":"Stepper"},{"name":"FieldMapping"},{"name":"ImportReport"},{"name":"TaskProgress"},{"name":"PdfViewer"},{"name":"FragmentActions"},{"name":"AudioPlayer"},{"name":"TranscriptTable"},{"name":"RecapDraft"},{"name":"SettingsWindow"},{"name":"SettingRow"},{"name":"MemberList"},{"name":"AiConnection"},{"name":"SourceVersionList"},{"name":"FilterBuilder"},{"name":"PropertyMenu"},{"name":"RecordPeek"},{"name":"PropertyList"},{"name":"TemplateMenu"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -1288,8 +1288,8 @@
     var kind = props.kind || 'text';
     var err = !!props.error;
     var msg = props.error || props.hint;
-    var common = { id: id, className: cx('kms-field__control', 'kms-field__control--' + kind, err && 'kms-field__control--error'), defaultValue: props.value,
-      disabled: props.disabled, 'aria-invalid': err ? 'true' : undefined, 'aria-describedby': msg ? id + '-m' : undefined, style: props.width ? { width: props.width } : undefined };
+    var common = { id: id, className: cx('kms-field__control', 'kms-field__control--' + kind, err && 'kms-field__control--error', props.readOnly && 'kms-field__control--readonly'), defaultValue: props.value,
+      disabled: props.disabled, readOnly: props.readOnly, 'aria-invalid': err ? 'true' : undefined, 'aria-describedby': msg ? id + '-m' : undefined, style: props.width ? { width: props.width } : undefined };
     if (kind === 'file') {
       var desc = [id + '-s', msg ? id + '-m' : null].filter(Boolean).join(' ');
       return h('div', { className: 'kms-field' },
@@ -1603,19 +1603,62 @@
     }));
   }
 
-  function ApiKeyField(props) {
-    if (props.state === 'connected') {
-      return h('div', { className: 'kms-apikey' },
-        h(SettingRow, { label: 'Ключ API подключён', description: props.suffix ? '•••• ' + props.suffix : undefined },
-          h(Select, { tone: 'success' }, 'Подключён')),
-        h('div', { className: 'kms-actions' },
-          h(Button, { variant: 'secondary', onClick: props.onConnect }, 'Заменить ключ'),
-          h(Button, { variant: 'text', tone: 'danger', onClick: props.onRemove }, 'Отключить ключ')));
+  var AI_PROVIDERS = [
+    { value: 'openai', label: 'OpenAI', address: 'https://api.openai.com/v1' },
+    { value: 'anthropic', label: 'Anthropic', address: 'https://api.anthropic.com/v1' },
+    { value: 'google', label: 'Google', address: 'https://generativelanguage.googleapis.com/v1beta' },
+    { value: 'compatible', label: 'Совместимый с OpenAI' }
+  ];
+  var AI_TASKS = [
+    { task: 'speech', label: 'Распознавание речи', description: 'Транскрипты аудиозаписей на сервере KMS' },
+    { task: 'text', label: 'Тексты и краткое содержание', description: 'Краткое содержание записей и черновики' },
+    { task: 'search', label: 'Поиск по смыслу', description: 'Поиск по смыслу и на других языках' }
+  ];
+
+  // The account's AI connection: provider, API address and key, checked before saving, then a model per task (ADR 0045).
+  function AiConnection(props) {
+    var state = props.state || 'empty';
+    var provider = AI_PROVIDERS.filter(function (p) { return p.value === (props.provider || 'openai'); })[0] || AI_PROVIDERS[0];
+    var compatible = provider.value === 'compatible';
+    var address = props.address || provider.address || '';
+    if (state === 'connected') {
+      var models = props.models || [];
+      return h('div', { className: 'kms-ai' },
+        h(SettingRow, { label: provider.label, description: address + ' · ' + (props.suffix ? 'ключ •••• ' + props.suffix : 'без ключа') },
+          h(Select, { tone: 'success' }, 'Подключено')),
+        props.readOnly ? null : h('div', { className: 'kms-actions' },
+          h(Button, { variant: 'secondary', href: props.editHref, onClick: props.onEdit }, 'Изменить подключение'),
+          h(Button, { variant: 'text', tone: 'danger', href: props.removeHref, onClick: props.onRemove }, 'Отключить')),
+        h('div', { className: 'kms-ai__models', role: 'group', 'aria-label': 'Модели по задачам' },
+          h('p', { className: 'kms-ai__heading' }, 'Модели по задачам'),
+          h('p', { className: 'kms-settingrow__detail' }, 'Список моделей получен от провайдера. Нужной нет в списке — выберите «Ввести вручную».'),
+          AI_TASKS.map(function (task) {
+            var m = models.filter(function (x) { return x.task === task.task; })[0] || {};
+            if (m.unsupported) {
+              return h(SettingRow, { key: task.task, label: task.label, description: m.note || 'У провайдера нет модели для этой задачи. Остальные задачи работают.' },
+                h(Select, null, 'Недоступно'));
+            }
+            var options = (m.options || []).concat([{ value: '__manual', label: 'Ввести вручную…' }]);
+            return h(SettingRow, { key: task.task, label: task.label, description: task.description },
+              m.manual
+                ? h(Field, { label: task.label + ' · ID модели', hideLabel: true, value: m.value, width: '240px', placeholder: 'ID модели' })
+                : h(Field, { kind: 'select', label: task.label + ' · модель', hideLabel: true, value: m.value, options: options, width: '240px' }));
+          })));
     }
-    return h('div', { className: 'kms-apikey' },
-      h(Field, { label: 'Ключ API', kind: 'password', value: props.value, placeholder: 'Вставьте ключ',
-        hint: props.hint || 'Используйте ключ поддерживаемого провайдера AI.', error: props.state === 'invalid' ? props.error || 'Ключ не принят. Проверьте его и повторите.' : undefined }),
-      h('div', { className: 'kms-actions' }, h(Button, { onClick: props.onConnect }, 'Подключить ключ')));
+    var checking = state === 'checking';
+    var keyHint = compatible ? 'Для сервера в локальной сети ключ можно не указывать.' : 'Ключ хранится в вашем аккаунте и виден только как последние четыре символа.';
+    var addressHint = compatible ? 'Например, https://openrouter.ai/api/v1. Без косой черты в конце.' : 'Адрес задан провайдером.';
+    return h('form', { className: 'kms-ai', 'aria-label': 'Подключение AI', 'aria-busy': checking ? 'true' : undefined, onSubmit: function (e) { e.preventDefault(); } },
+      h(Field, { kind: 'select', label: 'Провайдер', value: provider.value, options: AI_PROVIDERS, width: '320px' }),
+      h(Field, { label: 'Адрес API', value: address, readOnly: !compatible, placeholder: compatible ? 'https://' : undefined,
+        hint: addressHint, error: state === 'unreachable' ? props.error || 'Адрес не отвечает. Проверьте адрес и что сервер доступен из интернета.' : undefined }),
+      h(Field, { label: compatible ? 'Ключ API (необязательно)' : 'Ключ API', kind: 'password', value: props.value, placeholder: 'Вставьте ключ', autoComplete: 'off',
+        hint: keyHint, error: state === 'invalid' ? props.error || 'Провайдер отклонил ключ. Проверьте его и повторите.' : undefined }),
+      h('div', { className: 'kms-actions' },
+        h(Button, { type: 'submit', icon: checking ? undefined : 'link', disabled: checking, onClick: props.onCheck }, checking ? 'Проверяем подключение…' : 'Проверить подключение'),
+        props.cancelHref || props.onCancel ? h(Button, { variant: 'secondary', href: props.cancelHref, onClick: props.onCancel }, 'Отмена') : null),
+      h('p', { className: 'kms-settingrow__detail', role: 'status' },
+        checking ? 'Отправляем пробный запрос и получаем список моделей. Введённые данные сохранятся.' : 'Подключение сохранится, только когда проверка пройдёт.'));
   }
 
   function SourceVersionList(props) {
@@ -1708,7 +1751,7 @@
 
   window.Kms = {
     FilterBuilder: FilterBuilder, PropertyMenu: PropertyMenu, RecordPeek: RecordPeek, PropertyList: PropertyList, TemplateMenu: TemplateMenu,
-    SettingsWindow: SettingsWindow, SettingRow: SettingRow, MemberList: MemberList, ApiKeyField: ApiKeyField, SourceVersionList: SourceVersionList,
+    SettingsWindow: SettingsWindow, SettingRow: SettingRow, MemberList: MemberList, AiConnection: AiConnection, SourceVersionList: SourceVersionList,
     Field: Field, AudienceChoice: AudienceChoice, Stepper: Stepper, FieldMapping: FieldMapping, ImportReport: ImportReport, TaskProgress: TaskProgress, PdfViewer: PdfViewer, FragmentActions: FragmentActions, AudioPlayer: AudioPlayer, TranscriptTable: TranscriptTable, RecapDraft: RecapDraft,
     GoogleButton: GoogleButton, AuthCard: AuthCard, WorkspaceList: WorkspaceList, FileState: FileState, FileAccess: FileAccess,
     FileTable: FileTable, FilePeek: FilePeek, Dropzone: Dropzone, UploadQueue: UploadQueue, Dialog: Dialog, DeviceStatus: DeviceStatus,

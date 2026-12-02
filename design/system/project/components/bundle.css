@@ -635,6 +635,7 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-field__suffix { font-size: 14px; color: var(--ink-muted); white-space: nowrap; }
 .kms-field__control { box-sizing: border-box; max-width: 100%; min-height: 40px; padding: var(--space-8) var(--space-12); border: 1px solid var(--line-control); border-radius: var(--radius-md); background-color: var(--surface); color: var(--ink); font: 400 15px/1.45 var(--font-sans); accent-color: var(--navy); }
 .kms-field__control:hover { border-color: var(--ink-muted); }
+.kms-field__control--readonly, .kms-field__control--readonly:hover { border-color: var(--line-strong); background-color: var(--ground); color: var(--ink); cursor: default; }
 .kms-field__control--select { appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230d2c54' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; cursor: pointer; }
 .kms-field__control--textarea { width: 100%; resize: vertical; }
 .kms-field__control--text { width: 100%; }
@@ -813,7 +814,11 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-settingrow__value { max-width: 100%; }
 .kms-memberlist__person { flex: 1 1 130px; min-width: 0; display: grid; overflow-wrap: anywhere; }
 .kms-memberlist__person span { color: var(--ink-muted); font-size: 13px; }
-.kms-apikey { display: flex; flex-direction: column; gap: var(--space-12); }
+.kms-ai { display: flex; flex-direction: column; gap: var(--space-16); max-width: 640px; }
+.kms-ai .kms-actions { margin-top: 0; padding-top: 0; }
+.kms-ai__models { display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-8); }
+.kms-ai__heading { margin: 0; font: 600 16.5px/1.3 var(--font-serif); }
+.kms-ai .kms-settingrow__value .kms-field__control { width: 240px; }
 .kms-field__control--password { width: 100%; }
 @media (max-width: 650px) {
   .kms-settings { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }

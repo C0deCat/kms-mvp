@@ -64,7 +64,19 @@ function settings(stem, caption, active, heading, content, vals = {}, opts = {})
 
 const profile = (name, email) => section('Профиль',
   setting(name, email + ' · вход через Google', button('Выйти', { variant: 'secondary', icon: 'logout', href: target('SignedOut') })));
-const account = (state, extra = {}) => profile('Вика', 'vika@example.test') + section('Доступ к AI', k('ApiKeyField', { state, ...extra }));
+const ai = (state, extra = {}) => section('Доступ к AI', k('AiConnection', { state, editHref: target('KeyCompatible'), removeHref: target('Account'), ...extra }));
+const account = (state, extra = {}) => profile('Вика', 'vika@example.test') + ai(state, extra);
+const openaiModels = [
+  { task: 'speech', value: 'gpt-4o-transcribe', options: ['gpt-4o-transcribe', 'whisper-1'] },
+  { task: 'text', value: 'gpt-4.1-mini', options: ['gpt-4.1-mini', 'gpt-4.1'] },
+  { task: 'search', value: 'text-embedding-3-small', options: ['text-embedding-3-small', 'text-embedding-3-large'] },
+];
+const anthropicModels = [
+  { task: 'speech', unsupported: true, note: 'У Anthropic нет моделей распознавания речи. Записи можно распознавать локальным помощником.' },
+  { task: 'text', value: 'claude-sonnet', options: ['claude-sonnet', 'claude-haiku'] },
+  { task: 'search', unsupported: true, note: 'У Anthropic нет моделей для поиска по смыслу. Точный поиск работает.' },
+];
+const compatibleAddress = 'https://openrouter.ai/api/v1';
 
 const preferences = section('Интерфейс',
   setting('Язык интерфейса', null, field({ label: 'Язык интерфейса', kind: 'select', hideLabel: true, width: '180', options: '{{language}}', value: 'Русский' })) +
@@ -119,9 +131,14 @@ const module = (state) => section('Пак игровой системы',
 export function boards() {
   return [
     board('DS-Settings-Entry', 'Вход из меню аккаунта', 900, home(), common, { current: 'home', accountMenu: true }),
-    settings('Account', 'Аккаунт · пустой ключ', 'account', 'Аккаунт', account('empty')),
-    settings('KeyConnected', 'Аккаунт · ключ подключён', 'account', 'Аккаунт', account('connected', { suffix: '9F2A' })),
-    settings('KeyInvalid', 'Аккаунт · неверный ключ', 'account', 'Аккаунт', account('invalid', { value: 'пример-ключа', error: 'Провайдер отклонил ключ. Проверьте его и повторите.' })),
+    settings('Account', 'Аккаунт · AI не подключён', 'account', 'Аккаунт', account('empty')),
+    settings('KeyCompatible', 'Аккаунт · совместимый провайдер', 'account', 'Аккаунт', account('empty', { provider: 'compatible', address: compatibleAddress, value: 'sk-or-пример', cancelHref: target('KeyConnected') })),
+    settings('KeyChecking', 'Аккаунт · проверка подключения', 'account', 'Аккаунт', account('checking', { provider: 'openai', value: 'sk-пример-ключа' })),
+    settings('KeyInvalid', 'Аккаунт · ключ отклонён', 'account', 'Аккаунт', account('invalid', { provider: 'openai', value: 'sk-пример-ключа', error: 'Провайдер отклонил ключ. Проверьте, что ключ скопирован полностью и не отозван.' })),
+    settings('KeyUnreachable', 'Аккаунт · адрес не отвечает', 'account', 'Аккаунт', account('unreachable', { provider: 'compatible', address: compatibleAddress + '/', value: 'sk-or-пример',
+      error: 'Адрес не отвечает. Уберите косую черту в конце адреса и проверьте, что сервер доступен.' })),
+    settings('KeyConnected', 'Аккаунт · AI подключён, модели по задачам', 'account', 'Аккаунт', account('connected', { provider: 'openai', suffix: '9F2A', models: '{{models}}' }), { models: openaiModels }, { height: 1060 }),
+    settings('ModelUnsupported', 'Аккаунт · у провайдера нет модели для задачи', 'account', 'Аккаунт', account('connected', { provider: 'anthropic', suffix: '7C1D', models: '{{models}}' }), { models: anthropicModels }, { height: 1060 }),
     board('DS-Settings-SignedOut', 'Аккаунт · выход и вход через Google', 900,
       k('AuthCard', { title: 'Вход в KMS', description: 'Вы вышли из аккаунта. Войдите через Google, чтобы открыть свои пространства.' }, k('GoogleButton')), {}, { showSidebar: false, width: 1440 }),
     settings('Kms', 'KMS · устройства', 'kms', 'KMS', preferences + helper(false), { devices }),
@@ -166,7 +183,7 @@ export function boards() {
       section('Источники правил', k('SourceVersionList', { items: '{{sources}}', readOnly: true })) +
       section('Внешние справочники', setting('5etools', 'Включён')), { ...memberValsBase, sources }, memberOpts),
     settings('MemberAccount', 'Аккаунт участника', 'account', 'Аккаунт',
-      profile('Борис', 'boris@example.test') + section('Доступ к AI', k('ApiKeyField', { state: 'empty' })), memberValsBase,
+      profile('Борис', 'boris@example.test') + ai('empty', { provider: 'google', editHref: target('MemberAccount'), removeHref: target('MemberAccount') }), memberValsBase,
       { account: 'Борис' }),
     settings('MemberKms', 'KMS · настройки участника', 'kms', 'KMS', preferences + helper(true), memberValsBase, { account: 'Борис' }),
     settings('ModuleEmpty', 'Модуль НРИ · источников нет', 'module', 'Модуль НРИ', module('empty'), { empty: [], serviceOptions: ['Включён', 'Выключен'] }),
