@@ -28,6 +28,7 @@ Design the main MVP screens on the Claude Design canvas. First, choose the overa
 - [x] Re-check screens 12, 4 and 8 locally, fix what the check finds, and sync the canvas and KMS Catalog to Claude Design with `$claude-design-sync`.
 - [x] Rework the AI connection on screen 12 and the side peek on screens 4 and 8 in the [AI connection and side peek plan](../completed/2026-12-02-ai-connection-and-peek.md) (ADR 0045, ADR 0046).
 - [x] Build screen 9 with its states on its own page, finish screen 1, and close F-18, F-20 and F-21 in the [screens 9 and 1 plan](../completed/2026-12-02-screens-09-01.md) (ADR 0047 to ADR 0051).
+- [ ] Design the phone layout in the [phone layout plan](2026-12-02-phone-layout.md) ([ADR 0053](../../decisions/0053-phone-layout-scope.md)).
 - [x] Decide to accept dialogue on artboards and specify the behavior they cannot show, without prototypes ([ADR 0025](../../decisions/0025-acceptance-on-artboards.md)).
 - [x] Run the independent review and dialogue acceptance of screen 7 on its artboards, specifying the behavior for F-01 to F-04 ([search acceptance](../../design/iterations/2026-12-01-workspace-search.md#dialogue-acceptance)). Screen 7 is Accepted, and the Replaces linking step moves to screens 3 and 6 ([ADR 0026](../../decisions/0026-replaces-link-in-editor.md)).
 
@@ -37,8 +38,8 @@ Branch `main`. Latest verified design commit `2237444`. Every MVP screen is Acce
 
 ## Decision Log
 
-Decisions are recorded as ADRs in the [decision index](../../decisions/README.md). This plan relies on ADR 0002 to ADR 0052.
+Decisions are recorded as ADRs in the [decision index](../../decisions/README.md). This plan relies on ADR 0002 to ADR 0053.
 
 ## Next Step
 
-The user reviews all MVP screens together on the [canvas](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri). The one remaining open finding is F-06, the product design source summary.
+The phone layout milestone is in progress. Its [plan](2026-12-02-phone-layout.md) holds the next step. The one remaining open finding is F-06, the product design source summary.

@@ -1,0 +1,65 @@
+# Phone Layout
+
+## Task and Acceptance
+
+Design the phone layout of the MVP at 390 × 844 ([ADR 0053](../../decisions/0053-phone-layout-scope.md)). The user decided in chat:
+
+- Pages and files have full functionality on a phone: screens 1, 3, 4, 5, 6, 7, 8, 10, 11, 12 and 13.
+- Anything that needs the local helper is excluded and shown as unavailable with its reason. The Notion import (2) is out of scope.
+- Boards (9) are view-only: pan, zoom, a card in the peek, the chat and dice. No editing of board items.
+- Phone only. Tablets keep the desktop layout with the collapsed sidebar.
+
+Every phase runs with [`$design-iteration`](../../../.agents/skills/design-iteration/SKILL.md): shaping with `$impeccable`, components first with `$design-system-component`, local checks, an independent review, `$iso-9241-dialogue-review` on local renders, the iteration record, and a commit. Phone boards go on each screen's own page, named `DS-<Screen>-Phone-<State>`, generated from `design/canvas/src/screen-NN.js`.
+
+Acceptance:
+
+- The screen map shows Phone Accepted for every screen except 2, which is Out of scope.
+- Phone boards have no horizontal page scroll, touch targets of at least 44 px, and no restricted content in reader or player markup.
+- Desktop boards are unchanged.
+- `npm run design:check` has 0 errors. `npm run test:design` and `python scripts/check-docs.py` pass.
+- The canvas and KMS Catalog are synced with `$claude-design-sync`, or this plan records «sync pending» with the commit.
+
+## Progress
+
+- [x] **Phase 0: decisions.** ADR 0053, the overview, US-25, validation scenario 9, and the Phone column in the screen map and the validator.
+- [ ] **Phase 1: phone foundation in KMS Catalog.** `MobileBar` back variant, `MobileDrawer`, `BottomSheet`, the `layout="phone"` prop on `DataTable`, `RecordPeek`, `FilePeek`, `FileTable`, `SettingsWindow`, `TranscriptTable`, `ChatPanel`, `PdfViewer` and `BoardToolbar`, and the page editing bar above the keyboard. Reinstall and reshoot `DS-Page-Phone`.
+- [ ] **Phase 2: shell and entry, screens 13, 1 and 7.**
+  - Sign-in, invitation, and the revoked state.
+  - The home with the drawer and the workspace switch.
+  - Home edit mode in one column: reorder, add, remove, and reset with its confirmation.
+  - Search with filters in a sheet, opening the source and returning, and the no-AI and service-unavailable states.
+- [ ] **Phase 3: pages, screens 3 and 8.**
+  - The GM, editor and reader views, and editing in place.
+  - The access sheet, restricting a block, the Replaces role, a personal note, and the dice block.
+  - The session plan with its linked view and the GM-screen link.
+- [ ] **Phase 4: databases, screen 4.**
+  - The record list with view tabs, and filter, sort and calculation in sheets.
+  - The full-screen record page with «Добавить свойство», and templates.
+  - The random table draw and the empty table.
+- [ ] **Phase 5: files, screens 5, 6, 10 and 11.**
+  - Library: upload, link to a page, access, and OCR states.
+  - PDF: navigation, the contents sheet, and the fragment selection, comment and reference.
+  - Server processing, with the helper route shown as unavailable.
+  - The transcript: correction, Summarize, and saving the recap.
+- [ ] **Phase 6: board view, screen 9.**
+  - Pan and zoom, the peek, and the no-access placeholder.
+  - Chat, dice, the pin, and the roll log.
+  - The view-only notice.
+- [ ] **Phase 7: settings, screen 12.**
+  - The section list and its sections.
+  - Members, revoking a member, and export.
+  - The AI connection and its failures.
+  - The local helper shown as available on a computer only.
+- [ ] **Phase 8: milestone.** Update the screen map, the open findings, [kms-catalog.md](../../design-system/kms-catalog.md) and the [KMS MVP design plan](2026-11-27-kms-mvp-design.md). Run `$doc-gardening` and `$claude-design-sync`, then move this plan to `completed/`.
+
+## Current State
+
+Branch `main`. Latest verified commit `0a2773e`. Phase 0 is done. The phone layout so far is one artboard, `DS-Page-Phone`, and the `MobileBar` component. The screen map shows Phone Partial for screen 3, Out of scope for screen 2, and Not started for the rest.
+
+## Decision Log
+
+- [ADR 0053](../../decisions/0053-phone-layout-scope.md): phone layout scope and shared phone patterns.
+
+## Next Step
+
+Phase 1: build the phone foundation components with `$design-system-component`.

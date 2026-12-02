@@ -58,6 +58,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0050](0050-dice-block.md) | Dice block on pages | Accepted |
 | [0051](0051-table-column-wrapping.md) | Names in tables stay on one line | Accepted |
 | [0052](0052-full-viewport-boards-and-dice-on-demand.md) | Full-viewport boards and dice on demand | Accepted |
+| [0053](0053-phone-layout-scope.md) | Phone layout scope | Accepted |
 
 ## Writing an ADR
 

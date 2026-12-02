@@ -53,6 +53,7 @@ STATUS_VALUES = {
     "States": {"Not started", "Partial", "Complete"},
     "Prototype": {"None", "Partial", "Ready"},
     "Acceptance": {"Not started", "Verification Needed", "Changes Required", "Accepted"},
+    "Phone": {"Not started", "Partial", "Accepted", "Out of scope"},
 }
 BACKTICKS = re.compile(r"\x60([^\x60]+)\x60")
 

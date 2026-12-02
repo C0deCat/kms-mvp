@@ -118,7 +118,9 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 
 ### US-25
 
-**Reading on a phone.** As a GM or player, I want to read accessible articles and notes on a phone so I can use them away from a computer.
+**Working on a phone.** As a GM or player, I want to read and edit accessible pages, records and files on a phone so I can use them at the table and away from a computer.
+
+**Scope.** Everything except the Notion import and the local helper works on a phone. Boards can be viewed, and their chat and dice used, but not edited. See [ADR 0053](../decisions/0053-phone-layout-scope.md).
 
 ### US-26
 
