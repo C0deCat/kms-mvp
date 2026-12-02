@@ -3,12 +3,13 @@
 //
 //   check                         static checks of the canvas and the design system copy
 //   build [--page <id>] [--check] write generated boards from design/canvas/src/screen-NN.js
-//   install-ds [--version <id>]   copy the design system into design/canvas/project/ds/kms
-//   export <canvas|system> [--all] [--since <commit>]
-//                                 list files to publish to Claude Design since the last publish
-//   export <canvas|system> --mark <version> [--url <artifact url>]
+//   install-ds [--version <id>]   copy the design system into ds/kms of both canvases
+//   export <canvas|phone|system> [--all] [--since <commit>]
+//                                 list files to publish to Claude Design since the last publish;
+//                                 canvas is design/canvas, phone is design/canvas-phone (ADR 0055)
+//   export <canvas|phone|system> --mark <version> [--url <artifact url>]
 //                                 record a finished publish in design/sync.json
-//   import <dir> <canvas|system> [--apply] [--delete]
+//   import <dir> <canvas|phone|system> [--apply] [--delete]
 //                                 compare files read from Claude Design with the repo
 //   shots [--page <id>] [--board <id>] [--component <Name>] [--only canvas|system]
 //                                 screenshots into design/.shots/
@@ -17,15 +18,16 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import {
-  REPO, CANVAS_DIR, CANVAS_ROOT, SYSTEM_DIR, SYSTEM_ROOT, SYNC_FILE, SHOTS_DIR,
-  DS_INSTALL_FILES, DS_INSTALL_DIR, toPosix,
+  REPO, CANVAS_ROOT, CANVASES, SYSTEM_DIR, SYSTEM_ROOT, SYNC_FILE, SHOTS_DIR,
+  DS_INSTALL_FILES, DS_INSTALL_DIR, DS_INSTALL_DIRS, canvasOf, toPosix,
 } from './lib/paths.js';
-import { readCanvas, artboardFiles, inspectArtboard } from './lib/canvas.js';
+import { readCanvas, readCanvasOf, artboardFiles, artboardPath, inspectArtboard } from './lib/canvas.js';
 import { componentNames } from './lib/ds.js';
 import { normalizeLegacyDatabaseNav } from './lib/artboard.js';
 
 const ARTIFACTS = {
-  canvas: { root: CANVAS_ROOT, dir: CANVAS_DIR, rootRel: 'design/canvas' },
+  canvas: CANVASES.canvas,
+  phone: CANVASES.phone,
   system: { root: SYSTEM_ROOT, dir: SYSTEM_DIR, rootRel: 'design/system' },
 };
 // Files the Claude Design types serve themselves; never imported or published.
@@ -84,13 +86,23 @@ async function check() {
   }
   const files = new Set(artboardFiles());
   const boards = canvas.boards || {};
-  const pages = new Set((canvas.pages || []).map((p) => p.id));
-  for (const file of Object.keys(boards)) {
-    if (!files.has(file)) errors.push(`canvas.json: board ${file} has no file`);
-    if (!pages.has(boards[file].page)) errors.push(`canvas.json: board ${file} is on unknown page ${boards[file].page}`);
-    if (!(canvas.order || []).includes(file)) warnings.push(`canvas.json: board ${file} is missing from order`);
+  // Each canvas lists only its own boards, and each board file lives in the canvas it belongs to (ADR 0055).
+  for (const id of Object.keys(CANVASES)) {
+    const c = readCanvasOf(id);
+    const rel = CANVASES[id].rootRel + '/project/canvas.json';
+    const own = new Set(artboardFiles(id));
+    const pages = new Set((c.pages || []).map((p) => p.id));
+    for (const [file, b] of Object.entries(c.boards || {})) {
+      if (canvasOf(file).id !== id) errors.push(`${rel}: board ${file} belongs to the ${canvasOf(file).id} canvas`);
+      else if (!own.has(file)) errors.push(`${rel}: board ${file} has no file`);
+      if (!pages.has(b.page)) errors.push(`${rel}: board ${file} is on unknown page ${b.page}`);
+      if (!(c.order || []).includes(file)) warnings.push(`${rel}: board ${file} is missing from order`);
+    }
+    for (const file of own) {
+      if (canvasOf(file).id !== id) errors.push(`${CANVASES[id].rootRel}/project/${file}: belongs in ${canvasOf(file).rootRel}/project`);
+      else if (!(c.boards || {})[file]) errors.push(`${file}: not placed on the canvas (no boards entry in ${rel})`);
+    }
   }
-  for (const file of files) if (!boards[file]) errors.push(`${file}: not placed on the canvas (no boards entry)`);
 
   const installed = path.join(DS_INSTALL_DIR, 'components/bundle.js');
   const known = new Set(fs.existsSync(installed) ? componentNames(installed) : []);
@@ -108,15 +120,17 @@ async function check() {
     }
   }
 
-  const drift = DS_INSTALL_FILES.filter((f) => !sameBytes(path.join(SYSTEM_DIR, f), path.join(DS_INSTALL_DIR, f)));
-  if (drift.length) {
-    errors.push(`ds/kms differs from design/system/project in ${drift.join(', ')}. `
-      + 'Run "npm run design:install-ds" after publishing the design system, or revert the canvas copy.');
+  for (const dir of DS_INSTALL_DIRS) {
+    const drift = DS_INSTALL_FILES.filter((f) => !sameBytes(path.join(SYSTEM_DIR, f), path.join(dir, f)));
+    if (drift.length) {
+      errors.push(`${toPosix(path.relative(REPO, dir))} differs from design/system/project in ${drift.join(', ')}. `
+        + 'Run "npm run design:install-ds" after publishing the design system, or revert the canvas copy.');
+    }
   }
 
   const sources = await screenSources();
   for (const b of legacyDatabaseBoards(sources)) {
-    if (b.html !== readLf(path.join(CANVAS_DIR, b.file))) {
+    if (b.html !== readLf(artboardPath(b.file))) {
       errors.push(b.file + ': the database sidebar group differs from the fixture. Run "npm run design:build".');
     }
   }
@@ -155,7 +169,7 @@ async function screenSources(page) {
 function legacyDatabaseBoards(sources, page) {
   const generated = new Set(sources.flatMap((source) => source.boards.map((board) => board.file)));
   return Object.entries(readCanvas().boards).flatMap(([file, entry]) => {
-    const target = path.join(CANVAS_DIR, file);
+    const target = artboardPath(file);
     if (!entry.page.startsWith('screen-') || (page && entry.page !== page)
       || generated.has(file) || !fs.existsSync(target)) return [];
     const html = readLf(target);
@@ -167,7 +181,7 @@ async function generatedDrift(page, sources) {
   const drift = [];
   for (const src of sources || await screenSources(page)) {
     for (const b of src.boards) {
-      const target = path.join(CANVAS_DIR, b.file);
+      const target = artboardPath(b.file);
       const current = fs.existsSync(target) ? readLf(target) : null;
       if (current !== b.html) drift.push({ file: b.file, source: src.source });
     }
@@ -187,10 +201,11 @@ async function build(args) {
   if (!sources.length && !legacy.length) { console.error('No screen source matches.'); return 1; }
   let written = 0;
   for (const b of [...sources.flatMap((source) => source.boards), ...legacy]) {
-    const target = path.join(CANVAS_DIR, b.file);
+    const target = artboardPath(b.file);
     if (fs.existsSync(target) && readLf(target) === b.html) continue;
+    fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, b.html);
-    console.log('wrote  ' + b.file);
+    console.log('wrote  ' + toPosix(path.relative(REPO, target)));
     written++;
   }
   console.log(`design:build: ${sources.length} screen sources, ${written} boards written. `
@@ -201,26 +216,30 @@ async function build(args) {
 // ---- install-ds ----------------------------------------------------------
 
 function installDs(args) {
-  for (const f of DS_INSTALL_FILES) {
-    const from = path.join(SYSTEM_DIR, f);
-    const to = path.join(DS_INSTALL_DIR, f);
-    fs.mkdirSync(path.dirname(to), { recursive: true });
-    const changed = !sameBytes(from, to);
-    fs.copyFileSync(from, to);
-    console.log(`${changed ? 'updated' : 'same   '} ${toPosix(path.relative(REPO, to))}`);
+  for (const dir of DS_INSTALL_DIRS) {
+    for (const f of DS_INSTALL_FILES) {
+      const from = path.join(SYSTEM_DIR, f);
+      const to = path.join(dir, f);
+      fs.mkdirSync(path.dirname(to), { recursive: true });
+      const changed = !sameBytes(from, to);
+      fs.copyFileSync(from, to);
+      console.log(`${changed ? 'updated' : 'same   '} ${toPosix(path.relative(REPO, to))}`);
+    }
   }
   if (args.version) {
-    // Targeted edit keeps the rest of canvas.json byte for byte.
-    const file = path.join(CANVAS_DIR, 'canvas.json');
-    const text = fs.readFileSync(file, 'utf8');
+    // Targeted edit keeps the rest of each canvas.json byte for byte.
     const now = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
     const re = /("designSystems"\s*:\s*\[[\s\S]*?"copiedAt"\s*:\s*")[^"]*("[\s\S]*?"version"\s*:\s*")[^"]*(")/;
-    if (!re.test(text)) {
-      console.error('canvas.json: no designSystems entry with copiedAt and version; update it by hand.');
-      return 1;
+    for (const c of Object.values(CANVASES)) {
+      const file = path.join(c.dir, 'canvas.json');
+      const text = fs.readFileSync(file, 'utf8');
+      if (!re.test(text)) {
+        console.error(`${c.rootRel}/project/canvas.json: no designSystems entry with copiedAt and version; update it by hand.`);
+        return 1;
+      }
+      fs.writeFileSync(file, text.replace(re, `$1${now}$2${args.version}$3`));
+      console.log(`${c.rootRel}/project/canvas.json: designSystems version ${args.version}, copiedAt ${now}`);
     }
-    fs.writeFileSync(file, text.replace(re, `$1${now}$2${args.version}$3`));
-    console.log(`canvas.json: designSystems version ${args.version}, copiedAt ${now}`);
   } else {
     console.log('Pass --version <published design system version> to update designSystems in canvas.json.');
   }
@@ -232,7 +251,7 @@ function installDs(args) {
 function exportFiles(args) {
   const which = args._[1];
   const target = ARTIFACTS[which];
-  if (!target) { console.error('Usage: export <canvas|system> [--all] [--since <commit>] [--mark <version>]'); return 2; }
+  if (!target) { console.error('Usage: export <canvas|phone|system> [--all] [--since <commit>] [--mark <version>]'); return 2; }
   const sync = readSync();
   const rec = sync[which] || {};
 
@@ -278,7 +297,8 @@ function exportFiles(args) {
     }
     changed = [...set.keys()].filter((f) => fs.existsSync(path.join(target.root, f)));
   }
-  changed = changed.filter((f) => !TYPE_FILES.has(f)).sort();
+  changed = changed.filter((f) => !TYPE_FILES.has(f));
+  changed = changed.sort();
   deleted = deleted.sort();
 
   console.log(`# ${which}: ${rec.url || '(artifact url not recorded in design/sync.json)'}`);
@@ -291,7 +311,8 @@ function exportFiles(args) {
   for (const f of changed) files[f] = f;
   for (const f of deleted) files[f] = null;
   console.log(JSON.stringify({ url: rec.url, root: target.rootRel, files }, null, 2));
-  console.log(`# Publish with the Artifact tool: url and root as above, "files" as listed.`);
+  console.log(`# ${changed.length} files, ${deleted.length} removals. Publish with the Artifact tool: url and root as above, "files" as listed.`);
+  console.log('# A call takes at most 255 paths: send the boards in several calls and the index with the last.');
   console.log(`# Then commit and run: npm run design:export -- ${which} --mark <published version>`);
   return 0;
 }
@@ -335,7 +356,7 @@ function importFiles(args) {
   const dir = args._[1];
   const which = args._[2];
   const target = ARTIFACTS[which];
-  if (!dir || !target) { console.error('Usage: import <dir> <canvas|system> [--apply] [--delete]'); return 2; }
+  if (!dir || !target) { console.error('Usage: import <dir> <canvas|phone|system> [--apply] [--delete]'); return 2; }
   const src = path.resolve(dir);
   if (!fs.existsSync(src)) { console.error(`${src} does not exist`); return 2; }
   // Accept either <dir>/project/... or <dir> being the project folder itself.
@@ -371,7 +392,8 @@ function importFiles(args) {
     }
   }
   const incomingSet = new Set(incoming);
-  const missing = walk(target.dir).map((f) => 'project/' + f).filter((f) => !incomingSet.has(f));
+  const missing = walk(target.dir).map((f) => 'project/' + f)
+    .filter((f) => !incomingSet.has(f) && !TYPE_FILES.has(f));
   for (const f of missing) {
     console.log(`${args.delete ? 'delete' : 'absent'} ${f}`);
     if (args.apply && args.delete) fs.rmSync(path.join(target.root, f));

@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Главная · телефон, новое пространство</title>
+<title>Главная · телефон, смена пространства</title>
 <script src="./support.js">
 </script>
 <link rel="stylesheet" href="ds/kms/tokens.css">
@@ -20,7 +20,7 @@ body{margin:0;background:var(--ground)}
 <x-import component-from-global-scope="Kms.Root">
 <div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
   <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden">
-    <x-import component-from-global-scope="Kms.MobileBar" workspace="Пепел Вейрмута" switcher="{{yes}}" drawer-href="#artboard-DS-Home-Phone-Drawer"></x-import>
+    <x-import component-from-global-scope="Kms.MobileBar" workspace="Пепел Вейрмута" switcher="{{yes}}" drawer-href="#artboard-DS-Home-Phone-Drawer" switcher-open="{{yes}}"></x-import>
   <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
   <div style="display: flex; flex-direction: column; gap: 20px">
     <x-import component-from-global-scope="Kms.SearchField" layout="phone" label="Поиск в пространстве «Пепел Вейрмута»"></x-import>
@@ -59,16 +59,8 @@ body{margin:0;background:var(--ground)}
 </div></section>
   </div>
   </main>
-    <x-import component-from-global-scope="Kms.BottomSheet" title="Новое пространство" full="{{yes}}" description="Вы станете владельцем пространства. Участников можно пригласить потом в Настройках › Участники."><div style="display: flex; flex-direction: column; gap: 16px">
-    <x-import component-from-global-scope="Kms.Field" label="Название" value="Маяк Отлива" hint="Его увидят участники. Название можно изменить в Настройках."></x-import>
-
-    <x-import component-from-global-scope="Kms.ModeChoice" legend="С чего начать" options="{{templates}}" value="ttrpg"></x-import>
-</div>
-    <x-import component-from-global-scope="Kms.SheetActions">
-    <x-import component-from-global-scope="Kms.Button" variant="secondary" href="#artboard-DS-Home-Phone-Switch">Отмена</x-import>
-
-    <x-import component-from-global-scope="Kms.Button" icon="plus">Создать пространство</x-import>
-</x-import>
+    <x-import component-from-global-scope="Kms.BottomSheet" title="Пространства" flush="{{yes}}">
+    <x-import component-from-global-scope="Kms.SheetMenu" label="Ваши пространства" items="{{phoneWorkspaces}}"></x-import>
 </x-import>
   </div>
 </div>
@@ -81,19 +73,6 @@ class Component extends DCLogic {
       "yes": true,
       "no": false,
       "one": 1,
-      "workspaces": [
-        {
-          "name": "Пепел Вейрмута",
-          "meta": "Владелец · модуль НРИ",
-          "href": "#artboard-DS-Home",
-          "current": true
-        },
-        {
-          "name": "Заметки по ваншотам",
-          "meta": "Владелец · пустое",
-          "href": "#artboard-DS-Home-Blank"
-        }
-      ],
       "nextSub": [
         "Первая запись",
         {
@@ -357,18 +336,23 @@ class Component extends DCLogic {
           "icon": "page"
         }
       ],
-      "templates": [
+      "phoneWorkspaces": [
         {
-          "value": "blank",
-          "icon": "page",
-          "title": "Пустое пространство",
-          "description": "Главная и файлы. Страницы и базы вы создадите сами."
+          "label": "Пепел Вейрмута",
+          "hint": "Владелец · модуль НРИ",
+          "checked": true
         },
         {
-          "value": "ttrpg",
-          "icon": "dice",
-          "title": "Кампания НРИ",
-          "description": "Модуль НРИ создаст базы НПС, Локации, Фракции, Сессии и Случайные встречи, страницу и папку «Правила» и главную по умолчанию."
+          "label": "Заметки по ваншотам",
+          "hint": "Владелец · пустое",
+          "checked": false
+        },
+        {
+          "separator": true
+        },
+        {
+          "icon": "plus",
+          "label": "Создать пространство"
         }
       ]
     };

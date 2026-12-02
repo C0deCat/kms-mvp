@@ -34,7 +34,8 @@ The structure of the project's context harness: where each kind of knowledge liv
 | `design/system/project/*` | Source of the KMS Catalog design system artifact, see [ADR 0021](decisions/0021-kms-catalog-design-system.md). | Local links. Doc gardening compares it with the published system and the canvas copy. |
 | `design/sync.json` | The last published version and commit of the canvas and the design system, kept by `design:export --mark` at each milestone sync ([ADR 0037](decisions/0037-local-design-sync-at-milestones.md)). | None. |
 | `design/canvas/src/*` | Screen sources that generate artboards with the shared shell in `tools/design/lib/artboard.js`, see [ADR 0040](decisions/0040-agent-neutral-design-workflow.md). | `design:check` fails when a generated board differs from its source. |
-| `design/canvas/project/*` | Source of the Claude Design canvas, including the installed design system copy in `ds/kms/`. | `canvas.json` is valid. Boards and files match. Current pages avoid the glossary's forbidden phrases. `design:check` validates templates and the `ds/kms/` copy, and `test:design` renders every board. |
+| `design/canvas/project/*` | Source of the desktop Claude Design canvas, including the installed design system copy in `ds/kms/`. | `canvas.json` is valid. Boards and files match. Current pages avoid the glossary's forbidden phrases. `design:check` validates templates and the `ds/kms/` copy, and `test:design` renders every board. |
+| `design/canvas-phone/project/*` | Source of the phone Claude Design canvas: boards whose name has a `-Phone` segment, with its own `canvas.json` and `ds/kms/` copy ([ADR 0055](decisions/0055-separate-phone-canvas.md)). | The same checks as the desktop canvas. `design:check` also fails when a board sits in the wrong canvas. |
 
 ## What the Validator Cannot Check
 

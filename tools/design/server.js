@@ -1,6 +1,6 @@
 // Local design workbench server.
 //   /                viewer
-//   /canvas/*        design/canvas/project, artboards rendered by the local runtime
+//   /canvas/*        design/canvas/project and design/canvas-phone/project (ADR 0055), artboards rendered by the local runtime
 //   /system/*        design/system/project, component previews with React and the bundle
 //   /api/canvas      canvas index      /api/ds   design system index
 //   /__dc/*          runtime files and the live reload event stream
@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  REPO, RUNTIME_DIR, VIEWER_DIR, CANVAS_DIR, SYSTEM_DIR, safeJoin, toPosix,
+  REPO, RUNTIME_DIR, VIEWER_DIR, CANVAS_DIR, PHONE_DIR, SYSTEM_DIR, canvasOf, safeJoin, toPosix,
 } from './lib/paths.js';
 import { canvasIndex } from './lib/canvas.js';
 import { dsIndex } from './lib/ds.js';
@@ -113,7 +113,7 @@ export function createServer({ live = true } = {}) {
         for (const res of clients) res.write(`event: change\ndata: ${payload}\n\n`);
       }, 120);
     };
-    for (const root of [CANVAS_DIR, SYSTEM_DIR]) {
+    for (const root of [CANVAS_DIR, PHONE_DIR, SYSTEM_DIR]) {
       try {
         watchers.push(fs.watch(root, { recursive: true }, notify(root)));
       } catch (err) {
@@ -152,7 +152,8 @@ export function createServer({ live = true } = {}) {
       if (p.startsWith('/canvas/')) {
         const rel = p.slice('/canvas/'.length);
         if (rel === 'support.js') return send(res, 200, supportScript(), TYPES['.js']);
-        const file = safeJoin(CANVAS_DIR, rel);
+        // Board names are unique across the two canvases, so one URL space serves both.
+        const file = safeJoin(rel.endsWith('.dc.html') && !rel.includes('/') ? canvasOf(rel).dir : CANVAS_DIR, rel);
         return file ? serveFile(res, file, injectReload) : send(res, 403, 'Forbidden');
       }
       if (p.startsWith('/system/')) {

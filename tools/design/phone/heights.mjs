@@ -44,7 +44,7 @@ await server.close();
 
 if (fix && changes.length) {
   const srcDir = path.join(root, 'design/canvas/src');
-  const canvasPath = path.join(root, 'design/canvas/project/canvas.json');
+  const canvasPath = path.join(root, 'design/canvas-phone/project/canvas.json');
   const canvas = JSON.parse(readFileSync(canvasPath, 'utf8'));
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   for (const [id, h] of changes) {

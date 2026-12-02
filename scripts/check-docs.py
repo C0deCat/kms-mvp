@@ -30,6 +30,8 @@ ACTIVE_PLANS = "docs/plans/active/"
 COMPLETED_PLANS = "docs/plans/completed/"
 FINDINGS = "docs/plans/open-findings.md"
 CANVAS = "design/canvas/project/"
+# Phone boards live on their own canvas (ADR 0055).
+PHONE_CANVAS = "design/canvas-phone/project/"
 
 HEADING = re.compile(r"^(#{1,6})\s+(.+?)(?:\s+#+)?\s*$")
 STORY = re.compile(r"^US-\d{2,}$")
@@ -473,6 +475,11 @@ def iteration_errors(documents):
 
 
 def canvas_errors(documents, tracked):
+    yield from one_canvas_errors(documents, tracked, CANVAS)
+    yield from one_canvas_errors(documents, tracked, PHONE_CANVAS)
+
+
+def one_canvas_errors(documents, tracked, CANVAS):
     index = CANVAS + "canvas.json"
     files = {path for path in tracked if path.startswith(CANVAS)}
     if not files:
@@ -510,7 +517,7 @@ def canvas_errors(documents, tracked):
     for number, line in section(glossary, "Archived Canvas Pages"):
         for page in BACKTICKS.findall(line):
             archived.add(page)
-            if page not in pages:
+            if page not in pages and CANVAS != PHONE_CANVAS:
                 yield f"{GLOSSARY}:{number}: archived page {page!r} is not on the canvas"
     for name, board in sorted(boards.items()):
         if board.get("page") in archived or CANVAS + name not in tracked:

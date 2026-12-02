@@ -2,19 +2,42 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { CANVAS_DIR } from './paths.js';
+import { CANVASES, canvasOf } from './paths.js';
 
 const require = createRequire(import.meta.url);
 import {
   parseHtml, artboardParts, findAll, attr, holeExpressions, expressionSyntaxError,
 } from '../runtime/dc-core.js';
 
-export function readCanvas() {
-  return JSON.parse(fs.readFileSync(path.join(CANVAS_DIR, 'canvas.json'), 'utf8'));
+// One canvas index: 'canvas' (desktop) or 'phone' (ADR 0055).
+export function readCanvasOf(id) {
+  return JSON.parse(fs.readFileSync(path.join(CANVASES[id].dir, 'canvas.json'), 'utf8'));
 }
 
-export function artboardFiles() {
-  return fs.readdirSync(CANVAS_DIR).filter((f) => f.endsWith('.dc.html')).sort();
+// Both indexes as one: boards, order and notes of the desktop canvas, then the phone canvas.
+// Pages are shared by id; board file names are unique across the two.
+export function readCanvas() {
+  const out = { ...readCanvasOf('canvas'), boards: {}, order: [], notes: {}, pages: [] };
+  const pageIds = new Set();
+  for (const id of Object.keys(CANVASES)) {
+    const c = readCanvasOf(id);
+    Object.assign(out.boards, c.boards || {});
+    out.order.push(...(c.order || []));
+    for (const [nid, n] of Object.entries(c.notes || {})) out.notes[id === 'canvas' ? nid : `${id}/${nid}`] = { ...n, canvas: id };
+    for (const p of c.pages || []) if (!pageIds.has(p.id)) { pageIds.add(p.id); out.pages.push(p); }
+  }
+  return out;
+}
+
+// Artboard files of one canvas, or of both.
+export function artboardFiles(id) {
+  const ids = id ? [id] : Object.keys(CANVASES);
+  return ids.flatMap((c) => (fs.existsSync(CANVASES[c].dir) ? fs.readdirSync(CANVASES[c].dir) : [])
+    .filter((f) => f.endsWith('.dc.html'))).sort();
+}
+
+export function artboardPath(file) {
+  return path.join(canvasOf(file).dir, file);
 }
 
 export function boardId(file) {
@@ -24,7 +47,7 @@ export function boardId(file) {
 // Static summary of one artboard: components used, template tags, and
 // problems that can be found without rendering.
 export function inspectArtboard(file) {
-  const source = fs.readFileSync(path.join(CANVAS_DIR, file), 'utf8');
+  const source = fs.readFileSync(artboardPath(file), 'utf8');
   const tree = parseHtml(source);
   const parts = artboardParts(tree);
   const problems = [];
@@ -157,11 +180,16 @@ export function canvasIndex() {
     file,
     id: boardId(file),
     exists: files.has(file),
+    canvas: canvasOf(file).id,
     ...b,
   }));
-  // Reading order within a page: rows top to bottom, then left to right.
-  boards.sort((a, b) => String(a.page).localeCompare(String(b.page)) || (a.y - b.y) || (a.x - b.x));
-  const notes = Object.entries(canvas.notes || {}).map(([id, n]) => ({ id, ...n }));
+  // Reading order within a page: desktop boards, then phone boards; rows top to bottom, then left to right.
+  boards.sort((a, b) => String(a.page).localeCompare(String(b.page)) || a.canvas.localeCompare(b.canvas)
+    || (a.y - b.y) || (a.x - b.x));
+  // A page title note exists on both canvases; show it once.
+  const seen = new Set();
+  const notes = Object.entries(canvas.notes || {}).map(([id, n]) => ({ id, ...n }))
+    .filter((n) => { const k = `${n.page}|${n.text}`; if (seen.has(k)) return false; seen.add(k); return true; });
   return {
     title: canvas.title,
     pages: canvas.pages || [],

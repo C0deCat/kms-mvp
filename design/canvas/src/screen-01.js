@@ -245,7 +245,9 @@ const resetSheet = k('BottomSheet', { role: 'alertdialog', title: 'Вернут�
   description: 'Ваши виджеты и их порядок заменятся главной по умолчанию пространства «Пепел Вейрмута». Отменить это действие будет нельзя.' },
   k('SheetActions', { stack: true }, button('Отмена', { variant: 'secondary' }) + button('Вернуть главную', { variant: 'danger' })));
 
-const phoneVals = { ...campaignVals, pins: campaignVals.pins.concat([{ title: 'Квесты', kind: 'База', icon: 'database' }, { title: 'Персонажи игроков', kind: 'Страница', icon: 'page' }]) };
+// Phone boards link only to phone boards (ADR 0053), so they leave out the desktop workspace links.
+const { workspaces: _desktopWorkspaces, ...campaignPhoneVals } = campaignVals;
+const phoneVals = { ...campaignPhoneVals, pins: campaignVals.pins.concat([{ title: 'Квесты', kind: 'База', icon: 'database' }, { title: 'Персонажи игроков', kind: 'Страница', icon: 'page' }]) };
 const phoneEditBody = (menuOpen) => phoneField + phoneEdit(menuOpen);
 
 export function boards() {

@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Главная · телефон, главная по умолчанию</title>
+<title>Главная · телефон, настройка</title>
 <script src="./support.js">
 </script>
 <link rel="stylesheet" href="ds/kms/tokens.css">
@@ -19,13 +19,13 @@ body{margin:0;background:var(--ground)}
 </helmet>
 <x-import component-from-global-scope="Kms.Root">
 <div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
-  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh">
     <x-import component-from-global-scope="Kms.MobileBar" workspace="Пепел Вейрмута" switcher="{{yes}}" drawer-href="#artboard-DS-Home-Phone-Drawer"></x-import>
   <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
   <div style="display: flex; flex-direction: column; gap: 20px">
     <x-import component-from-global-scope="Kms.SearchField" layout="phone" label="Поиск в пространстве «Пепел Вейрмута»"></x-import>
 <section aria-labelledby="pe-home" style="display: flex; flex-direction: column; gap: 14px">
-    <x-import component-from-global-scope="Kms.EditBar" id="pe-home" layout="phone" more-open="{{yes}}"></x-import>
+    <x-import component-from-global-scope="Kms.EditBar" id="pe-home" layout="phone" more-open="{{no}}"></x-import>
 
     <x-import component-from-global-scope="Kms.StatusLine" undo-label="Вернуть">Виджет «Хроника кампании» убран.</x-import>
 <ol aria-label="Виджеты главной" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
@@ -49,33 +49,17 @@ body{margin:0;background:var(--ground)}
 </section>
   </div>
   </main>
-    <x-import component-from-global-scope="Kms.BottomSheet" title="Настройка главной" description="Изменения сохраняются сразу и видны только вам." flush="{{yes}}">
-    <x-import component-from-global-scope="Kms.SheetMenu" label="Настройка главной" items="{{editActions}}"></x-import>
-</x-import>
   </div>
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3810}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
       "yes": true,
       "no": false,
       "one": 1,
-      "workspaces": [
-        {
-          "name": "Пепел Вейрмута",
-          "meta": "Владелец · модуль НРИ",
-          "href": "#artboard-DS-Home",
-          "current": true
-        },
-        {
-          "name": "Заметки по ваншотам",
-          "meta": "Владелец · пустое",
-          "href": "#artboard-DS-Home-Blank"
-        }
-      ],
       "nextSub": [
         "Первая запись",
         {
@@ -337,18 +321,6 @@ class Component extends DCLogic {
           "title": "Персонажи игроков",
           "kind": "Страница",
           "icon": "page"
-        }
-      ],
-      "editActions": [
-        {
-          "icon": "home",
-          "label": "Установить как главную по умолчанию",
-          "hint": "Её получат новые участники и те, кто вернёт главную"
-        },
-        {
-          "icon": "undo",
-          "label": "Вернуть главную по умолчанию",
-          "hint": "Заменит ваши виджеты и их порядок"
         }
       ]
     };

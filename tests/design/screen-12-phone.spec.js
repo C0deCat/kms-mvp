@@ -149,7 +149,7 @@ test('phone AI recovery is unavailable when the provider lacks a model for the t
 });
 
 test('phone Settings anchors resolve and member fixtures contain no owner-only actions or invites', async () => {
-  const root = path.resolve('design/canvas/project');
+  const root = path.resolve('design/canvas-phone/project');
   for (const file of fs.readdirSync(root).filter((file) => /^DS-Settings-Phone/.test(file))) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     for (const [, id] of html.matchAll(/#artboard-(DS-[\w-]+)/g)) {

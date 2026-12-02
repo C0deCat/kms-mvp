@@ -1,0 +1,3071 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "DS-Page-Phone.dc.html": {
+      "h": 1603,
+      "page": "screen-03",
+      "title": "Страница · телефон · KMS Catalog",
+      "w": 390,
+      "x": 1520,
+      "y": 0
+    },
+    "DS-Auth-Phone-SignIn.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Вход · телефон",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Auth-Phone-Invite.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Приглашение · телефон, до входа",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "DS-Auth-Phone-Accept.dc.html": {
+      "h": 920,
+      "page": "screen-13",
+      "title": "Приглашение · телефон, после входа",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "DS-Auth-Phone-Error.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Вход · телефон, ошибка",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "DS-Auth-Phone-Revoked.dc.html": {
+      "h": 976,
+      "page": "screen-13",
+      "title": "Доступ отозван · телефон",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "DS-Home-Phone.dc.html": {
+      "h": 3457,
+      "page": "screen-01",
+      "title": "Главная · телефон",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Home-Phone-Drawer.dc.html": {
+      "h": 844,
+      "page": "screen-01",
+      "title": "Главная · телефон, боковая панель",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "DS-Home-Phone-Switch.dc.html": {
+      "h": 844,
+      "page": "screen-01",
+      "title": "Главная · телефон, смена пространства",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "DS-Home-Phone-Create.dc.html": {
+      "h": 844,
+      "page": "screen-01",
+      "title": "Главная · телефон, новое пространство",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "DS-Home-Phone-Edit.dc.html": {
+      "h": 3810,
+      "page": "screen-01",
+      "title": "Главная · телефон, настройка",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "DS-Home-Phone-Widget.dc.html": {
+      "h": 844,
+      "page": "screen-01",
+      "title": "Главная · телефон, действия с виджетом",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "DS-Home-Phone-EditMore.dc.html": {
+      "h": 844,
+      "page": "screen-01",
+      "title": "Главная · телефон, главная по умолчанию",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "DS-Home-Phone-Reset.dc.html": {
+      "h": 844,
+      "page": "screen-01",
+      "title": "Главная · телефон, вернуть главную",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "DS-Search-Phone.dc.html": {
+      "h": 2660,
+      "page": "screen-07",
+      "title": "Поиск · телефон, результаты",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Search-Phone-Sort.dc.html": {
+      "h": 844,
+      "page": "screen-07",
+      "title": "Поиск · телефон, сортировка",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "DS-Search-Phone-NoAI.dc.html": {
+      "h": 1468,
+      "page": "screen-07",
+      "title": "Поиск · телефон, нет доступа к AI",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "DS-Search-Phone-Loading.dc.html": {
+      "h": 844,
+      "page": "screen-07",
+      "title": "Поиск · телефон, загрузка",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "DS-Search-Phone-Empty.dc.html": {
+      "h": 844,
+      "page": "screen-07",
+      "title": "Поиск · телефон, ничего не найдено",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "DS-Search-Phone-Service.dc.html": {
+      "h": 2274,
+      "page": "screen-07",
+      "title": "Поиск · телефон, справочник недоступен",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "DS-Search-Phone-AIFail.dc.html": {
+      "h": 1426,
+      "page": "screen-07",
+      "title": "Поиск · телефон, сбой сервиса AI",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "DS-Search-Phone-Filtered.dc.html": {
+      "h": 844,
+      "page": "screen-07",
+      "title": "Поиск · телефон, ничего не найдено с фильтром",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "DS-Page-Phone-Gm.dc.html": {
+      "h": 2236,
+      "page": "screen-03",
+      "title": "Страница · телефон, мастер",
+      "w": 390,
+      "x": 1990,
+      "y": 0
+    },
+    "DS-Page-Phone-Edit.dc.html": {
+      "h": 844,
+      "page": "screen-03",
+      "title": "Страница · телефон, редактирование блока",
+      "w": 390,
+      "x": 2460,
+      "y": 0
+    },
+    "DS-Page-Phone-BlockMenu.dc.html": {
+      "h": 844,
+      "page": "screen-03",
+      "title": "Страница · телефон, действия с блоком",
+      "w": 390,
+      "x": 2930,
+      "y": 0
+    },
+    "DS-Page-Phone-BlockAccess.dc.html": {
+      "h": 844,
+      "page": "screen-03",
+      "title": "Страница · телефон, кто видит блок",
+      "w": 390,
+      "x": 3400,
+      "y": 0
+    },
+    "DS-Page-Phone-Access.dc.html": {
+      "h": 844,
+      "page": "screen-03",
+      "title": "Страница · телефон, доступ к странице",
+      "w": 390,
+      "x": 3870,
+      "y": 0
+    },
+    "DS-Page-Phone-Insert.dc.html": {
+      "h": 844,
+      "page": "screen-03",
+      "title": "Страница · телефон, вставка блока",
+      "w": 390,
+      "x": 4340,
+      "y": 0
+    },
+    "DS-Page-Phone-Replaces.dc.html": {
+      "h": 1278,
+      "page": "screen-03",
+      "title": "Страница · телефон, домашнее правило",
+      "w": 390,
+      "x": 4810,
+      "y": 0
+    },
+    "DS-Page-Phone-Role.dc.html": {
+      "h": 844,
+      "page": "screen-03",
+      "title": "Страница · телефон, роль ссылки",
+      "w": 390,
+      "x": 5280,
+      "y": 0
+    },
+    "DS-Page-Phone-Private.dc.html": {
+      "h": 844,
+      "page": "screen-03",
+      "title": "Страница · телефон, личная заметка",
+      "w": 390,
+      "x": 5750,
+      "y": 0
+    },
+    "DS-Page-Phone-PrivateAccess.dc.html": {
+      "h": 844,
+      "page": "screen-03",
+      "title": "Страница · телефон, доступ к личной заметке",
+      "w": 390,
+      "x": 6220,
+      "y": 0
+    },
+    "DS-Page-Phone-States.dc.html": {
+      "h": 1903,
+      "page": "screen-03",
+      "title": "Страница · телефон, состояния",
+      "w": 390,
+      "x": 6690,
+      "y": 0
+    },
+    "DS-Session-Phone.dc.html": {
+      "h": 844,
+      "page": "screen-08",
+      "title": "Сессии · телефон, список",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Session-Phone-Templates.dc.html": {
+      "h": 844,
+      "page": "screen-08",
+      "title": "Сессии · телефон, создание из шаблона",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "DS-Session-Phone-Plan.dc.html": {
+      "h": 2389,
+      "page": "screen-08",
+      "title": "Сессия 14 · телефон, план мастера",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "DS-Session-Phone-Insert.dc.html": {
+      "h": 844,
+      "page": "screen-08",
+      "title": "Сессия 14 · телефон, вставка карточки",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "DS-Session-Phone-Picker.dc.html": {
+      "h": 844,
+      "page": "screen-08",
+      "title": "Сессия 14 · телефон, выбор карточки",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "DS-Session-Phone-PickerEmpty.dc.html": {
+      "h": 844,
+      "page": "screen-08",
+      "title": "Сессия 14 · телефон, карточка не найдена",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "DS-Session-Phone-CardAdded.dc.html": {
+      "h": 2527,
+      "page": "screen-08",
+      "title": "Сессия 14 · телефон, карточка добавлена",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "DS-Session-Phone-ViewSettings.dc.html": {
+      "h": 844,
+      "page": "screen-08",
+      "title": "Сессия 14 · телефон, фильтр связанного представления",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "DS-Session-Phone-Recording.dc.html": {
+      "h": 844,
+      "page": "screen-08",
+      "title": "Сессия 14 · телефон, создание аудиозаписи",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
+    "DS-Session-Phone-Empty.dc.html": {
+      "h": 1176,
+      "page": "screen-08",
+      "title": "Сессия 15 · телефон, план из шаблона",
+      "w": 390,
+      "x": 4230,
+      "y": 0
+    },
+    "DS-Session-Phone-Player.dc.html": {
+      "h": 1710,
+      "page": "screen-08",
+      "title": "Сессия 14 · телефон, план игрока",
+      "w": 390,
+      "x": 4700,
+      "y": 0
+    },
+    "DS-Database-Phone.dc.html": {
+      "h": 1560,
+      "page": "screen-04",
+      "title": "НПС · телефон, представление сессии",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Database-Phone-Allies.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, сохранённое представление",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "DS-Database-Phone-Search.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, поиск по базе",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "DS-Database-Phone-Filter.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, расширенный фильтр",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "DS-Database-Phone-Filtered.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, фильтр применён",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "DS-Database-Phone-NoResults.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, фильтр без результатов",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "DS-Database-Phone-Sort.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, сортировка",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "DS-Database-Phone-View.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, параметры представления",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "DS-Database-Phone-Property.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, меню свойства",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
+    "DS-Database-Phone-Selected.dc.html": {
+      "h": 1616,
+      "page": "screen-04",
+      "title": "НПС · телефон, выбранные записи",
+      "w": 390,
+      "x": 4230,
+      "y": 0
+    },
+    "DS-Database-Phone-Record.dc.html": {
+      "h": 1103,
+      "page": "screen-04",
+      "title": "Илмар Ворс · телефон, карточка",
+      "w": 390,
+      "x": 4700,
+      "y": 0
+    },
+    "DS-Database-Phone-RecordEdit.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Илмар Ворс · телефон, изменение свойства",
+      "w": 390,
+      "x": 5170,
+      "y": 0
+    },
+    "DS-Database-Phone-SecondRecord.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Лена Край · телефон, карточка",
+      "w": 390,
+      "x": 5640,
+      "y": 0
+    },
+    "DS-Database-Phone-ThirdRecord.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Саль Тихий · телефон, карточка",
+      "w": 390,
+      "x": 6110,
+      "y": 0
+    },
+    "DS-Database-Phone-FourthRecord.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Ночной дозорный · телефон, карточка",
+      "w": 390,
+      "x": 6580,
+      "y": 0
+    },
+    "DS-Database-Phone-Location.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Северная переправа · телефон, карточка",
+      "w": 390,
+      "x": 7050,
+      "y": 0
+    },
+    "DS-Database-Phone-Templates.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, создание из шаблона",
+      "w": 390,
+      "x": 7520,
+      "y": 0
+    },
+    "DS-Database-Phone-NewRecord.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, запись из шаблона",
+      "w": 390,
+      "x": 7990,
+      "y": 0
+    },
+    "DS-Database-Phone-BlankRecord.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, пустая новая запись",
+      "w": 390,
+      "x": 8460,
+      "y": 0
+    },
+    "DS-Database-Phone-TemplateEdit.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, редактирование шаблона",
+      "w": 390,
+      "x": 8930,
+      "y": 0
+    },
+    "DS-Database-Phone-Random.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Случайные встречи · телефон, взвешенные строки",
+      "w": 390,
+      "x": 9400,
+      "y": 0
+    },
+    "DS-Database-Phone-RandomDraw.dc.html": {
+      "h": 1225,
+      "page": "screen-04",
+      "title": "Случайные встречи · телефон, результат броска",
+      "w": 390,
+      "x": 9870,
+      "y": 0
+    },
+    "DS-Database-Phone-RandomEmpty.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Случайные встречи · телефон, нет строк",
+      "w": 390,
+      "x": 10340,
+      "y": 0
+    },
+    "DS-Database-Phone-Player.dc.html": {
+      "h": 1120,
+      "page": "screen-04",
+      "title": "НПС · телефон, вид игрока",
+      "w": 390,
+      "x": 10810,
+      "y": 0
+    },
+    "DS-Database-Phone-PlayerRecord.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Илмар Ворс · телефон, вид игрока",
+      "w": 390,
+      "x": 11280,
+      "y": 0
+    },
+    "DS-Database-Phone-PlayerLocation.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Северная переправа · телефон, вид игрока",
+      "w": 390,
+      "x": 11750,
+      "y": 0
+    },
+    "DS-Database-Phone-Empty.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, пустая база",
+      "w": 390,
+      "x": 12220,
+      "y": 0
+    },
+    "DS-Files-Phone.dc.html": {
+      "h": 995,
+      "page": "screen-05",
+      "title": "Файлы · телефон",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Files-Phone-Folders.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · папки",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "DS-Files-Phone-Rules.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · Правила",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "DS-Files-Phone-Maps.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · Карты",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "DS-Files-Phone-Recordings.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · Аудиозаписи",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "DS-Files-Phone-UploadAll.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · загрузка в корень",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "DS-Files-Phone-QueueAll.dc.html": {
+      "h": 1378,
+      "page": "screen-05",
+      "title": "Файлы · ход загрузки в корень",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "DS-Files-Phone-Upload.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · выбор файла",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "DS-Files-Phone-UploadMaps.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · загрузка в Карты",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
+    "DS-Files-Phone-Queue.dc.html": {
+      "h": 926,
+      "page": "screen-05",
+      "title": "Файлы · ход загрузки и ошибки",
+      "w": 390,
+      "x": 4230,
+      "y": 0
+    },
+    "DS-Files-Phone-QueueMaps.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · загрузка изображения",
+      "w": 390,
+      "x": 4700,
+      "y": 0
+    },
+    "DS-Files-Phone-UploadAudio.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · выбор аудиофайла",
+      "w": 390,
+      "x": 5170,
+      "y": 0
+    },
+    "DS-Files-Phone-Map.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · Карта побережья.png",
+      "w": 390,
+      "x": 5640,
+      "y": 0
+    },
+    "DS-Files-Phone-Image.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · Порт ночью.jpg",
+      "w": 390,
+      "x": 6110,
+      "y": 0
+    },
+    "DS-Files-Phone-Book.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · PHB 2024.pdf",
+      "w": 390,
+      "x": 6580,
+      "y": 0
+    },
+    "DS-Files-Phone-Access.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · свой доступ",
+      "w": 390,
+      "x": 7050,
+      "y": 0
+    },
+    "DS-Files-Phone-FolderAccess.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · доступ к папке",
+      "w": 390,
+      "x": 7520,
+      "y": 0
+    },
+    "DS-Files-Phone-ImageAccess.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл JPG · доступ",
+      "w": 390,
+      "x": 7990,
+      "y": 0
+    },
+    "DS-Files-Phone-ScanAccess.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Путевой журнал · доступ",
+      "w": 390,
+      "x": 8460,
+      "y": 0
+    },
+    "DS-Files-Phone-ErrorAccess.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Заметки мастера · доступ",
+      "w": 390,
+      "x": 8930,
+      "y": 0
+    },
+    "DS-Files-Phone-Link.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · привязка к странице",
+      "w": 390,
+      "x": 9400,
+      "y": 0
+    },
+    "DS-Files-Phone-Linked.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · страница привязана",
+      "w": 390,
+      "x": 9870,
+      "y": 0
+    },
+    "DS-Files-Phone-LinkMap.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Карта · привязка к странице",
+      "w": 390,
+      "x": 10340,
+      "y": 0
+    },
+    "DS-Files-Phone-MapLinked.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Карта · страница привязана",
+      "w": 390,
+      "x": 10810,
+      "y": 0
+    },
+    "DS-Files-Phone-LinkScan.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Скан · привязка к странице",
+      "w": 390,
+      "x": 11280,
+      "y": 0
+    },
+    "DS-Files-Phone-ScanLinked.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Скан · страница привязана",
+      "w": 390,
+      "x": 11750,
+      "y": 0
+    },
+    "DS-Files-Phone-LinkError.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Заметки мастера · привязка к странице",
+      "w": 390,
+      "x": 12220,
+      "y": 0
+    },
+    "DS-Files-Phone-ErrorLinked.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Заметки мастера · страница привязана",
+      "w": 390,
+      "x": 12690,
+      "y": 0
+    },
+    "DS-Files-Phone-MapMenu.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Карта · действия с файлом",
+      "w": 390,
+      "x": 13160,
+      "y": 0
+    },
+    "DS-Files-Phone-ImageMenu.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Изображение · действия с файлом",
+      "w": 390,
+      "x": 13630,
+      "y": 0
+    },
+    "DS-Files-Phone-ScanMenu.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Путевой журнал · действия с файлом",
+      "w": 390,
+      "x": 14100,
+      "y": 0
+    },
+    "DS-Files-Phone-ErrorMenu.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Заметки мастера · действия с файлом",
+      "w": 390,
+      "x": 14570,
+      "y": 0
+    },
+    "DS-Files-Phone-MapInherited.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Карта · восстановлен доступ папки",
+      "w": 390,
+      "x": 15040,
+      "y": 0
+    },
+    "DS-Files-Phone-OcrProgress.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · распознаётся текст",
+      "w": 390,
+      "x": 15510,
+      "y": 0
+    },
+    "DS-Files-Phone-OcrError.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · ошибка распознавания",
+      "w": 390,
+      "x": 15980,
+      "y": 0
+    },
+    "DS-Files-Phone-Replace.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файл · заменить защищённый PDF",
+      "w": 390,
+      "x": 16450,
+      "y": 0
+    },
+    "DS-Files-Phone-Player.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Правила · файлы игрока",
+      "w": 390,
+      "x": 16920,
+      "y": 0
+    },
+    "DS-Files-Phone-PlayerBook.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "PHB 2024.pdf · игрок",
+      "w": 390,
+      "x": 17390,
+      "y": 0
+    },
+    "DS-Files-Phone-PlayerGuide.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Памятка игрока.pdf · игрок",
+      "w": 390,
+      "x": 17860,
+      "y": 0
+    },
+    "DS-PDF-Phone-Passage.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · фрагмент из поиска",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "DS-PDF-Phone-Library.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · открыт из библиотеки",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "DS-PDF-Phone-Previous.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · предыдущая страница",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "DS-PDF-Phone-Next.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · следующая страница",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "DS-PDF-Phone-Contents.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · оглавление",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "DS-PDF-Phone-Fragment.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · действия с фрагментом",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "DS-PDF-Phone-Comment.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · новый комментарий",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "DS-PDF-Phone-CommentSaved.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · комментарий сохранён",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "DS-PDF-Phone-Copied.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · ссылка скопирована",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
+    "DS-PDF-Phone-PhbRegion.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · выделение области",
+      "w": 390,
+      "x": 4230,
+      "y": 0
+    },
+    "DS-PDF-Phone-Region.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "Путевой журнал.pdf · выделена область",
+      "w": 390,
+      "x": 4700,
+      "y": 0
+    },
+    "DS-PDF-Phone-ScanText.dc.html": {
+      "h": 1020,
+      "page": "screen-06",
+      "title": "Путевой журнал.pdf · текст",
+      "w": 390,
+      "x": 5170,
+      "y": 0
+    },
+    "DS-PDF-Phone-RegionActions.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "Путевой журнал.pdf · действия с областью",
+      "w": 390,
+      "x": 5640,
+      "y": 0
+    },
+    "DS-PDF-Phone-Adjust.dc.html": {
+      "h": 1000,
+      "page": "screen-06",
+      "title": "Путевой журнал.pdf · границы области",
+      "w": 390,
+      "x": 6110,
+      "y": 0
+    },
+    "DS-PDF-Phone-ScanComment.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "Путевой журнал.pdf · комментарий",
+      "w": 390,
+      "x": 6580,
+      "y": 0
+    },
+    "DS-PDF-Phone-ScanCommentSaved.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "Путевой журнал.pdf · комментарий сохранён",
+      "w": 390,
+      "x": 7050,
+      "y": 0
+    },
+    "DS-PDF-Phone-ScanCopied.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "Путевой журнал.pdf · ссылка скопирована",
+      "w": 390,
+      "x": 7520,
+      "y": 0
+    },
+    "DS-PDF-Phone-Book.dc.html": {
+      "h": 1078,
+      "page": "screen-06",
+      "title": "Книга мастера · длинный PDF",
+      "w": 390,
+      "x": 7990,
+      "y": 0
+    },
+    "DS-PDF-Phone-BookContents.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "Книга мастера · трёхуровневое оглавление",
+      "w": 390,
+      "x": 8460,
+      "y": 0
+    },
+    "DS-PDF-Phone-Player.dc.html": {
+      "h": 968,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · чтение игроком",
+      "w": 390,
+      "x": 8930,
+      "y": 0
+    },
+    "DS-PDF-Phone-PlayerContents.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · оглавление игрока",
+      "w": 390,
+      "x": 9400,
+      "y": 0
+    },
+    "DS-PDF-Phone-Denied.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "Файл недоступен · телефон",
+      "w": 390,
+      "x": 9870,
+      "y": 0
+    },
+    "DS-Audio-Phone.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · выбор файла из сессии",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Audio-Phone-Start.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · сервер выбран",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "DS-Audio-Phone-FileStart.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · создание из библиотеки",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "DS-Audio-Phone-FormatError.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · неподдерживаемый формат",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "DS-Audio-Phone-TooLarge.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · превышен размер",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "DS-Audio-Phone-NoAI.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · нет доступа к AI",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "DS-Audio-Phone-Uploading.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · загрузка",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "DS-Audio-Phone-Status.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · распознавание",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "DS-Audio-Phone-Cancel.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · подтверждение отмены",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
+    "DS-Audio-Phone-Cancelled.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · распознавание отменено",
+      "w": 390,
+      "x": 4230,
+      "y": 0
+    },
+    "DS-Audio-Phone-Retry.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · сбой сервера",
+      "w": 390,
+      "x": 4700,
+      "y": 0
+    },
+    "DS-Audio-Phone-Done.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись · транскрипт готов",
+      "w": 390,
+      "x": 5170,
+      "y": 0
+    },
+    "DS-Transcript-Phone-Server.dc.html": {
+      "h": 1132,
+      "page": "screen-11",
+      "title": "Транскрипт · аудио на сервере",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Transcript-Phone-Seek.dc.html": {
+      "h": 1132,
+      "page": "screen-11",
+      "title": "Транскрипт · к началу реплики",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "DS-Transcript-Phone-Local.dc.html": {
+      "h": 1122,
+      "page": "screen-11",
+      "title": "Транскрипт · аудио на компьютере",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "DS-Transcript-Phone-Edit.dc.html": {
+      "h": 1242,
+      "page": "screen-11",
+      "title": "Транскрипт · исправление",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "DS-Transcript-Phone-EditRetry.dc.html": {
+      "h": 1269,
+      "page": "screen-11",
+      "title": "Транскрипт · исправление не сохранено",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "DS-Transcript-Phone-Corrected.dc.html": {
+      "h": 1254,
+      "page": "screen-11",
+      "title": "Транскрипт · исправление сохранено",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "DS-Transcript-Phone-LocalEdit.dc.html": {
+      "h": 1210,
+      "page": "screen-11",
+      "title": "Транскрипт без аудио · исправление",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "DS-Transcript-Phone-LocalCorrected.dc.html": {
+      "h": 1244,
+      "page": "screen-11",
+      "title": "Транскрипт без аудио · исправление сохранено",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "DS-Transcript-Phone-Generating.dc.html": {
+      "h": 1382,
+      "page": "screen-11",
+      "title": "Транскрипт · готовится рекап",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
+    "DS-Transcript-Phone-NoAI.dc.html": {
+      "h": 1331,
+      "page": "screen-11",
+      "title": "Транскрипт · нет доступа к AI",
+      "w": 390,
+      "x": 4230,
+      "y": 0
+    },
+    "DS-Transcript-Phone-Retry.dc.html": {
+      "h": 1331,
+      "page": "screen-11",
+      "title": "Транскрипт · сбой подготовки рекапа",
+      "w": 390,
+      "x": 4700,
+      "y": 0
+    },
+    "DS-Transcript-Phone-Draft.dc.html": {
+      "h": 958,
+      "page": "screen-11",
+      "title": "Рекап · проверка черновика",
+      "w": 390,
+      "x": 5170,
+      "y": 0
+    },
+    "DS-Transcript-Phone-DraftDiscard.dc.html": {
+      "h": 844,
+      "page": "screen-11",
+      "title": "Рекап · удалить черновик",
+      "w": 390,
+      "x": 5640,
+      "y": 0
+    },
+    "DS-Transcript-Phone-DraftDeleted.dc.html": {
+      "h": 1308,
+      "page": "screen-11",
+      "title": "Рекап · черновик удалён",
+      "w": 390,
+      "x": 6110,
+      "y": 0
+    },
+    "DS-Transcript-Phone-Saved.dc.html": {
+      "h": 871,
+      "page": "screen-11",
+      "title": "Рекап · сохранённая страница",
+      "w": 390,
+      "x": 6580,
+      "y": 0
+    },
+    "DS-Transcript-Phone-Player.dc.html": {
+      "h": 844,
+      "page": "screen-11",
+      "title": "Рекап · страница игрока",
+      "w": 390,
+      "x": 7050,
+      "y": 0
+    },
+    "DS-Session-Phone-RecordingLinked.dc.html": {
+      "h": 2363,
+      "page": "screen-08",
+      "title": "Сессия 14 · телефон, аудиозапись связана",
+      "w": 390,
+      "x": 5170,
+      "y": 0
+    },
+    "DS-Session-Phone-RecordingNext.dc.html": {
+      "h": 844,
+      "page": "screen-08",
+      "title": "Сессия 15 · телефон, создание аудиозаписи",
+      "w": 390,
+      "x": 5640,
+      "y": 0
+    },
+    "DS-Files-Phone-Filter.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · фильтр типа",
+      "w": 390,
+      "x": 18330,
+      "y": 0
+    },
+    "DS-Files-Phone-OnlyPdf.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · PDF",
+      "w": 390,
+      "x": 18800,
+      "y": 0
+    },
+    "DS-Files-Phone-OnlyImages.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · изображения",
+      "w": 390,
+      "x": 19270,
+      "y": 0
+    },
+    "DS-Files-Phone-RulesFilter.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Правила · тип файла",
+      "w": 390,
+      "x": 19740,
+      "y": 0
+    },
+    "DS-Files-Phone-RulesNoAudio.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Правила · нет аудио",
+      "w": 390,
+      "x": 20210,
+      "y": 0
+    },
+    "DS-Files-Phone-RulesNoImages.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Правила · нет изображений",
+      "w": 390,
+      "x": 20680,
+      "y": 0
+    },
+    "DS-Files-Phone-UploadSelected.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · выбраны файлы",
+      "w": 390,
+      "x": 21150,
+      "y": 0
+    },
+    "DS-Files-Phone-QueueInterrupted.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "Файлы · загрузка прервана",
+      "w": 390,
+      "x": 21620,
+      "y": 0
+    },
+    "DS-Files-Phone-BookMenu.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "PHB 2024.pdf · действия с файлом",
+      "w": 390,
+      "x": 22090,
+      "y": 0
+    },
+    "DS-Files-Phone-BookAccess.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "PHB 2024.pdf · доступ",
+      "w": 390,
+      "x": 22560,
+      "y": 0
+    },
+    "DS-Files-Phone-LinkBook.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "PHB 2024.pdf · привязка к странице",
+      "w": 390,
+      "x": 23030,
+      "y": 0
+    },
+    "DS-Files-Phone-BookLinked.dc.html": {
+      "h": 844,
+      "page": "screen-05",
+      "title": "PHB 2024.pdf · страница привязана",
+      "w": 390,
+      "x": 23500,
+      "y": 0
+    },
+    "DS-PDF-Phone-LibraryPrevious.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · предыдущая страница из библиотеки",
+      "w": 390,
+      "x": 10340,
+      "y": 0
+    },
+    "DS-PDF-Phone-LibraryNext.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · следующая страница из библиотеки",
+      "w": 390,
+      "x": 10810,
+      "y": 0
+    },
+    "DS-PDF-Phone-LibraryContents.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · оглавление из библиотеки",
+      "w": 390,
+      "x": 11280,
+      "y": 0
+    },
+    "DS-PDF-Phone-LibraryRegion.dc.html": {
+      "h": 1167,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · область из библиотеки",
+      "w": 390,
+      "x": 11750,
+      "y": 0
+    },
+    "DS-PDF-Phone-PhbArea.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · действия с областью",
+      "w": 390,
+      "x": 12220,
+      "y": 0
+    },
+    "DS-PDF-Phone-PhbAdjust.dc.html": {
+      "h": 889,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · уточнение границ",
+      "w": 390,
+      "x": 12690,
+      "y": 0
+    },
+    "DS-PDF-Phone-PhbAreaComment.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · комментарий к области",
+      "w": 390,
+      "x": 13160,
+      "y": 0
+    },
+    "DS-PDF-Phone-PhbAreaSaved.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · комментарий к области сохранён",
+      "w": 390,
+      "x": 13630,
+      "y": 0
+    },
+    "DS-PDF-Phone-PhbAreaCopied.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · ссылка на область скопирована",
+      "w": 390,
+      "x": 14100,
+      "y": 0
+    },
+    "DS-Audio-Phone-StandaloneUploading.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись из файлов · загрузка",
+      "w": 390,
+      "x": 5640,
+      "y": 0
+    },
+    "DS-Audio-Phone-StandaloneStatus.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись из файлов · распознавание",
+      "w": 390,
+      "x": 6110,
+      "y": 0
+    },
+    "DS-Audio-Phone-StandaloneCancel.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись из файлов · подтверждение отмены",
+      "w": 390,
+      "x": 6580,
+      "y": 0
+    },
+    "DS-Audio-Phone-StandaloneCancelled.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись из файлов · отменено",
+      "w": 390,
+      "x": 7050,
+      "y": 0
+    },
+    "DS-Audio-Phone-StandaloneDone.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись из файлов · транскрипт готов",
+      "w": 390,
+      "x": 7520,
+      "y": 0
+    },
+    "DS-Transcript-Phone-LocalGenerating.dc.html": {
+      "h": 1372,
+      "page": "screen-11",
+      "title": "Транскрипт без аудио · готовится рекап",
+      "w": 390,
+      "x": 7520,
+      "y": 0
+    },
+    "DS-Transcript-Phone-LocalReady.dc.html": {
+      "h": 1298,
+      "page": "screen-11",
+      "title": "Транскрипт без аудио · черновик готов",
+      "w": 390,
+      "x": 7990,
+      "y": 0
+    },
+    "DS-Transcript-Phone-LocalDraft.dc.html": {
+      "h": 958,
+      "page": "screen-11",
+      "title": "Рекап · черновик из транскрипта без аудио",
+      "w": 390,
+      "x": 8460,
+      "y": 0
+    },
+    "DS-Transcript-Phone-LocalDraftDiscard.dc.html": {
+      "h": 844,
+      "page": "screen-11",
+      "title": "Рекап · удалить черновик из транскрипта без аудио",
+      "w": 390,
+      "x": 8930,
+      "y": 0
+    },
+    "DS-Transcript-Phone-LocalDraftDeleted.dc.html": {
+      "h": 1298,
+      "page": "screen-11",
+      "title": "Рекап из транскрипта без аудио · черновик удалён",
+      "w": 390,
+      "x": 9400,
+      "y": 0
+    },
+    "DS-Transcript-Phone-LocalSaved.dc.html": {
+      "h": 871,
+      "page": "screen-11",
+      "title": "Рекап из транскрипта без аудио · сохранён",
+      "w": 390,
+      "x": 9870,
+      "y": 0
+    },
+    "DS-Transcript-Phone-Ready.dc.html": {
+      "h": 1308,
+      "page": "screen-11",
+      "title": "Транскрипт · черновик готов",
+      "w": 390,
+      "x": 10340,
+      "y": 0
+    },
+    "DS-Transcript-Phone-Standalone.dc.html": {
+      "h": 844,
+      "page": "screen-11",
+      "title": "Транскрипт · из библиотеки",
+      "w": 390,
+      "x": 10810,
+      "y": 0
+    },
+    "DS-Transcript-Phone-StandaloneDraft.dc.html": {
+      "h": 844,
+      "page": "screen-11",
+      "title": "Рекап · выбор страницы для файла из библиотеки",
+      "w": 390,
+      "x": 11280,
+      "y": 0
+    },
+    "DS-Transcript-Phone-StandaloneSaved.dc.html": {
+      "h": 844,
+      "page": "screen-11",
+      "title": "Рекап · файл из библиотеки сохранён",
+      "w": 390,
+      "x": 11750,
+      "y": 0
+    },
+    "DS-PDF-Phone-LibraryContentsPrevious.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · оглавление на с. 380",
+      "w": 390,
+      "x": 14570,
+      "y": 0
+    },
+    "DS-PDF-Phone-LibraryContentsNext.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · оглавление на с. 382",
+      "w": 390,
+      "x": 15040,
+      "y": 0
+    },
+    "DS-PDF-Phone-ContentsPrevious.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · оглавление при переходе на с. 380",
+      "w": 390,
+      "x": 15510,
+      "y": 0
+    },
+    "DS-PDF-Phone-ContentsNext.dc.html": {
+      "h": 844,
+      "page": "screen-06",
+      "title": "PHB 2024.pdf · оглавление при переходе на с. 382",
+      "w": 390,
+      "x": 15980,
+      "y": 0
+    },
+    "DS-Transcript-Phone-StandaloneSavedNotes.dc.html": {
+      "h": 844,
+      "page": "screen-11",
+      "title": "Рекап · сохранён в хронике",
+      "w": 390,
+      "x": 12220,
+      "y": 0
+    },
+    "DS-Board-Phone-Gm.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · телефон",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Board-Phone-GmPan.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · кадр после перемещения",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "DS-Board-Phone-GmZoom.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · увеличенный вид",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "DS-Board-Phone-GmPanControls.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · кнопки перемещения",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "DS-Board-Phone-GmInfo.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · только просмотр",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "DS-Board-Phone-GmNav.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · навигация",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "DS-Board-Phone-Created.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 15 · экран мастера · доска создана",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "DS-Board-Phone-CreatedInfo.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 15 · экран мастера · только просмотр",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "DS-Board-Phone-CreatedNav.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 15 · экран мастера · навигация",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
+    "DS-Board-Phone-CreatedChat.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 15 · экран мастера · пустой чат",
+      "w": 390,
+      "x": 4230,
+      "y": 0
+    },
+    "DS-Board-Phone-GmChat.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · чат",
+      "w": 390,
+      "x": 4700,
+      "y": 0
+    },
+    "DS-Board-Phone-ChatMenu.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · меню чата",
+      "w": 390,
+      "x": 5170,
+      "y": 0
+    },
+    "DS-Board-Phone-DiceOpen.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · форма броска",
+      "w": 390,
+      "x": 5640,
+      "y": 0
+    },
+    "DS-Board-Phone-DicePinned.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · форма закреплена",
+      "w": 390,
+      "x": 6110,
+      "y": 0
+    },
+    "DS-Board-Phone-Roll.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · результат броска",
+      "w": 390,
+      "x": 6580,
+      "y": 0
+    },
+    "DS-Board-Phone-RollLog.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · журнал бросков",
+      "w": 390,
+      "x": 7050,
+      "y": 0
+    },
+    "DS-Board-Phone-RollError.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · ошибка в форме броска",
+      "w": 390,
+      "x": 7520,
+      "y": 0
+    },
+    "DS-Board-Phone-RollCommandError.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · ошибка в команде",
+      "w": 390,
+      "x": 7990,
+      "y": 0
+    },
+    "DS-Board-Phone-Group.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · телефон",
+      "w": 390,
+      "x": 8460,
+      "y": 0
+    },
+    "DS-Board-Phone-GroupInfo.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · только просмотр",
+      "w": 390,
+      "x": 8930,
+      "y": 0
+    },
+    "DS-Board-Phone-GroupNav.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · навигация",
+      "w": 390,
+      "x": 9400,
+      "y": 0
+    },
+    "DS-Board-Phone-GroupChat.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · общий чат",
+      "w": 390,
+      "x": 9870,
+      "y": 0
+    },
+    "DS-Board-Phone-Player.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · вид игрока",
+      "w": 390,
+      "x": 10340,
+      "y": 0
+    },
+    "DS-Board-Phone-PlayerInfo.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · режим игрока",
+      "w": 390,
+      "x": 10810,
+      "y": 0
+    },
+    "DS-Board-Phone-PlayerNav.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · навигация игрока",
+      "w": 390,
+      "x": 11280,
+      "y": 0
+    },
+    "DS-Board-Phone-PlayerChat.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · чат игрока",
+      "w": 390,
+      "x": 11750,
+      "y": 0
+    },
+    "DS-Board-Phone-PlayerDice.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · бросок игрока",
+      "w": 390,
+      "x": 12220,
+      "y": 0
+    },
+    "DS-Board-Phone-PlayerRollLog.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Карта региона · журнал игрока",
+      "w": 390,
+      "x": 12690,
+      "y": 0
+    },
+    "DS-Board-Phone-Plain.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Схема сюжета · телефон",
+      "w": 390,
+      "x": 13160,
+      "y": 0
+    },
+    "DS-Board-Phone-PlainInfo.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Схема сюжета · только просмотр",
+      "w": 390,
+      "x": 13630,
+      "y": 0
+    },
+    "DS-Board-Phone-PlainNav.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Схема сюжета · навигация",
+      "w": 390,
+      "x": 14100,
+      "y": 0
+    },
+    "DS-Board-Phone-NoModule.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Чат без модуля НРИ · телефон",
+      "w": 390,
+      "x": 14570,
+      "y": 0
+    },
+    "DS-Board-Phone-Peek.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · карточка с доски",
+      "w": 390,
+      "x": 15040,
+      "y": 0
+    },
+    "DS-Board-Phone-PeekFromChat.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · карточка из личного чата",
+      "w": 390,
+      "x": 15510,
+      "y": 0
+    },
+    "DS-Board-Phone-GroupPeek.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · карточка с общей доски",
+      "w": 390,
+      "x": 15980,
+      "y": 0
+    },
+    "DS-Board-Phone-GroupPeekFromChat.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · карточка из общего чата",
+      "w": 390,
+      "x": 16450,
+      "y": 0
+    },
+    "DS-Board-Phone-PlayerPeek.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · карточка игрока",
+      "w": 390,
+      "x": 16920,
+      "y": 0
+    },
+    "DS-Board-Phone-PlayerPeekFromChat.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · карточка из чата игрока",
+      "w": 390,
+      "x": 17390,
+      "y": 0
+    },
+    "DS-Board-Phone-GroupPagePeek.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Вейрмут · страница с доски",
+      "w": 390,
+      "x": 17860,
+      "y": 0
+    },
+    "DS-Board-Phone-PlayerPagePeek.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Вейрмут · страница с доски игрока",
+      "w": 390,
+      "x": 18330,
+      "y": 0
+    },
+    "DS-Board-Phone-WatchPeek.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Ночной дозорный · карточка с доски",
+      "w": 390,
+      "x": 18800,
+      "y": 0
+    },
+    "DS-Board-Phone-RulePeek.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Захват · фрагмент PDF с доски",
+      "w": 390,
+      "x": 19270,
+      "y": 0
+    },
+    "DS-Board-Phone-NoAccess.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Закрытая доска · телефон",
+      "w": 390,
+      "x": 19740,
+      "y": 0
+    },
+    "DS-Board-Phone-DiceBlock.dc.html": {
+      "h": 1097,
+      "page": "screen-09",
+      "title": "Илмар Ворс · блоки броска на странице",
+      "w": 390,
+      "x": 20210,
+      "y": 0
+    },
+    "DS-Board-Phone-DiceBlockFromChat.dc.html": {
+      "h": 1033,
+      "page": "screen-09",
+      "title": "Илмар Ворс · запись из чата",
+      "w": 390,
+      "x": 20680,
+      "y": 0
+    },
+    "DS-Board-Phone-DiceInsert.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · вставка броска кубиков",
+      "w": 390,
+      "x": 21150,
+      "y": 0
+    },
+    "DS-Board-Phone-DiceSetup.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · новый блок броска",
+      "w": 390,
+      "x": 21620,
+      "y": 0
+    },
+    "DS-Board-Phone-DiceAdded.dc.html": {
+      "h": 1233,
+      "page": "screen-09",
+      "title": "Илмар Ворс · блок броска добавлен",
+      "w": 390,
+      "x": 22090,
+      "y": 0
+    },
+    "DS-Board-Phone-DiceHpEdit.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · изменение блока хитов",
+      "w": 390,
+      "x": 22560,
+      "y": 0
+    },
+    "DS-Board-Phone-DiceEdit.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · изменение блока",
+      "w": 390,
+      "x": 23030,
+      "y": 0
+    },
+    "DS-Board-Phone-DiceEditError.dc.html": {
+      "h": 844,
+      "page": "screen-09",
+      "title": "Илмар Ворс · неверное выражение блока",
+      "w": 390,
+      "x": 23500,
+      "y": 0
+    },
+    "DS-Settings-Phone.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Настройки · разделы",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "DS-Settings-Phone-MemberList.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Настройки участника · разделы",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "DS-Settings-Phone-Account.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · профиль и AI",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "DS-Settings-Phone-MemberAccount.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · профиль участника",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "DS-Settings-Phone-SignedOut.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Выход из аккаунта",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "DS-Settings-Phone-AI.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · подключение AI",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "DS-Settings-Phone-KeyCompatible.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · совместимый провайдер",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "DS-Settings-Phone-KeyChecking.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · проверка подключения",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "DS-Settings-Phone-KeyInvalid.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · ключ отклонён",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
+    "DS-Settings-Phone-KeyUnreachable.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · адрес не отвечает",
+      "w": 390,
+      "x": 4230,
+      "y": 0
+    },
+    "DS-Settings-Phone-KeyConnected.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · AI подключён",
+      "w": 390,
+      "x": 4700,
+      "y": 0
+    },
+    "DS-Settings-Phone-ModelManual.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · ручной ввод модели",
+      "w": 390,
+      "x": 5170,
+      "y": 0
+    },
+    "DS-Settings-Phone-ModelUnsupported.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · задача недоступна",
+      "w": 390,
+      "x": 5640,
+      "y": 0
+    },
+    "DS-Settings-Phone-AIDisconnect.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт · подтвердить отключение AI",
+      "w": 390,
+      "x": 6110,
+      "y": 0
+    },
+    "DS-Settings-Phone-MemberAI.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт участника · подключение AI",
+      "w": 390,
+      "x": 6580,
+      "y": 0
+    },
+    "DS-Settings-Phone-AudioAI.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "AI · переход из аудиозаписи сессии",
+      "w": 390,
+      "x": 7050,
+      "y": 0
+    },
+    "DS-Settings-Phone-AudioAIConnected.dc.html": {
+      "h": 865,
+      "page": "screen-12",
+      "title": "AI · возвращение к аудиозаписи сессии",
+      "w": 390,
+      "x": 7520,
+      "y": 0
+    },
+    "DS-Settings-Phone-FileAI.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "AI · переход из выбранного файла",
+      "w": 390,
+      "x": 7990,
+      "y": 0
+    },
+    "DS-Settings-Phone-RecapAI.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "AI · переход из транскрипта",
+      "w": 390,
+      "x": 8460,
+      "y": 0
+    },
+    "DS-Settings-Phone-RecapAIConnected.dc.html": {
+      "h": 886,
+      "page": "screen-12",
+      "title": "AI · возвращение к транскрипту",
+      "w": 390,
+      "x": 8930,
+      "y": 0
+    },
+    "DS-Settings-Phone-SearchAI.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "AI · переход из поиска",
+      "w": 390,
+      "x": 9400,
+      "y": 0
+    },
+    "DS-Settings-Phone-Kms.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "KMS · настройки интерфейса",
+      "w": 390,
+      "x": 9870,
+      "y": 0
+    },
+    "DS-Settings-Phone-MemberKms.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "KMS · настройки участника",
+      "w": 390,
+      "x": 10340,
+      "y": 0
+    },
+    "DS-Settings-Phone-Helper.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "KMS · локальный помощник",
+      "w": 390,
+      "x": 10810,
+      "y": 0
+    },
+    "DS-Settings-Phone-MemberHelper.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "KMS · локальный помощник участника",
+      "w": 390,
+      "x": 11280,
+      "y": 0
+    },
+    "DS-Settings-Phone-Workspace.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Пространство · общие настройки",
+      "w": 390,
+      "x": 11750,
+      "y": 0
+    },
+    "DS-Settings-Phone-Rename.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Пространство · название и описание",
+      "w": 390,
+      "x": 12220,
+      "y": 0
+    },
+    "DS-Settings-Phone-Renamed.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Пространство · имя сохранено",
+      "w": 390,
+      "x": 12690,
+      "y": 0
+    },
+    "DS-Settings-Phone-MemberWorkspace.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Пространство · вид участника",
+      "w": 390,
+      "x": 13160,
+      "y": 0
+    },
+    "DS-Settings-Phone-Members.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники и приглашения",
+      "w": 390,
+      "x": 13630,
+      "y": 0
+    },
+    "DS-Settings-Phone-InviteStart.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · новое приглашение",
+      "w": 390,
+      "x": 14100,
+      "y": 0
+    },
+    "DS-Settings-Phone-InviteError.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · адрес с ошибкой",
+      "w": 390,
+      "x": 14570,
+      "y": 0
+    },
+    "DS-Settings-Phone-InviteSent.dc.html": {
+      "h": 861,
+      "page": "screen-12",
+      "title": "Участники · приглашение отправлено",
+      "w": 390,
+      "x": 15040,
+      "y": 0
+    },
+    "DS-Settings-Phone-InviteCancelledAsk.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · отменить приглашение",
+      "w": 390,
+      "x": 15510,
+      "y": 0
+    },
+    "DS-Settings-Phone-InviteCancelled.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · приглашение отменено",
+      "w": 390,
+      "x": 15980,
+      "y": 0
+    },
+    "DS-Settings-Phone-Revoke.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · подтвердить отзыв доступа Бориса",
+      "w": 390,
+      "x": 16450,
+      "y": 0
+    },
+    "DS-Settings-Phone-Revoked.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · доступ Бориса отозван",
+      "w": 390,
+      "x": 16920,
+      "y": 0
+    },
+    "DS-Settings-Phone-RevokeOleg.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · подтвердить отзыв доступа Олега",
+      "w": 390,
+      "x": 17390,
+      "y": 0
+    },
+    "DS-Settings-Phone-RevokedOleg.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · доступ Олега отозван",
+      "w": 390,
+      "x": 17860,
+      "y": 0
+    },
+    "DS-Settings-Phone-MemberPeople.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Участники · только просмотр",
+      "w": 390,
+      "x": 18330,
+      "y": 0
+    },
+    "DS-Settings-Phone-Files.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Пространство · доступ к файлам",
+      "w": 390,
+      "x": 18800,
+      "y": 0
+    },
+    "DS-Settings-Phone-FilesSaved.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Пространство · правила доступа сохранены",
+      "w": 390,
+      "x": 19270,
+      "y": 0
+    },
+    "DS-Settings-Phone-MemberFiles.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Доступ к файлам · только просмотр",
+      "w": 390,
+      "x": 19740,
+      "y": 0
+    },
+    "DS-Settings-Phone-ExportStart.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Экспорт · начать",
+      "w": 390,
+      "x": 20210,
+      "y": 0
+    },
+    "DS-Settings-Phone-Export.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Экспорт · подготовка",
+      "w": 390,
+      "x": 20680,
+      "y": 0
+    },
+    "DS-Settings-Phone-ExportError.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Экспорт · ошибка",
+      "w": 390,
+      "x": 21150,
+      "y": 0
+    },
+    "DS-Settings-Phone-ExportDone.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Экспорт · архив готов",
+      "w": 390,
+      "x": 21620,
+      "y": 0
+    },
+    "DS-Settings-Phone-Module.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · пак и источники",
+      "w": 390,
+      "x": 22090,
+      "y": 0
+    },
+    "DS-Settings-Phone-ModuleEmpty.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · источников нет",
+      "w": 390,
+      "x": 22560,
+      "y": 0
+    },
+    "DS-Settings-Phone-ModuleOffline.dc.html": {
+      "h": 873,
+      "page": "screen-12",
+      "title": "Модуль НРИ · справочник недоступен",
+      "w": 390,
+      "x": 23030,
+      "y": 0
+    },
+    "DS-Settings-Phone-MemberModule.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · только просмотр",
+      "w": 390,
+      "x": 23500,
+      "y": 0
+    },
+    "DS-Audio-Phone-FileNoAI.dc.html": {
+      "h": 844,
+      "page": "screen-10",
+      "title": "Аудиозапись из библиотеки · нет доступа к AI",
+      "w": 390,
+      "x": 7990,
+      "y": 0
+    },
+    "DS-Transcript-Phone-AIRestored.dc.html": {
+      "h": 1298,
+      "page": "screen-11",
+      "title": "Транскрипт · AI подключён",
+      "w": 390,
+      "x": 12690,
+      "y": 0
+    },
+    "DS-Settings-Phone-ModuleSaved.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · версии сохранены",
+      "w": 390,
+      "x": 23970,
+      "y": 0
+    },
+    "DS-Settings-Phone-ModuleSource.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · выбор источника",
+      "w": 390,
+      "x": 24440,
+      "y": 0
+    },
+    "DS-Settings-Phone-ModuleAddedBook.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · добавлена книга правил",
+      "w": 390,
+      "x": 24910,
+      "y": 0
+    },
+    "DS-Settings-Phone-ModuleAddedBasic.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · добавлены базовые правила",
+      "w": 390,
+      "x": 25380,
+      "y": 0
+    },
+    "DS-Settings-Phone-ModuleBookSaved.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · версия книги сохранена",
+      "w": 390,
+      "x": 25850,
+      "y": 0
+    },
+    "DS-Settings-Phone-ModuleBasicSaved.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Модуль НРИ · версия базовых правил сохранена",
+      "w": 390,
+      "x": 26320,
+      "y": 0
+    },
+    "DS-Settings-Phone-MemberAIConnected.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт участника · AI подключён",
+      "w": 390,
+      "x": 26790,
+      "y": 0
+    },
+    "DS-Settings-Phone-MemberAIDisconnect.dc.html": {
+      "h": 844,
+      "page": "screen-12",
+      "title": "Аккаунт участника · подтвердить отключение AI",
+      "w": 390,
+      "x": 27260,
+      "y": 0
+    },
+    "DS-Auth-Phone-Expired.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Приглашение истекло · телефон",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "DS-Auth-Phone-OtherAccount.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Приглашение на другой адрес · телефон",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "DS-Auth-Phone-AlreadyMember.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Приглашение уже принято · телефон",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "DS-Auth-Phone-Declined.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Приглашение отклонено · телефон",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
+    "DS-Auth-Phone-Pending.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Вход · телефон, окно Google",
+      "w": 390,
+      "x": 4230,
+      "y": 0
+    },
+    "DS-Auth-Phone-Offline.dc.html": {
+      "h": 844,
+      "page": "screen-13",
+      "title": "Нет связи · телефон",
+      "w": 390,
+      "x": 4700,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-02T17:54:34Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ",
+      "copiedAt": "2026-12-02T17:31:27Z",
+      "namespace": "kms",
+      "title": "KMS Catalog",
+      "version": "1796232684-ae03"
+    }
+  ],
+  "launch": {
+    "page": "screen-01",
+    "view": "canvas"
+  },
+  "notes": {
+    "kmscatalogtitle": {
+      "kind": "title1",
+      "maxW": 10560,
+      "page": "screen-01",
+      "text": "Главная — главная, настройка, меню аккаунта, сброс, состояния виджетов, смена и создание пространства, пустое пространство, первая главная участника",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "kmssearchtitle": {
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "screen-07",
+      "text": "Поиск в пространстве — результаты, поиск по смыслу, без доступа к AI, состояния",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "kmspagetitle": {
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "screen-03",
+      "text": "Страница и редактор — мастер, редактор, читатель, доступ, «Заменяет», личная заметка, телефон, состояния",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "screen13title": {
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "screen-13",
+      "text": "Вход и приглашение — вход, приглашение, доступ отозван, состояния",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "screen05title": {
+      "kind": "title1",
+      "maxW": 8000,
+      "page": "screen-05",
+      "text": "Файлы — список, загрузка, панель файла, доступ к папке и привязка, вид игрока, состояния",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "screen10title": {
+      "kind": "title1",
+      "maxW": 8000,
+      "page": "screen-10",
+      "text": "Распознавание аудиозаписи — выбор, подключение помощника, помощник, настройки, статус, состояния",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "screen06title": {
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "screen-06",
+      "text": "Просмотр PDF — отрывок, область скана, комментарий, ссылка скопирована, нет доступа",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "screen11title": {
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "screen-11",
+      "text": "Аудиозапись, транскрипт и рекап — аудио в KMS и на ПК, исправление, черновик, ошибки, сохранённый рекап",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "screen-12-title": {
+      "kind": "title1",
+      "page": "screen-12",
+      "text": "Настройки · аккаунт, KMS и пространство",
+      "maxW": 4480,
+      "x": 0,
+      "y": -300
+    },
+    "screen-04-title": {
+      "kind": "title1",
+      "page": "screen-04",
+      "text": "База и карточка записи · НПС",
+      "maxW": 4480,
+      "x": 0,
+      "y": -300
+    },
+    "screen-08-title": {
+      "kind": "title1",
+      "page": "screen-08",
+      "text": "План сессии · подготовка и вид игрока",
+      "maxW": 4480,
+      "x": 0,
+      "y": -300
+    },
+    "screen-09-title": {
+      "kind": "title1",
+      "page": "screen-09",
+      "text": "Экран мастера и доска группы · полноэкранный холст, чат и броски кубиков",
+      "maxW": 4480,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "DS-Page-Phone.dc.html",
+    "DS-Auth-Phone-SignIn.dc.html",
+    "DS-Auth-Phone-Invite.dc.html",
+    "DS-Auth-Phone-Accept.dc.html",
+    "DS-Auth-Phone-Error.dc.html",
+    "DS-Auth-Phone-Revoked.dc.html",
+    "DS-Home-Phone.dc.html",
+    "DS-Home-Phone-Drawer.dc.html",
+    "DS-Home-Phone-Switch.dc.html",
+    "DS-Home-Phone-Create.dc.html",
+    "DS-Home-Phone-Edit.dc.html",
+    "DS-Home-Phone-Widget.dc.html",
+    "DS-Home-Phone-EditMore.dc.html",
+    "DS-Home-Phone-Reset.dc.html",
+    "DS-Search-Phone.dc.html",
+    "DS-Search-Phone-Sort.dc.html",
+    "DS-Search-Phone-NoAI.dc.html",
+    "DS-Search-Phone-Loading.dc.html",
+    "DS-Search-Phone-Empty.dc.html",
+    "DS-Search-Phone-Service.dc.html",
+    "DS-Search-Phone-AIFail.dc.html",
+    "DS-Search-Phone-Filtered.dc.html",
+    "DS-Page-Phone-Gm.dc.html",
+    "DS-Page-Phone-Edit.dc.html",
+    "DS-Page-Phone-BlockMenu.dc.html",
+    "DS-Page-Phone-BlockAccess.dc.html",
+    "DS-Page-Phone-Access.dc.html",
+    "DS-Page-Phone-Insert.dc.html",
+    "DS-Page-Phone-Replaces.dc.html",
+    "DS-Page-Phone-Role.dc.html",
+    "DS-Page-Phone-Private.dc.html",
+    "DS-Page-Phone-PrivateAccess.dc.html",
+    "DS-Page-Phone-States.dc.html",
+    "DS-Session-Phone.dc.html",
+    "DS-Session-Phone-Templates.dc.html",
+    "DS-Session-Phone-Plan.dc.html",
+    "DS-Session-Phone-Insert.dc.html",
+    "DS-Session-Phone-Picker.dc.html",
+    "DS-Session-Phone-PickerEmpty.dc.html",
+    "DS-Session-Phone-CardAdded.dc.html",
+    "DS-Session-Phone-ViewSettings.dc.html",
+    "DS-Session-Phone-Recording.dc.html",
+    "DS-Session-Phone-Empty.dc.html",
+    "DS-Session-Phone-Player.dc.html",
+    "DS-Database-Phone.dc.html",
+    "DS-Database-Phone-Allies.dc.html",
+    "DS-Database-Phone-Search.dc.html",
+    "DS-Database-Phone-Filter.dc.html",
+    "DS-Database-Phone-Filtered.dc.html",
+    "DS-Database-Phone-NoResults.dc.html",
+    "DS-Database-Phone-Sort.dc.html",
+    "DS-Database-Phone-View.dc.html",
+    "DS-Database-Phone-Property.dc.html",
+    "DS-Database-Phone-Selected.dc.html",
+    "DS-Database-Phone-Record.dc.html",
+    "DS-Database-Phone-RecordEdit.dc.html",
+    "DS-Database-Phone-SecondRecord.dc.html",
+    "DS-Database-Phone-ThirdRecord.dc.html",
+    "DS-Database-Phone-FourthRecord.dc.html",
+    "DS-Database-Phone-Location.dc.html",
+    "DS-Database-Phone-Templates.dc.html",
+    "DS-Database-Phone-NewRecord.dc.html",
+    "DS-Database-Phone-BlankRecord.dc.html",
+    "DS-Database-Phone-TemplateEdit.dc.html",
+    "DS-Database-Phone-Random.dc.html",
+    "DS-Database-Phone-RandomDraw.dc.html",
+    "DS-Database-Phone-RandomEmpty.dc.html",
+    "DS-Database-Phone-Player.dc.html",
+    "DS-Database-Phone-PlayerRecord.dc.html",
+    "DS-Database-Phone-PlayerLocation.dc.html",
+    "DS-Database-Phone-Empty.dc.html",
+    "DS-Files-Phone.dc.html",
+    "DS-Files-Phone-Folders.dc.html",
+    "DS-Files-Phone-Rules.dc.html",
+    "DS-Files-Phone-Maps.dc.html",
+    "DS-Files-Phone-Recordings.dc.html",
+    "DS-Files-Phone-UploadAll.dc.html",
+    "DS-Files-Phone-QueueAll.dc.html",
+    "DS-Files-Phone-Upload.dc.html",
+    "DS-Files-Phone-UploadMaps.dc.html",
+    "DS-Files-Phone-Queue.dc.html",
+    "DS-Files-Phone-QueueMaps.dc.html",
+    "DS-Files-Phone-UploadAudio.dc.html",
+    "DS-Files-Phone-Map.dc.html",
+    "DS-Files-Phone-Image.dc.html",
+    "DS-Files-Phone-Book.dc.html",
+    "DS-Files-Phone-Access.dc.html",
+    "DS-Files-Phone-FolderAccess.dc.html",
+    "DS-Files-Phone-ImageAccess.dc.html",
+    "DS-Files-Phone-ScanAccess.dc.html",
+    "DS-Files-Phone-ErrorAccess.dc.html",
+    "DS-Files-Phone-Link.dc.html",
+    "DS-Files-Phone-Linked.dc.html",
+    "DS-Files-Phone-LinkMap.dc.html",
+    "DS-Files-Phone-MapLinked.dc.html",
+    "DS-Files-Phone-LinkScan.dc.html",
+    "DS-Files-Phone-ScanLinked.dc.html",
+    "DS-Files-Phone-LinkError.dc.html",
+    "DS-Files-Phone-ErrorLinked.dc.html",
+    "DS-Files-Phone-MapMenu.dc.html",
+    "DS-Files-Phone-ImageMenu.dc.html",
+    "DS-Files-Phone-ScanMenu.dc.html",
+    "DS-Files-Phone-ErrorMenu.dc.html",
+    "DS-Files-Phone-MapInherited.dc.html",
+    "DS-Files-Phone-OcrProgress.dc.html",
+    "DS-Files-Phone-OcrError.dc.html",
+    "DS-Files-Phone-Replace.dc.html",
+    "DS-Files-Phone-Player.dc.html",
+    "DS-Files-Phone-PlayerBook.dc.html",
+    "DS-Files-Phone-PlayerGuide.dc.html",
+    "DS-PDF-Phone-Passage.dc.html",
+    "DS-PDF-Phone-Library.dc.html",
+    "DS-PDF-Phone-Previous.dc.html",
+    "DS-PDF-Phone-Next.dc.html",
+    "DS-PDF-Phone-Contents.dc.html",
+    "DS-PDF-Phone-Fragment.dc.html",
+    "DS-PDF-Phone-Comment.dc.html",
+    "DS-PDF-Phone-CommentSaved.dc.html",
+    "DS-PDF-Phone-Copied.dc.html",
+    "DS-PDF-Phone-PhbRegion.dc.html",
+    "DS-PDF-Phone-Region.dc.html",
+    "DS-PDF-Phone-ScanText.dc.html",
+    "DS-PDF-Phone-RegionActions.dc.html",
+    "DS-PDF-Phone-Adjust.dc.html",
+    "DS-PDF-Phone-ScanComment.dc.html",
+    "DS-PDF-Phone-ScanCommentSaved.dc.html",
+    "DS-PDF-Phone-ScanCopied.dc.html",
+    "DS-PDF-Phone-Book.dc.html",
+    "DS-PDF-Phone-BookContents.dc.html",
+    "DS-PDF-Phone-Player.dc.html",
+    "DS-PDF-Phone-PlayerContents.dc.html",
+    "DS-PDF-Phone-Denied.dc.html",
+    "DS-Audio-Phone.dc.html",
+    "DS-Audio-Phone-Start.dc.html",
+    "DS-Audio-Phone-FileStart.dc.html",
+    "DS-Audio-Phone-FormatError.dc.html",
+    "DS-Audio-Phone-TooLarge.dc.html",
+    "DS-Audio-Phone-NoAI.dc.html",
+    "DS-Audio-Phone-Uploading.dc.html",
+    "DS-Audio-Phone-Status.dc.html",
+    "DS-Audio-Phone-Cancel.dc.html",
+    "DS-Audio-Phone-Cancelled.dc.html",
+    "DS-Audio-Phone-Retry.dc.html",
+    "DS-Audio-Phone-Done.dc.html",
+    "DS-Transcript-Phone-Server.dc.html",
+    "DS-Transcript-Phone-Seek.dc.html",
+    "DS-Transcript-Phone-Local.dc.html",
+    "DS-Transcript-Phone-Edit.dc.html",
+    "DS-Transcript-Phone-EditRetry.dc.html",
+    "DS-Transcript-Phone-Corrected.dc.html",
+    "DS-Transcript-Phone-LocalEdit.dc.html",
+    "DS-Transcript-Phone-LocalCorrected.dc.html",
+    "DS-Transcript-Phone-Generating.dc.html",
+    "DS-Transcript-Phone-NoAI.dc.html",
+    "DS-Transcript-Phone-Retry.dc.html",
+    "DS-Transcript-Phone-Draft.dc.html",
+    "DS-Transcript-Phone-DraftDiscard.dc.html",
+    "DS-Transcript-Phone-DraftDeleted.dc.html",
+    "DS-Transcript-Phone-Saved.dc.html",
+    "DS-Transcript-Phone-Player.dc.html",
+    "DS-Session-Phone-RecordingLinked.dc.html",
+    "DS-Session-Phone-RecordingNext.dc.html",
+    "DS-Files-Phone-Filter.dc.html",
+    "DS-Files-Phone-OnlyPdf.dc.html",
+    "DS-Files-Phone-OnlyImages.dc.html",
+    "DS-Files-Phone-RulesFilter.dc.html",
+    "DS-Files-Phone-RulesNoAudio.dc.html",
+    "DS-Files-Phone-RulesNoImages.dc.html",
+    "DS-Files-Phone-UploadSelected.dc.html",
+    "DS-Files-Phone-QueueInterrupted.dc.html",
+    "DS-Files-Phone-BookMenu.dc.html",
+    "DS-Files-Phone-BookAccess.dc.html",
+    "DS-Files-Phone-LinkBook.dc.html",
+    "DS-Files-Phone-BookLinked.dc.html",
+    "DS-PDF-Phone-LibraryPrevious.dc.html",
+    "DS-PDF-Phone-LibraryNext.dc.html",
+    "DS-PDF-Phone-LibraryContents.dc.html",
+    "DS-PDF-Phone-LibraryRegion.dc.html",
+    "DS-PDF-Phone-PhbArea.dc.html",
+    "DS-PDF-Phone-PhbAdjust.dc.html",
+    "DS-PDF-Phone-PhbAreaComment.dc.html",
+    "DS-PDF-Phone-PhbAreaSaved.dc.html",
+    "DS-PDF-Phone-PhbAreaCopied.dc.html",
+    "DS-Audio-Phone-StandaloneUploading.dc.html",
+    "DS-Audio-Phone-StandaloneStatus.dc.html",
+    "DS-Audio-Phone-StandaloneCancel.dc.html",
+    "DS-Audio-Phone-StandaloneCancelled.dc.html",
+    "DS-Audio-Phone-StandaloneDone.dc.html",
+    "DS-Transcript-Phone-LocalGenerating.dc.html",
+    "DS-Transcript-Phone-LocalReady.dc.html",
+    "DS-Transcript-Phone-LocalDraft.dc.html",
+    "DS-Transcript-Phone-LocalDraftDiscard.dc.html",
+    "DS-Transcript-Phone-LocalDraftDeleted.dc.html",
+    "DS-Transcript-Phone-LocalSaved.dc.html",
+    "DS-Transcript-Phone-Ready.dc.html",
+    "DS-Transcript-Phone-Standalone.dc.html",
+    "DS-Transcript-Phone-StandaloneDraft.dc.html",
+    "DS-Transcript-Phone-StandaloneSaved.dc.html",
+    "DS-PDF-Phone-LibraryContentsPrevious.dc.html",
+    "DS-PDF-Phone-LibraryContentsNext.dc.html",
+    "DS-PDF-Phone-ContentsPrevious.dc.html",
+    "DS-PDF-Phone-ContentsNext.dc.html",
+    "DS-Transcript-Phone-StandaloneSavedNotes.dc.html",
+    "DS-Board-Phone-Gm.dc.html",
+    "DS-Board-Phone-GmPan.dc.html",
+    "DS-Board-Phone-GmZoom.dc.html",
+    "DS-Board-Phone-GmPanControls.dc.html",
+    "DS-Board-Phone-GmInfo.dc.html",
+    "DS-Board-Phone-GmNav.dc.html",
+    "DS-Board-Phone-Created.dc.html",
+    "DS-Board-Phone-CreatedInfo.dc.html",
+    "DS-Board-Phone-CreatedNav.dc.html",
+    "DS-Board-Phone-CreatedChat.dc.html",
+    "DS-Board-Phone-GmChat.dc.html",
+    "DS-Board-Phone-ChatMenu.dc.html",
+    "DS-Board-Phone-DiceOpen.dc.html",
+    "DS-Board-Phone-DicePinned.dc.html",
+    "DS-Board-Phone-Roll.dc.html",
+    "DS-Board-Phone-RollLog.dc.html",
+    "DS-Board-Phone-RollError.dc.html",
+    "DS-Board-Phone-RollCommandError.dc.html",
+    "DS-Board-Phone-Group.dc.html",
+    "DS-Board-Phone-GroupInfo.dc.html",
+    "DS-Board-Phone-GroupNav.dc.html",
+    "DS-Board-Phone-GroupChat.dc.html",
+    "DS-Board-Phone-Player.dc.html",
+    "DS-Board-Phone-PlayerInfo.dc.html",
+    "DS-Board-Phone-PlayerNav.dc.html",
+    "DS-Board-Phone-PlayerChat.dc.html",
+    "DS-Board-Phone-PlayerDice.dc.html",
+    "DS-Board-Phone-PlayerRollLog.dc.html",
+    "DS-Board-Phone-Plain.dc.html",
+    "DS-Board-Phone-PlainInfo.dc.html",
+    "DS-Board-Phone-PlainNav.dc.html",
+    "DS-Board-Phone-NoModule.dc.html",
+    "DS-Board-Phone-Peek.dc.html",
+    "DS-Board-Phone-PeekFromChat.dc.html",
+    "DS-Board-Phone-GroupPeek.dc.html",
+    "DS-Board-Phone-GroupPeekFromChat.dc.html",
+    "DS-Board-Phone-PlayerPeek.dc.html",
+    "DS-Board-Phone-PlayerPeekFromChat.dc.html",
+    "DS-Board-Phone-GroupPagePeek.dc.html",
+    "DS-Board-Phone-PlayerPagePeek.dc.html",
+    "DS-Board-Phone-WatchPeek.dc.html",
+    "DS-Board-Phone-RulePeek.dc.html",
+    "DS-Board-Phone-NoAccess.dc.html",
+    "DS-Board-Phone-DiceBlock.dc.html",
+    "DS-Board-Phone-DiceBlockFromChat.dc.html",
+    "DS-Board-Phone-DiceInsert.dc.html",
+    "DS-Board-Phone-DiceSetup.dc.html",
+    "DS-Board-Phone-DiceAdded.dc.html",
+    "DS-Board-Phone-DiceHpEdit.dc.html",
+    "DS-Board-Phone-DiceEdit.dc.html",
+    "DS-Board-Phone-DiceEditError.dc.html",
+    "DS-Settings-Phone.dc.html",
+    "DS-Settings-Phone-MemberList.dc.html",
+    "DS-Settings-Phone-Account.dc.html",
+    "DS-Settings-Phone-MemberAccount.dc.html",
+    "DS-Settings-Phone-SignedOut.dc.html",
+    "DS-Settings-Phone-AI.dc.html",
+    "DS-Settings-Phone-KeyCompatible.dc.html",
+    "DS-Settings-Phone-KeyChecking.dc.html",
+    "DS-Settings-Phone-KeyInvalid.dc.html",
+    "DS-Settings-Phone-KeyUnreachable.dc.html",
+    "DS-Settings-Phone-KeyConnected.dc.html",
+    "DS-Settings-Phone-ModelManual.dc.html",
+    "DS-Settings-Phone-ModelUnsupported.dc.html",
+    "DS-Settings-Phone-AIDisconnect.dc.html",
+    "DS-Settings-Phone-MemberAI.dc.html",
+    "DS-Settings-Phone-AudioAI.dc.html",
+    "DS-Settings-Phone-AudioAIConnected.dc.html",
+    "DS-Settings-Phone-FileAI.dc.html",
+    "DS-Settings-Phone-RecapAI.dc.html",
+    "DS-Settings-Phone-RecapAIConnected.dc.html",
+    "DS-Settings-Phone-SearchAI.dc.html",
+    "DS-Settings-Phone-Kms.dc.html",
+    "DS-Settings-Phone-MemberKms.dc.html",
+    "DS-Settings-Phone-Helper.dc.html",
+    "DS-Settings-Phone-MemberHelper.dc.html",
+    "DS-Settings-Phone-Workspace.dc.html",
+    "DS-Settings-Phone-Rename.dc.html",
+    "DS-Settings-Phone-Renamed.dc.html",
+    "DS-Settings-Phone-MemberWorkspace.dc.html",
+    "DS-Settings-Phone-Members.dc.html",
+    "DS-Settings-Phone-InviteStart.dc.html",
+    "DS-Settings-Phone-InviteError.dc.html",
+    "DS-Settings-Phone-InviteSent.dc.html",
+    "DS-Settings-Phone-InviteCancelledAsk.dc.html",
+    "DS-Settings-Phone-InviteCancelled.dc.html",
+    "DS-Settings-Phone-Revoke.dc.html",
+    "DS-Settings-Phone-Revoked.dc.html",
+    "DS-Settings-Phone-RevokeOleg.dc.html",
+    "DS-Settings-Phone-RevokedOleg.dc.html",
+    "DS-Settings-Phone-MemberPeople.dc.html",
+    "DS-Settings-Phone-Files.dc.html",
+    "DS-Settings-Phone-FilesSaved.dc.html",
+    "DS-Settings-Phone-MemberFiles.dc.html",
+    "DS-Settings-Phone-ExportStart.dc.html",
+    "DS-Settings-Phone-Export.dc.html",
+    "DS-Settings-Phone-ExportError.dc.html",
+    "DS-Settings-Phone-ExportDone.dc.html",
+    "DS-Settings-Phone-Module.dc.html",
+    "DS-Settings-Phone-ModuleEmpty.dc.html",
+    "DS-Settings-Phone-ModuleOffline.dc.html",
+    "DS-Settings-Phone-MemberModule.dc.html",
+    "DS-Audio-Phone-FileNoAI.dc.html",
+    "DS-Transcript-Phone-AIRestored.dc.html",
+    "DS-Settings-Phone-ModuleSaved.dc.html",
+    "DS-Settings-Phone-ModuleSource.dc.html",
+    "DS-Settings-Phone-ModuleAddedBook.dc.html",
+    "DS-Settings-Phone-ModuleAddedBasic.dc.html",
+    "DS-Settings-Phone-ModuleBookSaved.dc.html",
+    "DS-Settings-Phone-ModuleBasicSaved.dc.html",
+    "DS-Settings-Phone-MemberAIConnected.dc.html",
+    "DS-Settings-Phone-MemberAIDisconnect.dc.html",
+    "DS-Auth-Phone-Expired.dc.html",
+    "DS-Auth-Phone-OtherAccount.dc.html",
+    "DS-Auth-Phone-AlreadyMember.dc.html",
+    "DS-Auth-Phone-Declined.dc.html",
+    "DS-Auth-Phone-Pending.dc.html",
+    "DS-Auth-Phone-Offline.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "screen-01",
+      "name": "1 · Workspace Home"
+    },
+    {
+      "id": "screen-03",
+      "name": "3 · Note Page and Editor"
+    },
+    {
+      "id": "screen-04",
+      "name": "4 · Record Database and Entity Card"
+    },
+    {
+      "id": "screen-05",
+      "name": "5 · File Library"
+    },
+    {
+      "id": "screen-06",
+      "name": "6 · PDF Viewer"
+    },
+    {
+      "id": "screen-07",
+      "name": "7 · Workspace Search"
+    },
+    {
+      "id": "screen-08",
+      "name": "8 · Session Plan"
+    },
+    {
+      "id": "screen-09",
+      "name": "9 · GM Screen and Group Canvas"
+    },
+    {
+      "id": "screen-10",
+      "name": "10 · Audio Recording Processing"
+    },
+    {
+      "id": "screen-11",
+      "name": "11 · Audio Recording, Transcript, and Recap"
+    },
+    {
+      "id": "screen-12",
+      "name": "12 · Settings"
+    },
+    {
+      "id": "screen-13",
+      "name": "13 · Sign-in and Invitation"
+    }
+  ],
+  "title": "KMS MVP · Phone"
+}

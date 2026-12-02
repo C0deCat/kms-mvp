@@ -10,7 +10,7 @@ Every agent runs a design iteration the same way ([ADR 0040](../../../docs/decis
 ## 1. Baseline and Plan
 
 1. Read the screen's row in the [screen map](../../../docs/design/screens.md), its last iteration record in `docs/design/iterations/`, the open findings, and the ADRs the change touches.
-2. Note the baseline: the last accepted commit for the screen, from its iteration record or `git log -- design/canvas/project/<board>`.
+2. Note the baseline: the last accepted commit for the screen, from its iteration record or `git log -- design/canvas/project/<board>` (phone boards: `design/canvas-phone/project/<board>`).
 3. Write or update the milestone plan in `docs/plans/active/`. Include the task, the acceptance criteria, the affected boards, and the next step. Draft it in your runtime's planner if you have one, but the repository file is the plan. List a new plan in the [plans index](../../../docs/plans/README.md).
 4. Record every decision the user makes in chat as an ADR before building on it.
 
@@ -29,7 +29,7 @@ List the controls and patterns the boards need, and find each one in KMS Catalog
 
 1. Read `$claude-design-canvas` for the file format and [artboard-rules.md](references/artboard-rules.md) for the project's board rules.
 2. If the page has a screen source in `design/canvas/src/`, edit the source and run `npm run design:build -- --page <id>`. A new screen gets a source modelled on `design/canvas/src/screen-11.js`. A hand-made board moves to a source the first time it changes substantially.
-3. Place new boards in `design/canvas/project/canvas.json`: a `boards` entry, an `order` entry and a title note per page. Then set each board's height to its rendered height (step 5).
+3. Place new boards in the `canvas.json` of their canvas, `design/canvas/project/` for desktop or `design/canvas-phone/project/` for a `-Phone` board ([ADR 0055](../../../docs/decisions/0055-separate-phone-canvas.md)): a `boards` entry, an `order` entry and a title note per page. Then set each board's height to its rendered height (step 5).
 
 ## 5. Local Checks
 

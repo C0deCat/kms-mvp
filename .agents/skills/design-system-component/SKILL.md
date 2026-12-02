@@ -31,7 +31,7 @@ Artboards are built from KMS Catalog components ([ADR 0040](../../../docs/decisi
 6. **Records.**
    - In `design-system.json`, set `lastChange`: `at` to now, and `note` to what changed and the ADR.
    - In [kms-catalog.md](../../../docs/design-system/kms-catalog.md), update the component count and list.
-7. **Install locally.** Run `npm run design:install-ds` with no `--version`. That copies the system into `design/canvas/project/ds/kms/` for local boards. The version is recorded at the milestone sync.
+7. **Install locally.** Run `npm run design:install-ds` with no `--version`. That copies the system into `ds/kms/` of both canvases, `design/canvas/project/` and `design/canvas-phone/project/`, for local boards. The version is recorded at the milestone sync.
 8. **Check.**
    - Run `npm run design:check`, then `npm run test:design` (component previews render without errors).
    - Run `npm run design:shots -- --component <Name>` and look at the screenshot.

@@ -13,7 +13,7 @@ Read first:
 Look at every screenshot in design/.shots/canvas/ for these boards (render them with
 `npm run design:shots -- --page <id>` if they are missing):
 - <page id>: <board names>
-The sources are design/canvas/project/<name>.dc.html and, for generated boards, design/canvas/src/<screen>.js.
+The sources are design/canvas/project/<name>.dc.html (phone boards: design/canvas-phone/project/<name>.dc.html) and, for generated boards, design/canvas/src/<screen>.js.
 Components are in design/system/project/components/.
 
 The previous accepted version is commit <baseline>. Compare where a step changed.

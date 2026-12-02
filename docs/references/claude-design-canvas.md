@@ -4,7 +4,7 @@ How the [KMS MVP canvas](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri) is s
 
 ## Source Layout
 
-The source lives in `design/canvas/project/`, as decided in [ADR 0012](../decisions/0012-canvas-source-in-repository.md).
+The source lives in `design/canvas/project/`, as decided in [ADR 0012](../decisions/0012-canvas-source-in-repository.md). Phone boards live in `design/canvas-phone/project/` and are published as the [KMS MVP · Phone canvas](https://claude.ai/artifact/P3xgF6MMWr6J8AUPUQBrck) ([ADR 0055](../decisions/0055-separate-phone-canvas.md)). Both folders use the same format and the same `ds/kms/` install.
 
 - `ds/kms/` is the installed copy of the [KMS Catalog design system](../design-system/kms-catalog.md): `tokens.json`, `tokens.css`, `components/bundle.css`, and `components/bundle.js`. Its record is in `designSystems`. The system's own source is in `design/system/project/`.
 - `canvas.json` is the canvas index. `pages` lists canvas pages. `boards` maps each artboard file to its position, size, title, page, and `expand` mode. `order` lists the boards, and `notes` holds titles and annotations. `designSystems` lists installed design systems.

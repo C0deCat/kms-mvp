@@ -148,7 +148,7 @@ test('phone chat posts rolls once, protects invalid drafts and keeps pinning per
 });
 
 test('player board and denial fixtures carry no restricted data', async ({ page }) => {
-  const root = path.resolve('design/canvas/project');
+  const root = path.resolve('design/canvas-phone/project');
   for (const file of fs.readdirSync(root).filter((file) => /^DS-Board-Phone-/.test(file))) {
     const raw = fs.readFileSync(path.join(root, file), 'utf8');
     for (const [, id] of raw.matchAll(/#artboard-(DS-[\w-]+)/g)) {
