@@ -2,7 +2,7 @@
 
 ## Scenario and Baseline
 
-Vika follows the GM-screen link in the Session 15 plan and gets an empty board that only she can see. During Session 14 she keeps her GM screen open beside the chat, rolls dice there, and returns to the plan. She shares the board «Карта региона» with the group. Boris reads it, rolls in its chat, and finds a placeholder where a card he may not open is pinned. A link to Vika's GM screen tells him nothing. On an NPC page, Vika keeps dice blocks for hit points and a check. Screen 9 is new. The screen 8 handoff uses `5a94608` as the baseline. This iteration is part of the [screens 9 and 1 milestone](../../plans/active/2026-12-02-screens-09-01.md).
+Vika follows the GM-screen link in the Session 15 plan and gets an empty board that only she can see. During Session 14 she keeps her GM screen open beside the chat, rolls dice there, and returns to the plan. She shares the board «Карта региона» with the group. Boris reads it, rolls in its chat, and finds a placeholder where a card he may not open is pinned. A link to Vika's GM screen tells him nothing. On an NPC page, Vika keeps dice blocks for hit points and a check. Screen 9 is new. The screen 8 handoff uses `5a94608` as the baseline. This iteration is part of the [screens 9 and 1 milestone](../../plans/completed/2026-12-02-screens-09-01.md).
 
 ## Links and Scope
 

@@ -2,7 +2,7 @@
 
 ## Scenario and Baseline
 
-Vika runs several workspaces. She switches from «Пепел Вейрмута» to a blank workspace, then creates a new campaign workspace from the TTRPG template and lands on its default home. Boris accepts an invitation and sees his first home in «Пепел Вейрмута». The baseline is `4c4c131`, the accepted home, edit mode, account menu, reset dialog and widget states recorded in the [KMS Catalog record](2026-12-01-kms-catalog-design-system.md#home-states-on-components). This iteration is part of the [screens 9 and 1 milestone](../../plans/active/2026-12-02-screens-09-01.md) ([ADR 0047](../../decisions/0047-screens-09-01-milestone.md)).
+Vika runs several workspaces. She switches from «Пепел Вейрмута» to a blank workspace, then creates a new campaign workspace from the TTRPG template and lands on its default home. Boris accepts an invitation and sees his first home in «Пепел Вейрмута». The baseline is `4c4c131`, the accepted home, edit mode, account menu, reset dialog and widget states recorded in the [KMS Catalog record](2026-12-01-kms-catalog-design-system.md#home-states-on-components). This iteration is part of the [screens 9 and 1 milestone](../../plans/completed/2026-12-02-screens-09-01.md) ([ADR 0047](../../decisions/0047-screens-09-01-milestone.md)).
 
 ## Links and Scope
 

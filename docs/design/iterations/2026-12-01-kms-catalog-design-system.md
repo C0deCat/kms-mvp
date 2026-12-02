@@ -63,7 +63,7 @@ The user later found that the reset dialog showed only the scrim on the canvas. 
 
 ## Names in Tables
 
-[ADR 0051](../../decisions/0051-table-column-wrapping.md) closes F-18 in the [screens 9 and 1 milestone](../../plans/active/2026-12-02-screens-09-01.md). The baseline is `6bfdcfe`.
+[ADR 0051](../../decisions/0051-table-column-wrapping.md) closes F-18 in the [screens 9 and 1 milestone](../../plans/completed/2026-12-02-screens-09-01.md). The baseline is `6bfdcfe`.
 
 - `RelationChip` stays on one line. A name wider than 15 em ends in an ellipsis, and the full name stays in the `title` tooltip and the link text.
 - `DataTable` cells in a full-page database don't wrap. The selection and title columns stay fixed on the left while the table scrolls sideways, with a thin line at the fixed edge, an opaque background, and the hover, selected and open tints.
