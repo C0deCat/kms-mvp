@@ -14,6 +14,7 @@ The validator checks:
 - ADR numbering, titles, fields, sections, and the ADR index;
 - active plan sections and that the named commit exists in the branch history;
 - finding IDs and statuses, and a scenario and verdict in every iteration record;
+- the IDs, GOST subclauses, checks and phases of the [specified behavior registry](../prototype/specified-behaviors.md);
 - the canvas index, its board files, and the glossary's forbidden phrases on current canvas pages;
 - a Claude wrapper with the same `name` and `description` for every skill in `.agents/skills/`.
 

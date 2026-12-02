@@ -42,4 +42,4 @@ Decisions are recorded as ADRs in the [decision index](../../decisions/README.md
 
 ## Next Step
 
-The phone layout milestone is complete. The open findings are F-06, the product design source summary, and F-24, the selection bar with bulk actions for desktop and phone record lists.
+The phone layout milestone is complete. The next stage is the [desktop prototype](2026-12-02-prototype.md). The open findings are F-06, the product design source summary, and F-24, the selection bar with bulk actions for desktop and phone record lists.

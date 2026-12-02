@@ -29,6 +29,11 @@ PLANS_INDEX = "docs/plans/README.md"
 ACTIVE_PLANS = "docs/plans/active/"
 COMPLETED_PLANS = "docs/plans/completed/"
 FINDINGS = "docs/plans/open-findings.md"
+# The desktop prototype's specified behavior registry (ADR 0056).
+REGISTRY = "docs/prototype/specified-behaviors.md"
+REGISTRY_ID = re.compile(r"^S(\d{2})-(S|B)\d+$")
+REGISTRY_CHECKS = {"auto", "manual", "release"}
+REGISTRY_PHASES = {str(phase) for phase in range(1, 9)}
 CANVAS = "design/canvas/project/"
 # Phone boards live on their own canvas (ADR 0055).
 PHONE_CANVAS = "design/canvas-phone/project/"
@@ -456,6 +461,31 @@ def finding_errors(documents):
             yield f"{FINDINGS}:{number}: status must be Open, Closed, or Dropped"
 
 
+def registry_errors(documents):
+    """Every registry row has a unique ID, GOST subclauses, a check and a phase."""
+    if REGISTRY not in documents:
+        return
+    seen = set()
+    for number, cells in table_rows(markdown_lines(documents[REGISTRY])):
+        if len(cells) != 5:
+            yield f"{REGISTRY}:{number}: a row needs ID, Behavior, GOST, Check and Phase"
+            continue
+        item, behavior, gost, check, phase = cells
+        if not REGISTRY_ID.match(item):
+            yield f"{REGISTRY}:{number}: IDs look like S07-S3 or S06-B1"
+        elif item in seen:
+            yield f"{REGISTRY}:{number}: duplicate ID {item}"
+        seen.add(item)
+        if not behavior:
+            yield f"{REGISTRY}:{number}: describe the behavior of {item}"
+        if not re.match(r"^4\.\d", gost):
+            yield f"{REGISTRY}:{number}: name the GOST subclauses of {item}, such as 4.7.6"
+        if check not in REGISTRY_CHECKS:
+            yield f"{REGISTRY}:{number}: the check of {item} must be auto, manual or release"
+        if phase not in REGISTRY_PHASES:
+            yield f"{REGISTRY}:{number}: the phase of {item} must be 1 to 8"
+
+
 def iteration_errors(documents):
     for path in sorted(documents):
         if not path.startswith(ITERATIONS):
@@ -563,6 +593,7 @@ def main():
             decision_errors(documents),
             plan_errors(documents),
             finding_errors(documents),
+            registry_errors(documents),
             iteration_errors(documents),
             canvas_errors(documents, tracked),
         ):

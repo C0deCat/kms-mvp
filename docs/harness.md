@@ -29,6 +29,7 @@ The structure of the project's context harness: where each kind of knowledge liv
 | `docs/design/*` | Screen map, design workflow, glossary, and iteration records. | Every first-release story maps to a screen. Every screen has a design status row. Iteration records have a scenario and a verdict, and from 2026-12-02 a Shaping section. |
 | `docs/design-system/*` | Design system documentation, currently the color palette. | Local links. |
 | `docs/references/*` | Summaries of external tools and formats the work depends on. | Local links. |
+| `docs/prototype/*` | The desktop prototype overview and the specified behavior registry, see [ADR 0056](decisions/0056-prototype-as-application-base.md). | Registry IDs are unique and well formed, and every row has GOST subclauses, a check of `auto`, `manual` or `release`, and a phase from 1 to 8. |
 | `docs/plans/*` | Execution plans and the open findings list. | Active plans have the required sections and a commit that exists. Finding IDs are unique with allowed statuses. |
 | `docs/development/*` | Agent workflow, checks, and commit rules. | Local links. |
 | `design/system/project/*` | Source of the KMS Catalog design system artifact, see [ADR 0021](decisions/0021-kms-catalog-design-system.md). | Local links. Doc gardening compares it with the published system and the canvas copy. |

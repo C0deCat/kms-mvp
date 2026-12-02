@@ -24,3 +24,4 @@ The [design workflow](../design/design-workflow.md) started dialogue acceptance 
 - The [design workflow](../design/design-workflow.md), the [dialogue review skill](../../.agents/skills/iso-9241-dialogue-review/SKILL.md), and the [agent workflow](../development/agent-workflow.md) describe acceptance on artboards with specified behavior.
 - Findings F-01 to F-04 close when the search acceptance specifies the behavior they describe, instead of waiting for a prototype.
 - The Prototype column of the design status stays at None unless a prototype is later requested.
+- The user later requested a desktop prototype. [ADR 0056](0056-prototype-as-application-base.md) builds it and turns `SPECIFIED` items into `PASS` or `FAIL` from its tests. Acceptance on artboards still applies to design iterations.

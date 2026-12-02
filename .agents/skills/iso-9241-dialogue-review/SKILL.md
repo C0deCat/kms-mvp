@@ -20,6 +20,17 @@ Run the review after a design iteration is complete when the user or workflow in
 - Consider what each artifact can verify. A static frame can confirm a message's content. Data persistence, keyboard operation, and behavior during failures cannot be observed on a frame: specify them, and check any visible part, such as a focus indicator or an error message, on the frames. Use `FAIL` for a missing state when the criterion applies and the reviewed materials clearly show a path that omits it.
 - Compare each confirmed defect with the equivalent step in the previous version. Mark it as new, worsened, known, or of unknown origin. During a follow-up review, recheck the fixed scenarios and the steps they affect.
 
+## Prototype Acceptance
+
+When a screen is implemented in the [desktop prototype](../../../docs/prototype/README.md), review its `SPECIFIED` items there ([ADR 0056](../../../docs/decisions/0056-prototype-as-application-base.md)). Run `npm run test:e2e` and `npm run e2e:matrix` first, and use the [acceptance matrix](../../../docs/prototype/README.md#acceptance-matrix) as the evidence, item by item from the [registry](../../../docs/prototype/specified-behaviors.md):
+
+- A passing test turns the item into `PASS` after you walk through the same scenario in the prototype and confirm that the test checks what the item says.
+- A failing test turns it into `FAIL`. Mark its origin as for any defect.
+- A `manual` item takes `PASS` or `FAIL` from your walkthrough, recorded with a Playwright trace or video.
+- A `release` item stays `SPECIFIED`.
+
+Write the result into a «Prototype acceptance» section of the screen's iteration record: the reviewed commit, the matrix, the status of each registry ID, findings, and the verdict.
+
 ## Issue a Verdict
 
 - **Changes Required** applies when the review confirms a new or worsened violation. Describe the fix and how to verify it.

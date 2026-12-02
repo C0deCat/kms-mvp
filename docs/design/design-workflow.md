@@ -42,7 +42,7 @@ The [KMS MVP Figma file](https://www.figma.com/design/CCM0wNoo80ouWf3q28pivL) ho
 5. Save the iteration record in `docs/design/iterations/YYYY-MM-DD-<topic>.md`. If a decision changes requirements or the design system, record an ADR, update the relevant document, and link both from the record. Update the Design Status table in the [screen map](screens.md#design-status) and the [open findings](../plans/open-findings.md). Use the [MVP validation scenarios](../product/mvp-validation.md) when testing the working product.
 6. At the end of the milestone, commit, then sync Claude Design with [`$claude-design-sync`](../../.agents/skills/claude-design-sync/SKILL.md) if your runtime can publish to claude.ai. Otherwise record «sync pending» in the active plan.
 
-Style exploration rounds are user-led comparisons. They record directions, feedback, and decisions. Dialogue acceptance starts once a screen in the chosen style has its states on artboards. Prototypes are not built at this stage.
+Style exploration rounds are user-led comparisons. They record directions, feedback, and decisions. Dialogue acceptance starts once a screen in the chosen style has its states on artboards. After that, the [desktop prototype](../prototype/README.md) turns the specified behavior into tested behavior, and a «Prototype acceptance» section in the screen's record changes its statuses from the test results ([ADR 0056](../decisions/0056-prototype-as-application-base.md)).
 
 ## Iteration Record
 

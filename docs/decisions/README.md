@@ -61,6 +61,9 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0053](0053-phone-layout-scope.md) | Phone layout scope | Accepted |
 | [0054](0054-interim-sync-at-milestone-pause.md) | Interim sync when a long milestone pauses | Accepted |
 | [0055](0055-separate-phone-canvas.md) | Phone boards on a separate canvas | Accepted |
+| [0056](0056-prototype-as-application-base.md) | A desktop prototype that becomes the application, with acceptance from its tests | Accepted |
+| [0057](0057-prototype-stack.md) | Prototype and application stack | Accepted |
+| [0058](0058-kms-catalog-typescript-package.md) | KMS Catalog source in a TypeScript package | Accepted |
 
 ## Writing an ADR
 
