@@ -48,7 +48,7 @@ A separate reviewer inspected the initial artboards against `a308f05`, then rech
 
 ## Dialogue Acceptance
 
-Reviewed the local renders against the accepted desktop artboards at `a308f05`. The static evidence and the specified release behavior follow [ADR 0025](../../decisions/0025-acceptance-on-artboards.md). The 130 phone frames fit their content and pass the 44 px touch target and horizontal overflow checks. Screens 5, 6, 10 and 11 retain the accepted desktop artboards. Phone links and the player and denial markup passed the local checks.
+Reviewed the local renders from `613cacc` against the accepted desktop artboards at `a308f05`. The static evidence and the specified release behavior follow [ADR 0025](../../decisions/0025-acceptance-on-artboards.md). The 130 phone frames fit their content and pass the 44 px touch target and horizontal overflow checks. Screens 5, 6, 10 and 11 retain the accepted desktop artboards. Phone links and the player and denial markup passed the local checks.
 
 `npm run design:check` reported 396 artboards, 103 components, and zero errors or warnings. All 505 design tests passed with one worker. The staged documentation harness passed.
 
