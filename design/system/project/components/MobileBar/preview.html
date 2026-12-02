@@ -1,9 +1,13 @@
-<!-- @dsCard group="Page" height=80 -->
+<!-- @dsCard group="Phone" height=280 -->
 <style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
 <div id="root" style="padding: 16px; background: var(--ground);"></div>
 <script>
 (function () {
   var h = React.createElement, K = window.Kms;
-  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('div',{style:{width:390}}, h(K.MobileBar, {workspace:'Пепел Вейрмута'}))));
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('div',{style:{width:390,display:'grid',gap:12}},
+    h(K.MobileBar, {workspace:'Пепел Вейрмута'}),
+    h(K.MobileBar, {title:'Вейрмут', subtitle:'Локации', actions:[{icon:'users',label:'Доступ'}]}),
+    h(K.MobileBar, {title:'Капитан Ирена Воль', light:true, backIcon:'close', backLabel:'Закрыть запись', actions:[{icon:'externalLink',label:'Открыть как страницу'}]}),
+    h(K.MobileBar, {title:'Вейрмут', backIcon:'close', backLabel:'Закончить редактирование', more:false, actions:[{text:true,label:'Готово'}]}))));
 })();
 </script>

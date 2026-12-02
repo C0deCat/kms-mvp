@@ -1,0 +1,11 @@
+<!-- @dsCard group="Phone" height=600 -->
+<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
+<div id="root" style="padding: 16px; background: var(--ground);"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  function phone(child, height){ return h('div',{style:{position:'relative',width:390,height:height,overflow:'hidden',background:'var(--surface)',border:'1px solid var(--line)'}}, h('div',{style:{padding:16,font:'15px/1.5 var(--font-sans)',color:'var(--ink)'}},'Вейрмут — портовый город в устье Пепельной реки.'), child); }
+  var items=[{icon:'text',label:'Преобразовать',chevron:true},{icon:'lock',label:'Доступ к блоку',hint:'Видят все, кто может читать страницу',chevron:true},{icon:'quote',label:'Роль цитаты',meta:'Заменяет'},{icon:'copy',label:'Дублировать'},{separator:true},{heading:'Распознавание'},{icon:'server',label:'На сервере KMS',checked:true},{icon:'monitor',label:'На этом компьютере',hint:'Доступно на компьютере с помощником',unavailable:true},{separator:true},{icon:'trash',label:'Удалить блок',danger:true}];
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, phone(h(K.BottomSheet,{label:'Действия с блоком',flush:true,closable:false}, h(K.SheetMenu,{label:'Действия с блоком',items:items})), 580)));
+})();
+</script>

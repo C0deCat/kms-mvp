@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"WorkspaceMenu"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"},{"name":"Field"},{"name":"AudienceChoice"},{"name":"Stepper"},{"name":"FieldMapping"},{"name":"ImportReport"},{"name":"TaskProgress"},{"name":"PdfViewer"},{"name":"FragmentActions"},{"name":"AudioPlayer"},{"name":"TranscriptTable"},{"name":"RecapDraft"},{"name":"SettingsWindow"},{"name":"SettingRow"},{"name":"MemberList"},{"name":"AiConnection"},{"name":"SourceVersionList"},{"name":"FilterBuilder"},{"name":"PropertyMenu"},{"name":"RecordPeek"},{"name":"PropertyList"},{"name":"TemplateMenu"},{"name":"BoardCanvas"},{"name":"BoardToolbar"},{"name":"BoardItem"},{"name":"RollResult"},{"name":"ModuleBadge"},{"name":"DiceComposer"},{"name":"ChatMessage"},{"name":"ChatPanel"},{"name":"DiceBlock"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"WorkspaceMenu"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"MobileDrawer"},{"name":"BottomSheet"},{"name":"SheetMenu"},{"name":"KeyboardBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"},{"name":"Field"},{"name":"AudienceChoice"},{"name":"Stepper"},{"name":"FieldMapping"},{"name":"ImportReport"},{"name":"TaskProgress"},{"name":"PdfViewer"},{"name":"FragmentActions"},{"name":"AudioPlayer"},{"name":"TranscriptTable"},{"name":"RecapDraft"},{"name":"SettingsWindow"},{"name":"SettingRow"},{"name":"MemberList"},{"name":"AiConnection"},{"name":"SourceVersionList"},{"name":"FilterBuilder"},{"name":"PropertyMenu"},{"name":"RecordPeek"},{"name":"PropertyList"},{"name":"TemplateMenu"},{"name":"BoardCanvas"},{"name":"BoardToolbar"},{"name":"BoardItem"},{"name":"RollResult"},{"name":"ModuleBadge"},{"name":"DiceComposer"},{"name":"ChatMessage"},{"name":"ChatPanel"},{"name":"DiceBlock"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -987,11 +987,109 @@
       h('p', { className: 'kms-access__note', style: { margin: 0 } }, props.note || 'Остальные не увидят блок и не узнают о нём: ни на странице, ни в поиске, ни в экспорте. Владелец пространства видит все блоки.'));
   }
 
+  // The phone top bar (ADR 0053). With `title` it is a nested screen: back, title, up to two actions and «Ещё».
+  // Without it, it is the root bar: the sidebar drawer, the workspace name and search.
   function MobileBar(props) {
+    function btn(icon, label, extra) {
+      return h('button', Object.assign({ type: 'button', className: 'kms-mobilebar__btn', 'aria-label': label, title: label }, extra), h(Icon, { name: icon, size: 22 }));
+    }
+    if (props.title) {
+      var back = props.back === false ? null : props.backHref
+        ? h('a', { className: 'kms-mobilebar__btn', href: props.backHref, 'aria-label': props.backLabel || 'Назад', title: props.backLabel || 'Назад' }, h(Icon, { name: props.backIcon || 'chevronLeft', size: 22 }))
+        : btn(props.backIcon || 'chevronLeft', props.backLabel || 'Назад');
+      return h('header', { className: cx('kms-mobilebar', 'kms-mobilebar--nested', props.light && 'kms-mobilebar--light') },
+        back,
+        h('span', { className: 'kms-mobilebar__heading' },
+          h('span', { className: 'kms-mobilebar__title' }, props.title),
+          props.subtitle ? h('span', { className: 'kms-mobilebar__subtitle' }, props.subtitle) : null),
+        (props.actions || []).slice(0, 2).map(function (a, i) {
+          var extra = { key: i, 'aria-pressed': a.pressed === undefined ? undefined : String(!!a.pressed), 'aria-haspopup': a.popup ? 'dialog' : undefined };
+          return a.text ? h('button', Object.assign({ type: 'button', className: 'kms-mobilebar__text' }, extra), a.label) : btn(a.icon, a.label, extra);
+        }),
+        props.more === false ? null : btn('dots', props.moreLabel || 'Ещё', { 'aria-haspopup': 'menu', 'aria-expanded': props.moreOpen ? 'true' : 'false' }));
+    }
     return h('header', { className: 'kms-mobilebar' },
-      h('button', { type: 'button', className: 'kms-sidebar__iconbtn', 'aria-label': 'Открыть боковую панель' }, h(Icon, { name: 'menu', size: 20 })),
-      h('span', { className: 'kms-mobilebar__title' }, props.workspace),
-      h('button', { type: 'button', className: 'kms-sidebar__iconbtn', 'aria-label': 'Поиск в пространстве' }, h(Icon, { name: 'search', size: 20 })));
+      btn('menu', 'Открыть боковую панель', { 'aria-expanded': props.drawerOpen ? 'true' : 'false', 'aria-haspopup': 'dialog' }),
+      h('span', { className: 'kms-mobilebar__heading' }, h('span', { className: 'kms-mobilebar__title' }, props.workspace)),
+      props.search === false ? null : btn('search', 'Поиск в пространстве'));
+  }
+
+  // The sidebar as a left drawer on a phone (ADR 0053). Children are NavGroup and NavItem, as in Sidebar.
+  function MobileDrawer(props) {
+    var panel = h('nav', { className: 'kms-mobiledrawer__panel', 'aria-label': props.label || 'Навигация по пространству' },
+      h('div', { className: 'kms-mobiledrawer__head' },
+        h('span', { className: 'kms-sidebar__product' }, props.product || 'KMS'),
+        h('span', { className: 'kms-mobiledrawer__tools' },
+          h('button', { type: 'button', className: 'kms-mobilebar__btn', 'aria-label': props.createLabel || 'Создать', title: props.createLabel || 'Создать' }, h(Icon, { name: 'plus', size: 22 })),
+          h('button', { type: 'button', className: 'kms-mobilebar__btn', 'aria-label': 'Закрыть боковую панель', title: 'Закрыть' }, h(Icon, { name: 'close', size: 22 })))),
+      props.header ? h('div', { className: 'kms-mobiledrawer__header' }, props.header) : null,
+      h('div', { className: 'kms-mobiledrawer__scroll' }, props.children),
+      props.footer ? h('div', { className: 'kms-mobiledrawer__footer' }, props.footer) : null);
+    return h('div', { className: 'kms-mobiledrawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': props.label || 'Навигация по пространству', style: props.contained === false ? { position: 'fixed' } : undefined },
+      panel,
+      h('div', { className: 'kms-mobiledrawer__scrim', 'aria-hidden': 'true' }));
+  }
+
+  // A bottom sheet for menus, pickers, panels and short dialogs on a phone (ADR 0053).
+  function BottomSheet(props) {
+    var id = React.useId ? React.useId() : 'kms-bs';
+    var sheet = h('section', { role: props.role || 'dialog', 'aria-modal': props.modal === false ? undefined : 'true', 'aria-labelledby': props.title ? id + '-t' : undefined, 'aria-label': props.title ? undefined : props.label,
+      className: cx('kms-sheet', props.full && 'kms-sheet--full', props.flush && 'kms-sheet--flush'), style: props.style },
+      h('span', { className: 'kms-sheet__grabber', 'aria-hidden': 'true' }),
+      props.title ? h('div', { className: 'kms-sheet__head' },
+        props.backLabel ? h('button', { type: 'button', className: 'kms-mobilebar__btn kms-sheet__back', 'aria-label': props.backLabel, title: props.backLabel }, h(Icon, { name: 'chevronLeft', size: 22 })) : null,
+        h('div', { className: 'kms-sheet__titles' },
+          h('h2', { id: id + '-t', className: 'kms-sheet__title' }, props.title),
+          props.description ? h('p', { className: 'kms-sheet__desc' }, renderParts(props.description)) : null),
+        props.closable === false ? null : h('button', { type: 'button', className: 'kms-mobilebar__btn kms-sheet__close', 'aria-label': props.closeLabel || 'Закрыть', title: props.closeLabel || 'Закрыть' }, h(Icon, { name: 'close', size: 22 }))) : null,
+      h('div', { className: 'kms-sheet__body' }, props.children),
+      props.actions ? h('div', { className: cx('kms-sheet__actions', props.stackActions && 'kms-sheet__actions--stack') }, props.actions) : null);
+    if (props.scrim === false) return sheet;
+    return h('div', { className: 'kms-sheet-layer', style: props.contained === false ? { position: 'fixed' } : undefined },
+      h('div', { className: 'kms-sheet-layer__scrim', 'aria-hidden': 'true' }), sheet);
+  }
+
+  // A list of actions inside a BottomSheet: rows of at least 52 px with an icon, a label and an optional hint.
+  function SheetMenu(props) {
+    return h('ul', { className: 'kms-sheetmenu', role: 'menu', 'aria-label': props.label },
+      (props.items || []).map(function (it, i) {
+        if (it.separator) return h('li', { key: i, role: 'separator', className: 'kms-sheetmenu__sep' });
+        if (it.heading) return h('li', { key: i, role: 'presentation', className: 'kms-sheetmenu__heading' }, it.heading);
+        return h('li', { key: i, role: 'none' },
+          h('button', { type: 'button', role: it.checked === undefined ? 'menuitem' : 'menuitemradio', 'aria-checked': it.checked === undefined ? undefined : String(!!it.checked),
+            'aria-disabled': it.unavailable ? 'true' : undefined, className: cx('kms-sheetmenu__item', it.danger && 'kms-sheetmenu__item--danger', it.unavailable && 'kms-sheetmenu__item--unavailable') },
+            it.icon ? h(Icon, { name: it.icon, size: 20 }) : h('span', { 'aria-hidden': 'true' }),
+            h('span', { className: 'kms-sheetmenu__text' },
+              h('span', { className: 'kms-sheetmenu__label' }, it.label),
+              it.hint ? h('span', { className: 'kms-sheetmenu__hint' }, it.hint) : null),
+            it.checked ? h(Icon, { name: 'check', size: 18 }) : it.chevron ? h(Icon, { name: 'chevronRight', size: 18 }) : it.meta ? h('span', { className: 'kms-sheetmenu__meta' }, it.meta) : h('span', null)));
+      }));
+  }
+
+  // The page editing bar above the phone keyboard (ADR 0053). It replaces the hover handles of Block.
+  function KeyboardBar(props) {
+    var items = props.items || [
+      { icon: 'plus', label: 'Вставить блок' },
+      { icon: 'text', label: 'Преобразовать блок' },
+      { icon: 'link', label: 'Ссылка' },
+      { icon: 'lock', label: 'Доступ к блоку' },
+      { icon: 'dots', label: 'Действия с блоком' }
+    ];
+    return h('div', { className: 'kms-kbdbar', style: props.contained === false ? { position: 'fixed' } : undefined },
+      h('div', { role: 'toolbar', 'aria-label': props.label || 'Редактирование блока', className: 'kms-kbdbar__bar' },
+        items.map(function (it, i) {
+          return h('button', { key: i, type: 'button', className: 'kms-kbdbar__btn', 'aria-label': it.label, title: it.label, 'aria-pressed': it.pressed === undefined ? undefined : String(!!it.pressed), 'aria-haspopup': it.popup ? 'dialog' : undefined }, h(Icon, { name: it.icon, size: 22 }));
+        }),
+        h('span', { className: 'kms-kbdbar__spacer' }),
+        h('button', { type: 'button', className: 'kms-kbdbar__done' }, props.doneLabel || 'Готово')),
+      props.keyboard === false ? null : h('div', { className: 'kms-kbdbar__keyboard', 'aria-hidden': 'true' },
+        ['йцукенгшщзх', 'фывапролджэ', 'ячсмитьбю'].map(function (row, r) {
+          return h('div', { key: r, className: 'kms-kbdbar__row' }, row.split('').map(function (k, i) { return h('span', { key: i, className: 'kms-kbdbar__key' }, k); }));
+        }),
+        h('div', { className: 'kms-kbdbar__row' },
+          h('span', { className: 'kms-kbdbar__key kms-kbdbar__key--wide' }, '123'),
+          h('span', { className: 'kms-kbdbar__key kms-kbdbar__key--space' }, 'пробел'),
+          h('span', { className: 'kms-kbdbar__key kms-kbdbar__key--wide' }, '↵'))));
   }
 
   // ---- Sign-in and invitation (screen 13) ----
@@ -2207,6 +2305,6 @@
     SearchFilters: SearchFilters, Notice: Notice,
     Breadcrumbs: Breadcrumbs, PageHeader: PageHeader, Block: Block, QuoteBlock: QuoteBlock, RoleMenu: RoleMenu, Attachment: Attachment,
     ChildPages: ChildPages, LinkedView: LinkedView, Backlinks: Backlinks, BlockMenu: BlockMenu, InsertMenu: InsertMenu,
-    AccessPanel: AccessPanel, BlockAccessPopover: BlockAccessPopover, MobileBar: MobileBar, iconNames: Object.keys(PATHS), widgetKinds: WIDGET_KINDS
+    AccessPanel: AccessPanel, BlockAccessPopover: BlockAccessPopover, MobileBar: MobileBar, MobileDrawer: MobileDrawer, BottomSheet: BottomSheet, SheetMenu: SheetMenu, KeyboardBar: KeyboardBar, iconNames: Object.keys(PATHS), widgetKinds: WIDGET_KINDS
   };
 })();

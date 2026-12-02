@@ -141,8 +141,18 @@ export interface AccessPanelProps { closeHref?: string; title?: string; inherite
 export declare function AccessPanel(props: AccessPanelProps): React.ReactElement | null;
 export interface BlockAccessPopoverProps { restricted?: boolean; members?: { name: string; you?: boolean; youNote?: string; checked?: boolean; noAccess?: boolean }[]; note?: string; style?: React.CSSProperties; }
 export declare function BlockAccessPopover(props: BlockAccessPopoverProps): React.ReactElement | null;
-export interface MobileBarProps { workspace: string; }
+export interface MobileBarAction { icon?: string; label: string; text?: boolean; pressed?: boolean; popup?: boolean; }
+export interface MobileBarProps { workspace?: string; search?: boolean; drawerOpen?: boolean; title?: string; subtitle?: string; back?: boolean; backLabel?: string; backHref?: string; backIcon?: string; actions?: MobileBarAction[]; more?: boolean; moreLabel?: string; moreOpen?: boolean; light?: boolean; }
 export declare function MobileBar(props: MobileBarProps): React.ReactElement | null;
+export interface MobileDrawerProps { product?: string; label?: string; createLabel?: string; header?: React.ReactNode; footer?: React.ReactNode; contained?: boolean; children?: React.ReactNode; }
+export declare function MobileDrawer(props: MobileDrawerProps): React.ReactElement | null;
+export interface BottomSheetProps { title?: string; label?: string; description?: InlinePart[] | string; role?: 'dialog' | 'alertdialog'; modal?: boolean; scrim?: boolean; contained?: boolean; full?: boolean; flush?: boolean; closable?: boolean; closeLabel?: string; backLabel?: string; actions?: React.ReactNode; stackActions?: boolean; style?: React.CSSProperties; children?: React.ReactNode; }
+export declare function BottomSheet(props: BottomSheetProps): React.ReactElement | null;
+export interface SheetMenuItem { label?: string; hint?: string; icon?: string; meta?: string; heading?: string; checked?: boolean; chevron?: boolean; danger?: boolean; unavailable?: boolean; separator?: boolean; }
+export interface SheetMenuProps { label?: string; items: SheetMenuItem[]; }
+export declare function SheetMenu(props: SheetMenuProps): React.ReactElement | null;
+export interface KeyboardBarProps { label?: string; items?: { icon: string; label: string; pressed?: boolean; popup?: boolean }[]; doneLabel?: string; keyboard?: boolean; contained?: boolean; }
+export declare function KeyboardBar(props: KeyboardBarProps): React.ReactElement | null;
 
 // Sign-in, file library, and audio processing (screens 13, 5, 10).
 export interface GoogleButtonProps { state?: 'idle' | 'pending'; disabled?: boolean; children?: React.ReactNode; pendingLabel?: string; onClick?: () => void; }
