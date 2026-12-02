@@ -100,7 +100,7 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 
 **Simple dice rolls.** As a participant, I want to make simple dice rolls so I can resolve game situations within KMS.
 
-**Scope.** Expressions take the form NdM with an optional integer modifier. A roll log records the author, time, expression, and result. An invalid expression is rejected with an explanation. Rolls are a TTRPG extension of the board chat ([US-59](#us-59), [ADR 0049](../decisions/0049-board-chat-and-module-extensions.md)) and a dice block on pages ([ADR 0050](../decisions/0050-dice-block.md)).
+**Scope.** Expressions take the form NdM with an optional integer modifier. A roll log records the author, time, expression, and result. An invalid expression stays editable beside an explanation. In chat, `/roll` or the chat menu opens the hidden form, and `/roll 2d20+5` rolls directly. A member can pin the form for all board chats in the current workspace ([ADR 0052](../decisions/0052-full-viewport-boards-and-dice-on-demand.md)). Rolls are a TTRPG extension of the board chat ([US-59](#us-59), [ADR 0049](../decisions/0049-board-chat-and-module-extensions.md)) and a dice block on pages ([ADR 0050](../decisions/0050-dice-block.md)).
 
 ### US-22
 
@@ -186,7 +186,7 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 
 **Board chat.** As a participant, I want a chat beside a board so the people looking at it can talk and roll dice in one place.
 
-**Scope.** Everyone who can open the board shares its chat. Modules extend the chat with their own controls and messages, marked as the module's. See [ADR 0049](../decisions/0049-board-chat-and-module-extensions.md).
+**Scope.** Everyone who can open the board shares its chat. It starts closed and opens alongside the board without moving its contents. Module controls and messages identify their module. The TTRPG dice form opens on demand and can be pinned for that workspace member. See [ADR 0049](../decisions/0049-board-chat-and-module-extensions.md) and [ADR 0052](../decisions/0052-full-viewport-boards-and-dice-on-demand.md).
 
 ## Later Releases
 

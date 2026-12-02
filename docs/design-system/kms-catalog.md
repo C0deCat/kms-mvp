@@ -10,6 +10,8 @@ KMS Catalog is the design system for the KMS interface in style A, as decided in
 
 The local Catalog includes the Settings, record database and Session Plan updates. The [milestone plan](../plans/completed/2026-12-01-screens-04-08-12.md) records the pending Claude Design sync and the previously published versions.
 
+Screen 9 uses the viewport `BoardCanvas` with the board layout of `PageHeader`. Its overlay `ChatPanel` can show a hidden, temporary or pinned dice form. [ADR 0052](../decisions/0052-full-viewport-boards-and-dice-on-demand.md)
+
 ## Using It on the Canvas
 
 An artboard links `ds/kms/tokens.css`, `ds/kms/components/bundle.css`, and `ds/kms/components/bundle.js` after the `support.js` line, wraps its content in `Kms.Root`, and mounts components with `x-import component-from-global-scope="Kms.<Name>"`. Arrays and objects go through `{{holes}}` from `renderVals()`. The [home on components](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Home) is the reference artboard.

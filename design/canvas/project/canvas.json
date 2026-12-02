@@ -1416,12 +1416,39 @@
     },
     "DS-Board-Created.dc.html": {
       "expand": "fill",
-      "h": 960,
+      "h": 900,
       "page": "screen-09",
       "title": "Сессия 15 · экран мастера · создана",
       "w": 1440,
       "x": 0,
       "y": 0
+    },
+    "DS-Board-CreatedChat.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Сессия 15 · экран мастера · пустой чат",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "DS-Board-CreatedAccess.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Сессия 15 · экран мастера · настройки доступа",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "DS-Board-CreatedNav.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Сессия 15 · экран мастера · навигация",
+      "w": 1440,
+      "x": 0,
+      "y": 1020
     },
     "DS-Board-Gm.dc.html": {
       "expand": "fill",
@@ -1430,70 +1457,124 @@
       "title": "Сессия 14 · экран мастера",
       "w": 1440,
       "x": 1520,
-      "y": 0
+      "y": 1020
+    },
+    "DS-Board-GmNav.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · навигация",
+      "w": 1440,
+      "x": 3040,
+      "y": 1020
+    },
+    "DS-Board-GmAccess.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · настройки доступа",
+      "w": 1440,
+      "x": 0,
+      "y": 2040
     },
     "DS-Board-Edit.dc.html": {
       "expand": "fill",
       "h": 900,
       "page": "screen-09",
-      "title": "Экран мастера · добавление карточки",
+      "title": "Сессия 14 · экран мастера · добавление карточки",
       "w": 1440,
-      "x": 3040,
-      "y": 0
+      "x": 1520,
+      "y": 2040
     },
     "DS-Board-Peek.dc.html": {
       "expand": "fill",
       "h": 900,
       "page": "screen-09",
-      "title": "Экран мастера · карточка в боковом просмотре",
+      "title": "Сессия 14 · экран мастера · карточка в боковом просмотре",
+      "w": 1440,
+      "x": 3040,
+      "y": 2040
+    },
+    "DS-Board-GmChat.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · чат",
       "w": 1440,
       "x": 0,
-      "y": 1080
+      "y": 3060
+    },
+    "DS-Board-PeekFromChat.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · карточка из чата",
+      "w": 1440,
+      "x": 1520,
+      "y": 3060
+    },
+    "DS-Board-ChatMenu.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · меню чата",
+      "w": 1440,
+      "x": 3040,
+      "y": 3060
+    },
+    "DS-Board-DiceOpen.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · форма броска",
+      "w": 1440,
+      "x": 0,
+      "y": 4080
+    },
+    "DS-Board-DicePinned.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Сессия 14 · экран мастера · форма закреплена",
+      "w": 1440,
+      "x": 1520,
+      "y": 4080
     },
     "DS-Board-Roll.dc.html": {
       "expand": "fill",
       "h": 900,
       "page": "screen-09",
-      "title": "Экран мастера · бросок в чате",
+      "title": "Сессия 14 · экран мастера · бросок в чате",
       "w": 1440,
-      "x": 1520,
-      "y": 1080
+      "x": 3040,
+      "y": 4080
     },
     "DS-Board-RollLog.dc.html": {
       "expand": "fill",
       "h": 900,
       "page": "screen-09",
-      "title": "Экран мастера · только броски",
+      "title": "Сессия 14 · экран мастера · только броски",
       "w": 1440,
-      "x": 3040,
-      "y": 1080
+      "x": 0,
+      "y": 5100
     },
     "DS-Board-RollError.dc.html": {
       "expand": "fill",
       "h": 900,
       "page": "screen-09",
-      "title": "Экран мастера · ошибка в выражении",
-      "w": 1440,
-      "x": 0,
-      "y": 2100
-    },
-    "DS-Board-NoModule.dc.html": {
-      "expand": "fill",
-      "h": 900,
-      "page": "screen-09",
-      "title": "Чат без модуля НРИ",
+      "title": "Сессия 14 · экран мастера · ошибка в форме броска",
       "w": 1440,
       "x": 1520,
-      "y": 2100
+      "y": 5100
     },
-    "DS-Board-Share.dc.html": {
+    "DS-Board-RollCommandError.dc.html": {
       "expand": "fill",
       "h": 900,
       "page": "screen-09",
-      "title": "Карта региона · доступ группе",
+      "title": "Сессия 14 · экран мастера · ошибка в команде",
       "w": 1440,
       "x": 3040,
-      "y": 2100
+      "y": 5100
     },
     "DS-Board-Group.dc.html": {
       "expand": "fill",
@@ -1502,7 +1583,52 @@
       "title": "Карта региона",
       "w": 1440,
       "x": 0,
-      "y": 3120
+      "y": 6120
+    },
+    "DS-Board-GroupNav.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Карта региона · навигация",
+      "w": 1440,
+      "x": 1520,
+      "y": 6120
+    },
+    "DS-Board-Share.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Карта региона · доступ группе",
+      "w": 1440,
+      "x": 3040,
+      "y": 6120
+    },
+    "DS-Board-GroupChat.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Карта региона · чат",
+      "w": 1440,
+      "x": 0,
+      "y": 7140
+    },
+    "DS-Board-GroupPeek.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Карта региона · карточка в боковом просмотре",
+      "w": 1440,
+      "x": 1520,
+      "y": 7140
+    },
+    "DS-Board-GroupPeekFromChat.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Карта региона · карточка из чата",
+      "w": 1440,
+      "x": 3040,
+      "y": 7140
     },
     "DS-Board-Player.dc.html": {
       "expand": "fill",
@@ -1510,8 +1636,80 @@
       "page": "screen-09",
       "title": "Карта региона · вид игрока",
       "w": 1440,
+      "x": 0,
+      "y": 8160
+    },
+    "DS-Board-PlayerChat.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Карта региона · чат игрока",
+      "w": 1440,
       "x": 1520,
-      "y": 3120
+      "y": 8160
+    },
+    "DS-Board-PlayerNav.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Карта региона · навигация игрока",
+      "w": 1440,
+      "x": 3040,
+      "y": 8160
+    },
+    "DS-Board-PlayerPeek.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Карта региона · боковой просмотр игрока",
+      "w": 1440,
+      "x": 0,
+      "y": 9180
+    },
+    "DS-Board-PlayerPeekFromChat.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Карта региона · карточка из чата игрока",
+      "w": 1440,
+      "x": 1520,
+      "y": 9180
+    },
+    "DS-Board-Plain.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Схема сюжета",
+      "w": 1440,
+      "x": 3040,
+      "y": 9180
+    },
+    "DS-Board-PlainNav.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Схема сюжета · навигация",
+      "w": 1440,
+      "x": 0,
+      "y": 10200
+    },
+    "DS-Board-PlainAccess.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Схема сюжета · настройки доступа",
+      "w": 1440,
+      "x": 1520,
+      "y": 10200
+    },
+    "DS-Board-NoModule.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-09",
+      "title": "Чат без модуля НРИ",
+      "w": 1440,
+      "x": 3040,
+      "y": 10200
     },
     "DS-Board-NoAccess.dc.html": {
       "expand": "fill",
@@ -1519,8 +1717,8 @@
       "page": "screen-09",
       "title": "Ссылка на закрытую доску · вид игрока",
       "w": 1440,
-      "x": 3040,
-      "y": 3120
+      "x": 0,
+      "y": 11220
     },
     "DS-Board-DiceInsert.dc.html": {
       "expand": "fill",
@@ -1528,8 +1726,8 @@
       "page": "screen-09",
       "title": "Илмар Ворс · вставка броска кубиков",
       "w": 1440,
-      "x": 0,
-      "y": 4140
+      "x": 1520,
+      "y": 11220
     },
     "DS-Board-DiceBlock.dc.html": {
       "expand": "fill",
@@ -1537,8 +1735,8 @@
       "page": "screen-09",
       "title": "Илмар Ворс · блоки броска",
       "w": 1440,
-      "x": 1520,
-      "y": 4140
+      "x": 3040,
+      "y": 11220
     },
     "DS-Board-DiceEdit.dc.html": {
       "expand": "fill",
@@ -1546,8 +1744,8 @@
       "page": "screen-09",
       "title": "Илмар Ворс · ошибка в выражении блока",
       "w": 1440,
-      "x": 3040,
-      "y": 4140
+      "x": 0,
+      "y": 12580
     }
   },
   "createdOnFiles": {
@@ -1694,7 +1892,7 @@
     "screen-09-title": {
       "kind": "title1",
       "page": "screen-09",
-      "text": "Экран мастера и доска группы · доска сессии, чат с бросками модуля НРИ, блок броска кубиков",
+      "text": "Экран мастера и доска группы · полноэкранный холст, чат и броски кубиков",
       "maxW": 4480,
       "x": 0,
       "y": -300
@@ -1850,16 +2048,38 @@
     "DS-Session-RecordingNext.dc.html",
     "DS-Session-Player.dc.html",
     "DS-Board-Created.dc.html",
+    "DS-Board-CreatedChat.dc.html",
+    "DS-Board-CreatedAccess.dc.html",
+    "DS-Board-CreatedNav.dc.html",
     "DS-Board-Gm.dc.html",
+    "DS-Board-GmNav.dc.html",
+    "DS-Board-GmAccess.dc.html",
     "DS-Board-Edit.dc.html",
     "DS-Board-Peek.dc.html",
+    "DS-Board-GmChat.dc.html",
+    "DS-Board-PeekFromChat.dc.html",
+    "DS-Board-ChatMenu.dc.html",
+    "DS-Board-DiceOpen.dc.html",
+    "DS-Board-DicePinned.dc.html",
     "DS-Board-Roll.dc.html",
     "DS-Board-RollLog.dc.html",
     "DS-Board-RollError.dc.html",
-    "DS-Board-NoModule.dc.html",
-    "DS-Board-Share.dc.html",
+    "DS-Board-RollCommandError.dc.html",
     "DS-Board-Group.dc.html",
+    "DS-Board-GroupNav.dc.html",
+    "DS-Board-Share.dc.html",
+    "DS-Board-GroupChat.dc.html",
+    "DS-Board-GroupPeek.dc.html",
+    "DS-Board-GroupPeekFromChat.dc.html",
     "DS-Board-Player.dc.html",
+    "DS-Board-PlayerChat.dc.html",
+    "DS-Board-PlayerNav.dc.html",
+    "DS-Board-PlayerPeek.dc.html",
+    "DS-Board-PlayerPeekFromChat.dc.html",
+    "DS-Board-Plain.dc.html",
+    "DS-Board-PlainNav.dc.html",
+    "DS-Board-PlainAccess.dc.html",
+    "DS-Board-NoModule.dc.html",
     "DS-Board-NoAccess.dc.html",
     "DS-Board-DiceInsert.dc.html",
     "DS-Board-DiceBlock.dc.html",

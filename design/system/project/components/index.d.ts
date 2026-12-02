@@ -115,7 +115,7 @@ export type InlinePart = string | { strong: string } | { em: string } | { page: 
 export interface Audience { names: string[]; more?: number; canChange?: boolean; }
 export interface BreadcrumbsProps { items: { text: string; href?: string }[]; label?: string; }
 export declare function Breadcrumbs(props: BreadcrumbsProps): React.ReactElement | null;
-export interface PageHeaderProps { breadcrumbs?: { text: string; href?: string }[]; title?: string; placeholder?: string; meta?: React.ReactNode | (string | { text: string; href?: string })[]; save?: 'saved' | 'saving' | 'offline'; access?: boolean; accessLabel?: string; accessIcon?: string; accessOpen?: boolean; menu?: boolean; houseRule?: { text: string; href?: string; lang?: string }; actions?: React.ReactNode; children?: React.ReactNode; }
+export interface PageHeaderProps { layout?: 'board'; modeLabel?: string; navigationHref?: string; navigationOpen?: boolean; backHref?: string; accessHref?: string; breadcrumbs?: { text: string; href?: string }[]; title?: string; placeholder?: string; meta?: React.ReactNode | (string | { text: string; href?: string })[]; save?: 'saved' | 'saving' | 'offline'; access?: boolean; accessLabel?: string; accessIcon?: string; accessOpen?: boolean; menu?: boolean; houseRule?: { text: string; href?: string; lang?: string }; actions?: React.ReactNode; children?: React.ReactNode; }
 export declare function PageHeader(props: PageHeaderProps): React.ReactElement | null;
 export interface BlockProps { kind?: 'p' | 'h2' | 'h3' | 'ul' | 'ol' | 'custom'; content?: InlinePart[] | string; items?: (InlinePart[] | string)[]; placeholder?: string; caret?: boolean; editable?: boolean; active?: boolean; selected?: boolean; menuOpen?: boolean; restricted?: Audience; accessOpen?: boolean; popover?: React.ReactNode; style?: React.CSSProperties; children?: React.ReactNode; }
 export declare function Block(props: BlockProps): React.ReactElement | null;
@@ -137,7 +137,7 @@ export declare function BlockMenu(props: BlockMenuProps): React.ReactElement | n
 export interface InsertMenuProps { query?: string; focused?: number; recordCards?: boolean; /** Adds the TTRPG module's blocks in their own group (ADR 0050). */ moduleBlocks?: boolean; }
 export declare function InsertMenu(props: InsertMenuProps): React.ReactElement | null;
 export interface AccessMember { name: string; initial?: string; you?: boolean; level: string; hint?: string; fixed?: boolean; }
-export interface AccessPanelProps { title?: string; inherited?: string; members?: AccessMember[]; general?: { label: string; hint?: string; level: string }; footer?: string; addLabel?: string; addPlaceholder?: string; readOnly?: boolean; modal?: boolean; style?: React.CSSProperties; }
+export interface AccessPanelProps { closeHref?: string; title?: string; inherited?: string; members?: AccessMember[]; general?: { label: string; hint?: string; level: string }; footer?: string; addLabel?: string; addPlaceholder?: string; readOnly?: boolean; modal?: boolean; style?: React.CSSProperties; }
 export declare function AccessPanel(props: AccessPanelProps): React.ReactElement | null;
 export interface BlockAccessPopoverProps { restricted?: boolean; members?: { name: string; you?: boolean; youNote?: string; checked?: boolean; noAccess?: boolean }[]; note?: string; style?: React.CSSProperties; }
 export declare function BlockAccessPopover(props: BlockAccessPopoverProps): React.ReactElement | null;
@@ -247,21 +247,21 @@ export interface TemplateMenuProps { blankHref?: string; readOnly?: boolean; cre
 export declare function TemplateMenu(props: TemplateMenuProps): React.ReactElement;
 
 /** Screen 9 (ADR 0048–0050). */
-export interface BoardItemProps { kind: 'note' | 'text' | 'shape' | 'arrow' | 'image' | 'page' | 'hidden'; x: number; y: number; w?: number; h?: number; x2?: number; y2?: number; tone?: 'amber' | 'sky' | 'moss'; shape?: 'rect' | 'ellipse'; text?: string; author?: string; title?: string; kindLabel?: string; icon?: string; excerpt?: InlinePart[] | string; properties?: { label: string; value: unknown }[]; href?: string; src?: string; alt?: string; caption?: string; label?: string; selected?: boolean; }
+export interface BoardItemProps { readOnly?: boolean; kind: 'note' | 'text' | 'shape' | 'arrow' | 'image' | 'page' | 'hidden'; x: number; y: number; w?: number; h?: number; x2?: number; y2?: number; tone?: 'amber' | 'sky' | 'moss'; shape?: 'rect' | 'ellipse'; text?: string; author?: string; title?: string; kindLabel?: string; icon?: string; excerpt?: InlinePart[] | string; properties?: { label: string; value: unknown }[]; href?: string; src?: string; alt?: string; caption?: string; label?: string; selected?: boolean; }
 export declare function BoardItem(props: BoardItemProps): React.ReactElement | null;
 export interface BoardToolbarProps { active?: 'select' | 'text' | 'note' | 'shape' | 'arrow' | 'image' | 'page'; }
 export declare function BoardToolbar(props: BoardToolbarProps): React.ReactElement | null;
-export interface BoardCanvasProps { items?: BoardItemProps[]; label?: string; height?: number; tool?: BoardToolbarProps['active']; readOnly?: boolean; modeLabel?: string; zoom?: string; emptyTitle?: string; emptyDescription?: string; children?: React.ReactNode; }
+export interface BoardCanvasProps { viewport?: boolean; items?: BoardItemProps[]; label?: string; height?: number; tool?: BoardToolbarProps['active']; readOnly?: boolean; modeLabel?: string; zoom?: string; emptyTitle?: string; emptyDescription?: string; children?: React.ReactNode; }
 export declare function BoardCanvas(props: BoardCanvasProps): React.ReactElement | null;
 export interface RollResultProps { expression: string; dice: number[]; modifier?: number; total: number; size?: 'md' | 'lg'; }
 export declare function RollResult(props: RollResultProps): React.ReactElement | null;
 export interface ModuleBadgeProps { children?: React.ReactNode; }
 export declare function ModuleBadge(props: ModuleBadgeProps): React.ReactElement | null;
-export interface DiceComposerProps { expression?: string; error?: InlinePart[] | string; module?: string; }
+export interface DiceComposerProps { pinned?: boolean; focusRequest?: number; onEdit?: () => void; onClose?: () => void; onRoll?: (expression: string) => boolean; expression?: string; error?: InlinePart[] | string; module?: string; }
 export declare function DiceComposer(props: DiceComposerProps): React.ReactElement | null;
 export interface ChatMessageProps { kind?: 'text' | 'roll' | 'event'; author?: string; time: string; you?: boolean; text?: InlinePart[] | string; module?: string; label?: string; expression?: string; dice?: number[]; modifier?: number; total?: number; }
 export declare function ChatMessage(props: ChatMessageProps): React.ReactElement | null;
-export interface ChatPanelProps { title?: string; audience?: string; private?: boolean; messages?: ChatMessageProps[]; filter?: 'all' | 'rolls'; allHref?: string; rollsHref?: string; closeHref?: string; dice?: DiceComposerProps; draft?: string; readOnly?: boolean; readOnlyNote?: string; emptyTitle?: string; emptyDescription?: string; }
+export interface ChatPanelProps { title?: string; audience?: string; private?: boolean; messages?: ChatMessageProps[]; filter?: 'all' | 'rolls'; closeHref?: string; overlay?: boolean; author?: string; preferenceKey?: string; conversationKey?: string; dice?: Pick<DiceComposerProps, 'expression' | 'module' | 'error'> & { view?: 'temporary' | 'pinned'; menuOpen?: boolean }; draft?: string; draftError?: string; readOnly?: boolean; readOnlyNote?: string; emptyTitle?: string; emptyDescription?: string; }
 export declare function ChatPanel(props: ChatPanelProps): React.ReactElement | null;
 export interface DiceBlockProps { label: string; expression: string; editing?: boolean; error?: InlinePart[] | string; module?: string; last?: { dice: number[]; modifier?: number; total: number; author: string; time: string; expression?: string }; history?: { author: string; time: string; expression: string; total: number }[]; }
 export declare function DiceBlock(props: DiceBlockProps): React.ReactElement | null;

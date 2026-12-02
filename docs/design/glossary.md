@@ -67,6 +67,8 @@ The validator searches the artboards on current canvas pages for the phrases in 
 | Recognize (speech) | Распознать | Recognize | `Обработать запись` |
 | GM screen (TTRPG board) | Экран мастера | GM screen | `Ширма мастера` |
 | Board chat | Чат | Chat | `Комментарии доски` |
+| Chat menu | Меню чата | Chat menu | |
+| Dice form (TTRPG chat extension) | Бросок кубиков | Dice roller | `Дайсроллер` |
 | Dice roll (TTRPG module) | Бросок | Roll | `Ролл` |
 | Roll log | Только броски (chat filter) | Rolls only | `Лог бросков` |
 | Dice block (TTRPG module) | Бросок кубиков | Dice block | |

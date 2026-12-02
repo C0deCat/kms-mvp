@@ -1,6 +1,6 @@
 // Screen 9 · GM Screen and Group Canvas: a board per session (ADR 0048), the board chat with the TTRPG dice
-// extension (ADR 0049), and the dice block on pages (ADR 0050). Rebuild with `npm run design:build -- --page screen-09`.
-import { board, mount as k } from '../../../tools/design/lib/artboard.js';
+// extension (ADR 0049, ADR 0052), and the dice block on pages (ADR 0050). Rebuild with `npm run design:build -- --page screen-09`.
+import { board, mount as k, sidebar } from '../../../tools/design/lib/artboard.js';
 
 export const page = 'screen-09';
 
@@ -19,8 +19,7 @@ const gmBoards = [
   { id: 'group', label: GROUP, href: to('Group') },
 ];
 const playerBoards = [{ id: 'group', label: GROUP, href: to('Player') }];
-const shell = (current, aside, extra = {}) => ({ current, navLinks: ownerNav, boards: gmBoards, width: 1400, aside, ...extra });
-const playerShell = (current, aside) => ({ current, account: 'Борис', navLinks: playerNav, boards: playerBoards, width: 1400, aside });
+const playerShell = (current) => ({ current, account: 'Борис', navLinks: playerNav, boards: playerBoards, width: 1400 });
 
 // A small coastal map, drawn as an image asset (the colours are the image's, not the interface's).
 const MAP = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
@@ -48,16 +47,16 @@ const gmItems = (selected = false, peeked = false) => [
   { kind: 'shape', x: 262, y: 440, w: 104, h: 76, text: 'Тайный ход', shape: 'ellipse' },
   { kind: 'note', x: 400, y: 456, w: 300, h: 76, tone: 'sky', text: 'Если отряд покажет печать — Илмар просит отнести ответ гильдии.' },
 ];
-const groupItems = [
+const groupItems = (peekTarget = 'GroupPeek', peeked = false) => [
   { kind: 'text', x: 90, y: 24, w: 600, text: 'Побережье · что знает отряд' },
   { kind: 'image', x: 90, y: 72, w: 300, src: MAP, alt: 'Карта побережья: Вейрмут, Северная переправа и сторожка', caption: 'Карта побережья.png' },
   { kind: 'page', x: 420, y: 72, w: 280, title: 'Вейрмут', kindLabel: 'Страница', icon: 'page', href: '#', excerpt: 'Портовый город гильдий.' },
-  { kind: 'page', x: 420, y: 206, w: 280, title: 'Илмар Ворс', kindLabel: 'Запись · НПС', icon: 'card', href: to('Peek'), excerpt: 'Смотритель моста.' },
+  { kind: 'page', x: 420, y: 206, w: 280, title: 'Илмар Ворс', kindLabel: 'Запись · НПС', icon: 'card', href: to(peekTarget), selected: peeked, excerpt: 'Смотритель моста.' },
   { kind: 'page', x: 420, y: 340, w: 280, title: 'Ночной дозорный', kindLabel: 'Запись · НПС', icon: 'card', href: '#', excerpt: 'Видели у моста ночью.' },
   { kind: 'note', x: 90, y: 330, w: 300, h: 100, tone: 'sky', text: 'Встреча у сторожки на закате. Возьмите письмо из Вейрмута.', author: 'Вика' },
 ];
 // A player sees the same board, with a placeholder where the GM pinned a card the player cannot open (ADR 0048).
-const playerItems = groupItems.map((it) => (it.title === 'Ночной дозорный' ? { kind: 'hidden', x: it.x, y: it.y, w: it.w } : it));
+const playerItems = (peeked = false) => groupItems('PlayerPeek', peeked).map((it) => (it.title === 'Ночной дозорный' ? { kind: 'hidden', x: it.x, y: it.y, w: it.w } : it));
 
 // ---- Chat ----
 const gmChat = [
@@ -79,23 +78,95 @@ const plainChat = [
   { kind: 'text', author: 'Вика', you: true, time: '10:12', text: 'Сюда складываю идеи для ваншота «Маяк».' },
   { kind: 'text', author: 'Аня', time: '10:20', text: 'Добавила две ссылки на референсы.' },
 ];
-const gmPanel = (vals) => k('ChatPanel', { private: true, audience: 'Видите только вы', messages: '{{chat}}', dice: '{{dice}}', filter: vals?.filter,
-  allHref: to('Gm'), rollsHref: to('RollLog'), closeHref: to('Edit') });
-const groupPanel = (player) => k('ChatPanel', { audience: 'Вика, Аня, Борис и Олег — все, кто может открыть доску', messages: '{{chat}}', dice: '{{dice}}',
-  allHref: to(player ? 'Player' : 'Group'), rollsHref: to(player ? 'Player' : 'Group'), closeHref: to(player ? 'Player' : 'Group') });
+const PLOT = 'Схема сюжета';
+const createdBoards = [{ id: 'gm15', label: NEXT_GM, icon: 'lock', href: to('Created') }, ...gmBoards];
+const plotBoards = [{ id: 'plot', label: PLOT, href: to('Plain') }];
+const crumb = (name, plan, title) => [{ text: 'Сессии', href: session('Database') }, { text: name, href: plan }, { text: title }];
+const privacyNote = 'Карточки на доске проверяются отдельно: участник без доступа к карточке увидит «Нет доступа к материалу».';
+const owner = { name: 'Вика', you: true, level: 'Владелец', fixed: true, hint: 'Создала доску' };
 
-// ---- Header ----
-const crumbs = (name) => [{ text: 'Сессии', href: session('Database') }, { text: 'Сессия 14', href: session('Plan') }, { text: name }];
-const nextCrumbs = [{ text: 'Сессии', href: session('Database') }, { text: 'Сессия 15', href: session('Empty') }, { text: NEXT_GM }];
-const chatToggle = (open, target) => button('Чат', { variant: 'secondary', size: 'sm', icon: 'chat', iconOnly: true, ariaLabel: open ? 'Закрыть чат' : 'Открыть чат', expanded: open, href: target });
-const backToPlan = (target = session('Plan')) => button('К плану', { variant: 'secondary', size: 'sm', icon: 'chevronLeft', href: target, hint: 'Вернуться к плану сессии' });
-const gmHeader = (title, { chat = true, chatTarget, back, open } = {}) =>
-  k('PageHeader', { title, breadcrumbs: '{{crumbs}}', accessLabel: 'Только вы', accessIcon: 'lock', save: 'saved', menu: false, meta: '{{meta}}', accessOpen: open },
-    backToPlan(back) + chatToggle(chat, chatTarget || to(chat ? 'Edit' : 'Gm')));
-const canvas = (attrs) => k('BoardCanvas', { label: 'Доска', height: 600, items: '{{items}}', ...attrs });
+const gm = { title: GM, id: 'gm', base: 'Gm', nav: 'GmNav', chat: 'GmChat', access: 'GmAccess', private: true,
+  peek: 'Peek', plan: session('Plan'), crumbs: crumb('Сессия 14', session('Plan'), GM), items: gmItems(), messages: gmChat };
+const created = { title: NEXT_GM, id: 'gm15', base: 'Created', nav: 'CreatedNav', chat: 'CreatedChat', access: 'CreatedAccess', private: true,
+  plan: session('Empty'), crumbs: crumb('Сессия 15', session('Empty'), NEXT_GM), items: [], messages: [], boards: createdBoards,
+  empty: { emptyTitle: 'Доска пуста', emptyDescription: 'Добавьте заметки, карту, карточки НПС или правила. Инструменты — слева.' } };
+const group = { title: GROUP, id: 'group', base: 'Group', nav: 'GroupNav', chat: 'GroupChat', access: 'Share', peek: 'GroupPeek',
+  audience: 'Вика, Аня, Борис и Олег — все, кто может открыть доску', items: groupItems(), messages: groupChat };
+const player = { ...group, base: 'Player', nav: 'PlayerNav', chat: 'PlayerChat', access: undefined, peek: 'PlayerPeek',
+  readOnly: true, items: playerItems(), messages: forPlayer, boards: playerBoards };
+const plain = { title: PLOT, id: 'plot', base: 'Plain', nav: 'PlainNav', chat: 'NoModule', access: 'PlainAccess',
+  audience: 'Вика и Аня — все, кто может открыть доску', messages: plainChat, boards: plotBoards, noModule: true,
+  items: [
+    { kind: 'text', x: 96, y: 28, w: 300, text: 'Маяк Отлива' },
+    { kind: 'note', x: 96, y: 84, w: 220, h: 110, tone: 'amber', text: 'Завязка: маяк погас.', author: 'Вика' },
+    { kind: 'arrow', x: 316, y: 140, x2: 386, y2: 140 },
+    { kind: 'note', x: 396, y: 84, w: 220, h: 110, tone: 'sky', text: 'Смотритель исчез три дня назад.', author: 'Аня' },
+  ] };
 
-const dice = (extra = {}) => ({ expression: '', ...extra });
-const gmVals = (extra = {}) => ({ crumbs: crumbs(GM), meta: ['Доска', 'создана из плана «Сессия 14»'], items: gmItems(), chat: gmChat, dice: dice(), ...extra });
+function chatPanel(data, state) {
+  return k('ChatPanel', { overlay: true, private: data.private, audience: data.private ? 'Видите только вы' : data.audience,
+    messages: '{{messages}}', dice: data.noModule ? undefined : '{{dice}}',
+    preferenceKey: data.noModule ? undefined : 'weyrmouth/' + (data.readOnly ? 'boris' : 'vika'),
+    author: data.readOnly ? 'Борис' : 'Вика', conversationKey: 'screen-09/' + data.id + '/' + (data.readOnly ? 'boris' : 'vika'), closeHref: to(data.base), filter: state.filter,
+    draft: state.draft, draftError: state.draftError,
+    emptyDescription: data.private ? 'Здесь будут ваши заметки и броски во время игры. Этот чат видите только вы.' : undefined });
+}
+
+function accessPanel(data) {
+  return k('AccessPanel', { title: 'Доступ к доске «' + data.title + '»', members: '{{members}}', general: '{{general}}',
+    closeHref: to(data.base), footer: privacyNote });
+}
+
+function recordPeek(data, close) {
+  return k('RecordPeek', { layout: 'split', title: 'Илмар Ворс', icon: 'card', save: data.readOnly ? undefined : 'saved',
+    breadcrumbs: '{{peekCrumbs}}', expandHref: db(data.readOnly ? 'PlayerRecord' : 'Record'), closeHref: to(close || data.base) },
+    k('PropertyList', { items: '{{peekProps}}', editable: !data.readOnly })
+    + k('Block', { kind: 'p', content: 'Илмар следит за мостом через Северную переправу. Он пропускает отряд после разговора у сторожки.' }));
+}
+
+function boardView(data, stem, label = data.title, state = {}) {
+  const overlay = state.overlay;
+  const chatOpen = overlay === 'chat';
+  const navOpen = overlay === 'nav';
+  const accessOpen = overlay === 'access';
+  const peekOpen = overlay === 'peek';
+  const author = data.readOnly ? 'Борис' : 'Вика';
+  const accessLabel = data.private ? 'Только вы' : data.noModule ? 'Вика и Аня' : 'Все участники · могут читать';
+  const header = k('PageHeader', {
+    layout: 'board', title: data.title, breadcrumbs: data.crumbs ? '{{crumbs}}' : undefined, backHref: data.plan,
+    navigationHref: to(navOpen ? data.base : data.nav), navigationOpen: navOpen, save: data.readOnly ? undefined : 'saved',
+    menu: false, modeLabel: data.readOnly ? 'Только просмотр' : undefined, access: !!data.access, accessLabel, accessIcon: data.private ? 'lock' : 'users',
+    accessHref: data.access ? to(accessOpen ? data.base : data.access) : undefined, accessOpen,
+  }, button('Чат', { variant: 'secondary', size: 'sm', icon: 'chat', expanded: chatOpen,
+    ariaLabel: chatOpen ? 'Закрыть чат' : 'Открыть чат', href: to(chatOpen ? data.base : data.chat) }));
+  const drawer = navOpen ? '<div class="kms-board-drawer">' +
+    sidebar(data.id, data.noModule ? 'empty' : 'full', author, false, data.readOnly ? playerNav : ownerNav, data.boards || gmBoards) + '</div>' : '';
+  const picker = state.picker ? '<div class="kms-board-picker">' + k('PagePicker', {
+    label: 'Добавить на доску', resultsLabel: 'Страницы, записи и файлы', placeholder: 'Название', query: 'Лена',
+    items: '{{picked}}', note: '↑ ↓ выбрать · Enter добавить · Esc закрыть',
+  }) + '</div>' : '';
+  const side = chatOpen ? '<div class="kms-board-chat">' + chatPanel(data, state) + '</div>'
+    : accessOpen ? '<div class="kms-board-access">' + accessPanel(data) + '</div>'
+    : peekOpen ? '<div class="kms-board-peek">' + recordPeek(data, state.peekClose) + '</div>' : '';
+  const content = '<div class="kms-board-view' + (chatOpen ? ' kms-board-view--chat' : '') + (peekOpen ? ' kms-board-view--peek' : '') + '">'
+    + '<div class="kms-board-header">' + header + '</div>'
+    + k('BoardCanvas', { viewport: true, items: '{{items}}', tool: state.picker ? 'page' : undefined, readOnly: !!data.readOnly,
+      ...data.empty })
+    + (state.created ? '<div class="kms-board-status">' + k('StatusLine', {}, 'Доска создана.') + '</div>' : '')
+    + drawer + picker + side + '</div>';
+  const items = state.items || data.items;
+  const visibleItems = chatOpen && data.peek ? items.map((item) =>
+    item.href === to(data.peek) ? { ...item, href: to(data.peek + 'FromChat') } : item) : items;
+  const vals = { crumbs: data.crumbs, items: visibleItems, messages: state.messages || data.messages, dice: state.dice || {},
+    ...state.vals };
+  return board('DS-Board-' + stem, label, 900, content, vals, { showSidebar: false, width: null, padding: 0 });
+}
+
+const privateAccess = { members: [owner], general: { label: 'Остальные участники', level: 'Нет доступа' } };
+const sharedAccess = { members: [owner, { name: 'Аня', level: 'Может редактировать' }],
+  general: { label: 'Остальные участники', hint: 'Борис, Олег и все, кто присоединится', level: 'Может читать' } };
+const plainAccess = { members: sharedAccess.members, general: { label: 'Остальные участники', level: 'Нет доступа' } };
+const badRoll = 'Нужен вид NdM+K, например 2d20+5. Укажите от 1 до 100 кубиков, от 2 до 1000 граней и целый модификатор.';
 
 // ---- Dice block on a page ----
 const npcCrumbs = [{ text: 'Базы', href: db('Table') }, { text: 'НПС', href: db('Table') }, { text: 'Илмар Ворс' }];
@@ -104,6 +175,8 @@ const npcProps = [
   { label: 'Отношение', icon: 'select', value: { kind: 'select', text: 'Союзник', tone: 'success' } },
   { label: 'КД', icon: 'number', value: '15' },
 ];
+const peek = { peekProps: npcProps, peekCrumbs: [{ text: 'Базы', href: db('Table') }, { text: 'НПС', href: db('Table') }] };
+const playerPeek = { ...peek, peekCrumbs: [{ text: 'Базы', href: db('Player') }, { text: 'НПС', href: db('Player') }] };
 const npcPage = (inner) => k('PageHeader', { title: 'Илмар Ворс', breadcrumbs: '{{crumbs}}', save: 'saved', accessLabel: 'Вика и Аня', accessIcon: 'users', menu: false })
   + '<div style="max-width: 760px; display: flex; flex-direction: column; gap: 14px">' + k('PropertyList', { items: '{{properties}}' }) + inner + '</div>';
 const blockP = (content, extra) => k('Block', { kind: 'p', content, editable: true, ...extra });
@@ -115,90 +188,49 @@ const insight = { label: 'Проницательность', expression: '1d20+3
 
 export function boards() {
   return [
-    // 1. Following the Session 15 link creates its empty GM screen, private to the GM (ADR 0048).
-    board('DS-Board-Created', NEXT_GM + ' · создана', 960,
-      gmHeader(NEXT_GM, { back: session('Empty'), chatTarget: to('Created') })
-      + k('StatusLine', {}, 'Доска «' + NEXT_GM + '» создана. Её видите только вы.')
-      + canvas({ items: '{{noItems}}', emptyTitle: 'Доска пуста', emptyDescription: 'Соберите здесь то, что нужно под рукой во время игры: заметки, карту, карточки НПС и правила. Инструменты — слева.' },
-        ),
-      { crumbs: nextCrumbs, meta: ['Доска', 'создана из плана «Сессия 15»'], noItems: [], chat: [], dice: dice() },
-      shell('gm', k('ChatPanel', { private: true, audience: 'Видите только вы', messages: '{{chat}}', dice: '{{dice}}', emptyTitle: 'Сообщений пока нет',
-        emptyDescription: 'Здесь будут ваши заметки и броски во время игры. Этот чат видите только вы.' }),
-        { current: 'gm15', boards: [{ id: 'gm15', label: NEXT_GM, icon: 'lock', href: to('Created') }, ...gmBoards] })),
+    boardView(created, 'Created', NEXT_GM + ' · создана', { created: true }),
+    boardView(created, 'CreatedChat', NEXT_GM + ' · пустой чат', { overlay: 'chat' }),
+    boardView(created, 'CreatedAccess', NEXT_GM + ' · настройки доступа', { overlay: 'access', vals: privateAccess }),
+    boardView(created, 'CreatedNav', NEXT_GM + ' · навигация', { overlay: 'nav' }),
 
-    // 2. The GM screen in use, with the chat and the roll history.
-    board('DS-Board-Gm', GM, 900, gmHeader(GM) + canvas(), gmVals(), shell('gm', gmPanel())),
+    boardView(gm, 'Gm'),
+    boardView(gm, 'GmNav', GM + ' · навигация', { overlay: 'nav' }),
+    boardView(gm, 'GmAccess', GM + ' · настройки доступа', { overlay: 'access', vals: privateAccess }),
+    boardView(gm, 'Edit', GM + ' · добавление карточки', { picker: true, items: gmItems(true),
+      vals: { picked: [{ title: 'Лена Край', path: 'НПС · Нижний город', icon: 'card' }, { title: 'Ленточный мост', path: 'Локации', icon: 'card' }] } }),
+    boardView(gm, 'Peek', GM + ' · карточка в боковом просмотре', { overlay: 'peek', vals: peek, items: gmItems(false, true) }),
 
-    // 3. Editing with the chat closed: a selected note, and adding a record preview.
-    board('DS-Board-Edit', GM + ' · добавление карточки', 900,
-      gmHeader(GM, { chat: false, chatTarget: to('Gm') })
-      + '<div style="position: relative">' + canvas({ tool: 'page' })
-      + '<div style="position: absolute; left: 76px; top: 300px; z-index: 3">'
-      + k('PagePicker', { label: 'Добавить на доску', resultsLabel: 'Страницы, записи и файлы', placeholder: 'Название', query: 'Лена',
-        items: '{{picked}}', note: '↑ ↓ выбрать · Enter добавить · Esc закрыть' }) + '</div></div>',
-      gmVals({ items: gmItems(true), picked: [{ title: 'Лена Край', path: 'НПС · Нижний город', icon: 'card' }, { title: 'Ленточный мост', path: 'Локации', icon: 'card' }] }),
-      shell('gm')),
+    boardView(gm, 'GmChat', GM + ' · чат', { overlay: 'chat' }),
+    boardView(gm, 'PeekFromChat', GM + ' · карточка из чата', { overlay: 'peek', vals: peek, items: gmItems(false, true), peekClose: gm.chat }),
+    boardView(gm, 'ChatMenu', GM + ' · меню чата', { overlay: 'chat', dice: { menuOpen: true } }),
+    boardView(gm, 'DiceOpen', GM + ' · форма броска', { overlay: 'chat', dice: { view: 'temporary' } }),
+    boardView(gm, 'DicePinned', GM + ' · форма закреплена', { overlay: 'chat', dice: { view: 'pinned' } }),
+    boardView(gm, 'Roll', GM + ' · бросок в чате', { overlay: 'chat', messages: justRolled }),
+    boardView(gm, 'RollLog', GM + ' · только броски', { overlay: 'chat', messages: justRolled, filter: 'rolls' }),
+    boardView(gm, 'RollError', GM + ' · ошибка в форме броска', { overlay: 'chat',
+      dice: { view: 'temporary', expression: 'd0+x', error: badRoll } }),
+    boardView(gm, 'RollCommandError', GM + ' · ошибка в команде', { overlay: 'chat', draft: '/roll d0+x', draftError: badRoll }),
 
-    // 4. A record preview opens in the half-screen side peek (ADR 0046); the board stays behind it.
-    board('DS-Board-Peek', GM + ' · карточка в боковом просмотре', 900, gmHeader(GM, { chat: false }) + canvas(), gmVals({ peekProps: npcProps, items: gmItems(false, true), peekCrumbs: [{ text: 'Базы', href: db('Table') }, { text: 'НПС', href: db('Table') }] }),
-      shell('gm', k('RecordPeek', { layout: 'split', title: 'Илмар Ворс', icon: 'card', save: 'saved', breadcrumbs: '{{peekCrumbs}}', expandHref: db('Record'), closeHref: to('Gm') },
-        k('PropertyList', { items: '{{peekProps}}', editable: true }) + k('Block', { kind: 'p', content: 'Илмар следит за мостом через Северную переправу. Он пропускает отряд после разговора у сторожки.' })))
-        ),
+    boardView(group, 'Group'),
+    boardView(group, 'GroupNav', GROUP + ' · навигация', { overlay: 'nav' }),
+    boardView(group, 'Share', GROUP + ' · доступ группе', { overlay: 'access', vals: sharedAccess }),
+    boardView(group, 'GroupChat', GROUP + ' · чат', { overlay: 'chat' }),
+    boardView(group, 'GroupPeek', GROUP + ' · карточка в боковом просмотре', { overlay: 'peek', vals: peek, items: groupItems('GroupPeek', true) }),
+    boardView(group, 'GroupPeekFromChat', GROUP + ' · карточка из чата', { overlay: 'peek', vals: peek, items: groupItems('GroupPeek', true), peekClose: group.chat }),
 
-    // 5. A roll in the chat: 2d20+5 just posted.
-    board('DS-Board-Roll', GM + ' · бросок в чате', 900, gmHeader(GM) + canvas(), gmVals({ chat: justRolled, dice: dice({ expression: '2d20+5' }) }), shell('gm', gmPanel())),
+    boardView(player, 'Player', GROUP + ' · вид игрока'),
+    boardView(player, 'PlayerChat', GROUP + ' · чат игрока', { overlay: 'chat' }),
+    boardView(player, 'PlayerNav', GROUP + ' · навигация игрока', { overlay: 'nav' }),
+    boardView(player, 'PlayerPeek', GROUP + ' · боковой просмотр игрока', { overlay: 'peek', items: playerItems(true),
+      vals: playerPeek }),
+    boardView(player, 'PlayerPeekFromChat', GROUP + ' · карточка из чата игрока', { overlay: 'peek', vals: playerPeek, items: playerItems(true), peekClose: player.chat }),
 
-    // 6. The roll log: the chat filtered to rolls.
-    board('DS-Board-RollLog', GM + ' · только броски', 900, gmHeader(GM) + canvas(), gmVals({ chat: justRolled }), shell('gm', gmPanel({ filter: 'rolls' }))),
+    boardView(plain, 'Plain'),
+    boardView(plain, 'PlainNav', PLOT + ' · навигация', { overlay: 'nav' }),
+    boardView(plain, 'PlainAccess', PLOT + ' · настройки доступа', { overlay: 'access', vals: plainAccess }),
+    boardView(plain, 'NoModule', 'Чат без модуля НРИ', { overlay: 'chat' }),
 
-    // 7. An invalid expression is explained, not posted; what was typed stays.
-    board('DS-Board-RollError', GM + ' · ошибка в выражении', 900, gmHeader(GM) + canvas(),
-      gmVals({ dice: dice({ expression: 'd0+x', error: 'Нужен вид NdM+K, например 2d20+5. У кубика должно быть от 2 граней, модификатор — целое число.' }) }),
-      shell('gm', gmPanel())),
-
-    // 8. Without the TTRPG module the chat is plain: no dice strip, no roll filter (ADR 0049).
-    board('DS-Board-NoModule', 'Чат без модуля НРИ', 900,
-      k('PageHeader', { title: 'Схема сюжета', breadcrumbs: '{{crumbs}}', accessLabel: 'Вы и Аня', accessIcon: 'users', save: 'saved', menu: false },
-        chatToggle(true, to('NoModule')))
-      + canvas({ items: '{{items}}' }),
-      { crumbs: [{ text: 'Доски' }, { text: 'Схема сюжета' }], chat: plainChat,
-        items: [
-          { kind: 'text', x: 96, y: 28, w: 300, text: 'Маяк Отлива' },
-          { kind: 'note', x: 96, y: 84, w: 220, h: 110, tone: 'amber', text: 'Завязка: маяк погас.', author: 'Вика' },
-          { kind: 'arrow', x: 316, y: 140, x2: 386, y2: 140 },
-          { kind: 'note', x: 396, y: 84, w: 220, h: 110, tone: 'sky', text: 'Смотритель исчез три дня назад.', author: 'Аня' },
-        ] },
-      { current: 'plot', state: 'empty', width: 1400, boards: [{ id: 'plot', label: 'Схема сюжета', href: to('NoModule') }],
-        aside: k('ChatPanel', { audience: 'Вика и Аня — все, кто может открыть доску', messages: '{{chat}}' }) }),
-
-    // 9. Sharing a group board: the GM opens access to the group.
-    board('DS-Board-Share', GROUP + ' · доступ группе', 900,
-      k('PageHeader', { title: GROUP, breadcrumbs: '{{crumbs}}', accessLabel: 'Все участники · могут читать', accessIcon: 'users', accessOpen: true, save: 'saved', menu: false },
-        chatToggle(false, to('Group')))
-      + '<div style="position: relative; height: 0; z-index: 6"><div style="position: absolute; right: 0; top: -8px">'
-      + k('AccessPanel', { title: 'Доступ к доске «' + GROUP + '»', members: '{{members}}', general: '{{general}}',
-        footer: 'Карточки на доске проверяются отдельно: участник без доступа к карточке увидит «Нет доступа к материалу».' })
-      + '</div></div>' + canvas({ items: '{{items}}' }),
-      { crumbs: [{ text: 'Доски' }, { text: GROUP }], items: groupItems,
-        members: [{ name: 'Вика', you: true, level: 'Владелец', fixed: true, hint: 'Создала доску' }, { name: 'Аня', level: 'Может редактировать' }],
-        general: { label: 'Остальные участники', hint: 'Борис, Олег и все, кто присоединится', level: 'Может читать' } },
-      shell('group')),
-
-    // 10. The group board as the GM sees it, with the shared chat.
-    board('DS-Board-Group', GROUP, 900,
-      k('PageHeader', { title: GROUP, breadcrumbs: '{{crumbs}}', accessLabel: 'Все участники · могут читать', accessIcon: 'users', save: 'saved', menu: false }, chatToggle(true, to('Share')))
-      + canvas({ items: '{{items}}' }),
-      { crumbs: [{ text: 'Доски' }, { text: GROUP }], items: groupItems, chat: groupChat, dice: dice() },
-      shell('group', groupPanel(false))),
-
-    // 11. Boris reads the group board: no tools, a placeholder for the card he cannot open, the same chat.
-    board('DS-Board-Player', GROUP + ' · вид игрока', 900,
-      k('PageHeader', { title: GROUP, breadcrumbs: '{{crumbs}}', access: false, menu: false, meta: '{{meta}}' }, chatToggle(true, to('Player')))
-      + canvas({ items: '{{items}}', readOnly: true, modeLabel: 'Только просмотр · вы можете читать' }),
-      { crumbs: [{ text: 'Доски' }, { text: GROUP }], meta: ['Доска', 'открыла Вика'], items: playerItems, chat: forPlayer, dice: dice({ expression: '1d20+6' }) },
-      playerShell('group', groupPanel(true))),
-
-    // 12. Boris follows a link to the GM screen: nothing about the board is shown (US-49).
+    // Boris follows a link to the GM screen: nothing about the board is shown (US-49).
     board('DS-Board-NoAccess', 'Ссылка на закрытую доску · вид игрока', 900,
       '<div style="display: flex; justify-content: center; padding-top: 96px">'
       + k('AuthCard', { brand: false, icon: 'lock', title: 'Нет доступа к этой доске', description: 'Доска закрыта для вас или удалена. Если она вам нужна, попросите доступ у владельца пространства.' },
@@ -206,19 +238,19 @@ export function boards() {
       + '</div>',
       {}, playerShell('none')),
 
-    // 13. The TTRPG block in the page insert menu (ADR 0050).
+    // The TTRPG block in the page insert menu (ADR 0050).
     board('DS-Board-DiceInsert', 'Илмар Ворс · вставка броска кубиков', 1240,
       npcPage(blockP('Смотритель моста через Северную переправу.') + k('Block', { kind: 'p', content: '/', editable: true, active: true })
         + '<div style="position: relative; height: 0; z-index: 4"><div style="position: absolute; left: 24px; top: -6px">' + k('InsertMenu', { moduleBlocks: true, focused: '{{lastItem}}' }) + '</div></div>'),
       npcVals({ lastItem: 9 }), { current: 'npc', navLinks: ownerNav, boards: gmBoards, width: 1040 }),
 
-    // 14. Dice blocks on the record page, with results and history.
+    // Dice blocks on the record page, with results and history.
     board('DS-Board-DiceBlock', 'Илмар Ворс · блоки броска', 1000,
       npcPage(blockP('Смотритель моста через Северную переправу.') + k('DiceBlock', hpAttrs()) + k('DiceBlock', insightAttrs())),
       npcVals({ hp, insight, hpLast: hp.last, hpHistory: hp.history, inLast: insight.last, inHistory: insight.history }),
       { current: 'npc', navLinks: ownerNav, boards: gmBoards, width: 1040 }),
 
-    // 15. Editing a block with an invalid expression.
+    // Editing a block with an invalid expression.
     board('DS-Board-DiceEdit', 'Илмар Ворс · ошибка в выражении блока', 900,
       npcPage(blockP('Смотритель моста через Северную переправу.')
         + k('DiceBlock', { label: 'Урон копьём', expression: '1d8+', editing: true, error: 'После «+» нужно целое число, например 1d8+3.' })),

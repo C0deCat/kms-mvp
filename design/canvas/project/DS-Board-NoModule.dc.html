@@ -19,29 +19,19 @@ body{margin:0;background:var(--ground)}
 </helmet>
 <x-import component-from-global-scope="Kms.Root">
 <div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
-  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
-      <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
-    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
-      <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Схема сюжета" href="#artboard-DS-Board-NoModule" current="{{yes}}"></x-import>
-    </x-import>
-    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
-      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="0"></x-import>
-    </x-import>
-    <x-import component-from-global-scope="Kms.SidebarFooter">
-      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Вика"></x-import>
-    </x-import>
-  </x-import>
-  <main style="flex: 1 1 0; min-width: 420px; box-sizing: border-box; padding: 40px 32px 56px 40px">
-  <div style="max-width: 1400px; display: flex; flex-direction: column; gap: 24px">
-    <x-import component-from-global-scope="Kms.PageHeader" title="Схема сюжета" breadcrumbs="{{crumbs}}" access-label="Вы и Аня" access-icon="users" save="saved" menu="{{no}}">
-    <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="chat" icon-only="{{yes}}" aria-label="Закрыть чат" expanded="{{yes}}" href="#artboard-DS-Board-NoModule">Чат</x-import>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 0">
+  <div style="display: flex; flex-direction: column; gap: 24px">
+<div class="kms-board-view kms-board-view--chat"><div class="kms-board-header">
+    <x-import component-from-global-scope="Kms.PageHeader" layout="board" title="Схема сюжета" navigation-href="#artboard-DS-Board-PlainNav" navigation-open="{{no}}" save="saved" menu="{{no}}" access="{{yes}}" access-label="Вика и Аня" access-icon="users" access-href="#artboard-DS-Board-PlainAccess" access-open="{{no}}">
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="chat" expanded="{{yes}}" aria-label="Закрыть чат" href="#artboard-DS-Board-Plain">Чат</x-import>
 </x-import>
-
-    <x-import component-from-global-scope="Kms.BoardCanvas" label="Доска" height="600" items="{{items}}"></x-import>
+</div>
+    <x-import component-from-global-scope="Kms.BoardCanvas" viewport="{{yes}}" items="{{items}}" read-only="{{no}}"></x-import>
+<div class="kms-board-chat">
+    <x-import component-from-global-scope="Kms.ChatPanel" overlay="{{yes}}" audience="Вика и Аня — все, кто может открыть доску" messages="{{messages}}" author="Вика" conversation-key="screen-09/plot/vika" close-href="#artboard-DS-Board-Plain"></x-import>
+</div></div>
   </div>
   </main>
-    <x-import component-from-global-scope="Kms.ChatPanel" audience="Вика и Аня — все, кто может открыть доску" messages="{{chat}}"></x-import>
 </div>
 </x-import>
 </x-dc>
@@ -51,29 +41,6 @@ class Component extends DCLogic {
     return {
       "yes": true,
       "no": false,
-      "crumbs": [
-        {
-          "text": "Доски"
-        },
-        {
-          "text": "Схема сюжета"
-        }
-      ],
-      "chat": [
-        {
-          "kind": "text",
-          "author": "Вика",
-          "you": true,
-          "time": "10:12",
-          "text": "Сюда складываю идеи для ваншота «Маяк»."
-        },
-        {
-          "kind": "text",
-          "author": "Аня",
-          "time": "10:20",
-          "text": "Добавила две ссылки на референсы."
-        }
-      ],
       "items": [
         {
           "kind": "text",
@@ -109,7 +76,23 @@ class Component extends DCLogic {
           "text": "Смотритель исчез три дня назад.",
           "author": "Аня"
         }
-      ]
+      ],
+      "messages": [
+        {
+          "kind": "text",
+          "author": "Вика",
+          "you": true,
+          "time": "10:12",
+          "text": "Сюда складываю идеи для ваншота «Маяк»."
+        },
+        {
+          "kind": "text",
+          "author": "Аня",
+          "time": "10:20",
+          "text": "Добавила две ссылки на референсы."
+        }
+      ],
+      "dice": {}
     };
   }
 }

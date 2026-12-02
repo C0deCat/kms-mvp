@@ -73,3 +73,55 @@ Accepted on the local artboards under [ADR 0025](../../decisions/0025-acceptance
 ## Open Findings
 
 None new.
+
+## Second iteration: Full-viewport board and dice
+
+### Scenario and Baseline
+
+Vika opens the Session 15 board, prepares the game on the Session 14 board, and switches between the board, a card preview and chat during play. Boris reads the shared board and can roll in its chat. The comparison uses the first accepted screen 9 at `08a2041`. The fixed desktop frame is 1440 × 900. The browser checks also cover shorter, narrower windows.
+
+### Shaping
+
+The `$impeccable` shape pass fixed the desk workflow around the canvas. The user chose a closed chat at entry, a workspace-member pin and direct rolls from the message field. Miro's placement of the title and actions informed the composition. The KMS Catalog palette and Russian labels follow the established workspace style. The detector reported the existing warm ground, which was chosen in [ADR 0015](../../decisions/0015-confirm-style-a.md). [Miro board toolbars](https://help.miro.com/hc/en-us/articles/360017730553-Toolbars)
+
+### Links and Scope
+
+- [Screen 9 local canvas page](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-09) contains 37 artboards. The milestone sync makes the new fragments available in Claude Design.
+- [Created](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-Created), [workspace navigation](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-GmNav), and [private access](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-GmAccess) cover the GM entry, navigation and privacy. The session handoff uses [Session 14](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-Plan) and [Session 15](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Session-Empty).
+- [Chat with the dice form hidden](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-GmChat), [menu](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-ChatMenu), [temporary](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-DiceOpen) and [pinned](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-DicePinned) forms, [a result](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-Roll), [command error](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-RollCommandError), [form error](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-RollError), [roll log](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-RollLog), and [plain chat](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-NoModule) cover the dice extension.
+- [Group access](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-Share), [player chat](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-PlayerChat), [the player's peek from chat](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-PlayerPeekFromChat), and [closed board](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Board-NoAccess) cover roles and return paths.
+
+### Decisions
+
+[ADR 0052](../../decisions/0052-full-viewport-boards-and-dice-on-demand.md) records viewport layout, the overlay placements, dice state and the chat commands. The personal pin is scoped to the current workspace. The Catalog gained board variants for `PageHeader` and `BoardCanvas` and an overlay variant for `ChatPanel`. The existing `AccessPanel` and `RecordPeek` provide panel content. The workbench resolves existing artboard links in the viewer and demonstrates chat interactions with browser-local state.
+
+### Independent Review
+
+An independent agent compared the accepted baseline in Chromium, inspected all 37 artboards, and checked the final chat at 14 widths between 360 and 1024 px at 720 px height. After review, the session return action and breadcrumbs sit below the heading, the reader status sits beside chat, and read-only selections have an outline with no resize handles. A pin indicator distinguishes the persistent form. Responsive headers reserve space for the overlays. The peek restores the invoking chat, and browser-tab storage preserves the preview entries posted before the peek. The reviewer retested these fixes and accepted the iteration.
+
+### Dialogue Acceptance
+
+| Principle | Status | Evidence |
+| --- | --- | --- |
+| Suitability, 4.3.1–4.3.5 | PASS | Created has explicit feedback. The canvas covers the full 1440 × 900 frame. The form stays out of the default chat composition and the shortcut posts a result with the expression, dice, modifier and total. |
+| Self-descriptiveness, 4.4.1–4.4.5 | PASS | The board heading, access label and chat audience identify the current context. The chat menu shows `/roll`. The dice form shows the format and the pinned state. |
+| Expectations, 4.5.1–4.5.2, 4.5.7–4.5.8 | PASS | Board controls use KMS conventions. In the workbench, both session entry routes and board-specific preview returns lead to their intended destinations. |
+| Learning, 4.6.2, 4.6.4 | PASS | The empty board points to its tools. The dice form and error states give an example in context. |
+| Control, 4.7.2, 4.7.6 | PASS / SPECIFIED | The browser tests cover the menu, temporary form, return focus and both commands. Overlay return behavior for the release is specified below. |
+| Error tolerance, 4.8.1, 4.8.3, 4.8.9 | PASS / SPECIFIED | Both error states keep the invalid input and have no posted result. Server and retry behavior is specified below. |
+| Individualization, 4.9.1, 4.9.6, 4.9.9–4.9.10 | PASS / SPECIFIED | The player has the read-only view and shared chat. A member can access dice with the menu or a command and can reverse pinning. Workspace isolation is specified below. |
+
+### Specified Behavior
+
+- Opening or closing navigation, access, chat or a side peek keeps the board camera and item positions. Escape dismisses the top open overlay first. Closing an overlay returns focus to its trigger. If a peek came from the chat state, restore the open chat along with its filter and draft.
+- A role with board permission can use the board chat. A reader gets a neutral placeholder for an inaccessible item and the private-board denial includes no board data. The working release verifies server authorization and delivery to the board's audience.
+- The server uses the same validation and roll operation for the form and a slash expression. One successful submission produces one chat result. Errors retain the draft or expression with a linked message. Keeping input also allows retry after a transport failure. Rolls remain in the board history. The preview uses local random rolls and browser-tab history.
+- The pin is a durable preference of the workspace member. It applies to that member's board chats across reloads, has no effect on other spaces or members, and can be reversed. The workbench demonstrates scope with browser-local storage. The [release scenarios](../../product/mvp-validation.md) verify the stored preference and server behavior.
+
+### Verdict
+
+Accepted on local artboards under [ADR 0025](../../decisions/0025-acceptance-on-artboards.md). The reviewed version is this commit. The baseline is `08a2041`. All 37 artboards rendered successfully. The shared component previews and adjacent screens 3, 4 and 8 were rechecked. The full suite passed 298 tests. The earlier accepted release requirements for the page dice block continue to apply.
+
+### Open Findings
+
+None new. Claude Design publication is pending and tracked in the [active milestone plan](../../plans/active/2026-12-02-screen-09-full-viewport.md).

@@ -129,7 +129,8 @@ export function board(name, title, height, body, vals, { current, state = 'full'
   const padding = pad !== undefined ? '; padding: ' + pad : !showSidebar ? '' : aside ? '; padding: 40px 32px 56px 40px' : '; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)';
   // With an aside (the half-screen record peek, ADR 0046) main and aside share the space beside the sidebar.
   html += '  <main style="' + (aside ? 'flex: 1 1 0; min-width: 420px' : 'flex: 999 1 560px; min-width: 0') + '; box-sizing: border-box' + padding + '">\n';
-  html += `  <div style="max-width: ${width}px; display: flex; flex-direction: column; gap: 24px">\n`;
+  const measure = width === null ? '' : `max-width: ${width}px; `;
+  html += `  <div style="${measure}display: flex; flex-direction: column; gap: 24px">\n`;
   html += strip(body) + '\n';
   html += '  </div>\n  </main>\n' + (aside ? strip(aside) + '\n' : '') + '</div>\n</x-import>\n</x-dc>\n';
   html += `<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":${height}}}'>\n`;

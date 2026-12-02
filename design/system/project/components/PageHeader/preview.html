@@ -1,9 +1,12 @@
-<!-- @dsCard group="Page" height=200 -->
+<!-- @dsCard group="Page" height=448 -->
 <style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
 <div id="root" style="padding: 16px; background: var(--ground);"></div>
 <script>
 (function () {
   var h = React.createElement, K = window.Kms;
-  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('div', {style:{display:'flex', flexDirection:'column', gap:24}}, h(K.PageHeader, {breadcrumbs:[{text:'Мир'},{text:'Вейрмут'}], title:'Вейрмут', save:'saved', meta:['Изменила Вика 28 нояб.', 'Локация']}), h(K.PageHeader, {breadcrumbs:[{text:'Файлы'},{text:'Аудиозаписи'}], title:'Сессия 14 · аудиозапись', accessLabel:'Только Вы', accessIcon:'lock', meta:['M4A', '3 ч 12 мин', '184 МБ', 'Транскрипт видите вы и владелец пространства']}, h(K.Button, {size:'sm', icon:'list', hint:'Черновик рекапа по исправленному транскрипту. Нужен доступ к AI.'}, 'Краткое содержание')))));
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null, h('div', {style:{display:'flex', flexDirection:'column', gap:24}}, h(K.PageHeader, {breadcrumbs:[{text:'Мир'},{text:'Вейрмут'}], title:'Вейрмут', save:'saved', meta:['Изменила Вика 28 нояб.', 'Локация']}), h(K.PageHeader, {breadcrumbs:[{text:'Файлы'},{text:'Аудиозаписи'}], title:'Сессия 14 · аудиозапись', accessLabel:'Только Вы', accessIcon:'lock', meta:['M4A', '3 ч 12 мин', '184 МБ', 'Транскрипт видите вы и владелец пространства']}, h(K.Button, {size:'sm', icon:'list', hint:'Черновик рекапа по исправленному транскрипту. Нужен доступ к AI.'}, 'Краткое содержание')),
+    h(K.PageHeader, {layout:'board', title:'Сессия 14 · экран мастера', breadcrumbs:[{text:'Сессии', href:'#'},{text:'Сессия 14'}],
+      navigationHref:'#', backHref:'#', accessLabel:'Только вы', accessIcon:'lock', accessHref:'#', save:'saved', menu:false},
+      h(K.Button, {size:'sm', variant:'secondary', icon:'chat'}, 'Чат')))));
 })();
 </script>

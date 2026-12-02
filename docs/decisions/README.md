@@ -57,6 +57,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0049](0049-board-chat-and-module-extensions.md) | Board chat with module extensions, and dice as a TTRPG extension | Accepted |
 | [0050](0050-dice-block.md) | Dice block on pages | Accepted |
 | [0051](0051-table-column-wrapping.md) | Names in tables stay on one line | Accepted |
+| [0052](0052-full-viewport-boards-and-dice-on-demand.md) | Full-viewport boards and dice on demand | Accepted |
 
 ## Writing an ADR
 

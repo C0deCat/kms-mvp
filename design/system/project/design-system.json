@@ -12,10 +12,10 @@
   },
   "groups": [],
   "lastChange": {
-    "by": "Claude",
-    "at": "2026-12-02T18:00:00Z",
-    "via": "Claude Code",
-    "note": "Screen 9 (ADR 0048–0050): BoardCanvas, BoardToolbar, BoardItem, ChatPanel, ChatMessage, ModuleBadge, DiceComposer, RollResult, DiceBlock; note-amber, note-sky, note-moss tokens; InsertMenu moduleBlocks; board icons"
+    "by": "Codex",
+    "at": "2026-12-02T07:43:40Z",
+    "via": "Codex",
+    "note": "Screen 9 (ADR 0052): viewport BoardCanvas, board PageHeader, overlay ChatPanel, dice menu, commands and personal pin"
   },
   "layout": "files",
   "libraries": [

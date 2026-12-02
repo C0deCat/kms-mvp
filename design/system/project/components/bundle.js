@@ -721,15 +721,29 @@
 
   function PageHeader(props) {
     var save = props.save ? SAVE_STATES[props.save] : null;
-    return h('header', { className: 'kms-pagehead' },
+    var boardLayout = props.layout === 'board';
+    var title = h('h1', { className: cx('kms-pagetitle', props.placeholder && !props.title && 'kms-pagetitle--empty') }, props.title || props.placeholder);
+    var breadcrumbs = props.breadcrumbs ? h(Breadcrumbs, { items: props.breadcrumbs }) : null;
+    var nav = boardLayout && props.navigationHref ? h(Button, { variant: 'ghost', icon: props.navigationOpen ? 'sidebarCollapse' : 'sidebarExpand',
+      iconOnly: true, ariaLabel: props.navigationOpen ? 'Закрыть навигацию пространства' : 'Открыть навигацию пространства',
+      expanded: !!props.navigationOpen, href: props.navigationHref }) : null;
+    return h('header', { className: cx('kms-pagehead', boardLayout && 'kms-pagehead--board') },
       h('div', { className: 'kms-pagehead__bar' },
-        props.breadcrumbs ? h(Breadcrumbs, { items: props.breadcrumbs }) : h('span', null),
+        boardLayout ? h('div', { className: 'kms-pagehead__board-name' }, nav,
+          h('div', { className: 'kms-pagehead__board-title' },
+            title,
+            props.backHref || breadcrumbs ? h('div', { className: 'kms-pagehead__board-path' },
+              props.backHref ? h(Button, { variant: 'text', size: 'sm', icon: 'chevronLeft', href: props.backHref,
+                ariaLabel: 'К плану сессии' }, 'К плану') : null,
+              breadcrumbs) : null)) : (breadcrumbs || h('span', null)),
         h('div', { className: 'kms-pagehead__tools' },
+          boardLayout && props.modeLabel ? h('span', { className: 'kms-pagehead__board-mode' }, h(Icon, { name: 'eye', size: 15 }), props.modeLabel) : null,
           props.actions || props.children || null,
           save ? h('span', { role: 'status', className: cx('kms-savestate', 'kms-savestate--' + props.save) }, h(Icon, { name: save.icon, size: 15, strokeWidth: 1.8 }), save.text) : null,
-          props.access === false ? null : h(Button, { variant: 'secondary', size: 'sm', icon: props.accessIcon || 'users', hasPopup: 'dialog', expanded: props.accessOpen ? true : undefined }, props.accessLabel || 'Доступ'),
+          props.access === false ? null : h(Button, { variant: 'secondary', size: 'sm', icon: props.accessIcon || 'users', href: props.accessHref,
+            hasPopup: 'dialog', expanded: props.accessHref ? !!props.accessOpen : (props.accessOpen ? true : undefined) }, props.accessLabel || 'Доступ'),
           props.menu === false ? null : h(Button, { variant: 'ghost', icon: 'dots', iconOnly: true, hasPopup: 'menu', ariaLabel: 'Действия со страницей' }))),
-      h('h1', { className: cx('kms-pagetitle', props.placeholder && !props.title && 'kms-pagetitle--empty') }, props.title || props.placeholder),
+      boardLayout ? null : title,
       props.houseRule ? h('p', { className: 'kms-pagehead__rule' }, h('span', { className: 'kms-badge kms-badge--rule' }, 'Домашнее правило'),
         ' Заменяет ', props.houseRule.href ? h('a', { href: props.houseRule.href, lang: props.houseRule.lang }, props.houseRule.text) : h('span', { lang: props.houseRule.lang }, props.houseRule.text)) : null,
       props.meta ? h('p', { className: 'kms-pagehead__meta' }, renderSubtitle(props.meta)) : null);
@@ -932,7 +946,7 @@
     return h('div', { role: 'dialog', 'aria-modal': props.modal ? 'true' : undefined, 'aria-labelledby': id, className: 'kms-menu kms-access', style: props.style },
       h('div', { className: 'kms-access__head' },
         h('h2', { id: id, className: 'kms-access__title' }, props.title || 'Доступ к странице'),
-        h(Button, { variant: 'ghost', icon: 'close', iconOnly: true, ariaLabel: 'Закрыть' })),
+        h(Button, { variant: 'ghost', icon: 'close', iconOnly: true, ariaLabel: props.closeHref ? 'Закрыть настройки доступа' : 'Закрыть', href: props.closeHref })),
       props.inherited ? h('p', { className: 'kms-access__note' }, props.inherited) : null,
       props.readOnly ? null : h('div', { className: 'kms-access__add' },
         h('label', { className: 'kms-access__addlabel', htmlFor: id + '-add' }, props.addLabel || 'Добавить участника'),
@@ -1871,7 +1885,7 @@
         h('line', { x1: x - left, y1: y - top, x2: x2 - left, y2: y2 - top, stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', markerEnd: 'url(#' + arrowId + ')' }));
     }
     var style = { left: x, top: y, width: num(props.w, 200), height: num(props.h, undefined) };
-    var handles = props.selected ? ['nw', 'ne', 'sw', 'se'].map(function (c) { return h('span', { key: c, className: 'kms-bitem__handle kms-bitem__handle--' + c, 'aria-hidden': 'true' }); }) : null;
+    var handles = props.selected && !props.readOnly ? ['nw', 'ne', 'sw', 'se'].map(function (c) { return h('span', { key: c, className: 'kms-bitem__handle kms-bitem__handle--' + c, 'aria-hidden': 'true' }); }) : null;
     var cls = cx('kms-bitem', 'kms-bitem--' + kind, kind === 'note' && 'kms-bitem--tone-' + (props.tone || 'amber'), kind === 'shape' && props.shape === 'ellipse' && 'kms-bitem--ellipse', props.selected && 'kms-bitem--selected');
     if (kind === 'hidden') {
       return h('div', { className: cls, style: style, role: 'note' }, h(Icon, { name: 'lock', size: 18, color: 'var(--ink-muted)' }),
@@ -1897,9 +1911,11 @@
   // The board surface: a dotted canvas with its items, the toolbar for editors, zoom, and the empty state.
   function BoardCanvas(props) {
     var items = props.items || [];
-    return h('section', { className: 'kms-board', 'aria-label': props.label || 'Доска', style: { height: num(props.height, 720) } },
-      h('div', { className: 'kms-board__surface' }, items.map(function (it, i) { return h(BoardItem, Object.assign({ key: i }, it)); })),
-      props.readOnly ? h('span', { className: 'kms-board__mode' }, h(Icon, { name: 'eye', size: 15 }), props.modeLabel || 'Только просмотр')
+    return h('section', { className: cx('kms-board', props.viewport && 'kms-board--viewport'), 'aria-label': props.label || 'Доска',
+      style: props.viewport ? undefined : { height: num(props.height, 720) } },
+      h('div', { className: 'kms-board__surface' }, items.map(function (it, i) { return h(BoardItem, Object.assign({ key: i }, it, { readOnly: props.readOnly })); })),
+      props.readOnly
+        ? (props.viewport ? null : h('span', { className: 'kms-board__mode' }, h(Icon, { name: 'eye', size: 15 }), props.modeLabel || 'Только просмотр'))
         : h(BoardToolbar, { active: props.tool }),
       !items.length && props.emptyTitle ? h('div', { className: 'kms-board__empty' },
         h(EmptyState, { icon: 'board', title: props.emptyTitle, description: props.emptyDescription }, props.children)) : (items.length ? props.children : null),
@@ -1932,17 +1948,36 @@
 
   // The TTRPG extension of the chat composer: an expression, quick dice and «Бросить».
   function DiceComposer(props) {
-    var id = React.useId ? React.useId() : 'kms-dc';
+    var id = React.useId();
+    var input = React.useRef();
+    var [expression, setExpression] = React.useState(props.expression || '');
     var error = props.error;
-    return h('div', { className: 'kms-ext kms-dicecomposer', role: 'group', 'aria-labelledby': id + '-l' },
-      h('div', { className: 'kms-ext__head' }, h(ModuleBadge, null, props.module), h('span', { id: id + '-l', className: 'kms-ext__title' }, 'Бросок кубиков')),
+
+    React.useEffect(function () {
+      if (props.focusRequest) input.current.focus();
+    }, [props.focusRequest]);
+
+    function change(value) {
+      setExpression(value);
+      if (props.onEdit) props.onEdit();
+    }
+
+    return h('form', { className: 'kms-ext kms-dicecomposer', 'aria-labelledby': id + '-l', onSubmit: function (event) {
+      event.preventDefault();
+      if (props.onRoll && !props.onRoll(expression)) input.current.focus();
+    } },
+      h('div', { className: 'kms-ext__head' }, h(ModuleBadge, null, props.module), h('span', { id: id + '-l', className: 'kms-ext__title' }, 'Бросок кубиков'),
+        props.pinned ? h('span', { className: 'kms-dicecomposer__pinned', title: 'Закреплено в чатах пространства' }, h(Icon, { name: 'pin', size: 13 }), 'Закреплено') : null,
+        props.onClose ? h(Button, { variant: 'ghost', size: 'sm', icon: 'close', iconOnly: true, ariaLabel: 'Скрыть форму броска', onClick: props.onClose }) : null),
       h('div', { className: 'kms-dicecomposer__row' },
         h('label', { htmlFor: id, className: 'kms-vh' }, 'Выражение броска'),
-        h('input', { id: id, className: cx('kms-dicecomposer__input', error && 'kms-dicecomposer__input--error'), defaultValue: props.expression, placeholder: '2d20+5',
+        h('input', { id: id, ref: input, className: cx('kms-dicecomposer__input', error && 'kms-dicecomposer__input--error'),
+          value: expression, onChange: function (event) { change(event.target.value); }, placeholder: '2d20+5',
           'aria-invalid': error ? 'true' : undefined, 'aria-describedby': id + '-h', spellCheck: false, autoComplete: 'off' }),
-        h(Button, { icon: 'dice', size: 'sm', unavailable: !!error, hint: error ? 'Исправьте выражение.' : undefined }, 'Бросить')),
-      h('div', { className: 'kms-dicecomposer__quick', role: 'group', 'aria-label': 'Добавить кубик' },
-        QUICK_DICE.map(function (d) { return h('button', { key: d, type: 'button', className: 'kms-dicecomposer__die', 'aria-label': 'Добавить ' + d }, d); })),
+        h(Button, { type: 'submit', icon: 'dice', size: 'sm', unavailable: !!error, hint: error ? 'Исправьте выражение.' : undefined }, 'Бросить')),
+      h('div', { className: 'kms-dicecomposer__quick', role: 'group', 'aria-label': 'Выбрать кубик' },
+        QUICK_DICE.map(function (d) { return h('button', { key: d, type: 'button', className: 'kms-dicecomposer__die', 'aria-label': 'Выбрать ' + d,
+          onClick: function () { change('1' + d); input.current.focus(); } }, d); })),
       h('p', { id: id + '-h', className: cx('kms-dicecomposer__help', error && 'kms-dicecomposer__help--error'), role: error ? 'alert' : undefined },
         error ? h(Fragment, null, h(Icon, { name: 'warning', size: 15 }), renderParts(error)) : 'Вид NdM+K: 1d20, 2d6+3, 4d8−1.'));
   }
@@ -1961,31 +1996,173 @@
     return h('li', { className: 'kms-chatmsg' }, head, h('p', { className: 'kms-chatmsg__text' }, renderParts(props.text)));
   }
 
-  // The board chat in a side panel (ADR 0049). Everyone who can open the board shares it.
-  // `dice` adds the TTRPG extension; without the module the chat is plain and has no roll filter.
+  var ROLL_ERROR = 'Нужен вид NdM+K, например 2d20+5. Укажите от 1 до 100 кубиков, от 2 до 1000 граней и целый модификатор.';
+
+  // Local workbench demonstration. In the release the chat service validates and rolls on the server.
+  function previewRoll(expression) {
+    var match = expression.trim().replace(/−/g, '-').match(/^(\d+)d(\d+)([+-]\d+)?$/i);
+    if (!match) return null;
+    var count = Number(match[1]);
+    var sides = Number(match[2]);
+    var modifier = Number(match[3] || 0);
+    if (count < 1 || count > 100 || sides < 2 || sides > 1000 || !Number.isSafeInteger(modifier)) return null;
+    var dice = Array.from({ length: count }, function () { return 1 + Math.floor(Math.random() * sides); });
+    var total = dice.reduce(function (sum, value) { return sum + value; }, modifier);
+    if (!Number.isSafeInteger(total)) return null;
+    return { kind: 'roll', expression: match[0], dice: dice, modifier: modifier, total: total };
+  }
+
+  // Availability belongs to the module. Visibility and pinning belong to the member using the chat.
   function ChatPanel(props) {
-    var id = React.useId ? React.useId() : 'kms-ch';
-    var messages = props.messages || [];
-    var rollsOnly = props.filter === 'rolls';
+    var id = React.useId();
+    var dice = props.dice;
+    var canRoll = !!dice && !props.readOnly;
+    var preferenceKey = props.preferenceKey ? 'kms:preview:dice-pin:' + props.preferenceKey : '';
+    var [pinned, setPinned] = React.useState(function () {
+      if (dice && dice.view === 'pinned') return true;
+      if (!canRoll || !preferenceKey) return false;
+      try { return window.localStorage.getItem(preferenceKey) === 'true'; } catch (_) { return false; }
+    });
+    var [temporary, setTemporary] = React.useState(!!dice && dice.view === 'temporary');
+    var [menu, setMenu] = React.useState(!!(dice && dice.menuOpen));
+    var [focusRequest, setFocusRequest] = React.useState(0);
+    var [draft, setDraft] = React.useState(props.draft || '');
+    var [draftError, setDraftError] = React.useState(props.draftError || '');
+    var [diceError, setDiceError] = React.useState(dice && dice.error);
+    var [rollsOnly, setRollsOnly] = React.useState(props.filter === 'rolls');
+    var conversationKey = props.conversationKey ? 'kms:preview:chat:' + props.conversationKey : '';
+    var [posted, setPosted] = React.useState(function () {
+      if (!conversationKey) return [];
+      try { return JSON.parse(window.sessionStorage.getItem(conversationKey)) || []; } catch (_) { return []; }
+    });
+    var messages = (props.messages || []).concat(posted);
+    var menuRef = React.useRef();
+    var messageRef = React.useRef();
+    var logRef = React.useRef();
+    var messageCount = React.useRef(messages.length);
+    var visible = canRoll && (pinned || temporary);
     var shown = rollsOnly ? messages.filter(function (m) { return m.kind === 'roll'; }) : messages;
-    return h('aside', { className: 'kms-chat', 'aria-labelledby': id },
+
+    React.useEffect(function () {
+      if (messages.length > messageCount.current && logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
+      messageCount.current = messages.length;
+    }, [messages.length]);
+
+    function openDice() {
+      setMenu(false);
+      setTemporary(!pinned);
+      setFocusRequest(function (request) { return request + 1; });
+    }
+
+    function closeDice() {
+      setTemporary(false);
+      setDiceError('');
+      messageRef.current.focus();
+    }
+
+    function changePin() {
+      var next = !pinned;
+      setPinned(next);
+      setMenu(false);
+      setTemporary(false);
+      if (preferenceKey) {
+        try { window.localStorage.setItem(preferenceKey, String(next)); } catch (_) { /* Storage can be disabled in the preview. */ }
+      }
+      if (next) setFocusRequest(function (request) { return request + 1; });
+      else {
+        setDiceError('');
+        messageRef.current.focus();
+      }
+    }
+
+    React.useEffect(function () {
+      if (!conversationKey) return;
+      try { window.sessionStorage.setItem(conversationKey, JSON.stringify(posted)); } catch (_) { /* Storage can be disabled in the preview. */ }
+    }, [conversationKey, posted]);
+
+    function post(message) {
+      var time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+      setPosted(function (previous) { return previous.concat(Object.assign({ author: props.author || 'Вика', you: true, time: time }, message)); });
+    }
+
+    function roll(expression, showError) {
+      var result = previewRoll(expression);
+      if (!result) {
+        showError(ROLL_ERROR);
+        return false;
+      }
+      post(result);
+      closeDice();
+      return true;
+    }
+
+    function submitMessage(event) {
+      event.preventDefault();
+      var text = draft.trim();
+      if (!text) return;
+      var command = canRoll ? text.match(/^\/roll(?:\s+([\s\S]+))?$/) : null;
+      if (command) {
+        if (!command[1]) openDice();
+        else if (!roll(command[1], setDraftError)) {
+          messageRef.current.focus();
+          return;
+        }
+      } else {
+        post({ kind: 'text', text: text });
+        setRollsOnly(false);
+      }
+      setDraft('');
+      setDraftError('');
+    }
+
+    function escape(event) {
+      if (event.key !== 'Escape') return;
+      if (menu) {
+        setMenu(false);
+        menuRef.current.querySelector('button').focus();
+      } else if (visible && !pinned) closeDice();
+      else return;
+      event.stopPropagation();
+    }
+
+    return h('aside', { className: cx('kms-chat', props.overlay && 'kms-chat--overlay'), 'aria-labelledby': id, onKeyDown: escape },
       h('div', { className: 'kms-chat__head' },
         h('div', null, h('h2', { id: id, className: 'kms-chat__title' }, props.title || 'Чат'),
           h('p', { className: 'kms-chat__audience' }, h(Icon, { name: props.private ? 'lock' : 'users', size: 14 }), props.audience || 'Все, кто может открыть доску')),
-        h(Button, { variant: 'ghost', size: 'sm', icon: 'close', iconOnly: true, ariaLabel: 'Закрыть чат', href: props.closeHref })),
-      props.dice ? h('nav', { className: 'kms-chat__filter', 'aria-label': 'Показать в чате' },
-        h('a', { href: props.allHref || '#', 'aria-current': rollsOnly ? undefined : 'true' }, 'Все сообщения'),
-        h('a', { href: props.rollsHref || '#', 'aria-current': rollsOnly ? 'true' : undefined }, h(Icon, { name: 'dice', size: 14 }), 'Только броски')) : null,
-      shown.length ? h('ol', { className: 'kms-chat__log', role: 'log', 'aria-label': rollsOnly ? 'Броски' : 'Сообщения' },
+        h('div', { className: 'kms-chat__actions' },
+          canRoll ? h('div', { className: 'kms-chat__options', ref: menuRef },
+            h(Button, { variant: 'ghost', size: 'sm', icon: 'dots', iconOnly: true, ariaLabel: 'Меню чата',
+              controls: menu ? id + '-options' : undefined, expanded: menu, onClick: function () { setMenu(!menu); } }),
+            menu ? h('div', { id: id + '-options', className: 'kms-menu kms-chat__menu', role: 'group', 'aria-label': 'Действия в чате' },
+              h(Button, { variant: 'ghost', size: 'sm', icon: 'dice', onClick: openDice },
+                'Открыть бросок кубиков', h('kbd', null, '/roll')),
+              h(Button, { variant: 'ghost', size: 'sm', icon: 'pin', onClick: changePin },
+                pinned ? 'Открепить в чатах пространства' : 'Закрепить в чатах пространства')) : null) : null,
+          h(Button, { variant: 'ghost', size: 'sm', icon: 'close', iconOnly: true, ariaLabel: 'Закрыть чат', href: props.closeHref }))),
+      dice ? h('div', { className: 'kms-chat__filter', role: 'group', 'aria-label': 'Показать в чате' },
+        h('button', { type: 'button', 'aria-pressed': !rollsOnly, onClick: function () { setRollsOnly(false); } }, 'Все сообщения'),
+        h('button', { type: 'button', 'aria-pressed': rollsOnly, onClick: function () { setRollsOnly(true); } }, h(Icon, { name: 'dice', size: 14 }), 'Только броски')) : null,
+      shown.length ? h('ol', { ref: logRef, className: 'kms-chat__log', role: 'log', 'aria-label': rollsOnly ? 'Броски' : 'Сообщения' },
         shown.map(function (m, i) { return h(ChatMessage, Object.assign({ key: i }, m)); }))
-        : h('div', { className: 'kms-chat__log' }, h(EmptyState, { icon: 'chat', title: props.emptyTitle || 'Сообщений пока нет',
-          description: props.emptyDescription || 'Напишите первым. Сообщения видят все, кто может открыть доску.' })),
+        : h('div', { className: 'kms-chat__log' }, h(EmptyState, { icon: rollsOnly ? 'dice' : 'chat',
+          title: rollsOnly ? 'Бросков пока нет' : (props.emptyTitle || 'Сообщений пока нет'),
+          description: rollsOnly ? undefined : (props.emptyDescription || 'Напишите первым. Сообщения видят все, кто может открыть доску.') })),
       h('div', { className: 'kms-chat__composer' },
-        props.dice ? h(DiceComposer, props.dice) : null,
+        visible ? h(DiceComposer, Object.assign({}, dice, { error: diceError, pinned: pinned, focusRequest: focusRequest,
+          onClose: pinned ? undefined : closeDice, onEdit: function () { setDiceError(''); },
+          onRoll: function (expression) { return roll(expression, setDiceError); } })) : null,
         props.readOnly ? h('p', { className: 'kms-note' }, props.readOnlyNote || 'Писать в чат могут участники с доступом к доске.')
-          : h('form', { className: 'kms-chat__write', onSubmit: function (e) { e.preventDefault(); } },
-            h('label', { htmlFor: id + '-m', className: 'kms-vh' }, 'Сообщение'),
-            h('textarea', { id: id + '-m', className: 'kms-chat__input', rows: 2, placeholder: 'Сообщение в чат доски', defaultValue: props.draft }),
+          : h('form', { className: 'kms-chat__write', onSubmit: submitMessage },
+            h('div', { className: 'kms-chat__draft' },
+              h('label', { htmlFor: id + '-m', className: 'kms-vh' }, 'Сообщение'),
+              h('textarea', { id: id + '-m', ref: messageRef, className: cx('kms-chat__input', draftError && 'kms-chat__input--error'),
+                rows: 2, placeholder: 'Сообщение в чат доски', value: draft,
+                'aria-invalid': draftError ? 'true' : undefined, 'aria-describedby': draftError ? id + '-error' : undefined,
+                onChange: function (event) { setDraft(event.target.value); setDraftError(''); },
+                onKeyDown: function (event) {
+                  if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) submitMessage(event);
+                } }),
+              draftError ? h('p', { id: id + '-error', className: 'kms-dicecomposer__help kms-dicecomposer__help--error', role: 'alert' }, draftError) : null),
             h(Button, { type: 'submit', icon: 'send', iconOnly: true, ariaLabel: 'Отправить' }))));
   }
 

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сессия 15 · экран мастера · пустой чат</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 0">
+  <div style="display: flex; flex-direction: column; gap: 24px">
+<div class="kms-board-view kms-board-view--chat"><div class="kms-board-header">
+    <x-import component-from-global-scope="Kms.PageHeader" layout="board" title="Сессия 15 · экран мастера" breadcrumbs="{{crumbs}}" back-href="#artboard-DS-Session-Empty" navigation-href="#artboard-DS-Board-CreatedNav" navigation-open="{{no}}" save="saved" menu="{{no}}" access="{{yes}}" access-label="Только вы" access-icon="lock" access-href="#artboard-DS-Board-CreatedAccess" access-open="{{no}}">
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="chat" expanded="{{yes}}" aria-label="Закрыть чат" href="#artboard-DS-Board-Created">Чат</x-import>
+</x-import>
+</div>
+    <x-import component-from-global-scope="Kms.BoardCanvas" viewport="{{yes}}" items="{{items}}" read-only="{{no}}" empty-title="Доска пуста" empty-description="Добавьте заметки, карту, карточки НПС или правила. Инструменты — слева."></x-import>
+<div class="kms-board-chat">
+    <x-import component-from-global-scope="Kms.ChatPanel" overlay="{{yes}}" private="{{yes}}" audience="Видите только вы" messages="{{messages}}" dice="{{dice}}" preference-key="weyrmouth/vika" author="Вика" conversation-key="screen-09/gm15/vika" close-href="#artboard-DS-Board-Created" empty-description="Здесь будут ваши заметки и броски во время игры. Этот чат видите только вы."></x-import>
+</div></div>
+  </div>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "crumbs": [
+        {
+          "text": "Сессии",
+          "href": "#artboard-DS-Session-Database"
+        },
+        {
+          "text": "Сессия 15",
+          "href": "#artboard-DS-Session-Empty"
+        },
+        {
+          "text": "Сессия 15 · экран мастера"
+        }
+      ],
+      "items": [],
+      "messages": [],
+      "dice": {}
+    };
+  }
+}
+</script>
+</body>
+</html>

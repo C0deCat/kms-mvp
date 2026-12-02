@@ -91,6 +91,13 @@ function frame(url, width, height) {
     const done = () => {
       try {
         const doc = win.document;
+        doc.addEventListener('click', (event) => {
+          if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          const href = event.target.closest('a')?.getAttribute('href');
+          if (!href?.startsWith('#artboard-') || !state.canvas.boards.some((board) => board.id === href.slice(10))) return;
+          event.preventDefault();
+          location.hash = href;
+        });
         const h = Math.max(height, doc.documentElement.scrollHeight, doc.body ? doc.body.scrollHeight : 0);
         iframe.height = h;
       } catch { /* cross-origin never happens here */ }

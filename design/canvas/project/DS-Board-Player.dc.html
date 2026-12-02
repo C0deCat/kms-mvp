@@ -19,44 +19,17 @@ body{margin:0;background:var(--ground)}
 </helmet>
 <x-import component-from-global-scope="Kms.Root">
 <div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
-  <x-import component-from-global-scope="Kms.Sidebar" style="flex: none; align-self: stretch">
-      <x-import component-from-global-scope="Kms.NavItem" icon="home" label="Главная"></x-import>
-    <x-import component-from-global-scope="Kms.NavGroup" label="Страницы">
-      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Мир Вейрмута"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Хроника кампании"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="page" label="Правила"></x-import>
-    </x-import>
-    <x-import component-from-global-scope="Kms.NavGroup" label="Базы">
-      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="НПС" count="31" href="#artboard-DS-Database-Player"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Локации" count="22" href="#artboard-DS-Database-PlayerLocation"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Фракции" href="#artboard-DS-Database-PlayerFaction"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Сессии" count="14" href="#artboard-DS-Session-Player"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="database" label="Случайные встречи"></x-import>
-    </x-import>
-    <x-import component-from-global-scope="Kms.NavGroup" label="Доски">
-      <x-import component-from-global-scope="Kms.NavItem" icon="board" label="Карта региона" href="#artboard-DS-Board-Player" current="{{yes}}"></x-import>
-    </x-import>
-    <x-import component-from-global-scope="Kms.NavGroup" label="Файлы">
-      <x-import component-from-global-scope="Kms.NavItem" icon="files" label="Все файлы" count="9"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Правила" count="4" indent="{{yes}}"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Карты" count="2" indent="{{yes}}"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" icon="folder" label="Аудиозаписи" count="3" indent="{{yes}}"></x-import>
-    </x-import>
-    <x-import component-from-global-scope="Kms.SidebarFooter">
-      <x-import component-from-global-scope="Kms.NavItem" as="button" icon="settings" label="Настройки" aria-label="Настройки пространства"></x-import>
-      <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Борис"></x-import>
-    </x-import>
-  </x-import>
-  <main style="flex: 1 1 0; min-width: 420px; box-sizing: border-box; padding: 40px 32px 56px 40px">
-  <div style="max-width: 1400px; display: flex; flex-direction: column; gap: 24px">
-    <x-import component-from-global-scope="Kms.PageHeader" title="Карта региона" breadcrumbs="{{crumbs}}" access="{{no}}" menu="{{no}}" meta="{{meta}}">
-    <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="chat" icon-only="{{yes}}" aria-label="Закрыть чат" expanded="{{yes}}" href="#artboard-DS-Board-Player">Чат</x-import>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 0">
+  <div style="display: flex; flex-direction: column; gap: 24px">
+<div class="kms-board-view"><div class="kms-board-header">
+    <x-import component-from-global-scope="Kms.PageHeader" layout="board" title="Карта региона" navigation-href="#artboard-DS-Board-PlayerNav" navigation-open="{{no}}" menu="{{no}}" mode-label="Только просмотр" access="{{no}}" access-label="Все участники · могут читать" access-icon="users" access-open="{{no}}">
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="chat" expanded="{{no}}" aria-label="Открыть чат" href="#artboard-DS-Board-PlayerChat">Чат</x-import>
 </x-import>
-
-    <x-import component-from-global-scope="Kms.BoardCanvas" label="Доска" height="600" items="{{items}}" read-only="{{yes}}" mode-label="Только просмотр · вы можете читать"></x-import>
+</div>
+    <x-import component-from-global-scope="Kms.BoardCanvas" viewport="{{yes}}" items="{{items}}" read-only="{{yes}}"></x-import>
+</div>
   </div>
   </main>
-    <x-import component-from-global-scope="Kms.ChatPanel" audience="Вика, Аня, Борис и Олег — все, кто может открыть доску" messages="{{chat}}" dice="{{dice}}" all-href="#artboard-DS-Board-Player" rolls-href="#artboard-DS-Board-Player" close-href="#artboard-DS-Board-Player"></x-import>
 </div>
 </x-import>
 </x-dc>
@@ -66,18 +39,6 @@ class Component extends DCLogic {
     return {
       "yes": true,
       "no": false,
-      "crumbs": [
-        {
-          "text": "Доски"
-        },
-        {
-          "text": "Карта региона"
-        }
-      ],
-      "meta": [
-        "Доска",
-        "открыла Вика"
-      ],
       "items": [
         {
           "kind": "text",
@@ -114,7 +75,8 @@ class Component extends DCLogic {
           "title": "Илмар Ворс",
           "kindLabel": "Запись · НПС",
           "icon": "card",
-          "href": "#artboard-DS-Board-Peek",
+          "href": "#artboard-DS-Board-PlayerPeek",
+          "selected": false,
           "excerpt": "Смотритель моста."
         },
         {
@@ -134,7 +96,7 @@ class Component extends DCLogic {
           "author": "Вика"
         }
       ],
-      "chat": [
+      "messages": [
         {
           "kind": "event",
           "text": "Вика открыла доску группе",
@@ -182,9 +144,7 @@ class Component extends DCLogic {
           "you": false
         }
       ],
-      "dice": {
-        "expression": "1d20+6"
-      }
+      "dice": {}
     };
   }
 }

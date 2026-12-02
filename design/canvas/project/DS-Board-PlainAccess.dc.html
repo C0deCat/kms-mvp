@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Схема сюжета · настройки доступа</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 0">
+  <div style="display: flex; flex-direction: column; gap: 24px">
+<div class="kms-board-view"><div class="kms-board-header">
+    <x-import component-from-global-scope="Kms.PageHeader" layout="board" title="Схема сюжета" navigation-href="#artboard-DS-Board-PlainNav" navigation-open="{{no}}" save="saved" menu="{{no}}" access="{{yes}}" access-label="Вика и Аня" access-icon="users" access-href="#artboard-DS-Board-Plain" access-open="{{yes}}">
+    <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="chat" expanded="{{no}}" aria-label="Открыть чат" href="#artboard-DS-Board-NoModule">Чат</x-import>
+</x-import>
+</div>
+    <x-import component-from-global-scope="Kms.BoardCanvas" viewport="{{yes}}" items="{{items}}" read-only="{{no}}"></x-import>
+<div class="kms-board-access">
+    <x-import component-from-global-scope="Kms.AccessPanel" title="Доступ к доске «Схема сюжета»" members="{{members}}" general="{{general}}" close-href="#artboard-DS-Board-Plain" footer="Карточки на доске проверяются отдельно: участник без доступа к карточке увидит «Нет доступа к материалу»."></x-import>
+</div></div>
+  </div>
+  </main>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "items": [
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 28,
+          "w": 300,
+          "text": "Маяк Отлива"
+        },
+        {
+          "kind": "note",
+          "x": 96,
+          "y": 84,
+          "w": 220,
+          "h": 110,
+          "tone": "amber",
+          "text": "Завязка: маяк погас.",
+          "author": "Вика"
+        },
+        {
+          "kind": "arrow",
+          "x": 316,
+          "y": 140,
+          "x2": 386,
+          "y2": 140
+        },
+        {
+          "kind": "note",
+          "x": 396,
+          "y": 84,
+          "w": 220,
+          "h": 110,
+          "tone": "sky",
+          "text": "Смотритель исчез три дня назад.",
+          "author": "Аня"
+        }
+      ],
+      "messages": [
+        {
+          "kind": "text",
+          "author": "Вика",
+          "you": true,
+          "time": "10:12",
+          "text": "Сюда складываю идеи для ваншота «Маяк»."
+        },
+        {
+          "kind": "text",
+          "author": "Аня",
+          "time": "10:20",
+          "text": "Добавила две ссылки на референсы."
+        }
+      ],
+      "dice": {},
+      "members": [
+        {
+          "name": "Вика",
+          "you": true,
+          "level": "Владелец",
+          "fixed": true,
+          "hint": "Создала доску"
+        },
+        {
+          "name": "Аня",
+          "level": "Может редактировать"
+        }
+      ],
+      "general": {
+        "label": "Остальные участники",
+        "level": "Нет доступа"
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

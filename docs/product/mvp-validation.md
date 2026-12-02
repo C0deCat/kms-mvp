@@ -10,7 +10,7 @@ Run these scenarios against a working release. The [design acceptance workflow](
 | 4 | Scans and languages | Find information in scanned Russian and English PDFs without a text layer, including queries in the other language. Check names, numbers, reading order, and navigation to the source page. |
 | 5 | 5etools | Find an entry by title, show its book or version, and open the correct source. An unavailable external service produces a distinct availability state. Title lookup and source navigation define the integration's acceptance scope. |
 | 6 | Permissions | Verify that a player cannot retrieve a restricted block through direct access, search, previews, or AI output. The player can edit an authorized entity card and save a personal note. Run the leakage checks separately from the normal authorized flow. |
-| 7 | Canvas | Verify that a player cannot open the private GM screen and can see the published canvas after refreshing. |
+| 7 | Canvas | Open the full-viewport GM board from a session and return with «К плану». Open and close navigation, access and chat. The canvas position and zoom stay put. Verify that a player cannot open the private GM screen and can see the published board after refreshing. |
 | 8 | Session audio | Complete both the server and local routes and see processing progress. Correct the transcript on the recording, then generate a recap and save it as a page under the session. Check that a player cannot open the transcript by default and that entity changes still require manual action. |
 | 9 | Phone reading | Open and read an accessible note using the phone layout. |
 | 10 | Repeat use | After a real session, return to the saved materials and use them to prepare another session. |
@@ -18,6 +18,7 @@ Run these scenarios against a working release. The [design acceptance workflow](
 | 12 | Random tables | Draw from a weighted table and open the linked card. An empty table produces no draw and an explanation. |
 | 13 | Access revocation and export | Revoke a member, then verify they cannot open the workspace's materials by link or search. Export the workspace and check that record IDs and relations survive. |
 | 14 | AI access | Connect an AI API key and run a summary. Without AI access, recognition and summaries explain how to enable it, and exact search still works. |
+| 15 | Board chat and dice | Open chat on a private and a shared board. Verify each audience, the hidden form, both menu actions, `/roll`, and a direct roll with a modifier. Check keyboard focus, the roll filter, and that an invalid expression remains editable with no published message. Pin the form, reload, and open another board. Verify the pin for the same member and space, its isolation across members and spaces, and unpinning. A workspace with the module off has plain chat. |
 
 ## Measures
 
