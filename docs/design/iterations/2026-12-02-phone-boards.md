@@ -63,7 +63,7 @@ The recheck accepted the phone artboards. All explicit Phase 6 artboard links re
 
 ## Verdict
 
-**Accepted** for Phase 6 on the local artboards under [ADR 0025](../../decisions/0025-acceptance-on-artboards.md). The accepted desktop baseline is `b693919`. Release verification covers the specified behavior.
+**Accepted** for Phase 6 on the local artboards under [ADR 0025](../../decisions/0025-acceptance-on-artboards.md). The reviewed design is `9c2e423`, compared with the accepted desktop artboards in `b693919`. Release verification covers the specified behavior.
 
 ## Open Findings
 

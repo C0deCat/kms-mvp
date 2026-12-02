@@ -55,7 +55,7 @@ Acceptance:
 
 ## Current State
 
-Branch `main`. Latest verified commit `b693919` is the comparison snapshot for Phase 6. Phases 0–6 are done. The local canvas has 447 artboards and 103 components. The screen map shows Phone Accepted for 1, 3–11 and 13, Out of scope for 2, and Not started for 12. F-22 to F-26 are open.
+Branch `main`. Latest verified design commit `9c2e423` completes Phase 6. Phases 0–6 are done. The local canvas has 447 artboards and 103 components. The screen map shows Phone Accepted for 1, 3–11 and 13, Out of scope for 2, and Not started for 12. F-22 to F-26 are open.
 
 Phases 5 and 6 sync pending until Phase 8. The Phase 4 interim sync under [ADR 0054](../../decisions/0054-interim-sync-at-milestone-pause.md) is the published version: canvas `1796218007-9acf` and KMS Catalog `1796217706-505b`, both read back with no differences.
 
