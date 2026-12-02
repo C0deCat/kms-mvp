@@ -32,7 +32,7 @@ Acceptance:
   - The GM, editor and reader views, and editing in place.
   - The access sheet, restricting a block, the Replaces role, a personal note, and the dice block.
   - The session plan with its linked view and the GM-screen link.
-- [ ] **Phase 4: databases, screen 4.**
+- [x] **Phase 4: databases, screen 4.** Accepted in the [iteration record](../../design/iterations/2026-12-02-phone-databases.md): 27 boards, record-list selection and calculations, icon tools, and phone variants of the property menu and value picker. F-23 to F-25 are open.
   - The record list with view tabs, and filter, sort and calculation in sheets.
   - The full-screen record page with «Добавить свойство», and templates.
   - The random table draw and the empty table.
@@ -55,7 +55,7 @@ Acceptance:
 
 ## Current State
 
-Branch `main`. Latest verified commit `dd1a530`; Phase 3 is done and committed after it. KMS Catalog has 103 components, installed locally and not yet synced. Phone boards: 21 for screens 13, 1 and 7, and 23 for screens 3 and 8, generated from `design/canvas/src/screen-NN.js` with `phoneBoard()`. `design:check` reports 237 artboards with zero errors, and all 346 render tests pass. The screen map shows Phone Accepted for 1, 3, 7, 8 and 13, Out of scope for 2, and Not started for the rest. F-22 is open.
+Branch `main`. Latest verified commit `371c7f3`; Phase 4 is done and committed after it. KMS Catalog has 103 components, installed locally and not yet synced. Phone boards: 21 for screens 13, 1 and 7, 23 for screens 3 and 8, and 27 for screen 4, generated from `design/canvas/src/screen-NN.js` with `phoneBoard()`. `design:check` reports 264 artboards with zero errors, and all 373 render tests pass. The screen map shows Phone Accepted for 1, 3, 4, 7, 8 and 13, Out of scope for 2, and Not started for the rest. F-22 to F-25 are open.
 
 ## Decision Log
 
@@ -63,4 +63,4 @@ Branch `main`. Latest verified commit `dd1a530`; Phase 3 is done and committed a
 
 ## Next Step
 
-Phase 4: run `$design-iteration` for databases on phone, screen 4, starting with the record list, its view tabs, and filter and sort in sheets.
+Phase 5: run `$design-iteration` for files on phone, screens 5, 6, 10 and 11, starting with the file library and uploading from the phone.

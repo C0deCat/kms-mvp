@@ -191,8 +191,8 @@ const statesBody = stateSection('Новая страница',
 
 export function boards() {
   return [
-    phoneBoard('DS-Page-Phone', 'Страница · телефон, читатель', 1566, { bar, body: weirmutPage('reader') }, vals('reader')),
-    phoneBoard('DS-Page-Phone-Gm', 'Страница · телефон, мастер', 2185, { bar, body: weirmutPage('gm') }, vals('gm')),
+    phoneBoard('DS-Page-Phone', 'Страница · телефон, читатель', 1603, { bar, body: weirmutPage('reader') }, vals('reader')),
+    phoneBoard('DS-Page-Phone-Gm', 'Страница · телефон, мастер', 2236, { bar, body: weirmutPage('gm') }, vals('gm')),
     phoneBoard('DS-Page-Phone-Edit', 'Страница · телефон, редактирование блока', 844, {
       bar, body: weirmutPage('gm', { anya: { active: true, caret: true } }), overlay: keyboard, scroll: 705,
     }, vals('gm')),
@@ -208,7 +208,7 @@ export function boards() {
     phoneBoard('DS-Page-Phone-Insert', 'Страница · телефон, вставка блока', 844, {
       bar, body: weirmutPage('editor', { extra: block({ editable: true, active: true, caret: true, placeholder: 'Введите текст или нажмите «+»' }) }), overlay: insertSheet,
     }, vals('editor')),
-    phoneBoard('DS-Page-Phone-Replaces', 'Страница · телефон, домашнее правило', 1255, { bar, body: restPage() }, rest),
+    phoneBoard('DS-Page-Phone-Replaces', 'Страница · телефон, домашнее правило', 1278, { bar, body: restPage() }, rest),
     phoneBoard('DS-Page-Phone-Role', 'Страница · телефон, роль ссылки', 844, { bar, body: restPage(true), overlay: roleSheet, scroll: 550 }, rest),
     phoneBoard('DS-Page-Phone-Private', 'Страница · телефон, личная заметка', 844, { bar, body: notePage }, note),
     phoneBoard('DS-Page-Phone-PrivateAccess', 'Страница · телефон, доступ к личной заметке', 844, { bar, body: notePage, overlay: noteAccess }, note),

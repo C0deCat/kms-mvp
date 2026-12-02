@@ -1,6 +1,6 @@
 // Screen 8 · Session Plan. Run npm run design:build -- --page screen-08.
 import { board, phoneBoard, mount as k, ROW } from '../../../tools/design/lib/artboard.js';
-import { npcRows, playerNpcRows, npc, location } from './screen-04.js';
+import { npcRows, playerNpcRows, npc, location, phoneDatabaseLinks } from './screen-04.js';
 
 export const page = 'screen-08';
 
@@ -256,7 +256,10 @@ const phoneRecording = k('BottomSheet', { title: 'Создать аудиоза�
   + k('SheetActions', {}, button('Отмена', { variant: 'secondary', href: phoneTo('Plan') }) + button('Создать и распознать', { unavailable: true, hint: 'Сначала выберите аудиофайл.' })));
 
 function phoneBoards() {
-  const pb = (stem, title, height, parts, vals) => phoneBoard('DS-Session-Phone' + (stem ? '-' + stem : ''), title, height, { bar: phoneBar, ...parts }, vals);
+  // Session links in the phone boards go to their phone boards.
+  const phoneSessionLinks = (b) => ({ ...b, html: b.html.replace(/#artboard-DS-Session-(Database|Empty|Plan|Player)(?![A-Za-z-])/g,
+    (m, stem) => phoneTo(stem === 'Database' ? '' : stem)) });
+  const pb = (stem, title, height, parts, vals) => phoneSessionLinks(phoneDatabaseLinks(phoneBoard('DS-Session-Phone' + (stem ? '-' + stem : ''), title, height, { bar: phoneBar, ...parts }, vals)));
   return [
     pb('', 'Сессии · телефон, список', 844, { body: phoneSessions }, phoneSessionVals()),
     pb('Templates', 'Сессии · телефон, создание из шаблона', 844, { body: phoneSessions,

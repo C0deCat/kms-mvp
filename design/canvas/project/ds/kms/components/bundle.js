@@ -370,7 +370,7 @@
     return h('label', { className: 'kms-db__check' }, h('input', { type: 'checkbox', 'aria-label': label, defaultChecked: checked, onChange: onChange }));
   }
 
-  function databaseControls(db) {
+  function databaseControls(db, phone) {
     return h(Fragment, null,
       h('div', { className: 'kms-db__bar' },
         h('nav', { className: 'kms-db__tabs', 'aria-label': 'Представления базы' }, (db.tabs || []).map(function (tab) {
@@ -379,7 +379,7 @@
         h('div', { className: 'kms-db__tools' },
           typeof db.search === 'string' ? h(Field, { label: 'Поиск в базе', kind: 'search', hideLabel: true, placeholder: 'Поиск в базе', value: db.search }) : null,
           (db.tools || []).map(function (tool) {
-            return h(Button, { key: tool.label, size: 'sm', variant: tool.active ? 'secondary' : 'ghost',
+            return h(Button, { key: tool.label, size: 'sm', variant: tool.active ? 'secondary' : 'ghost', iconOnly: !!phone, hasPopup: phone && tool.popup ? 'dialog' : undefined,
               icon: tool.icon, className: 'kms-db__tool', href: tool.href, ariaLabel: tool.label, onClick: tool.onClick }, tool.label);
           }),
           !db.readOnly && db.newLabel ? h(SplitButton, { href: db.newHref, menuHref: db.menuHref, expanded: db.menuOpen }, db.newLabel) : null)),
@@ -455,19 +455,26 @@
         var first = r[0];
         var title = first && first.kind === 'title' ? first : { kind: 'title', text: typeof first === 'string' ? first : (first && first.text) || 'Запись' };
         var open = db && db.openRow === i;
-        return h('li', { key: i, className: 'kms-dtcard', 'data-open': open ? '' : undefined },
-          h('h4', { className: 'kms-dtcard__title' }, renderCell(title)),
+        // A long press starts selection; then each card shows its checkbox (ADR 0053).
+        var selecting = db && db.selectedRows && !db.readOnly;
+        var selected = !!(selecting && db.selectedRows.indexOf(i) >= 0);
+        return h('li', { key: i, className: cx('kms-dtcard', selecting && 'kms-dtcard--selecting'), 'data-open': open ? '' : undefined, 'data-selected': selected ? '' : undefined },
+          h('h4', { className: 'kms-dtcard__title' }, selecting ? h('label', { className: 'kms-dtcard__check' },
+            h('input', { type: 'checkbox', defaultChecked: selected, 'aria-label': 'Выбрать «' + title.text + '»' })) : null, renderCell(title)),
           h('dl', { className: 'kms-dtcard__props' }, r.slice(1).map(function (c, j) {
             var col = cols[j + 1] || {};
             return h(Fragment, { key: j }, h('dt', null, col.icon ? h(Icon, { name: col.icon, size: 14 }) : null, col.label), h('dd', null, renderCell(c)));
           })));
       }));
-    var foot = props.footer === false ? null : h('div', { className: 'kms-dtlist__foot' },
+    // The view's calculations follow the count, each named by its property.
+    var calcs = db && db.calculations ? db.calculations.map(function (c, i) { return c && i > 0 ? h('span', { key: i }, (c.label.indexOf(' ') > 0 ? c.label : (cols[i] || {}).label + ': ' + c.label.toLowerCase()) + ' ', h('b', null, String(c.value))) : null; }) : null;
+    // An empty list leaves the footer to the empty state that follows it.
+    var foot = props.footer === false || !rows.length ? null : h('div', { className: 'kms-dtlist__foot' },
       db && db.readOnly ? h('span', null) : h(Button, { variant: 'text', icon: 'plus', href: db && db.newHref, className: 'kms-dtlist__new' }, props.newLabel || 'Новая запись'),
-      h('span', { className: 'kms-table__count' }, 'Количество ', h('b', null, String(props.count !== undefined ? props.count : rows.length))));
+      h('span', { className: 'kms-table__count' }, 'Количество ', h('b', null, String(props.count !== undefined ? props.count : rows.length)), calcs ? h('span', { className: 'kms-dtlist__calcs' }, calcs) : null));
     var body = h('div', { className: 'kms-dtlistwrap' }, list, foot);
     if (!db) return body;
-    return h('div', { className: 'kms-db kms-db--phone' }, databaseControls(db), body, props.children);
+    return h('div', { className: 'kms-db kms-db--phone' }, databaseControls(db, true), body, props.children);
   }
 
   function PinnedLinks(props) {
@@ -1122,11 +1129,11 @@
       className: cx('kms-sheet', props.full && 'kms-sheet--full', props.flush && 'kms-sheet--flush'), style: props.style },
       h('span', { className: 'kms-sheet__grabber', 'aria-hidden': 'true' }),
       props.title ? h('div', { className: 'kms-sheet__head' },
-        props.backLabel ? h('button', { type: 'button', className: 'kms-mobilebar__btn kms-sheet__back', 'aria-label': props.backLabel, title: props.backLabel }, h(Icon, { name: 'chevronLeft', size: 22 })) : null,
+        props.backLabel ? h(props.backHref ? 'a' : 'button', { type: props.backHref ? undefined : 'button', href: props.backHref, className: 'kms-mobilebar__btn kms-sheet__back', 'aria-label': props.backLabel, title: props.backLabel }, h(Icon, { name: 'chevronLeft', size: 22 })) : null,
         h('div', { className: 'kms-sheet__titles' },
           h('h2', { id: id + '-t', className: 'kms-sheet__title' }, props.title),
           props.description ? h('p', { className: 'kms-sheet__desc' }, renderParts(props.description)) : null),
-        props.closable === false ? null : h('button', { type: 'button', className: 'kms-mobilebar__btn kms-sheet__close', 'aria-label': props.closeLabel || 'Закрыть', title: props.closeLabel || 'Закрыть' }, h(Icon, { name: 'close', size: 22 }))) : null,
+        props.closable === false ? null : h(props.closeHref ? 'a' : 'button', { type: props.closeHref ? undefined : 'button', href: props.closeHref, className: 'kms-mobilebar__btn kms-sheet__close', 'aria-label': props.closeLabel || 'Закрыть', title: props.closeLabel || 'Закрыть' }, h(Icon, { name: 'close', size: 22 }))) : null,
       h('div', { className: 'kms-sheet__body' }, parts.rest),
       parts.slot,
       props.actions ? h('div', { className: cx('kms-sheet__actions', props.stackActions && 'kms-sheet__actions--stack') }, props.actions) : null);
@@ -1137,14 +1144,16 @@
 
   // A list of actions inside a BottomSheet: rows of at least 52 px with an icon, a label and an optional hint.
   function SheetMenu(props) {
-    return h('ul', { className: 'kms-sheetmenu', role: 'menu', 'aria-label': props.label },
+    // A menu with no icons at all (a list of values) drops the icon column.
+    var plain = !(props.items || []).some(function (it) { return it.icon; });
+    return h('ul', { className: cx('kms-sheetmenu', plain && 'kms-sheetmenu--plain'), role: 'menu', 'aria-label': props.label },
       (props.items || []).map(function (it, i) {
         if (it.separator) return h('li', { key: i, role: 'separator', className: 'kms-sheetmenu__sep' });
         if (it.heading) return h('li', { key: i, role: 'presentation', className: 'kms-sheetmenu__heading' }, it.heading);
         return h('li', { key: i, role: 'none' },
-          h('button', { type: 'button', role: it.checked === undefined ? 'menuitem' : 'menuitemradio', 'aria-checked': it.checked === undefined ? undefined : String(!!it.checked),
+          h(it.href ? 'a' : 'button', { type: it.href ? undefined : 'button', href: it.href, role: it.checked === undefined ? 'menuitem' : 'menuitemradio', 'aria-checked': it.checked === undefined ? undefined : String(!!it.checked),
             'aria-disabled': it.unavailable ? 'true' : undefined, className: cx('kms-sheetmenu__item', it.danger && 'kms-sheetmenu__item--danger', it.unavailable && 'kms-sheetmenu__item--unavailable') },
-            it.icon ? h(Icon, { name: it.icon, size: 20 }) : h('span', { 'aria-hidden': 'true' }),
+            it.icon ? h(Icon, { name: it.icon, size: 20 }) : plain ? null : h('span', { 'aria-hidden': 'true' }),
             h('span', { className: 'kms-sheetmenu__text' },
               h('span', { className: 'kms-sheetmenu__label' }, it.label),
               it.hint ? h('span', { className: 'kms-sheetmenu__hint' }, it.hint) : null),
@@ -1945,6 +1954,9 @@
   }
 
   function PropertyMenu(props) {
+    if (props.layout === 'phone') return h(SheetMenu, { label: 'Свойство: ' + props.title, items: (props.items || []).map(function (item) {
+      return { icon: item.icon, label: item.label, danger: item.icon === 'trash', unavailable: item.unavailable, hint: item.unavailable ? item.hint : undefined };
+    }) });
     return h('section', { className: 'kms-menu kms-dbmenu', 'aria-label': 'Свойство: ' + props.title },
       h('div', { className: 'kms-dbmenu__head' }, h('h2', null, props.title), h('p', null, props.type)),
       (props.items || []).map(function (item) {
@@ -1977,10 +1989,10 @@
       return h(Fragment, { key: item.label },
         h('dt', null, item.icon ? h(Icon, { name: item.icon, size: 16, color: 'var(--navy)' }) : null, item.label),
         h('dd', { 'data-editing': item.editing ? 'true' : undefined },
-          props.editable && !item.locked ? h('button', { type: 'button', className: 'kms-propertylist__edit', 'aria-label': 'Изменить «' + item.label + '»',
+          props.editable && !item.locked ? h(item.editHref ? 'a' : 'button', { type: item.editHref ? undefined : 'button', href: item.editHref, className: 'kms-propertylist__edit', 'aria-label': 'Изменить «' + item.label + '»',
             'aria-haspopup': 'dialog', 'aria-expanded': item.editing ? 'true' : 'false' }) : null,
           h('span', { className: 'kms-propertylist__value' }, shown),
-          item.editing ? propertyPicker(item.editing) : null));
+          item.editing && props.layout !== 'phone' ? propertyPicker(item.editing) : null));
     }));
     if (!props.editable) return list;
     return h('div', { className: 'kms-propertylist__wrap' }, list,
@@ -2017,9 +2029,9 @@
   }
 
   function TemplateMenu(props) {
-    if (props.layout === 'phone') return h(SheetMenu, { label: 'Создать запись', items: [{ icon: 'plus', label: 'Пустая запись' }, { heading: 'Шаблоны' }]
-      .concat((props.items || []).map(function (item) { return { icon: 'page', label: item.name }; }))
-      .concat(props.readOnly ? [] : [{ separator: true }, { icon: 'edit', label: 'Изменить шаблоны', chevron: true }, { icon: 'plus', label: 'Новый шаблон' }]) });
+    if (props.layout === 'phone') return h(SheetMenu, { label: 'Создать запись', items: [{ icon: 'plus', label: 'Пустая запись', href: props.blankHref }, { heading: 'Шаблоны' }]
+      .concat((props.items || []).map(function (item) { return { icon: 'page', label: item.name, href: item.createHref }; }))
+      .concat(props.readOnly ? [] : [{ separator: true }, { icon: 'edit', label: 'Изменить шаблоны', chevron: true, href: props.editHref }, { icon: 'plus', label: 'Новый шаблон', href: props.createTemplateHref }]) });
     return h('section', { className: 'kms-menu kms-dbmenu', 'aria-label': 'Шаблоны записей' },
       h('div', { className: 'kms-dbmenu__head' }, h('h2', null, 'Создать запись')),
       h(Button, { size: 'sm', variant: 'ghost', icon: 'plus', href: props.blankHref }, 'Пустая запись'),

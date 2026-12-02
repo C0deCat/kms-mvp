@@ -1221,3 +1221,25 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-phone .kms-pagehead__rule a { display: inline-flex; align-items: center; min-height: 44px; }
 .kms-phone .kms-pagehead__tools { flex-wrap: wrap; justify-content: flex-end; }
 .kms-phone .kms-pagehead__tools .kms-btn { flex-shrink: 0; }
+
+/* Databases on a phone (ADR 0053). */
+.kms-db--phone .kms-db__bar { flex-direction: column; align-items: stretch; gap: var(--space-8); border-bottom: 0; padding-block: 0; }
+.kms-db--phone .kms-db__tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px; scrollbar-width: none; }
+.kms-db--phone .kms-db__tabs a { flex: none; }
+.kms-db--phone .kms-db__tools { flex-wrap: wrap; gap: var(--space-8) var(--space-4); }
+.kms-db--phone .kms-db__tools .kms-field { flex: 1 1 100%; min-width: 0; }
+.kms-db--phone .kms-db__tools > .kms-split { margin-left: auto; }
+.kms-db--phone .kms-db__filters { gap: var(--space-8); }
+.kms-dtcard__title { display: flex; align-items: center; gap: var(--space-4); }
+.kms-dtcard__check { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -12px; }
+.kms-dtcard__check input { width: 20px; height: 20px; margin: 0; accent-color: var(--navy); }
+.kms-dtcard[data-selected] { background: var(--tint-navy); }
+.kms-dtlist__calcs { display: block; margin-top: 2px; }
+.kms-dtlist__calcs > span + span::before { content: ' · '; }
+.kms-phone .kms-propertylist__edit { min-height: 44px; }
+.kms-phone .kms-propertylist dt { align-items: center; }
+.kms-sheetmenu--plain .kms-sheetmenu__item { grid-template-columns: minmax(0, 1fr) auto; }
+.kms-phone .kms-backlinks ul { gap: 0; }
+.kms-phone .kms-backlinks .kms-pagelink { min-height: 44px; display: inline-flex; align-items: center; gap: var(--space-6); }
+a.kms-sheetmenu__item { text-decoration: none; }
+.kms-dtlistwrap:has(> .kms-dtlist:empty:last-child) { border-top: 0; }

@@ -34,10 +34,10 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.Block" kind="h2" content="НПС"></x-import>
 
     <x-import component-from-global-scope="Kms.Block" kind="custom">
-    <x-import component-from-global-scope="Kms.RecordCard" call-number="NPC 017" title="Илмар Ворс" href="#artboard-DS-Database-PlayerRecord" properties="{{leadCard}}"></x-import>
+    <x-import component-from-global-scope="Kms.RecordCard" call-number="NPC 017" title="Илмар Ворс" href="#artboard-DS-Database-Phone-PlayerRecord" properties="{{leadCard}}"></x-import>
 </x-import>
 
-    <x-import component-from-global-scope="Kms.LinkedView" title="НПС сессии 14" href="#artboard-DS-Database-Player" subtitle="{{linkedSubtitle}}" layout="phone" columns="{{linkedCols}}" rows="{{linkedRows}}" count="{{linkedCount}}" editable="{{no}}" footer="{{no}}"></x-import>
+    <x-import component-from-global-scope="Kms.LinkedView" title="НПС сессии 14" href="#artboard-DS-Database-Phone-Player" subtitle="{{linkedSubtitle}}" layout="phone" columns="{{linkedCols}}" rows="{{linkedRows}}" count="{{linkedCount}}" editable="{{no}}" footer="{{no}}"></x-import>
 
     <x-import component-from-global-scope="Kms.Block" kind="h2" content="События"></x-import>
 
@@ -63,7 +63,7 @@ class Component extends DCLogic {
       "crumbs": [
         {
           "text": "Сессии",
-          "href": "#artboard-DS-Session-Player"
+          "href": "#artboard-DS-Session-Phone-Player"
         },
         {
           "text": "Сессия 14"
@@ -85,7 +85,7 @@ class Component extends DCLogic {
           "value": {
             "kind": "relation",
             "text": "Северная переправа",
-            "href": "#artboard-DS-Database-PlayerLocation"
+            "href": "#artboard-DS-Database-Phone-PlayerLocation"
           }
         },
         {
@@ -145,13 +145,13 @@ class Component extends DCLogic {
           {
             "kind": "title",
             "text": "Илмар Ворс",
-            "href": "#artboard-DS-Database-PlayerRecord",
+            "href": "#artboard-DS-Database-Phone-PlayerRecord",
             "icon": "card"
           },
           {
             "kind": "relation",
             "text": "Северная переправа",
-            "href": "#artboard-DS-Database-PlayerLocation"
+            "href": "#artboard-DS-Database-Phone-PlayerLocation"
           },
           {
             "kind": "select",
@@ -163,7 +163,7 @@ class Component extends DCLogic {
           {
             "kind": "title",
             "text": "Лена Край",
-            "href": "#artboard-DS-Database-PlayerSecond",
+            "href": "#artboard-DS-Database-Phone-Player",
             "icon": "card"
           },
           "Нижний город",
@@ -177,7 +177,7 @@ class Component extends DCLogic {
           {
             "kind": "title",
             "text": "Саль Тихий",
-            "href": "#artboard-DS-Database-PlayerThird",
+            "href": "#artboard-DS-Database-Phone-Player",
             "icon": "card"
           },
           "Вейрмут",
@@ -192,7 +192,7 @@ class Component extends DCLogic {
       "linkedSubtitle": [
         {
           "text": "База «НПС»",
-          "href": "#artboard-DS-Database-Player"
+          "href": "#artboard-DS-Database-Phone-Player"
         },
         "Сессия: Сессия 14"
       ],
@@ -202,7 +202,7 @@ class Component extends DCLogic {
           "value": {
             "kind": "relation",
             "text": "Северная переправа",
-            "href": "#artboard-DS-Database-PlayerLocation"
+            "href": "#artboard-DS-Database-Phone-PlayerLocation"
           }
         },
         {

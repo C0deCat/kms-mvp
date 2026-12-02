@@ -146,11 +146,11 @@ export interface MobileBarProps { workspace?: string; switcher?: boolean; switch
 export declare function MobileBar(props: MobileBarProps): React.ReactElement | null;
 export interface MobileDrawerProps { product?: string; label?: string; createLabel?: string; header?: React.ReactNode; footer?: React.ReactNode; contained?: boolean; children?: React.ReactNode; }
 export declare function MobileDrawer(props: MobileDrawerProps): React.ReactElement | null;
-export interface BottomSheetProps { title?: string; label?: string; description?: InlinePart[] | string; role?: 'dialog' | 'alertdialog'; modal?: boolean; scrim?: boolean; contained?: boolean; full?: boolean; flush?: boolean; closable?: boolean; closeLabel?: string; backLabel?: string; actions?: React.ReactNode; stackActions?: boolean; style?: React.CSSProperties; children?: React.ReactNode; }
+export interface BottomSheetProps { title?: string; label?: string; description?: InlinePart[] | string; role?: 'dialog' | 'alertdialog'; modal?: boolean; scrim?: boolean; contained?: boolean; full?: boolean; flush?: boolean; closable?: boolean; closeLabel?: string; backLabel?: string; backHref?: string; closeHref?: string; actions?: React.ReactNode; stackActions?: boolean; style?: React.CSSProperties; children?: React.ReactNode; }
 export declare function BottomSheet(props: BottomSheetProps): React.ReactElement | null;
 export interface SheetActionsProps { stack?: boolean; children?: React.ReactNode; }
 export declare function SheetActions(props: SheetActionsProps): React.ReactElement | null;
-export interface SheetMenuItem { label?: string; hint?: string; icon?: string; meta?: string; heading?: string; checked?: boolean; chevron?: boolean; danger?: boolean; unavailable?: boolean; separator?: boolean; }
+export interface SheetMenuItem { href?: string; label?: string; hint?: string; icon?: string; meta?: string; heading?: string; checked?: boolean; chevron?: boolean; danger?: boolean; unavailable?: boolean; separator?: boolean; }
 export interface SheetMenuProps { label?: string; items: SheetMenuItem[]; }
 export declare function SheetMenu(props: SheetMenuProps): React.ReactElement | null;
 export interface KeyboardBarProps { label?: string; items?: { icon: string; label: string; pressed?: boolean; popup?: boolean }[]; doneLabel?: string; keyboard?: boolean; contained?: boolean; }
@@ -247,15 +247,15 @@ export interface DatabaseFilterCondition { property: string; properties: FieldOp
 export interface DatabaseFilterGroup { operator: 'И' | 'ИЛИ'; conditions: (DatabaseFilterCondition | DatabaseFilterGroup)[]; onAdd?: () => void; onAddGroup?: () => void; }
 export interface FilterBuilderProps { layout?: 'phone'; group: DatabaseFilterGroup; applyHref?: string; cancelHref?: string; onApply?: () => void; onCancel?: () => void; }
 export declare function FilterBuilder(props: FilterBuilderProps): React.ReactElement;
-export interface PropertyMenuProps { title: string; type?: string; items: { label: string; icon?: string; href?: string; unavailable?: boolean; hint?: string; onClick?: () => void }[]; }
+export interface PropertyMenuProps { layout?: 'phone'; title: string; type?: string; items: { label: string; icon?: string; href?: string; unavailable?: boolean; hint?: string; onClick?: () => void }[]; }
 export declare function PropertyMenu(props: PropertyMenuProps): React.ReactElement;
 export interface PropertyValueEditor { label?: string; searchLabel?: string; query?: string; options: { label: string; tone?: string; selected?: boolean }[]; }
-export interface PropertyListProps { label?: string; editable?: boolean; addHref?: string; onAdd?: () => void; items: { label: string; icon?: string; value?: DataTableCell | DataTableCell[]; visibility?: 'always' | 'whenFilled' | 'hidden'; locked?: boolean; editing?: PropertyValueEditor }[]; }
+export interface PropertyListProps { layout?: 'phone'; label?: string; editable?: boolean; addHref?: string; onAdd?: () => void; items: { label: string; icon?: string; value?: DataTableCell | DataTableCell[]; visibility?: 'always' | 'whenFilled' | 'hidden'; locked?: boolean; editHref?: string; editing?: PropertyValueEditor }[]; }
 export declare function PropertyList(props: PropertyListProps): React.ReactElement;
 /** `layout="split"` is the half-screen editable record page with a resize separator (ADR 0046). `width` is a percentage of the window, 30 to 70. */
 export interface RecordPeekProps { title: string; icon?: string; layout?: 'card' | 'split'; width?: number; resizing?: boolean; save?: 'saving' | 'saved' | 'offline'; breadcrumbs?: { text: string; href?: string }[]; expandHref?: string; closeHref?: string; onExpand?: () => void; onClose?: () => void; children?: React.ReactNode; }
 export declare function RecordPeek(props: RecordPeekProps): React.ReactElement;
-export interface TemplateMenuProps { layout?: 'phone'; blankHref?: string; readOnly?: boolean; createTemplateHref?: string; items: { name: string; createHref?: string; editHref?: string }[]; }
+export interface TemplateMenuProps { layout?: 'phone'; blankHref?: string; editHref?: string; readOnly?: boolean; createTemplateHref?: string; items: { name: string; createHref?: string; editHref?: string }[]; }
 export declare function TemplateMenu(props: TemplateMenuProps): React.ReactElement;
 
 /** Screen 9 (ADR 0048–0050). */

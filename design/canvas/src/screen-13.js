@@ -33,7 +33,7 @@ export function boards() {
         k('GoogleButton', {}, 'Войти через Google и принять')),
     }, { details: detailsOut }),
 
-    phoneBoard('DS-Auth-Phone-Accept', 'Приглашение · телефон, после входа', 921, {
+    phoneBoard('DS-Auth-Phone-Accept', 'Приглашение · телефон, после входа', 888, {
       body: card({ title: 'Приглашение в «Пепел Вейрмута»', description: 'Вы примете его как этот аккаунт. Пространство появится в списке ваших пространств.',
         details: '{{details}}', account: '{{account}}', foot: 'После принятия вам откроются материалы, к которым у участников есть доступ. Что именно, решает владелец пространства.' },
         k('Button', { size: 'lg', href: '#artboard-DS-Home-Phone' }, 'Принять приглашение') + k('Button', { variant: 'secondary', size: 'lg' }, 'Отклонить')),
@@ -45,7 +45,7 @@ export function boards() {
         k('GoogleButton', {}, 'Повторить вход')),
     }, {}),
 
-    phoneBoard('DS-Auth-Phone-Revoked', 'Доступ отозван · телефон', 976, {
+    phoneBoard('DS-Auth-Phone-Revoked', 'Доступ отозван · телефон', 940, {
       body: card({ icon: 'lock', title: 'У вас больше нет доступа к «Пепел Вейрмута»',
         description: 'Владелец пространства отозвал ваш доступ. Его страницы, базы, файлы и поиск вам больше не открываются, в том числе по сохранённым ссылкам.',
         account: '{{account}}', foot: 'Если это ошибка, попросите владельца пространства пригласить вас снова. Новое приглашение придёт на вашу почту.' })

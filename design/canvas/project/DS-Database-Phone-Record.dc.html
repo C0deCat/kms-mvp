@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Илмар Ворс · телефон, карточка</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh">
+    <x-import component-from-global-scope="Kms.MobileBar" workspace="Пепел Вейрмута" switcher="{{yes}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="Илмар Ворс" breadcrumbs="{{crumbs}}" menu="{{no}}" access="{{yes}}" save="saved"></x-import>
+
+    <x-import component-from-global-scope="Kms.PropertyList" items="{{properties}}" editable="{{yes}}" add-href="#artboard-DS-Database-Phone-View" layout="phone"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="История"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" content="Илмар следит за мостом через Северную переправу. Он пропускает отряд после разговора у сторожки." editable="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" kind="p" content="Попросит отряд передать ответ гильдии, если ему покажут печать." editable="{{yes}}" restricted="{{gmOnly}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Backlinks" items="{{links}}"></x-import>
+  </div>
+  </main>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1103}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "properties": [
+        {
+          "icon": "relation",
+          "label": "Локация",
+          "value": {
+            "kind": "relation",
+            "text": "Северная переправа",
+            "href": "#artboard-DS-Database-Phone-Location"
+          }
+        },
+        {
+          "icon": "relation",
+          "label": "Фракция",
+          "value": "Гильдия паромщиков"
+        },
+        {
+          "icon": "list",
+          "label": "Сессии",
+          "value": {
+            "kind": "rollup",
+            "text": "3"
+          }
+        },
+        {
+          "icon": "user",
+          "label": "Ответственный",
+          "value": {
+            "kind": "person",
+            "text": "Вика"
+          }
+        },
+        {
+          "icon": "select",
+          "label": "Отношение",
+          "value": {
+            "kind": "select",
+            "text": "Союзник",
+            "tone": "success"
+          },
+          "editHref": "#artboard-DS-Database-Phone-RecordEdit"
+        },
+        {
+          "icon": "calendar",
+          "label": "Встреча",
+          "value": {
+            "kind": "date",
+            "text": "28 ноября 2026",
+            "dateTime": "2026-11-28"
+          }
+        },
+        {
+          "icon": "lock",
+          "label": "Заметки мастера",
+          "value": "Ждёт ответ на письмо"
+        }
+      ],
+      "gmOnly": {
+        "names": [
+          "Вика"
+        ]
+      },
+      "links": [
+        {
+          "title": "Сессия 14",
+          "icon": "database",
+          "context": "План встречи у Северной переправы",
+          "href": "#artboard-DS-Session-Phone-Plan"
+        }
+      ],
+      "crumbs": [
+        {
+          "text": "Базы"
+        },
+        {
+          "text": "НПС",
+          "href": "#artboard-DS-Database-Phone"
+        },
+        {
+          "text": "Илмар Ворс"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

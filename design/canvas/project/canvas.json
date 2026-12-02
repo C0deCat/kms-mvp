@@ -210,7 +210,7 @@
       "y": 2080
     },
     "DS-Page-Phone.dc.html": {
-      "h": 1566,
+      "h": 1603,
       "page": "screen-03",
       "title": "Страница · телефон · KMS Catalog",
       "w": 390,
@@ -1764,7 +1764,7 @@
       "y": 1940
     },
     "DS-Auth-Phone-Accept.dc.html": {
-      "h": 921,
+      "h": 888,
       "page": "screen-13",
       "title": "Приглашение · телефон, после входа",
       "w": 390,
@@ -1780,7 +1780,7 @@
       "y": 1940
     },
     "DS-Auth-Phone-Revoked.dc.html": {
-      "h": 976,
+      "h": 940,
       "page": "screen-13",
       "title": "Доступ отозван · телефон",
       "w": 390,
@@ -1852,7 +1852,7 @@
       "y": 3700
     },
     "DS-Search-Phone.dc.html": {
-      "h": 2683,
+      "h": 2660,
       "page": "screen-07",
       "title": "Поиск · телефон, результаты",
       "w": 390,
@@ -1868,7 +1868,7 @@
       "y": 2840
     },
     "DS-Search-Phone-NoAI.dc.html": {
-      "h": 1491,
+      "h": 1468,
       "page": "screen-07",
       "title": "Поиск · телефон, нет доступа к AI",
       "w": 390,
@@ -1892,7 +1892,7 @@
       "y": 2840
     },
     "DS-Search-Phone-Service.dc.html": {
-      "h": 2297,
+      "h": 2274,
       "page": "screen-07",
       "title": "Поиск · телефон, справочник недоступен",
       "w": 390,
@@ -1900,7 +1900,7 @@
       "y": 2840
     },
     "DS-Search-Phone-AIFail.dc.html": {
-      "h": 1491,
+      "h": 1426,
       "page": "screen-07",
       "title": "Поиск · телефон, сбой сервиса AI",
       "w": 390,
@@ -1916,7 +1916,7 @@
       "y": 2840
     },
     "DS-Page-Phone-Gm.dc.html": {
-      "h": 2185,
+      "h": 2236,
       "page": "screen-03",
       "title": "Страница · телефон, мастер",
       "w": 390,
@@ -1964,7 +1964,7 @@
       "y": 2080
     },
     "DS-Page-Phone-Replaces.dc.html": {
-      "h": 1255,
+      "h": 1278,
       "page": "screen-03",
       "title": "Страница · телефон, домашнее правило",
       "w": 390,
@@ -2090,6 +2090,222 @@
       "w": 390,
       "x": 4700,
       "y": 8420
+    },
+    "DS-Database-Phone.dc.html": {
+      "h": 1560,
+      "page": "screen-04",
+      "title": "НПС · телефон, представление сессии",
+      "w": 390,
+      "x": 0,
+      "y": 13700
+    },
+    "DS-Database-Phone-Allies.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, сохранённое представление",
+      "w": 390,
+      "x": 470,
+      "y": 13700
+    },
+    "DS-Database-Phone-Search.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, поиск по базе",
+      "w": 390,
+      "x": 940,
+      "y": 13700
+    },
+    "DS-Database-Phone-Filter.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, расширенный фильтр",
+      "w": 390,
+      "x": 1410,
+      "y": 13700
+    },
+    "DS-Database-Phone-Filtered.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, фильтр применён",
+      "w": 390,
+      "x": 1880,
+      "y": 13700
+    },
+    "DS-Database-Phone-NoResults.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, фильтр без результатов",
+      "w": 390,
+      "x": 2350,
+      "y": 13700
+    },
+    "DS-Database-Phone-Sort.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, сортировка",
+      "w": 390,
+      "x": 2820,
+      "y": 13700
+    },
+    "DS-Database-Phone-View.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, параметры представления",
+      "w": 390,
+      "x": 3290,
+      "y": 13700
+    },
+    "DS-Database-Phone-Property.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, меню свойства",
+      "w": 390,
+      "x": 3760,
+      "y": 13700
+    },
+    "DS-Database-Phone-Selected.dc.html": {
+      "h": 1616,
+      "page": "screen-04",
+      "title": "НПС · телефон, выбранные записи",
+      "w": 390,
+      "x": 4230,
+      "y": 13700
+    },
+    "DS-Database-Phone-Record.dc.html": {
+      "h": 1103,
+      "page": "screen-04",
+      "title": "Илмар Ворс · телефон, карточка",
+      "w": 390,
+      "x": 4700,
+      "y": 13700
+    },
+    "DS-Database-Phone-RecordEdit.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Илмар Ворс · телефон, изменение свойства",
+      "w": 390,
+      "x": 5170,
+      "y": 13700
+    },
+    "DS-Database-Phone-SecondRecord.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Лена Край · телефон, карточка",
+      "w": 390,
+      "x": 5640,
+      "y": 13700
+    },
+    "DS-Database-Phone-ThirdRecord.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Саль Тихий · телефон, карточка",
+      "w": 390,
+      "x": 6110,
+      "y": 13700
+    },
+    "DS-Database-Phone-FourthRecord.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Ночной дозорный · телефон, карточка",
+      "w": 390,
+      "x": 6580,
+      "y": 13700
+    },
+    "DS-Database-Phone-Location.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Северная переправа · телефон, карточка",
+      "w": 390,
+      "x": 7050,
+      "y": 13700
+    },
+    "DS-Database-Phone-Templates.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, создание из шаблона",
+      "w": 390,
+      "x": 7520,
+      "y": 13700
+    },
+    "DS-Database-Phone-NewRecord.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, запись из шаблона",
+      "w": 390,
+      "x": 7990,
+      "y": 13700
+    },
+    "DS-Database-Phone-BlankRecord.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, пустая новая запись",
+      "w": 390,
+      "x": 8460,
+      "y": 13700
+    },
+    "DS-Database-Phone-TemplateEdit.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, редактирование шаблона",
+      "w": 390,
+      "x": 8930,
+      "y": 13700
+    },
+    "DS-Database-Phone-Random.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Случайные встречи · телефон, взвешенные строки",
+      "w": 390,
+      "x": 9400,
+      "y": 13700
+    },
+    "DS-Database-Phone-RandomDraw.dc.html": {
+      "h": 1225,
+      "page": "screen-04",
+      "title": "Случайные встречи · телефон, результат броска",
+      "w": 390,
+      "x": 9870,
+      "y": 13700
+    },
+    "DS-Database-Phone-RandomEmpty.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Случайные встречи · телефон, нет строк",
+      "w": 390,
+      "x": 10340,
+      "y": 13700
+    },
+    "DS-Database-Phone-Player.dc.html": {
+      "h": 1120,
+      "page": "screen-04",
+      "title": "НПС · телефон, вид игрока",
+      "w": 390,
+      "x": 10810,
+      "y": 13700
+    },
+    "DS-Database-Phone-PlayerRecord.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Илмар Ворс · телефон, вид игрока",
+      "w": 390,
+      "x": 11280,
+      "y": 13700
+    },
+    "DS-Database-Phone-PlayerLocation.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "Северная переправа · телефон, вид игрока",
+      "w": 390,
+      "x": 11750,
+      "y": 13700
+    },
+    "DS-Database-Phone-Empty.dc.html": {
+      "h": 844,
+      "page": "screen-04",
+      "title": "НПС · телефон, пустая база",
+      "w": 390,
+      "x": 12220,
+      "y": 13700
     }
   },
   "createdOnFiles": {
@@ -2479,7 +2695,34 @@
     "DS-Session-Phone-ViewSettings.dc.html",
     "DS-Session-Phone-Recording.dc.html",
     "DS-Session-Phone-Empty.dc.html",
-    "DS-Session-Phone-Player.dc.html"
+    "DS-Session-Phone-Player.dc.html",
+    "DS-Database-Phone.dc.html",
+    "DS-Database-Phone-Allies.dc.html",
+    "DS-Database-Phone-Search.dc.html",
+    "DS-Database-Phone-Filter.dc.html",
+    "DS-Database-Phone-Filtered.dc.html",
+    "DS-Database-Phone-NoResults.dc.html",
+    "DS-Database-Phone-Sort.dc.html",
+    "DS-Database-Phone-View.dc.html",
+    "DS-Database-Phone-Property.dc.html",
+    "DS-Database-Phone-Selected.dc.html",
+    "DS-Database-Phone-Record.dc.html",
+    "DS-Database-Phone-RecordEdit.dc.html",
+    "DS-Database-Phone-SecondRecord.dc.html",
+    "DS-Database-Phone-ThirdRecord.dc.html",
+    "DS-Database-Phone-FourthRecord.dc.html",
+    "DS-Database-Phone-Location.dc.html",
+    "DS-Database-Phone-Templates.dc.html",
+    "DS-Database-Phone-NewRecord.dc.html",
+    "DS-Database-Phone-BlankRecord.dc.html",
+    "DS-Database-Phone-TemplateEdit.dc.html",
+    "DS-Database-Phone-Random.dc.html",
+    "DS-Database-Phone-RandomDraw.dc.html",
+    "DS-Database-Phone-RandomEmpty.dc.html",
+    "DS-Database-Phone-Player.dc.html",
+    "DS-Database-Phone-PlayerRecord.dc.html",
+    "DS-Database-Phone-PlayerLocation.dc.html",
+    "DS-Database-Phone-Empty.dc.html"
   ],
   "pages": [
     {

@@ -54,7 +54,7 @@ const sorts = [
 
 export function boards() {
   return [
-    phoneBoard('DS-Search-Phone', 'Поиск · телефон, результаты', 2683, {
+    phoneBoard('DS-Search-Phone', 'Поиск · телефон, результаты', 2660, {
       bar, body: field('короткий отдых') + results('{{filters}}', '{{items}}'),
     }, all),
 
@@ -64,7 +64,7 @@ export function boards() {
         k('SheetMenu', { label: 'Сортировка', items: '{{sorts}}' })),
     }, { ...all, sorts }),
 
-    phoneBoard('DS-Search-Phone-NoAI', 'Поиск · телефон, нет доступа к AI', 1491, {
+    phoneBoard('DS-Search-Phone-NoAI', 'Поиск · телефон, нет доступа к AI', 1468, {
       bar, body: field('короткий отдых') + results('{{filters}}', '{{items}}',
         k('Notice', { title: 'Поиск по смыслу и на другом языке недоступен',
           description: 'У вашего аккаунта нет доступа к AI, поэтому ниже только точные совпадения. Правила на английском и статьи справочников по русскому запросу не найдены. Подключите AI в Настройках › Аккаунт › Доступ к AI.' },
@@ -83,13 +83,13 @@ export function boards() {
           k('Button', {}, 'Искать «короткий отдых»'))),
     }, { zero: 0 }),
 
-    phoneBoard('DS-Search-Phone-Service', 'Поиск · телефон, справочник недоступен', 2297, {
+    phoneBoard('DS-Search-Phone-Service', 'Поиск · телефон, справочник недоступен', 2274, {
       bar, body: field('короткий отдых') + results('{{filters}}', '{{items}}',
         k('Notice', { tone: 'warning', title: 'Справочник 5etools не отвечает', description: 'Статьи справочника не показаны. Результаты из пространства ниже полные. При повторе запрос «короткий отдых» сохранится.' },
           k('Button', { variant: 'secondary', icon: 'refresh' }, 'Повторить'))),
     }, { query: 'короткий отдых', count: 5, filters: filters([5, 1, 2, 1, 1, 0, 0]), items: [page03, phb, ses13, aud13, lok4] }),
 
-    phoneBoard('DS-Search-Phone-AIFail', 'Поиск · телефон, сбой сервиса AI', 1491, {
+    phoneBoard('DS-Search-Phone-AIFail', 'Поиск · телефон, сбой сервиса AI', 1426, {
       bar, body: field('короткий отдых') + results('{{filters}}', '{{items}}',
         k('Notice', { tone: 'warning', title: 'Поиск по смыслу и на другом языке временно недоступен',
           description: 'Сервис AI не ответил. Ниже только точные совпадения. Повтор выполнит тот же запрос в этом пространстве.' },

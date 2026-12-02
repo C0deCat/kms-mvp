@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>НПС · телефон, сортировка</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden">
+    <x-import component-from-global-scope="Kms.MobileBar" workspace="Пепел Вейрмута" switcher="{{yes}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="НПС" breadcrumbs="{{crumbs}}" menu="{{no}}" access="{{yes}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.DataTable" columns="{{columns}}" rows="{{rows}}" database="{{database}}" layout="phone" flush="{{no}}"></x-import>
+  </div>
+  </main>
+    <x-import component-from-global-scope="Kms.BottomSheet" title="Сортировка">
+    <x-import component-from-global-scope="Kms.Field" kind="select" label="Свойство" value="Встреча" options="{{sortColumns}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Field" kind="select" label="Порядок" value="Сначала ближайшие" options="{{sortOrders}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Button" variant="text" icon="plus">Добавить сортировку</x-import>
+
+    <x-import component-from-global-scope="Kms.SheetActions">
+    <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-Database-Phone" variant="secondary">Отмена</x-import>
+
+    <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-Database-Phone">Готово</x-import>
+</x-import>
+</x-import>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "crumbs": [
+        {
+          "text": "Базы"
+        },
+        {
+          "text": "НПС"
+        }
+      ],
+      "columns": [
+        {
+          "label": "Имя",
+          "icon": "text"
+        },
+        {
+          "label": "Локация",
+          "icon": "relation"
+        },
+        {
+          "label": "Фракция",
+          "icon": "relation"
+        },
+        {
+          "label": "Сессии",
+          "icon": "list"
+        },
+        {
+          "label": "Ответственный",
+          "icon": "user"
+        },
+        {
+          "label": "Отношение",
+          "icon": "select"
+        },
+        {
+          "label": "Встреча",
+          "icon": "calendar"
+        },
+        {
+          "label": "Заметки мастера",
+          "icon": "lock"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "kind": "title",
+            "text": "Илмар Ворс",
+            "href": "#artboard-DS-Database-Phone-Record",
+            "icon": "card"
+          },
+          {
+            "kind": "relation",
+            "text": "Северная переправа",
+            "href": "#artboard-DS-Database-Phone-Location"
+          },
+          "Гильдия паромщиков",
+          {
+            "kind": "rollup",
+            "text": "3"
+          },
+          {
+            "kind": "person",
+            "text": "Вика"
+          },
+          {
+            "kind": "select",
+            "text": "Союзник",
+            "tone": "success"
+          },
+          {
+            "kind": "date",
+            "text": "28 ноя",
+            "dateTime": "2026-11-28"
+          },
+          "Ждёт ответ на письмо"
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Лена Край",
+            "href": "#artboard-DS-Database-Phone-SecondRecord",
+            "icon": "card"
+          },
+          "Нижний город",
+          "Гильдия паромщиков",
+          {
+            "kind": "rollup",
+            "text": "2"
+          },
+          {
+            "kind": "person",
+            "text": "Борис"
+          },
+          {
+            "kind": "select",
+            "text": "Нейтральное",
+            "tone": "neutral"
+          },
+          {
+            "kind": "date",
+            "text": "28 ноя",
+            "dateTime": "2026-11-28"
+          },
+          ""
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Саль Тихий",
+            "href": "#artboard-DS-Database-Phone-ThirdRecord",
+            "icon": "card"
+          },
+          "Вейрмут",
+          "Орден Фонаря",
+          {
+            "kind": "rollup",
+            "text": "1"
+          },
+          {
+            "kind": "person",
+            "text": "Олег"
+          },
+          {
+            "kind": "select",
+            "text": "Нейтральное",
+            "tone": "neutral"
+          },
+          {
+            "kind": "date",
+            "text": "29 ноя",
+            "dateTime": "2026-11-29"
+          },
+          ""
+        ],
+        [
+          {
+            "kind": "title",
+            "text": "Ночной дозорный",
+            "href": "#artboard-DS-Database-Phone-FourthRecord",
+            "icon": "card"
+          },
+          {
+            "kind": "relation",
+            "text": "Северная переправа",
+            "href": "#artboard-DS-Database-Phone-Location"
+          },
+          null,
+          {
+            "kind": "rollup",
+            "text": "1"
+          },
+          {
+            "kind": "person",
+            "text": "Вика"
+          },
+          {
+            "kind": "select",
+            "text": "Враждебное",
+            "tone": "danger"
+          },
+          {
+            "kind": "date",
+            "text": "30 ноя",
+            "dateTime": "2026-11-30"
+          },
+          "Знает про тайный ход"
+        ]
+      ],
+      "database": {
+        "label": "Записи базы НПС",
+        "tabs": [
+          {
+            "label": "Сессия 14",
+            "href": "#artboard-DS-Database-Phone",
+            "active": true
+          },
+          {
+            "label": "Союзники",
+            "href": "#artboard-DS-Database-Phone-Allies",
+            "active": false
+          }
+        ],
+        "tools": [
+          {
+            "label": "Поиск",
+            "icon": "search",
+            "href": "#artboard-DS-Database-Phone-Search",
+            "active": false
+          },
+          {
+            "label": "Фильтр",
+            "icon": "filter",
+            "href": "#artboard-DS-Database-Phone-Filter",
+            "popup": true,
+            "active": false
+          },
+          {
+            "label": "Сортировка",
+            "icon": "list",
+            "href": "#artboard-DS-Database-Phone-Sort",
+            "popup": true,
+            "active": true
+          },
+          {
+            "label": "Вид",
+            "icon": "settings",
+            "href": "#artboard-DS-Database-Phone-View",
+            "popup": true,
+            "active": false
+          }
+        ],
+        "readOnly": false,
+        "newLabel": "Новая",
+        "newHref": "#artboard-DS-Database-Phone-BlankRecord",
+        "menuHref": "#artboard-DS-Database-Phone-Templates",
+        "filters": [
+          {
+            "label": "Сессия: Сессия 14"
+          }
+        ],
+        "calculations": [
+          {
+            "label": "Количество",
+            "value": 4
+          },
+          null,
+          null,
+          {
+            "label": "Сумма",
+            "value": 7
+          }
+        ]
+      },
+      "sortColumns": [
+        "Имя",
+        "Встреча",
+        "Сессии"
+      ],
+      "sortOrders": [
+        "Сначала ближайшие",
+        "Сначала поздние"
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
