@@ -60,7 +60,7 @@ F-20 tracks the destination and return from «Открыть экран маст
 
 ## Prototype Acceptance
 
-**Verdict** Accepted for the Phase 4 desktop preparation dialogue. Reviewed implementation `1238599` against the Sessions table, peek, template, card picker, linked-view settings, and player artboards in this record. The previous prototype baseline is `cf8265b`. The [acceptance matrix](../../prototype/acceptance-matrix.md) indexes the Chromium traces.
+**Original Phase 4 verdict** Accepted for the desktop preparation dialogue. Reviewed implementation `1238599` against the Sessions table, peek, template, card picker, linked-view settings, and player artboards in this record. The previous prototype baseline is `cf8265b`. The [acceptance matrix](../../prototype/acceptance-matrix.md) indexes the Chromium traces.
 
 | Registry item | Status | Observation |
 | --- | --- | --- |
@@ -71,3 +71,18 @@ F-20 tracks the destination and return from «Открыть экран маст
 | S08-B5 | SPECIFIED | Phase 7 verifies entry to and return from the GM board. |
 
 The visual review found a first-load layout issue in the side peek and a default creation control visible to readers. The corrected Chromium run checks the peek's position beside the table and the absence of reader creation and edit controls. Phase 5 covers the shared editable and resizable record peek.
+
+### Phase 4 reacceptance
+
+**Current Phase 4 prototype verdict — Changes Required (2026-12-04).** Reviewed app implementation `fbb8758` against the approved local desktop artboards in checkout `54b5ce3`. At 1440 × 900, Vika opened Session 14, created another session from the template, added an NPC by record ID and applied or cancelled a linked view. Boris read the plan with filtered access. The historical verdict above used the narrower test evidence. [ADR 0061](../../decisions/0061-prototype-phase-design-acceptance.md) · [Test matrix](../../prototype/acceptance-matrix.md)
+
+| Registry item | Repeat review | Observation |
+| --- | --- | --- |
+| S08-B1 | PASS | Enter opened Session 14 beside the table, Close and Return restored row focus, and Expand opened the same ID. Creation gave Session 15 a new ID, the outline and its own recording link. The peek remains read-only under F-27. The title-only table and direct template action differ from the approved record controls under F-35. |
+| S08-B2 | PASS | The slash picker focused search, reported no matches, returned through both levels on Escape, and inserted the authorized record by ID. The test verified that a source rename updated the card. The design still requires record context in the picker and properties on the card. See F-39. |
+| S08-B3 | FAIL | Applying or cancelling the fixed session filter preserved surrounding content. The registered test passed for permission-aware source edits and the projected rows. The approved independent condition and group controls are absent, leaving the full requirement unmet. See F-36. |
+| S08-B4 and S08-B5 | SPECIFIED | Recording creation remains assigned to Phase 6 and the GM-board handoff to Phase 7. |
+
+The side peek gap is known from the earlier review. The table, record presentation, and filter gaps were observed against the approved artboards in this recheck. F-27, F-35, F-36, and F-39 are assigned to Phase 5 for the shared record components. [Open findings](../../plans/open-findings.md)
+
+Paired evidence is in `test-results/phase-4-reacceptance/`. The `artboard-DS-Session-*.png` renders correspond to `prototype-session-*.png`. The browser logs are `session-pdf-walkthrough.txt` and `additional-specified-cases.txt`. [Peek artboard](../../../design/canvas/project/DS-Session-Peek.dc.html) · [Picker artboard](../../../design/canvas/project/DS-Session-Picker.dc.html) · [Filter artboard](../../../design/canvas/project/DS-Session-ViewSettings.dc.html)
