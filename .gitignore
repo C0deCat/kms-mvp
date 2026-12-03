@@ -3,3 +3,4 @@ test-results/
 playwright-report/
 design/.shots/
 /packages/ui/dist/
+/apps/web/dist/

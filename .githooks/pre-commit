@@ -12,6 +12,9 @@ fi
 
 if command -v node >/dev/null 2>&1 && [ -d node_modules/react ]; then
     node tools/design/cli.js check
+    npm run typecheck
+    npm run lint
+    npm run test:unit
 else
     echo "Skipping design checks: run \"npm ci\" with Node 20 or newer to enable them." >&2
 fi

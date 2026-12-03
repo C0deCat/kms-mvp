@@ -10,6 +10,7 @@ export function GoogleButton(props: GoogleButtonProps) {
     <Fragment>
       <button
         type={'button'}
+        ref={props.buttonRef}
         className={'kms-btn kms-btn--secondary kms-btn--lg kms-google'}
         disabled={props.disabled}
         aria-disabled={pending ? 'true' : undefined}

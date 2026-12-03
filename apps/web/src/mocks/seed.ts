@@ -1,0 +1,154 @@
+import type { AccountId, Material, WorkspaceTemplate } from '@kms/contracts';
+
+export const accounts = {
+  owner: { id: 'owner', name: 'Вика', email: 'vika@example.com' },
+  boris: { id: 'boris', name: 'Борис Ким', email: 'boris.kim@example.com' },
+  wrong: { id: 'wrong', name: 'Борис Ким', email: 'b.kim@work.example' },
+} as const;
+
+type StoredMaterial = Material & { ownerOnly?: boolean };
+type Membership = {
+  role: 'owner' | 'member';
+  welcome?: boolean;
+  created?: boolean;
+  dismissed?: boolean;
+  revoked?: boolean;
+};
+export type StoredWorkspace = {
+  id: string;
+  name: string;
+  template: WorkspaceTemplate;
+  established: boolean;
+  materials: StoredMaterial[];
+  memberships: Partial<Record<AccountId, Membership>>;
+};
+
+type StoredInvite = {
+  workspaceId: string;
+  email: string;
+  expiresAt: number;
+  status: 'pending' | 'accepted' | 'cancelled' | 'declined';
+};
+export type Database = {
+  workspaces: Record<string, StoredWorkspace>;
+  invites: Record<string, StoredInvite>;
+  pages: Record<string, string>;
+  createRequests: Record<string, string>;
+  failedCreates: AccountId[];
+};
+
+const fileLibrary: StoredMaterial = {
+  id: 'files',
+  title: 'Все файлы',
+  category: 'files',
+  icon: 'files',
+  count: 0,
+};
+const rules: StoredMaterial = { id: 'rules', title: 'Правила', category: 'pages', icon: 'page' };
+const databases: StoredMaterial[] = [
+  ['npc', 'НПС'],
+  ['locations', 'Локации'],
+  ['factions', 'Фракции'],
+  ['sessions', 'Сессии'],
+  ['encounters', 'Случайные встречи'],
+].map(([id, title]) => ({ id, title, category: 'databases', icon: 'database', count: 0 }));
+
+export function initialMaterials(template: WorkspaceTemplate): StoredMaterial[] {
+  const rulesFolder: StoredMaterial = {
+    id: 'rules-files',
+    title: 'Правила',
+    category: 'files',
+    icon: 'folder',
+    count: 0,
+  };
+  return template === 'blank' ? [fileLibrary] : [rules, ...databases, fileLibrary, rulesFolder];
+}
+
+const campaign: StoredMaterial[] = [
+  { id: 'world', title: 'Мир Вейрмута', category: 'pages', icon: 'page' },
+  { id: 'lower-city', title: 'Нижний город', category: 'pages', icon: 'page', indent: true },
+  { id: 'guilds', title: 'Гильдии и ордена', category: 'pages', icon: 'page', indent: true },
+  { id: 'players', title: 'Персонажи игроков', category: 'pages', icon: 'page' },
+  { id: 'chronicle', title: 'Хроника кампании', category: 'pages', icon: 'page' },
+  rules,
+  { id: 'house-rules', title: 'Домашние правила', category: 'pages', icon: 'page', indent: true },
+  ...databases.map((entry, index) => ({ ...entry, count: [48, 31, 8, 14, 9][index] })),
+  {
+    id: 'gm',
+    title: 'Сессия 14 · экран мастера',
+    category: 'boards',
+    icon: 'lock',
+    ownerOnly: true,
+  },
+  { id: 'map', title: 'Карта региона', category: 'boards', icon: 'board' },
+  { ...fileLibrary, count: 126 },
+  { id: 'rules-files', title: 'Правила', category: 'files', icon: 'folder', count: 18 },
+  {
+    id: 'audio',
+    title: 'Аудиозаписи',
+    category: 'files',
+    icon: 'folder',
+    count: 13,
+    ownerOnly: true,
+  },
+  { id: 'session-14', title: 'Сессия 14 · Затопленный архив', category: 'pages', icon: 'page' },
+];
+
+export function seed(): Database {
+  const invite: StoredInvite = {
+    workspaceId: 'campaign',
+    email: accounts.boris.email,
+    expiresAt: Date.now() + 7 * 24 * 60 * 60 * 1000,
+    status: 'pending',
+  };
+  return {
+    workspaces: {
+      campaign: {
+        id: 'campaign',
+        name: 'Пепел Вейрмута',
+        template: 'ttrpg',
+        established: true,
+        materials: campaign,
+        memberships: { owner: { role: 'owner' } },
+      },
+      'one-shots': {
+        id: 'one-shots',
+        name: 'Заметки по ваншотам',
+        template: 'blank',
+        established: false,
+        materials: [fileLibrary],
+        memberships: { owner: { role: 'owner' } },
+      },
+      chronicles: {
+        id: 'chronicles',
+        name: 'Хроники Тальмара',
+        template: 'blank',
+        established: false,
+        materials: [
+          { id: 'chronicle', title: 'Хроника кампании', category: 'pages', icon: 'page' },
+          fileLibrary,
+        ],
+        memberships: { boris: { role: 'member', welcome: true } },
+      },
+      private: {
+        id: 'private',
+        name: 'Закрытый архив',
+        template: 'blank',
+        established: false,
+        materials: [],
+        memberships: { owner: { role: 'owner' } },
+      },
+    },
+    invites: {
+      campaign: invite,
+      expiry: { ...invite, expiresAt: Date.parse('2026-12-09T10:00:00Z') },
+      cancelled: { ...invite, status: 'cancelled' },
+    },
+    pages: {
+      'campaign/chronicle': 'Отряд добрался до Соляных ворот к закату.',
+      'chronicles/chronicle': 'Первая запись хроники Тальмара.',
+    },
+    createRequests: {},
+    failedCreates: [],
+  };
+}

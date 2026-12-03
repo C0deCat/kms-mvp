@@ -39,7 +39,7 @@ export function NavItem(props: NavItemProps) {
         style={style}
         title={props.label}
         aria-current={props.current ? 'page' : undefined}
-        aria-label={props.ariaLabel || (account ? 'Меню аккаунта: ' + props.label : undefined)}
+        aria-label={props.ariaLabel}
         aria-haspopup={account ? 'menu' : undefined}
         aria-expanded={account ? !!props.expanded : undefined}
         onClick={props.onClick}

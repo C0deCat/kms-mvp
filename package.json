@@ -17,15 +17,23 @@
     "test:design": "playwright test -c tests/design/playwright.config.js",
     "ui:build": "npm run build -w @kms/ui",
     "ui:typecheck": "npm run typecheck -w @kms/ui",
-    "lint": "eslint packages/ui",
-    "test:ui": "vitest run packages/ui/test"
+    "lint": "eslint packages/ui packages/contracts apps/web tests/e2e",
+    "test:ui": "vitest run packages/ui/test",
+    "web": "npm run dev -w @kms/web --",
+    "web:build": "npm run ui:build && npm run build -w @kms/web",
+    "typecheck": "npm run ui:typecheck && tsc -p tsconfig.prototype.json",
+    "test:e2e": "npm run ui:build && playwright test -c tests/e2e/playwright.config.ts",
+    "e2e:matrix": "node scripts/e2e-matrix.mjs",
+    "test:unit": "vitest run packages/ui/test packages/contracts/test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
     "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
@@ -42,5 +50,10 @@
     "apps/web",
     "packages/ui",
     "packages/contracts"
-  ]
+  ],
+  "msw": {
+    "workerDirectory": [
+      "apps/web/public"
+    ]
+  }
 }

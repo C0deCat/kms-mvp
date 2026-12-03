@@ -51,7 +51,9 @@ export function AuthCard(props: AuthCardProps) {
               <span className={'kms-auth__email'}>{props.account.email}</span>
             </span>
             {props.account.switchLabel === false ? null : (
-              <Button variant={'text'}>{props.account.switchLabel || 'Сменить аккаунт'}</Button>
+              <Button variant={'text'} onClick={props.onSwitchAccount}>
+                {props.account.switchLabel || 'Сменить аккаунт'}
+              </Button>
             )}
           </div>
         ) : null}

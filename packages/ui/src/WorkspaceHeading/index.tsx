@@ -6,10 +6,16 @@ export function WorkspaceHeading(props: WorkspaceHeadingProps) {
   var name = props.workspace || 'Пространство';
   var open = !!(props.expanded && props.children);
   var heading = (
-    <h1 className={'kms-heading'}>
+    <h1
+      className={'kms-heading'}
+      ref={props.headingRef}
+      tabIndex={props.headingRef ? -1 : undefined}
+    >
       {props.prefix || 'Поиск в пространстве'}
       <button
         type={'button'}
+        ref={props.buttonRef}
+        onClick={props.onToggle}
         className={'kms-switcher'}
         aria-haspopup={'menu'}
         aria-expanded={props.expanded ? 'true' : 'false'}

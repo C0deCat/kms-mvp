@@ -11,9 +11,15 @@ A desktop prototype of the MVP with mocked data. It becomes the base of the appl
 | `packages/contracts/` | zod schemas and types of the API. |
 | `tests/e2e/` | Playwright tests, one file per screen, titled with registry IDs. |
 
-The folders appear as the phases build them.
-
 The catalog workspace exports `@kms/ui` and `@kms/ui/styles.css`. Run `npm run ui:build` to build the application package and the canvas files from the same source. Run `npm run design:install-ds` to install the new canvas files locally.
+
+## Run Phase 2
+
+From the repository root, run `npm ci`, `npm run ui:build`, and `npm run web`. The `web` launch entry is also available in the desktop browser pane. Open `/` for the sign-in flow, `/invite/campaign` for an invitation, or `/w/campaign?scenario=owner` to start at the workspace home.
+
+The Google window in this prototype uses test accounts. MSW handles API requests locally and IndexedDB stores the mock workspace data. The development scenario panel can change the test role, introduce latency or a create failure, cancel the invitation, revoke Boris's access, and reset the seed. `?scenario=member` opens the same campaign as Boris in another tab. The panel accepts comma-separated flags, such as `owner,create-fail`.
+
+Run `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run test:e2e`, and `npm run e2e:matrix` for acceptance. If Chromium is missing, install it with `npx playwright install chromium`.
 
 ## Specified Behavior and Tests
 
@@ -21,7 +27,7 @@ The [specified behavior registry](specified-behaviors.md) lists every desktop `S
 
 ## Acceptance Matrix
 
-`npm run e2e:matrix` turns the Playwright JSON report into `docs/prototype/acceptance-matrix.md`: each registry ID with its tests, results and trace. Acceptance with `$iso-9241-dialogue-review` reads the matrix:
+`npm run e2e:matrix` turns the Playwright JSON report into the [acceptance matrix](acceptance-matrix.md). Each registry ID lists its tests, results and trace. Acceptance with `$iso-9241-dialogue-review` reads the matrix:
 
 - a passing test, confirmed by a walkthrough, turns the item into `PASS`;
 - a failing test turns it into `FAIL` with its origin;

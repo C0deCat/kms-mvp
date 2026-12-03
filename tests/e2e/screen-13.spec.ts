@@ -1,0 +1,172 @@
+import { google, test, expect } from './fixtures';
+
+test('S13-S1 Google sign-in keeps focus, recovers from closure and failure, and returns to the deep link', async ({
+  page,
+  axe,
+}) => {
+  await page.clock.install();
+  await page.goto('/w/chronicles/page/chronicle');
+  await expect(page.getByRole('heading', { name: 'Вход в KMS' })).toBeVisible();
+  await axe();
+  const first = await google(page);
+  const pending = page.getByRole('button', { name: 'Открыто окно Google…' });
+  await expect(pending).toBeFocused();
+  await expect(pending).toHaveAttribute('aria-disabled', 'true');
+  await expect(page.getByRole('status')).toContainText('Открыто окно входа Google');
+  await first.close();
+  await page.clock.runFor(500);
+  await expect(page.getByRole('button', { name: 'Повторить вход' })).toBeFocused();
+  const second = await google(page);
+  await second.getByRole('button', { name: 'Ошибка входа' }).click();
+  await expect(page.getByRole('button', { name: 'Повторить вход' })).toBeFocused();
+  const third = await google(page);
+  await third.getByRole('button', { name: 'Борис Ким · boris.kim@example.com' }).click();
+  await expect(page).toHaveURL(/\/w\/chronicles\/page\/chronicle/);
+  await expect(page.getByRole('heading', { name: 'Хроника кампании' })).toBeVisible();
+});
+
+test('S13-S2 invitation verifies the account, is single-use, and opens the workspace home', async ({
+  page,
+  axe,
+}) => {
+  await page.goto('/invite/campaign');
+  await expect(page.getByText('boris.kim@example.com', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('b•••@example.com')).toBeVisible();
+  const wrong = await google(page);
+  await wrong.getByRole('button', { name: 'Борис Ким · b.kim@work.example' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Приглашение отправлено на другой адрес' }),
+  ).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Принять приглашение' })).toHaveCount(0);
+  const correct = await google(page, /Войти другим аккаунтом/);
+  await correct.getByRole('button', { name: 'Борис Ким · boris.kim@example.com' }).click();
+  const switchAccount = await google(page, /Сменить аккаунт/);
+  await switchAccount.getByRole('button', { name: 'Ошибка входа' }).click();
+  await expect(page.getByRole('button', { name: 'Повторить вход' })).toBeFocused();
+  const retry = await google(page);
+  await retry.getByRole('button', { name: 'Борис Ким · boris.kim@example.com' }).click();
+  await axe();
+  await page.getByRole('button', { name: 'Принять приглашение' }).click();
+  await expect(page).toHaveURL(/\/w\/campaign$/);
+  await expect(page.getByText('Вы в пространстве «Пепел Вейрмута»')).toBeVisible();
+  await page.goto('/invite/campaign');
+  await expect(
+    page.getByRole('heading', { name: 'Вы уже участник «Пепел Вейрмута»' }),
+  ).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Принять приглашение' })).toHaveCount(0);
+});
+
+test('S13-S2 an invitation expires at seven days and declines and cancellations invalidate it', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date('2026-12-08T10:00:00Z'));
+  await page.goto('/invite/expiry?scenario=invitee');
+  await expect(page.getByRole('button', { name: 'Принять приглашение' })).toBeVisible();
+  await page.clock.setFixedTime(new Date('2026-12-09T10:00:00Z'));
+  await page.reload();
+  await expect(
+    page.getByRole('heading', { name: 'Это приглашение больше не действует' }),
+  ).toBeVisible();
+  await page.goto('/invite/campaign?scenario=invitee');
+  await page.getByRole('button', { name: 'Отклонить' }).click();
+  await expect(page.getByRole('heading', { name: /Вы отклонили приглашение/ })).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole('heading', { name: 'Это приглашение больше не действует' }),
+  ).toBeVisible();
+  await page.goto('/invite/cancelled?scenario=invitee');
+  await expect(
+    page.getByRole('heading', { name: 'Это приглашение больше не действует' }),
+  ).toBeVisible();
+});
+
+test('S13-S3 revocation applies to an open tab on save and removes the workspace from links, search and the switcher', async ({
+  page,
+  context,
+  axe,
+}) => {
+  await page.goto('/w/campaign/page/chronicle?scenario=member');
+  await page
+    .getByRole('textbox', { name: 'Заметка' })
+    .fill('Черновик, который не должен сохраниться');
+  const owner = await context.newPage();
+  await owner.goto('/w/campaign?scenario=owner');
+  await owner.getByText('Сценарии прототипа', { exact: true }).click();
+  await owner.getByRole('button', { name: 'Отозвать доступ Бориса' }).click();
+  await expect(owner.getByText('Доступ Бориса отозван')).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Заметка' })).toBeVisible();
+  await page.getByRole('button', { name: 'Сохранить' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'У вас больше нет доступа к «Пепел Вейрмута»' }),
+  ).toBeVisible();
+  await expect(page.getByText('Несохранённые изменения потеряны.', { exact: false })).toBeVisible();
+  await axe();
+  await page.getByRole('link', { name: /Хроники Тальмара/ }).click();
+  await page.getByRole('button', { name: /сменить пространство/ }).click();
+  await expect(page.getByRole('menuitemradio', { name: /Пепел Вейрмута/ })).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  const search = page.getByRole('searchbox');
+  await search.fill('Мир Вейрмута');
+  await search.press('Enter');
+  await expect(page.getByText('Ничего не найдено')).toBeVisible();
+  await page.goto('/w/campaign/page/chronicle');
+  await expect(
+    page.getByRole('heading', { name: 'У вас больше нет доступа к «Пепел Вейрмута»' }),
+  ).toBeVisible();
+});
+
+test('S13-S4 expired links and denied workspaces do not expose private metadata', async ({
+  page,
+}) => {
+  await page.goto('/invite/cancelled');
+  await expect(
+    page.getByRole('heading', { name: 'Это приглашение больше не действует' }),
+  ).toBeVisible();
+  await expect(page.getByText(/Пепел Вейрмута|boris.kim@example.com|Хроника кампании/)).toHaveCount(
+    0,
+  );
+  await page.goto('/w/campaign/page/chronicle?scenario=revoked');
+  await expect(
+    page.getByRole('heading', { name: /У вас больше нет доступа к «Пепел Вейрмута»/ }),
+  ).toBeVisible();
+  await expect(page.getByText(/Хроника кампании|Сессия 14/)).toHaveCount(0);
+  await page.goto('/w/private/page/chronicle');
+  await expect(page.getByRole('heading', { name: 'Пространство недоступно' })).toBeVisible();
+  await expect(page.getByText(/Закрытый архив/)).toHaveCount(0);
+});
+
+test('S13-S2 an owner cancellation invalidates a previously working invitation', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/invite/campaign?scenario=invitee');
+  await expect(page.getByRole('button', { name: 'Принять приглашение' })).toBeVisible();
+  const owner = await context.newPage();
+  await owner.goto('/w/campaign?scenario=owner');
+  await owner.getByText('Сценарии прототипа', { exact: true }).click();
+  await owner.getByRole('button', { name: 'Отменить приглашение' }).click();
+  await expect(owner.getByText('Приглашение отменено')).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole('heading', { name: 'Это приглашение больше не действует' }),
+  ).toBeVisible();
+});
+
+test('S13-S3 a revoked member with an unsaved draft sees the warning on the next navigation', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/w/campaign/page/chronicle?scenario=member');
+  await page.getByRole('textbox', { name: 'Заметка' }).fill('Несохранённый черновик');
+  const owner = await context.newPage();
+  await owner.goto('/w/campaign?scenario=owner');
+  await owner.getByText('Сценарии прототипа', { exact: true }).click();
+  await owner.getByRole('button', { name: 'Отозвать доступ Бориса' }).click();
+  await expect(owner.getByText('Доступ Бориса отозван')).toBeVisible();
+  await page.getByRole('link', { name: 'Мир Вейрмута' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'У вас больше нет доступа к «Пепел Вейрмута»' }),
+  ).toBeFocused();
+  await expect(page.getByText('Несохранённые изменения потеряны.', { exact: false })).toBeVisible();
+  await expect(page.getByText('Несохранённый черновик', { exact: true })).toHaveCount(0);
+});

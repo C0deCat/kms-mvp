@@ -4,7 +4,7 @@ const PORT = Number(process.env.DESIGN_TEST_PORT || 8792);
 
 export default defineConfig({
   testDir: '.',
-  outputDir: '../../test-results',
+  outputDir: '../../test-results/design',
   fullyParallel: true,
   reporter: [['list']],
   timeout: 30000,

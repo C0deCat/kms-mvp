@@ -13,15 +13,19 @@ The structure of the project's context harness: where each kind of knowledge liv
 | `README.md` | Overview for people. | Local links. |
 | `PRODUCT.md` | Condensed product context for `$impeccable`, see [ADR 0019](decisions/0019-impeccable-product-context.md). | Local links. Doc gardening compares it with `docs/product/`. |
 | `.gitattributes` | Line endings for hooks. | None. |
-| `.githooks/*` | The pre-commit hook that runs the validator and the design checks. | None. |
+| `.githooks/*` | The pre-commit hook for the harness, catalog, and application checks. | None. |
 | `.gitignore` | Keeps dependencies, test output, and screenshots out of Git. | None. |
-| `.claude/launch.json` | The `design` server entry for the Claude desktop app's browser pane. | None. |
+| `.claude/launch.json` | The `design` and `web` server entries for the Claude desktop app's browser pane. | None. |
 | `package.json`, `package-lock.json` | Node dependencies and scripts of the [design workbench](development/design-workbench.md). | None. |
-| `eslint.config.mjs` | Lint rules for the TypeScript catalog. | `npm run lint`. |
+| `eslint.config.mjs` | Lint rules for the catalog, prototype, and browser tests. | `npm run lint`. |
+| `tsconfig.prototype.json` | TypeScript configuration for the prototype, contracts, and browser tests. | `npm run typecheck`. |
+| `apps/web/*` | The desktop prototype, its routes, and its browser mock service. | Vite build, type checking, and Playwright. |
+| `packages/contracts/*` | Mock API schemas and their inferred types. | Type checking and Vitest. |
 | `packages/ui/*` | TypeScript, styles, tests, and build scripts for the [KMS Catalog](design-system/kms-catalog.md). | TypeScript, lint, Vitest, and the workbench check of generated files. |
-| `scripts/*` | The harness validator. | None. |
+| `scripts/*` | The harness validator and Playwright acceptance matrix generator. | Validate the staged snapshot and match test names to registry IDs. |
 | `tools/design/*` | The design workbench: local DC runtime, server, viewer, and CLI, see [ADR 0034](decisions/0034-local-design-workbench.md). | `npm run design:check` on every commit when Node is installed. |
 | `tests/design/*` | Playwright render tests for every artboard and component preview. | `npm run test:design`. |
+| `tests/e2e/*` | Desktop prototype behavior, accessibility, and interaction tests. | `npm run test:e2e`. |
 | `.agents/skills/*` | Project skills, the single source for every runtime. | Each skill has a Claude wrapper with the same name and description. |
 | `.claude/skills/*` | Thin Claude Code wrappers for project skills. | No orphan wrappers. |
 | `docs/harness.md` | This map. | Coverage in both directions. |

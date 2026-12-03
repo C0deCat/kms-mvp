@@ -2,9 +2,14 @@ import tseslint from 'typescript-eslint';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 
 export default [
+  { ignores: ['apps/web/public/mockServiceWorker.js', 'apps/web/dist/**', 'packages/ui/dist/**'] },
   {
-    files: ['packages/ui/**/*.{ts,tsx}'],
-    ignores: ['packages/ui/dist/**'],
+    files: [
+      'packages/{ui,contracts}/**/*.{ts,tsx}',
+      'apps/web/**/*.{ts,tsx}',
+      'tests/e2e/**/*.{ts,tsx}',
+    ],
+    ignores: ['packages/ui/dist/**', 'apps/web/dist/**'],
     languageOptions: { parser: tseslint.parser },
     plugins: {
       '@typescript-eslint': tseslint.plugin,

@@ -386,18 +386,29 @@
   function WorkspaceHeading(props) {
     var name = props.workspace || "\u041F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u043E";
     var open = !!(props.expanded && props.children);
-    var heading = /* @__PURE__ */ h("h1", { className: "kms-heading" }, props.prefix || "\u041F\u043E\u0438\u0441\u043A \u0432 \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0435", /* @__PURE__ */ h(
-      "button",
+    var heading = /* @__PURE__ */ h(
+      "h1",
       {
-        type: "button",
-        className: "kms-switcher",
-        "aria-haspopup": "menu",
-        "aria-expanded": props.expanded ? "true" : "false"
+        className: "kms-heading",
+        ref: props.headingRef,
+        tabIndex: props.headingRef ? -1 : void 0
       },
-      "\xAB" + name + "\xBB",
-      /* @__PURE__ */ h("span", { className: "kms-vh" }, " (\u0441\u043C\u0435\u043D\u0438\u0442\u044C \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u043E)"),
-      /* @__PURE__ */ h(Icon, { name: open ? "chevronUp" : "chevronDown", size: 22, strokeWidth: 1.8 })
-    ));
+      props.prefix || "\u041F\u043E\u0438\u0441\u043A \u0432 \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0435",
+      /* @__PURE__ */ h(
+        "button",
+        {
+          type: "button",
+          ref: props.buttonRef,
+          onClick: props.onToggle,
+          className: "kms-switcher",
+          "aria-haspopup": "menu",
+          "aria-expanded": props.expanded ? "true" : "false"
+        },
+        "\xAB" + name + "\xBB",
+        /* @__PURE__ */ h("span", { className: "kms-vh" }, " (\u0441\u043C\u0435\u043D\u0438\u0442\u044C \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u043E)"),
+        /* @__PURE__ */ h(Icon, { name: open ? "chevronUp" : "chevronDown", size: 22, strokeWidth: 1.8 })
+      )
+    );
     if (!open) return heading;
     return /* @__PURE__ */ h("div", { className: "kms-headingwrap" }, heading, /* @__PURE__ */ h("div", { className: "kms-headingwrap__menu" }, props.children));
   }
@@ -412,6 +423,10 @@
         {
           key: w.name,
           href: w.href || "#",
+          onClick: props.onSelect ? (event) => {
+            event.preventDefault();
+            props.onSelect?.(i);
+          } : void 0,
           role: "menuitemradio",
           "aria-checked": w.current ? "true" : "false",
           className: "kms-menuitem kms-wsmenu__item",
@@ -426,6 +441,10 @@
       "a",
       {
         href: props.createHref || "#",
+        onClick: props.onCreate ? (event) => {
+          event.preventDefault();
+          props.onCreate?.();
+        } : void 0,
         role: "menuitem",
         className: "kms-menuitem kms-wsmenu__create",
         "data-focused": focused === items.length ? "true" : void 0,
@@ -505,6 +524,7 @@
       {
         type: "button",
         className: "kms-sidebar__iconbtn kms-sidebar__create",
+        onClick: props.onCreate,
         "aria-label": props.createLabel || "\u0421\u043E\u0437\u0434\u0430\u0442\u044C",
         title: props.createLabel || "\u0421\u043E\u0437\u0434\u0430\u0442\u044C"
       },
@@ -559,7 +579,7 @@
           style,
           title: props.label,
           "aria-current": props.current ? "page" : void 0,
-          "aria-label": props.ariaLabel || (account ? "\u041C\u0435\u043D\u044E \u0430\u043A\u043A\u0430\u0443\u043D\u0442\u0430: " + props.label : void 0),
+          "aria-label": props.ariaLabel,
           "aria-haspopup": account ? "menu" : void 0,
           "aria-expanded": account ? !!props.expanded : void 0,
           onClick: props.onClick
@@ -2510,6 +2530,7 @@
       "button",
       {
         type: "button",
+        ref: props.buttonRef,
         className: "kms-btn kms-btn--secondary kms-btn--lg kms-google",
         disabled: props.disabled,
         "aria-disabled": pending ? "true" : void 0,
@@ -2528,7 +2549,7 @@
     var tone = props.tone || "default";
     return /* @__PURE__ */ h("div", { className: "kms-auth" }, props.brand === false ? null : /* @__PURE__ */ h("p", { className: "kms-auth__brand" }, /* @__PURE__ */ h("span", { className: "kms-auth__mark", "aria-hidden": "true" }, "K"), "KMS"), /* @__PURE__ */ h("section", { className: cx("kms-auth__card", "kms-auth__card--" + tone), "aria-labelledby": id }, props.icon ? /* @__PURE__ */ h(Icon, { name: props.icon, size: 26, strokeWidth: 1.5, className: "kms-auth__icon" }) : null, /* @__PURE__ */ h("h1", { id, className: "kms-auth__title" }, props.title), props.description ? /* @__PURE__ */ h("p", { className: "kms-auth__desc" }, renderParts(props.description)) : null, props.details ? /* @__PURE__ */ h("dl", { className: "kms-auth__details" }, props.details.map(function(d, i) {
       return /* @__PURE__ */ h(Fragment2, { key: i }, /* @__PURE__ */ h("dt", null, d.label), /* @__PURE__ */ h("dd", null, d.person ? /* @__PURE__ */ h(Person, { name: d.value, size: 22 }) : d.value));
-    })) : null, props.account ? /* @__PURE__ */ h("div", { className: "kms-auth__account" }, /* @__PURE__ */ h(Avatar, { initial: (props.account.name || "?").charAt(0), size: 32, tone: "amber" }), /* @__PURE__ */ h("span", { className: "kms-auth__who" }, /* @__PURE__ */ h("span", { className: "kms-auth__name" }, props.account.name), /* @__PURE__ */ h("span", { className: "kms-auth__email" }, props.account.email)), props.account.switchLabel === false ? null : /* @__PURE__ */ h(Button, { variant: "text" }, props.account.switchLabel || "\u0421\u043C\u0435\u043D\u0438\u0442\u044C \u0430\u043A\u043A\u0430\u0443\u043D\u0442")) : null, props.notice || null, props.children ? /* @__PURE__ */ h("div", { className: "kms-auth__actions" }, props.children) : null, props.foot ? /* @__PURE__ */ h("p", { className: "kms-auth__foot" }, renderParts(props.foot)) : null), props.after || null);
+    })) : null, props.account ? /* @__PURE__ */ h("div", { className: "kms-auth__account" }, /* @__PURE__ */ h(Avatar, { initial: (props.account.name || "?").charAt(0), size: 32, tone: "amber" }), /* @__PURE__ */ h("span", { className: "kms-auth__who" }, /* @__PURE__ */ h("span", { className: "kms-auth__name" }, props.account.name), /* @__PURE__ */ h("span", { className: "kms-auth__email" }, props.account.email)), props.account.switchLabel === false ? null : /* @__PURE__ */ h(Button, { variant: "text", onClick: props.onSwitchAccount }, props.account.switchLabel || "\u0421\u043C\u0435\u043D\u0438\u0442\u044C \u0430\u043A\u043A\u0430\u0443\u043D\u0442")) : null, props.notice || null, props.children ? /* @__PURE__ */ h("div", { className: "kms-auth__actions" }, props.children) : null, props.foot ? /* @__PURE__ */ h("p", { className: "kms-auth__foot" }, renderParts(props.foot)) : null), props.after || null);
   }
 
   // packages/ui/src/WorkspaceList/index.tsx
@@ -2872,7 +2893,9 @@
             id: inputId,
             name: id,
             value: o.value,
-            defaultChecked: on,
+            checked: props.onChange ? on : void 0,
+            defaultChecked: props.onChange ? void 0 : on,
+            onChange: props.onChange ? () => props.onChange?.(o.value) : void 0,
             disabled: o.disabled,
             "aria-describedby": inputId + "-d"
           }

@@ -1,0 +1,11 @@
+{
+  "name": "@kms/contracts",
+  "version": "1.0.0",
+  "scripts": {},
+  "type": "module",
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "exports": "./src/index.ts"
+}

@@ -18,6 +18,14 @@ export function WorkspaceMenu(props: WorkspaceMenuProps) {
               <a
                 key={w.name}
                 href={w.href || '#'}
+                onClick={
+                  props.onSelect
+                    ? (event) => {
+                        event.preventDefault();
+                        props.onSelect?.(i);
+                      }
+                    : undefined
+                }
                 role={'menuitemradio'}
                 aria-checked={w.current ? 'true' : 'false'}
                 className={'kms-menuitem kms-wsmenu__item'}
@@ -43,6 +51,14 @@ export function WorkspaceMenu(props: WorkspaceMenuProps) {
         <div role={'separator'} className={'kms-menu__sep'} />
         <a
           href={props.createHref || '#'}
+          onClick={
+            props.onCreate
+              ? (event) => {
+                  event.preventDefault();
+                  props.onCreate?.();
+                }
+              : undefined
+          }
           role={'menuitem'}
           className={'kms-menuitem kms-wsmenu__create'}
           data-focused={focused === items.length ? 'true' : undefined}

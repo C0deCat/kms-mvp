@@ -35,6 +35,7 @@ export function Sidebar(props: SidebarProps) {
     <button
       type={'button'}
       className={'kms-sidebar__iconbtn kms-sidebar__create'}
+      onClick={props.onCreate}
       aria-label={props.createLabel || 'Создать'}
       title={props.createLabel || 'Создать'}
     >

@@ -1,0 +1,24 @@
+import { fileURLToPath } from 'node:url';
+import { defineConfig, devices } from '@playwright/test';
+
+const port = 4173;
+const baseURL = 'http://127.0.0.1:' + port;
+
+export default defineConfig({
+  testDir: '.',
+  workers: 2,
+  outputDir: '../../test-results/e2e',
+  reporter: [
+    ['list'],
+    [
+      'json',
+      { outputFile: fileURLToPath(new URL('../../test-results/e2e-report.json', import.meta.url)) },
+    ],
+  ],
+  use: { ...devices['Desktop Chrome'], baseURL, locale: 'ru-RU', trace: 'on' },
+  webServer: {
+    command: 'npm run web -- --host 127.0.0.1 --port ' + port + ' --strictPort',
+    cwd: '../..',
+    url: baseURL,
+  },
+});

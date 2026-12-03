@@ -12,10 +12,9 @@
   },
   "groups": [],
   "lastChange": {
-    "by": "Claude",
-    "via": "Claude Code",
-    "at": "2026-12-03T07:09:43Z",
-    "note": "Embed tables and lists in their page surfaces (ADR 0060)."
+    "by": "Codex",
+    "at": "2026-12-03T08:39:07.039Z",
+    "note": "Wire Catalog controls for prototype sign-in and workspace navigation (ADR 0056 and ADR 0058)."
   },
   "layout": "files",
   "libraries": [

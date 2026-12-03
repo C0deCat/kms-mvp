@@ -33,7 +33,9 @@ export function ModeChoice(props: ModeChoiceProps) {
               id={inputId}
               name={id}
               value={o.value}
-              defaultChecked={on}
+              checked={props.onChange ? on : undefined}
+              defaultChecked={props.onChange ? undefined : on}
+              onChange={props.onChange ? () => props.onChange?.(o.value) : undefined}
               disabled={o.disabled}
               aria-describedby={inputId + '-d'}
             />

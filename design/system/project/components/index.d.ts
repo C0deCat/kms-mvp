@@ -80,6 +80,9 @@ export interface PersonProps {
 }
 
 export interface WorkspaceHeadingProps {
+  headingRef?: React.Ref<HTMLHeadingElement>;
+  buttonRef?: React.Ref<HTMLButtonElement>;
+  onToggle?: () => void;
   workspace: string;
   prefix?: string;
   /** The switcher's menu is open; pass WorkspaceMenu as children. */ expanded?: boolean;
@@ -87,6 +90,8 @@ export interface WorkspaceHeadingProps {
 }
 
 export interface WorkspaceMenuProps {
+  onSelect?: (index: number) => void;
+  onCreate?: () => void;
   items: { name: string; meta?: string; href?: string; current?: boolean }[];
   focused?: number;
   label?: string;
@@ -109,6 +114,7 @@ export interface SearchFieldProps {
 }
 
 export interface SidebarProps {
+  onCreate?: () => void;
   className?: string;
   children?: React.ReactNode;
   footer?: React.ReactNode;
@@ -665,6 +671,7 @@ export interface KeyboardBarProps {
 
 // Sign-in, file library, and audio processing (screens 13, 5, 10).
 export interface GoogleButtonProps {
+  buttonRef?: React.Ref<HTMLButtonElement>;
   state?: 'idle' | 'pending';
   disabled?: boolean;
   children?: React.ReactNode;
@@ -673,6 +680,7 @@ export interface GoogleButtonProps {
 }
 
 export interface AuthCardProps {
+  onSwitchAccount?: () => void;
   title: string;
   description?: InlinePart[] | string;
   icon?: string;
@@ -831,6 +839,7 @@ export interface ModeOption {
 }
 
 export interface ModeChoiceProps {
+  onChange?: (value: string) => void;
   options: ModeOption[];
   value?: string;
   legend?: string;
