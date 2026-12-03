@@ -119,7 +119,14 @@ type View =
   | { kind: 'home' }
   | { kind: 'search'; state: SearchState; settings?: string; lang: 'ru' | 'en' }
   | { kind: 'material'; materialId: string }
-  | { kind: 'pdf'; book: string; page: number; from?: string; mark?: string };
+  | {
+      kind: 'pdf';
+      book: string;
+      page: number;
+      from?: string;
+      mark?: string;
+      region?: string;
+    };
 
 export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
   const session = useSession();
@@ -262,6 +269,7 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
                 page={view.page}
                 from={view.from}
                 mark={view.mark}
+                regionReference={view.region}
               />
             </Suspense>
           )}

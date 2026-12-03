@@ -7,7 +7,7 @@ import {
   type PdfDocument,
   type Workspace,
 } from '@kms/contracts';
-import { Button, EmptyState, Field, Notice, PageHeader } from '@kms/ui';
+import { Button, EmptyState, Field, Icon, Notice, PageHeader, QuoteBlock } from '@kms/ui';
 import { ApiError, request } from '../api';
 import { address } from '../scenarios';
 import { materialPath } from '../workspace/home';
@@ -15,6 +15,7 @@ import { homePath } from '../workspace/switcher';
 import { pdfPath, safeSearchReturn } from './location';
 import { forgetSearch } from './search-run';
 import { PdfContents } from './pdf-contents';
+import { formatPdfRegion, parsePdfRegion, PdfRegionPreview } from './pdf-region';
 import { PdfSurface, usePdfFile, type Selection } from './pdf-surface';
 
 function denied(error: unknown) {
@@ -29,6 +30,7 @@ export function PdfScreen({
   book,
   page,
   mark,
+  regionReference,
   from,
   member,
 }: {
@@ -36,6 +38,7 @@ export function PdfScreen({
   book: string;
   page: number;
   mark?: string;
+  regionReference?: string;
   from?: string;
   member: string;
 }) {
@@ -144,6 +147,7 @@ export function PdfScreen({
             book={metadata}
             page={Math.max(1, Math.min(page, metadata.pages))}
             mark={mark}
+            regionReference={regionReference}
             from={previous}
             onDenied={loseAccess}
             recordComment={recordComment}
@@ -161,6 +165,7 @@ function PdfReader({
   book,
   page,
   mark,
+  regionReference,
   from,
   onDenied,
   recordComment,
@@ -171,6 +176,7 @@ function PdfReader({
   book: PdfDocument;
   page: number;
   mark?: string;
+  regionReference?: string;
   from?: string;
   onDenied: () => void;
   recordComment: (comment: FragmentComment) => void;
@@ -201,8 +207,16 @@ function PdfReader({
   useEffect(() => {
     setDraftPage(String(page));
     setPageError(false);
-    setSelection(undefined);
-  }, [page]);
+    const referenced = parsePdfRegion(regionReference);
+    if (referenced) {
+      setMode('region');
+      setSelection({
+        kind: 'region',
+        fragment: formatPdfRegion(referenced),
+        region: referenced,
+      });
+    } else setSelection(undefined);
+  }, [page, regionReference]);
 
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
@@ -432,6 +446,7 @@ function PdfReader({
             <FragmentPanel
               key={page + ':' + selection.fragment}
               selection={selection}
+              title={book.title}
               page={page}
               path={path}
               route={route}
@@ -458,6 +473,7 @@ function PdfReader({
 
 function FragmentPanel({
   selection,
+  title,
   page,
   path,
   route,
@@ -467,6 +483,7 @@ function FragmentPanel({
   recordComment,
 }: {
   selection: Selection;
+  title: string;
   page: number;
   path: string;
   route: string;
@@ -523,12 +540,14 @@ function FragmentPanel({
     }
   }
 
+  const reference = new URL(route, location.origin);
+  reference.searchParams.set('page', String(page));
+  if (selection.kind === 'text') reference.searchParams.set('mark', selection.fragment);
+  else reference.searchParams.set('region', formatPdfRegion(selection.region));
+
   async function copyFragment() {
     setCopied(undefined);
     try {
-      const reference = new URL(route, location.origin);
-      reference.searchParams.set('page', String(page));
-      if (selection.kind === 'text') reference.searchParams.set('mark', selection.fragment);
       await navigator.clipboard.writeText(reference.href);
       setCopied('yes');
     } catch {
@@ -542,11 +561,19 @@ function FragmentPanel({
         <h2 className="kms-pdf__label">
           {selection.kind === 'text' ? 'Выделенный текст' : 'Выделенная область'}
         </h2>
-        {selection.kind === 'text' && <p className="kms-fragment__hint">{selection.fragment}</p>}
+        {selection.kind === 'text' && copied !== 'yes' && (
+          <p className="kms-fragment__hint">{selection.fragment}</p>
+        )}
         {copied === 'yes' && (
-          <p role="status" className="kms-fragment__ok">
-            Ссылка на фрагмент скопирована
-          </p>
+          <div className="kms-fragment__copied" role="status">
+            <p className="kms-fragment__ok">
+              <Icon name="check" size={16} strokeWidth={2} />
+              Ссылка на фрагмент скопирована
+            </p>
+            <p className="kms-fragment__hint">
+              Вставьте её в страницу: появится цитата со ссылкой на источник.
+            </p>
+          </div>
         )}
         {copied === 'failed' && <p role="status">Не удалось скопировать ссылку</p>}
         {!draft ? (
@@ -562,10 +589,16 @@ function FragmentPanel({
                 })
               }
             >
+              <Icon name="comment" size={16} />
               Комментировать
             </button>
-            <Button size="sm" onClick={() => void copyFragment()}>
-              Копировать ссылку на фрагмент
+            <Button
+              variant={copied === 'yes' ? 'secondary' : 'primary'}
+              icon="copy"
+              size="sm"
+              onClick={() => void copyFragment()}
+            >
+              {copied === 'yes' ? 'Скопировать снова' : 'Копировать ссылку на фрагмент'}
             </Button>
             <Button variant="text" size="sm" onClick={clear}>
               Снять выделение
@@ -613,6 +646,18 @@ function FragmentPanel({
               </Button>
             </div>
           </form>
+        )}
+        {copied === 'yes' && (
+          <>
+            <p className="kms-fragment__hint">
+              Так цитата появится на странице. Роль «Заменяет» мастер назначает в редакторе.
+            </p>
+            {selection.kind === 'region' && <PdfRegionPreview region={selection.region} />}
+            <QuoteBlock
+              excerpt={selection.kind === 'text' ? selection.fragment : 'Выделенная область'}
+              source={{ kind: 'pdf', file: title, page, href: reference.href }}
+            />
+          </>
         )}
       </section>
       <section className="kms-fragment__group">

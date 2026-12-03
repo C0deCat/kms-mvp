@@ -163,6 +163,8 @@ export function workspaceHits(
           (entry) =>
             entry.kind === 'text' ||
             entry.kind === 'heading' ||
+            entry.kind === 'bulletList' ||
+            entry.kind === 'orderedList' ||
             (entry.kind === 'quote' && !isRestRule),
         )
         .map((entry) => entry.text)

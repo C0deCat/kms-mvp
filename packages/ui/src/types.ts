@@ -498,6 +498,8 @@ export interface AttachmentProps {
   progress?: number;
   error?: string;
   openLabel?: string;
+  onRetry?: () => void;
+  onRemove?: () => void;
   editable?: boolean;
   active?: boolean;
 }

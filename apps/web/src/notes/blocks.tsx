@@ -2,6 +2,7 @@ import { Button, Icon, RecordCard } from '@kms/ui';
 import type { Note, NoteBlock, Workspace } from '@kms/contracts';
 import { address } from '../scenarios';
 import { pdfPath } from '../discovery/location';
+import { formatPdfRegion, PdfRegionPreview } from '../discovery/pdf-region';
 import { materialPath } from '../workspace/home';
 import { LinkedRecords } from './session';
 
@@ -29,11 +30,25 @@ export function BlockContent({
   switch (item.kind) {
     case 'heading':
       return <h2>{item.text}</h2>;
+    case 'bulletList':
+    case 'orderedList': {
+      const List = item.kind === 'bulletList' ? 'ul' : 'ol';
+      return (
+        <List className="note-read-list">
+          {item.text.split('\n').map((line, index) => (
+            <li key={index}>{line}</li>
+          ))}
+        </List>
+      );
+    }
     case 'link':
       return item.target ? (
         <a href={address(materialPath(workspace.id, item.target))}>{item.text}</a>
       ) : (
-        <span>{item.text}</span>
+        <span>
+          {item.text}
+          {item.deleted && <span className="kms-note"> · Страница удалена</span>}
+        </span>
       );
     case 'quote': {
       const url =
@@ -42,7 +57,7 @@ export function BlockContent({
           : item.sourceKind === 'pdf'
             ? address(pdfPath(workspace.id, item.target), {
                 page: String(item.page ?? 1),
-                mark: item.text,
+                ...(item.region ? { region: formatPdfRegion(item.region) } : { mark: item.text }),
               })
             : item.target === 'https://5e.tools/variantrules.html'
               ? item.target
@@ -50,7 +65,8 @@ export function BlockContent({
       return (
         <figure className={'kms-quote' + (item.replaces ? ' kms-quote--replaces' : '')}>
           <Icon name="quote" className="kms-quote__mark" size={20} />
-          <blockquote className="kms-quote__text" lang="en" cite={url}>
+          <blockquote className="kms-quote__text" cite={url}>
+            {item.region && <PdfRegionPreview region={item.region} />}
             {item.text}
           </blockquote>
           <figcaption className="kms-quote__foot">
@@ -63,7 +79,7 @@ export function BlockContent({
                 Открыть в источнике
               </a>
             )}
-            {data.canEdit && !item.unavailable ? (
+            {data.canEdit && !item.readOnly && !item.unavailable ? (
               <button
                 className="kms-rolebtn"
                 type="button"

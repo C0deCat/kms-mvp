@@ -1,7 +1,13 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Icon } from '@kms/ui';
 
-export type Choice = { id: string; label: string; icon?: string };
+export type Choice = {
+  id: string;
+  label: string;
+  icon?: string;
+  group?: string;
+  hint?: string;
+};
 export function Picker({
   label,
   options,
@@ -9,6 +15,7 @@ export function Picker({
   accept,
   close,
   spaceCloses,
+  insertMenu,
 }: {
   label: string;
   options: Choice[];
@@ -16,6 +23,7 @@ export function Picker({
   accept: (id: string) => void;
   close: (value: string) => void;
   spaceCloses?: boolean;
+  insertMenu?: boolean;
 }) {
   const [query, setQuery] = useState('');
   const [selection, setSelection] = useState(0);
@@ -25,11 +33,47 @@ export function Picker({
     item.label.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()),
   );
   const active = available[selection];
+  const groups = new Map<string | undefined, { item: Choice; index: number }[]>();
+  available.forEach((item, index) => {
+    const group = groups.get(item.group) ?? [];
+    group.push({ item, index });
+    groups.set(item.group, group);
+  });
   useEffect(() => {
     input.current?.focus();
   }, []);
+  useEffect(() => {
+    if (active)
+      document.getElementById(list + '-' + active.id)?.scrollIntoView({ block: 'nearest' });
+  }, [active, list]);
+
+  function option(item: Choice, index: number) {
+    return (
+      <div
+        key={item.id}
+        role="option"
+        id={list + '-' + item.id}
+        aria-selected={index === selection}
+      >
+        <button
+          type="button"
+          tabIndex={-1}
+          className="kms-menuitem"
+          onClick={() => accept(item.id)}
+          onMouseEnter={() => setSelection(index)}
+        >
+          {item.icon && <Icon name={item.icon} size={insertMenu ? 20 : 17} />}
+          <span>
+            <span className="kms-menuitem__title">{item.label}</span>
+            {item.hint && <span className="kms-menuitem__hint">{item.hint}</span>}
+          </span>
+        </button>
+      </div>
+    );
+  }
+
   return (
-    <div className="kms-menu note-picker">
+    <div className={'kms-menu note-picker' + (insertMenu ? ' kms-insert note-picker--insert' : '')}>
       <input
         className="note-input"
         ref={input}
@@ -39,7 +83,7 @@ export function Picker({
         aria-controls={list}
         aria-autocomplete="list"
         aria-activedescendant={active ? list + '-' + active.id : undefined}
-        placeholder={label}
+        placeholder={insertMenu ? '/ Выберите тип блока или продолжайте печатать' : label}
         value={query}
         onChange={(event) => {
           setQuery(event.target.value);
@@ -60,32 +104,26 @@ export function Picker({
           }
         }}
       />
-      <ul role="listbox" id={list} aria-label={label}>
-        {available.map((item, index) => (
-          <li
-            key={item.id}
-            role="option"
-            id={list + '-' + item.id}
-            aria-selected={index === selection}
-          >
-            <button
-              type="button"
-              tabIndex={-1}
-              className="kms-menuitem"
-              onClick={() => accept(item.id)}
-              onMouseEnter={() => setSelection(index)}
-            >
-              {item.icon && <Icon name={item.icon} size={17} />}
-              {item.label}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <div className="note-picker-options" role="listbox" id={list} aria-label={label}>
+        {[...groups].map(([group, entries]) =>
+          group ? (
+            <div key={group} role="group" aria-label={group}>
+              <p className="kms-insert__group" aria-hidden="true">
+                {group}
+              </p>
+              {entries.map(({ item, index }) => option(item, index))}
+            </div>
+          ) : (
+            entries.map(({ item, index }) => option(item, index))
+          ),
+        )}
+      </div>
       {!available.length && (
         <p className="kms-note" role="status">
           {empty}
         </p>
       )}
+      {insertMenu && <p className="kms-menu__foot">↑ ↓ выбрать · Enter вставить · Esc закрыть</p>}
     </div>
   );
 }

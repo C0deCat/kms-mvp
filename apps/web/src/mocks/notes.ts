@@ -1,10 +1,11 @@
-import type { AccountId, Note, NoteAccess, NoteBlock, NoteUpdate } from '@kms/contracts';
+import type { AccountId, Note, NoteAccess, NoteBlock, NoteUpdate, PageGrant } from '@kms/contracts';
 import { accounts, type Database, type StoredWorkspace } from './seed';
 
 type StoredNote = {
   owner: AccountId;
   parent?: string;
   access: NoteAccess;
+  grants?: Partial<Record<AccountId, PageGrant>>;
   blocks: NoteBlock[];
   session?: number;
   history?: NoteBlock[];
@@ -22,6 +23,7 @@ export type NotesState = {
       blob: Blob;
     }
   >;
+  deletedPages?: Record<string, AccountId[]>;
   records?: Record<string, string>;
   addedRecords?: Record<string, Note['records']>;
 };
@@ -116,7 +118,15 @@ export function readNote(db: Database, workspace: StoredWorkspace, id: string): 
         parent: 'world',
         access: 'private',
         owner: 'boris',
+        blocks: [
+          block('body', ''),
+          {
+            ...block('deleted-link', 'Старый причал', 'link'),
+            target: 'old-dock',
+          },
+        ],
       });
+    if (id === 'personal-note') (db.deletedPages ??= {})[workspace.id + '/old-dock'] ??= ['boris'];
   }
   return (db.notes[key] = initial);
 }
@@ -127,36 +137,114 @@ export function effectiveAccess(db: Database, workspace: StoredWorkspace, id: st
   return note.parent ? effectiveAccess(db, workspace, note.parent) : 'read';
 }
 
+export function viewerAccess(
+  db: Database,
+  workspace: StoredWorkspace,
+  id: string,
+  viewer: AccountId,
+): PageGrant {
+  const membership = workspace.memberships[viewer];
+  if (!membership || membership.revoked) return 'private';
+  const grant = explicitAccess(db, workspace, id, viewer);
+  return grant === 'private' && isWorkspaceOwner(workspace, viewer) ? 'read' : grant;
+}
+
+function explicitAccess(
+  db: Database,
+  workspace: StoredWorkspace,
+  id: string,
+  viewer: AccountId,
+): PageGrant {
+  const note = readNote(db, workspace, id);
+  if (note.owner === viewer) return 'edit';
+  if (note.grants?.[viewer]) return note.grants[viewer];
+  if (note.access !== 'inherit') return note.access;
+  return note.parent ? explicitAccess(db, workspace, note.parent, viewer) : 'read';
+}
+
 export function isWorkspaceOwner(workspace: StoredWorkspace, viewer: AccountId) {
   return workspace.memberships[viewer]?.role === 'owner';
 }
 
 export function canOpen(db: Database, workspace: StoredWorkspace, id: string, viewer: AccountId) {
   const entry = workspace.materials.find((item) => item.id === id);
-  if (!entry || workspace.memberships[viewer]?.revoked) return false;
+  if (!entry || !workspace.memberships[viewer] || workspace.memberships[viewer]?.revoked)
+    return false;
   const owner = isWorkspaceOwner(workspace, viewer);
   if (entry.ownerOnly) return owner;
   if (entry.category !== 'pages' || owner) return true;
-  return (
-    readNote(db, workspace, id).owner === viewer || effectiveAccess(db, workspace, id) !== 'private'
-  );
+  return viewerAccess(db, workspace, id, viewer) !== 'private';
 }
 
-export function canManage(workspace: StoredWorkspace, note: StoredNote, viewer: AccountId) {
-  return isWorkspaceOwner(workspace, viewer) || note.owner === viewer;
+export function canManage(note: StoredNote, viewer: AccountId) {
+  return note.owner === viewer;
 }
 
 export function visibleAudience(workspace: StoredWorkspace, item: NoteBlock, viewer: AccountId) {
+  return isWorkspaceOwner(workspace, viewer) || audienceAllows(item, viewer);
+}
+
+function audienceAllows(item: NoteBlock, viewer: AccountId) {
+  return !item.audience || item.restrictedBy === viewer || audienceMembers(item).includes(viewer);
+}
+
+function audienceMembers(item: NoteBlock): AccountId[] {
+  return item.audienceMembers ?? (item.audience === 'member' ? ['boris'] : []);
+}
+
+function visibleDate(items: NoteBlock[]) {
+  return Math.max(0, ...items.map((item) => item.editedAt ?? 0));
+}
+
+export function createChild(
+  db: Database,
+  workspace: StoredWorkspace,
+  parent: string,
+  viewer: AccountId,
+  title: string,
+) {
+  const id = crypto.randomUUID();
+  workspace.materials.push({
+    id,
+    title,
+    category: 'pages',
+    icon: 'page',
+    indent: true,
+  });
+  (db.notes ??= {})[workspace.id + '/' + id] = {
+    owner: viewer,
+    parent,
+    access: 'inherit',
+    blocks: [block('body', '')],
+  };
+  return { id, title };
+}
+
+export function libraryFiles(db: Database, workspace: StoredWorkspace, viewer: AccountId) {
+  return Object.entries(db.files ?? {})
+    .filter(([, file]) => canReadAttachment(workspace, file, viewer))
+    .map(([id, file]) => ({ id, title: file.name }));
+}
+
+export function canReadAttachment(
+  workspace: StoredWorkspace,
+  file: NonNullable<NotesState['files']>[string] | undefined,
+  viewer: AccountId,
+) {
   return (
-    !item.audience ||
-    isWorkspaceOwner(workspace, viewer) ||
-    item.restrictedBy === viewer ||
-    (item.audience === 'member' && viewer === 'boris')
+    !!file &&
+    file.workspace === workspace.id &&
+    (file.access === 'read' || file.owner === viewer || isWorkspaceOwner(workspace, viewer))
   );
 }
 
 const records: Note['records'] = [
-  { id: 'gm-astrid', title: 'Астрид', database: 'gm-npc', session: 'session-14' },
+  {
+    id: 'gm-astrid',
+    title: 'Астрид',
+    database: 'gm-npc',
+    session: 'session-14',
+  },
   {
     id: 'npc-mara',
     title: 'Мара Вест',
@@ -208,11 +296,7 @@ export function visibleBlocks(
     if (item.kind === 'view') return !!item.target && canOpen(db, workspace, item.target, viewer);
     if (item.kind === 'attachment') {
       const file = db.files?.[item.target ?? ''];
-      return (
-        file &&
-        file.workspace === workspace.id &&
-        (file.access === 'read' || file.owner === viewer || isWorkspaceOwner(workspace, viewer))
-      );
+      return canReadAttachment(workspace, file, viewer);
     }
     return true;
   });
@@ -227,11 +311,17 @@ export function noteProjection(
   referenceDenied: boolean,
 ): Note {
   const note = readNote(db, workspace, id);
-  const owner = canManage(workspace, note, viewer);
+  const owner = canManage(note, viewer);
   const visible = visibleBlocks(db, workspace, note, viewer);
   const blocks = visible.map((item) => {
-    if (item.kind === 'link' && item.target && !canOpen(db, workspace, item.target, viewer))
-      return { ...item, target: undefined };
+    if (item.kind === 'link' && item.target && !canOpen(db, workspace, item.target, viewer)) {
+      const deletedFor = db.deletedPages?.[workspace.id + '/' + item.target];
+      return {
+        ...item,
+        target: undefined,
+        deleted: deletedFor?.includes(viewer) || undefined,
+      };
+    }
     if (
       item.kind === 'quote' &&
       (item.sourceKind === 'pdf'
@@ -243,9 +333,19 @@ export function noteProjection(
         target: undefined,
         source: undefined,
         page: undefined,
+        region: undefined,
         unavailable: true,
       };
-    return item;
+    if (!item.audience) return item;
+    const names = [...new Set([item.restrictedBy, ...audienceMembers(item)])]
+      .filter((member): member is AccountId => !!member && canOpen(db, workspace, id, member))
+      .map((member) => accounts[member].name);
+    return {
+      ...item,
+      audienceLabel: names.join(', '),
+      audienceMembers: audienceMembers(item),
+      readOnly: !audienceAllows(item, viewer) || undefined,
+    };
   });
   const materials = workspace.materials.filter(
     (entry) => entry.category === 'pages' && canOpen(db, workspace, entry.id, viewer),
@@ -256,12 +356,35 @@ export function noteProjection(
     inherited: note.parent ? effectiveAccess(db, workspace, note.parent) : 'read',
     parent: note.parent && canOpen(db, workspace, note.parent, viewer) ? note.parent : undefined,
     owner: accounts[note.owner],
-    canEdit: owner || effectiveAccess(db, workspace, id) === 'edit',
+    canEdit: viewerAccess(db, workspace, id, viewer) === 'edit',
     canManage: owner,
-    updated: Math.max(0, ...visible.map((item) => item.editedAt ?? 0)),
+    members:
+      viewerAccess(db, workspace, id, viewer) === 'edit'
+        ? (Object.keys(workspace.memberships) as AccountId[])
+            .filter((member) => !workspace.memberships[member]?.revoked)
+            .map((member) => ({
+              id: member,
+              name: accounts[member].name,
+              access: viewerAccess(db, workspace, id, member),
+              grant: owner ? note.grants?.[member] : undefined,
+              fixed: canManage(note, member) || isWorkspaceOwner(workspace, member),
+              workspaceOwner: isWorkspaceOwner(workspace, member),
+            }))
+        : [],
+    updated: visibleDate(visible),
     session: note.session,
     records: projectedRecords(db, workspace, viewer),
-    children: materials.filter((entry) => readNote(db, workspace, entry.id).parent === id),
+    children: materials.flatMap((entry) => {
+      const child = readNote(db, workspace, entry.id);
+      return child.parent === id
+        ? [
+            {
+              ...entry,
+              updated: visibleDate(visibleBlocks(db, workspace, child, viewer)),
+            },
+          ]
+        : [];
+    }),
     backlinks: materials.flatMap((entry) => {
       const link = visibleBlocks(db, workspace, readNote(db, workspace, entry.id), viewer).find(
         (item) => item.kind === 'link' && item.target === id,
@@ -275,9 +398,11 @@ const same = (a: NoteBlock, b: NoteBlock) =>
   a.kind === b.kind &&
   a.text === b.text &&
   a.audience === b.audience &&
+  JSON.stringify(audienceMembers(a)) === JSON.stringify(audienceMembers(b)) &&
   a.target === b.target &&
   a.source === b.source &&
   a.page === b.page &&
+  JSON.stringify(a.region) === JSON.stringify(b.region) &&
   a.sourceKind === b.sourceKind &&
   a.replaces === b.replaces;
 
@@ -285,10 +410,15 @@ export function mergeNote(
   db: Database,
   workspace: StoredWorkspace,
   note: StoredNote,
+  id: string,
   viewer: AccountId,
   update: NoteUpdate,
 ) {
-  const visible = new Set(visibleBlocks(db, workspace, note, viewer).map((item) => item.id));
+  const visible = new Set(
+    visibleBlocks(db, workspace, note, viewer)
+      .filter((item) => audienceAllows(item, viewer))
+      .map((item) => item.id),
+  );
   const current = new Map(note.blocks.map((item) => [item.id, item]));
   const base = new Map(update.base.map((item) => [item.id, item]));
   const next = new Map<string, NoteBlock>();
@@ -309,20 +439,39 @@ export function mergeNote(
       item.target = stored?.target;
       item.source = stored?.source;
       item.page = stored?.page;
+      item.region = stored?.region;
     }
     delete item.unavailable;
-    if (
-      stored &&
-      item.audience !== stored.audience &&
-      !canManage(workspace, note, viewer) &&
-      stored.restrictedBy !== viewer
-    ) {
+    delete item.audienceLabel;
+    delete item.readOnly;
+    delete item.copiedFrom;
+    const source = proposed.copiedFrom;
+    if (source && !stored) {
+      if (!canOpen(db, workspace, source.page, viewer)) continue;
+      const original =
+        visibleBlocks(db, workspace, readNote(db, workspace, source.page), viewer).find(
+          (block) => block.id === source.block,
+        ) ?? (source.page === id ? next.get(source.block) : undefined);
+      if (!original || !audienceAllows(original, viewer)) continue;
+      item.audience = original.audience;
+      item.audienceMembers = audienceMembers(original);
+      item.restrictedBy = original.restrictedBy;
+    }
+    delete item.deleted;
+    if (stored && before?.target === undefined && proposed.target === undefined)
+      item.target = stored.target;
+    if (stored && !canManage(note, viewer) && stored.restrictedBy !== viewer) {
       item.audience = stored.audience;
+      item.audienceMembers = stored.audienceMembers;
+    } else {
+      item.audienceMembers = item.audience
+        ? [...new Set(audienceMembers(item))].filter(
+            (member) => viewerAccess(db, workspace, id, member) !== 'private',
+          )
+        : undefined;
     }
     item.restrictedBy = item.audience
-      ? (stored?.restrictedBy ??
-        (isWorkspaceOwner(workspace, viewer) ? proposed.restrictedBy : undefined) ??
-        viewer)
+      ? (stored?.restrictedBy ?? (source ? item.restrictedBy : undefined) ?? viewer)
       : undefined;
     if (stored && before && !same(stored, before)) (note.history ??= []).push(stored);
     next.set(item.id, item);

@@ -4,11 +4,12 @@ import {
   useRef,
   useState,
   type ClipboardEvent,
+  type DragEvent,
   type KeyboardEvent,
 } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
-import { Backlinks, BlockMenu, Button, Icon, PageHeader } from '@kms/ui';
+import { Attachment, Backlinks, BlockMenu, Button, Icon, PageHeader } from '@kms/ui';
 import type { ApiFailure, Note, NoteBlock, Workspace } from '@kms/contracts';
 import { getAccount, request, requestAttachment } from '../api';
 import { address } from '../scenarios';
@@ -16,7 +17,10 @@ import { materialPath } from '../workspace/home';
 import { homePath } from '../workspace/switcher';
 import { NoteAccessPanel } from './access';
 import { BlockContent, newBlock } from './blocks';
-import { Picker } from './picker';
+import { BlockAccess } from './block-access';
+import { Picker, type Choice } from './picker';
+import { positionNotePopover } from './popover';
+import { InsertField, InsertFile } from './insert';
 import { blockMime, copyToken, pastedBlock } from './references';
 import { LinkedRecords, SessionProperties } from './session';
 import { useNoteSave } from './save';
@@ -24,18 +28,79 @@ import { NoteText } from './text';
 import './styles.css';
 
 type Popup = {
-  type: 'insert' | 'block' | 'convert' | 'card' | 'view' | 'role' | 'audience';
+  type:
+    | 'insert'
+    | 'block'
+    | 'convert'
+    | 'card'
+    | 'view'
+    | 'role'
+    | 'audience'
+    | 'quote'
+    | 'nested'
+    | 'link'
+    | 'file';
   id: string;
   at?: number;
 };
-const insertOptions = [
-  { id: 'text', label: 'Текст', icon: 'page' },
-  { id: 'heading', label: 'Заголовок', icon: 'page' },
-  { id: 'card', label: 'Карточка записи', icon: 'card' },
-  { id: 'view', label: 'Связанное представление', icon: 'database' },
+const insertOptions: Choice[] = [
+  { id: 'text', label: 'Текст', icon: 'text', group: 'Текст' },
+  { id: 'heading', label: 'Заголовок', icon: 'heading', group: 'Текст' },
+  { id: 'bulletList', label: 'Список', icon: 'list', group: 'Текст' },
+  {
+    id: 'orderedList',
+    label: 'Нумерованный список',
+    icon: 'listOrdered',
+    group: 'Текст',
+  },
+  {
+    id: 'quote',
+    label: 'Цитата',
+    icon: 'quote',
+    hint: 'Вставьте ссылку на фрагмент PDF или статью справочника',
+    group: 'Текст',
+  },
+  {
+    id: 'nested',
+    label: 'Вложенная страница',
+    icon: 'page',
+    group: 'Страницы и данные',
+  },
+  {
+    id: 'link',
+    label: 'Ссылка на страницу',
+    icon: 'link',
+    hint: 'Или наберите «@» в тексте',
+    group: 'Страницы и данные',
+  },
+  {
+    id: 'view',
+    label: 'Связанное представление',
+    icon: 'database',
+    hint: 'Таблица из базы со своим фильтром',
+    group: 'Страницы и данные',
+  },
+  {
+    id: 'file',
+    label: 'Файл',
+    icon: 'paperclip',
+    hint: 'Загрузить или выбрать из файлов пространства',
+    group: 'Страницы и данные',
+  },
+  {
+    id: 'card',
+    label: 'Карточка записи',
+    icon: 'card',
+    hint: 'Выбрать существующую запись из базы',
+    group: 'Записи',
+  },
 ];
 const created = z.object({ id: z.string(), title: z.string() });
-const textBlock = (item: NoteBlock) => item.kind === 'text' || item.kind === 'heading';
+const textBlock = (item: NoteBlock) =>
+  item.kind === 'text' ||
+  item.kind === 'heading' ||
+  item.kind === 'bulletList' ||
+  item.kind === 'orderedList';
 
 function updateRecords(records: Note['records'], record: Note['records'][number]) {
   return records.some((item) => item.id === record.id)
@@ -99,6 +164,8 @@ export function NoteEditor({
   const editable = data.canEdit;
   const [focused, setFocused] = useState(() => blocks.find(textBlock)?.id);
   const [popup, setPopup] = useState<Popup>();
+  const dragged = useRef<string>(undefined);
+  const [drop, setDrop] = useState<{ id: string; after: boolean }>();
   const [access, setAccess] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const [source, setSource] = useState('npc');
@@ -111,6 +178,7 @@ export function NoteEditor({
   const accessTrigger = useRef<HTMLElement | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const fileField = useRef<HTMLInputElement>(null);
+  const fileAnchor = useRef<string | undefined>(undefined);
   const fileButton = useRef<HTMLButtonElement>(null);
   const popover = useRef<HTMLDivElement>(null);
 
@@ -160,25 +228,14 @@ export function NoteEditor({
   }, [popup]);
 
   useLayoutEffect(() => {
-    if (!popup || !['block', 'convert'].includes(popup.type)) return;
+    if (!popup) return;
     const menu = popover.current;
     const anchor = trigger.current;
     if (!menu || !anchor) return;
 
     function position() {
       if (!menu || !anchor) return;
-      const rect = anchor.getBoundingClientRect();
-      const margin = 8;
-      const below = window.innerHeight - rect.bottom - margin;
-      const above = rect.top - margin;
-      const openAbove = menu.scrollHeight > below && above > below;
-      menu.style.maxHeight = Math.max(0, openAbove ? above : below) + 'px';
-      const height = menu.getBoundingClientRect().height;
-      const block = anchor.closest('.note-block')?.getBoundingClientRect();
-      const left = block?.left ?? rect.left;
-      menu.style.left =
-        Math.max(margin, Math.min(left, window.innerWidth - margin - menu.offsetWidth)) + 'px';
-      menu.style.top = (openAbove ? Math.max(margin, rect.top - height) : rect.bottom) + 'px';
+      positionNotePopover(menu, anchor);
     }
 
     function dismiss(event: PointerEvent) {
@@ -191,10 +248,13 @@ export function NoteEditor({
     }
 
     position();
+    const resize = new ResizeObserver(position);
+    if (menu.firstElementChild) resize.observe(menu.firstElementChild);
     window.addEventListener('resize', position);
     window.addEventListener('scroll', position, true);
     document.addEventListener('pointerdown', dismiss, true);
     return () => {
+      resize.disconnect();
       window.removeEventListener('resize', position);
       window.removeEventListener('scroll', position, true);
       document.removeEventListener('pointerdown', dismiss, true);
@@ -246,16 +306,25 @@ export function NoteEditor({
 
   function selectInsert(kind: string) {
     if (!popup) return;
-    if (kind === 'card' || kind === 'view') {
+    if (
+      kind === 'card' ||
+      kind === 'view' ||
+      kind === 'quote' ||
+      kind === 'nested' ||
+      kind === 'link' ||
+      kind === 'file'
+    ) {
       setPopup({ ...popup, type: kind });
       return;
     }
+    if (kind !== 'text' && kind !== 'heading' && kind !== 'bulletList' && kind !== 'orderedList')
+      return;
     const item = getBlock(popup.id);
-    if (item && !item.text) {
-      patch(item.id, { kind: kind === 'heading' ? 'heading' : 'text' });
+    if (item && textBlock(item) && !item.text) {
+      patch(item.id, { kind });
       close(item.id, 0);
     } else {
-      const inserted = newBlock(kind === 'heading' ? 'heading' : 'text');
+      const inserted = newBlock(kind);
       insert(popup.id, inserted);
       trigger.current = null;
       close(inserted.id, 0);
@@ -272,6 +341,33 @@ export function NoteEditor({
     focusBlock(item.id);
   }
 
+  function dropPosition(event: DragEvent<HTMLDivElement>, id: string) {
+    if (!dragged.current || dragged.current === id) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    return { id, after: event.clientY > bounds.top + bounds.height / 2 };
+  }
+
+  function endDrag() {
+    dragged.current = undefined;
+    setDrop(undefined);
+  }
+
+  function dropBlock(event: DragEvent<HTMLDivElement>, id: string) {
+    const position = dropPosition(event, id);
+    if (!position) return;
+    event.preventDefault();
+    const next = latest.current.filter((item) => item.id !== dragged.current);
+    const item = getBlock(dragged.current!);
+    const index = next.findIndex((entry) => entry.id === id);
+    endDrag();
+    if (!item || index === -1) return;
+    next.splice(index + Number(position.after), 0, item);
+    if (next.some((entry, index) => entry.id !== latest.current[index]?.id)) {
+      save.change(next);
+      setAnnouncement('Блок перемещён');
+    }
+  }
+
   function onKey(event: KeyboardEvent<HTMLDivElement>, item: NoteBlock) {
     const target = (event.target as HTMLElement).closest<HTMLElement>('[data-note-text]');
     if (!target) return;
@@ -283,10 +379,17 @@ export function NoteEditor({
     const selection = window.getSelection();
     let at = item.text.length;
     if (selection?.focusNode && target.contains(selection.focusNode)) {
+      const paragraph = [...target.querySelectorAll('p')].find((node) =>
+        node.contains(selection.focusNode),
+      );
       const range = selection.getRangeAt(0).cloneRange();
-      range.selectNodeContents(target);
+      range.selectNodeContents(paragraph ?? target);
       range.setEnd(selection.focusNode, selection.focusOffset);
       at = range.toString().length;
+      for (const preceding of target.querySelectorAll('p')) {
+        if (!paragraph || preceding === paragraph) break;
+        at += (preceding.textContent?.length ?? 0) + 1;
+      }
     }
     if (
       event.key === '/' &&
@@ -294,6 +397,9 @@ export function NoteEditor({
     ) {
       event.preventDefault();
       open(event.ctrlKey || event.metaKey ? 'block' : 'insert', item.id, target, at);
+    } else if (event.key === '@' && (at === 0 || /\s/.test(item.text.charAt(at - 1)))) {
+      event.preventDefault();
+      open('link', item.id, target, at);
     } else if (event.altKey && event.shiftKey && ['ArrowUp', 'ArrowDown'].includes(event.key)) {
       event.preventDefault();
       move(item, event.key === 'ArrowUp' ? -1 : 1);
@@ -315,10 +421,18 @@ export function NoteEditor({
           focusBlock(next.id, upwards ? next.text.length : 0);
         }
       }
-    } else if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+    } else if (
+      event.key === 'Enter' &&
+      !event.shiftKey &&
+      !event.nativeEvent.isComposing &&
+      item.kind !== 'bulletList' &&
+      item.kind !== 'orderedList'
+    ) {
       event.preventDefault();
       const added = newBlock('text', item.text.slice(at));
       added.audience = item.audience;
+      added.audienceMembers = item.audienceMembers;
+      if (item.audience) added.copiedFrom = { page: id, block: item.id };
       added.restrictedBy = item.restrictedBy;
       const next = latest.current.flatMap((entry) =>
         entry.id === item.id ? [{ ...entry, text: entry.text.slice(0, at) }, added] : [entry],
@@ -339,7 +453,9 @@ export function NoteEditor({
       ...inserted,
       id: crypto.randomUUID(),
       audience: inserted.audience ?? item.audience,
+      audienceMembers: inserted.audience ? inserted.audienceMembers : item.audienceMembers,
       restrictedBy: inserted.restrictedBy ?? item.restrictedBy,
+      copiedFrom: inserted.copiedFrom ?? (item.audience ? { page: id, block: item.id } : undefined),
     });
     if (inserted.kind === 'quote') setAnnouncement('Цитата вставлена');
   }
@@ -347,7 +463,7 @@ export function NoteEditor({
   function copyRestricted(event: ClipboardEvent<HTMLDivElement>, item: NoteBlock) {
     if (!item.audience) return;
     event.preventDefault();
-    const token = copyToken(item);
+    const token = copyToken(item, id);
     event.clipboardData.setData(blockMime, token);
     event.clipboardData.setData('text/plain', token);
   }
@@ -395,11 +511,12 @@ export function NoteEditor({
         method: 'POST',
         body: form,
       });
-      insert(latest.current.at(-1)?.id ?? '', {
+      insert(fileAnchor.current ?? latest.current.at(-1)?.id ?? '', {
         ...newBlock('attachment', response.title),
         target: response.id,
       });
       setUpload(undefined);
+      fileAnchor.current = undefined;
       setAnnouncement('Файл прикреплён');
     } catch {
       setUpload({ name: file.name, state: 'failed' });
@@ -413,13 +530,109 @@ export function NoteEditor({
         <Picker
           key="insert"
           label="Тип блока"
-          options={insertOptions}
+          options={insertOptions.filter((option) => option.id !== 'card' || data.session)}
+          insertMenu
           empty="Нет такого блока"
           spaceCloses
           accept={selectInsert}
           close={(value) => {
             if (popup.at !== undefined) insertText(item.id, popup.at, '/' + value);
             close(item.id, popup.at === undefined ? undefined : popup.at + value.length + 1);
+          }}
+        />
+      );
+    if (popup.type === 'link')
+      return (
+        <Picker
+          key="page-link"
+          label="Найти страницу"
+          options={workspace.materials
+            .filter((entry) => entry.category === 'pages' && entry.id !== id)
+            .map((entry) => ({
+              id: entry.id,
+              label: entry.title,
+              icon: entry.icon,
+            }))}
+          empty="Нет подходящих страниц"
+          accept={(target) => {
+            const page = workspace.materials.find((entry) => entry.id === target);
+            if (!page) return;
+            insert(item.id, { ...newBlock('link', page.title), target });
+            close();
+          }}
+          close={(value) => {
+            if (popup.at !== undefined) insertText(item.id, popup.at, '@' + value);
+            close();
+          }}
+        />
+      );
+    if (popup.type === 'nested')
+      return (
+        <InsertField
+          title="Вложенная страница"
+          label="Название страницы"
+          action="Создать страницу"
+          error="Не удалось создать страницу."
+          cancel={() => close()}
+          submit={async (title) => {
+            const page = await request(path + '/children', created, {
+              method: 'POST',
+              body: { title },
+            });
+            save.setDocument((current) => ({
+              ...current,
+              children: current.children.some((child) => child.id === page.id)
+                ? current.children
+                : [...current.children, { ...page, icon: 'page' }],
+            }));
+            void query.invalidateQueries({
+              queryKey: ['workspace', getAccount(), workspace.id],
+            });
+            close();
+            setAnnouncement('Вложенная страница создана');
+          }}
+        />
+      );
+    if (popup.type === 'quote')
+      return (
+        <InsertField
+          title="Цитата"
+          label="Ссылка на фрагмент PDF или статью справочника"
+          action="Вставить цитату"
+          error="Проверьте ссылку на фрагмент PDF или статью справочника."
+          cancel={() => close()}
+          submit={async (value) => {
+            const quote = pastedBlock(value, workspace.id);
+            if (quote?.kind !== 'quote') throw new Error('Invalid citation source');
+            insert(item.id, {
+              ...newBlock(),
+              ...quote,
+              audience: item.audience,
+              audienceMembers: item.audienceMembers,
+              restrictedBy: item.restrictedBy,
+            });
+            close();
+            setAnnouncement('Цитата вставлена');
+          }}
+        />
+      );
+    if (popup.type === 'file')
+      return (
+        <InsertFile
+          workspace={workspace.id}
+          cancel={() => close()}
+          upload={() => {
+            if (upload?.state === 'sending') return;
+            fileAnchor.current = item.id;
+            fileField.current?.click();
+            close();
+          }}
+          select={(file) => {
+            insert(item.id, {
+              ...newBlock('attachment', file.title),
+              target: file.id,
+            });
+            close();
           }}
         />
       );
@@ -486,32 +699,26 @@ export function NoteEditor({
       );
     if (popup.type === 'audience')
       return (
-        <div className="kms-menu note-settings" role="dialog" aria-label="Кто видит блок">
-          <label>
-            Аудитория
-            <select
-              className="note-input"
-              value={item.audience ?? 'all'}
-              onChange={(event) => {
-                const audience = event.target.value;
-                patch(
-                  item.id,
-                  {
-                    audience: audience === 'all' ? undefined : (audience as NoteBlock['audience']),
-                    restrictedBy: getAccount(),
-                  },
-                  true,
-                );
-                setAnnouncement('Доступ изменён');
-                close();
-              }}
-            >
-              <option value="all">Все, у кого есть доступ к странице</option>
-              <option value="author">Только вы</option>
-              <option value="member">Вы и Борис Ким</option>
-            </select>
-          </label>
-        </div>
+        <BlockAccess
+          item={item}
+          members={data.members}
+          viewer={data.members.find((member) => member.id === getAccount())?.id ?? data.owner.id}
+          close={() => close()}
+          apply={(members) => {
+            patch(
+              item.id,
+              {
+                audience: members ? 'author' : undefined,
+                audienceMembers: members,
+                restrictedBy:
+                  item.restrictedBy ??
+                  data.members.find((member) => member.id === getAccount())?.id,
+              },
+              true,
+            );
+            setAnnouncement('Доступ изменён');
+          }}
+        />
       );
     if (popup.type === 'block') {
       const index = blocks.findIndex((entry) => entry.id === item.id);
@@ -524,7 +731,10 @@ export function NoteEditor({
           copyBlock
           onAction={(action) => {
             if (action === 'convert' || action === 'access') {
-              setPopup({ ...popup, type: action === 'convert' ? 'convert' : 'audience' });
+              setPopup({
+                ...popup,
+                type: action === 'convert' ? 'convert' : 'audience',
+              });
               return;
             }
             if (action === 'moveUp' || action === 'moveDown') {
@@ -541,8 +751,13 @@ export function NoteEditor({
               return;
             }
             close();
-            if (action === 'duplicate') insert(item.id, { ...item, id: crypto.randomUUID() });
-            else if (action === 'copy') void copyText(copyToken(item), 'Блок скопирован');
+            if (action === 'duplicate')
+              insert(item.id, {
+                ...item,
+                id: crypto.randomUUID(),
+                copiedFrom: item.audience ? { page: id, block: item.id } : undefined,
+              });
+            else if (action === 'copy') void copyText(copyToken(item, id), 'Блок скопирован');
             else if (action === 'link')
               void copyText(
                 location.origin + materialPath(workspace.id, id) + '#block-' + item.id,
@@ -556,12 +771,28 @@ export function NoteEditor({
     const converting = popup.type === 'convert';
     const actions = converting
       ? [
-          { label: 'Текст', icon: 'text', run: () => patch(item.id, { kind: 'text' }) },
-          { label: 'Заголовок', icon: 'page', run: () => patch(item.id, { kind: 'heading' }) },
+          {
+            label: 'Текст',
+            icon: 'text',
+            run: () => patch(item.id, { kind: 'text' }),
+          },
+          {
+            label: 'Заголовок',
+            icon: 'page',
+            run: () => patch(item.id, { kind: 'heading' }),
+          },
         ]
       : [
-          { label: 'Без роли', icon: 'quote', run: () => patch(item.id, { replaces: false }) },
-          { label: 'Заменяет', icon: 'link', run: () => patch(item.id, { replaces: true }) },
+          {
+            label: 'Без роли',
+            icon: 'quote',
+            run: () => patch(item.id, { replaces: false }),
+          },
+          {
+            label: 'Заменяет',
+            icon: 'link',
+            run: () => patch(item.id, { replaces: true }),
+          },
         ];
     return (
       <div
@@ -601,7 +832,9 @@ export function NoteEditor({
           size="sm"
           variant="text"
           icon="chevronLeft"
-          href={address(materialPath(workspace.id, 'sessions'), { session: id })}
+          href={address(materialPath(workspace.id, 'sessions'), {
+            session: id,
+          })}
         >
           К списку сессий
         </Button>
@@ -650,6 +883,7 @@ export function NoteEditor({
           id={id}
           workspace={workspace}
           path={path}
+          anchor={accessTrigger.current}
           close={() => {
             setAccess(false);
             requestAnimationFrame(() => accessTrigger.current?.focus());
@@ -657,29 +891,45 @@ export function NoteEditor({
           update={(projection) => {
             save.setDocument(projection);
             setAnnouncement('Доступ изменён');
-            void query.invalidateQueries({ queryKey: ['workspace'] });
+            void query.invalidateQueries({
+              queryKey: ['workspace', getAccount(), workspace.id],
+            });
           }}
         />
       )}
       <div className="note-body" role="group" aria-label="Содержимое страницы">
         {blocks.map((item) => {
-          if (!editable && textBlock(item) && !item.text) return null;
+          const blockEditable = editable && !item.readOnly;
+          if (!blockEditable && textBlock(item) && !item.text) return null;
           const canRestrict = data.canManage || item.restrictedBy === getAccount();
           const audience =
-            item.audience === 'member' && item.restrictedBy !== 'boris'
-              ? 'Вика, Борис Ким'
-              : item.restrictedBy === 'boris'
-                ? 'Борис Ким'
-                : 'Вика';
+            item.audienceLabel ??
+            data.members.find((member) => member.id === item.restrictedBy)?.name ??
+            'выбранные участники';
           return (
             <div
               className={'kms-block note-block' + (item.audience ? ' kms-restricted' : '')}
               id={'block-' + item.id}
+              data-drop={drop?.id === item.id ? (drop.after ? 'after' : 'before') : undefined}
+              onDragOver={(event) => {
+                if (!dragged.current) return;
+                const position = dropPosition(event, item.id);
+                if (position) {
+                  event.preventDefault();
+                  event.dataTransfer.dropEffect = 'move';
+                }
+                setDrop(position);
+              }}
+              onDragLeave={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null))
+                  setDrop((position) => (position?.id === item.id ? undefined : position));
+              }}
+              onDrop={(event) => dropBlock(event, item.id)}
               key={item.id}
               tabIndex={-1}
               onFocus={() => setFocused(item.id)}
             >
-              {editable && (
+              {blockEditable && (
                 <div className="kms-block__gutter">
                   <button
                     type="button"
@@ -694,6 +944,16 @@ export function NoteEditor({
                     type="button"
                     className="kms-block__btn"
                     aria-label="Действия с блоком"
+                    draggable
+                    onDragStart={(event) => {
+                      dragged.current = item.id;
+                      event.dataTransfer.setData('application/x-kms-block-id', item.id);
+                      event.dataTransfer.effectAllowed = 'move';
+                      const block = event.currentTarget.closest('.note-block');
+                      if (block) event.dataTransfer.setDragImage(block, 0, 0);
+                      setPopup(undefined);
+                    }}
+                    onDragEnd={endDrag}
                     aria-haspopup="menu"
                     aria-expanded={
                       popup?.id === item.id && ['block', 'convert'].includes(popup.type)
@@ -706,7 +966,7 @@ export function NoteEditor({
                 </div>
               )}
               {item.audience &&
-                (canRestrict && editable ? (
+                (canRestrict && blockEditable ? (
                   <button
                     type="button"
                     className="kms-restricted__label"
@@ -720,7 +980,7 @@ export function NoteEditor({
                     Только {audience}
                   </span>
                 ))}
-              {editable && textBlock(item) ? (
+              {blockEditable && textBlock(item) ? (
                 <>
                   {item.kind === 'heading' && (
                     <h2 className="note-semantic-heading">{item.text}</h2>
@@ -729,8 +989,9 @@ export function NoteEditor({
                     block={item}
                     active={
                       (
-                        blocks.find((block) => block.id === focused && textBlock(block)) ??
-                        blocks.find(textBlock)
+                        blocks.find(
+                          (block) => block.id === focused && textBlock(block) && !block.readOnly,
+                        ) ?? blocks.find((block) => textBlock(block) && !block.readOnly)
                       )?.id === item.id
                     }
                     change={(text) => patch(item.id, { text })}
@@ -822,7 +1083,11 @@ export function NoteEditor({
             type="button"
             className="note-row"
             ref={fileButton}
-            onClick={() => fileField.current?.click()}
+            disabled={upload?.state === 'sending'}
+            onClick={() => {
+              fileAnchor.current = undefined;
+              fileField.current?.click();
+            }}
           >
             Прикрепить файл
           </button>
@@ -846,21 +1111,21 @@ export function NoteEditor({
             }}
           />
           {upload && (
-            <div className="note-settings">
-              <span>{upload.name}</span>
-              <p role="status">
-                {upload.state === 'large'
-                  ? 'Файл больше 50 МБ.'
-                  : upload.state === 'failed'
-                    ? 'Не удалось загрузить файл.'
-                    : 'Загружается…'}
-              </p>
-              {upload.state !== 'sending' && (
-                <Button variant="secondary" onClick={() => fileField.current?.click()}>
-                  Повторить
-                </Button>
-              )}
-            </div>
+            <Attachment
+              name={upload.name}
+              state={upload.state === 'sending' ? 'uploading' : 'error'}
+              error={
+                upload.state === 'large'
+                  ? 'Не загружено: файл больше 50 МБ. Уменьшите его или загрузите по частям.'
+                  : undefined
+              }
+              onRetry={() => fileField.current?.click()}
+              onRemove={() => {
+                setUpload(undefined);
+                fileAnchor.current = undefined;
+                fileButton.current?.focus();
+              }}
+            />
           )}
         </div>
       )}
@@ -877,6 +1142,12 @@ export function NoteEditor({
             {data.children.map((item) => (
               <li key={item.id}>
                 <Icon name={item.icon} size={14} /> <a href={href(item.id)}>{item.title}</a>
+                {!!item.updated && (
+                  <span className="kms-note">
+                    {' '}
+                    · Изменено {new Date(item.updated).toLocaleDateString('ru-RU')}
+                  </span>
+                )}
               </li>
             ))}
           </ul>

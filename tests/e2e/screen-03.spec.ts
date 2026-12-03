@@ -168,9 +168,8 @@ test('S03-S8 a locked personal note is visible to its author and owner and can b
   await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
   const owner = await context.newPage();
   await owner.goto(personal + '?scenario=owner');
-  await expect(owner.getByRole('textbox', { name: 'Заметка', exact: true })).toHaveText(
-    'План Бориса',
-  );
+  await expect(owner.getByText('План Бориса', { exact: true })).toBeVisible();
+  await expect(owner.getByRole('textbox', { name: 'Заметка', exact: true })).toHaveCount(0);
   const reader = await context.newPage();
   await reader.goto(personal + '?scenario=reader');
   await expect(reader.getByText('Материал недоступен')).toBeVisible();
@@ -187,7 +186,7 @@ test('S03-S8 a locked personal note is visible to its author and owner and can b
 test('S03-S9 S06-B5 PDF copy reports success, pastes an excerpt and sets Replaces explicitly', async ({
   page,
   context,
-}) => {
+}, info) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/w/campaign/pdf/rest?page=181&scenario=owner');
   await page.getByRole('button', { name: 'Выделить текст' }).click();
@@ -201,9 +200,14 @@ test('S03-S9 S06-B5 PDF copy reports success, pastes an excerpt and sets Replace
   await copy.click();
   await expect(page.getByText('Не удалось скопировать ссылку')).toBeVisible();
   await expect(page.getByText('Ссылка на фрагмент скопирована')).toHaveCount(0);
+  await expect(page.locator('.kms-quote')).toHaveCount(0);
   await page.evaluate(() => Reflect.deleteProperty(navigator.clipboard, 'writeText'));
   await copy.click();
   await expect(page.getByText('Ссылка на фрагмент скопирована')).toBeVisible();
+  await expect(page.locator('.kms-quote blockquote')).toContainText('Short Rest');
+  await expect(page.getByText(/Вставьте её в страницу/)).toBeVisible();
+  await expect(page.getByText(/мастер назначает в редакторе/)).toBeVisible();
+  await page.screenshot({ path: info.outputPath('s06-text-copied.png') });
   await page.goto(world + '?scenario=owner');
   await page.getByRole('textbox', { name: 'Заметка', exact: true }).first().press('Control+v');
   await expect(page.locator('blockquote')).toContainText('Short Rest');
@@ -250,7 +254,7 @@ test('S03-S10 duplicate, convert, copy and direct block links preserve the audie
 test('S03-S11 attachment size failure offers retry and file-level access persists', async ({
   page,
   context,
-}) => {
+}, info) => {
   await page.goto(world + '?scenario=owner');
   await page.getByRole('button', { name: 'Прикрепить файл' }).waitFor();
   await page.getByLabel('Выбрать файл').evaluate((element) => {
@@ -260,8 +264,15 @@ test('S03-S11 attachment size failure offers retry and file-level access persist
     input.files = transfer.files;
     input.dispatchEvent(new Event('change', { bubbles: true }));
   });
-  await expect(page.getByText('Файл больше 50 МБ.')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Повторить' })).toBeVisible();
+  await expect(
+    page.getByText('Не загружено: файл больше 50 МБ. Уменьшите его или загрузите по частям.'),
+  ).toBeVisible();
+  await page.screenshot({ path: info.outputPath('s03-attachment-error.png') });
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Повторить' }).click();
+  await chooser;
+  await page.getByRole('button', { name: 'Убрать' }).click();
+  await expect(page.getByText('large.pdf')).toHaveCount(0);
   await page.getByRole('checkbox', { name: 'Личный файл' }).check();
   await page
     .getByLabel('Выбрать файл')

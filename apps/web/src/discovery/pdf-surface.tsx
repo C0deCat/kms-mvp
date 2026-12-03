@@ -7,7 +7,9 @@ import {
   type RenderTask,
 } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import type { PdfRegion } from '@kms/contracts';
 import { requestPdf } from '../api';
+import { formatPdfRegion, parsePdfRegion } from './pdf-region';
 
 GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -42,7 +44,8 @@ export function usePdfFile(path: string, onDenied: () => void, attempt: number) 
 
 type Point = { x: number; y: number };
 type Region = { anchor?: Point; cursor: Point; done?: boolean };
-export type Selection = { kind: 'text' | 'region'; fragment: string };
+export type Selection =
+  { kind: 'text'; fragment: string } | { kind: 'region'; fragment: string; region: PdfRegion };
 type TextLine = {
   key: number;
   text: string;
@@ -187,11 +190,25 @@ export function PdfSurface({
   }
 
   function confirmRegion(anchor: Point, cursor: Point) {
-    setRegion({ anchor, cursor, done: true });
-    select({
-      kind: 'region',
-      fragment: [anchor.x, anchor.y, cursor.x, cursor.y].map(Math.round).join(','),
+    if (anchor.x === cursor.x && anchor.y === cursor.y) {
+      setRegion({ cursor });
+      return;
+    }
+    const left = Math.min(anchor.x, cursor.x, 98);
+    const top = Math.min(anchor.y, cursor.y, 98);
+    const fragment = formatPdfRegion({
+      left,
+      top,
+      right: Math.max(anchor.x, cursor.x, left + 2),
+      bottom: Math.max(anchor.y, cursor.y, top + 2),
     });
+    const selected = parsePdfRegion(fragment);
+    if (!selected) {
+      setRegion({ cursor });
+      return;
+    }
+    setRegion({ anchor, cursor, done: true });
+    select({ kind: 'region', fragment, region: selected });
   }
 
   function keyboard(event: KeyboardEvent<HTMLButtonElement>) {
@@ -202,9 +219,9 @@ export function PdfSurface({
       select();
     } else if (delta) {
       event.preventDefault();
-      if (region.done) select();
+      if (region.done || selected) select();
       setRegion({
-        anchor: region.done ? undefined : region.anchor,
+        anchor: region.done || selected ? undefined : region.anchor,
         cursor: {
           x: clamp(region.cursor.x + delta.x),
           y: clamp(region.cursor.y + delta.y),
@@ -232,8 +249,11 @@ export function PdfSurface({
   const matched = frame?.text.find(
     (line) => match && line.text.toLocaleLowerCase().includes(match),
   );
-  const anchor = region.anchor ?? region.cursor;
-  const cursor = region.cursor;
+  const selected = selection?.kind === 'region' ? selection.region : undefined;
+  const anchor = selected
+    ? { x: selected.left, y: selected.top }
+    : (region.anchor ?? region.cursor);
+  const cursor = selected ? { x: selected.right, y: selected.bottom } : region.cursor;
 
   return (
     <div className="pdf-viewport" ref={area}>

@@ -40,10 +40,12 @@ export function Attachment(props: AttachmentProps) {
         </div>
         {err ? (
           <div className={'kms-attach__actions'}>
-            <Button variant={'secondary'} size={'sm'} icon={'refresh'}>
+            <Button variant={'secondary'} size={'sm'} icon={'refresh'} onClick={props.onRetry}>
               {'Повторить'}
             </Button>
-            <Button variant={'text'}>{'Убрать'}</Button>
+            <Button variant={'text'} onClick={props.onRemove}>
+              {'Убрать'}
+            </Button>
           </div>
         ) : state === 'ready' ? (
           <a href={props.href || '#'} className={'kms-attach__open'}>

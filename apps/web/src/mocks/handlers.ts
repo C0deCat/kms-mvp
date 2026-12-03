@@ -29,13 +29,17 @@ import { accounts, initialMaterials, type Database, type StoredWorkspace } from 
 import {
   canOpen,
   canManage,
+  canReadAttachment,
+  createChild,
   createSession,
+  libraryFiles,
   effectiveAccess,
   mergeNote,
   noteProjection,
   personalNote,
   projectedRecords,
   readNote,
+  viewerAccess,
 } from './notes';
 
 type Flags = ReturnType<typeof parseScenario>;
@@ -301,7 +305,7 @@ export const handlers = [
       );
       if (!projection.canEdit) return failure(403, { code: 'denied' });
       const stored = readNote(db, target, id);
-      mergeNote(db, target, stored, account, update.data);
+      mergeNote(db, target, stored, id, account, update.data);
       return HttpResponse.json(
         noteProjection(
           db,
@@ -324,8 +328,8 @@ export const handlers = [
       const id = String(params.pageId);
       if (!account || !canOpen(db, target, id, account)) return failure(404, { code: 'missing' });
       const stored = readNote(db, target, id);
-      if (!canManage(target, stored, account)) return failure(403, { code: 'denied' });
-      const { access: level, parent, confirmed } = settings.data;
+      if (!canManage(stored, account)) return failure(403, { code: 'denied' });
+      const { access: level, parent, confirmed, person } = settings.data;
       if (
         parent &&
         (!canOpen(db, target, parent, account) ||
@@ -336,12 +340,55 @@ export const handlers = [
         if (ancestor === id) return failure(400, { code: 'invalid' });
       const inherited = parent ? effectiveAccess(db, target, parent) : 'read';
       const levels = { inherit: 0, private: 0, read: 1, edit: 2 };
-      if (parent && levels[level] > levels[inherited] && !confirmed)
-        return failure(409, { code: 'conflict' });
-      stored.access = level;
-      stored.parent = parent;
+      if (!person && parent && !confirmed) {
+        const widenedMember = (Object.keys(target.memberships) as AccountId[]).some((member) => {
+          const recipient = target.memberships[member];
+          if (
+            !recipient ||
+            recipient.revoked ||
+            recipient.role === 'owner' ||
+            canManage(stored, member)
+          )
+            return false;
+          const parentLevel = viewerAccess(db, target, parent, member);
+          const nextLevel = stored.grants?.[member] ?? (level === 'inherit' ? parentLevel : level);
+          const currentLevel = viewerAccess(db, target, id, member);
+          return (
+            levels[nextLevel] > levels[parentLevel] &&
+            (parent !== stored.parent || levels[nextLevel] > levels[currentLevel])
+          );
+        });
+        if (
+          widenedMember ||
+          (levels[level] > levels[inherited] &&
+            (parent !== stored.parent || level !== stored.access))
+        )
+          return failure(409, { code: 'conflict' });
+      }
+      if (person) {
+        const recipient = target.memberships[person.id];
+        if (
+          !recipient ||
+          recipient.revoked ||
+          recipient.role === 'owner' ||
+          canManage(stored, person.id)
+        )
+          return failure(400, { code: 'invalid' });
+        const parentAccess = stored.parent
+          ? viewerAccess(db, target, stored.parent, person.id)
+          : 'read';
+        const nextAccess =
+          person.access ?? (stored.access === 'inherit' ? parentAccess : stored.access);
+        if (stored.parent && levels[nextAccess] > levels[parentAccess] && !confirmed)
+          return failure(409, { code: 'conflict' });
+        if (person.access) (stored.grants ??= {})[person.id] = person.access;
+        else if (stored.grants) delete stored.grants[person.id];
+      } else {
+        stored.access = level;
+        stored.parent = parent;
+      }
       const entry = target.materials.find((item) => item.id === id)!;
-      entry.indent = !!parent;
+      entry.indent = !!stored.parent;
       entry.icon = effectiveAccess(db, target, id) === 'private' ? 'lock' : 'page';
       return HttpResponse.json(
         noteProjection(
@@ -353,6 +400,25 @@ export const handlers = [
           flags.has('reference-unconfigured'),
         ),
       );
+    });
+  }),
+  http.post('/api/workspaces/:id/pages/:pageId/children', async ({ request, params }) => {
+    const body = (await request.json()) as { title?: unknown };
+    const title = typeof body.title === 'string' ? body.title.trim() : '';
+    if (!title || title.length > 150) return failure(400, { code: 'invalid' });
+    return run(request, (db, account) => {
+      const target = db.workspaces[String(params.id)];
+      const membership = access(target, account);
+      if (membership instanceof Response) return membership;
+      const id = String(params.pageId);
+      if (
+        !account ||
+        !target.materials.some((entry) => entry.category === 'pages' && entry.id === id) ||
+        !canOpen(db, target, id, account) ||
+        viewerAccess(db, target, id, account) !== 'edit'
+      )
+        return failure(403, { code: 'denied' });
+      return HttpResponse.json(createChild(db, target, id, account, title));
     });
   }),
   http.post('/api/workspaces/:id/sessions', ({ request, params }) =>
@@ -380,7 +446,12 @@ export const handlers = [
           (!canOpen(db, target, session, account) || !readNote(db, target, session).session))
       )
         return failure(400, { code: 'invalid' });
-      const record = { id: crypto.randomUUID(), title: title.trim(), database, session };
+      const record = {
+        id: crypto.randomUUID(),
+        title: title.trim(),
+        database,
+        session,
+      };
       ((db.addedRecords ??= {})[target.id] ??= []).push(record);
       return HttpResponse.json(record);
     });
@@ -434,17 +505,21 @@ export const handlers = [
       return HttpResponse.json({ id: attachment, title: file.name });
     });
   }),
+  http.get('/api/workspaces/:id/attachments', ({ request, params }) =>
+    run(request, (db, account) => {
+      const target = db.workspaces[String(params.id)];
+      const membership = access(target, account);
+      if (membership instanceof Response) return membership;
+      return HttpResponse.json(account ? libraryFiles(db, target, account) : []);
+    }),
+  ),
   http.get('/api/workspaces/:id/attachments/:fileId', ({ request, params }) =>
     run(request, (db, account) => {
       const target = db.workspaces[String(params.id)];
       const membership = access(target, account);
       if (membership instanceof Response) return membership;
       const file = db.files?.[String(params.fileId)];
-      if (
-        !file ||
-        file.workspace !== target.id ||
-        (file.access === 'private' && file.owner !== account && membership.role !== 'owner')
-      )
+      if (!file || !account || !canReadAttachment(target, file, account))
         return failure(404, { code: 'missing' });
       return new HttpResponse(file.blob, {
         headers: { 'Content-Type': 'application/octet-stream' },

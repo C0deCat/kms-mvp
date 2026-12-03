@@ -3,12 +3,12 @@ import StarterKit from '@tiptap/starter-kit';
 import { useEffect, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
 import type { NoteBlock } from '@kms/contracts';
 
+const emptyHint = 'Начните писать или нажмите «/», чтобы вставить блок';
+
 const extensions = [
   StarterKit.configure({
     heading: false,
     blockquote: false,
-    bulletList: false,
-    orderedList: false,
     codeBlock: false,
     horizontalRule: false,
     link: false,
@@ -42,7 +42,8 @@ export function NoteText({
   const editor = useEditor({
     extensions,
     immediatelyRender: false,
-    content: content(block.text),
+    enableInputRules: false,
+    content: content(block.text, block.kind),
     editorProps: {
       attributes: {
         role: 'textbox',
@@ -51,18 +52,25 @@ export function NoteText({
         'data-note-text': block.id,
       },
     },
-    onUpdate: ({ editor }) => update.current(editor.getText({ blockSeparator: '\n' })),
+    onUpdate: ({ editor }) => update.current(editorText(editor)),
   });
 
   useEffect(() => {
-    if (editor && !editor.isDestroyed && editor.getText({ blockSeparator: '\n' }) !== block.text)
-      editor.commands.setContent(content(block.text), { emitUpdate: false });
-  }, [block.text, editor]);
+    if (!editor || editor.isDestroyed) return;
+    const document = content(block.text, block.kind);
+    if (
+      editorText(editor) !== block.text ||
+      editor.getJSON().content?.[0]?.type !== document.content[0]?.type
+    )
+      editor.commands.setContent(document, { emitUpdate: false });
+  }, [block.kind, block.text, editor]);
 
   useEffect(() => {
     if (!editor || editor.isDestroyed) return;
     editor.view.dom.setAttribute('tabindex', active ? '0' : '-1');
-  }, [active, editor]);
+    if (block.text) editor.view.dom.removeAttribute('aria-placeholder');
+    else editor.view.dom.setAttribute('aria-placeholder', emptyHint);
+  }, [active, block.text, editor]);
 
   return (
     <EditorContent
@@ -76,12 +84,36 @@ export function NoteText({
   );
 }
 
-function content(text: string) {
+function editorText(editor: NonNullable<ReturnType<typeof useEditor>>) {
+  const lines: string[] = [];
+  editor.state.doc.forEach((node) => {
+    if (node.type.name === 'bulletList' || node.type.name === 'orderedList') {
+      node.forEach((item) => lines.push(item.textBetween(0, item.content.size, '\n', '\n')));
+    } else lines.push(node.textBetween(0, node.content.size, '\n', '\n'));
+  });
+  const text = lines.join('\n');
+  const first = editor.state.doc.firstChild?.type.name;
+  return first === 'bulletList' || first === 'orderedList' ? text.replace(/\n+$/, '') : text;
+}
+
+function content(text: string, kind: NoteBlock['kind']) {
+  const lines = text.split('\n').map((line) => ({
+    type: 'paragraph',
+    content: line ? [{ type: 'text', text: line }] : [],
+  }));
   return {
     type: 'doc',
-    content: text.split('\n').map((line) => ({
-      type: 'paragraph',
-      content: line ? [{ type: 'text', text: line }] : [],
-    })),
+    content:
+      kind === 'bulletList' || kind === 'orderedList'
+        ? [
+            {
+              type: kind,
+              content: lines.map((line) => ({
+                type: 'listItem',
+                content: [line],
+              })),
+            },
+          ]
+        : lines,
   };
 }

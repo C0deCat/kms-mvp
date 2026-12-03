@@ -74,15 +74,19 @@ const pdf = createRoute({
     page: typeof raw.page === 'number' && Number.isSafeInteger(raw.page) ? raw.page : 1,
     from: typeof raw.from === 'string' ? raw.from : undefined,
     mark: typeof raw.mark === 'string' ? raw.mark : undefined,
+    region: typeof raw.region === 'string' ? raw.region : undefined,
   }),
   component: () => {
     const { workspaceId, book } = pdf.useParams();
-    const { page, from, mark } = pdf.useSearch() as {
+    const { page, from, mark, region } = pdf.useSearch() as {
       page: number;
       from?: string;
       mark?: string;
+      region?: string;
     };
-    return <WorkspaceScreen id={workspaceId} view={{ kind: 'pdf', book, page, from, mark }} />;
+    return (
+      <WorkspaceScreen id={workspaceId} view={{ kind: 'pdf', book, page, from, mark, region }} />
+    );
   },
 });
 

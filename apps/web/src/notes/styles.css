@@ -9,6 +9,21 @@
 }
 .note-body {
   margin: 20px 0;
+  margin-inline-start: max(0px, calc(64px - clamp(20px, 4vw, 56px)));
+}
+.note-block[data-drop]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  block-size: 2px;
+  background: var(--navy, #163a62);
+  pointer-events: none;
+}
+.note-block[data-drop="before"]::after {
+  inset-block-start: -1px;
+}
+.note-block[data-drop="after"]::after {
+  inset-block-end: -1px;
 }
 .note-block {
   position: relative;
@@ -37,6 +52,17 @@
   margin: 0;
   white-space: pre-wrap;
 }
+.note-text :is(ul, ol),
+.note-read-list {
+  margin-block: 0;
+  padding-inline-start: 1.4em;
+}
+.note-text .tiptap[aria-placeholder]::before {
+  content: attr(aria-placeholder);
+  position: absolute;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
 .note-text--heading {
   font-family: var(--font-serif, Georgia, serif);
   font-size: 1.4rem;
@@ -52,13 +78,8 @@
   margin: 0;
 }
 .note-popover {
-  position: absolute;
-  z-index: 10;
-  inset-block-start: 100%;
-  inset-inline-start: 0;
-}
-.note-popover--block-menu {
   position: fixed;
+  z-index: 10;
   inset: auto;
   width: max-content;
   max-width: calc(100vw - 16px);
@@ -66,7 +87,7 @@
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-menu);
 }
-.note-popover--block-menu .kms-menu {
+.note-popover .kms-menu {
   max-width: 100%;
   box-shadow: none;
 }
@@ -76,18 +97,33 @@
   gap: 8px;
   padding: 12px;
 }
+.note-page-access {
+  width: min(420px, calc(100vw - 16px));
+}
+.note-page-access .kms-access {
+  width: 100%;
+}
+.note-block-access {
+  width: min(340px, calc(100vw - 16px));
+}
 .note-settings label {
   display: grid;
   gap: 4px;
 }
-.note-picker ul {
+.note-picker-options {
   list-style: none;
   margin: 0;
   padding: 0;
   max-height: 240px;
   overflow: auto;
 }
-.note-picker [aria-selected='true'] button {
+.note-picker--insert {
+  width: min(320px, calc(100vw - 16px));
+}
+.note-picker--insert .note-picker-options {
+  max-height: min(54vh, 425px);
+}
+.note-picker [aria-selected="true"] button {
   background: var(--nav-soft, #e9eef5);
 }
 .note-picker .kms-menuitem {
