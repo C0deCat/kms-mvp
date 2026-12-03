@@ -534,7 +534,21 @@ export interface BacklinksProps {
   emptyText?: string;
 }
 
+export type BlockMenuAction =
+  | 'convert'
+  | 'access'
+  | 'duplicate'
+  | 'copy'
+  | 'link'
+  | 'moveUp'
+  | 'moveDown'
+  | 'delete';
+
 export interface BlockMenuProps {
+  onAction?: (action: BlockMenuAction) => void;
+  canConvert?: boolean;
+  canChangeAudience?: boolean;
+  copyBlock?: boolean;
   layout?: 'phone';
   label?: string;
   focusAccess?: boolean;

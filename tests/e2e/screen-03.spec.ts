@@ -7,7 +7,7 @@ test('S03-S1 keyboard moves between blocks and restores focus after the menu', a
   const blocks = page.getByRole('textbox', { name: 'Заметка', exact: true });
   await blocks.first().focus();
   await blocks.first().press('Control+/');
-  await expect(page.getByRole('menuitem', { name: 'Дублировать' })).toBeFocused();
+  await expect(page.getByRole('menuitem', { name: 'Превратить в…' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(blocks.first()).toBeFocused();
   await page.keyboard.press('ArrowDown');
@@ -228,7 +228,8 @@ test('S03-S10 duplicate, convert, copy and direct block links preserve the audie
   await page.getByRole('menuitem', { name: 'Дублировать' }).click();
   await expect(page.getByText('Только Вика', { exact: true })).toHaveCount(2);
   await block.getByRole('textbox').press('Control+/');
-  await page.getByRole('menuitem', { name: 'Превратить в заголовок' }).click();
+  await page.getByRole('menuitem', { name: 'Превратить в…' }).click();
+  await page.getByRole('menuitem', { name: 'Заголовок', exact: true }).click();
   await expect(block.getByRole('heading')).toHaveText('Тайный ход под архивом.');
   await block.getByRole('textbox').press('Control+/');
   await page.getByRole('menuitem', { name: 'Копировать блок' }).click();
@@ -299,4 +300,40 @@ test('S03-S9 a reference service entry pastes as a quote without a role', async 
     'href',
     service!,
   );
+});
+
+test('S03-S1 Catalog block menu stays anchored and closes outside or from its handle', async ({
+  page,
+}) => {
+  await page.goto(world + '?scenario=owner');
+  const block = page.locator('#block-body');
+  const handle = block.getByRole('button', { name: 'Действия с блоком' });
+  const menu = page.getByRole('menu', { name: 'Действия с блоком' });
+  await block.hover();
+  await handle.click();
+  await expect(menu.getByRole('menuitem', { name: 'Превратить в…' })).toBeFocused();
+  await expect(menu.getByRole('menuitem', { name: 'Переместить выше' })).toBeDisabled();
+  await expect(menu.locator('button svg')).toHaveCount(8);
+  await menu.getByRole('menuitem', { name: 'Превратить в…' }).press('Enter');
+  const submenu = page.getByRole('menu', { name: 'Превратить в…' });
+  await expect(submenu.getByRole('menuitem', { name: 'Текст', exact: true })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(menu.getByRole('menuitem', { name: 'Превратить в…' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(handle).toBeFocused();
+  await handle.click();
+  await expect(menu).toBeVisible();
+  await handle.click();
+  await expect(menu).toHaveCount(0);
+  await handle.click();
+  await page.getByRole('heading', { name: 'Мир Вейрмута' }).click();
+  await expect(menu).toHaveCount(0);
+
+  await page.setViewportSize({ width: 1000, height: 380 });
+  await block.getByRole('textbox').press('Control+/');
+  await expect(menu).toBeVisible();
+  const bounds = await menu.boundingBox();
+  expect(bounds!.y).toBeGreaterThanOrEqual(0);
+  const popup = await page.locator('.note-popover--block-menu').boundingBox();
+  expect(popup!.y + popup!.height).toBeLessThanOrEqual(380);
 });

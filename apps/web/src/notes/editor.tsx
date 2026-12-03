@@ -1,7 +1,14 @@
-import { useEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ClipboardEvent,
+  type KeyboardEvent,
+} from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
-import { Backlinks, Button, Icon, PageHeader } from '@kms/ui';
+import { Backlinks, BlockMenu, Button, Icon, PageHeader } from '@kms/ui';
 import type { ApiFailure, Note, NoteBlock, Workspace } from '@kms/contracts';
 import { getAccount, request, requestAttachment } from '../api';
 import { address } from '../scenarios';
@@ -17,7 +24,7 @@ import { NoteText } from './text';
 import './styles.css';
 
 type Popup = {
-  type: 'insert' | 'block' | 'card' | 'view' | 'role' | 'audience';
+  type: 'insert' | 'block' | 'convert' | 'card' | 'view' | 'role' | 'audience';
   id: string;
   at?: number;
 };
@@ -139,14 +146,59 @@ export function NoteEditor({
     window.document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'center' });
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (
       popup?.type === 'block' ||
+      popup?.type === 'convert' ||
       popup?.type === 'role' ||
       popup?.type === 'audience' ||
       popup?.type === 'view'
     )
-      popover.current?.querySelector<HTMLElement>('button, select')?.focus();
+      popover.current
+        ?.querySelector<HTMLElement>('button:not(:disabled), select')
+        ?.focus({ preventScroll: true });
+  }, [popup]);
+
+  useLayoutEffect(() => {
+    if (!popup || !['block', 'convert'].includes(popup.type)) return;
+    const menu = popover.current;
+    const anchor = trigger.current;
+    if (!menu || !anchor) return;
+
+    function position() {
+      if (!menu || !anchor) return;
+      const rect = anchor.getBoundingClientRect();
+      const margin = 8;
+      const below = window.innerHeight - rect.bottom - margin;
+      const above = rect.top - margin;
+      const openAbove = menu.scrollHeight > below && above > below;
+      menu.style.maxHeight = Math.max(0, openAbove ? above : below) + 'px';
+      const height = menu.getBoundingClientRect().height;
+      const block = anchor.closest('.note-block')?.getBoundingClientRect();
+      const left = block?.left ?? rect.left;
+      menu.style.left =
+        Math.max(margin, Math.min(left, window.innerWidth - margin - menu.offsetWidth)) + 'px';
+      menu.style.top = (openAbove ? Math.max(margin, rect.top - height) : rect.bottom) + 'px';
+    }
+
+    function dismiss(event: PointerEvent) {
+      if (
+        event.target instanceof Node &&
+        !menu?.contains(event.target) &&
+        !anchor?.contains(event.target)
+      )
+        setPopup(undefined);
+    }
+
+    position();
+    window.addEventListener('resize', position);
+    window.addEventListener('scroll', position, true);
+    document.addEventListener('pointerdown', dismiss, true);
+    return () => {
+      window.removeEventListener('resize', position);
+      window.removeEventListener('scroll', position, true);
+      document.removeEventListener('pointerdown', dismiss, true);
+    };
   }, [popup]);
 
   function patch(target: string, changes: Partial<NoteBlock>, immediate = false) {
@@ -164,6 +216,10 @@ export function NoteEditor({
   }
 
   function open(type: Popup['type'], target: string, element?: HTMLElement, at?: number) {
+    if (type === 'block' && popup?.type === 'block' && popup.id === target) {
+      close();
+      return;
+    }
     trigger.current = element ?? null;
     if (type === 'view') setSource('npc');
     setPopup({ type, id: target, at });
@@ -457,91 +513,76 @@ export function NoteEditor({
           </label>
         </div>
       );
-    const actions =
-      popup.type === 'role'
-        ? [
-            {
-              label: 'Без роли',
-              run: () => patch(item.id, { replaces: false }),
-            },
-            {
-              label: 'Заменяет',
-              run: () => patch(item.id, { replaces: true }),
-            },
-          ]
-        : [
-            {
-              label: 'Дублировать',
-              run: () => insert(item.id, { ...item, id: crypto.randomUUID() }),
-            },
-            ...(textBlock(item)
-              ? [
-                  {
-                    label: item.kind === 'text' ? 'Превратить в заголовок' : 'Превратить в текст',
-                    run: () =>
-                      patch(item.id, {
-                        kind: item.kind === 'text' ? 'heading' : 'text',
-                      }),
-                  },
-                ]
-              : []),
-            {
-              label: 'Копировать блок',
-              run: () => void copyText(copyToken(item), 'Блок скопирован'),
-            },
-            {
-              label: 'Скопировать ссылку на блок',
-              run: () =>
-                void copyText(
-                  location.origin + materialPath(workspace.id, id) + '#block-' + item.id,
-                  'Ссылка на блок скопирована',
-                ),
-            },
-            ...(data.canManage || !item.audience || item.restrictedBy === getAccount()
-              ? [
-                  {
-                    label: 'Кто видит блок',
-                    run: () => setPopup({ type: 'audience', id: item.id }),
-                  },
-                ]
-              : []),
-            {
-              label: 'Удалить блок',
-              run: () => {
-                const remaining = latest.current.filter((entry) => entry.id !== item.id);
-                const next = remaining.find(textBlock) ?? newBlock();
-                save.change(remaining.includes(next) ? remaining : [...remaining, next]);
-                focusBlock(next.id);
-              },
-            },
-          ];
+    if (popup.type === 'block') {
+      const index = blocks.findIndex((entry) => entry.id === item.id);
+      return (
+        <BlockMenu
+          first={index === 0}
+          last={index === blocks.length - 1}
+          canConvert={textBlock(item)}
+          canChangeAudience={data.canManage || !item.audience || item.restrictedBy === getAccount()}
+          copyBlock
+          onAction={(action) => {
+            if (action === 'convert' || action === 'access') {
+              setPopup({ ...popup, type: action === 'convert' ? 'convert' : 'audience' });
+              return;
+            }
+            if (action === 'moveUp' || action === 'moveDown') {
+              setPopup(undefined);
+              move(item, action === 'moveUp' ? -1 : 1);
+              return;
+            }
+            if (action === 'delete') {
+              const remaining = latest.current.filter((entry) => entry.id !== item.id);
+              const next = remaining[index] ?? remaining.at(-1) ?? newBlock();
+              setPopup(undefined);
+              save.change(remaining.includes(next) ? remaining : [...remaining, next]);
+              focusBlock(next.id);
+              return;
+            }
+            close();
+            if (action === 'duplicate') insert(item.id, { ...item, id: crypto.randomUUID() });
+            else if (action === 'copy') void copyText(copyToken(item), 'Блок скопирован');
+            else if (action === 'link')
+              void copyText(
+                location.origin + materialPath(workspace.id, id) + '#block-' + item.id,
+                'Ссылка на блок скопирована',
+              );
+          }}
+        />
+      );
+    }
+
+    const converting = popup.type === 'convert';
+    const actions = converting
+      ? [
+          { label: 'Текст', icon: 'text', run: () => patch(item.id, { kind: 'text' }) },
+          { label: 'Заголовок', icon: 'page', run: () => patch(item.id, { kind: 'heading' }) },
+        ]
+      : [
+          { label: 'Без роли', icon: 'quote', run: () => patch(item.id, { replaces: false }) },
+          { label: 'Заменяет', icon: 'link', run: () => patch(item.id, { replaces: true }) },
+        ];
     return (
       <div
-        className="kms-menu note-settings"
+        className="kms-menu kms-menu--compact"
         role="menu"
-        aria-label={popup.type === 'role' ? 'Роль ссылки' : 'Действия с блоком'}
-        onKeyDown={(event) => {
-          if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
-          event.preventDefault();
-          const buttons = [...event.currentTarget.querySelectorAll('button')];
-          const current = buttons.indexOf(event.target as HTMLButtonElement);
-          buttons[
-            (current + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length
-          ]?.focus();
-        }}
+        aria-label={converting ? 'Превратить в…' : 'Роль ссылки'}
       >
         {actions.map((action) => (
           <button
             type="button"
             className="kms-menuitem"
             role="menuitem"
+            tabIndex={-1}
             key={action.label}
             onClick={() => {
               close();
               action.run();
             }}
           >
-            {action.label}
+            <Icon name={action.icon} size={16} />
+            <span>{action.label}</span>
           </button>
         ))}
       </div>
@@ -653,6 +694,10 @@ export function NoteEditor({
                     type="button"
                     className="kms-block__btn"
                     aria-label="Действия с блоком"
+                    aria-haspopup="menu"
+                    aria-expanded={
+                      popup?.id === item.id && ['block', 'convert'].includes(popup.type)
+                    }
                     tabIndex={-1}
                     onClick={(event) => open('block', item.id, event.currentTarget)}
                   >
@@ -717,12 +762,40 @@ export function NoteEditor({
               {popup?.id === item.id && (
                 <div
                   ref={popover}
-                  className="note-popover"
+                  className={
+                    'note-popover' +
+                    (['block', 'convert'].includes(popup.type) ? ' note-popover--block-menu' : '')
+                  }
                   onKeyDown={(event) => {
                     if (event.key === 'Escape' && !event.defaultPrevented) {
                       event.preventDefault();
-                      close();
+                      if (popup.type === 'convert') setPopup({ ...popup, type: 'block' });
+                      else close(popup.id, popup.at);
+                      return;
                     }
+                    const menu = (event.target as HTMLElement).closest('[role="menu"]');
+                    if (!menu || event.defaultPrevented) return;
+                    if (event.key === 'Tab') {
+                      setPopup(undefined);
+                      return;
+                    }
+                    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+                    event.preventDefault();
+                    const items = [
+                      ...menu.querySelectorAll<HTMLButtonElement>(
+                        'button[role="menuitem"]:not(:disabled)',
+                      ),
+                    ];
+                    const current = items.indexOf(event.target as HTMLButtonElement);
+                    const next =
+                      event.key === 'Home'
+                        ? 0
+                        : event.key === 'End'
+                          ? items.length - 1
+                          : (current + (event.key === 'ArrowDown' ? 1 : -1) + items.length) %
+                            items.length;
+                    items[next]?.focus({ preventScroll: true });
+                    items[next]?.scrollIntoView({ block: 'nearest' });
                   }}
                 >
                   {renderPopup(item)}

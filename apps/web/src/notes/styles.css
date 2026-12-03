@@ -57,6 +57,19 @@
   inset-block-start: 100%;
   inset-inline-start: 0;
 }
+.note-popover--block-menu {
+  position: fixed;
+  inset: auto;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-menu);
+}
+.note-popover--block-menu .kms-menu {
+  max-width: 100%;
+  box-shadow: none;
+}
 .note-picker,
 .note-settings {
   display: grid;

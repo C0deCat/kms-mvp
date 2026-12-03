@@ -2033,11 +2033,17 @@
           ]
         }
       );
-    function item(icon, label, extra) {
+    function item(action, icon, label, extra) {
       return h(
         "button",
         Object.assign(
-          { type: "button", role: "menuitem", className: "kms-menuitem", tabIndex: -1 },
+          {
+            type: "button",
+            role: "menuitem",
+            className: "kms-menuitem",
+            tabIndex: -1,
+            onClick: props.onAction ? () => props.onAction?.(action) : void 0
+          },
           extra
         ),
         /* @__PURE__ */ h(
@@ -2060,16 +2066,17 @@
         className: "kms-menu kms-menu--compact",
         style: { width: 260 }
       },
-      item("text", "\u041F\u0440\u0435\u0432\u0440\u0430\u0442\u0438\u0442\u044C \u0432\u2026", { "aria-haspopup": "menu" }),
-      item("lock", "\u041A\u0442\u043E \u0432\u0438\u0434\u0438\u0442 \u0431\u043B\u043E\u043A\u2026", {
+      props.canConvert !== false && item("convert", "text", "\u041F\u0440\u0435\u0432\u0440\u0430\u0442\u0438\u0442\u044C \u0432\u2026", { "aria-haspopup": "menu" }),
+      props.canChangeAudience !== false && item("access", "lock", "\u041A\u0442\u043E \u0432\u0438\u0434\u0438\u0442 \u0431\u043B\u043E\u043A\u2026", {
         "aria-haspopup": "dialog",
         "data-focused": props.focusAccess ? "true" : void 0
       }),
-      item("copy", "\u0414\u0443\u0431\u043B\u0438\u0440\u043E\u0432\u0430\u0442\u044C"),
-      item("link", "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u0441\u044B\u043B\u043A\u0443 \u043D\u0430 \u0431\u043B\u043E\u043A"),
+      item("duplicate", "copy", "\u0414\u0443\u0431\u043B\u0438\u0440\u043E\u0432\u0430\u0442\u044C"),
+      props.copyBlock && item("copy", "copy", "\u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0431\u043B\u043E\u043A"),
+      item("link", "link", "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u0441\u044B\u043B\u043A\u0443 \u043D\u0430 \u0431\u043B\u043E\u043A"),
       /* @__PURE__ */ h("div", { role: "separator", className: "kms-menu__sep" }),
-      item("arrowUp", "\u041F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u0442\u044C \u0432\u044B\u0448\u0435", { disabled: props.first }),
-      item("arrowDown", "\u041F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u0442\u044C \u043D\u0438\u0436\u0435", { disabled: props.last }),
+      item("moveUp", "arrowUp", "\u041F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u0442\u044C \u0432\u044B\u0448\u0435", { disabled: props.first }),
+      item("moveDown", "arrowDown", "\u041F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u0442\u044C \u043D\u0438\u0436\u0435", { disabled: props.last }),
       /* @__PURE__ */ h("div", { role: "separator", className: "kms-menu__sep" }),
       /* @__PURE__ */ h(
         "button",
@@ -2077,7 +2084,8 @@
           type: "button",
           role: "menuitem",
           className: "kms-menuitem kms-menuitem--danger",
-          tabIndex: -1
+          tabIndex: -1,
+          onClick: props.onAction ? () => props.onAction?.("delete") : void 0
         },
         /* @__PURE__ */ h(Icon, { name: "trash", size: 16, strokeWidth: 1.7 }),
         "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0431\u043B\u043E\u043A"

@@ -1,7 +1,7 @@
 import { Icon } from '../Icon/index';
 import { SheetMenu } from '../SheetMenu/index';
 import { h } from '../lib/react';
-import type { BlockMenuProps } from '../types';
+import type { BlockMenuAction, BlockMenuProps } from '../types';
 
 export function BlockMenu(props: BlockMenuProps) {
   if (props.layout === 'phone')
@@ -22,6 +22,7 @@ export function BlockMenu(props: BlockMenuProps) {
       />
     );
   function item(
+    action: BlockMenuAction,
     icon: string,
     label: string,
     extra?: { danger?: boolean; [name: string]: unknown },
@@ -29,7 +30,13 @@ export function BlockMenu(props: BlockMenuProps) {
     return h(
       'button',
       Object.assign(
-        { type: 'button', role: 'menuitem', className: 'kms-menuitem', tabIndex: -1 },
+        {
+          type: 'button',
+          role: 'menuitem',
+          className: 'kms-menuitem',
+          tabIndex: -1,
+          onClick: props.onAction ? () => props.onAction?.(action) : undefined,
+        },
         extra,
       ),
       <Icon
@@ -48,22 +55,26 @@ export function BlockMenu(props: BlockMenuProps) {
       className={'kms-menu kms-menu--compact'}
       style={{ width: 260 }}
     >
-      {item('text', 'Превратить в…', { 'aria-haspopup': 'menu' })}
-      {item('lock', 'Кто видит блок…', {
-        'aria-haspopup': 'dialog',
-        'data-focused': props.focusAccess ? 'true' : undefined,
-      })}
-      {item('copy', 'Дублировать')}
-      {item('link', 'Скопировать ссылку на блок')}
+      {props.canConvert !== false &&
+        item('convert', 'text', 'Превратить в…', { 'aria-haspopup': 'menu' })}
+      {props.canChangeAudience !== false &&
+        item('access', 'lock', 'Кто видит блок…', {
+          'aria-haspopup': 'dialog',
+          'data-focused': props.focusAccess ? 'true' : undefined,
+        })}
+      {item('duplicate', 'copy', 'Дублировать')}
+      {props.copyBlock && item('copy', 'copy', 'Копировать блок')}
+      {item('link', 'link', 'Скопировать ссылку на блок')}
       <div role={'separator'} className={'kms-menu__sep'} />
-      {item('arrowUp', 'Переместить выше', { disabled: props.first })}
-      {item('arrowDown', 'Переместить ниже', { disabled: props.last })}
+      {item('moveUp', 'arrowUp', 'Переместить выше', { disabled: props.first })}
+      {item('moveDown', 'arrowDown', 'Переместить ниже', { disabled: props.last })}
       <div role={'separator'} className={'kms-menu__sep'} />
       <button
         type={'button'}
         role={'menuitem'}
         className={'kms-menuitem kms-menuitem--danger'}
         tabIndex={-1}
+        onClick={props.onAction ? () => props.onAction?.('delete') : undefined}
       >
         <Icon name={'trash'} size={16} strokeWidth={1.7} />
         {'Удалить блок'}
