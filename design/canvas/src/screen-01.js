@@ -59,14 +59,14 @@ const column = (...parts) => '<div style="display: flex; flex-direction: column;
 const nextSession = (player) => k('Widget', { style: HALF, title: 'Ближайшая сессия', kind: 'Первая запись', subtitle: '{{nextSub}}' },
   k('RecordCard', { callNumber: 'СЕС 014', title: 'Сессия 14 · Затопленный архив', properties: '{{sessionProps}}' })
   + '<div class="kms-actions">' + button('Открыть сессию', { href: '#' }) + (player ? '' : button('Экран мастера', { variant: 'secondary', icon: 'board', href: '#artboard-DS-Board-Gm' })) + '</div>');
-const recent = k('Widget', { style: HALF, kind: 'Недавние материалы', subtitle: 'Все участники · все типы', actionLabel: 'Все изменения' }, k('CallNumberList', { items: '{{recent}}' }));
-const npcTable = k('Widget', { style: FULL, width: 'full', title: 'НПС сессии 14', kind: 'Представление базы', subtitle: '{{npcSub}}', toolsInHeader: true },
+const recent = k('Widget', { style: HALF, appearance: 'inline', kind: 'Недавние материалы', subtitle: 'Все участники · все типы', actionLabel: 'Все изменения' }, k('CallNumberList', { items: '{{recent}}' }));
+const npcTable = k('Widget', { style: FULL, appearance: 'inline', width: 'full', title: 'НПС сессии 14', kind: 'Представление базы', subtitle: '{{npcSub}}', toolsInHeader: true },
   '<div class="kms-widget__tools">' + k('Chip', { active: true, icon: 'filter' }, 'Сессия: Сессия 14') + k('Chip', {}, 'Сортировка: изменено') + k('SplitButton', {}, 'Новая') + '</div>'
   + k('DataTable', { columns: '{{cols}}', rows: '{{rows}}', count: '{{four}}' }));
 const chronicle = k('Widget', { style: HALF, title: 'Хроника кампании', kind: 'Предпросмотр страницы', subtitle: 'Предпросмотр страницы · изменено 2 дня назад, Вика', actionLabel: 'Открыть страницу' },
   k('PagePreview', { heading: 'Сессия 13 · Соляные ворота', more: 'Ещё 3 раздела на странице' },
     '<p>Отряд добрался до Соляных ворот к закату. <a href="#">Илмар Ворс</a> согласился провести их в нижний город, но потребовал печать <a href="#">Гильдии соли</a> в обмен на молчание.</p>'));
-const pins = (hidden) => k('Widget', { style: HALF, title: 'Под рукой', kind: 'Закреплённые ссылки', subtitle: 'Закреплённые ссылки' },
+const pins = (hidden) => k('Widget', { style: HALF, appearance: 'inline', title: 'Под рукой', kind: 'Закреплённые ссылки', subtitle: 'Закреплённые ссылки' },
   k('PinnedLinks', { items: '{{pins}}', hiddenCount: hidden ? '{{one}}' : undefined }));
 
 const campaignVals = {
@@ -143,7 +143,7 @@ const newHome = column(created, header('Маяк Отлива'),
   homeSection(k('HomeIntro'),
     k('Widget', { style: HALF, title: 'Ближайшая сессия', kind: 'Первая запись', subtitle: '{{nextSub}}' },
       k('EmptyState', { icon: 'calendar', title: 'Нет предстоящих сессий', description: 'Здесь появится первая сессия с датой позже сегодняшней.' }, button('Новая сессия', { icon: 'plus' })))
-    + k('Widget', { style: HALF, kind: 'Недавние материалы', subtitle: 'Все участники · все типы' },
+    + k('Widget', { style: HALF, appearance: 'inline', kind: 'Недавние материалы', subtitle: 'Все участники · все типы' },
       k('EmptyState', { icon: 'clock', title: 'Пока пусто', description: 'Здесь появятся страницы, записи и файлы, которые участники открывают или меняют.' }))
     + pins()));
 
@@ -176,14 +176,14 @@ const W = 'flex: 1 1 100%; min-width: 0';
 const phoneNext = k('Widget', { style: W, title: 'Ближайшая сессия', kind: 'Первая запись', subtitle: '{{nextSub}}' },
   k('RecordCard', { callNumber: 'СЕС 014', title: 'Сессия 14 · Затопленный архив', properties: '{{sessionProps}}' })
   + '<div class="kms-actions">' + button('Открыть сессию', { href: '#' }) + button('Экран мастера', { variant: 'secondary', icon: 'board', href: '#artboard-DS-Board-Phone-Gm' }) + '</div>');
-const phoneRecent = k('Widget', { style: W, kind: 'Недавние материалы', subtitle: 'Все участники · все типы', actionLabel: 'Все изменения' }, k('CallNumberList', { items: '{{recent}}' }));
-const phoneNpc = k('Widget', { style: W, width: 'full', title: 'НПС сессии 14', kind: 'Представление базы', subtitle: '{{npcSub}}', toolsInHeader: true },
+const phoneRecent = k('Widget', { style: W, appearance: 'inline', kind: 'Недавние материалы', subtitle: 'Все участники · все типы', actionLabel: 'Все изменения' }, k('CallNumberList', { items: '{{recent}}' }));
+const phoneNpc = k('Widget', { style: W, appearance: 'inline', width: 'full', title: 'НПС сессии 14', kind: 'Представление базы', subtitle: '{{npcSub}}', toolsInHeader: true },
   '<div class="kms-widget__tools">' + k('Chip', { active: true, icon: 'filter' }, 'Сессия: Сессия 14') + k('Chip', {}, 'Сортировка: изменено') + k('SplitButton', {}, 'Новая') + '</div>'
   + k('DataTable', { layout: 'phone', columns: '{{cols}}', rows: '{{rows}}', count: '{{four}}' }));
 const phoneChronicle = k('Widget', { style: W, title: 'Хроника кампании', kind: 'Предпросмотр страницы', subtitle: 'Предпросмотр страницы · изменено 2 дня назад, Вика', actionLabel: 'Открыть страницу' },
   k('PagePreview', { heading: 'Сессия 13 · Соляные ворота', more: 'Ещё 3 раздела на странице' },
     '<p>Отряд добрался до Соляных ворот к закату. <a href="#">Илмар Ворс</a> согласился провести их в нижний город, но потребовал печать <a href="#">Гильдии соли</a> в обмен на молчание.</p>'));
-const phonePins = k('Widget', { style: W, title: 'Под рукой', kind: 'Закреплённые ссылки', subtitle: 'Закреплённые ссылки' }, k('PinnedLinks', { layout: 'phone', items: '{{pins}}' }));
+const phonePins = k('Widget', { style: W, appearance: 'inline', title: 'Под рукой', kind: 'Закреплённые ссылки', subtitle: 'Закреплённые ссылки' }, k('PinnedLinks', { layout: 'phone', items: '{{pins}}' }));
 const phoneHome = phoneField + homeSection(k('HomeIntro'), phoneNext + phoneRecent + phoneNpc + phoneChronicle + phonePins);
 
 // Edit mode in one column: no width control; reorder through the widget's sheet or by dragging the handle.
@@ -194,10 +194,10 @@ const phoneEdit = (menuOpen) => '<section aria-labelledby="pe-home" style="displ
   + '<ol aria-label="Виджеты главной" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">'
   + phoneEditing({ title: 'Ближайшая сессия', kind: 'Первая запись', subtitle: '{{nextSub}}', first: true },
     k('RecordCard', { callNumber: 'СЕС 014', title: 'Сессия 14 · Затопленный архив', properties: '{{sessionProps}}' }))
-  + phoneEditing({ kind: 'Недавние материалы', subtitle: 'Все участники · все типы', actionLabel: 'Все изменения' }, k('CallNumberList', { items: '{{recent}}' }))
-  + phoneEditing({ width: 'full', title: 'НПС сессии 14', kind: 'Представление базы', subtitle: '{{npcSub}}', menuOpen: menuOpen === 'widget' },
+  + phoneEditing({ appearance: 'inline', kind: 'Недавние материалы', subtitle: 'Все участники · все типы', actionLabel: 'Все изменения' }, k('CallNumberList', { items: '{{recent}}' }))
+  + phoneEditing({ appearance: 'inline', width: 'full', title: 'НПС сессии 14', kind: 'Представление базы', subtitle: '{{npcSub}}', menuOpen: menuOpen === 'widget' },
     k('DataTable', { layout: 'phone', columns: '{{cols}}', rows: '{{rows}}', count: '{{four}}' }))
-  + phoneEditing({ title: 'Под рукой', kind: 'Закреплённые ссылки', subtitle: 'Закреплённые ссылки', last: true }, k('PinnedLinks', { layout: 'phone', items: '{{pins}}' }))
+  + phoneEditing({ appearance: 'inline', title: 'Под рукой', kind: 'Закреплённые ссылки', subtitle: 'Закреплённые ссылки', last: true }, k('PinnedLinks', { layout: 'phone', items: '{{pins}}' }))
   + '</ol>' + k('AddWidgetPanel') + '</section>';
 
 const phoneWorkspaces = [
@@ -259,12 +259,12 @@ export function boards() {
     board('DS-Home-CreateError', 'Новое пространство · ошибка', 1560, withDialog(createDialog('error')), { ...campaignVals, templates }, campaign),
     board('DS-Home-New', 'Новое пространство · главная из шаблона', 900, newHome, newVals, { sidebarHtml: templateSidebar, width: 1120, padding: MAIN_PADDING }),
     board('DS-Home-Member', 'Первая главная участника', 1060, memberHome, memberVals, { sidebarHtml: campaignSidebar(true), width: 1120, padding: MAIN_PADDING }),
-    phoneBoard('DS-Home-Phone', 'Главная · телефон', 3416, { bar: phoneBar(), body: phoneHome }, phoneVals),
+    phoneBoard('DS-Home-Phone', 'Главная · телефон', 3163, { bar: phoneBar(), body: phoneHome }, phoneVals),
     phoneBoard('DS-Home-Phone-Drawer', 'Главная · телефон, боковая панель', 844, { bar: phoneBar({ drawerOpen: true }), body: phoneHome, overlay: drawer }, phoneVals),
     phoneBoard('DS-Home-Phone-Switch', 'Главная · телефон, смена пространства', 844, { bar: phoneBar({ switcherOpen: true }), body: phoneHome,
       overlay: k('BottomSheet', { title: 'Пространства', flush: true }, k('SheetMenu', { label: 'Ваши пространства', items: '{{phoneWorkspaces}}' })) }, { ...phoneVals, phoneWorkspaces }),
     phoneBoard('DS-Home-Phone-Create', 'Главная · телефон, новое пространство', 844, { bar: phoneBar(), body: phoneHome, overlay: phoneCreate }, { ...phoneVals, templates }),
-    phoneBoard('DS-Home-Phone-Edit', 'Главная · телефон, настройка', 3768, { bar: phoneBar(), body: phoneEditBody() }, phoneVals),
+    phoneBoard('DS-Home-Phone-Edit', 'Главная · телефон, настройка', 3679, { bar: phoneBar(), body: phoneEditBody() }, phoneVals),
     phoneBoard('DS-Home-Phone-Widget', 'Главная · телефон, действия с виджетом', 844, { bar: phoneBar(), body: phoneEditBody('widget'), overlay: widgetSheet }, { ...phoneVals, widgetActions }),
     phoneBoard('DS-Home-Phone-EditMore', 'Главная · телефон, главная по умолчанию', 844, { bar: phoneBar(), body: phoneEditBody('bar'), overlay: editMore }, { ...phoneVals, editActions }),
     phoneBoard('DS-Home-Phone-Reset', 'Главная · телефон, вернуть главную', 844, { bar: phoneBar(), body: phoneEditBody(), overlay: resetSheet }, phoneVals),

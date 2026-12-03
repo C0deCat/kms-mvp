@@ -35,3 +35,5 @@ Follow [`$design-system-component`](../../.agents/skills/design-system-component
 At the start of the sync, compare the published files of both artifacts with the repository and read back anything that changed on claude.ai.
 
 See [ADR 0059](../decisions/0059-shared-catalog-density.md) for the shared desktop and phone density changes.
+
+[ADR 0060](../decisions/0060-collections-on-page-surface.md) sets file lists, database tables, and linked views on the page surface. Collection widgets use the inline appearance with a dashed reorder boundary in edit mode.

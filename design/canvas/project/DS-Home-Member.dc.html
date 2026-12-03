@@ -67,7 +67,7 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.Button" href="#">Открыть сессию</x-import>
 </div></x-import>
 
-    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" kind="Недавние материалы" subtitle="Все участники · все типы" action-label="Все изменения">
+    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" appearance="inline" kind="Недавние материалы" subtitle="Все участники · все типы" action-label="Все изменения">
     <x-import component-from-global-scope="Kms.CallNumberList" items="{{recent}}"></x-import>
 </x-import>
 
@@ -75,7 +75,7 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.PagePreview" heading="Сессия 13 · Соляные ворота" more="Ещё 3 раздела на странице"><p>Отряд добрался до Соляных ворот к закату. <a href="#">Илмар Ворс</a> согласился провести их в нижний город, но потребовал печать <a href="#">Гильдии соли</a> в обмен на молчание.</p></x-import>
 </x-import>
 
-    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="Под рукой" kind="Закреплённые ссылки" subtitle="Закреплённые ссылки">
+    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" appearance="inline" title="Под рукой" kind="Закреплённые ссылки" subtitle="Закреплённые ссылки">
     <x-import component-from-global-scope="Kms.PinnedLinks" items="{{pins}}" hidden-count="{{one}}"></x-import>
 </x-import>
 </div></section></div>

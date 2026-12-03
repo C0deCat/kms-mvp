@@ -35,11 +35,11 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.Button" variant="secondary" icon="board" href="#artboard-DS-Board-Phone-Gm">Экран мастера</x-import>
 </div></x-import>
 
-    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" kind="Недавние материалы" subtitle="Все участники · все типы" action-label="Все изменения">
+    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" appearance="inline" kind="Недавние материалы" subtitle="Все участники · все типы" action-label="Все изменения">
     <x-import component-from-global-scope="Kms.CallNumberList" items="{{recent}}"></x-import>
 </x-import>
 
-    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" width="full" title="НПС сессии 14" kind="Представление базы" subtitle="{{npcSub}}" tools-in-header="{{yes}}"><div class="kms-widget__tools">
+    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" appearance="inline" width="full" title="НПС сессии 14" kind="Представление базы" subtitle="{{npcSub}}" tools-in-header="{{yes}}"><div class="kms-widget__tools">
     <x-import component-from-global-scope="Kms.Chip" active="{{yes}}" icon="filter">Сессия: Сессия 14</x-import>
 
     <x-import component-from-global-scope="Kms.Chip">Сортировка: изменено</x-import>
@@ -53,7 +53,7 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.PagePreview" heading="Сессия 13 · Соляные ворота" more="Ещё 3 раздела на странице"><p>Отряд добрался до Соляных ворот к закату. <a href="#">Илмар Ворс</a> согласился провести их в нижний город, но потребовал печать <a href="#">Гильдии соли</a> в обмен на молчание.</p></x-import>
 </x-import>
 
-    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" title="Под рукой" kind="Закреплённые ссылки" subtitle="Закреплённые ссылки">
+    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" appearance="inline" title="Под рукой" kind="Закреплённые ссылки" subtitle="Закреплённые ссылки">
     <x-import component-from-global-scope="Kms.PinnedLinks" layout="phone" items="{{pins}}"></x-import>
 </x-import>
 </div></section>
@@ -63,7 +63,7 @@ body{margin:0;background:var(--ground)}
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3416}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3163}}'>
 class Component extends DCLogic {
   renderVals() {
     return {

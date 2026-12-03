@@ -14,8 +14,8 @@
   "lastChange": {
     "by": "Claude",
     "via": "Claude Code",
-    "at": "2026-12-03T06:35:35Z",
-    "note": "Compact layouts for shared catalog components (ADR 0059)."
+    "at": "2026-12-03T07:09:43Z",
+    "note": "Embed tables and lists in their page surfaces (ADR 0060)."
   },
   "layout": "files",
   "libraries": [

@@ -7,3 +7,5 @@ The name column has a minimum width of 248 px (184 px when `compact`), which kee
 With layout="phone", files are a vertical list. The name opens the file details and the row shows text and access states. Size, date, and linked pages are available on the file page.
 
 Desktop rows show the first linked page and a count of any others. FilePeek shows the full list. The phone file row is one link containing the title, format, text state, and access.
+
+Tables and phone lists use the page surface. Horizontal separators distinguish rows, and the phone list's file icons and total align with the page gutter.

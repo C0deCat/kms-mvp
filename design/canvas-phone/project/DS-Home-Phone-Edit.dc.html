@@ -33,15 +33,15 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.RecordCard" call-number="СЕС 014" title="Сессия 14 · Затопленный архив" properties="{{sessionProps}}"></x-import>
 </x-import>
 
-    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" editing="{{yes}}" layout="phone" kind="Недавние материалы" subtitle="Все участники · все типы" action-label="Все изменения">
+    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" editing="{{yes}}" layout="phone" appearance="inline" kind="Недавние материалы" subtitle="Все участники · все типы" action-label="Все изменения">
     <x-import component-from-global-scope="Kms.CallNumberList" items="{{recent}}"></x-import>
 </x-import>
 
-    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" editing="{{yes}}" layout="phone" width="full" title="НПС сессии 14" kind="Представление базы" subtitle="{{npcSub}}" menu-open="{{no}}">
+    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" editing="{{yes}}" layout="phone" appearance="inline" width="full" title="НПС сессии 14" kind="Представление базы" subtitle="{{npcSub}}" menu-open="{{no}}">
     <x-import component-from-global-scope="Kms.DataTable" layout="phone" columns="{{cols}}" rows="{{rows}}" count="{{four}}"></x-import>
 </x-import>
 
-    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" editing="{{yes}}" layout="phone" title="Под рукой" kind="Закреплённые ссылки" subtitle="Закреплённые ссылки" last="{{yes}}">
+    <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 100%; min-width: 0" editing="{{yes}}" layout="phone" appearance="inline" title="Под рукой" kind="Закреплённые ссылки" subtitle="Закреплённые ссылки" last="{{yes}}">
     <x-import component-from-global-scope="Kms.PinnedLinks" layout="phone" items="{{pins}}"></x-import>
 </x-import>
 </ol>
@@ -53,7 +53,7 @@ body{margin:0;background:var(--ground)}
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3768}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3679}}'>
 class Component extends DCLogic {
   renderVals() {
     return {

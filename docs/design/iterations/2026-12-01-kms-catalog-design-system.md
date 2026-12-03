@@ -113,3 +113,39 @@ An independent reviewer compared the file with its own grant, the folder and rea
 **Verification.** Static design and docs checks passed. Chromium rendered 514 artboards and 104 component previews without errors. The full Playwright run passed 631 tests. Eight transient local stylesheet loads and one navigation timeout passed on targeted retries with fewer workers.
 
 **Verdict.** Accepted for the reviewed local layouts. Existing inline metadata links and horizontally scrollable search filters are outside this density change. File permission persistence and release error recovery remain specified behavior.
+
+
+## Collections on the Page Surface
+
+### Scenario and Baseline
+
+A GM scans files, compares database records beside an open card, and reads linked records in a note or session plan. On a phone, a GM or player opens a file, reads a search result, or follows the transcript. Compare these scenarios with the local density baseline at `168bd00`.
+
+### Shaping
+
+The Impeccable layout pass identified the shared file list frame, the database table well, the linked-view wrapper, and the collection widgets as the extra surfaces. The reference screens show rows attached to their page gutter and separated by rules. The KMS layouts use their existing palette, typography, and controls.
+
+### Links and Scope
+
+- [Phone file library](https://claude.ai/artifact/P3xgF6MMWr6J8AUPUQBrck#artboard-DS-Files-Phone) and its folder, filter and player states.
+- [Database table](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Table), [record side peek](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Peek), [linked view in a note](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Page-Reader), and session views.
+- [Home](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Home) in normal and edit modes on both canvases, plus search and transcript rows.
+
+### Decisions
+
+[ADR 0060](../../decisions/0060-collections-on-page-surface.md) makes the page surface the collection background. A wide table owns its horizontal scroll and keeps the title column opaque when content passes under it. Collection widgets have an inline appearance, with a dashed boundary in the reorder view. Row backgrounds communicate selection or another state.
+
+### Dialogue Acceptance
+
+| Result | GOST R ISO 9241-110-2016 | Evidence |
+| --- | --- | --- |
+| PASS | 4.3.2, 4.5.4 | The file icon and count align with the page gutter. Format, text state and access remain visible in each row, including the long-name fixture at 390 px. |
+| PASS | 4.5.7, 4.7.5 | Page and linked tables have open edges. A narrow table scrolls inside its own region with the name pinned. The linked table starts at its section heading. |
+| PASS | 4.7.6, 4.9.1 | Chromium exercised keyboard focus and row selection. The whole phone file row is a touch target. Search rule rows and the current transcript row retain state emphasis without an outer frame. |
+| PASS | 4.4.3, 4.7.2 | Home collection widgets use the page surface in normal view and keep a visible dashed reorder boundary in edit mode. |
+
+**Specified behavior.** Collection interactions retain their existing routes and permissions. Reordering retains the saved member layout through the established widget workflow.
+
+**Verification.** Compared all 514 artboards with baseline 168bd00 using the same Chromium session, motion settings, and font fallback. The comparison identified 101 changed artboards across eight screen pages. The gallery uses the full-resolution local workbench renders. Static design and documentation checks passed. Playwright passed all 640 tests. The two hand-authored home boards also passed a focused rerun.
+
+**Verdict.** Accepted for the local collection layouts. Claude Design sync is pending.

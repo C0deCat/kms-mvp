@@ -54,7 +54,7 @@ export declare function AccountMenu(props: AccountMenuProps): React.ReactElement
 export interface HomeIntroProps { children?: React.ReactNode; customizeLabel?: string; onCustomize?: () => void; }
 export declare function HomeIntro(props: HomeIntroProps): React.ReactElement | null;
 
-export interface WidgetProps { layout?: 'phone'; kind: string; title?: string; subtitle?: React.ReactNode | (string | { text: string; href?: string })[]; action?: React.ReactNode; actionLabel?: string; actionHref?: string; toolsInHeader?: boolean; width?: 'half' | 'full'; editing?: boolean; menuOpen?: boolean; first?: boolean; last?: boolean; id?: string; hideHeader?: boolean; children?: React.ReactNode; style?: React.CSSProperties; bodyStyle?: React.CSSProperties; }
+export interface WidgetProps { appearance?: 'inline'; layout?: 'phone'; kind: string; title?: string; subtitle?: React.ReactNode | (string | { text: string; href?: string })[]; action?: React.ReactNode; actionLabel?: string; actionHref?: string; toolsInHeader?: boolean; width?: 'half' | 'full'; editing?: boolean; menuOpen?: boolean; first?: boolean; last?: boolean; id?: string; hideHeader?: boolean; children?: React.ReactNode; style?: React.CSSProperties; bodyStyle?: React.CSSProperties; }
 export declare function Widget(props: WidgetProps): React.ReactElement | null;
 
 export interface WidgetActionsMenuProps { width?: 'half' | 'full'; first?: boolean; last?: boolean; focusChecked?: boolean; label?: string; id?: string; }

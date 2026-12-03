@@ -51,7 +51,7 @@
       "y": 0
     },
     "DS-Home-Phone.dc.html": {
-      "h": 3416,
+      "h": 3163,
       "page": "screen-01",
       "title": "Главная · телефон",
       "w": 390,
@@ -83,7 +83,7 @@
       "y": 0
     },
     "DS-Home-Phone-Edit.dc.html": {
-      "h": 3768,
+      "h": 3679,
       "page": "screen-01",
       "title": "Главная · телефон, настройка",
       "w": 390,
@@ -115,7 +115,7 @@
       "y": 0
     },
     "DS-Search-Phone.dc.html": {
-      "h": 2494,
+      "h": 2421,
       "page": "screen-07",
       "title": "Поиск · телефон, результаты",
       "w": 390,
@@ -131,7 +131,7 @@
       "y": 0
     },
     "DS-Search-Phone-NoAI.dc.html": {
-      "h": 1400,
+      "h": 1355,
       "page": "screen-07",
       "title": "Поиск · телефон, нет доступа к AI",
       "w": 390,
@@ -155,7 +155,7 @@
       "y": 0
     },
     "DS-Search-Phone-Service.dc.html": {
-      "h": 2168,
+      "h": 2099,
       "page": "screen-07",
       "title": "Поиск · телефон, справочник недоступен",
       "w": 390,
@@ -163,7 +163,7 @@
       "y": 0
     },
     "DS-Search-Phone-AIFail.dc.html": {
-      "h": 1358,
+      "h": 1313,
       "page": "screen-07",
       "title": "Поиск · телефон, сбой сервиса AI",
       "w": 390,
@@ -571,7 +571,7 @@
       "y": 0
     },
     "DS-Files-Phone.dc.html": {
-      "h": 939,
+      "h": 937,
       "page": "screen-05",
       "title": "Файлы · телефон",
       "w": 390,
@@ -619,7 +619,7 @@
       "y": 0
     },
     "DS-Files-Phone-QueueAll.dc.html": {
-      "h": 1322,
+      "h": 1320,
       "page": "screen-05",
       "title": "Файлы · ход загрузки в корень",
       "w": 390,
@@ -643,7 +643,7 @@
       "y": 0
     },
     "DS-Files-Phone-Queue.dc.html": {
-      "h": 910,
+      "h": 908,
       "page": "screen-05",
       "title": "Файлы · ход загрузки и ошибки",
       "w": 390,

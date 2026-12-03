@@ -314,7 +314,8 @@
       props.action ? h('span', { className: 'kms-widget__action' }, props.action)
         : props.actionLabel ? h('a', { className: 'kms-widget__action', href: props.actionHref || '#' }, props.actionLabel) : null);
     var body = h('div', Object.assign({ className: cx('kms-widget__body', props.toolsInHeader && 'kms-widget__body--tools'), style: props.bodyStyle }, props.editing ? { inert: 'true' } : null), head, props.children);
-    var cls = cx('kms-widget', 'kms-widget--' + width, props.editing && 'kms-widget--editing', props.className);
+    var cls = cx('kms-widget', 'kms-widget--' + width, props.appearance === 'inline' && 'kms-widget--inline',
+      props.editing && 'kms-widget--editing', props.className);
     if (!props.editing) {
       return h('section', { className: cls, 'aria-labelledby': props.hideHeader ? undefined : headingId, style: props.style }, body);
     }

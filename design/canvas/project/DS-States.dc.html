@@ -70,32 +70,32 @@ body{margin:0;background:var(--ground)}
           </x-import>
         </x-import>
 
-        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="НПС сессии 15" kind="Представление базы" subtitle="{{npcSub}}">
+        <x-import component-from-global-scope="Kms.Widget" appearance="inline" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="НПС сессии 15" kind="Представление базы" subtitle="{{npcSub}}">
           <x-import component-from-global-scope="Kms.EmptyState" icon="filter" title="Нет записей" description="В базе «NPC» нет записей с фильтром «Сессия: Сессия 15».">
             <x-import component-from-global-scope="Kms.Button">Новая запись</x-import>
             <x-import component-from-global-scope="Kms.Button" variant="secondary">Изменить фильтр</x-import>
           </x-import>
         </x-import>
 
-        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="Открытые квесты" kind="Представление базы" subtitle="Представление базы · источник удалён">
+        <x-import component-from-global-scope="Kms.Widget" appearance="inline" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="Открытые квесты" kind="Представление базы" subtitle="Представление базы · источник удалён">
           <x-import component-from-global-scope="Kms.EmptyState" icon="trash" title="База «Квесты» удалена" description="Выберите для виджета другую базу или уберите его с главной.">
             <x-import component-from-global-scope="Kms.Button">Выбрать источник</x-import>
             <x-import component-from-global-scope="Kms.Button" variant="secondary">Убрать виджет</x-import>
           </x-import>
         </x-import>
 
-        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="Недоступный виджет" kind="Представление базы" subtitle="Источник закрыт для вас">
+        <x-import component-from-global-scope="Kms.Widget" appearance="inline" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="Недоступный виджет" kind="Представление базы" subtitle="Источник закрыт для вас">
           <x-import component-from-global-scope="Kms.EmptyState" icon="lock" title="Нет доступа к источнику" description="Доступ к материалу этого виджета закрыт. Попросите доступ у владельца пространства или выберите другой источник.">
             <x-import component-from-global-scope="Kms.Button">Выбрать источник</x-import>
             <x-import component-from-global-scope="Kms.Button" variant="secondary">Убрать виджет</x-import>
           </x-import>
         </x-import>
 
-        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" kind="Недавние материалы" subtitle="Только ваши · все типы">
+        <x-import component-from-global-scope="Kms.Widget" appearance="inline" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" kind="Недавние материалы" subtitle="Только ваши · все типы">
           <x-import component-from-global-scope="Kms.EmptyState" icon="clock" title="Пока пусто" description="Здесь появятся страницы, записи и файлы, которые вы открываете или меняете."></x-import>
         </x-import>
 
-        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="Под рукой" kind="Закреплённые ссылки" subtitle="Закреплённые ссылки">
+        <x-import component-from-global-scope="Kms.Widget" appearance="inline" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="Под рукой" kind="Закреплённые ссылки" subtitle="Закреплённые ссылки">
           <x-import component-from-global-scope="Kms.PinnedLinks" items="{{pinsVisible}}" hidden-count="{{one}}"></x-import>
         </x-import>
 
@@ -103,7 +103,7 @@ body{margin:0;background:var(--ground)}
           <x-import component-from-global-scope="Kms.Skeleton" label="Загрузка предпросмотра"></x-import>
         </x-import>
 
-        <x-import component-from-global-scope="Kms.Widget" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="НПС сессии 14" kind="Представление базы" subtitle="{{npcSub14}}">
+        <x-import component-from-global-scope="Kms.Widget" appearance="inline" style="flex: 1 1 calc(50% - 10px); min-width: min(100%, 400px)" title="НПС сессии 14" kind="Представление базы" subtitle="{{npcSub14}}">
           <x-import component-from-global-scope="Kms.EmptyState" tone="error" title="Не удалось загрузить записи" description="Нет связи с сервером KMS. Проверьте подключение и повторите. Остальные виджеты работают.">
             <x-import component-from-global-scope="Kms.Button">Повторить</x-import>
           </x-import>
