@@ -42,13 +42,13 @@ A phase is done when:
   - search with URL state, timing, reference services, missing AI and house rules;
   - the PDF viewer with pdf.js, the passage and return, selection, comments and contents;
   - tests and acceptance of S07 and S06.
-- [ ] Phase 4. Screens 3 and 8:
+- [x] Phase 4. Screens 3 and 8:
   - the Tiptap editor with keys, the insert menu, saving, offline and conflict, access, restricted blocks and Replaces;
   - the session plan with cards and the linked view;
-  - tests and acceptance of S03 and S08.
+  - tests and acceptance of S03, S08-B1 through S08-B3, and S06-B5.
 - [ ] Phase 5. Screen 4:
   - a `$design-iteration` for F-24, the selection bar;
-  - tables, views, AND/OR filters, the resizable peek, templates and weighted draws;
+  - tables, views, AND/OR filters, the editable and resizable peek, templates and weighted draws;
   - tests and acceptance of S04.
 - [ ] Phase 6. Screens 5, 10 and 11:
   - uploads, OCR, file access and the panel;
@@ -66,13 +66,15 @@ A phase is done when:
 
 ## Current State
 
-Branch `main`. Latest verified implementation and acceptance matrix commit `34196e5`. Phases 0 to 3 are complete. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 102 desktop items, with 98 `auto`, 1 `manual`, and 3 `release`.
+Branch `main`. Latest verified implementation and acceptance matrix commit `1238599`. Phases 0 to 4 are complete. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 102 desktop items, with 98 `auto`, 1 `manual`, and 3 `release`.
 
 Phase 1 acceptance compared 193 desktop artboards and 104 component previews in Chromium against the React 18.3.1 baseline. In the first controlled comparison, 295 matched pixel for pixel. The `BoardCanvas` preview and `DS-Settings-Entry` differed in six pixels and one pixel respectively. Repeated captures produced exact matches for both, and repeated captures within the same React version reproduced the pixel variation. The final build matched all 297 cases, including recaptures. The report is `design/.shots/phase1-parity-final/report.json`.
 
 Phase 2 added the Vite application, API contracts, MSW with an IndexedDB seed, the development scenario panel, and the sign-in and workspace home flows. All seven Phase 2 registry items passed across 10 Playwright tests. The [sign-in review](../../design/iterations/2026-12-01-sign-in.md#prototype-acceptance) and [workspace home review](../../design/iterations/2026-12-02-workspace-home.md#prototype-acceptance) record the walkthroughs. TypeScript, ESLint, five Vitest tests, the Vite build, all 640 design Playwright tests, `design:check`, and the staged harness validator passed. Claude Design sync is pending because this runtime has no artifact publishing access.
 
-Phase 3 added URL-backed workspace search and the pdf.js reader, with a focused passage, search return, file access checks, keyboard selection, comments, and a pinnable contents tree. All 22 Phase 3 registry items passed. The [search review](../../design/iterations/2026-12-01-workspace-search.md#prototype-acceptance) and [PDF review](../../design/iterations/2026-12-01-pdf-viewer.md#prototype-acceptance) record the walkthroughs and the fixes from independent review. The full suite passed 32 prototype tests, 640 design tests, and five unit tests. TypeScript, lint, the Vite build, `design:check`, and the staged harness validator also passed. Workspace Search is Ready. The PDF Viewer is Partial until Phase 4 verifies S06-B5. The catalog and canvas install is local. Claude Design publication is pending because this runtime cannot publish the artifacts.
+Phase 3 added URL-backed workspace search and the pdf.js reader, with a focused passage, search return, file access checks, keyboard selection, comments, and a pinnable contents tree. All 22 Phase 3 registry items passed. The [search review](../../design/iterations/2026-12-01-workspace-search.md#prototype-acceptance) and [PDF review](../../design/iterations/2026-12-01-pdf-viewer.md#prototype-acceptance) record the walkthroughs and the fixes from independent review. The full suite passed 32 prototype tests, 640 design tests, and five unit tests. TypeScript, lint, the Vite build, `design:check`, and the staged harness validator also passed. At the end of Phase 3, Workspace Search was Ready and the PDF Viewer was Partial pending S06-B5. The catalog and canvas install is local. Claude Design publication is pending because this runtime cannot publish the artifacts.
+
+Phase 4 added in-place Tiptap editing, keyboard menus, autosave with offline recovery, page and block access, attachments, reference quotes with Replaces, and session templates with linked records. All 15 Phase 4 registry items passed across a full run of 47 prototype tests. TypeScript, ESLint, five unit tests, the Vite build, the design check, and the staged harness validator passed. The Note Page and PDF Viewer are Ready. Session Plan is Partial pending the recording flow in Phase 6 and the GM board flow in Phase 7. The session preview will adopt the shared editable and resizable peek in Phase 5. Phase 4 changed application code only. The evidence is in the [editor review](../../design/iterations/2026-12-01-note-page.md#prototype-acceptance), [session plan review](../../design/iterations/2026-12-01-session-plan.md#prototype-acceptance), and [PDF review](../../design/iterations/2026-12-01-pdf-viewer.md#prototype-acceptance).
 
 ## Decision Log
 
@@ -82,4 +84,4 @@ Phase 3 added URL-backed workspace search and the pdf.js reader, with a focused 
 
 ## Next Step
 
-Start Phase 4 with the page editor (S03) and session plan (S08). Add the PDF fragment paste and Replaces assignment to the editor, then verify S06-B5 alongside the Phase 4 screen acceptance.
+Start Phase 5 with the selection-bar design iteration for F-24, then implement and verify the record database dialogue (S04). Include the Sessions side peek in the shared peek checks for F-27.

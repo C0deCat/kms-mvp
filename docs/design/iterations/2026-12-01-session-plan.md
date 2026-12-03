@@ -57,3 +57,17 @@ Accepted on the local artboards under [ADR 0025](../../decisions/0025-acceptance
 ## Open Findings
 
 F-20 tracks the destination and return from «Открыть экран мастера». See [open findings](../../plans/open-findings.md).
+
+## Prototype Acceptance
+
+**Verdict** Accepted for the Phase 4 desktop preparation dialogue. Reviewed implementation `1238599` against the Sessions table, peek, template, card picker, linked-view settings, and player artboards in this record. The previous prototype baseline is `cf8265b`. The [acceptance matrix](../../prototype/acceptance-matrix.md) indexes the Chromium traces.
+
+| Registry item | Status | Observation |
+| --- | --- | --- |
+| S08-B1 | PASS | Enter opens the selected session beside the table. Close and the return from the expanded page restore focus to the originating row. The template gives a new record its own ID, a four-part outline, and a matching recording link name. |
+| S08-B2 | PASS | The slash menu hands focus to record search. Escape returns one level, arrows and Enter choose an authorized record, and editing the source name updates its card. |
+| S08-B3 | PASS | Apply and Cancel preserve the surrounding session content. The linked view selects the session's rows, including records created from the view. Data and actions respect the reader's access, with inaccessible sources absent and visible row counts and call numbers computed from the projection. |
+| S08-B4 | SPECIFIED | Phase 6 verifies recording creation and resolution from the named link. |
+| S08-B5 | SPECIFIED | Phase 7 verifies entry to and return from the GM board. |
+
+The visual review found a first-load layout issue in the side peek and a default creation control visible to readers. The corrected Chromium run checks the peek's position beside the table and the absence of reader creation and edit controls. Phase 5 covers the shared editable and resizable record peek.

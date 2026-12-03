@@ -4,7 +4,7 @@ One list of findings and gaps that are not closed yet. Iteration records keep th
 
 The [Phase 2 sign-in review](../design/iterations/2026-12-01-sign-in.md#prototype-acceptance) verifies invitation cancellation and revocation through the mock service. The Settings interface for the owner forms part of Phase 7. The [workspace home review](../design/iterations/2026-12-02-workspace-home.md#prototype-acceptance) records the fixes for the account button’s accessible name and banner dismissal.
 
-The [Phase 3 search review](../design/iterations/2026-12-01-workspace-search.md#prototype-acceptance) adds prototype evidence for F-01 through F-04. The [PDF review](../design/iterations/2026-12-01-pdf-viewer.md#prototype-acceptance) records the accepted reader behavior and tracks the editor paste and Replaces case S06-B5 in Phase 4.
+The [Phase 3 search review](../design/iterations/2026-12-01-workspace-search.md#prototype-acceptance) adds prototype evidence for F-01 through F-04. The [PDF review](../design/iterations/2026-12-01-pdf-viewer.md#prototype-acceptance) records the accepted reader behavior and closes the Phase 4 editor paste and Replaces case S06-B5.
 
 | ID | Status | Area | Finding | Evidence needed | Source |
 | --- | --- | --- | --- | --- | --- |
@@ -34,6 +34,7 @@ The [Phase 3 search review](../design/iterations/2026-12-01-workspace-search.md#
 | F-24 | Open | Databases | Selected records show only «Выбрано записей: N», with no bulk actions and no visible way to leave selection, on desktop and on phone. GOST 4.3.2, 4.7.2. | Design a selection bar with the count, «Отменить выбор» and the bulk actions for both layouts. | [Phone databases](../design/iterations/2026-12-02-phone-databases.md#independent-review) |
 | F-25 | Closed | Pages on phone | The member checkbox in `DS-Page-Phone-BlockAccess` is 16 × 16 px, under the 44 px phone rule. | Wrap it in a 44 px label, as the record list does. | [Phone databases](../design/iterations/2026-12-02-phone-databases.md#independent-review). Closed by the [phone milestone findings](../design/iterations/2026-12-02-phone-milestone.md#links-and-scope) |
 | F-26 | Closed | AI recovery on phone | Missing-AI states for server recognition and recap needed a phone Account destination and a return to the same task. GOST 4.7.3, 4.8.3. | Chromium verified the return from AI setup to the same selected audio file or corrected recording, including cancellation and unavailable capability. | [Phone files and recordings](../design/iterations/2026-12-02-phone-files.md#specified-behavior). Closed by [phone Settings and AI recovery](../design/iterations/2026-12-02-phone-settings.md#independent-review). |
+| F-27 | Open | Session Plan | The prototype opens a read-only side peek and expands to the editable session page. The shared editable and resizable peek is part of the database phase. GOST 4.5.7 and 4.7.6. | Reuse the Phase 5 record peek for Sessions and recheck edit continuity, resize, and focus return. | [Session Plan prototype acceptance](../design/iterations/2026-12-01-session-plan.md#prototype-acceptance) and [ADR 0046](../decisions/0046-side-peek-half-screen-page.md) |
 
 Independent review findings for screens 2, 6 and 11 were resolved in their iterations or in the shared control-border pass. The Settings iteration closed F-16.
 

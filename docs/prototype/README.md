@@ -27,7 +27,13 @@ Start the app with the same commands as Phase 2. Open `/w/campaign/search?ws=cam
 
 Use the scenario panel to try `no-ai`, `ai-failure`, `reference-down`, `reference-unconfigured`, `comment-fail`, and `pdf-denied`. The query “медленный ответ” exercises cancellation with earlier results still on screen. Add `lang=en` to check the English search copy. PDF content and reference lookup use mock fixtures. Saving an AI key in the prototype stores a connection flag for the test account.
 
-The English layout walkthrough records a trace and a screenshot with the Playwright evidence. The PDF reference paste and Replaces behavior are part of Phase 4.
+The English layout walkthrough records a trace and a screenshot with the Playwright evidence.
+
+## Run Phase 4
+
+Open `/w/campaign/page/world?scenario=owner` for the in-place Tiptap editor or `/w/campaign/page/sessions?scenario=owner` for the Sessions database, template, and session plan. Use `scenario=member` for Boris and `scenario=reader` for Anya. Compare the house rule at `/w/campaign/page/house-rules` under both the owner and reader scenarios. To exercise the cross-screen flow, copy a fragment from `/w/campaign/pdf/rest?page=181&scenario=owner`, paste it into the page body, and assign Replaces from the quote's role menu.
+
+Open the editor before switching the browser offline. Edits queue in the current tab and save in order on reconnect. Pages, access settings, session records, and attachments use the browser-local mock database.
 
 ## Specified Behavior and Tests
 
