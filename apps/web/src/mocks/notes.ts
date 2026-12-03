@@ -23,6 +23,7 @@ export type NotesState = {
     }
   >;
   records?: Record<string, string>;
+  addedRecords?: Record<string, Note['records']>;
 };
 
 const restExcerpt =
@@ -184,7 +185,7 @@ const records: Note['records'] = [
 ];
 export function projectedRecords(db: Database, workspace: StoredWorkspace, viewer: AccountId) {
   if (workspace.id !== 'campaign') return [];
-  return records
+  return [...records, ...(db.addedRecords?.[workspace.id] ?? [])]
     .filter(
       (item) =>
         canOpen(db, workspace, item.database, viewer) &&

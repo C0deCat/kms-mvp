@@ -5,6 +5,7 @@ import {
   createWorkspace,
   noteUpdate,
   noteSettings,
+  noteRecord,
   type AccountId,
   type ApiFailure,
   type Invitation,
@@ -363,6 +364,27 @@ export const handlers = [
       return HttpResponse.json(createSession(db, target, account));
     }),
   ),
+  http.post('/api/workspaces/:id/records', async ({ request, params }) => {
+    const body = noteRecord.safeParse(await request.json());
+    return run(request, (db, account) => {
+      const target = db.workspaces[String(params.id)];
+      const membership = access(target, account);
+      if (membership instanceof Response) return membership;
+      if (!account || membership.role !== 'owner') return failure(403, { code: 'denied' });
+      if (!body.success || !body.data.title.trim() || body.data.title.length > 150)
+        return failure(400, { code: 'invalid' });
+      const { title, database, session } = body.data;
+      if (
+        !target.materials.some((item) => item.id === database && item.category === 'databases') ||
+        (session &&
+          (!canOpen(db, target, session, account) || !readNote(db, target, session).session))
+      )
+        return failure(400, { code: 'invalid' });
+      const record = { id: crypto.randomUUID(), title: title.trim(), database, session };
+      ((db.addedRecords ??= {})[target.id] ??= []).push(record);
+      return HttpResponse.json(record);
+    });
+  }),
   http.put('/api/workspaces/:id/records/:recordId', async ({ request, params }) => {
     const body = (await request.json()) as { title?: unknown };
     return run(request, (db, account) => {

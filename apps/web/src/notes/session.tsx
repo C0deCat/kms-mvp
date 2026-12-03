@@ -12,6 +12,7 @@ import { z } from 'zod';
 import { ApiError, request } from '../api';
 import { address } from '../scenarios';
 import { materialPath } from '../workspace/home';
+import './styles.css';
 
 const created = z.object({ id: z.string(), title: z.string() });
 export const notePath = (workspace: string, id: string) =>
@@ -200,11 +201,23 @@ export function LinkedRecords({
             href: address(materialPath(workspace.id, db)) + '#record-' + entry.id,
           },
         ])}
-        count={rows.length}
+        footer={false}
         state={rows.length ? undefined : 'empty'}
       />
-      {canEdit && !!rows.length && (
+      {!!rows.length && <p className="note-view-count">Количество {rows.length}</p>}
+      {canEdit && (
         <div className="kms-actions">
+          <Button
+            size="sm"
+            variant="text"
+            icon="plus"
+            onClick={() => {
+              setEditing({ id: '', title: '', database: db, session });
+              setFailed(false);
+            }}
+          >
+            Новая запись
+          </Button>
           {rows.map((entry) => (
             <Button
               key={entry.id}
@@ -230,10 +243,11 @@ export function LinkedRecords({
             setSaving(true);
             setFailed(false);
             try {
+              const endpoint = '/workspaces/' + workspace.id + '/records';
               const saved = await request(
-                '/workspaces/' + workspace.id + '/records/' + editing.id,
+                editing.id ? endpoint + '/' + editing.id : endpoint,
                 noteRecord,
-                { method: 'PUT', body: { title: editing.title } },
+                { method: editing.id ? 'PUT' : 'POST', body: editing },
               );
               onEdit(saved);
               setEditing(undefined);

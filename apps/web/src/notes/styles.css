@@ -130,3 +130,16 @@
   align-items: center;
   min-block-size: 24px;
 }
+
+.note-view-count {
+  margin: 4px 0;
+  text-align: end;
+  font-size: 0.85rem;
+  color: var(--muted-text, #4b5661);
+}
+
+.note-sessions .kms-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}

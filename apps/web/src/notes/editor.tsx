@@ -30,6 +30,12 @@ const insertOptions = [
 const created = z.object({ id: z.string(), title: z.string() });
 const textBlock = (item: NoteBlock) => item.kind === 'text' || item.kind === 'heading';
 
+function updateRecords(records: Note['records'], record: Note['records'][number]) {
+  return records.some((item) => item.id === record.id)
+    ? records.map((item) => (item.id === record.id ? record : item))
+    : [...records, record];
+}
+
 export function DatabaseRecords({
   source,
   data,
@@ -59,9 +65,7 @@ export function DatabaseRecords({
         workspace={workspace}
         records={records}
         canEdit={workspace.role === 'owner'}
-        onEdit={(record) =>
-          setRecords((current) => current.map((item) => (item.id === record.id ? record : item)))
-        }
+        onEdit={(record) => setRecords((current) => updateRecords(current, record))}
       />
     </>
   );
@@ -705,9 +709,7 @@ export function NoteEditor({
                   updateRecord={(record) =>
                     save.setDocument({
                       ...data,
-                      records: data.records.map((entry) =>
-                        entry.id === record.id ? record : entry,
-                      ),
+                      records: updateRecords(data.records, record),
                     })
                   }
                 />

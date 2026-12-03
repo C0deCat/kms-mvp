@@ -9,6 +9,9 @@ test('S08-B1 session row opens a peek and template creates an outlined record', 
   const row = page.getByRole('button', { name: /Сессия 14/ });
   await row.press('Enter');
   await expect(page.getByRole('complementary', { name: /Сессия 14/ })).toBeVisible();
+  const table = await page.getByRole('table', { name: 'Сессии' }).boundingBox();
+  const preview = await page.getByRole('complementary', { name: /Сессия 14/ }).boundingBox();
+  expect(preview!.x).toBeGreaterThan(table!.x + table!.width);
   await page.getByRole('button', { name: 'Закрыть боковой просмотр' }).click();
   await expect(row).toBeFocused();
   await row.press('Enter');
@@ -89,14 +92,28 @@ test('S08-B3 linked view retains the plan, filters to the session and projects a
     'Астрид',
   );
   await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+  const publicView = page
+    .locator('.note-block')
+    .filter({
+      has: page.getByRole('region', { name: 'НПС', exact: true }),
+    })
+    .first();
+  await publicView.getByRole('button', { name: 'Новая запись', exact: true }).click();
+  await page.getByLabel('Название записи').fill('Проводник у ворот');
+  await page.getByRole('button', { name: 'Сохранить запись' }).click();
+  await expect(page.getByRole('region', { name: 'НПС', exact: true }).first()).toContainText(
+    'Проводник у ворот',
+  );
   const member = await context.newPage();
   await member.goto(session + '?scenario=member');
   const view = member.getByRole('region', { name: 'НПС', exact: true }).first();
   await expect(view).toContainText('Мара Вест');
   await expect(view).toContainText('Гарен');
-  await expect(view.locator('tbody tr')).toHaveCount(2);
+  await expect(view.locator('tbody tr')).toHaveCount(3);
+  await expect(view).toContainText('Проводник у ворот');
   await expect(member.getByText('Хранитель архива', { exact: true })).toHaveCount(0);
   await expect(member.getByRole('region', { name: 'НПС мастера', exact: true })).toHaveCount(0);
   await expect(member.getByText('Астрид', { exact: true })).toHaveCount(0);
-  await expect(member.getByRole('button', { name: /Изменить/ })).toHaveCount(0);
+  await expect(member.getByRole('button', { name: /Изменить|Новая запись/ })).toHaveCount(0);
+  await expect(member.getByText('Новая запись', { exact: true })).toHaveCount(0);
 });

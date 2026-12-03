@@ -37,5 +37,11 @@ export async function transaction<T>(update: (state: Database) => T): Promise<T>
 }
 
 export function resetDatabase() {
-  return transaction((state) => Object.assign(state, { notes: undefined, files: undefined, records: undefined }, seed()));
+  return transaction((state) =>
+    Object.assign(
+      state,
+      { notes: undefined, files: undefined, records: undefined, addedRecords: undefined },
+      seed(),
+    ),
+  );
 }
