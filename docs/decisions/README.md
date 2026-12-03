@@ -66,6 +66,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0058](0058-kms-catalog-typescript-package.md) | KMS Catalog source in a TypeScript package | Accepted |
 | [0059](0059-shared-catalog-density.md) | Compact layouts in shared KMS Catalog components | Accepted |
 | [0060](0060-collections-on-page-surface.md) | Collections on the page surface | Accepted |
+| [0061](0061-prototype-phase-design-acceptance.md) | Accept prototype phases against approved design and specifications | Accepted |
 
 ## Writing an ADR
 

@@ -10,10 +10,14 @@ Acceptance of the whole plan:
 - the Prototype column of the [design status](../../design/screens.md#design-status) is Ready for every screen;
 - the desktop parts of the [MVP validation scenarios](../../product/mvp-validation.md) run end to end.
 
-A phase is done when:
-- `tsc`, lint, Vitest and Playwright pass;
-- every registry item of its screens has a test or a recorded manual walkthrough;
-- the screens' records, the design status and the [open findings](../open-findings.md) are updated;
+Each phase closes after the following checks and records are complete. [ADR 0061](../../decisions/0061-prototype-phase-design-acceptance.md)
+
+- `tsc`, lint, and Vitest pass. Run Playwright and resolve any failures or record them as deferred findings under the criteria below.
+- Compare the running prototype with approved local artboards and established interface conventions for each affected screen, state, and transition. Use comparable roles, data, and viewports and check KMS Catalog components, layout, copy, states, and interaction patterns. If the phase has no user-facing changes, record visual comparison as `N/A` with a reason.
+- In the GOST R ISO 9241-110-2016 review, trace each applicable behavior specified during artboard acceptance to the registry and a test or recorded walkthrough that exercises it fully. Record and check any missing registry items or coverage. Release-only items remain `SPECIFIED`.
+- Fix and recheck every discrepancy, or record an [open finding](../open-findings.md) with expected behavior, evidence, the later phase that owns the fix, and a criterion for rechecking it. A deferred finding keeps its observed status and the screen remains `Partial` while the discrepancy is open.
+- Explicitly agree and record any departure prompted by a new user requirement. Update the affected artboards and specifications through a design iteration in the same implementation phase and accept the result against the approved revision.
+- Record the reviewed versions, scenarios, compared captures or traces, registry evidence, findings, and verdict for each affected screen. Update the design status and open findings.
 - the phase is committed locally.
 
 ## Progress
@@ -61,12 +65,19 @@ A phase is done when:
   - tests and acceptance of S09, S12 and S08-B5.
 - [ ] Phase 8. Screen 2 and end-to-end acceptance:
   - the Notion import;
+  - review Phase 2 and 3 acceptance evidence against the current criteria and walk through scenarios that lack the required evidence;
   - the desktop parts of MVP validation scenarios 1 to 15 as end-to-end tests;
   - a summary acceptance, the design status at Ready, and `$doc-gardening`.
 
+### Acceptance follow-up
+
+- [ ] Before Phase 5, repeat acceptance of the Phase 4 scope under ADR 0061. Review S03, S08-B1 through S08-B3, and S06-B5.
+- Start the S03 review with the position of the add button and block handle, the hint in the empty editor, and block movement. Verify movement separately by dragging the handle, using the menu, and using the keyboard. The existing S03-S1 result covers moving a block by keyboard.
+- Apply the revised closeout criteria to Phases 5 through 8. Keep the Phase 2 and 3 evidence review in Phase 8.
+
 ## Current State
 
-Branch `main`. Latest verified implementation and acceptance matrix commit `fbb8758`. Phases 0 to 4 are complete. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 102 desktop items, with 98 `auto`, 1 `manual`, and 3 `release`.
+Branch `main`. Latest verified implementation and acceptance matrix commit `fbb8758`. Phases 0 to 4 completed under the previous criteria. Phase 4 repeat acceptance under ADR 0061 is pending before Phase 5. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 102 desktop items, with 98 `auto`, 1 `manual`, and 3 `release`.
 
 Phase 1 acceptance compared 193 desktop artboards and 104 component previews in Chromium against the React 18.3.1 baseline. In the first controlled comparison, 295 matched pixel for pixel. The `BoardCanvas` preview and `DS-Settings-Entry` differed in six pixels and one pixel respectively. Repeated captures produced exact matches for both, and repeated captures within the same React version reproduced the pixel variation. The final build matched all 297 cases, including recaptures. The report is `design/.shots/phase1-parity-final/report.json`.
 
@@ -83,7 +94,8 @@ The Phase 4 follow-up connected the Catalog `BlockMenu` to the editor and verifi
 - [ADR 0056](../../decisions/0056-prototype-as-application-base.md). A desktop prototype that becomes the application, with acceptance from its tests. The user chose desktop only, tests as the basis for status changes, and a prototype that is the base of the real application.
 - [ADR 0057](../../decisions/0057-prototype-stack.md). The stack: Vite, TypeScript, React 19, TanStack Router and Query, MSW, Tiptap, pdf.js, Playwright.
 - [ADR 0058](../../decisions/0058-kms-catalog-typescript-package.md). KMS Catalog moves to `packages/ui`, with the canvas bundle as a build output.
+- [ADR 0061](../../decisions/0061-prototype-phase-design-acceptance.md). Phase acceptance compares the running prototype with approved design and verifies the specifications used to accept the artboards.
 
 ## Next Step
 
-Start Phase 5 with the selection-bar design iteration for F-24, then implement and verify the record database dialogue (S04). Include the Sessions side peek in the shared peek checks for F-27.
+Repeat Phase 4 acceptance under ADR 0061 and record the fixes and any target phases for deferred findings. Then start Phase 5 with the selection-bar design iteration for F-24 and implement and verify the record database dialogue (S04). Include the Sessions side peek in the shared peek checks for F-27.

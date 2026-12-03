@@ -22,14 +22,26 @@ Run the review after a design iteration is complete when the user or workflow in
 
 ## Prototype Acceptance
 
-When a screen is implemented in the [desktop prototype](../../../docs/prototype/README.md), review its `SPECIFIED` items there ([ADR 0056](../../../docs/decisions/0056-prototype-as-application-base.md)). Run `npm run test:e2e` and `npm run e2e:matrix` first, and use the [acceptance matrix](../../../docs/prototype/README.md#acceptance-matrix) as the evidence, item by item from the [registry](../../../docs/prototype/specified-behaviors.md):
+Apply this review at the close of each [desktop prototype](../../../docs/prototype/README.md) phase. Use the approved local artboards as the design baseline and the running prototype as implementation evidence. [ADR 0056](../../../docs/decisions/0056-prototype-as-application-base.md) · [ADR 0061](../../../docs/decisions/0061-prototype-phase-design-acceptance.md)
 
-- A passing test turns the item into `PASS` after you walk through the same scenario in the prototype and confirm that the test checks what the item says.
-- A failing test turns it into `FAIL`. Mark its origin as for any defect.
-- A `manual` item takes `PASS` or `FAIL` from your walkthrough, recorded with a Playwright trace or video.
-- A `release` item stays `SPECIFIED`.
+### Compare the prototype with the approved design
 
-Write the result into a «Prototype acceptance» section of the screen's iteration record: the reviewed commit, the matrix, the status of each registry ID, findings, and the verdict.
+- Record the prototype commit and approved artboard version. Identify affected screens, states, and transitions, including adjacent steps changed by a shared component. Walk through the same scenarios using comparable roles, fixture data, and viewport sizes. Compare KMS Catalog components, layout, copy, visible states, and established interaction patterns. Attach paired captures or a prototype trace with the matching artboard reference. For a phase without user-facing changes, record `N/A` for visual comparison and explain why.
+- When a new user requirement entails a departure from the approved design, record the explicit agreement, the change, and its reason. Use a design iteration to update the artboards and affected specifications in the same implementation phase. Review the result against that approved revision.
+
+### Verify the specified behavior
+
+Trace the requirements recorded during artboard acceptance to the [specified behavior registry](../../../docs/prototype/specified-behaviors.md). Record missing registry items or gaps in evidence and include them in the review. Run `npm run test:e2e` and `npm run e2e:matrix` and use the [acceptance matrix](../../../docs/prototype/README.md#acceptance-matrix) as evidence for each registry item.
+
+- Use `PASS` for an automated item when the passing test and a walkthrough confirm the full requirement. Check each specified interaction method and applicable state. Use `NOT_VERIFIED` and name the missing evidence if coverage is incomplete.
+- Use `FAIL` for a failing test or a walkthrough that demonstrates a violation. Record its origin and the affected task.
+- A `manual` item takes `PASS` or `FAIL` from a walkthrough recorded with a Playwright trace or video. A `release` item stays `SPECIFIED`.
+
+### Resolve discrepancies and record the verdict
+
+Fix each discrepancy in the current phase and repeat the affected checks, or record it in [open findings](../../../docs/plans/open-findings.md) before phase close. For each deferral, include expected behavior, evidence, the specific later phase that will fix it, and the criterion for rechecking it. Keep the observed result in the review record and keep the affected screen `Partial` while the discrepancy remains open. Name the deferred finding and target phase in the phase record.
+
+Write the results in the screen's «Prototype acceptance» section. Include the reviewed versions, scenarios, comparison evidence, matrix, status of each registry ID, findings, and verdict.
 
 ## Issue a Verdict
 
