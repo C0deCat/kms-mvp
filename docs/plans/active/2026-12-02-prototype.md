@@ -38,7 +38,7 @@ A phase is done when:
   - the Playwright harness with clock, axe and the matrix script;
   - the `web` entry in `.claude/launch.json` and checks in the pre-commit hook;
   - tests and acceptance of S13 and S01.
-- [ ] Phase 3. Screens 7 and 6:
+- [x] Phase 3. Screens 7 and 6:
   - search with URL state, timing, reference services, missing AI and house rules;
   - the PDF viewer with pdf.js, the passage and return, selection, comments and contents;
   - tests and acceptance of S07 and S06.
@@ -66,11 +66,13 @@ A phase is done when:
 
 ## Current State
 
-Branch `main`. Latest verified implementation and acceptance matrix commit `42d21ff`. Phases 0 to 2 are complete. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 102 desktop items, with 98 `auto`, 1 `manual`, and 3 `release`.
+Branch `main`. Latest verified implementation and acceptance matrix commit `34196e5`. Phases 0 to 3 are complete. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 102 desktop items, with 98 `auto`, 1 `manual`, and 3 `release`.
 
 Phase 1 acceptance compared 193 desktop artboards and 104 component previews in Chromium against the React 18.3.1 baseline. In the first controlled comparison, 295 matched pixel for pixel. The `BoardCanvas` preview and `DS-Settings-Entry` differed in six pixels and one pixel respectively. Repeated captures produced exact matches for both, and repeated captures within the same React version reproduced the pixel variation. The final build matched all 297 cases, including recaptures. The report is `design/.shots/phase1-parity-final/report.json`.
 
 Phase 2 added the Vite application, API contracts, MSW with an IndexedDB seed, the development scenario panel, and the sign-in and workspace home flows. All seven Phase 2 registry items passed across 10 Playwright tests. The [sign-in review](../../design/iterations/2026-12-01-sign-in.md#prototype-acceptance) and [workspace home review](../../design/iterations/2026-12-02-workspace-home.md#prototype-acceptance) record the walkthroughs. TypeScript, ESLint, five Vitest tests, the Vite build, all 640 design Playwright tests, `design:check`, and the staged harness validator passed. Claude Design sync is pending because this runtime has no artifact publishing access.
+
+Phase 3 added URL-backed workspace search and the pdf.js reader, with a focused passage, search return, file access checks, keyboard selection, comments, and a pinnable contents tree. All 22 Phase 3 registry items passed. The [search review](../../design/iterations/2026-12-01-workspace-search.md#prototype-acceptance) and [PDF review](../../design/iterations/2026-12-01-pdf-viewer.md#prototype-acceptance) record the walkthroughs and the fixes from independent review. The full suite passed 32 prototype tests, 640 design tests, and five unit tests. TypeScript, lint, the Vite build, `design:check`, and the staged harness validator also passed. Workspace Search is Ready. The PDF Viewer is Partial until Phase 4 verifies S06-B5. The catalog and canvas install is local. Claude Design publication is pending because this runtime cannot publish the artifacts.
 
 ## Decision Log
 
@@ -80,4 +82,4 @@ Phase 2 added the Vite application, API contracts, MSW with an IndexedDB seed, t
 
 ## Next Step
 
-Start Phase 3 with workspace search and the PDF viewer. Extend the search handoff with URL state, timing, reference services, missing AI, and house rules. Then run acceptance for S07 and S06.
+Start Phase 4 with the page editor (S03) and session plan (S08). Add the PDF fragment paste and Replaces assignment to the editor, then verify S06-B5 alongside the Phase 4 screen acceptance.

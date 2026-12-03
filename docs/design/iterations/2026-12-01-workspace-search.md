@@ -130,3 +130,24 @@ Accepted, within the reviewed scenarios, under [ADR 0025](../../decisions/0025-a
 
 - F-01, F-02, F-03, and F-04 are closed by the specified behavior S-1 to S-6, S-10, and S-12.
 - None remain open for this screen.
+
+## Prototype Acceptance
+
+**Verdict** Accepted for the Phase 3 desktop search dialogue. Reviewed implementation `34196e5` against the approved desktop search artboards and the specified behavior above. The [acceptance matrix](../../prototype/acceptance-matrix.md) links the Chromium traces.
+
+| Registry item | Status | Observation |
+| --- | --- | --- |
+| S07-S1 | PASS | Choosing a workspace reruns the query in that workspace. The heading, accessible field name, and URL follow the new scope. The type stays selected and workspace tags clear. |
+| S07-S2 | PASS | The skeleton waits 300 ms. Results replace the workspace list together, with one count announcement and a separate announcement for late references. |
+| S07-S3 | PASS | At five seconds the search offers cancellation and retains the earlier results. Independent reference requests time out and late entries append without moving focus. |
+| S07-S4 | PASS | A source opens in the current tab at its passage. The return link and browser Back restore the query, filters, expanded rows, scroll, and focus. A reference service opens in a new tab with the behavior in its action label. Rapid return resumes a pending reference lookup. |
+| S07-S5 | PASS | A reference retry leaves workspace results in place, disables its action while pending, and announces the added results. |
+| S07-S6 | PASS | A suggested query runs in the same scope and keeps the previous query in browser history. Clearing a type filter keeps the query. |
+| S07-S7 | PASS | An owner can connect a mock AI key and resume the search, or hide and restore the reference-service notice. Members cannot perform those editor actions. |
+| S07-S8 | PASS | Queries in English and Russian both distinguish and mark cross-language hits in the matching text. |
+| S07-S9 | PASS | Without AI the empty-search state offers a spelling tip. |
+| S07-S10 | PASS | The first Tab stop skips to results. Ctrl K selects the query. Empty submission leaves the URL and focus alone. The result disclosure precedes its source action in the tab order. The accessibility scan passes. |
+| S07-S11 | PASS | A restricted original and its Replaces relationship are absent. The house rule ranks first under alternate sorts. Revocation in another tab clears the search while it is open. |
+| S07-S12 | PASS | The recorded English walkthrough and visual inspection covered the heading, controls, result and disclosure labels, missing-AI state, and wrapping at the desktop viewport. |
+
+The review covered retrieval during play, empty and slow responses, service recovery, keyboard navigation, permission changes, and search-to-source return. The independent review identified stale access on return, a lost pending reference request, generic non-PDF source destinations, and the disclosure tab order. The final build checks access before displaying restored results, resumes pending lookup, exposes seeded source passages, and uses the specified action order.

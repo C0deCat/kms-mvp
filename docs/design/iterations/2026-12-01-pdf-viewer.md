@@ -69,3 +69,21 @@ Dialogue acceptance on local renders:
   - The page field accepts 1 to N, and Enter moves to that page.
 
 Verdict: **Accepted** on [screen-06](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-06). The [shared control-border pass](2026-12-01-kms-catalog-design-system.md#shared-control-borders-and-sidebar) later closed F-17.
+
+## Prototype Acceptance
+
+**Verdict** Accepted for the Phase 3 desktop reader dialogue. Reviewed implementation `34196e5` against the accepted passage, region, comment, denied, and long-document artboards above. The [acceptance matrix](../../prototype/acceptance-matrix.md) links the Chromium traces.
+
+| Registry item | Status | Observation |
+| --- | --- | --- |
+| S06-B1 | PASS | Search opens the correct PDF page and focuses the marked passage. Returning restores search focus. A direct reader link returns to the file library. |
+| S06-B2, S06-B11 | PASS | The page field and contents navigate the PDF. An out-of-range page keeps the current page. |
+| S06-B3 | PASS | The text layer is selectable. For a region, arrows move the cursor, Enter anchors and confirms it, and Escape clears the selection. |
+| S06-B4 | PASS | Selection and draft survive a failed comment and retry. Group comments require file access. Private comments follow the author and workspace-owner visibility rules. |
+| S06-B5 | SPECIFIED | Phase 4 will implement and verify the editor paste and Replaces assignment. |
+| S06-B6 | PASS | When file access goes away, the document, selection, and comment panel are removed before presenting the generic denial. |
+| S06-B7 | PASS | Cancelling discards the draft and restores focus to the comment action. |
+| S06-B8, S06-B9 | PASS | The overlay opens from the toolbar and right edge. The tree focuses its current item, handles the arrow keys, and returns focus to the toggle on dismissal. |
+| S06-B10 | PASS | The pin persists by member on the device. A fragment moves the contents into an overlay, and clearing the fragment restores the column. |
+
+The independent review found overlay dismissal and private-comment visibility gaps. The final build handles dismissal focus and displays private comments to the workspace owner with their audience identified. The PDF.js fixture walkthrough checked the highlighted passage, page controls, contents, comment retry and visibility, and access loss.
