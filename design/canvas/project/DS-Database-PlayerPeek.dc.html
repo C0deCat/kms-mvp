@@ -44,11 +44,11 @@ body{margin:0;background:var(--ground)}
       <x-import component-from-global-scope="Kms.NavItem" variant="account" label="Борис"></x-import>
     </x-import>
   </x-import>
-  <main style="flex: 1 1 0; min-width: 420px; box-sizing: border-box; padding: 40px 32px 56px 40px">
-  <div style="max-width: 1060px; display: flex; flex-direction: column; gap: 24px">
+  <main style="flex: 1 1 0; min-width: 420px; box-sizing: border-box; padding: 40px 24px 56px">
+  <div style="display: flex; flex-direction: column; gap: 24px">
     <x-import component-from-global-scope="Kms.PageHeader" title="НПС" breadcrumbs="{{crumbs}}" menu="{{no}}" access="{{no}}"></x-import>
 <div style="position: relative">
-    <x-import component-from-global-scope="Kms.DataTable" columns="{{columns}}" rows="{{rows}}" database="{{database}}" flush="{{no}}" min-width="{{tableWidth}}"></x-import>
+    <x-import component-from-global-scope="Kms.DataTable" columns="{{columns}}" rows="{{rows}}" database="{{database}}" flush="{{no}}"></x-import>
 <p style="margin: 0; font-size: 14px; color: var(--ink-muted)">Прокрутите таблицу вправо, чтобы увидеть все свойства.</p></div>
   </div>
   </main>
@@ -275,7 +275,6 @@ class Component extends DCLogic {
         ],
         "openRow": 0
       },
-      "tableWidth": 750,
       "properties": [
         {
           "icon": "relation",

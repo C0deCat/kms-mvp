@@ -265,11 +265,10 @@
 
 .kms-results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .kms-results > li { border-bottom: 1px solid var(--line-soft); }
-.kms-result { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--space-16); padding: var(--space-16) var(--space-12); border: 1px solid transparent; }
+.kms-result { display: block; padding: var(--space-12); border: 1px solid transparent; }
 .kms-results > li:has(.kms-result--rule) { padding: var(--space-8) 0; }
 .kms-result--rule { border-color: var(--tint-navy-line); border-radius: var(--radius-lg); background: var(--tint-navy); }
-.kms-result__callnum { align-items: flex-start; padding-top: 3px; }
-.kms-result--external .kms-result__callnum { border-right-style: dashed; border-right-color: var(--navy); }
+.kms-result__locator { font-variant-numeric: tabular-nums; }
 .kms-result__main { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; max-width: 76ch; }
 .kms-result__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-10); font-size: 13px; color: var(--ink-muted); }
 .kms-result__source a { color: var(--ink-muted); }
@@ -298,8 +297,6 @@
 .kms-result__label { font-size: 13px; color: var(--ink-muted); margin-right: var(--space-2); }
 .kms-result__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); padding-top: var(--space-2); }
 @media (max-width: 640px) {
-  .kms-result { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
-  .kms-result__callnum { border-right: 0; padding: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) { .kms-root * { transition: none !important; } }
@@ -570,7 +567,8 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-files__table--compact { min-width: 600px; }
 .kms-files__num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .kms-files__table td { vertical-align: middle; }
-.kms-files__table th, .kms-files__table td { padding-inline: var(--space-14); }
+.kms-files__table th, .kms-files__table td { padding: var(--space-8) var(--space-12); }
+.kms-files__table th.kms-files__num, .kms-files__table td.kms-files__num { width: 1%; }
 .kms-files__table th:first-child, .kms-files__table td:first-child { padding-left: var(--space-22); }
 /* ADR 0051: table cells ignore min-width, so the name label carries it. */
 .kms-files__table .kms-files__label { min-width: 216px; }
@@ -580,7 +578,10 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-files__name > .kms-icon { flex: none; margin-top: 2px; }
 .kms-files__label { display: flex; flex-direction: column; min-width: 0; }
 .kms-files__kind { font-size: 12.5px; font-weight: 400; color: var(--ink-muted); }
-.kms-files__links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); max-width: 100%; }
+.kms-files__links { display: inline-flex; align-items: center; gap: var(--space-6); max-width: 100%; white-space: nowrap; }
+.kms-files__links .kms-relation { max-width: 9rem; }
+.kms-files__links .kms-relation:focus-visible .kms-relation__text { white-space: normal; overflow-wrap: anywhere; }
+.kms-access--inline { width: 100%; padding: 0; }
 .kms-filestate { display: inline-flex; align-items: center; gap: var(--space-4); white-space: nowrap; }
 .kms-fileaccess { display: inline-flex; align-items: center; gap: var(--space-6); font-size: 13.5px; color: var(--ink); white-space: nowrap; }
 .kms-fileaccess > .kms-icon { color: var(--ink-muted); }
@@ -600,6 +601,7 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-peek__desc { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink); }
 .kms-peek__links { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-6); font-size: 14.5px; }
 .kms-peek__access { margin: 0; }
+.kms-peek__access-editor { width: 100%; }
 .kms-dropzone { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-8); padding: var(--space-32) var(--space-24); border: 2px dashed var(--navy); border-radius: var(--radius-card); background: var(--tint-navy); color: var(--navy); text-align: center; }
 .kms-dropzone__title { margin: 0; font: 600 17px/1.3 var(--font-sans); }
 .kms-dropzone__hint { margin: 0; font-size: 14px; color: var(--ink); max-width: 52ch; }
@@ -935,11 +937,11 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-db .kms-table td.kms-db__selection, .kms-db .kms-table th.kms-db__selection { width: 28px; min-width: 28px; box-sizing: content-box; text-align: center; }
 .kms-db__check { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 28px; }
 .kms-db__check input { width: 16px; height: 16px; margin: 0; accent-color: var(--navy); }
-.kms-db__title { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-width: 152px; }
+.kms-db__title { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .kms-db__title .kms-table__title { white-space: nowrap; }
 .kms-db__open-button.kms-btn--ghost { width: 30px; min-height: 30px; }
 .kms-db__title .kms-table__title > svg { flex: none; }
-.kms-db__open { opacity: 0; }
+.kms-db__open { flex: none; opacity: 0; }
 @media (hover: none) { .kms-db__open { opacity: 1; } }
 .kms-db tr:hover .kms-db__open, .kms-db tr:focus-within .kms-db__open, .kms-db tr[data-open] .kms-db__open { opacity: 1; }
 .kms-db .kms-table tbody tr[data-selected] td { background: var(--tint-navy); }
@@ -948,17 +950,37 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-db__rollup, .kms-db__date { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .kms-db .kms-table th:first-child:not(.kms-db__selection), .kms-db .kms-table td:first-child:not(.kms-db__selection):not([colspan]) { padding-left: var(--space-16); }
 /* ADR 0051: the title column stays in view while a wide table scrolls; names in cells stay on one line. */
-.kms-db .kms-table td { white-space: nowrap; }
-.kms-db .kms-table .kms-db__titlecell, .kms-db .kms-table .kms-db__selection { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+.kms-record-table-wrap { container-type: inline-size; }
+.kms-record-table.kms-table { min-width: 0; }
+.kms-record-table th { text-align: left; overflow-wrap: normal; }
+.kms-record-table td { white-space: nowrap; }
+.kms-record-table__col--date, .kms-record-table__col--rollup { width: 1%; }
+.kms-record-table__col--title { min-width: 9.5rem; }
+.kms-record-table .kms-table__title { min-width: 0; max-width: 14rem; }
+.kms-record-table .kms-table__title-text,
+.kms-record-table__text { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kms-record-table__text { max-width: 11rem; }
+.kms-record-table .kms-relation { max-width: 11.5rem; }
+@container (max-width: 680px) {
+  .kms-record-table .kms-relation { max-width: 9rem; }
+  .kms-record-table .kms-table__title { max-width: 10.5rem; }
+}
+.kms-record-table .kms-relation:focus-visible .kms-relation__text,
+.kms-record-table .kms-table__title:focus-visible .kms-table__title-text,
+.kms-record-table__text:focus-visible { white-space: normal; overflow-wrap: anywhere; }
+.kms-record-table .kms-db__titlecell, .kms-db .kms-table .kms-db__selection { position: sticky; left: 0; z-index: 1; background: var(--surface); }
 .kms-db .kms-tablewrap--selectable .kms-db__titlecell { left: 40px; }
-.kms-db .kms-table .kms-db__titlecell { box-shadow: inset -1px 0 0 var(--line-soft); }
+.kms-record-table .kms-db__titlecell { box-shadow: inset -1px 0 0 var(--line-soft); }
 .kms-db .kms-table tbody tr:hover .kms-db__titlecell, .kms-db .kms-table tbody tr:hover .kms-db__selection { background: var(--surface-hover); }
 .kms-db .kms-table tbody tr[data-selected] .kms-db__titlecell, .kms-db .kms-table tbody tr[data-open] .kms-db__titlecell,
 .kms-db .kms-table tbody tr[data-selected] .kms-db__selection, .kms-db .kms-table tbody tr[data-open] .kms-db__selection { background: var(--tint-navy); }
 .kms-dbpanel { display: grid; gap: var(--space-12); width: min(100%, 610px); box-sizing: border-box; padding: var(--space-20); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
 .kms-dbpanel h2, .kms-dbmenu h2, .kms-recordpeek h2 { margin: 0; font: 600 20px/1.3 var(--font-serif); }
 .kms-filtergroup { min-width: 0; display: grid; gap: var(--space-12); margin: 0; padding: var(--space-12); border: 1px solid var(--line-control); border-radius: var(--radius-md); }
-.kms-filtergroup legend { padding-inline: var(--space-6); font-size: 13px; font-weight: 600; }
+.kms-filtergroup__heading { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-12); font-size: 13px; font-weight: 600; }
+.kms-dbpanel--sheet .kms-filtergroup { padding: 0; border: 0; border-radius: 0; }
+.kms-dbpanel--sheet .kms-filtergroup .kms-filtergroup { padding-inline-start: var(--space-8); border-inline-start: 1px solid var(--line-control); }
+.kms-dbpanel--sheet .kms-filtergroup .kms-filtergroup .kms-filtergroup { padding-inline-start: 0; border-inline-start: 0; }
 .kms-filterline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: var(--space-8); }
 .kms-filterline .kms-btn { align-self: end; margin-bottom: var(--space-4); }
 .kms-dbmenu { width: min(100%, 320px); box-sizing: border-box; display: grid; gap: var(--space-4); padding: var(--space-12); }
@@ -1219,6 +1241,10 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-dbpanel--sheet .kms-filterline > :nth-child(3) { grid-column: 1 / -1; grid-row: 2; }
 .kms-phone .kms-crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-block: -10px; }
 .kms-phone .kms-record__title, .kms-phone .kms-attach__name, .kms-phone .kms-attach__open, .kms-phone .kms-quote__open, .kms-phone .kms-linkedview__title a, .kms-phone .kms-db__tabs a { display: inline-flex; align-items: center; min-height: 44px; }
+.kms-phone .kms-record { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); padding-top: var(--space-8); }
+.kms-phone .kms-record__main { gap: var(--space-4); }
+.kms-phone .kms-record .kms-props { row-gap: var(--space-2); }
+.kms-phone .kms-record__callnum { border: 0; padding: 0; }
 .kms-phone .kms-rolebtn { min-height: 44px; }
 .kms-phone .kms-pagehead__rule a { display: inline-flex; align-items: center; min-height: 44px; }
 .kms-phone .kms-pagehead__tools { flex-wrap: wrap; justify-content: flex-end; }
@@ -1252,9 +1278,11 @@ a.kms-sheetmenu__item { text-decoration: none; }
 .kms-files--phone { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
 .kms-filelist li { display: grid; border-bottom: 1px solid var(--line); }
 .kms-filelist li:last-child { border-bottom: 0; }
-.kms-filelist__name { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-10); min-height: 44px; padding: var(--space-8) var(--space-12); color: var(--ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.kms-filelist__name { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--space-4) var(--space-10); min-height: 44px; box-sizing: border-box; padding: var(--space-8) var(--space-12); color: var(--ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.kms-filelist__name > .kms-icon { margin-block-start: var(--space-2); }
 .kms-filelist__name:hover, .kms-filelist__name[aria-current] { background: var(--tint-navy); }
-.kms-filelist__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-10); padding: 0 var(--space-12) var(--space-12) var(--space-40); }
+.kms-filelist__meta { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-10); min-width: 0; font-weight: 400; }
+.kms-filelist__meta .kms-filestate, .kms-filelist__meta .kms-fileaccess { white-space: normal; }
 .kms-filelist__count { margin: 0; padding: var(--space-10) var(--space-12); border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 13px; }
 .kms-peek--phone { width: 100%; padding: 0; border: 0; background: transparent; }
 .kms-peek--phone .kms-peek__head { align-items: start; }
@@ -1273,7 +1301,10 @@ a.kms-sheetmenu__item { text-decoration: none; }
 .kms-phone .kms-mode { border-color: var(--line-control); }
 .kms-phone .kms-mode--on { border-color: var(--navy); }
 .kms-phone .kms-audience__title::after { content: ''; position: absolute; inset: 0; }
-.kms-pdf--phone .kms-pdf__toolbar { gap: var(--space-8); }
+.kms-pdf--phone .kms-pdf__toolbar { gap: var(--space-4) var(--space-8); border: 0; border-radius: 0; padding: 0; background: transparent; }
+.kms-pdf__fragment-action { position: fixed; inset-inline: var(--space-16); bottom: max(var(--space-8), env(safe-area-inset-bottom)); z-index: 2; }
+.kms-pdf__fragment-action .kms-btn { width: 100%; }
+.kms-pdf--phone:has(.kms-pdf__fragment-action) { padding-block-end: calc(44px + max(var(--space-8), env(safe-area-inset-bottom))); }
 .kms-pdf--phone .kms-pdf__pages { flex: 1 1 100%; }
 .kms-pdf--phone .kms-pdf__toctoggle { margin-inline-start: auto; }
 .kms-pdf--phone .kms-pdf__toctoggle[aria-expanded="true"] { background: var(--tint-navy); }
@@ -1287,14 +1318,14 @@ a.kms-sheetmenu__item { text-decoration: none; }
 .kms-pdf-toc--phone .kms-pdf__tocitem--l3 > .kms-pdf__tocrow { padding-left: var(--space-32); }
 .kms-phone .kms-player__track { flex-wrap: wrap; }
 .kms-phone .kms-player__seek { flex-basis: 100%; min-height: 44px; }
-.kms-transcript-list { display: grid; gap: var(--space-8); }
-.kms-transcript-list__line { min-width: 0; padding: var(--space-8) var(--space-12) var(--space-12); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
-.kms-transcript-list__line--active { border-color: var(--navy); background: var(--tint-navy); }
+.kms-transcript-list { border-top: 1px solid var(--line); }
+.kms-transcript-list__line { min-width: 0; padding: 0 var(--space-8) var(--space-8); border-bottom: 1px solid var(--line); }
+.kms-transcript-list__line--active { background: var(--tint-navy); }
 .kms-transcript-list__head { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--space-8); }
 .kms-transcript-list__head .kms-btn:last-child { margin-inline-start: auto; }
 .kms-transcript-list__head .kms-btn { padding-inline: var(--space-6); }
 .kms-transcript-list__time { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-.kms-transcript-list__line > p { margin: var(--space-4) 0 0; line-height: 1.55; overflow-wrap: anywhere; }
+.kms-transcript-list__line > p { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
 .kms-phone .kms-recap__fields { grid-template-columns: minmax(0, 1fr); }
 
 /* Phone board viewing and chat (ADR 0053). */

@@ -357,7 +357,7 @@
     if (c === null || c === undefined || c.kind === 'empty') return h('span', { className: 'kms-table__muted' }, '—');
     if (typeof c === 'string') return c;
     switch (c.kind) {
-      case 'title': return h('a', { href: c.href || '#', className: 'kms-table__title' }, h(Icon, { name: c.icon || 'user', size: 16, color: 'var(--navy)', strokeWidth: 1.5 }), c.text);
+      case 'title': return h('a', { href: c.href || '#', className: 'kms-table__title', title: c.text }, h(Icon, { name: c.icon || 'user', size: 16, color: 'var(--navy)', strokeWidth: 1.5 }), h('span', { className: 'kms-table__title-text' }, c.text));
       case 'relation': return h(RelationChip, { href: c.href }, c.text);
       case 'select': return h(Select, { tone: c.tone }, c.text);
       case 'person': return h(Person, { name: c.text, initial: c.initial, size: c.size });
@@ -390,6 +390,14 @@
         db.clearHref ? h(Button, { size: 'sm', variant: 'text', href: db.clearHref }, 'Сбросить фильтры') : null) : null);
   }
 
+  function tableColumnKind(column, rows, index) {
+    if (index === 0) return 'title';
+    var typed = rows.map(function (row) { return row[index]; }).find(function (cell) {
+      return cell && typeof cell === 'object' && cell.kind !== 'empty';
+    });
+    return typed ? typed.kind : column.icon === 'calendar' ? 'date' : column.icon === 'relation' ? 'relation' : 'text';
+  }
+
   function DataTable(props) {
     if (props.layout === 'phone') return DataList(props);
     var cols = props.columns || [];
@@ -398,13 +406,15 @@
     var selectable = db && db.selectable && !db.readOnly;
     var extend = db && db.addProperty && !db.readOnly;
     var calculations = db && db.calculations;
-    var table = h('div', { className: cx('kms-tablewrap', selectable && 'kms-tablewrap--selectable'), style: props.flush === false ? { margin: 0 } : undefined,
-        tabIndex: db ? 0 : undefined, role: db ? 'region' : undefined, 'aria-label': db ? db.label : undefined },
-      h('table', { className: 'kms-table', style: props.minWidth ? { minWidth: props.minWidth } : undefined, 'aria-label': db ? db.label : undefined },
+    var kinds = cols.map(function (column, index) { return tableColumnKind(column, rows, index); });
+    var tableLabel = db && db.label || 'Таблица записей';
+    var table = h('div', { className: cx('kms-tablewrap kms-record-table-wrap', selectable && 'kms-tablewrap--selectable'), style: props.flush === false ? { margin: 0 } : undefined,
+        tabIndex: 0, role: 'region', 'aria-label': tableLabel },
+      h('table', { className: 'kms-table kms-record-table', style: props.minWidth ? { minWidth: props.minWidth } : undefined, 'aria-label': tableLabel },
         h('thead', null, h('tr', null,
           selectable ? h('th', { className: 'kms-db__selection', scope: 'col' }, tableSelection('Выбрать все видимые записи', db.selectedRows && rows.length > 0 && db.selectedRows.length === rows.length, db.onSelectAll)) : null,
           cols.map(function (c, i) {
-            return h('th', { key: i, scope: 'col', className: db && i === 0 ? 'kms-db__titlecell' : undefined }, c.href || c.onOpen
+            return h('th', { key: i, scope: 'col', className: cx('kms-record-table__col--' + kinds[i], i === 0 && 'kms-db__titlecell') }, c.href || c.onOpen
               ? h(Button, { variant: 'ghost', size: 'sm', icon: c.icon, href: c.href, onClick: c.onOpen, ariaLabel: 'Свойство: ' + c.label }, c.label)
               : h('span', null, c.icon ? h(Icon, { name: c.icon, size: 14 }) : null, c.label));
           }),
@@ -418,11 +428,14 @@
             selectable ? h('td', { className: 'kms-db__selection' }, tableSelection('Выбрать «' + title + '»', selected, db.onSelectRow ? function (e) { db.onSelectRow(i, e.target.checked); } : undefined)) : null,
             r.map(function (c, j) {
               var cell = renderCell(c);
+              if (typeof c === 'string' && c.length > 18) {
+                cell = h('span', { className: 'kms-record-table__text', title: c, tabIndex: 0 }, c);
+              }
               if (db && j === 0 && first && first.kind === 'title') {
                 cell = h('div', { className: 'kms-db__title' }, cell, h('span', { className: 'kms-db__open' },
                   h(Button, { size: 'sm', variant: 'ghost', icon: 'externalLink', iconOnly: true, className: 'kms-db__open-button', href: first.href, ariaLabel: 'Открыть «' + title + '»' }, 'Открыть')));
               }
-              return h('td', { key: j, className: db && j === 0 ? 'kms-db__titlecell' : undefined }, cell);
+              return h('td', { key: j, className: cx('kms-record-table__col--' + kinds[j], j === 0 && 'kms-db__titlecell') }, cell);
             }),
             extend ? h('td', null) : null);
         })),
@@ -656,10 +669,10 @@
       text ? h(Button, { variant: 'text', expanded: expanded, controls: id + '-text', onClick: function () { setExpanded(!expanded); } }, expanded ? 'Свернуть текст' : 'Показать полностью') : null,
       props.extraAction || null);
     return h('article', { className: cx('kms-result', props.replaces && 'kms-result--rule', external && 'kms-result--external'), 'aria-labelledby': id },
-      h('span', { className: 'kms-callnum kms-result__callnum' }, props.callNumber),
       h('div', { className: 'kms-result__main' },
         h('div', { className: 'kms-result__meta' }, badge,
-          props.source ? h('span', { className: 'kms-result__source' }, renderSubtitle(props.source)) : null),
+          props.source ? h('span', { className: 'kms-result__source' }, renderSubtitle(props.source)) : null,
+          props.callNumber ? h('span', { className: 'kms-result__locator' }, props.callNumber) : null),
         h('h3', { id: id, className: 'kms-result__title', lang: props.titleLang || props.lang }, h('a', { href: props.href || '#' }, props.title)),
         replaces, replacedBy,
         props.excerpt ? h('p', { className: 'kms-result__excerpt', lang: props.lang }, renderMarked(props.excerpt)) : null,
@@ -1010,8 +1023,10 @@
   function AccessPanel(props) {
     var id = React.useId ? React.useId() : 'kms-ap';
     var phone = props.layout === 'phone';
-    return h('div', { role: phone ? undefined : 'dialog', 'aria-modal': props.modal && !phone ? 'true' : undefined, 'aria-labelledby': phone ? undefined : id, className: cx('kms-menu kms-access', phone && 'kms-menu--sheet'), style: props.style },
-      phone ? null : h('div', { className: 'kms-access__head' },
+    var inline = props.layout === 'inline';
+    var dialog = !phone && !inline;
+    return h('div', { role: dialog ? 'dialog' : undefined, 'aria-modal': props.modal && dialog ? 'true' : undefined, 'aria-labelledby': dialog ? id : undefined, className: cx('kms-access', !inline && 'kms-menu', phone && 'kms-menu--sheet', inline && 'kms-access--inline'), style: props.style },
+      !dialog ? null : h('div', { className: 'kms-access__head' },
         h('h2', { id: id, className: 'kms-access__title' }, props.title || 'Доступ к странице'),
         h(Button, { variant: 'ghost', icon: 'close', iconOnly: true, ariaLabel: props.closeHref ? 'Закрыть настройки доступа' : 'Закрыть', href: props.closeHref })),
       props.inherited ? h('p', { className: 'kms-access__note' }, props.inherited) : null,
@@ -1283,9 +1298,9 @@
           h('a', { href: r.href || '#', className: 'kms-filelist__name', 'aria-current': r.selected ? 'true' : undefined },
             h(Icon, { name: r.icon || 'pdf', size: 20, strokeWidth: 1.5, color: 'var(--navy)' }),
             h('span', { className: 'kms-files__label' }, r.name, r.kind ? h('span', { className: 'kms-files__kind' }, r.kind) : null),
-            h(Icon, { name: 'chevronRight', size: 18, strokeWidth: 1.5 })),
-          r.state || r.access ? h('div', { className: 'kms-filelist__meta' },
-            r.state ? h(FileState, r.state) : null, r.access ? h(FileAccess, r.access) : null) : null);
+            h(Icon, { name: 'chevronRight', size: 18, strokeWidth: 1.5 }),
+            r.state || r.access ? h('span', { className: 'kms-filelist__meta' },
+              r.state ? h(FileState, r.state) : null, r.access ? h(FileAccess, r.access) : null) : null));
       })),
       props.footer === false ? null : h('p', { className: 'kms-filelist__count' },
         props.footer || ('Файлов ' + (props.count !== undefined ? props.count : rows.length))));
@@ -1310,8 +1325,8 @@
               h('span', { className: 'kms-files__label' }, r.name, r.kind ? h('span', { className: 'kms-files__kind' }, r.kind) : null))),
             h('td', null, r.state ? h(FileState, r.state) : h('span', { className: 'kms-table__muted' }, '—')),
             h('td', null, r.access ? h(FileAccess, r.access) : null),
-            h('td', null, links.length ? h('span', { className: 'kms-files__links' }, links.slice(0, 2).map(function (l, j) { return h(RelationChip, { key: j, href: l.href }, l.text); }),
-              links.length > 2 ? h('span', { className: 'kms-table__muted' }, ' и ещё ' + (links.length - 2)) : null) : h('span', { className: 'kms-table__muted' }, '—')),
+            h('td', null, links.length ? h('span', { className: 'kms-files__links' }, h(RelationChip, { href: links[0].href }, links[0].text),
+              links.length > 1 ? h('span', { className: 'kms-table__muted', title: links.slice(1).map(function (link) { return link.text; }).join(', ') }, '+' + (links.length - 1)) : null) : h('span', { className: 'kms-table__muted' }, '—')),
             compact ? null : h('td', { className: 'kms-files__num' }, r.size || '—'),
             compact ? null : h('td', { className: 'kms-files__num kms-table__muted' }, r.updated || '—'));
         })),
@@ -1328,6 +1343,7 @@
   // The side panel of a file: what it is, its text, where it is linked, who can open it.
   function FilePeek(props) {
     var id = React.useId ? React.useId() : 'kms-fp';
+    var editorState = React.useState(!!props.accessOpen);
     var links = props.links || [];
     var phone = props.layout === 'phone';
     return h(phone ? 'section' : 'aside', { className: cx('kms-peek', phone && 'kms-peek--phone'), 'aria-labelledby': id, style: props.style },
@@ -1355,9 +1371,18 @@
         })) : h('p', { className: 'kms-note' }, props.linksEmpty || 'Файл пока не привязан ни к одной странице.'),
         props.canEdit === false ? null : h(Button, { href: props.linkHref, variant: 'text', icon: 'link' }, 'Привязать к странице')),
       props.access ? h(PeekSection, { title: 'Доступ' },
-        h('p', { className: 'kms-peek__access' }, h(FileAccess, props.access)),
-        props.access.description ? h('p', { className: 'kms-peek__desc' }, props.access.description) : null,
-        props.canEdit === false ? null : h(Button, { variant: 'secondary', size: 'sm', href: props.accessHref, icon: 'users', hasPopup: 'dialog', expanded: props.accessOpen ? true : undefined }, 'Изменить доступ')) : null,
+        !phone && props.accessEditor && props.canEdit !== false ? h(Fragment, null,
+          !editorState[0] ? h('p', { className: 'kms-peek__access' }, h(FileAccess, props.access)) : null,
+          !editorState[0] && props.access.description ? h('p', { className: 'kms-peek__desc' }, props.access.description) : null,
+          h(Button, { variant: 'text', size: 'sm', icon: 'users', expanded: editorState[0], controls: id + '-access',
+            onClick: function () { editorState[1](!editorState[0]); } },
+          editorState[0] ? 'Свернуть настройки доступа' : 'Изменить доступ'),
+          h('div', { id: id + '-access', className: 'kms-peek__access-editor', hidden: !editorState[0] },
+            editorState[0] ? h(AccessPanel, Object.assign({}, props.accessEditor, { layout: 'inline' })) : null))
+          : h(Fragment, null,
+            h('p', { className: 'kms-peek__access' }, h(FileAccess, props.access)),
+            props.access.description ? h('p', { className: 'kms-peek__desc' }, props.access.description) : null,
+            props.canEdit === false ? null : h(Button, { variant: 'secondary', size: 'sm', href: props.accessHref, icon: 'users', hasPopup: phone ? 'dialog' : undefined, expanded: props.accessHref ? !!props.accessOpen : undefined }, 'Изменить доступ'))) : null,
       props.children || null);
   }
 
@@ -1774,7 +1799,9 @@
           !phone && overlay ? tocPanel : null,
           !phone && (tocMode === 'overlay' || !hasSide) ? h('span', { className: 'kms-pdf__edge', 'aria-hidden': 'true' }) : null),
         !phone && pinned ? h('aside', { className: 'kms-pdf__side' }, tocPanel) : null,
-        hasSide ? h(phone ? 'div' : 'aside', { className: 'kms-pdf__side' }, props.children) : null));
+        hasSide ? h(phone ? 'div' : 'aside', { className: 'kms-pdf__side' }, props.children) : null),
+      phone && props.fragmentHref ? h('div', { className: 'kms-pdf__fragment-action' },
+        h(Button, { icon: region ? 'layout' : 'text', href: props.fragmentHref }, 'Действия с фрагментом')) : null);
   }
 
   // Actions for a selected text fragment or scan region, the copied-reference confirmation, and fragment comments.
@@ -2279,8 +2306,10 @@
   function FilterGroup(props) {
     var group = props.group;
     return h('fieldset', { className: 'kms-filtergroup' },
-      h('legend', null, props.depth ? 'Вложенная группа' : 'Группа условий'),
-      h(Field, { label: 'Выполнены условия', kind: 'select', options: [{ value: 'И', label: 'И · все' }, { value: 'ИЛИ', label: 'ИЛИ · любое' }], value: group.operator }),
+      h('legend', { className: 'kms-vh' }, props.depth ? 'Вложенная группа' : 'Группа условий'),
+      h('div', { className: 'kms-filtergroup__heading' },
+        h('span', { 'aria-hidden': 'true' }, props.depth ? 'Вложенная группа' : 'Группа условий'),
+        h(Field, { label: 'Выполнены условия', hideLabel: true, kind: 'select', options: [{ value: 'И', label: 'И · все' }, { value: 'ИЛИ', label: 'ИЛИ · любое' }], value: group.operator })),
       (group.conditions || []).map(filterCondition),
       h('div', { className: 'kms-actions' },
         h(Button, { size: 'sm', variant: 'text', icon: 'plus', onClick: group.onAdd }, 'Добавить условие'),

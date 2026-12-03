@@ -14,8 +14,8 @@
   "lastChange": {
     "by": "Claude",
     "via": "Claude Code",
-    "at": "2026-12-02T17:19:19Z",
-    "note": "FilterBuilder phone sheet gives the value a full-width row (F-23, ADR 0053)"
+    "at": "2026-12-03T06:35:35Z",
+    "note": "Compact layouts for shared catalog components (ADR 0059)."
   },
   "layout": "files",
   "libraries": [

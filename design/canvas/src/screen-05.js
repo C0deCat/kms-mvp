@@ -147,7 +147,7 @@ export function boards() {
   const basic = (backHref, notice) => ({ bar: detailBar(backHref), body: details(notice) });
   const detailOverlay = (backHref, content) => ({ ...basic(backHref), overlay: content });
   return [
-    pb('', 'Файлы · телефон', 995, { body: root }, { files: rows }),
+    pb('', 'Файлы · телефон', 939, { body: root }, { files: rows }),
     pb('Folders', 'Файлы · папки', 844, overlay(root,
       sheet('Папки', to(), k('SheetMenu', { label: 'Папки', items: '{{folders}}' }), { flush: true })), { files: rows, folders: folderLinks('Все файлы') }),
     pb('Filter', 'Файлы · фильтр типа', 844, overlay(root, typeMenu), { files: rows, types: fileTypes }),
@@ -166,12 +166,12 @@ export function boards() {
     pb('Maps', 'Файлы · Карты', 844, { body: maps }, { files: [map, image, scan] }),
     pb('Recordings', 'Файлы · Аудиозаписи', 844, { body: recordings }, { files: [recording, standaloneRecording] }),
     pb('UploadAll', 'Файлы · загрузка в корень', 844, overlay(root, upload('Все файлы', to(), to('QueueAll'))), { files: rows }),
-    pb('QueueAll', 'Файлы · ход загрузки в корень', 1378, { body: queue(to(), 'Загрузки') + root },
+    pb('QueueAll', 'Файлы · ход загрузки в корень', 1322, { body: queue(to(), 'Загрузки') + root },
       { files: rows, uploads: uploadItems }),
     pb('Upload', 'Файлы · выбор файла', 844, overlay(rules, upload('Правила', to('Rules'), to('Queue'))), { files: [book, badScan] }),
     pb('UploadSelected', 'Файлы · выбраны файлы', 844, overlay(rules, upload('Правила', to('Rules'), to('Queue'), true)), { files: [book, badScan] }),
     pb('UploadMaps', 'Файлы · загрузка в Карты', 844, overlay(maps, upload('Карты', to('Maps'), to('QueueMaps'))), { files: [map, image, scan] }),
-    pb('Queue', 'Файлы · ход загрузки и ошибки', 926, { body: queue(to('Rules'), 'Загрузки в «Правила»') + rules },
+    pb('Queue', 'Файлы · ход загрузки и ошибки', 910, { body: queue(to('Rules'), 'Загрузки в «Правила»') + rules },
       { files: [book, badScan], uploads: uploadItems }),
     pb('QueueInterrupted', 'Файлы · загрузка прервана', 844, { body: queue(to('Rules'), 'Загрузки в «Правила»') + rules },
       { files: [book, badScan], uploads: [{ name: 'Правила кораблей.pdf', state: 'error', actionLabel: 'Отменить',

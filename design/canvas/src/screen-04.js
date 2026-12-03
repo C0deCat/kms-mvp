@@ -88,7 +88,7 @@ const dbConfig = ({ active = 'Сессия 14', activeTool, filters = sessionFil
   filters,
   calculations: calculations(data), ...extra,
 });
-const table = (extra) => k('DataTable', { columns: '{{columns}}', rows: '{{rows}}', database: '{{database}}', flush: false, minWidth: '{{tableWidth}}', ...extra });
+const table = (extra) => k('DataTable', { columns: '{{columns}}', rows: '{{rows}}', database: '{{database}}', flush: false, ...extra });
 const frame = (main, side) => side ? '<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">' +
   '<div style="flex: 1 1 570px; min-width: 0">' + main + '</div><div style="flex: 0 1 350px; min-width: 0">' + side + '</div></div>' : main;
 const body = (html) => '<div style="max-width: 720px; display: flex; flex-direction: column; gap: 12px">' + html + '</div>';
@@ -138,8 +138,8 @@ function npcTable(stem, label, { height = 890, data = rows, columns = npcCols, d
       ? '<div style="position: absolute; z-index: 3; top: ' + (alignProperty ? '130px; left: min(20%, 180px)' : '50px; right: 0') +
         '; width: min(100%, 610px); display: flex; justify-content: ' + (alignProperty ? 'flex-start' : 'flex-end') + '">' + popover + '</div>' : '') + '</div>' + after, {
     crumbs: crumbs('НПС'), columns: colsFor(columns, player), rows: data, database: dbConfig({ rows: data, readOnly: player, ...db }),
-    tableWidth: player ? 750 : 970, ...values,
-  }, { ...(player ? playerShell : shell), aside: side });
+    ...values,
+  }, { ...(player ? playerShell : shell), width: null, padding: side ? '40px 24px 56px' : '40px 24px 56px 48px', aside: side });
 }
 
 const smallDialog = (titleText, children) => k('Dialog', { title: titleText, modal: false, scrim: false, closable: false }, children);
@@ -204,7 +204,7 @@ function randomTable(stem, name, { drawn = false, emptyList = false } = {}) {
   return artboard(stem, name, drawn ? 940 : 890,
     header + result + table() +
     (emptyList ? empty('Таблица пуста', 'Бросок появится после добавления строки с весом и связанной карточкой.', 'database') : ''), {
-      ...npcValues, crumbs: crumbs(random), columns: randomCols, rows: data, tableWidth: 460,
+      ...npcValues, crumbs: crumbs(random), columns: randomCols, rows: data,
       database: { label: random, tabs: [{ label: 'Встречи', active: true, href: to('Random') }], calculations },
     }, { ...shell, current: 'random', aside: drawn ? peek('Random') : undefined });
 }

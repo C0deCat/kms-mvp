@@ -179,27 +179,27 @@ function phoneBoards() {
     k('Notice', { icon: 'check', title: 'Рекап сохранён ' + destination }) +
     k('Block', { content: 'Смотритель говорит негромко и делает паузы.' });
   return [
-    pb('Server', 'Транскрипт · аудио на сервере', 1132, { body: recordingPage() }, serverPhone),
-    pb('Seek', 'Транскрипт · к началу реплики', 1132, { body: recordingPage() }, seekPhone),
-    pb('Local', 'Транскрипт · аудио на компьютере', 1122, { body: recordingPage({ local: true }) }, localPhone),
-    pb('Edit', 'Транскрипт · исправление', 1242, { body: recordingPage({ edit: true }) }, { ...serverPhone, editing: editingServer }),
-    pb('EditRetry', 'Транскрипт · исправление не сохранено', 1269, { body: recordingPage({ edit: true }) }, {
+    pb('Server', 'Транскрипт · аудио на сервере', 1041, { body: recordingPage() }, serverPhone),
+    pb('Seek', 'Транскрипт · к началу реплики', 1041, { body: recordingPage() }, seekPhone),
+    pb('Local', 'Транскрипт · аудио на компьютере', 1031, { body: recordingPage({ local: true }) }, localPhone),
+    pb('Edit', 'Транскрипт · исправление', 1155, { body: recordingPage({ edit: true }) }, { ...serverPhone, editing: editingServer }),
+    pb('EditRetry', 'Транскрипт · исправление не сохранено', 1182, { body: recordingPage({ edit: true }) }, {
       ...serverPhone, editing: { ...editingServer, error: 'Связь прервалась. Текст остался в поле.' },
     }),
-    pb('Corrected', 'Транскрипт · исправление сохранено', 1254, { body: recordingPage({ notice: status }) },
+    pb('Corrected', 'Транскрипт · исправление сохранено', 1163, { body: recordingPage({ notice: status }) },
       { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('LocalEdit', 'Транскрипт без аудио · исправление', 1210, { body: recordingPage({ local: true, edit: true }) },
+    pb('LocalEdit', 'Транскрипт без аудио · исправление', 1123, { body: recordingPage({ local: true, edit: true }) },
       { ...localPhone, editing: editingLocal }),
-    pb('LocalCorrected', 'Транскрипт без аудио · исправление сохранено', 1244, { body: recordingPage({ local: true, notice: status }) },
+    pb('LocalCorrected', 'Транскрипт без аудио · исправление сохранено', 1153, { body: recordingPage({ local: true, notice: status }) },
       { ...localPhone, rows: correctedRows(localPhone, editingLocal) }),
-    pb('Generating', 'Транскрипт · готовится рекап', 1382, { body: recordingPage({
+    pb('Generating', 'Транскрипт · готовится рекап', 1291, { body: recordingPage({
       notice: making(trTo('Corrected')), head: { unavailable: true, hint: 'Черновик уже готовится. Дождитесь его или отмените подготовку.' },
     }) }, { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('LocalGenerating', 'Транскрипт без аудио · готовится рекап', 1372, { body: recordingPage({
+    pb('LocalGenerating', 'Транскрипт без аудио · готовится рекап', 1281, { body: recordingPage({
       local: true, notice: making(trTo('LocalCorrected')),
       head: { unavailable: true, hint: 'Черновик уже готовится. Дождитесь его или отмените подготовку.' },
     }) }, { ...localPhone, rows: correctedRows(localPhone, editingLocal) }),
-    pb('LocalReady', 'Транскрипт без аудио · черновик готов', 1298, { body: recordingPage({
+    pb('LocalReady', 'Транскрипт без аудио · черновик готов', 1207, { body: recordingPage({
       local: true, head: { next: trTo('LocalDraft'), hint: 'Открыть подготовленный черновик.' },
       notice: k('Notice', { icon: 'check', title: 'Черновик рекапа готов' }, button('Открыть черновик', { href: trTo('LocalDraft') })),
     }) }, { ...localPhone, rows: correctedRows(localPhone, editingLocal) }),
@@ -215,7 +215,7 @@ function phoneBoards() {
         actions(button('Отменить', { href: trTo('LocalDraft'), variant: 'secondary' }),
           button('Удалить черновик', { href: trTo('LocalDraftDeleted'), tone: 'danger' })), { role: 'alertdialog' }),
     }, { ...draftPhone, draftRows: 7, source: ['По исправленному транскрипту: ', { link: T, href: trTo('LocalCorrected') }] }),
-    pb('LocalDraftDeleted', 'Рекап из транскрипта без аудио · черновик удалён', 1298, { body: recordingPage({
+    pb('LocalDraftDeleted', 'Рекап из транскрипта без аудио · черновик удалён', 1207, { body: recordingPage({
       local: true, notice: k('Notice', { icon: 'check', title: 'Черновик удалён' }, button('Вернуть', { href: trTo('LocalDraft'), variant: 'text', icon: 'undo' })),
     }) }, { ...localPhone, rows: correctedRows(localPhone, editingLocal) }),
     pb('LocalSaved', 'Рекап из транскрипта без аудио · сохранён', 871, { bar: recapBar,
@@ -223,16 +223,16 @@ function phoneBoards() {
         description: 'Игроки могут читать рекап. Доступ к транскрипту не изменился.' }) +
         recapBody + k('Backlinks', { title: 'Обновите вручную', items: '{{links}}' }),
     }, { ...recapVals, meta: ['Игроки · могут читать', { text: 'Источник: ' + T, href: trTo('LocalCorrected') }] }),
-    pb('Ready', 'Транскрипт · черновик готов', 1308, { body: recordingPage({
+    pb('Ready', 'Транскрипт · черновик готов', 1217, { body: recordingPage({
       head: { next: trTo('Draft'), hint: 'Открыть подготовленный черновик.' },
       notice: k('Notice', { icon: 'check', title: 'Черновик рекапа готов' }, button('Открыть черновик', { href: trTo('Draft') })),
     }) }, { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('NoAI', 'Транскрипт · нет доступа к AI', 1331, { body: recordingPage({ notice: noAi, head: { unavailable: true, hint: noAiHint } }) },
+    pb('NoAI', 'Транскрипт · нет доступа к AI', 1240, { body: recordingPage({ notice: noAi, head: { unavailable: true, hint: noAiHint } }) },
       { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('AIRestored', 'Транскрипт · AI подключён', 1298, { body: recordingPage({ notice: k('Notice', {
+    pb('AIRestored', 'Транскрипт · AI подключён', 1207, { body: recordingPage({ notice: k('Notice', {
       icon: 'check', title: 'Доступ к AI настроен', description: 'Можно подготовить краткое содержание по сохранённым исправлениям.',
     }) }) }, { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('Retry', 'Транскрипт · сбой подготовки рекапа', 1331, { body: recordingPage({ notice: failed }) },
+    pb('Retry', 'Транскрипт · сбой подготовки рекапа', 1240, { body: recordingPage({ notice: failed }) },
       { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
     pb('Draft', 'Рекап · проверка черновика', 958, { bar: draftBar, body: draftPage() }, { ...draftPhone, draftRows: 7 }),
     pb('DraftDiscard', 'Рекап · удалить черновик', 844, { bar: draftBar, body: draftPage(),
@@ -241,7 +241,7 @@ function phoneBoards() {
         actions(button('Отменить', { href: trTo('Draft'), variant: 'secondary' }), button('Удалить черновик', { href: trTo('DraftDeleted'), tone: 'danger' })),
       { role: 'alertdialog' }),
     }, { ...draftPhone, draftRows: 7 }),
-    pb('DraftDeleted', 'Рекап · черновик удалён', 1308, { body: recordingPage({ notice: k('Notice', {
+    pb('DraftDeleted', 'Рекап · черновик удалён', 1217, { body: recordingPage({ notice: k('Notice', {
       icon: 'check', title: 'Черновик удалён',
     }, button('Вернуть', { href: trTo('Draft'), variant: 'text', icon: 'undo' })) }) }, { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
     pb('Saved', 'Рекап · сохранённая страница', 871, { bar: recapBar,

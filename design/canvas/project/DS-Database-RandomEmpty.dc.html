@@ -50,7 +50,7 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.Button" icon="dice" unavailable="{{yes}}" hint="Добавьте строку с положительным весом и связанной карточкой.">Бросить</x-import>
 </x-import>
 
-    <x-import component-from-global-scope="Kms.DataTable" columns="{{columns}}" rows="{{rows}}" database="{{database}}" flush="{{no}}" min-width="{{tableWidth}}"></x-import>
+    <x-import component-from-global-scope="Kms.DataTable" columns="{{columns}}" rows="{{rows}}" database="{{database}}" flush="{{no}}"></x-import>
 
     <x-import component-from-global-scope="Kms.EmptyState" title="Таблица пуста" description="Бросок появится после добавления строки с весом и связанной карточкой." icon="database"></x-import>
   </div>
@@ -159,7 +159,6 @@ class Component extends DCLogic {
         }
       ],
       "rows": [],
-      "tableWidth": 460,
       "database": {
         "label": "Случайные встречи",
         "tabs": [

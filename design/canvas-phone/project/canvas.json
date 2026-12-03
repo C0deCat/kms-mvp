@@ -51,7 +51,7 @@
       "y": 0
     },
     "DS-Home-Phone.dc.html": {
-      "h": 3457,
+      "h": 3416,
       "page": "screen-01",
       "title": "Главная · телефон",
       "w": 390,
@@ -83,7 +83,7 @@
       "y": 0
     },
     "DS-Home-Phone-Edit.dc.html": {
-      "h": 3810,
+      "h": 3768,
       "page": "screen-01",
       "title": "Главная · телефон, настройка",
       "w": 390,
@@ -115,7 +115,7 @@
       "y": 0
     },
     "DS-Search-Phone.dc.html": {
-      "h": 2660,
+      "h": 2494,
       "page": "screen-07",
       "title": "Поиск · телефон, результаты",
       "w": 390,
@@ -131,7 +131,7 @@
       "y": 0
     },
     "DS-Search-Phone-NoAI.dc.html": {
-      "h": 1468,
+      "h": 1400,
       "page": "screen-07",
       "title": "Поиск · телефон, нет доступа к AI",
       "w": 390,
@@ -155,7 +155,7 @@
       "y": 0
     },
     "DS-Search-Phone-Service.dc.html": {
-      "h": 2274,
+      "h": 2168,
       "page": "screen-07",
       "title": "Поиск · телефон, справочник недоступен",
       "w": 390,
@@ -163,7 +163,7 @@
       "y": 0
     },
     "DS-Search-Phone-AIFail.dc.html": {
-      "h": 1426,
+      "h": 1358,
       "page": "screen-07",
       "title": "Поиск · телефон, сбой сервиса AI",
       "w": 390,
@@ -283,7 +283,7 @@
       "y": 0
     },
     "DS-Session-Phone-Plan.dc.html": {
-      "h": 2389,
+      "h": 2390,
       "page": "screen-08",
       "title": "Сессия 14 · телефон, план мастера",
       "w": 390,
@@ -315,7 +315,7 @@
       "y": 0
     },
     "DS-Session-Phone-CardAdded.dc.html": {
-      "h": 2527,
+      "h": 2530,
       "page": "screen-08",
       "title": "Сессия 14 · телефон, карточка добавлена",
       "w": 390,
@@ -347,7 +347,7 @@
       "y": 0
     },
     "DS-Session-Phone-Player.dc.html": {
-      "h": 1710,
+      "h": 1711,
       "page": "screen-08",
       "title": "Сессия 14 · телефон, план игрока",
       "w": 390,
@@ -571,7 +571,7 @@
       "y": 0
     },
     "DS-Files-Phone.dc.html": {
-      "h": 995,
+      "h": 939,
       "page": "screen-05",
       "title": "Файлы · телефон",
       "w": 390,
@@ -619,7 +619,7 @@
       "y": 0
     },
     "DS-Files-Phone-QueueAll.dc.html": {
-      "h": 1378,
+      "h": 1322,
       "page": "screen-05",
       "title": "Файлы · ход загрузки в корень",
       "w": 390,
@@ -643,7 +643,7 @@
       "y": 0
     },
     "DS-Files-Phone-Queue.dc.html": {
-      "h": 926,
+      "h": 910,
       "page": "screen-05",
       "title": "Файлы · ход загрузки и ошибки",
       "w": 390,
@@ -971,7 +971,7 @@
       "y": 0
     },
     "DS-PDF-Phone-ScanText.dc.html": {
-      "h": 1020,
+      "h": 998,
       "page": "screen-06",
       "title": "Путевой журнал.pdf · текст",
       "w": 390,
@@ -987,7 +987,7 @@
       "y": 0
     },
     "DS-PDF-Phone-Adjust.dc.html": {
-      "h": 1000,
+      "h": 978,
       "page": "screen-06",
       "title": "Путевой журнал.pdf · границы области",
       "w": 390,
@@ -1019,7 +1019,7 @@
       "y": 0
     },
     "DS-PDF-Phone-Book.dc.html": {
-      "h": 1078,
+      "h": 1056,
       "page": "screen-06",
       "title": "Книга мастера · длинный PDF",
       "w": 390,
@@ -1035,7 +1035,7 @@
       "y": 0
     },
     "DS-PDF-Phone-Player.dc.html": {
-      "h": 968,
+      "h": 946,
       "page": "screen-06",
       "title": "PHB 2024.pdf · чтение игроком",
       "w": 390,
@@ -1155,7 +1155,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-Server.dc.html": {
-      "h": 1132,
+      "h": 1041,
       "page": "screen-11",
       "title": "Транскрипт · аудио на сервере",
       "w": 390,
@@ -1163,7 +1163,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-Seek.dc.html": {
-      "h": 1132,
+      "h": 1041,
       "page": "screen-11",
       "title": "Транскрипт · к началу реплики",
       "w": 390,
@@ -1171,7 +1171,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-Local.dc.html": {
-      "h": 1122,
+      "h": 1031,
       "page": "screen-11",
       "title": "Транскрипт · аудио на компьютере",
       "w": 390,
@@ -1179,7 +1179,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-Edit.dc.html": {
-      "h": 1242,
+      "h": 1155,
       "page": "screen-11",
       "title": "Транскрипт · исправление",
       "w": 390,
@@ -1187,7 +1187,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-EditRetry.dc.html": {
-      "h": 1269,
+      "h": 1182,
       "page": "screen-11",
       "title": "Транскрипт · исправление не сохранено",
       "w": 390,
@@ -1195,7 +1195,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-Corrected.dc.html": {
-      "h": 1254,
+      "h": 1163,
       "page": "screen-11",
       "title": "Транскрипт · исправление сохранено",
       "w": 390,
@@ -1203,7 +1203,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-LocalEdit.dc.html": {
-      "h": 1210,
+      "h": 1123,
       "page": "screen-11",
       "title": "Транскрипт без аудио · исправление",
       "w": 390,
@@ -1211,7 +1211,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-LocalCorrected.dc.html": {
-      "h": 1244,
+      "h": 1153,
       "page": "screen-11",
       "title": "Транскрипт без аудио · исправление сохранено",
       "w": 390,
@@ -1219,7 +1219,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-Generating.dc.html": {
-      "h": 1382,
+      "h": 1291,
       "page": "screen-11",
       "title": "Транскрипт · готовится рекап",
       "w": 390,
@@ -1227,7 +1227,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-NoAI.dc.html": {
-      "h": 1331,
+      "h": 1240,
       "page": "screen-11",
       "title": "Транскрипт · нет доступа к AI",
       "w": 390,
@@ -1235,7 +1235,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-Retry.dc.html": {
-      "h": 1331,
+      "h": 1240,
       "page": "screen-11",
       "title": "Транскрипт · сбой подготовки рекапа",
       "w": 390,
@@ -1259,7 +1259,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-DraftDeleted.dc.html": {
-      "h": 1308,
+      "h": 1217,
       "page": "screen-11",
       "title": "Рекап · черновик удалён",
       "w": 390,
@@ -1283,7 +1283,7 @@
       "y": 0
     },
     "DS-Session-Phone-RecordingLinked.dc.html": {
-      "h": 2363,
+      "h": 2364,
       "page": "screen-08",
       "title": "Сессия 14 · телефон, аудиозапись связана",
       "w": 390,
@@ -1419,7 +1419,7 @@
       "y": 0
     },
     "DS-PDF-Phone-LibraryRegion.dc.html": {
-      "h": 1167,
+      "h": 1145,
       "page": "screen-06",
       "title": "PHB 2024.pdf · область из библиотеки",
       "w": 390,
@@ -1435,7 +1435,7 @@
       "y": 0
     },
     "DS-PDF-Phone-PhbAdjust.dc.html": {
-      "h": 889,
+      "h": 867,
       "page": "screen-06",
       "title": "PHB 2024.pdf · уточнение границ",
       "w": 390,
@@ -1507,7 +1507,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-LocalGenerating.dc.html": {
-      "h": 1372,
+      "h": 1281,
       "page": "screen-11",
       "title": "Транскрипт без аудио · готовится рекап",
       "w": 390,
@@ -1515,7 +1515,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-LocalReady.dc.html": {
-      "h": 1298,
+      "h": 1207,
       "page": "screen-11",
       "title": "Транскрипт без аудио · черновик готов",
       "w": 390,
@@ -1539,7 +1539,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-LocalDraftDeleted.dc.html": {
-      "h": 1298,
+      "h": 1207,
       "page": "screen-11",
       "title": "Рекап из транскрипта без аудио · черновик удалён",
       "w": 390,
@@ -1555,7 +1555,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-Ready.dc.html": {
-      "h": 1308,
+      "h": 1217,
       "page": "screen-11",
       "title": "Транскрипт · черновик готов",
       "w": 390,
@@ -2451,7 +2451,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-AIRestored.dc.html": {
-      "h": 1298,
+      "h": 1207,
       "page": "screen-11",
       "title": "Транскрипт · AI подключён",
       "w": 390,

@@ -70,7 +70,7 @@ body{margin:0;background:var(--ground)}
 
     <x-import component-from-global-scope="Kms.PagePicker" label="Вставить карточку записи" results-label="Доступные записи" placeholder="Название записи" query="Лена" items="{{pickerItems}}" empty-text="Нет доступных записей с таким названием." note="↑ ↓ выбрать · Enter вставить · Esc закрыть"></x-import>
 </div>
-    <x-import component-from-global-scope="Kms.LinkedView" title="НПС сессии 14" href="#artboard-DS-Database-Table" subtitle="{{linkedSubtitle}}" columns="{{linkedCols}}" rows="{{linkedRows}}" min-width="{{tableWidth}}" editable="{{yes}}" footer="{{no}}"></x-import>
+    <x-import component-from-global-scope="Kms.LinkedView" title="НПС сессии 14" href="#artboard-DS-Database-Table" subtitle="{{linkedSubtitle}}" columns="{{linkedCols}}" rows="{{linkedRows}}" editable="{{yes}}" footer="{{no}}"></x-import>
 
     <x-import component-from-global-scope="Kms.Block" kind="h2" content="События"></x-import>
 
@@ -275,7 +275,6 @@ class Component extends DCLogic {
           }
         ]
       ],
-      "tableWidth": 670,
       "linkedSubtitle": [
         {
           "text": "База «НПС»",

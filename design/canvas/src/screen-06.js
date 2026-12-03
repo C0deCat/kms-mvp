@@ -126,7 +126,7 @@ const mainView = (view) => k('PdfViewer', {
   heading: '{{heading}}', passage: '{{passage}}', before: '{{before}}', after: '{{after}}', paper: '{{paper}}',
   plain: !view.selected, mode: view.region ? 'region' : 'text',
   previousHref: view.previousHref, nextHref: view.nextHref, tocHref: view.tocHref, tocOpen: !!view.tocOpen,
-  modeHref: view.modeHref,
+  modeHref: view.modeHref, fragmentHref: view.fragmentHref,
 }, view.children);
 
 const title = 'PHB 2024.pdf';
@@ -201,7 +201,7 @@ function phoneBoards() {
   const peek = (name, bar, view = {}, overlay) => ({ bar, body: head(name) + mainView(view), overlay });
   return [
     pb('Passage', 'PHB 2024.pdf · фрагмент из поиска', 844, peek(title, searchBar,
-      { ...phbProps, selected: true, children: button('Действия с фрагментом', { icon: 'text', href: pdfTo('Fragment') }) }), publicPhb),
+      { ...phbProps, selected: true, fragmentHref: pdfTo('Fragment') }), publicPhb),
     pb('Library', 'PHB 2024.pdf · открыт из библиотеки', 844, peek(title, fileBar, { ...libraryProps, modeHref: pdfTo('LibraryRegion') }), publicPhb),
     pb('LibraryPrevious', 'PHB 2024.pdf · предыдущая страница из библиотеки', 844, peek(title, fileBar, { nextHref: pdfTo('Library'), tocHref: pdfTo('LibraryContentsPrevious') }),
       otherPage(380, 'Shove', 'A shove can push a creature away or knock it prone.')),
@@ -215,7 +215,7 @@ function phoneBoards() {
     pb('LibraryContentsNext', 'PHB 2024.pdf · оглавление на с. 382', 844,
       peek(title, fileBar, { tocOpen: true }, outline('LibraryNext', '384 страницы')),
       { ...otherPage(382, 'Speed', 'A creature’s Speed determines how far it can move on its turn.'), toc: outlineAt(libraryToc, 382) }),
-    pb('LibraryRegion', 'PHB 2024.pdf · область из библиотеки', 1167, peek(title, fileBar, { ...libraryProps, region: true, selected: true,
+    pb('LibraryRegion', 'PHB 2024.pdf · область из библиотеки', 1145, peek(title, fileBar, { ...libraryProps, region: true, selected: true,
       modeHref: pdfTo('Library'), children: frag({ kind: 'region', regionHint: regionHelp }) }), publicPhb),
     pb('Previous', 'PHB 2024.pdf · предыдущая страница', 844, peek(title, searchBar, { nextHref: pdfTo('Passage'), tocHref: pdfTo('ContentsPrevious') }),
       otherPage(380, 'Shove', 'A shove can push a creature away or knock it prone.')),
@@ -241,12 +241,12 @@ function phoneBoards() {
       { ...publicPhb, quote: { kind: 'pdf', file: title, page: 381, href: pdfTo('Passage') } }),
     pb('PhbRegion', 'PHB 2024.pdf · выделение области', 844, peek(title, searchBar, {
       ...phbProps, modeHref: pdfTo('Passage'), region: true, selected: true,
-      children: button('Действия с фрагментом', { icon: 'layout', href: pdfTo('PhbArea') }),
+      fragmentHref: pdfTo('PhbArea'),
     }), publicPhb),
     pb('PhbArea', 'PHB 2024.pdf · действия с областью', 844, peek(title, searchBar, { ...phbProps, region: true, selected: true },
       sheet('Фрагмент', pdfTo('PhbRegion'), frag(phbRegionLinks) +
         actions(button('Готово', { href: pdfTo('PhbRegion'), variant: 'secondary' })))), publicPhb),
-    pb('PhbAdjust', 'PHB 2024.pdf · уточнение границ', 889, peek(title, searchBar, { ...phbProps, region: true, selected: true,
+    pb('PhbAdjust', 'PHB 2024.pdf · уточнение границ', 867, peek(title, searchBar, { ...phbProps, region: true, selected: true,
       children: k('Notice', { title: 'Изменение границ', description: regionHelp }) +
         button('Подтвердить границы', { href: pdfTo('PhbArea'), icon: 'check' }) }), publicPhb),
     pb('PhbAreaComment', 'PHB 2024.pdf · комментарий к области', 844,
@@ -265,13 +265,13 @@ function phoneBoards() {
         actions(button('Готово', { href: pdfTo('PhbRegion') })), { full: true })),
       { ...publicPhb, quote: { kind: 'pdf', file: title, page: 381, href: pdfTo('PhbRegion') } }),
     pb('Region', 'Путевой журнал.pdf · выделена область', 844, peek(scanTitle, scanBar, {
-      region: true, selected: true, modeHref: pdfTo('ScanText'), children: button('Действия с фрагментом', { icon: 'layout', href: pdfTo('RegionActions') }),
+      region: true, selected: true, modeHref: pdfTo('ScanText'), fragmentHref: pdfTo('RegionActions'),
     }), phoneScan),
-    pb('ScanText', 'Путевой журнал.pdf · текст', 1020, peek(scanTitle, scanBar, { selected: true, modeHref: pdfTo('Region'), children: frag({}) }), phoneScan),
+    pb('ScanText', 'Путевой журнал.pdf · текст', 998, peek(scanTitle, scanBar, { selected: true, modeHref: pdfTo('Region'), children: frag({}) }), phoneScan),
     pb('RegionActions', 'Путевой журнал.pdf · действия с областью', 844, peek(scanTitle, scanBar, { region: true, selected: true },
       sheet('Фрагмент', pdfTo('Region'), frag(scanLinks) +
         actions(button('Готово', { href: pdfTo('Region'), variant: 'secondary' })))), phoneScan),
-    pb('Adjust', 'Путевой журнал.pdf · границы области', 1000, peek(scanTitle, scanBar, { region: true, selected: true,
+    pb('Adjust', 'Путевой журнал.pdf · границы области', 978, peek(scanTitle, scanBar, { region: true, selected: true,
       children: k('Notice', { title: 'Изменение границ', description: regionHelp }) +
         button('Подтвердить границы', { href: pdfTo('RegionActions'), icon: 'check' }) +
         button('Отменить', { href: pdfTo('RegionActions'), variant: 'secondary' }) }), phoneScan),
@@ -287,10 +287,10 @@ function phoneBoards() {
       sheet('Ссылка на область', pdfTo('RegionActions'), frag({ ...scanLinks, copied: true },
         k('QuoteBlock', { excerpt: '{{passage}}', source: '{{quote}}' })) + actions(button('Готово', { href: pdfTo('Region') })), { full: true })),
       { ...phoneScan, quote: { kind: 'pdf', file: scanTitle, page: 7, href: pdfTo('Region') } }),
-    pb('Book', 'Книга мастера · длинный PDF', 1078, peek(bookTitle, bookBar, { tocHref: pdfTo('BookContents') }), sourceBook),
+    pb('Book', 'Книга мастера · длинный PDF', 1056, peek(bookTitle, bookBar, { tocHref: pdfTo('BookContents') }), sourceBook),
     pb('BookContents', 'Книга мастера · трёхуровневое оглавление', 844, peek(bookTitle, bookBar, { tocHref: pdfTo('BookContents'), tocOpen: true },
       outline('Book', '38 разделов · 212 страниц')), { ...sourceBook, toc: markCurrent(bookToc(73, ['intro', 'c1', 'c2', 'c4', 'app'])) }),
-    pb('Player', 'PHB 2024.pdf · чтение игроком', 968, peek(title, playerBar, { tocHref: pdfTo('PlayerContents'), selected: true,
+    pb('Player', 'PHB 2024.pdf · чтение игроком', 946, peek(title, playerBar, { tocHref: pdfTo('PlayerContents'), selected: true,
       children: frag({}) }), readerPhb),
     pb('PlayerContents', 'PHB 2024.pdf · оглавление игрока', 844, peek(title, playerBar, { tocHref: pdfTo('PlayerContents'), tocOpen: true },
       outline('Player', '384 страницы')), { ...readerPhb, toc: readerToc }),

@@ -64,6 +64,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0056](0056-prototype-as-application-base.md) | A desktop prototype that becomes the application, with acceptance from its tests | Accepted |
 | [0057](0057-prototype-stack.md) | Prototype and application stack | Accepted |
 | [0058](0058-kms-catalog-typescript-package.md) | KMS Catalog source in a TypeScript package | Accepted |
+| [0059](0059-shared-catalog-density.md) | Compact layouts in shared KMS Catalog components | Accepted |
 
 ## Writing an ADR
 

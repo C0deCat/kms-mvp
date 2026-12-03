@@ -25,9 +25,7 @@ body{margin:0;background:var(--ground)}
   <div style="display: flex; flex-direction: column; gap: 20px">
     <x-import component-from-global-scope="Kms.PageHeader" title="Путевой журнал.pdf" meta="{{facts}}" access="{{no}}" menu="{{no}}"></x-import>
 
-    <x-import component-from-global-scope="Kms.PdfViewer" layout="phone" page="{{pageNumber}}" pages="{{pageTotal}}" source="{{source}}" source-lang="{{lang}}" lang="{{lang}}" heading="{{heading}}" passage="{{passage}}" before="{{before}}" after="{{after}}" paper="{{paper}}" plain="{{no}}" mode="region" toc-open="{{no}}" mode-href="#artboard-DS-PDF-Phone-ScanText">
-    <x-import component-from-global-scope="Kms.Button" icon="layout" href="#artboard-DS-PDF-Phone-RegionActions">Действия с фрагментом</x-import>
-</x-import>
+    <x-import component-from-global-scope="Kms.PdfViewer" layout="phone" page="{{pageNumber}}" pages="{{pageTotal}}" source="{{source}}" source-lang="{{lang}}" lang="{{lang}}" heading="{{heading}}" passage="{{passage}}" before="{{before}}" after="{{after}}" paper="{{paper}}" plain="{{no}}" mode="region" toc-open="{{no}}" mode-href="#artboard-DS-PDF-Phone-ScanText" fragment-href="#artboard-DS-PDF-Phone-RegionActions"></x-import>
   </div>
   </main>
   </div>

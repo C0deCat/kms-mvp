@@ -50,7 +50,7 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.Button" icon="dice" href="#artboard-DS-Database-RandomDraw" unavailable="{{no}}" hint="Чем выше вес, тем вероятнее встреча.">Бросить</x-import>
 </x-import>
 
-    <x-import component-from-global-scope="Kms.DataTable" columns="{{columns}}" rows="{{rows}}" database="{{database}}" flush="{{no}}" min-width="{{tableWidth}}"></x-import>
+    <x-import component-from-global-scope="Kms.DataTable" columns="{{columns}}" rows="{{rows}}" database="{{database}}" flush="{{no}}"></x-import>
   </div>
   </main>
 </div>
@@ -185,7 +185,6 @@ class Component extends DCLogic {
           }
         ]
       ],
-      "tableWidth": 460,
       "database": {
         "label": "Случайные встречи",
         "tabs": [

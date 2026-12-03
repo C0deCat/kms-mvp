@@ -25,9 +25,7 @@ body{margin:0;background:var(--ground)}
   <div style="display: flex; flex-direction: column; gap: 20px">
     <x-import component-from-global-scope="Kms.PageHeader" title="PHB 2024.pdf" meta="{{facts}}" access="{{no}}" menu="{{no}}"></x-import>
 
-    <x-import component-from-global-scope="Kms.PdfViewer" layout="phone" page="{{pageNumber}}" pages="{{pageTotal}}" source="{{source}}" source-lang="{{lang}}" lang="{{lang}}" heading="{{heading}}" passage="{{passage}}" before="{{before}}" after="{{after}}" paper="{{paper}}" plain="{{no}}" mode="text" previous-href="#artboard-DS-PDF-Phone-Previous" next-href="#artboard-DS-PDF-Phone-Next" toc-href="#artboard-DS-PDF-Phone-Contents" toc-open="{{no}}" mode-href="#artboard-DS-PDF-Phone-PhbRegion">
-    <x-import component-from-global-scope="Kms.Button" icon="text" href="#artboard-DS-PDF-Phone-Fragment">Действия с фрагментом</x-import>
-</x-import>
+    <x-import component-from-global-scope="Kms.PdfViewer" layout="phone" page="{{pageNumber}}" pages="{{pageTotal}}" source="{{source}}" source-lang="{{lang}}" lang="{{lang}}" heading="{{heading}}" passage="{{passage}}" before="{{before}}" after="{{after}}" paper="{{paper}}" plain="{{no}}" mode="text" previous-href="#artboard-DS-PDF-Phone-Previous" next-href="#artboard-DS-PDF-Phone-Next" toc-href="#artboard-DS-PDF-Phone-Contents" toc-open="{{no}}" mode-href="#artboard-DS-PDF-Phone-PhbRegion" fragment-href="#artboard-DS-PDF-Phone-Fragment"></x-import>
   </div>
   </main>
   </div>

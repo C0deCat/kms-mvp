@@ -52,7 +52,7 @@ body{margin:0;background:var(--ground)}
 
     <x-import component-from-global-scope="Kms.Notice" title="Выпало: Письмо у моста" description="Открыта связанная карточка «Илмар Ворс»." icon="check"></x-import>
 
-    <x-import component-from-global-scope="Kms.DataTable" columns="{{columns}}" rows="{{rows}}" database="{{database}}" flush="{{no}}" min-width="{{tableWidth}}"></x-import>
+    <x-import component-from-global-scope="Kms.DataTable" columns="{{columns}}" rows="{{rows}}" database="{{database}}" flush="{{no}}"></x-import>
   </div>
   </main>
     <x-import component-from-global-scope="Kms.RecordPeek" layout="split" title="Илмар Ворс" save="saved" expand-href="#artboard-DS-Database-Record" close-href="#artboard-DS-Database-Random">
@@ -198,7 +198,6 @@ class Component extends DCLogic {
           }
         ]
       ],
-      "tableWidth": 460,
       "database": {
         "label": "Случайные встречи",
         "tabs": [

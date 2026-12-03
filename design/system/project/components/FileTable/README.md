@@ -5,3 +5,5 @@ FileTable is the file library list (screen 5): name with type, text state, acces
 The name column has a minimum width of 248 px (184 px when `compact`), which keeps a typical two-word name such as «Сессия 14 · аудиозапись» on one line (ADR 0051). Only a longer name wraps, so the full table still fits the library.
 
 With layout="phone", files are a vertical list. The name opens the file details and the row shows text and access states. Size, date, and linked pages are available on the file page.
+
+Desktop rows show the first linked page and a count of any others. FilePeek shows the full list. The phone file row is one link containing the title, format, text state, and access.

@@ -59,19 +59,29 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.FileTable" caption="Файлы в папке «Карты»" compact="{{yes}}" rows="{{rows}}" footer="2 файла · 15 МБ"></x-import>
   </div>
   </main>
-  <x-import component-from-global-scope="Kms.FilePeek" icon="image" name="Карта побережья.png" meta="{{meta}}" text="{{text}}" links="{{links}}" access="{{access}}" access-open="{{yes}}" style="{{peekStyle}}">
-    <x-import component-from-global-scope="Kms.AccessPanel" title="Доступ к файлу" inherited="Файлы папки «Карты» по умолчанию видят все участники. Для этого файла доступ задан отдельно и заменяет доступ папки." add-label="Открыть файл участнику" add-placeholder="Имя участника" members="{{members}}" general="{{general}}" footer="Борис и Дима не увидят этот файл ни в папке, ни на странице «Вейрмут», ни в поиске. Вернуть доступ папки можно в меню файла." style="{{panelStyle}}"></x-import>
-  </x-import>
+  <x-import component-from-global-scope="Kms.FilePeek" icon="image" name="Карта побережья.png" meta="{{meta}}" text="{{text}}" links="{{links}}" access="{{access}}" access-open="{{yes}}" access-editor="{{accessEditor}}" style="{{peekStyle}}"></x-import>
 </div>
 </x-import>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1160}}'>
 class Component extends DCLogic {
   renderVals() {
+    const accessEditor = {
+      inherited: 'Для этого файла задан свой доступ. В папке «Карты» доступ есть у всех участников.',
+      addLabel: 'Открыть файл участнику',
+      addPlaceholder: 'Имя участника',
+      members: [
+        { name: 'Вика', you: true, level: 'Владелец', hint: 'Владелец пространства', fixed: true },
+        { name: 'Аня', level: 'Может читать' }
+      ],
+      general: { label: 'Остальные участники', hint: 'Борис, Дима', level: 'Нет доступа' },
+      footer: 'Борис и Дима не увидят файл в папке, на странице «Вейрмут» и в поиске. Вернуть доступ папки можно в меню файла.'
+    };
     return {
+      accessEditor,
       "yes": true,
       "peekStyle": { "flex": "none", "alignSelf": "stretch" },
-      "panelStyle": { "width": "100%", "boxShadow": "var(--shadow-menu)" },
+
       "crumbs": [{ "text": "Файлы", "href": "#" }, { "text": "Карты" }],
       "rows": [
         { "name": "Карта побережья.png", "icon": "image", "kind": "4096 × 3072", "state": { "state": "done" }, "access": { "label": "Вы и Аня", "restricted": true }, "links": [{ "text": "Вейрмут" }], "size": "12 МБ", "updated": "28 нояб.", "selected": true },
@@ -80,12 +90,7 @@ class Component extends DCLogic {
       "meta": ["Изображение PNG", "4096 × 3072", "12 МБ", "загрузила Вика 28 нояб."],
       "text": { "state": "done", "description": "Подписи на карте распознаны: «Соляная гавань», «Маяк Отлива» и ещё 14. Поиск находит карту по ним." },
       "links": [{ "text": "Вейрмут", "context": "прикреплён к странице" }],
-      "access": { "label": "Вы и Аня", "restricted": true, "description": "Задан для этого файла вместо доступа папки «Карты» (все участники)." },
-      "members": [
-        { "name": "Вика", "you": true, "level": "Владелец", "hint": "Владелец пространства", "fixed": true },
-        { "name": "Аня", "level": "Может читать" }
-      ],
-      "general": { "label": "Остальные участники", "hint": "Борис, Дима", "level": "Нет доступа" }
+      "access": { "label": "Вы и Аня", "restricted": true, "description": "Задан для этого файла вместо доступа папки «Карты» (все участники)." }
     };
   }
 }

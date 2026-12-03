@@ -73,3 +73,43 @@ The user later found that the reset dialog showed only the scrim on the canvas. 
 ## Verdict
 
 Verification Needed. The user reviews the design system and the home with its states on components. Dialogue acceptance runs on the artboards, as decided in [ADR 0025](../../decisions/0025-acceptance-on-artboards.md).
+
+
+## Shared Layout Density
+
+### Scenario and Baseline
+
+A GM compares records while an entity card is open, reviews file access, and finds or verifies a source passage. Players and GMs read on a phone and scan lists, set conditions, and correct audio transcripts. The baseline is the local canvas at `8ab0ef9`. The catalog was installed in both canvases. Comparing all 514 desktop and phone renders identified 126 visually changed artboards across nine screens. The screenshot archive includes each in original resolution.
+
+### Shaping
+
+The Impeccable layout review compared local renders, then traced repeated padding, frames, and fixed widths to the catalog. On the full-size NPC board, the table viewport was 1048 px for 1172 px of contents. On the phone, the next session's identifier took 106 px including its gap. The root and nested filter frames narrowed condition fields, and the transcript wrapped each utterance in a separate card.
+
+### Links and Scope
+
+- Desktop [NPC table and side peek](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Peek), [file access](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Files-Peek), and [search](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Search-Semantic).
+- Phone [Home](https://claude.ai/artifact/P3xgF6MMWr6J8AUPUQBrck#artboard-DS-Home-Phone), [filter](https://claude.ai/artifact/P3xgF6MMWr6J8AUPUQBrck#artboard-DS-Database-Phone-Filter), [files](https://claude.ai/artifact/P3xgF6MMWr6J8AUPUQBrck#artboard-DS-Files-Phone), [PDF selection](https://claude.ai/artifact/P3xgF6MMWr6J8AUPUQBrck#artboard-DS-PDF-Phone-Passage), and [transcript](https://claude.ai/artifact/P3xgF6MMWr6J8AUPUQBrck#artboard-DS-Transcript-Phone-Server).
+- The shared tables and record cards also affect embedded views and status states on Home, Note Page, Session Plan, and Audio Processing. Claude Design sync is pending.
+
+### Decisions
+
+[ADR 0059](../../decisions/0059-shared-catalog-density.md) places the layout rules in existing Catalog components. The table retains the saved view's column order. The desktop file editor uses a disclosure inside the Access section and the phone editor remains a sheet.
+
+### Independent Review
+
+An independent reviewer compared the file with its own grant, the folder and reader views, and the phone access states. The first implementation lacked a way to collapse the editor. The reviewer retested the disclosure with Tab, Space, and Enter. Focus stayed on the toggle, the controlled region matched its expanded state, and the reader and phone routes stayed available. Inherited and explicit grants remained distinguishable.
+
+### Dialogue Acceptance
+
+| Result | GOST R ISO 9241-110-2016 | Evidence |
+| --- | --- | --- |
+| PASS | 4.3.2, 4.3.3, 4.5.4 | The full NPC table gains 70 px in its viewport, and the side peek keeps the title fixed when the table scrolls. Full text is available on focus and hover. Empty and filtered views keep the table structure. Dates and rollups use compact columns. |
+| PASS | 4.4.1, 4.5.7 | The file row contains its access and text state. The desktop disclosure preserves the inherited grant explanation, named users, and access levels. Linked views inherit the table layout. |
+| PASS | 4.7.6, 4.9.1 | Keyboard checks cover the desktop file disclosure and disclosure focus. On phone, the full file row is a target, the filter value uses the full remaining width, and the PDF action stays above the lower edge. |
+| PASS | 4.3.1, 4.8.4 | The phone transcript keeps the active row distinct. The rendered component saves an edited utterance in place. The retry and no-audio states remain part of the available artboards. |
+
+**Specified behavior.** The application applies file access from ADR 0031 to the folder, linked pages, and search. It persists transcript corrections and keeps the previous value accessible on save failure. The PDF selection action retains the selected passage through the existing fragment flow. The filter applies or cancels the same nested expressions.
+
+**Verification.** Static design and docs checks passed. Chromium rendered 514 artboards and 104 component previews without errors. The full Playwright run passed 631 tests. Eight transient local stylesheet loads and one navigation timeout passed on targeted retries with fewer workers.
+
+**Verdict.** Accepted for the reviewed local layouts. Existing inline metadata links and horizontally scrollable search filters are outside this density change. File permission persistence and release error recovery remain specified behavior.

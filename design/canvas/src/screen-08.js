@@ -75,7 +75,7 @@ const gmButtonNext = gmButtonFor(nextSession);
 const gmLinks = { gmLink: makeGmLink(session), gmLinkNext: makeGmLink(nextSession) };
 const linkedView = (player) => k('LinkedView', {
   title: sourceTitle, href: db(player ? 'Player' : 'Table'), subtitle: '{{linkedSubtitle}}',
-  columns: '{{linkedCols}}', rows: '{{linkedRows}}', minWidth: '{{tableWidth}}', editable: !player, footer: false,
+  columns: '{{linkedCols}}', rows: '{{linkedRows}}', editable: !player, footer: false,
 });
 
 const pickerItems = [{ title: 'Лена Край', path: 'НПС · Нижний город', icon: 'card' }];
@@ -105,7 +105,7 @@ function plan(stem, label, options = {}) {
     lead(player, player ? '' : gmButton) + inColumn(narrative), {
       ...(!player && gmLinks), crumbs: crumbs(session, player), properties: planProperties(player), ...(!player && { recLink: makeRecLink(session, linked) }),
       scenes: visibleScenes, events: visibleEvents, hooks: visibleHooks,
-      ...(!player && { audience }), linkedCols: dbColumns, linkedRows: linkedRows(player), tableWidth: 670,
+      ...(!player && { audience }), linkedCols: dbColumns, linkedRows: linkedRows(player),
       linkedSubtitle: [{ text: 'База «НПС»', href: db(player ? 'Player' : 'Table') }, 'Сессия: Сессия 14'],
       leadCard: linkCardProps(rows[0]), addedCard: linkCardProps(rows[1]),
       ...(panel && { pickerItems, noRecords: [] }),
@@ -120,9 +120,9 @@ const sessionRows = [
 ];
 const sessionTemplates = [{ name: 'Сессия · план', createHref: to('Empty') }];
 const sessionTableVals = {
-  crumbs: activeSession, columns: sessionCols, rows: sessionRows, tableWidth: 550, properties: planProperties(),
+  crumbs: activeSession, columns: sessionCols, rows: sessionRows, properties: planProperties(),
 };
-const sessionTable = () => k('DataTable', { columns: '{{columns}}', rows: '{{rows}}', database: '{{database}}', minWidth: '{{tableWidth}}', flush: false });
+const sessionTable = () => k('DataTable', { columns: '{{columns}}', rows: '{{rows}}', database: '{{database}}', flush: false });
 function list(stem, name, { peek = false, menu = false } = {}) {
   const title = heading('Сессии');
   const overlay = menu
@@ -142,7 +142,7 @@ function list(stem, name, { peek = false, menu = false } = {}) {
         newLabel: 'Новая', newHref: to('Empty'), menuHref: to('Templates'), menuOpen: menu,
         selectable: true, openRow: peek ? 0 : undefined, calculations: [{ label: 'Количество', value: sessionRows.length }],
       },
-    }, { ...shell, aside: preview });
+    }, { ...shell, width: null, padding: preview ? '40px 24px 56px' : '40px 24px 56px 48px', aside: preview });
 }
 
 const defaultSections = ['Сцены', 'НПС', 'События', 'Сюжетные зацепки'];
@@ -271,15 +271,15 @@ function phoneBoards() {
     pb('', 'Сессии · телефон, список', 844, { body: phoneSessions }, phoneSessionVals()),
     pb('Templates', 'Сессии · телефон, создание из шаблона', 844, { body: phoneSessions,
       overlay: k('BottomSheet', { title: 'Создать запись', flush: true }, k('TemplateMenu', { layout: 'phone', items: '{{templates}}' })) }, phoneSessionVals(true)),
-    pb('Plan', 'Сессия 14 · телефон, план мастера', 2389, { body: phonePlan() }, phonePlanVals()),
+    pb('Plan', 'Сессия 14 · телефон, план мастера', 2390, { body: phonePlan() }, phonePlanVals()),
     pb('Insert', 'Сессия 14 · телефон, вставка карточки', 844, { body: phonePlan({ active: phoneActive }), overlay: phoneInsert }, phonePlanVals()),
     pb('Picker', 'Сессия 14 · телефон, выбор карточки', 844, { body: phonePlan({ active: phoneActive }), overlay: phonePicker() }, phonePlanVals(false, { pickerItems })),
     pb('PickerEmpty', 'Сессия 14 · телефон, карточка не найдена', 844, { body: phonePlan({ active: phoneActive }), overlay: phonePicker(true) }, phonePlanVals(false, { noRecords: [] })),
-    pb('CardAdded', 'Сессия 14 · телефон, карточка добавлена', 2527, { body: phonePlan({ inserted: true }) }, phonePlanVals()),
+    pb('CardAdded', 'Сессия 14 · телефон, карточка добавлена', 2530, { body: phonePlan({ inserted: true }) }, phonePlanVals()),
     pb('ViewSettings', 'Сессия 14 · телефон, фильтр связанного представления', 844, { body: phonePlan(), overlay: phoneViewSettings },
       phonePlanVals(false, { group, databases: ['НПС', 'Локации', 'Фракции'] })),
     pb('Recording', 'Сессия 14 · телефон, создание аудиозаписи', 844, { body: phonePlan(), overlay: phoneRecording }, phonePlanVals(false, { phoneModes })),
-    pb('RecordingLinked', 'Сессия 14 · телефон, аудиозапись связана', 2363, { body: phonePlan() },
+    pb('RecordingLinked', 'Сессия 14 · телефон, аудиозапись связана', 2364, { body: phonePlan() },
       phonePlanVals(false, { recLink: phoneRecLink(session, true) })),
     pb('RecordingNext', 'Сессия 15 · телефон, создание аудиозаписи', 844, { body: phoneLead(false, nextSession) + phoneEmptyBody,
       overlay: k('BottomSheet', { title: 'Создать аудиозапись', description: 'Сессия 15 · аудиозапись', full: true, closeHref: phoneTo('Empty') },
@@ -289,7 +289,7 @@ function phoneBoards() {
       { ...gmLinks, crumbs: crumbs(nextSession), properties: templateProperties, recLink: phoneRecLink(nextSession), phoneModes }),
     pb('Empty', 'Сессия 15 · телефон, план из шаблона', 1176, { body: phoneLead(false, nextSession) + phoneEmptyBody }, {
       ...gmLinks, crumbs: crumbs(nextSession), properties: templateProperties, recLink: phoneRecLink(nextSession) }),
-    pb('Player', 'Сессия 14 · телефон, план игрока', 1710, { body: phonePlan({ player: true }) }, phonePlanVals(true)),
+    pb('Player', 'Сессия 14 · телефон, план игрока', 1711, { body: phonePlan({ player: true }) }, phonePlanVals(true)),
   ];
 }
 
