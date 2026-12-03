@@ -25,6 +25,14 @@ export const searchHit = z.object({
   page: z.number().optional(),
   replacedBy: z.string().optional(),
   replaces: z.string().optional(),
+  replacement: z
+    .object({
+      target: z.string(),
+      page: z.number().optional(),
+      mark: z.string(),
+      kind: z.enum(['pdf', 'reference']),
+    })
+    .optional(),
   houseRule: z.boolean().optional(),
   comments: z.array(fragmentComment).optional(),
   url: z.url().optional(),

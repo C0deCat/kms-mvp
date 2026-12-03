@@ -52,10 +52,16 @@ async function send(url: string, options: RequestOptions = {}) {
   const workspaceId = url.match(/^\/workspaces\/([^/]+)$/)?.[1];
   if (workspaceId && sessionStorage.getItem(draftKey(decodeURIComponent(workspaceId))))
     headers.set('x-kms-demo-unsaved', 'yes');
-  if (options.body !== undefined) headers.set('content-type', 'application/json');
+  if (options.body !== undefined && !(options.body instanceof FormData))
+    headers.set('content-type', 'application/json');
   return fetch('/api' + url, {
     method: options.method,
-    body: options.body === undefined ? undefined : JSON.stringify(options.body),
+    body:
+      options.body instanceof FormData
+        ? options.body
+        : options.body === undefined
+          ? undefined
+          : JSON.stringify(options.body),
     headers,
     signal: options.signal,
   });
@@ -76,4 +82,10 @@ export async function requestPdf(url: string, signal: AbortSignal) {
   const response = await send(url, { signal });
   if (!response.ok) throw new ApiError(apiError.parse(await response.json()));
   return new Uint8Array(await response.arrayBuffer());
+}
+
+export async function requestAttachment(url: string) {
+  const response = await send(url);
+  if (!response.ok) throw new ApiError(apiError.parse(await response.json()));
+  return response.blob();
 }

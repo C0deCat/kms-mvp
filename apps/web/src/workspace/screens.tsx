@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useRouter } from '@tanstack/react-router';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
@@ -14,7 +14,6 @@ import {
 import {
   Button,
   EmptyState,
-  Field,
   NavGroup,
   NavItem,
   Notice,
@@ -25,7 +24,7 @@ import {
   WorkspaceList,
 } from '@kms/ui';
 import { useTranslation } from 'react-i18next';
-import { draftKey, request } from '../api';
+import { request } from '../api';
 import { AccessLost, isAccessError, LoadError, SignIn } from '../auth/screens';
 import { address } from '../scenarios';
 import { copy } from '../discovery/copy';
@@ -42,6 +41,18 @@ import { CreateWorkspaceDialog } from './create-workspace';
 import { HomeWidgets, materialPath } from './home';
 import { usePreferences } from './preferences';
 import { focusKey, homePath, WorkspaceSwitcher } from './switcher';
+
+const NoteEditor = lazy(() =>
+  import('../notes/editor').then(({ NoteEditor }) => ({ default: NoteEditor })),
+);
+const DatabaseRecords = lazy(() =>
+  import('../notes/editor').then(({ DatabaseRecords }) => ({
+    default: DatabaseRecords,
+  })),
+);
+const Sessions = lazy(() =>
+  import('../notes/session').then(({ Sessions }) => ({ default: Sessions })),
+);
 
 const PdfScreen = lazy(() =>
   import('../discovery/pdf').then(({ PdfScreen }) => ({ default: PdfScreen })),
@@ -256,7 +267,7 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
           )}
           {view.kind === 'material' && (
             <MaterialView
-              key={view.materialId}
+              key={session.id + ':' + id + ':' + view.materialId}
               workspace={selected}
               entry={view.materialId}
               onAccessLost={(failure) => {
@@ -429,7 +440,7 @@ function MaterialView({
   const passage = useRef<HTMLElement>(null);
   const fromSearch = !!from;
   const result = useQuery({
-    queryKey: ['material', workspace.id, entry, workspace.role],
+    queryKey: ['material', workspace.id, entry, workspace.role, useSession().id],
     queryFn: ({ signal }) => request(path, pageContent, { signal }),
   });
   useEffect(() => {
@@ -459,13 +470,17 @@ function MaterialView({
           </Button>
         </div>
       )}
-      <PageHeader
-        title={result.data.title}
-        breadcrumbs={[
-          { text: workspace.name, href: address(homePath(workspace.id)) },
-          { text: result.data.title },
-        ]}
-      />
+      {result.data.category !== 'pages' && entry !== 'sessions' && (
+        <PageHeader
+          access={false}
+          menu={false}
+          title={result.data.title}
+          breadcrumbs={[
+            { text: workspace.name, href: address(homePath(workspace.id)) },
+            { text: result.data.title },
+          ]}
+        />
+      )}
       {!!result.data.pdfFiles?.length && (
         <ul>
           {result.data.pdfFiles.map((file) => (
@@ -482,75 +497,26 @@ function MaterialView({
           <p>{result.data.passage?.text || result.data.body || result.data.title}</p>
         </article>
       )}
-      {result.data.category === 'pages' ? (
-        <MockPageEditor
-          path={path}
-          workspaceId={workspace.id}
-          initial={result.data.body}
-          onAccessLost={onAccessLost}
-        />
-      ) : (
-        <p className="kms-note">Обзор материала в этом пространстве.</p>
-      )}
+      <Suspense fallback={<p role="status">Открываем материал…</p>}>
+        {result.data.category === 'pages' && result.data.note ? (
+          <NoteEditor
+            initial={result.data.note}
+            title={result.data.title}
+            id={entry}
+            workspace={workspace}
+            path={path}
+            onAccessLost={onAccessLost}
+          />
+        ) : entry === 'sessions' ? (
+          <Sessions workspace={workspace} title={result.data.title} onAccessLost={onAccessLost} />
+        ) : result.data.note ? (
+          <DatabaseRecords source={entry} workspace={workspace} data={result.data.note} />
+        ) : (
+          result.data.category !== 'files' && (
+            <p className="kms-note">Обзор материала в этом пространстве.</p>
+          )
+        )}
+      </Suspense>
     </section>
-  );
-}
-
-function MockPageEditor({
-  path,
-  workspaceId,
-  initial,
-  onAccessLost,
-}: {
-  path: string;
-  workspaceId: string;
-  initial: string;
-  onAccessLost: (error: ApiFailure) => void;
-}) {
-  const [value, setValue] = useState(initial);
-  const [saved, setSaved] = useState(initial);
-  const save = useMutation({
-    mutationFn: (text: string) =>
-      request(path, z.undefined(), { method: 'PUT', body: { body: text } }),
-    onSuccess: (_, text) => {
-      setSaved(text);
-      if (value === text) sessionStorage.removeItem(draftKey(workspaceId));
-    },
-    onError: (error) => {
-      if (isAccessError(error)) onAccessLost(error.data);
-    },
-  });
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!save.isPending) save.mutate(value);
-  }
-  return (
-    <form className="form-stack" onSubmit={submit}>
-      <Field
-        controlled
-        kind="textarea"
-        label="Заметка"
-        value={value}
-        onChange={(e) => {
-          setValue(e.target.value);
-          if (e.target.value === saved) sessionStorage.removeItem(draftKey(workspaceId));
-          else sessionStorage.setItem(draftKey(workspaceId), 'dirty');
-        }}
-        rows={5}
-      />
-      <div className="kms-actions">
-        <Button type="submit" disabled={save.isPending}>
-          Сохранить
-        </Button>
-        {save.isSuccess && <p role="status">Сохранено</p>}
-      </div>
-      {save.isError && (
-        <Notice
-          tone="warning"
-          title="Не удалось сохранить изменения"
-          description="Черновик остался в поле. Попробуйте ещё раз."
-        />
-      )}
-    </form>
   );
 }

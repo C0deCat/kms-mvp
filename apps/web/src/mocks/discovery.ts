@@ -1,6 +1,8 @@
 import type { AccountId, FragmentComment, SearchHit } from '@kms/contracts';
 import { accounts, type Database, type StoredWorkspace } from './seed';
 
+import { canOpen, noteProjection } from './notes';
+
 export const restPassage =
   'Short Rest. During a short rest, adventurers can bind their wounds and check their equipment before continuing.';
 const restRule = 'Короткий отдых в пути длится полчаса, если отряд остаётся на дороге.';
@@ -145,30 +147,55 @@ export function workspaceHits(
   ai: boolean,
   restDenied: boolean,
 ) {
-  const hits: SearchHit[] = workspace.materials
-    .filter((item) => (!item.ownerOnly || owner) && item.category !== 'files')
-    .map((item) => ({
-      id: item.id,
-      title: item.title,
-      type: item.category as 'pages' | 'databases' | 'boards',
-      excerpt: db.pages[workspace.id + '/' + item.id] || item.title,
-      match: 'exact',
-      lang: 'ru',
-    }));
+  const hits: SearchHit[] = [];
+  if (account) {
+    for (const item of workspace.materials) {
+      if (item.category === 'files' || !canOpen(db, workspace, item.id, account)) continue;
+      const note =
+        item.category === 'pages'
+          ? noteProjection(db, workspace, item.id, account, restDenied, false)
+          : undefined;
+      const replaced = note?.blocks.find((entry) => entry.replaces);
+      const readable = replaced && !replaced.unavailable && replaced.target && replaced.sourceKind;
+      const isRestRule = item.id === 'house-rules' && workspace.id === 'campaign';
+      const content = note?.blocks
+        .filter(
+          (entry) =>
+            entry.kind === 'text' ||
+            entry.kind === 'heading' ||
+            (entry.kind === 'quote' && !isRestRule),
+        )
+        .map((entry) => entry.text)
+        .filter(Boolean);
+      hits.push({
+        id: item.id,
+        title: isRestRule ? sourcePassages['house-rules'].title : item.title,
+        type: item.category,
+        excerpt: content?.join(' ') || item.title,
+        match: 'exact',
+        lang: 'ru',
+        houseRule: !!replaced,
+        tag: replaced ? 'rules' : undefined,
+        source: isRestRule ? 'Правила / Домашние правила' : undefined,
+        replaces: readable
+          ? isRestRule
+            ? 'PHB 2024 с. 181 · Short Rest'
+            : replaced.source + (replaced.page ? ' · с. ' + replaced.page : '')
+          : undefined,
+        replacement:
+          replaced?.target && replaced.sourceKind && !replaced.unavailable
+            ? {
+                target: replaced.target,
+                page: replaced.page,
+                mark: replaced.text,
+                kind: replaced.sourceKind,
+              }
+            : undefined,
+      });
+    }
+  }
   if (workspace.id === 'campaign') {
     hits.push(
-      {
-        id: 'house-rules',
-        title: sourcePassages['house-rules'].title,
-        type: 'pages',
-        source: 'Правила / Домашние правила',
-        excerpt: sourcePassages['house-rules'].text,
-        lang: 'ru',
-        match: 'exact',
-        tag: 'rules',
-        houseRule: true,
-        replaces: owner && !restDenied ? 'PHB 2024 с. 181 · Short Rest' : undefined,
-      },
       {
         id: 'encounters',
         title: sourcePassages.encounters.title,

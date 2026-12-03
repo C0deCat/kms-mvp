@@ -3,6 +3,7 @@ import type { AccountId } from '@kms/contracts';
 export const scenarioFlags = [
   'owner',
   'member',
+  'reader',
   'invitee',
   'wrong-account',
   'revoked',
@@ -28,6 +29,7 @@ export function parseScenario(raw: string | null): Set<ScenarioFlag> {
 
 export function scenarioAccount(flags: Set<ScenarioFlag>): AccountId | undefined {
   if (flags.has('owner')) return 'owner';
+  if (flags.has('reader')) return 'anya';
   if (flags.has('wrong-account')) return 'wrong';
   if (flags.has('member') || flags.has('invitee') || flags.has('revoked')) return 'boris';
   return undefined;

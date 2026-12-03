@@ -524,6 +524,7 @@ function FragmentPanel({
   }
 
   async function copyFragment() {
+    setCopied(undefined);
     try {
       const reference = new URL(route, location.origin);
       reference.searchParams.set('page', String(page));

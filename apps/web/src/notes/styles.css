@@ -1,0 +1,132 @@
+.note-page {
+  color: var(--ink);
+}
+.note-page > .kms-pagehead {
+  margin-block-end: 20px;
+}
+.note-page .kms-pagetitle {
+  margin-block-start: 20px;
+}
+.note-body {
+  margin: 20px 0;
+}
+.note-block {
+  position: relative;
+  padding: 4px 0;
+}
+.note-block.kms-restricted {
+  padding: 8px 12px;
+}
+.note-block > .kms-block__gutter {
+  opacity: 0;
+}
+.note-block:focus-within > .kms-block__gutter,
+.note-block:hover > .kms-block__gutter {
+  opacity: 1;
+}
+.note-block > .kms-block__gutter button {
+  cursor: pointer;
+}
+.note-text .tiptap {
+  outline-offset: 3px;
+  min-height: 1.5em;
+  overflow-wrap: anywhere;
+}
+.note-text .tiptap p,
+.note-read-text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.note-text--heading {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.4rem;
+  font-weight: 650;
+}
+.note-semantic-heading,
+.note-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  margin: 0;
+}
+.note-popover {
+  position: absolute;
+  z-index: 10;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+}
+.note-picker,
+.note-settings {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+.note-settings label {
+  display: grid;
+  gap: 4px;
+}
+.note-picker ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 240px;
+  overflow: auto;
+}
+.note-picker [aria-selected='true'] button {
+  background: var(--nav-soft, #e9eef5);
+}
+.note-picker .kms-menuitem {
+  width: 100%;
+}
+.note-input {
+  border: 1px solid var(--ink-muted, #58616b);
+  border-radius: 6px;
+  padding: 7px 9px;
+  font: inherit;
+  color: inherit;
+  background: var(--surface, #fff);
+}
+.note-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-block: 12px;
+}
+.note-row {
+  cursor: pointer;
+  padding: 3px 0;
+  text-align: start;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.note-sessions {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.note-sessions > div {
+  flex: 1;
+  min-width: 0;
+}
+.note-session-peek .kms-recordpeek {
+  width: 100%;
+}
+.note-unresolved {
+  text-decoration-style: dashed;
+}
+.note-page .kms-backlinks {
+  margin-block: 20px;
+}
+
+.note-settings li > a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+}

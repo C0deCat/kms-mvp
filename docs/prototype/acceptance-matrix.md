@@ -27,27 +27,27 @@ This table is generated from the [behavior registry](specified-behaviors.md) and
 | S06-B2 | 4.8.3 | 3 | PASS | S06-B2 S06-B11 rejects invalid page numbers and opens contents destinations (passed) — `test-results/e2e/screen-06-S06-B2-S06-B11-r-bcdac-opens-contents-destinations/trace.zip` |
 | S06-B3 | 4.7.6 | 3 | PASS | S06-B3 selects a region with the keyboard and clears it with Escape (passed) — `test-results/e2e/screen-06-S06-B3-selects-a-e0a96-d-and-clears-it-with-Escape/trace.zip` |
 | S06-B4 | 4.8.3, 4.3.4 | 3 | PASS | S06-B4 S06-B7 retains selection and draft across retry, then cancels and restores focus (passed) — `test-results/e2e/screen-06-S06-B4-S06-B7-re-622fd--cancels-and-restores-focus/trace.zip`<br>S06-B4 shares group comments only with file readers and keeps private comments with their author (passed) — `test-results/e2e/screen-06-S06-B4-shares-gr-073fb--comments-with-their-author/trace.zip` |
-| S06-B5 | 4.4.3 | 4 | NOT RUN | — |
+| S06-B5 | 4.4.3 | 4 | PASS | S03-S9 S06-B5 PDF copy reports success, pastes an excerpt and sets Replaces explicitly (passed) — `test-results/e2e/screen-03-S03-S9-S06-B5-PD-ba10c-nd-sets-Replaces-explicitly/trace.zip` |
 | S06-B6 | 4.3.4 | 3 | PASS | S06-B6 clears selected content after document access is lost (passed) — `test-results/e2e/screen-06-S06-B6-clears-se-4abc8-ter-document-access-is-lost/trace.zip` |
 | S06-B7 | 4.7.2, 4.7.6 | 3 | PASS | S06-B4 S06-B7 retains selection and draft across retry, then cancels and restores focus (passed) — `test-results/e2e/screen-06-S06-B4-S06-B7-re-622fd--cancels-and-restores-focus/trace.zip` |
 | S06-B8 | 4.7.6 | 3 | PASS | S06-B8 S06-B9 S06-B10 opens the tree, moves focus, and keeps pinning after reload (passed) — `test-results/e2e/screen-06-S06-B8-S06-B9-S0-3572b--keeps-pinning-after-reload/trace.zip` |
 | S06-B9 | 4.7.6 | 3 | PASS | S06-B8 S06-B9 S06-B10 opens the tree, moves focus, and keeps pinning after reload (passed) — `test-results/e2e/screen-06-S06-B8-S06-B9-S0-3572b--keeps-pinning-after-reload/trace.zip` |
 | S06-B10 | 4.9.1 | 3 | PASS | S06-B8 S06-B9 S06-B10 opens the tree, moves focus, and keeps pinning after reload (passed) — `test-results/e2e/screen-06-S06-B8-S06-B9-S0-3572b--keeps-pinning-after-reload/trace.zip` |
 | S06-B11 | 4.8.3 | 3 | PASS | S06-B2 S06-B11 rejects invalid page numbers and opens contents destinations (passed) — `test-results/e2e/screen-06-S06-B2-S06-B11-r-bcdac-opens-contents-destinations/trace.zip` |
-| S03-S1 | 4.4.5, 4.7.6 | 4 | NOT RUN | — |
-| S03-S2 | 4.4.5, 4.7.6 | 4 | NOT RUN | — |
-| S03-S3 | 4.4.3, 4.8.3 | 4 | NOT RUN | — |
-| S03-S4 | 4.7.3 | 4 | NOT RUN | — |
-| S03-S5 | 4.7.3 | 4 | NOT RUN | — |
-| S03-S6 | 4.3.4, 4.8.1 | 4 | NOT RUN | — |
-| S03-S7 | 4.3.4 | 4 | NOT RUN | — |
-| S03-S8 | 4.3.4 | 4 | NOT RUN | — |
-| S03-S9 | 4.4.3 | 4 | NOT RUN | — |
-| S03-S10 | 4.3.4 | 4 | NOT RUN | — |
-| S03-S11 | 4.8.3 | 4 | NOT RUN | — |
-| S08-B1 | 4.5.7, 4.7.6 | 4 | NOT RUN | — |
-| S08-B2 | 4.7.6 | 4 | NOT RUN | — |
-| S08-B3 | 4.7.2, 4.3.4 | 4 | NOT RUN | — |
+| S03-S1 | 4.4.5, 4.7.6 | 4 | PASS | S03-S1 keyboard moves between blocks and restores focus after the menu (passed) — `test-results/e2e/screen-03-S03-S1-keyboard--21305-stores-focus-after-the-menu/trace.zip` |
+| S03-S2 | 4.4.5, 4.7.6 | 4 | PASS | S03-S2 slash combobox filters, inserts and preserves a cancelled slash (passed) — `test-results/e2e/screen-03-S03-S2-slash-com-0d5c6-preserves-a-cancelled-slash/trace.zip` |
+| S03-S3 | 4.4.3, 4.8.3 | 4 | PASS | S03-S3 autosave, undo and ordered offline edits survive a concurrent save (passed) — `test-results/e2e/screen-03-S03-S3-autosave--1cce4-s-survive-a-concurrent-save/trace.zip` |
+| S03-S4 | 4.7.3 | 4 | PASS | S03-S4 access changes, inheritance, explicit override and moving a child (passed) — `test-results/e2e/screen-03-S03-S4-access-ch-1d563-override-and-moving-a-child/trace.zip` |
+| S03-S5 | 4.7.3 | 4 | PASS | S03-S5 reader access panel contains their level and the page owner (passed) — `test-results/e2e/screen-03-S03-S5-reader-ac-6b441-ir-level-and-the-page-owner/trace.zip` |
+| S03-S6 | 4.3.4, 4.8.1 | 4 | PASS | S03-S6 restricted blocks leave no trace in page, search, backlinks metadata or export (passed) — `test-results/e2e/screen-03-S03-S6-restricte-4f1db-acklinks-metadata-or-export/trace.zip` |
+| S03-S7 | 4.3.4 | 4 | PASS | S03-S7 a house rule preserves the quote and hides inaccessible source details (passed) — `test-results/e2e/screen-03-S03-S7-a-house-r-0f638-inaccessible-source-details/trace.zip` |
+| S03-S8 | 4.3.4 | 4 | PASS | S03-S8 a locked personal note is visible to its author and owner and can be shared (passed) — `test-results/e2e/screen-03-S03-S8-a-locked--83ebb-and-owner-and-can-be-shared/trace.zip` |
+| S03-S9 | 4.4.3 | 4 | PASS | S03-S9 S06-B5 PDF copy reports success, pastes an excerpt and sets Replaces explicitly (passed) — `test-results/e2e/screen-03-S03-S9-S06-B5-PD-ba10c-nd-sets-Replaces-explicitly/trace.zip`<br>S03-S9 a reference service entry pastes as a quote without a role (passed) — `test-results/e2e/screen-03-S03-S9-a-referen-e482d-s-as-a-quote-without-a-role/trace.zip` |
+| S03-S10 | 4.3.4 | 4 | PASS | S03-S10 duplicate, convert, copy and direct block links preserve the audience (passed) — `test-results/e2e/screen-03-S03-S10-duplicat-5d1bc-links-preserve-the-audience/trace.zip` |
+| S03-S11 | 4.8.3 | 4 | PASS | S03-S11 attachment size failure offers retry and file-level access persists (passed) — `test-results/e2e/screen-03-S03-S11-attachme-8cb24--file-level-access-persists/trace.zip` |
+| S08-B1 | 4.5.7, 4.7.6 | 4 | PASS | S08-B1 session row opens a peek and template creates an outlined record (passed) — `test-results/e2e/screen-08-S08-B1-session-r-c4af8--creates-an-outlined-record/trace.zip` |
+| S08-B2 | 4.7.6 | 4 | PASS | S08-B2 focused slash picker inserts a record by ID and restores focus one level at a time (passed) — `test-results/e2e/screen-08-S08-B2-focused-s-fed5b-s-focus-one-level-at-a-time/trace.zip` |
+| S08-B3 | 4.7.2, 4.3.4 | 4 | PASS | S08-B3 linked view retains the plan, filters to the session and projects authorized records (passed) — `test-results/e2e/screen-08-S08-B3-linked-vi-2ec87-projects-authorized-records/trace.zip` |
 | S08-B4 | 4.8.1, 4.8.3 | 6 | NOT RUN | — |
 | S08-B5 | 4.7.2 | 7 | NOT RUN | — |
 | S04-B1 | 4.5.7, 4.7.2 | 5 | NOT RUN | — |

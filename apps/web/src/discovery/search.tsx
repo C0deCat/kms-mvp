@@ -399,14 +399,17 @@ export function WorkspaceSearch({
                 match={hit.match}
                 matchNote={hit.match === 'crossLanguage' ? text.cross : text.semantic}
                 replaces={
-                  hit.replaces
+                  hit.replaces && hit.replacement
                     ? {
                         text: hit.replaces,
-                        href: address(pdfPath(workspace.id, 'rest'), {
-                          page: '181',
-                          from: returnUrl,
-                          mark: 'Short Rest',
-                        }),
+                        href:
+                          hit.replacement.kind === 'reference'
+                            ? hit.replacement.target
+                            : address(pdfPath(workspace.id, hit.replacement.target), {
+                                page: String(hit.replacement.page ?? 1),
+                                from: returnUrl,
+                                mark: hit.replacement.mark,
+                              }),
                         openLabel: text.original,
                       }
                     : undefined

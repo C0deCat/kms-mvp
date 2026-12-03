@@ -229,8 +229,8 @@ export function useSearchRun(workspace: string, q: string, restored?: SearchResu
             results: results.local.results
               .filter((hit) => hit.type !== 'pdf' || allowedPdfs.includes(hit.id))
               .map((hit) =>
-                hit.replaces && !allowedPdfs.includes('rest')
-                  ? { ...hit, replaces: undefined }
+                hit.replacement?.kind === 'pdf' && !allowedPdfs.includes(hit.replacement.target)
+                  ? { ...hit, replaces: undefined, replacement: undefined }
                   : hit,
               ),
           },

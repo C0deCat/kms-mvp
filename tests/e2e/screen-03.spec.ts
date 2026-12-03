@@ -1,0 +1,302 @@
+import { expect, test } from './fixtures';
+
+const world = '/w/campaign/page/world';
+
+test('S03-S1 keyboard moves between blocks and restores focus after the menu', async ({ page }) => {
+  await page.goto(world + '?scenario=owner');
+  const blocks = page.getByRole('textbox', { name: 'Заметка', exact: true });
+  await blocks.first().focus();
+  await blocks.first().press('Control+/');
+  await expect(page.getByRole('menuitem', { name: 'Дублировать' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(blocks.first()).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(blocks.nth(1)).toBeFocused();
+  await page.keyboard.press('Alt+Shift+ArrowUp');
+  await expect(blocks.first()).toContainText('Соляные ворота');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Прикрепить файл' })).toBeFocused();
+});
+
+test('S03-S2 slash combobox filters, inserts and preserves a cancelled slash', async ({ page }) => {
+  await page.goto(world + '?scenario=owner');
+  const note = page.getByRole('textbox', { name: 'Заметка', exact: true }).first();
+  await note.press('Control+Home');
+  await note.press('/');
+  const picker = page.getByRole('combobox', { name: 'Тип блока' });
+  await expect(picker).toHaveAttribute('aria-activedescendant', /./);
+  await picker.fill('xyz');
+  await expect(page.getByText('Нет такого блока')).toBeVisible();
+  await picker.press('Escape');
+  await expect(note).toHaveText(/^\//);
+  await expect(note).toBeFocused();
+  const next = page.getByRole('textbox', { name: 'Заметка', exact: true }).nth(1);
+  await next.press('Home');
+  await next.press('/');
+  await picker.fill('заголовок');
+  await picker.press('Enter');
+  await expect(page.locator('.note-text--heading')).toBeVisible();
+});
+
+test('S03-S3 autosave, undo and ordered offline edits survive a concurrent save', async ({
+  page,
+  context,
+}) => {
+  await page.goto(world + '?scenario=owner');
+  const field = page.getByRole('textbox', { name: 'Заметка', exact: true }).first();
+  const other = await context.newPage();
+  await other.goto(world + '?scenario=owner');
+  const otherField = other.getByRole('textbox', { name: 'Заметка', exact: true }).first();
+  await expect(otherField).toBeVisible();
+  await field.fill('Первая правка');
+  await expect(page.getByText('Сохраняется…', { exact: true })).toBeVisible();
+  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible({ timeout: 1000 });
+  await field.press('Control+z');
+  await expect(field).toContainText('Вейрмут');
+  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'onLine', { value: false, configurable: true });
+    window.dispatchEvent(new Event('offline'));
+  });
+  await field.fill('Первая правка без связи');
+  await expect(page.getByText('Нет связи.', { exact: false })).toBeVisible();
+  await otherField.fill('Правка из другого окна');
+  await expect(other.getByText('Сохранено', { exact: true })).toBeVisible();
+  await field.fill('Последняя правка без связи');
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'onLine', { value: true, configurable: true });
+    window.dispatchEvent(new Event('online'));
+  });
+  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+  await other.reload();
+  await expect(otherField).toHaveText('Последняя правка без связи');
+});
+
+test('S03-S4 access changes, inheritance, explicit override and moving a child', async ({
+  page,
+  context,
+}) => {
+  const member = await context.newPage();
+  const lower = '/w/campaign/page/lower-city';
+  await page.goto(lower + '?scenario=owner');
+  await page.getByRole('button', { name: 'Доступ', exact: true }).click();
+  await expect(page.getByLabel('Родительская страница')).toHaveValue('world');
+  await page.getByLabel('Родительская страница').selectOption('guilds');
+  await expect(page.getByText('Доступ изменён', { exact: true })).toHaveCount(1);
+  await member.goto(lower + '?scenario=member');
+  await expect(member.getByText('Материал недоступен')).toBeVisible();
+  await page.getByLabel('Доступ участников').selectOption('read');
+  await expect(page.getByRole('alert')).toContainText('Гильдии и ордена');
+  await page.getByRole('button', { name: 'Открыть доступ', exact: true }).click();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await member.reload();
+  await expect(member.getByRole('heading', { name: 'Нижний город' })).toBeVisible();
+  await page.getByLabel('Родительская страница').selectOption('world');
+  await expect(page.getByLabel('Доступ участников')).toHaveValue('read');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Доступ', exact: true })).toBeFocused();
+});
+
+test('S03-S5 reader access panel contains their level and the page owner', async ({
+  page,
+  axe,
+}) => {
+  await page.goto(world + '?scenario=member');
+  const trigger = page.getByRole('button', { name: 'Может читать' });
+  await trigger.click();
+  const panel = page.getByRole('dialog', { name: 'Ваш доступ' });
+  await expect(panel.getByText('Вика · Владелец')).toBeVisible();
+  await expect(panel.getByText('Может читать')).toBeVisible();
+  await expect(panel.getByText('Борис')).toHaveCount(0);
+  await expect(panel.getByRole('combobox')).toHaveCount(0);
+  await axe();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+});
+
+test('S03-S6 restricted blocks leave no trace in page, search, backlinks metadata or export', async ({
+  page,
+  context,
+}) => {
+  await page.goto(world + '?scenario=owner');
+  const secret = page.getByRole('textbox', { name: 'Заметка', exact: true }).nth(2);
+  await secret.fill('Уникальный секрет архива');
+  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+  const member = await context.newPage();
+  await member.goto(world + '?scenario=member#block-secret');
+  await expect(member.getByRole('heading', { name: 'Мир Вейрмута' })).toBeVisible();
+  await expect(member.locator('#block-secret')).toHaveCount(0);
+  await expect(member.getByText('Уникальный секрет архива')).toHaveCount(0);
+  await expect(member.getByText(/Изменено|Гильдии и ордена/)).toHaveCount(0);
+  const download = member.waitForEvent('download');
+  await member.getByRole('button', { name: 'Экспорт страницы' }).click();
+  const downloaded = await (await download).createReadStream();
+  const pieces: Buffer[] = [];
+  for await (const piece of downloaded) pieces.push(piece);
+  expect(Buffer.concat(pieces).toString()).toContain('Соляные ворота');
+  expect(Buffer.concat(pieces).toString()).not.toContain('Уникальный секрет архива');
+  await member.goto('/w/campaign/search?ws=campaign&q=Уникальный+секрет+архива&scenario=member');
+  await expect(member.getByText('Ничего не найдено')).toBeVisible();
+  await member.goto('/w/campaign/page/lower-city?scenario=member');
+  await expect(member.getByRole('region', { name: /Ссылаются/ })).toContainText('Мир Вейрмута');
+  await expect(member.getByText('Уникальный секрет архива')).toHaveCount(0);
+});
+
+test('S03-S7 a house rule preserves the quote and hides inaccessible source details', async ({
+  page,
+}) => {
+  await page.goto('/w/campaign/page/house-rules?scenario=member');
+  await expect(page.locator('blockquote')).toContainText('Short Rest');
+  await expect(page.getByText('Заменяет', { exact: true })).toBeVisible();
+  await expect(page.getByText('Источник недоступен', { exact: true })).toBeVisible();
+  await expect(page.getByText('Заменяет правило из источника')).toBeVisible();
+  await expect(page.getByText('PHB 2024.pdf', { exact: false })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Открыть в источнике' })).toHaveCount(0);
+});
+
+test('S03-S8 a locked personal note is visible to its author and owner and can be shared', async ({
+  page,
+  context,
+}) => {
+  const personal = '/w/campaign/page/personal-note';
+  await page.goto(personal + '?scenario=member');
+  const tree = page.getByRole('navigation').getByRole('link', { name: 'Личные заметки Бориса' });
+  await expect(tree).toBeVisible();
+  await expect(tree.locator('svg')).toHaveCount(1);
+  await page.getByRole('textbox', { name: 'Заметка', exact: true }).fill('План Бориса');
+  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+  const owner = await context.newPage();
+  await owner.goto(personal + '?scenario=owner');
+  await expect(owner.getByRole('textbox', { name: 'Заметка', exact: true })).toHaveText(
+    'План Бориса',
+  );
+  const reader = await context.newPage();
+  await reader.goto(personal + '?scenario=reader');
+  await expect(reader.getByText('Материал недоступен')).toBeVisible();
+  await expect(reader.getByRole('link', { name: 'Личные заметки Бориса' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Доступ', exact: true }).click();
+  await page.getByLabel('Доступ участников').selectOption('read');
+  await expect(page.getByText('Доступ изменён', { exact: true })).toHaveCount(1);
+  await reader.reload();
+  await expect(reader.getByText('План Бориса', { exact: true })).toBeVisible();
+  await expect(page.getByText('Доступ изменён', { exact: true })).toHaveCount(1);
+  await expect(tree).toBeVisible();
+});
+
+test('S03-S9 S06-B5 PDF copy reports success, pastes an excerpt and sets Replaces explicitly', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/w/campaign/pdf/rest?page=181&scenario=owner');
+  await page.getByRole('button', { name: 'Выделить текст' }).click();
+  await page.evaluate(() => {
+    Object.defineProperty(navigator.clipboard, 'writeText', {
+      configurable: true,
+      value: () => Promise.reject(new Error('Clipboard denied')),
+    });
+  });
+  const copy = page.getByRole('button', { name: 'Копировать ссылку' });
+  await copy.click();
+  await expect(page.getByText('Не удалось скопировать ссылку')).toBeVisible();
+  await expect(page.getByText('Ссылка на фрагмент скопирована')).toHaveCount(0);
+  await page.evaluate(() => Reflect.deleteProperty(navigator.clipboard, 'writeText'));
+  await copy.click();
+  await expect(page.getByText('Ссылка на фрагмент скопирована')).toBeVisible();
+  await page.goto(world + '?scenario=owner');
+  await page.getByRole('textbox', { name: 'Заметка', exact: true }).first().press('Control+v');
+  await expect(page.locator('blockquote')).toContainText('Short Rest');
+  await expect(page.getByText('PHB 2024.pdf · с. 181')).toBeVisible();
+  await expect(page.getByText('Цитата вставлена')).toHaveCount(1);
+  await page.getByRole('button', { name: /Роль цитаты.*нет/ }).click();
+  await page.getByRole('menuitem', { name: 'Заменяет', exact: true }).click();
+  await expect(page.getByText('Домашнее правило', { exact: true })).toBeVisible();
+  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('button', { name: /Роль цитаты.*Заменяет/ })).toBeVisible();
+});
+
+test('S03-S10 duplicate, convert, copy and direct block links preserve the audience', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto(world + '?scenario=owner');
+  const block = page.locator('#block-secret');
+  await block.getByRole('textbox').press('Control+/');
+  await page.getByRole('menuitem', { name: 'Дублировать' }).click();
+  await expect(page.getByText('Только Вика', { exact: true })).toHaveCount(2);
+  await block.getByRole('textbox').press('Control+/');
+  await page.getByRole('menuitem', { name: 'Превратить в заголовок' }).click();
+  await expect(block.getByRole('heading')).toHaveText('Тайный ход под архивом.');
+  await block.getByRole('textbox').press('Control+/');
+  await page.getByRole('menuitem', { name: 'Копировать блок' }).click();
+  await expect(page.getByText('Блок скопирован')).toHaveCount(1);
+  await page.goto('/w/campaign/page/lower-city?scenario=owner');
+  await page.getByRole('textbox', { name: 'Заметка', exact: true }).first().press('Control+v');
+  await expect(page.getByText('Только Вика', { exact: true })).toBeVisible();
+  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+  const member = await context.newPage();
+  await member.goto(world + '?scenario=member#block-secret');
+  await expect(member.getByRole('heading', { name: 'Мир Вейрмута' })).toBeVisible();
+  await expect(member.locator('#block-secret')).toHaveCount(0);
+  await member.goto('/w/campaign/page/lower-city?scenario=member');
+  await expect(member.getByRole('heading', { name: 'Нижний город' })).toBeVisible();
+  await expect(member.getByText('Тайный ход под архивом.')).toHaveCount(0);
+});
+
+test('S03-S11 attachment size failure offers retry and file-level access persists', async ({
+  page,
+  context,
+}) => {
+  await page.goto(world + '?scenario=owner');
+  await page.getByRole('button', { name: 'Прикрепить файл' }).waitFor();
+  await page.getByLabel('Выбрать файл').evaluate((element) => {
+    const input = element as HTMLInputElement;
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([new Uint8Array(50 * 1024 * 1024 + 1)], 'large.pdf'));
+    input.files = transfer.files;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await expect(page.getByText('Файл больше 50 МБ.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Повторить' })).toBeVisible();
+  await page.getByRole('checkbox', { name: 'Личный файл' }).check();
+  await page
+    .getByLabel('Выбрать файл')
+    .setInputFiles({ name: 'private.txt', mimeType: 'text/plain', buffer: Buffer.from('private') });
+  await expect(page.getByRole('button', { name: 'private.txt' })).toBeVisible();
+  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+  await page.getByRole('checkbox', { name: 'Личный файл' }).uncheck();
+  await page
+    .getByLabel('Выбрать файл')
+    .setInputFiles({ name: 'group.txt', mimeType: 'text/plain', buffer: Buffer.from('group') });
+  await expect(page.getByRole('button', { name: 'group.txt' })).toBeVisible();
+  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+  const member = await context.newPage();
+  await member.goto(world + '?scenario=member');
+  await expect(member.getByRole('button', { name: 'group.txt' })).toBeVisible();
+  await expect(member.getByText('private.txt')).toHaveCount(0);
+  const download = member.waitForEvent('download');
+  await member.getByRole('button', { name: 'group.txt' }).click();
+  expect((await download).suggestedFilename()).toBe('group.txt');
+});
+
+test('S03-S9 a reference service entry pastes as a quote without a role', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/w/campaign/search?ws=campaign&q=short+rest&scenario=owner');
+  const service = await page.getByRole('link', { name: /Открыть в 5etools/ }).getAttribute('href');
+  expect(service).toBeTruthy();
+  await page.evaluate((url) => navigator.clipboard.writeText(url ?? ''), service);
+  await page.goto(world + '?scenario=owner');
+  await page.getByRole('textbox', { name: 'Заметка', exact: true }).first().press('Control+v');
+  await expect(page.locator('blockquote')).toContainText('Short Rest uses a brief stop');
+  await expect(page.getByRole('button', { name: /Роль цитаты.*нет/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Открыть в источнике' })).toHaveAttribute(
+    'href',
+    service!,
+  );
+});

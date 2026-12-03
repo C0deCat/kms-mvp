@@ -1,0 +1,128 @@
+import { Button, Icon, RecordCard } from '@kms/ui';
+import type { Note, NoteBlock, Workspace } from '@kms/contracts';
+import { address } from '../scenarios';
+import { pdfPath } from '../discovery/location';
+import { materialPath } from '../workspace/home';
+import { LinkedRecords } from './session';
+
+export function newBlock(kind: NoteBlock['kind'] = 'text', text = ''): NoteBlock {
+  return { id: crypto.randomUUID(), kind, text };
+}
+
+export function BlockContent({
+  item,
+  data,
+  workspace,
+  roleOpen,
+  toggleRole,
+  download,
+  updateRecord,
+}: {
+  item: NoteBlock;
+  data: Note;
+  workspace: Workspace;
+  roleOpen: boolean;
+  toggleRole: () => void;
+  download: (id: string, title: string) => void;
+  updateRecord: (record: Note['records'][number]) => void;
+}) {
+  switch (item.kind) {
+    case 'heading':
+      return <h2>{item.text}</h2>;
+    case 'link':
+      return item.target ? (
+        <a href={address(materialPath(workspace.id, item.target))}>{item.text}</a>
+      ) : (
+        <span>{item.text}</span>
+      );
+    case 'quote': {
+      const url =
+        item.unavailable || !item.target
+          ? undefined
+          : item.sourceKind === 'pdf'
+            ? address(pdfPath(workspace.id, item.target), {
+                page: String(item.page ?? 1),
+                mark: item.text,
+              })
+            : item.target === 'https://5e.tools/variantrules.html'
+              ? item.target
+              : undefined;
+      return (
+        <figure className={'kms-quote' + (item.replaces ? ' kms-quote--replaces' : '')}>
+          <Icon name="quote" className="kms-quote__mark" size={20} />
+          <blockquote className="kms-quote__text" lang="en" cite={url}>
+            {item.text}
+          </blockquote>
+          <figcaption className="kms-quote__foot">
+            <span className="kms-quote__src">
+              {item.unavailable ? 'Источник недоступен' : item.source}
+              {item.page ? ' · с. ' + item.page : ''}
+            </span>
+            {url && (
+              <a className="kms-quote__open" href={url}>
+                Открыть в источнике
+              </a>
+            )}
+            {data.canEdit && !item.unavailable ? (
+              <button
+                className="kms-rolebtn"
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded={roleOpen}
+                aria-label={
+                  'Роль цитаты из ' + item.source + ': ' + (item.replaces ? 'Заменяет' : 'нет')
+                }
+                onClick={toggleRole}
+              >
+                Роль: <b>{item.replaces ? 'Заменяет' : 'нет'}</b>
+              </button>
+            ) : (
+              item.replaces && <span className="kms-badge kms-badge--rule">Заменяет</span>
+            )}
+          </figcaption>
+        </figure>
+      );
+    }
+    case 'card': {
+      const record = data.records.find((entry) => entry.id === item.target);
+      return record ? (
+        <RecordCard
+          title={record.title}
+          callNumber=""
+          properties={[]}
+          href={address(materialPath(workspace.id, record.database)) + '#record-' + record.id}
+        />
+      ) : null;
+    }
+    case 'view':
+      return item.target ? (
+        <LinkedRecords
+          db={item.target}
+          session={item.source}
+          records={data.records}
+          workspace={workspace}
+          canEdit={workspace.role === 'owner'}
+          onEdit={updateRecord}
+        />
+      ) : null;
+    case 'recording':
+      return (
+        <a className="note-unresolved" href={'#recording-' + item.id}>
+          {item.text}
+        </a>
+      );
+    case 'attachment':
+      return (
+        item.target && (
+          <div className="kms-attach">
+            <Icon name="files" size={21} />
+            <Button variant="text" onClick={() => download(item.target!, item.text)}>
+              {item.text}
+            </Button>
+          </div>
+        )
+      );
+    default:
+      return item.text ? <p className="note-read-text">{item.text}</p> : null;
+  }
+}

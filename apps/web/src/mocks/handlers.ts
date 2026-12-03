@@ -3,7 +3,8 @@ import {
   accountId,
   newFragmentComment,
   createWorkspace,
-  savePage,
+  noteUpdate,
+  noteSettings,
   type AccountId,
   type ApiFailure,
   type Invitation,
@@ -23,6 +24,18 @@ import {
 } from './discovery';
 import { resetDatabase, transaction } from './database';
 import { accounts, initialMaterials, type Database, type StoredWorkspace } from './seed';
+
+import {
+  canOpen,
+  canManage,
+  createSession,
+  effectiveAccess,
+  mergeNote,
+  noteProjection,
+  personalNote,
+  projectedRecords,
+  readNote,
+} from './notes';
 
 type Flags = ReturnType<typeof parseScenario>;
 const failure = (status: number, body: ApiFailure) => HttpResponse.json(body, { status });
@@ -51,6 +64,8 @@ function run(
     else if (account === 'boris' && flags.has('member') && !campaign.memberships.boris) {
       campaign.memberships.boris = { role: 'member', welcome: true };
     }
+    if (account === 'anya' && flags.has('reader')) campaign.memberships.anya ??= { role: 'member' };
+    if (campaign.memberships.boris) personalNote(campaign);
     return action(db, account, flags);
   });
 }
@@ -187,7 +202,7 @@ export const handlers = [
       );
       if (membership instanceof Response) return membership;
       const materials = target.materials
-        .filter((item) => !item.ownerOnly || membership.role === 'owner')
+        .filter((item) => account && canOpen(db, target, item.id, account))
         .map(({ ownerOnly, ...item }) => ({
           ...item,
           count:
@@ -227,12 +242,32 @@ export const handlers = [
       const membership = access(target, account);
       if (membership instanceof Response) return membership;
       const entry = target.materials.find(
-        (item) => item.id === params.pageId && (!item.ownerOnly || membership.role === 'owner'),
+        (item) => item.id === params.pageId && account && canOpen(db, target, item.id, account),
       );
-      if (!entry) return failure(404, { code: 'missing' });
+      if (!entry || !account) return failure(404, { code: 'missing' });
+      const note =
+        entry.category === 'pages' ||
+        entry.id === 'sessions' ||
+        entry.id === 'npc' ||
+        entry.id === 'factions' ||
+        entry.id === 'gm-npc'
+          ? noteProjection(
+              db,
+              target,
+              entry.id,
+              account,
+              flags.has('pdf-denied'),
+              flags.has('reference-unconfigured'),
+            )
+          : undefined;
       return HttpResponse.json({
         ...entry,
-        body: db.pages[target.id + '/' + entry.id] ?? '',
+        body:
+          note?.blocks
+            .filter((item) => item.kind === 'text')
+            .map((item) => item.text)
+            .join(' ') ?? '',
+        note,
         passage: target.id === 'campaign' ? sourcePassages[entry.id] : undefined,
         pdfFiles:
           entry.id === 'files'
@@ -242,28 +277,158 @@ export const handlers = [
     }),
   ),
   http.put('/api/workspaces/:id/pages/:pageId', async ({ request, params }) => {
-    const body = savePage.safeParse(await request.json());
-    if (!body.success) return failure(400, { code: 'invalid' });
+    const update = noteUpdate.safeParse(await request.json());
+    if (!update.success) return failure(400, { code: 'invalid' });
     return run(request, (db, account, flags) => {
       const target = db.workspaces[String(params.id)];
-      const membership = access(
-        target,
-        account,
-        body.data.body !== db.pages[String(params.id) + '/' + String(params.pageId)],
-      );
+      const membership = access(target, account, true);
       if (membership instanceof Response) return membership;
-      if (flags.has('save-conflict')) return failure(409, { code: 'conflict' });
-      const page = target.materials.find(
-        (item) =>
-          item.id === params.pageId &&
-          item.category === 'pages' &&
-          (!item.ownerOnly || membership.role === 'owner'),
+      const id = String(params.pageId);
+      if (
+        !account ||
+        !canOpen(db, target, id, account) ||
+        !target.materials.some((entry) => entry.id === id && entry.category === 'pages')
+      )
+        return failure(404, { code: 'missing' });
+      const projection = noteProjection(
+        db,
+        target,
+        id,
+        account,
+        flags.has('pdf-denied'),
+        flags.has('reference-unconfigured'),
       );
-      if (!page) return failure(404, { code: 'missing' });
-      db.pages[target.id + '/' + page.id] = body.data.body;
-      return new HttpResponse(null, { status: 204 });
+      if (!projection.canEdit) return failure(403, { code: 'denied' });
+      const stored = readNote(db, target, id);
+      mergeNote(db, target, stored, account, update.data);
+      return HttpResponse.json(
+        noteProjection(
+          db,
+          target,
+          id,
+          account,
+          flags.has('pdf-denied'),
+          flags.has('reference-unconfigured'),
+        ),
+      );
     });
   }),
+  http.put('/api/workspaces/:id/pages/:pageId/access', async ({ request, params }) => {
+    const settings = noteSettings.safeParse(await request.json());
+    if (!settings.success) return failure(400, { code: 'invalid' });
+    return run(request, (db, account, flags) => {
+      const target = db.workspaces[String(params.id)];
+      const membership = access(target, account);
+      if (membership instanceof Response) return membership;
+      const id = String(params.pageId);
+      if (!account || !canOpen(db, target, id, account)) return failure(404, { code: 'missing' });
+      const stored = readNote(db, target, id);
+      if (!canManage(target, stored, account)) return failure(403, { code: 'denied' });
+      const { access: level, parent, confirmed } = settings.data;
+      if (
+        parent &&
+        (!canOpen(db, target, parent, account) ||
+          !target.materials.some((entry) => entry.id === parent && entry.category === 'pages'))
+      )
+        return failure(400, { code: 'invalid' });
+      for (let ancestor = parent; ancestor; ancestor = readNote(db, target, ancestor).parent)
+        if (ancestor === id) return failure(400, { code: 'invalid' });
+      const inherited = parent ? effectiveAccess(db, target, parent) : 'read';
+      const levels = { inherit: 0, private: 0, read: 1, edit: 2 };
+      if (parent && levels[level] > levels[inherited] && !confirmed)
+        return failure(409, { code: 'conflict' });
+      stored.access = level;
+      stored.parent = parent;
+      const entry = target.materials.find((item) => item.id === id)!;
+      entry.indent = !!parent;
+      entry.icon = effectiveAccess(db, target, id) === 'private' ? 'lock' : 'page';
+      return HttpResponse.json(
+        noteProjection(
+          db,
+          target,
+          id,
+          account,
+          flags.has('pdf-denied'),
+          flags.has('reference-unconfigured'),
+        ),
+      );
+    });
+  }),
+  http.post('/api/workspaces/:id/sessions', ({ request, params }) =>
+    run(request, (db, account) => {
+      const target = db.workspaces[String(params.id)];
+      const membership = access(target, account);
+      if (membership instanceof Response) return membership;
+      if (!account || membership.role !== 'owner') return failure(403, { code: 'denied' });
+      return HttpResponse.json(createSession(db, target, account));
+    }),
+  ),
+  http.put('/api/workspaces/:id/records/:recordId', async ({ request, params }) => {
+    const body = (await request.json()) as { title?: unknown };
+    return run(request, (db, account) => {
+      const target = db.workspaces[String(params.id)];
+      const membership = access(target, account);
+      if (membership instanceof Response) return membership;
+      if (membership.role !== 'owner') return failure(403, { code: 'denied' });
+      const record =
+        account &&
+        projectedRecords(db, target, account).find((item) => item.id === params.recordId);
+      if (
+        !record ||
+        typeof body.title !== 'string' ||
+        !body.title.trim() ||
+        body.title.length > 150
+      )
+        return failure(400, { code: 'invalid' });
+      (db.records ??= {})[record.id] = body.title.trim();
+      return HttpResponse.json({ ...record, title: body.title.trim() });
+    });
+  }),
+  http.post('/api/workspaces/:id/attachments', async ({ request, params }) => {
+    const form = await request.formData();
+    const file = form.get('file');
+    return run(request, (db, account) => {
+      const target = db.workspaces[String(params.id)];
+      const membership = access(target, account);
+      if (membership instanceof Response) return membership;
+      const id = form.get('page');
+      if (
+        !account ||
+        typeof id !== 'string' ||
+        !canOpen(db, target, id, account) ||
+        !noteProjection(db, target, id, account, false, false).canEdit
+      )
+        return failure(403, { code: 'denied' });
+      if (!(file instanceof File) || file.size > 50 * 1024 * 1024)
+        return failure(400, { code: 'invalid' });
+      const attachment = crypto.randomUUID();
+      (db.files ??= {})[attachment] = {
+        workspace: target.id,
+        name: file.name,
+        access: form.get('visibility') === 'private' ? 'private' : 'read',
+        owner: account,
+        blob: file,
+      };
+      return HttpResponse.json({ id: attachment, title: file.name });
+    });
+  }),
+  http.get('/api/workspaces/:id/attachments/:fileId', ({ request, params }) =>
+    run(request, (db, account) => {
+      const target = db.workspaces[String(params.id)];
+      const membership = access(target, account);
+      if (membership instanceof Response) return membership;
+      const file = db.files?.[String(params.fileId)];
+      if (
+        !file ||
+        file.workspace !== target.id ||
+        (file.access === 'private' && file.owner !== account && membership.role !== 'owner')
+      )
+        return failure(404, { code: 'missing' });
+      return new HttpResponse(file.blob, {
+        headers: { 'Content-Type': 'application/octet-stream' },
+      });
+    }),
+  ),
 
   http.get('/api/workspaces/:id/search-access', ({ request, params }) =>
     run(request, (db, account, flags) => {

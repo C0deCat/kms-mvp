@@ -1,6 +1,7 @@
+import { note } from './notes';
 import { z } from 'zod';
 
-export const accountId = z.enum(['owner', 'boris', 'wrong']);
+export const accountId = z.enum(['owner', 'boris', 'anya', 'wrong']);
 export const account = z.object({ id: accountId, name: z.string(), email: z.email() });
 export const role = z.enum(['owner', 'member']);
 export const workspaceTemplate = z.enum(['blank', 'ttrpg']);
@@ -32,6 +33,7 @@ export const createWorkspace = z.object({
 export const savePage = z.object({ body: z.string().max(100000) });
 export const pageContent = material.extend({
   body: z.string(),
+  note: note.optional(),
   passage: z.object({ title: z.string(), text: z.string(), label: z.string().optional() }).optional(),
   pdfFiles: z.array(z.object({ id: z.string(), title: z.string() })).optional(),
 });
@@ -84,3 +86,4 @@ export type CreateWorkspace = z.infer<typeof createWorkspace>;
 export type ApiFailure = z.infer<typeof apiError>;
 
 export * from './discovery';
+export * from './notes';

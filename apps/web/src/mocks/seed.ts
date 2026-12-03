@@ -3,8 +3,11 @@ import type { AccountId, FragmentComment, Material, WorkspaceTemplate } from '@k
 export const accounts = {
   owner: { id: 'owner', name: 'Вика', email: 'vika@example.com' },
   boris: { id: 'boris', name: 'Борис Ким', email: 'boris.kim@example.com' },
+  anya: { id: 'anya', name: 'Аня', email: 'anya@example.com' },
   wrong: { id: 'wrong', name: 'Борис Ким', email: 'b.kim@work.example' },
 } as const;
+
+import type { NotesState } from './notes';
 
 type StoredMaterial = Material & { ownerOnly?: boolean };
 type Membership = {
@@ -29,7 +32,7 @@ type StoredInvite = {
   expiresAt: number;
   status: 'pending' | 'accepted' | 'cancelled' | 'declined';
 };
-export type Database = {
+export type Database = NotesState & {
   workspaces: Record<string, StoredWorkspace>;
   invites: Record<string, StoredInvite>;
   pages: Record<string, string>;
@@ -117,6 +120,7 @@ const campaign: StoredMaterial[] = [
     ...entry,
     count: [48, 31, 8, 14, 9][index],
   })),
+  { id: 'gm-npc', title: 'НПС мастера', category: 'databases', icon: 'database', ownerOnly: true },
   {
     id: 'gm',
     title: 'Сессия 14 · экран мастера',
