@@ -46,7 +46,7 @@ Each phase closes after the following checks and records are complete. [ADR 0061
   - search with URL state, timing, reference services, missing AI and house rules;
   - the PDF viewer with pdf.js, the passage and return, selection, comments and contents;
   - tests and acceptance of S07 and S06.
-- [ ] Phase 4. Screens 3 and 8. Acceptance follow-up is open.
+- [x] Phase 4. Screens 3 and 8. The editor and PDF follow-up is accepted. Session Plan design findings have Phase 5 assignments.
   - the Tiptap editor with keys, the insert menu, saving, offline and conflict, access, restricted blocks and Replaces;
   - the session plan with cards and the linked view;
   - tests and acceptance of S03, S08-B1 through S08-B3, and S06-B5.
@@ -73,12 +73,12 @@ Each phase closes after the following checks and records are complete. [ADR 0061
 ### Acceptance follow-up
 
 - [x] Repeat acceptance of the Phase 4 scope under ADR 0061. The review of S03, S08-B1 through S08-B3, and S06-B5 returned Changes Required on 2026-12-04.
-- [ ] Before Phase 5, close the Phase 4 findings F-28 through F-34 and F-37 through F-38, then repeat the affected acceptance scenarios. Retest pointer drag, menu movement, and keyboard movement as separate paths.
+- [x] Close F-28 through F-34 and F-37 through F-38 before Phase 5. Repeat the affected acceptance scenarios, including separate checks of pointer drag, menu movement, and keyboard movement.
 - Apply the revised closeout criteria to Phases 5 through 8. Keep the Phase 2 and 3 evidence review in Phase 8.
 
 ## Current State
 
-Branch `main`. Latest verified implementation and acceptance matrix commit `fbb8758`. Phases 0 to 4 were implemented under the previous criteria. The Phase 4 repeat review under ADR 0061 returned Changes Required. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 102 desktop items, with 98 `auto`, 1 `manual`, and 3 `release`.
+Branch `main`. Latest verified implementation and acceptance matrix commit `9309e74`. Phases 0 to 4 are complete under this plan. The Phase 4 follow-up under ADR 0061 accepted S03 and S06-B5. Confirmed Session Plan discrepancies have Phase 5 assignments. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 102 desktop items, with 98 `auto`, 1 `manual`, and 3 `release`.
 
 Phase 1 acceptance compared 193 desktop artboards and 104 component previews in Chromium against the React 18.3.1 baseline. In the first controlled comparison, 295 matched pixel for pixel. The `BoardCanvas` preview and `DS-Settings-Entry` differed in six pixels and one pixel respectively. Repeated captures produced exact matches for both, and repeated captures within the same React version reproduced the pixel variation. The final build matched all 297 cases, including recaptures. The report is `design/.shots/phase1-parity-final/report.json`.
 
@@ -90,7 +90,9 @@ Phase 4 added in-place Tiptap editing, keyboard menus, autosave with offline rec
 
 The Phase 4 follow-up connected the Catalog `BlockMenu` to the editor and verified its layout, dismissal, and focus handling. All 48 prototype tests and 640 design tests passed. The updated Catalog bundle is installed locally. [Editor review](../../design/iterations/2026-12-01-note-page.md#prototype-acceptance)
 
-The Phase 4 repeat review used checkout `54b5ce3` and the approved desktop artboards rendered locally. All 48 prototype tests passed and the matrix was regenerated. The comparison and supplemental browser walkthroughs found unmet design or behavioral requirements. The Note Page, Session Plan, and PDF Viewer are `Partial` in the prototype. The phase still requires fixes and a passing follow-up before Phase 5. Findings F-27, F-35, F-36, and F-39 have Phase 5 assignments. [Editor repeat review](../../design/iterations/2026-12-01-note-page.md#phase-4-reacceptance) · [Session Plan repeat review](../../design/iterations/2026-12-01-session-plan.md#phase-4-reacceptance) · [PDF repeat review](../../design/iterations/2026-12-01-pdf-viewer.md#phase-4-reacceptance)
+The Phase 4 repeat review used checkout `54b5ce3` and the approved desktop artboards rendered locally. All 48 prototype tests passed and the matrix was regenerated. The comparison and supplemental browser walkthroughs found unmet design or behavioral requirements. That review returned `Partial` for the Note Page, Session Plan, and PDF Viewer. Findings F-27, F-35, F-36, and F-39 have Phase 5 assignments. [Editor repeat review](../../design/iterations/2026-12-01-note-page.md#phase-4-reacceptance) · [Session Plan repeat review](../../design/iterations/2026-12-01-session-plan.md#phase-4-reacceptance) · [PDF repeat review](../../design/iterations/2026-12-01-pdf-viewer.md#phase-4-reacceptance)
+
+The follow-up on 2026-12-04 closed F-28 through F-34 and F-37 through F-38. Note Page and PDF Viewer are `Ready`. Session Plan is `Partial` with the Phase 5 findings and the Phase 6 and 7 scenarios recorded. All 54 prototype tests, 640 design tests, and five unit tests passed. TypeScript, ESLint, the Vite build, the design check, and the staged harness validator passed. The KMS Catalog callback change is installed locally. [Editor fixes acceptance](../../design/iterations/2026-12-01-note-page.md#phase-4-fixes-acceptance) · [PDF fixes acceptance](../../design/iterations/2026-12-01-pdf-viewer.md#phase-4-fixes-acceptance) · [Session Plan regression](../../design/iterations/2026-12-01-session-plan.md#phase-4-follow-up-regression)
 
 ## Decision Log
 
@@ -101,4 +103,4 @@ The Phase 4 repeat review used checkout `54b5ce3` and the approved desktop artbo
 
 ## Next Step
 
-Resolve Phase 4 findings F-28 through F-34 and F-37 through F-38 and repeat the affected reviews under ADR 0061. Then start Phase 5 with the selection-bar design iteration for F-24 and implement the record database dialogue (S04), including the Sessions checks for F-27, F-35, F-36, and F-39.
+Start Phase 5 with the selection-bar design iteration for F-24 and implement the record database dialogue (S04), including the Sessions checks for F-27, F-35, F-36, and F-39.

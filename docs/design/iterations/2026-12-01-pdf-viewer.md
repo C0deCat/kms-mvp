@@ -92,8 +92,18 @@ Phase 4 accepted the PDF-to-editor handoff in implementation `1238599`. Chromium
 
 ### Phase 4 reacceptance
 
-**Current Phase 4 prototype verdict — Changes Required (2026-12-04).** Reviewed app implementation `fbb8758` against the approved local PDF and editor artboards in checkout `54b5ce3`. At 1440 × 900 in Chromium, Vika copied text and a selected region and pasted each into the editor. The mock PDF uses page 181 for its Short Rest example. The earlier Phase 3 acceptance remains the record for its original scope. [ADR 0061](../../decisions/0061-prototype-phase-design-acceptance.md) · [Test matrix](../../prototype/acceptance-matrix.md)
+**Repeat-review verdict — Changes Required (2026-12-04).** Reviewed app implementation `fbb8758` against the approved local PDF and editor artboards in checkout `54b5ce3`. At 1440 × 900 in Chromium, Vika copied text and a selected region and pasted each into the editor. The mock PDF uses page 181 for its Short Rest example. The earlier Phase 3 acceptance remains the record for its original scope. [ADR 0061](../../decisions/0061-prototype-phase-design-acceptance.md) · [Test matrix](../../prototype/acceptance-matrix.md)
 
 **S06-B5 — FAIL in the repeat review.** The registered text-copy test passed. It verifies clipboard failure feedback, a successful copy, the excerpt with the correct file and page after paste, and a role assignment that survives reload. The successful copy state omitted the approved preview of the pasted quote and instructions for the next step. This is F-37. In the additional region walkthrough, the clipboard held only `rest?page=181` and the pasted quote read «Выделенная область». The copied link did not identify the selected region. This is F-38. Both observations concern paths in the running prototype compared with the approved copy dialogue. [Open findings](../../plans/open-findings.md)
 
 Paired evidence is in `test-results/phase-4-reacceptance/`. The `artboard-DS-PDF-Copied.png` render corresponds to `prototype-pdf-copied.png`. The paste, role assignment, and region states are in `prototype-pdf-pasted-quote.png`, `prototype-pdf-replaces.png`, `prototype-pdf-region-copied.png`, and `prototype-pdf-region-pasted.png`. The browser results are in `session-pdf-walkthrough.txt` and `coverage-gaps.txt`. [Copied artboard](../../../design/canvas/project/DS-PDF-Copied.dc.html) · [Region artboard](../../../design/canvas/project/DS-PDF-Region.dc.html) · [Editor quote artboard](../../../design/canvas/project/DS-Page-Replaces.dc.html)
+
+
+### Phase 4 fixes acceptance
+
+**Verdict — Accepted for S06-B5 (2026-12-04).** Reviewed prototype `9309e74` against the approved local desktop artboards in checkout `54b5ce3`. Chromium exercised Vika's copy and paste paths with the local Short Rest fixture on page 181. [Acceptance matrix](../../prototype/acceptance-matrix.md)
+
+- **F-37 · PASS.** After a denied clipboard write the selection and retry action stayed present. Successful copy shows the approved success panel, a quote preview, paste guidance, and the instruction for assigning Replaces. Pasting preserves the excerpt, file and page. The role stays unset until the editor assigns it, and survives reload.
+- **F-38 · PASS.** The clipboard URL carries the page-relative rectangle. A pasted quote shows a small diagram of the selected rectangle. Reopening the source after a reload restores the same selection on page 181.
+
+Paired captures are in `test-results/phase-4-follow-up/`. The text fixture uses the original local PDF and the existing viewer controls for direct entry. [Copied artboard](../../../design/canvas/project/DS-PDF-Copied.dc.html) · [Region artboard](../../../design/canvas/project/DS-PDF-Region.dc.html) · [Editor quote artboard](../../../design/canvas/project/DS-Page-Replaces.dc.html)

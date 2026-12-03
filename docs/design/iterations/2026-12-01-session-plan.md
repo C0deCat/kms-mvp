@@ -74,7 +74,7 @@ The visual review found a first-load layout issue in the side peek and a default
 
 ### Phase 4 reacceptance
 
-**Current Phase 4 prototype verdict — Changes Required (2026-12-04).** Reviewed app implementation `fbb8758` against the approved local desktop artboards in checkout `54b5ce3`. At 1440 × 900, Vika opened Session 14, created another session from the template, added an NPC by record ID and applied or cancelled a linked view. Boris read the plan with filtered access. The historical verdict above used the narrower test evidence. [ADR 0061](../../decisions/0061-prototype-phase-design-acceptance.md) · [Test matrix](../../prototype/acceptance-matrix.md)
+**Repeat-review verdict — Changes Required (2026-12-04).** Reviewed app implementation `fbb8758` against the approved local desktop artboards in checkout `54b5ce3`. At 1440 × 900, Vika opened Session 14, created another session from the template, added an NPC by record ID and applied or cancelled a linked view. Boris read the plan with filtered access. The historical verdict above used the narrower test evidence. [ADR 0061](../../decisions/0061-prototype-phase-design-acceptance.md) · [Test matrix](../../prototype/acceptance-matrix.md)
 
 | Registry item | Repeat review | Observation |
 | --- | --- | --- |
@@ -86,3 +86,8 @@ The visual review found a first-load layout issue in the side peek and a default
 The side peek gap is known from the earlier review. The table, record presentation, and filter gaps were observed against the approved artboards in this recheck. F-27, F-35, F-36, and F-39 are assigned to Phase 5 for the shared record components. [Open findings](../../plans/open-findings.md)
 
 Paired evidence is in `test-results/phase-4-reacceptance/`. The `artboard-DS-Session-*.png` renders correspond to `prototype-session-*.png`. The browser logs are `session-pdf-walkthrough.txt` and `additional-specified-cases.txt`. [Peek artboard](../../../design/canvas/project/DS-Session-Peek.dc.html) · [Picker artboard](../../../design/canvas/project/DS-Session-Picker.dc.html) · [Filter artboard](../../../design/canvas/project/DS-Session-ViewSettings.dc.html)
+
+
+### Phase 4 follow-up regression
+
+The full Chromium run on `9309e74` passed the automated S08-B1 through S08-B3 paths with the editor fixes in place. Session Plan remains `Partial`. The equalized table and template controls, editable and resizable peek, full linked-view filter, and record context remain Phase 5 work under F-27, F-35, F-36, and F-39. The S08-B3 result in the artboard comparison remains `FAIL` for the missing independent filter controls. [Acceptance matrix](../../prototype/acceptance-matrix.md) · [Open findings](../../plans/open-findings.md)
