@@ -1,0 +1,9 @@
+/* Edit bar and status */
+.kms-editbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-10) var(--space-12); padding: var(--space-10) var(--space-12) var(--space-10) var(--space-16); border: 1px solid var(--navy); border-radius: var(--radius-lg); background: var(--tint-navy-strong); }
+.kms-editbar__text { flex: 1 1 280px; display: flex; flex-direction: column; }
+.kms-editbar__title { margin: 0; font-size: 15px; font-weight: 600; color: var(--navy); }
+.kms-editbar__desc { margin: 0; font-size: 13.5px; color: var(--ink); }
+.kms-editbar .kms-btn--secondary { background: var(--surface); }
+.kms-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-12); min-height: 36px; font-size: 14px; color: var(--ink); }
+.kms-homeintro { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-16); padding-bottom: var(--space-10); border-bottom: 1px solid var(--line); }
+.kms-homeintro p { margin: 0; flex: 1 1 280px; font-size: 13.5px; color: var(--ink-muted); }

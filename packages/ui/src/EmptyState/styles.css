@@ -1,0 +1,8 @@
+/* Empty, error and loading states */
+.kms-state { display: flex; flex-direction: column; gap: var(--space-12); padding-top: var(--space-14); border-top: 1px solid var(--line-soft); }
+.kms-state__row { display: flex; gap: var(--space-12); align-items: flex-start; }
+.kms-state__title { margin: 0; font-size: 15px; font-weight: 500; color: var(--ink); }
+.kms-state__desc { margin: var(--space-4) 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-muted); max-width: 52ch; }
+.kms-skeleton { display: flex; flex-direction: column; gap: var(--space-8); padding-top: var(--space-12); border-top: 1px solid var(--line-soft); }
+.kms-skeleton span { display: block; height: 12px; border-radius: var(--radius-sm); background: var(--skeleton); }
+.kms-skeleton span:first-of-type { height: 16px; width: 45%; background: var(--skeleton-strong); }

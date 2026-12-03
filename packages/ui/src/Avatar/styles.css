@@ -1,0 +1,6 @@
+/* Avatar and person */
+.kms-avatar { flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-pill); font-weight: 600; }
+.kms-avatar--navy { background: var(--navy); color: var(--on-primary); }
+.kms-avatar--amber { background: var(--amber); color: var(--navy); }
+.kms-person { display: inline-flex; align-items: center; gap: 7px; }
+.kms-props .kms-person { gap: 6px; }

@@ -13,6 +13,8 @@ A desktop prototype of the MVP with mocked data. It becomes the base of the appl
 
 The folders appear as the phases build them.
 
+The catalog workspace exports `@kms/ui` and `@kms/ui/styles.css`. Run `npm run ui:build` to build the application package and the canvas files from the same source. Run `npm run design:install-ds` to install the new canvas files locally.
+
 ## Specified Behavior and Tests
 
 The [specified behavior registry](specified-behaviors.md) lists every desktop `SPECIFIED` item with an ID, its GOST subclauses, how it is checked, and its phase. A test title starts with the ID. One item can have several tests. A `manual` item is walked through in the prototype and recorded with a Playwright trace or video. A `release` item stays `SPECIFIED`.

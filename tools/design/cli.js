@@ -24,6 +24,7 @@ import {
 import { readCanvas, readCanvasOf, artboardFiles, artboardPath, inspectArtboard } from './lib/canvas.js';
 import { componentNames } from './lib/ds.js';
 import { normalizeLegacyDatabaseNav } from './lib/artboard.js';
+import { checkCatalog } from '../../packages/ui/build.mjs';
 
 const ARTIFACTS = {
   canvas: CANVASES.canvas,
@@ -77,6 +78,13 @@ function walk(dir, base = dir, out = []) {
 async function check() {
   const errors = [];
   const warnings = [];
+  try {
+    for (const file of await checkCatalog()) {
+      errors.push(file + ': differs from the catalog sources. Run "npm run ui:build".');
+    }
+  } catch (error) {
+    errors.push('KMS Catalog build: ' + error.message);
+  }
   let canvas;
   try {
     canvas = readCanvas();

@@ -1,0 +1,11 @@
+/* Pinned links */
+.kms-pins { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+.kms-pin { color: inherit; display: flex; align-items: center; gap: var(--space-10); min-height: 52px; padding: var(--space-8) var(--space-12); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); color: inherit; text-decoration: none; }
+.kms-pin:hover { background: var(--surface-hover); border-color: var(--line-strong); }
+.kms-widget--inline .kms-pins { column-gap: var(--space-16); row-gap: 0; }
+.kms-widget--inline .kms-pin { border: 0; border-bottom: 1px solid var(--line-soft); border-radius: 0; padding-inline: 0; }
+.kms-widget--inline .kms-pin:focus-visible { outline-offset: -2px; }
+.kms-pin__text { display: flex; flex-direction: column; min-width: 0; }
+.kms-pin__title { font-size: 14.5px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kms-pin__kind { font-size: 12.5px; color: var(--ink-muted); }
+.kms-note { margin: 0; display: flex; align-items: center; gap: var(--space-8); font-size: 13.5px; color: var(--ink-muted); }

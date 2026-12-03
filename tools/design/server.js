@@ -8,6 +8,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildSync } from 'esbuild';
 import {
   REPO, RUNTIME_DIR, VIEWER_DIR, CANVAS_DIR, PHONE_DIR, SYSTEM_DIR, canvasOf, safeJoin, toPosix,
 } from './lib/paths.js';
@@ -35,16 +36,27 @@ const TYPES = {
   '.wav': 'audio/wav',
 };
 
-const REACT_FILES = [
-  path.join(REPO, 'node_modules/react/umd/react.production.min.js'),
-  path.join(REPO, 'node_modules/react-dom/umd/react-dom.production.min.js'),
-];
+let reactGlobal;
 
 function readReact() {
-  for (const f of REACT_FILES) {
-    if (!fs.existsSync(f)) throw new Error(`Missing ${f}. Run "npm ci" first.`);
-  }
-  return REACT_FILES.map((f) => fs.readFileSync(f, 'utf8')).join('\n;\n');
+  reactGlobal ??= buildSync({
+    stdin: {
+      contents: [
+        'import * as React from "react";',
+        'import * as ReactDOM from "react-dom";',
+        'import { createRoot, hydrateRoot } from "react-dom/client";',
+        'window.React = React;',
+        'window.ReactDOM = { ...ReactDOM, createRoot, hydrateRoot };',
+      ].join("\n"),
+      resolveDir: REPO,
+    },
+    define: { "process.env.NODE_ENV": '"production"' },
+    bundle: true,
+    minify: true,
+    format: "iife",
+    write: false,
+  }).outputFiles[0].text;
+  return reactGlobal;
 }
 
 // support.js for artboards: probe, React, ReactDOM, then the runtime module.

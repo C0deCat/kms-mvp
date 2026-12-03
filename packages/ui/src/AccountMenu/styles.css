@@ -1,0 +1,13 @@
+/* Menus */
+.kms-menu { width: 296px; padding: var(--space-6); border-radius: var(--radius-xl); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-popover); }
+/* Docked: the account menu above the sidebar footer, outside the scrolling middle so it is never clipped. */
+.kms-menu--docked { position: fixed; left: var(--space-12); bottom: 116px; z-index: 40; }
+.kms-menu--compact { width: 248px; border-radius: var(--radius-lg); box-shadow: var(--shadow-menu); }
+.kms-menu__head { display: flex; align-items: center; gap: var(--space-10); padding: var(--space-10) var(--space-10) var(--space-12); margin-bottom: var(--space-4); border-bottom: 1px solid var(--line-soft); }
+.kms-menu__sep { height: 1px; margin: var(--space-4); background: var(--line-soft); }
+.kms-menuitem { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--space-12); align-items: start; width: 100%; min-height: 36px; padding: 9px var(--space-10); border: 0; border-radius: var(--radius-md); background: transparent; color: var(--ink); text-align: left; font: 400 14.5px/1.35 var(--font-sans); cursor: pointer; }
+.kms-menu--compact .kms-menuitem { grid-template-columns: 16px minmax(0, 1fr); gap: var(--space-10); align-items: center; padding: 0 var(--space-10); border-radius: var(--radius-sm); font-size: 14px; }
+.kms-menuitem:hover, .kms-menuitem[data-focused="true"] { background: var(--tint-navy); }
+.kms-menuitem[data-focused="true"] { outline: 2px solid var(--focus); outline-offset: -2px; }
+.kms-menuitem__title { font-weight: 500; }
+.kms-menuitem__hint { display: block; font-size: 12.5px; color: var(--ink-muted); }

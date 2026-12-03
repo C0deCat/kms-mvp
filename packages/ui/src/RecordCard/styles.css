@@ -1,0 +1,9 @@
+/* Record card */
+.kms-record { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--space-14); padding-top: var(--space-14); border-top: 1px solid var(--line-soft); }
+.kms-record__callnum { align-items: flex-start; padding-top: 3px; }
+.kms-record__main { display: flex; flex-direction: column; gap: var(--space-10); min-width: 0; }
+.kms-record__title { font-family: var(--font-serif); font-size: 22px; font-weight: 600; line-height: 1.25; color: var(--ink); text-decoration: none; }
+.kms-props { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 7px var(--space-14); font-size: 14px; }
+.kms-props dt { color: var(--ink-muted); }
+.kms-props dd { margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-12); }
+.kms-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: var(--space-8); padding-top: var(--space-4); }

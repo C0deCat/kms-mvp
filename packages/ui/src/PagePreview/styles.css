@@ -1,0 +1,5 @@
+/* Page preview */
+.kms-preview { display: flex; flex-direction: column; gap: var(--space-8); max-width: 68ch; padding-top: var(--space-12); border-top: 1px solid var(--line-soft); }
+.kms-preview h4 { margin: 0; font-family: var(--font-serif); font-size: 16.5px; font-weight: 600; }
+.kms-preview p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+.kms-preview__more { font-size: 13px; color: var(--ink-muted); }

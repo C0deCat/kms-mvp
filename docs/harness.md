@@ -17,6 +17,8 @@ The structure of the project's context harness: where each kind of knowledge liv
 | `.gitignore` | Keeps dependencies, test output, and screenshots out of Git. | None. |
 | `.claude/launch.json` | The `design` server entry for the Claude desktop app's browser pane. | None. |
 | `package.json`, `package-lock.json` | Node dependencies and scripts of the [design workbench](development/design-workbench.md). | None. |
+| `eslint.config.mjs` | Lint rules for the TypeScript catalog. | `npm run lint`. |
+| `packages/ui/*` | TypeScript, styles, tests, and build scripts for the [KMS Catalog](design-system/kms-catalog.md). | TypeScript, lint, Vitest, and the workbench check of generated files. |
 | `scripts/*` | The harness validator. | None. |
 | `tools/design/*` | The design workbench: local DC runtime, server, viewer, and CLI, see [ADR 0034](decisions/0034-local-design-workbench.md). | `npm run design:check` on every commit when Node is installed. |
 | `tests/design/*` | Playwright render tests for every artboard and component preview. | `npm run test:design`. |
@@ -32,7 +34,7 @@ The structure of the project's context harness: where each kind of knowledge liv
 | `docs/prototype/*` | The desktop prototype overview and the specified behavior registry, see [ADR 0056](decisions/0056-prototype-as-application-base.md). | Registry IDs are unique and well formed, and every row has GOST subclauses, a check of `auto`, `manual` or `release`, and a phase from 1 to 8. |
 | `docs/plans/*` | Execution plans and the open findings list. | Active plans have the required sections and a commit that exists. Finding IDs are unique with allowed statuses. |
 | `docs/development/*` | Agent workflow, checks, and commit rules. | Local links. |
-| `design/system/project/*` | Source of the KMS Catalog design system artifact, see [ADR 0021](decisions/0021-kms-catalog-design-system.md). | Local links. Doc gardening compares it with the published system and the canvas copy. |
+| `design/system/project/*` | Catalog tokens, previews, documentation, and generated canvas files, see [ADR 0058](decisions/0058-kms-catalog-typescript-package.md). | `design:check` verifies generated files. Doc gardening compares the published system and canvas copy with the repository. |
 | `design/sync.json` | The last published version and commit of the canvas and the design system, kept by `design:export --mark` at each milestone sync ([ADR 0037](decisions/0037-local-design-sync-at-milestones.md)). | None. |
 | `design/canvas/src/*` | Screen sources that generate artboards with the shared shell in `tools/design/lib/artboard.js`, see [ADR 0040](decisions/0040-agent-neutral-design-workflow.md). | `design:check` fails when a generated board differs from its source. |
 | `design/canvas/project/*` | Source of the desktop Claude Design canvas, including the installed design system copy in `ds/kms/`. | `canvas.json` is valid. Boards and files match. Current pages avoid the glossary's forbidden phrases. `design:check` validates templates and the `ds/kms/` copy, and `test:design` renders every board. |

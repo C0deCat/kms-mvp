@@ -6,6 +6,11 @@ import { targets } from '../../tools/design/lib/browser.js';
 
 for (const t of targets()) {
   test(`${t.kind} ${t.id}${t.page ? ` (${t.page})` : ''}`, async ({ page, baseURL }) => {
+    // Keep render smoke tests independent of Google Fonts. Visual parity is
+    // checked with the actual stylesheet in a separate screenshot run.
+    await page.route('https://fonts.googleapis.com/**', (route) =>
+      route.fulfill({ contentType: 'text/css', body: '' }),
+    );
     const failed = [];
     const origin = new URL(baseURL).origin;
     page.on('requestfailed', (r) => {

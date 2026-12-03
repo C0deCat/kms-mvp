@@ -1,0 +1,15 @@
+/* Data table */
+.kms-tablebar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-10) var(--space-14); }
+.kms-tablebar > .kms-widget__titles { margin-right: auto; }
+.kms-tablewrap { overflow-x: auto; margin: 0 calc(-1 * var(--kms-widget-inset, var(--space-22))); }
+.kms-table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.kms-table th { padding: 9px var(--space-22); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line); text-align: left; font-size: 13px; font-weight: 500; color: var(--ink-muted); white-space: nowrap; }
+.kms-table th > span { display: inline-flex; align-items: center; gap: var(--space-6); }
+.kms-table td { padding: 9px var(--space-22); border-bottom: 1px solid var(--line-soft); }
+.kms-table tbody tr:hover td { background: var(--surface-hover); }
+.kms-table__title { color: var(--ink); display: inline-flex; align-items: center; gap: var(--space-8); font-weight: 500; text-decoration: none; }
+.kms-table__muted { color: var(--ink-muted); white-space: nowrap; }
+.kms-table tfoot td { padding: var(--space-6) var(--space-22) var(--space-4); border-bottom: 0; }
+.kms-table__new { display: inline-flex; align-items: center; gap: var(--space-6); min-height: 32px; padding: 0 var(--space-6); border: 0; background: transparent; color: var(--ink-muted); font: 400 13.5px/1.2 var(--font-sans); cursor: pointer; }
+.kms-table__count { text-align: right; font-size: 13px; color: var(--ink-muted); }
+.kms-table__count b { font: 400 13px var(--font-mono); color: var(--ink); }

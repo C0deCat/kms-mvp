@@ -41,4 +41,4 @@ Wrap everything in `Kms.Root`. Screens and layout stay your own markup; use the 
 
 ## On a Design canvas
 
-Load, in this order: `tokens.css`, `components/bundle.css` (it also loads the three Google font families), then `components/bundle.js`, which defines `window.Kms`. The canvas supplies React 18. Mount components with `x-import component-from-global-scope="Kms.<Name>"` inside a `Kms.Root`.
+Load, in this order: `tokens.css`, `components/bundle.css` (it also loads the three Google font families), then `components/bundle.js`, which defines `window.Kms`. The canvas host supplies React. The local workbench uses React 19. Mount components with `x-import component-from-global-scope="Kms.<Name>"` inside a `Kms.Root`.

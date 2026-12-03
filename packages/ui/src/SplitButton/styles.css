@@ -1,0 +1,4 @@
+/* Split button */
+.kms-split { display: inline-flex; }
+.kms-split > .kms-btn:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+.kms-split > .kms-btn:last-child { width: 30px; padding: 0; border-left: 1px solid var(--navy-split); border-radius: 0 var(--radius-md) var(--radius-md) 0; }

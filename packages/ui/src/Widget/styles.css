@@ -1,0 +1,27 @@
+/* Widget */
+.kms-widget { --kms-widget-inset: var(--space-22); --kms-record-sticky-bg: var(--surface); height: 100%; min-width: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); }
+.kms-widget--half { flex: 0 1 calc(50% - 10px); min-width: min(100%, 400px); }
+/* A half widget keeps half the row even when it is alone; on narrow screens it takes the whole row. */
+@media (max-width: 1100px) { .kms-widget--half { flex-grow: 1; } }
+.kms-widget--full { flex: 1 1 100%; }
+.kms-widget--editing { position: relative; border: 1.5px dashed var(--navy); }
+.kms-widget--inline { --kms-widget-inset: 0px; --kms-record-sticky-bg: var(--ground); border: 0; border-radius: 0; background: transparent; }
+.kms-widget--inline.kms-widget--editing { --kms-widget-inset: var(--space-12); border: 1.5px dashed var(--navy); }
+.kms-widget__body { flex: 1; display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-20) var(--kms-widget-inset); }
+.kms-widget--inline:not(.kms-widget--editing) > .kms-widget__body { padding-block: 0; }
+.kms-widget__body--tools { flex-direction: row; flex-wrap: wrap; align-items: center; align-content: flex-start; }
+.kms-widget__body--tools > * { flex: 1 1 100%; min-width: 0; }
+.kms-widget__body--tools > .kms-widget__head { flex: 1 1 240px; }
+.kms-widget__body--tools > .kms-widget__tools { flex: 0 1 auto; }
+/* Canvas slots do not take part in layout, so match the table at any depth. */
+.kms-widget__body--tools .kms-tablewrap { flex: 0 0 auto; width: calc(100% + 2 * var(--kms-widget-inset)); }
+.kms-widget__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-10); }
+.kms-widget__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); }
+.kms-widget__titles { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.kms-widget__title { margin: 0; font-family: var(--font-serif); font-size: 19px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.kms-widget__sub { font-size: 13px; color: var(--ink-muted); }
+.kms-widget__action { font-size: 14px; white-space: nowrap; }
+.kms-toolbar { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-6); background: var(--tint-navy); border-bottom: 1px solid var(--tint-navy-line); border-radius: 13px 13px 0 0; }
+.kms-toolbar__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--select-neutral-ink); }
+.kms-toolbar__kind { font-weight: 600; color: var(--navy); }
+.kms-toolbar__menu { position: absolute; top: 46px; right: var(--space-6); z-index: 10; }

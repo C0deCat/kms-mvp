@@ -1,0 +1,14 @@
+/* Chips */
+.kms-chip { display: inline-flex; align-items: center; gap: var(--space-6); min-height: 34px; padding: 0 var(--space-12); border-radius: var(--radius-md); border: 1px solid var(--line-strong); background: transparent; color: var(--ink); font: 400 13.5px/1.2 var(--font-sans); cursor: pointer; }
+.kms-chip:hover { background: var(--chip-hover); }
+.kms-chip--active { border-color: var(--navy); background: var(--tint-navy); color: var(--navy); }
+.kms-relation { display: inline-flex; align-items: center; gap: var(--space-4); padding: 2px 7px; border-radius: var(--radius-chip); background: var(--tint-navy); color: var(--navy); text-decoration: none; font-size: 13.5px; line-height: 1.35; }
+.kms-relation:hover { background: var(--tint-navy-hover); color: var(--navy); }
+.kms-relation { max-width: 100%; white-space: nowrap; vertical-align: middle; }
+.kms-relation > .kms-icon { flex: none; }
+.kms-relation__text { min-width: 0; max-width: 15em; overflow: hidden; text-overflow: ellipsis; }
+.kms-select { display: inline-block; padding: 2px 8px; border-radius: var(--radius-chip); font-size: 13px; font-weight: 500; line-height: 1.35; }
+.kms-select--neutral { background: var(--select-neutral-bg); color: var(--select-neutral-ink); }
+.kms-select--info { background: var(--tint-navy-strong); color: var(--navy); }
+.kms-select--danger { background: var(--select-danger-bg); color: var(--select-danger-ink); }
+.kms-select--success { background: var(--select-success-bg); color: var(--select-success-ink); }

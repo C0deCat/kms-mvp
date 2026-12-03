@@ -23,10 +23,14 @@ npx playwright install chromium
 | `npm run design:build -- --page screen-11` | Writes the boards of the screen sources in `design/canvas/src/` with the shared shell in `tools/design/lib/artboard.js`. Without `--page` it builds every source and refreshes the shared database navigation on current hand-authored boards. Use `--check` to compare generated boards and `design:check` to validate the full canvas. |
 | `npm run test:design` | Renders every artboard and component preview in Chromium and fails on runtime errors, console errors, failed local requests, or an empty render. |
 | `npm run design:shots -- --page screen-05` | Screenshots into `design/.shots/` (not tracked). Also takes `--board <id>`, `--component <Name>`, and `--only canvas` or `--only system`. |
-| `npm run design:install-ds -- --version <id>` | Copies the design system into `ds/kms/` of both canvases and records the version in each `canvas.json`. |
+| `npm run ui:build` | Builds the TypeScript catalog for the web application and writes the browser bundle, stylesheet, types, and token styles into `design/system/project/`. |
+| `npm run ui:typecheck`, `npm run lint`, `npm run test:ui` | Checks the catalog types, lint rules, and component interactions. |
+| `npm run design:install-ds -- --version <id>` | Copies the built design system into `ds/kms/` of both canvases and records the version in each `canvas.json`. |
 | `npm run design:export -- canvas` | Lists the files changed since the last publish, as the `url`, `root`, and `files` for the Artifact publish call. Use `phone` for the phone canvas, `system` for the design system, and `--all` to list everything. |
 | `npm run design:export -- canvas --mark <version>` | Records a finished publish in `design/sync.json`. Commit first. |
 | `npm run design:import -- <dir> canvas` | Compares files read from Claude Design with the repository. Add `--apply` to write them, and `--delete` after a full read to remove files that are no longer published. |
+
+The render smoke tests substitute the Google Fonts stylesheet so they can run independently of the font service. Screenshot reviews use the fonts loaded by the workbench.
 
 ## Viewer
 
@@ -42,7 +46,7 @@ Design work stays local. Claude Design is synced once, at the end of a milestone
 2. **Start the sync** by reading the published files into a scratch folder with the Artifact tool (`read` with `paths` and `out_dir`), then run `design:import <out_dir> canvas` (or `phone`, or `system`). If something changed on claude.ai, merge it with `--apply`, recheck, and commit.
 3. **Publish** the list from `design:export` with `design/system` as the root first if the system changed, then `design/canvas` and `design/canvas-phone`. Record each result with `design:export -- <side> --mark <version>`, read it back, and commit `design/sync.json`.
 
-After a design system publish, run `design:install-ds -- --version <id>` and publish the canvas copy, as described in the [KMS Catalog page](../design-system/kms-catalog.md).
+After a local catalog change, run `npm run ui:build` and `npm run design:install-ds`. The static check rebuilds the catalog in memory and compares the result with the generated files. After a design system publish, run `design:install-ds -- --version <id>` and publish the canvas copy, as described in the [KMS Catalog page](../design-system/kms-catalog.md).
 
 ## Phone Boards
 
@@ -59,7 +63,7 @@ A helper agent can work from the repository alone: start the server or use `desi
 ## Layout
 
 - `tools/design/runtime/` holds the local DC runtime. `dc-core.js` is the parser and the hole evaluator, shared with Node. `dc-runtime.js` renders an artboard. `probe.js` reports errors and readiness in `window.__dc`. `reload.js` is the live reload client.
-- `tools/design/server.js` serves the viewer, `/canvas/` with a generated `support.js`, `/system/` with React and the bundle injected into previews, and `/api/canvas` and `/api/ds`.
+- `tools/design/server.js` serves the viewer, `/canvas/` with a generated `support.js`, `/system/` with React and the bundle injected into previews, and `/api/canvas` and `/api/ds`. The local React 19 bundle exposes `window.React` and `window.ReactDOM` for the canvas and component previews.
 - `tools/design/lib/` reads the canvas and the design system and drives Chromium.
 - `tests/design/` holds the Playwright render tests.
 

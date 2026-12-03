@@ -1,0 +1,10 @@
+
+/* KMS Catalog components. Every value comes from tokens.css. */
+.kms-root, .kms-root * { box-sizing: border-box; }
+.kms-root { font-family: var(--font-sans); color: var(--ink); font-size: 15px; line-height: 1.45; }
+.kms-root ::selection, .kms-root::selection { background: var(--selection); color: var(--ink); }
+/* Base link and focus styles have zero specificity, so every component's own colors win. */
+:where(.kms-root) :where(a) { color: var(--navy); text-underline-offset: 3px; }
+:where(.kms-root) :where(a:hover) { color: var(--navy-raised); }
+:where(.kms-root) :where(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.kms-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,6 +1,6 @@
 ---
 name: design-system-component
-description: Add or change a KMS Catalog component (bundle.js, bundle.css, types, README, preview) and install it on the local canvas. Use when an artboard needs a control, pattern, state or prop the catalog lacks, instead of drawing it in artboard markup.
+description: Add or change a TypeScript component in KMS Catalog, update its documentation and preview, and build and install the catalog on the local canvases. Use when an artboard needs a control, pattern, state or prop the catalog lacks.
 ---
 
 # Claude Wrapper for KMS Catalog Component

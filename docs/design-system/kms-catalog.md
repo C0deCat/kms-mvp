@@ -1,6 +1,6 @@
 # KMS Catalog Design System
 
-KMS Catalog is the design system for the KMS interface in style A, as decided in [ADR 0021](../decisions/0021-kms-catalog-design-system.md). It lives in the [KMS Catalog artifact](https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ). Its source is in `design/system/project/`, and the canvas copies are in `design/canvas/project/ds/kms/` and `design/canvas-phone/project/ds/kms/`.
+KMS Catalog is the design system for the KMS interface in style A, as decided in [ADR 0021](../decisions/0021-kms-catalog-design-system.md). Components and styles live in `packages/ui/src/`. The [KMS Catalog artifact](https://claude.ai/artifact/9AEpfJdN1f33r4953XmyTJ) is built from `design/system/project/`, which contains tokens, previews, documentation, and the generated canvas files. The two canvases install copies in `design/canvas/project/ds/kms/` and `design/canvas-phone/project/ds/kms/`. [ADR 0058](../decisions/0058-kms-catalog-typescript-package.md) describes the two build outputs.
 
 ## Contents
 
@@ -28,7 +28,7 @@ An artboard links `ds/kms/tokens.css`, `ds/kms/components/bundle.css`, and `ds/k
 
 Follow [`$design-system-component`](../../.agents/skills/design-system-component/SKILL.md) to add or change a component. In short:
 
-1. Edit the files in `design/system/project/` locally and keep the component previews rendering. Run `npm run design:install-ds` without a version to try the change on the local canvas. Check them in the [design workbench](../development/design-workbench.md) with `npm run test:design`.
+1. Edit components and styles in `packages/ui/src/` and keep the previews in `design/system/project/components/` current. Run `npm run ui:build`, then `npm run design:install-ds` without a version to try the change locally. Check the result in the [design workbench](../development/design-workbench.md) with `npm run design:check` and `npm run test:design`.
 2. At the milestone sync ([ADR 0037](../decisions/0037-local-design-sync-at-milestones.md)), publish the changed files to the design system artifact with `design/system` as the root. Send `design-system.json` last, with a new `lastChange`.
 3. Reinstall on the canvas with `npm run design:install-ds -- --version <published version id>`. It copies `tokens.json`, `tokens.css`, `components/bundle.css`, and `components/bundle.js` into `ds/kms/` of both canvases and updates the `designSystems` record in each `canvas.json`. Publish the canvas copies as described in the [canvas reference](../references/claude-design-canvas.md).
 

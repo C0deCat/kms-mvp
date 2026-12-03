@@ -23,7 +23,7 @@ A phase is done when:
   - the [specified behavior registry](../../prototype/specified-behaviors.md) with IDs for every desktop item;
   - the [prototype overview](../../prototype/README.md);
   - harness map rows and a registry check in the validator.
-- [ ] Phase 1. KMS Catalog in `packages/ui` ([ADR 0058](../../decisions/0058-kms-catalog-typescript-package.md)):
+- [x] Phase 1. KMS Catalog in `packages/ui` ([ADR 0058](../../decisions/0058-kms-catalog-typescript-package.md)):
   - npm workspaces;
   - port of the 103 components to TSX with their CSS and tokens;
   - an ES module and IIFE build, with the IIFE written to `design/system/project/components/`;
@@ -66,7 +66,11 @@ A phase is done when:
 
 ## Current State
 
-Branch `main`. Latest verified commit `5b4c048`. Phase 0 is done: the decisions, the registry, the plan and the validator check are committed, and harness checks pass. No code exists yet. The registry lists 102 desktop items: 98 `auto`, 1 `manual` and 3 `release`. The harness map gains rows for `apps/`, `packages/` and `tests/e2e/` in the phases that create them, because every row must match a tracked file.
+Branch `main`. Latest verified baseline commit `4724a02`. Phases 0 and 1 are complete. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 102 desktop items, with 98 `auto`, 1 `manual`, and 3 `release`. Screen acceptance starts in Phase 2.
+
+Phase 1 acceptance compared 193 desktop artboards and 104 component previews in Chromium against the React 18.3.1 baseline. In the first controlled comparison, 295 matched pixel for pixel. The `BoardCanvas` preview and `DS-Settings-Entry` differed in six pixels and one pixel respectively. Repeated captures produced exact matches for both, and repeated captures within the same React version reproduced the pixel variation. The final build matched all 297 cases, including recaptures. The report is `design/.shots/phase1-parity-final/report.json`.
+
+The ESM import check, TypeScript, ESLint, three Vitest tests, `design:check`, all 640 Playwright tests, and the staged harness validator passed. Claude Design sync is pending because this runtime has no artifact publishing access.
 
 ## Decision Log
 
@@ -76,8 +80,4 @@ Branch `main`. Latest verified commit `5b4c048`. Phase 0 is done: the decisions,
 
 ## Next Step
 
-Start Phase 1:
-1. Add the workspaces.
-2. Capture baseline screenshots of every component preview and desktop artboard.
-3. Port the catalog to `packages/ui` with the dual build.
-4. Prove parity on React 19, or record the fallback to React 18.3 in ADR 0057.
+Start Phase 2 with the application shell, routes, contracts, and mock scenarios. Then build screens 13 and 1 and run acceptance for S13 and S01.
