@@ -2,6 +2,8 @@
 
 One list of findings and gaps that are not closed yet. Iteration records keep the details and evidence. When a finding is closed, change its status and link the record that closes it. The validator checks the IDs, statuses, and links.
 
+The [Phase 2 sign-in review](../design/iterations/2026-12-01-sign-in.md#prototype-acceptance) verifies invitation cancellation and revocation through the mock service. The Settings interface for the owner forms part of Phase 7. The [workspace home review](../design/iterations/2026-12-02-workspace-home.md#prototype-acceptance) records the fixes for the account button’s accessible name and banner dismissal.
+
 | ID | Status | Area | Finding | Evidence needed | Source |
 | --- | --- | --- | --- | --- | --- |
 | F-01 | Closed | Search | Switching the workspace and getting results that follow it is unverified. GOST 4.3.1, 4.4.3, 4.5.2. | Specify the switching and loading behavior in the dialogue review ([ADR 0025](../decisions/0025-acceptance-on-artboards.md)). | [Search directions](../design/iterations/2026-11-27-campaign-search-directions.md#open-verification-findings). Closed by the [search acceptance](../design/iterations/2026-12-01-workspace-search.md#specified-behavior), S-1 to S-3 |

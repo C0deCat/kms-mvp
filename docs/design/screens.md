@@ -40,7 +40,7 @@ The current state of each screen on the [canvas](https://claude.ai/artifact/5P2R
 
 | No. | Screen | Style | States | Prototype | Acceptance | Phone |
 |---|---|---|---|---|---|---|
-| 1 | Workspace Home | Confirmed | Complete | None | Accepted | Accepted |
+| 1 | Workspace Home | Confirmed | Complete | Ready | Accepted | Accepted |
 | 2 | Notion Import Wizard | Confirmed | Complete | None | Accepted | Out of scope |
 | 3 | Note Page and Editor | Confirmed | Complete | None | Accepted | Accepted |
 | 4 | Record Database and Entity Card | Confirmed | Complete | None | Accepted | Accepted |
@@ -52,7 +52,7 @@ The current state of each screen on the [canvas](https://claude.ai/artifact/5P2R
 | 10 | Audio Recording Processing | Confirmed | Complete | None | Accepted | Accepted |
 | 11 | Audio Recording, Transcript, and Recap | Confirmed | Complete | None | Accepted | Accepted |
 | 12 | Settings | Confirmed | Complete | None | Accepted | Accepted |
-| 13 | Sign-in and Invitation | Confirmed | Complete | None | Accepted | Accepted |
+| 13 | Sign-in and Invitation | Confirmed | Complete | Ready | Accepted | Accepted |
 
 Screen 1's style was confirmed after round 2 ([ADR 0015](../decisions/0015-confirm-style-a.md)), and the home with its edit mode, account menu, reset dialog, and widget states is rebuilt from the KMS Catalog components on the page [1 · Workspace Home](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-01). The markup versions stay on the [round 2 page](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-round-2). Switching and creating workspaces, the blank workspace, the template home and a new member's first home were added and accepted in the [workspace home iteration](iterations/2026-12-02-workspace-home.md). Screen 3 is built from the same components, with the GM, editor, and reader views, access, the Replaces role, a personal note, phone reading, and its states, recorded in the [note page iteration](iterations/2026-12-01-note-page.md). It passed dialogue acceptance on its artboards. The workspace owner can view all content ([ADR 0028](../decisions/0028-workspace-owner-sees-all.md)). Screen 7 is built from the components on its own canvas page, with its results, search by meaning, search without AI access, and its states, recorded in the [workspace search iteration](iterations/2026-12-01-workspace-search.md). It passed dialogue acceptance on its artboards under [ADR 0025](../decisions/0025-acceptance-on-artboards.md), with the behavior the artboards cannot show specified for the release. Screens 13, 5, and 10 are built from the components on their own pages, recorded in the [sign-in](iterations/2026-12-01-sign-in.md), [file library](iterations/2026-12-01-file-library.md), and [audio processing](iterations/2026-12-01-audio-processing.md) iterations. They passed an independent review and dialogue acceptance on their artboards. Files have their own access ([ADR 0031](../decisions/0031-file-access-hierarchy.md)), the local helper pairs once and works on this computer ([ADR 0030](../decisions/0030-local-helper-pairing.md), [ADR 0032](../decisions/0032-recognition-routes-and-retries.md)), and the [Settings iteration](iterations/2026-12-01-settings.md) closes F-16. The desktop prototype is built in phases after design acceptance ([ADR 0056](../decisions/0056-prototype-as-application-base.md)).
 

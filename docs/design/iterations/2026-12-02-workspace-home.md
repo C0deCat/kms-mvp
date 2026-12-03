@@ -64,3 +64,15 @@ Accepted on the local artboards under [ADR 0025](../../decisions/0025-acceptance
 ## Open Findings
 
 None new. The «Экран мастера» link resolves with screen 9 in this milestone.
+
+## Prototype Acceptance
+
+**Verdict** Accepted for the desktop prototype. Reviewed implementation and [matrix](../../prototype/acceptance-matrix.md) at `42d21ff` against the accepted home artboards and the three specified behaviors above. The Chromium walkthrough included the owner home, switcher, creation form and error, new template home, and member welcome. The Vite preview confirmed that members see counts for materials they can access.
+
+| Registry item | Status | Observation |
+| --- | --- | --- |
+| S01-B1 | PASS | The switcher focuses the current workspace. Arrow keys move, Enter switches, and Escape or an outside click closes and restores focus. The home, sidebar, and search scope follow the new workspace. |
+| S01-B2 | PASS | A whitespace-only name keeps submission disabled. The dialog stays open while the request is pending. Failure retains the name and template, and retry opens the new home and focuses its heading. |
+| S01-B3 | PASS | Welcome and confirmation dismissals persist by member and workspace, including when the person reloads immediately after closing a banner. |
+
+The review checked suitability, self-descriptiveness, expectations, learning, control, error tolerance, and individualization for these scenarios. The browser checks caught two regressions during implementation. The account button now uses the visible account name, and banner dismissal is recorded locally before the mock request completes. The final run passed the affected cases and the accessibility checks. Phase 3 expands the search handoff into screen 7.
