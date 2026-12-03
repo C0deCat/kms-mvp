@@ -16,15 +16,20 @@ const results = new Map(rows.map(([, id]) => [id, []]));
 
 function collect(suite) {
   for (const spec of suite.specs ?? []) {
-    const id = spec.title.match(/^(S\d+-[A-Z]\d+)\b/)?.[1];
-    if (!id || !results.has(id)) throw new Error('Unregistered Playwright title: ' + spec.title);
+    const prefix = spec.title.match(/^(?:S\d+-[A-Z]\d+\s+)+/)?.[0].trim();
+    const ids = prefix?.split(/\s+/) ?? [];
+    if (!ids.length || ids.some((id) => !results.has(id)))
+      throw new Error('Unregistered Playwright title: ' + spec.title);
     for (const test of spec.tests) {
       const result = test.results.at(-1);
       const trace = result?.attachments?.find((attachment) => attachment.name === 'trace');
       const evidence = trace?.path ? relative(root, trace.path).replaceAll('\\', '/') : undefined;
-      results
-        .get(id)
-        .push({ title: spec.title, status: result?.status ?? 'not run', trace: evidence });
+      for (const id of ids)
+        results.get(id).push({
+          title: spec.title,
+          status: result?.status ?? 'not run',
+          trace: evidence,
+        });
     }
   }
   for (const child of suite.suites ?? []) collect(child);

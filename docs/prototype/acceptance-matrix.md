@@ -11,29 +11,29 @@ This table is generated from the [behavior registry](specified-behaviors.md) and
 | S01-B1 | 4.7.2, 4.7.6 | 2 | PASS | S01-B1 the workspace switcher follows keyboard and outside-click focus and changes the search scope (passed) — `test-results/e2e/screen-01-S01-B1-the-works-efe77-nd-changes-the-search-scope/trace.zip` |
 | S01-B2 | 4.7.2, 4.8.3 | 2 | PASS | S01-B2 creation holds the dialog open, preserves the form on failure, and focuses the new heading (passed) — `test-results/e2e/screen-01-S01-B2-creation--dcd75-and-focuses-the-new-heading/trace.zip` |
 | S01-B3 | 4.9.1 | 2 | PASS | S01-B3 the confirmation and welcome banners persist dismissal per member and workspace (passed) — `test-results/e2e/screen-01-S01-B3-the-confi-5df54-al-per-member-and-workspace/trace.zip` |
-| S07-S1 | 4.7.2, 4.7.6 | 3 | NOT RUN | — |
-| S07-S2 | 4.4.3, 4.5.3 | 3 | NOT RUN | — |
-| S07-S3 | 4.5.3, 4.7.3 | 3 | NOT RUN | — |
-| S07-S4 | 4.7.3, 4.8.9 | 3 | NOT RUN | — |
-| S07-S5 | 4.8.9 | 3 | NOT RUN | — |
-| S07-S6 | 4.8.9 | 3 | NOT RUN | — |
-| S07-S7 | 4.7.3, 4.9.1 | 3 | NOT RUN | — |
-| S07-S8 | 4.5.2 | 3 | NOT RUN | — |
-| S07-S9 | 4.6.1 | 3 | NOT RUN | — |
-| S07-S10 | 4.5.8, 4.7.6, 4.9.7 | 3 | NOT RUN | — |
-| S07-S11 | 4.3.4, 4.8.1 | 3 | NOT RUN | — |
-| S07-S12 | 4.5.2 | 3 | NOT RUN | — |
-| S06-B1 | 4.4.3, 4.7.6 | 3 | NOT RUN | — |
-| S06-B2 | 4.8.3 | 3 | NOT RUN | — |
-| S06-B3 | 4.7.6 | 3 | NOT RUN | — |
-| S06-B4 | 4.8.3, 4.3.4 | 3 | NOT RUN | — |
+| S07-S1 | 4.7.2, 4.7.6 | 3 | PASS | S07-S1 switches workspace, preserves type, and clears workspace tags (passed) — `test-results/e2e/screen-07-S07-S1-switches--53a25-e-and-clears-workspace-tags/trace.zip` |
+| S07-S2 | 4.4.3, 4.5.3 | 3 | PASS | S07-S2 shows the skeleton after 300 ms and announces the replaced list (passed) — `test-results/e2e/screen-07-S07-S2-shows-the-1e33e-announces-the-replaced-list/trace.zip` |
+| S07-S3 | 4.5.3, 4.7.3 | 3 | PASS | S07-S3 cancels slow workspace search and appends late references (passed) — `test-results/e2e/screen-07-S07-S3-cancels-s-9be4a-and-appends-late-references/trace.zip` |
+| S07-S4 | 4.7.3, 4.8.9 | 3 | PASS | S07-S4 returns to the opened result with filters and expanded text (passed) — `test-results/e2e/screen-07-S07-S4-returns-t-c888f-h-filters-and-expanded-text/trace.zip`<br>S07-S4 restores workspace results and resumes reference lookup after a quick source open (passed) — `test-results/e2e/screen-07-S07-S4-restores--b4b6e-p-after-a-quick-source-open/trace.zip` |
+| S07-S5 | 4.8.9 | 3 | PASS | S07-S5 retries the reference service while workspace results stay mounted (passed) — `test-results/e2e/screen-07-S07-S5-retries-t-76cf6-kspace-results-stay-mounted/trace.zip` |
+| S07-S6 | 4.8.9 | 3 | PASS | S07-S6 corrects the query and clears the type without losing the query (passed) — `test-results/e2e/screen-07-S07-S6-corrects--3eb91-pe-without-losing-the-query/trace.zip` |
+| S07-S7 | 4.7.3, 4.9.1 | 3 | PASS | S07-S7 connects the mock AI key and limits settings actions to editors (passed) — `test-results/e2e/screen-07-S07-S7-connects--02988-settings-actions-to-editors/trace.zip`<br>S07-S7 remembers notice dismissal per member and restores it from workspace settings (passed) — `test-results/e2e/screen-07-S07-S7-remembers-9027f--it-from-workspace-settings/trace.zip` |
+| S07-S8 | 4.5.2 | 3 | PASS | S07-S8 marks cross-language matches in both directions (passed) — `test-results/e2e/screen-07-S07-S8-marks-cro-c79d8--matches-in-both-directions/trace.zip` |
+| S07-S9 | 4.6.1 | 3 | PASS | S07-S9 gives a spelling tip for empty search without AI (passed) — `test-results/e2e/screen-07-S07-S9-gives-a-s-fee0a-for-empty-search-without-AI/trace.zip` |
+| S07-S10 | 4.5.8, 4.7.6, 4.9.7 | 3 | PASS | S07-S10 skips the sidebar and selects the query with the keyboard (passed) — `test-results/e2e/screen-07-S07-S10-skips-th-aa824-the-query-with-the-keyboard/trace.zip` |
+| S07-S11 | 4.3.4, 4.8.1 | 3 | PASS | S07-S11 omits restricted sources and ranks house rules first across sorts (passed) — `test-results/e2e/screen-07-S07-S11-omits-re-3b506-se-rules-first-across-sorts/trace.zip`<br>S07-S11 revalidates an open search after access is revoked in another tab (passed) — `test-results/e2e/screen-07-S07-S11-revalida-677fd-s-is-revoked-in-another-tab/trace.zip` |
+| S07-S12 | 4.5.2 | 3 | PASS | S07-S12 records the English search copy and layout walkthrough (passed) — `test-results/e2e/screen-07-manual-S07-S12-r-3b21e-copy-and-layout-walkthrough/trace.zip` |
+| S06-B1 | 4.4.3, 4.7.6 | 3 | PASS | S06-B1 follows the search hit, focuses the passage, and returns to the search (passed) — `test-results/e2e/screen-06-S06-B1-follows-t-1bf92-e-and-returns-to-the-search/trace.zip` |
+| S06-B2 | 4.8.3 | 3 | PASS | S06-B2 S06-B11 rejects invalid page numbers and opens contents destinations (passed) — `test-results/e2e/screen-06-S06-B2-S06-B11-r-bcdac-opens-contents-destinations/trace.zip` |
+| S06-B3 | 4.7.6 | 3 | PASS | S06-B3 selects a region with the keyboard and clears it with Escape (passed) — `test-results/e2e/screen-06-S06-B3-selects-a-e0a96-d-and-clears-it-with-Escape/trace.zip` |
+| S06-B4 | 4.8.3, 4.3.4 | 3 | PASS | S06-B4 S06-B7 retains selection and draft across retry, then cancels and restores focus (passed) — `test-results/e2e/screen-06-S06-B4-S06-B7-re-622fd--cancels-and-restores-focus/trace.zip`<br>S06-B4 shares group comments only with file readers and keeps private comments with their author (passed) — `test-results/e2e/screen-06-S06-B4-shares-gr-073fb--comments-with-their-author/trace.zip` |
 | S06-B5 | 4.4.3 | 4 | NOT RUN | — |
-| S06-B6 | 4.3.4 | 3 | NOT RUN | — |
-| S06-B7 | 4.7.2, 4.7.6 | 3 | NOT RUN | — |
-| S06-B8 | 4.7.6 | 3 | NOT RUN | — |
-| S06-B9 | 4.7.6 | 3 | NOT RUN | — |
-| S06-B10 | 4.9.1 | 3 | NOT RUN | — |
-| S06-B11 | 4.8.3 | 3 | NOT RUN | — |
+| S06-B6 | 4.3.4 | 3 | PASS | S06-B6 clears selected content after document access is lost (passed) — `test-results/e2e/screen-06-S06-B6-clears-se-4abc8-ter-document-access-is-lost/trace.zip` |
+| S06-B7 | 4.7.2, 4.7.6 | 3 | PASS | S06-B4 S06-B7 retains selection and draft across retry, then cancels and restores focus (passed) — `test-results/e2e/screen-06-S06-B4-S06-B7-re-622fd--cancels-and-restores-focus/trace.zip` |
+| S06-B8 | 4.7.6 | 3 | PASS | S06-B8 S06-B9 S06-B10 opens the tree, moves focus, and keeps pinning after reload (passed) — `test-results/e2e/screen-06-S06-B8-S06-B9-S0-3572b--keeps-pinning-after-reload/trace.zip` |
+| S06-B9 | 4.7.6 | 3 | PASS | S06-B8 S06-B9 S06-B10 opens the tree, moves focus, and keeps pinning after reload (passed) — `test-results/e2e/screen-06-S06-B8-S06-B9-S0-3572b--keeps-pinning-after-reload/trace.zip` |
+| S06-B10 | 4.9.1 | 3 | PASS | S06-B8 S06-B9 S06-B10 opens the tree, moves focus, and keeps pinning after reload (passed) — `test-results/e2e/screen-06-S06-B8-S06-B9-S0-3572b--keeps-pinning-after-reload/trace.zip` |
+| S06-B11 | 4.8.3 | 3 | PASS | S06-B2 S06-B11 rejects invalid page numbers and opens contents destinations (passed) — `test-results/e2e/screen-06-S06-B2-S06-B11-r-bcdac-opens-contents-destinations/trace.zip` |
 | S03-S1 | 4.4.5, 4.7.6 | 4 | NOT RUN | — |
 | S03-S2 | 4.4.5, 4.7.6 | 4 | NOT RUN | — |
 | S03-S3 | 4.4.3, 4.8.3 | 4 | NOT RUN | — |

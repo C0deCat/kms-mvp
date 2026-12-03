@@ -1,6 +1,7 @@
 import { delay, http, HttpResponse } from 'msw';
 import {
   accountId,
+  newFragmentComment,
   createWorkspace,
   savePage,
   type AccountId,
@@ -9,13 +10,28 @@ import {
   type WorkspaceSummary,
 } from '@kms/contracts';
 import { parseScenario } from '../scenarios';
+import {
+  bookBytes,
+  bookComments,
+  canReadBook,
+  demoBooks,
+  externalHits,
+  listedBooks,
+  sourcePassages,
+  visibleComments,
+  workspaceHits,
+} from './discovery';
 import { resetDatabase, transaction } from './database';
 import { accounts, initialMaterials, type Database, type StoredWorkspace } from './seed';
 
 type Flags = ReturnType<typeof parseScenario>;
 const failure = (status: number, body: ApiFailure) => HttpResponse.json(body, { status });
 const signInRequired = () => failure(401, { code: 'unauthenticated' });
-const campaignMemberCounts: Record<string, number> = { npc: 31, locations: 22, files: 84 };
+const campaignMemberCounts: Record<string, number> = {
+  npc: 31,
+  locations: 22,
+  files: 84,
+};
 
 function readAccount(request: Request) {
   return accountId.safeParse(request.headers.get('x-kms-demo-account')).data;
@@ -47,7 +63,11 @@ function access(
   if (!account) return signInRequired();
   const membership = workspace?.memberships?.[account];
   if (membership?.revoked)
-    return failure(403, { code: 'revoked', knownWorkspace: workspace?.name, lostEdits });
+    return failure(403, {
+      code: 'revoked',
+      knownWorkspace: workspace?.name,
+      lostEdits,
+    });
   if (!workspace || !membership) return failure(404, { code: 'denied' });
   return membership;
 }
@@ -79,16 +99,32 @@ function getInvitation(db: Database, token: string, account?: AccountId): Invita
     workspace.memberships[account] &&
     !workspace.memberships[account].revoked
   ) {
-    return { status: 'accepted', name: workspace.name, workspaceId: workspace.id };
+    return {
+      status: 'accepted',
+      name: workspace.name,
+      workspaceId: workspace.id,
+    };
   }
   if (invite.status !== 'pending' || Date.now() >= invite.expiresAt) return { status: 'expired' };
   const name = workspace.name;
   const inviter = accounts.owner.name;
   const maskedEmail = invite.email[0] + '•••@' + invite.email.split('@')[1];
   if (!account)
-    return { status: 'sign-in', name, inviter, maskedEmail, expiresAt: invite.expiresAt };
+    return {
+      status: 'sign-in',
+      name,
+      inviter,
+      maskedEmail,
+      expiresAt: invite.expiresAt,
+    };
   if (!sameAddress) return { status: 'wrong-account', inviter, maskedEmail };
-  return { status: 'ready', name, inviter, email: invite.email, expiresAt: invite.expiresAt };
+  return {
+    status: 'ready',
+    name,
+    inviter,
+    email: invite.email,
+    expiresAt: invite.expiresAt,
+  };
 }
 
 export const handlers = [
@@ -186,7 +222,7 @@ export const handlers = [
     }),
   ),
   http.get('/api/workspaces/:id/pages/:pageId', ({ request, params }) =>
-    run(request, (db, account) => {
+    run(request, (db, account, flags) => {
       const target = db.workspaces[String(params.id)];
       const membership = access(target, account);
       if (membership instanceof Response) return membership;
@@ -194,7 +230,15 @@ export const handlers = [
         (item) => item.id === params.pageId && (!item.ownerOnly || membership.role === 'owner'),
       );
       if (!entry) return failure(404, { code: 'missing' });
-      return HttpResponse.json({ ...entry, body: db.pages[target.id + '/' + entry.id] ?? '' });
+      return HttpResponse.json({
+        ...entry,
+        body: db.pages[target.id + '/' + entry.id] ?? '',
+        passage: target.id === 'campaign' ? sourcePassages[entry.id] : undefined,
+        pdfFiles:
+          entry.id === 'files'
+            ? listedBooks(target.id, membership.role === 'owner', flags.has('pdf-denied'))
+            : undefined,
+      });
     }),
   ),
   http.put('/api/workspaces/:id/pages/:pageId', async ({ request, params }) => {
@@ -218,6 +262,135 @@ export const handlers = [
       if (!page) return failure(404, { code: 'missing' });
       db.pages[target.id + '/' + page.id] = body.data.body;
       return new HttpResponse(null, { status: 204 });
+    });
+  }),
+
+  http.get('/api/workspaces/:id/search-access', ({ request, params }) =>
+    run(request, (db, account, flags) => {
+      const id = String(params.id);
+      const membership = access(db.workspaces[id], account);
+      if (membership instanceof Response) return membership;
+      const files = listedBooks(id, membership.role === 'owner', flags.has('pdf-denied'));
+      return HttpResponse.json({ pdfs: files.map(({ id }) => id) });
+    }),
+  ),
+  http.get('/api/workspaces/:id/search', async ({ request, params }) => {
+    const query = new URL(request.url).searchParams.get('q') ?? '';
+    const flags = parseScenario(request.headers.get('x-kms-demo-scenario'));
+    await delay(
+      flags.has('slow') || query === 'медленный ответ'
+        ? 9000
+        : query === 'короткий отдых'
+          ? 510
+          : 90,
+    );
+    return run(request, (db, account, flags) => {
+      const target = db.workspaces[String(params.id)];
+      const membership = access(target, account);
+      if (membership instanceof Response) return membership;
+      const ai = flags.has('ai-failure')
+        ? 'failed'
+        : flags.has('no-ai') && request.headers.get('x-kms-demo-ai') !== 'connected'
+          ? 'missing'
+          : 'available';
+      return HttpResponse.json({
+        results: workspaceHits(
+          db,
+          target,
+          account,
+          membership.role === 'owner',
+          query,
+          ai === 'available',
+          flags.has('pdf-denied'),
+        ),
+        suggested: query.toLocaleLowerCase() === 'короткий отдх' ? 'короткий отдых' : undefined,
+        ai,
+        references: target.template === 'ttrpg' && !flags.has('reference-unconfigured'),
+      });
+    });
+  }),
+  http.get('/api/workspaces/:id/references', async ({ request, params }) => {
+    const url = new URL(request.url);
+    const flags = parseScenario(request.headers.get('x-kms-demo-scenario'));
+    const down = flags.has('reference-down') && !url.searchParams.has('retry');
+    await delay(down ? 6000 : 1100);
+    return run(request, (db, account) => {
+      const target = db.workspaces[String(params.id)];
+      const membership = access(target, account);
+      if (membership instanceof Response) return membership;
+      if (down || target.template !== 'ttrpg' || flags.has('reference-unconfigured'))
+        return failure(503, { code: 'offline' });
+      const ai =
+        !flags.has('ai-failure') &&
+        (!flags.has('no-ai') || request.headers.get('x-kms-demo-ai') === 'connected');
+      return HttpResponse.json(externalHits(url.searchParams.get('q') ?? '', ai));
+    });
+  }),
+  http.get('/api/workspaces/:id/pdf/:book', ({ request, params }) =>
+    run(request, (db, account, flags) => {
+      const id = String(params.id);
+      const book = String(params.book);
+      const membership = access(db.workspaces[id], account);
+      if (
+        membership instanceof Response ||
+        flags.has('pdf-denied') ||
+        !canReadBook(id, book, membership.role === 'owner')
+      )
+        return failure(404, { code: 'missing' });
+      return HttpResponse.json({
+        ...demoBooks[book],
+        comments: visibleComments(db, id, book, account, membership.role === 'owner'),
+      });
+    }),
+  ),
+  http.get('/api/workspaces/:id/pdf/:book/content', ({ request, params }) =>
+    run(request, (db, account, flags) => {
+      const id = String(params.id);
+      const book = String(params.book);
+      const membership = access(db.workspaces[id], account);
+      if (
+        membership instanceof Response ||
+        flags.has('pdf-denied') ||
+        !canReadBook(id, book, membership.role === 'owner')
+      )
+        return failure(404, { code: 'missing' });
+      return new HttpResponse(bookBytes(book), {
+        headers: { 'content-type': 'application/pdf' },
+      });
+    }),
+  ),
+  http.post('/api/workspaces/:id/pdf/:book/comments', async ({ request, params }) => {
+    const input = newFragmentComment.safeParse(await request.json());
+    if (!input.success) return failure(400, { code: 'invalid' });
+    return run(request, (db, account, flags) => {
+      if (!account) return signInRequired();
+      const id = String(params.id);
+      const book = String(params.book);
+      const membership = access(db.workspaces[id], account);
+      if (
+        membership instanceof Response ||
+        flags.has('pdf-denied') ||
+        !canReadBook(id, book, membership.role === 'owner')
+      )
+        return failure(404, { code: 'missing' });
+      const { page, id: commentId } = input.data;
+      if (page > demoBooks[book].pages) return failure(400, { code: 'invalid' });
+      const comments = bookComments(db, id, book);
+      const prior = comments.find((item) => item.id === commentId && item.account === account);
+      if (prior) return HttpResponse.json(prior);
+      db.failedPdfComments ??= [];
+      const failureKey = id + '/' + book + '/' + account;
+      if (flags.has('comment-fail') && !db.failedPdfComments.includes(failureKey)) {
+        db.failedPdfComments.push(failureKey);
+        return failure(503, { code: 'offline' });
+      }
+      const comment = {
+        ...input.data,
+        account,
+        author: accounts[account].name,
+      };
+      comments.push(comment);
+      return HttpResponse.json(comment, { status: 201 });
     });
   }),
   http.get('/api/invitations/:token', ({ request, params }) =>

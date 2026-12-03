@@ -33,7 +33,18 @@ export function Button(props: ButtonProps) {
     'aria-describedby': props.hint ? hintId : undefined,
   };
   var el = props.href
-    ? h('a', Object.assign({ href: props.href }, common), content)
+    ? h(
+        'a',
+        Object.assign(
+          {
+            href: props.href,
+            target: props.target,
+            rel: props.target ? 'noopener noreferrer' : undefined,
+          },
+          common,
+        ),
+        content,
+      )
     : h(
         'button',
         Object.assign({ type: props.type || 'button', disabled: props.disabled }, common),

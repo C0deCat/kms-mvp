@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useRouter } from '@tanstack/react-router';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
 import {
@@ -12,7 +13,6 @@ import {
 } from '@kms/contracts';
 import {
   Button,
-  CallNumberList,
   EmptyState,
   Field,
   NavGroup,
@@ -28,11 +28,24 @@ import { useTranslation } from 'react-i18next';
 import { draftKey, request } from '../api';
 import { AccessLost, isAccessError, LoadError, SignIn } from '../auth/screens';
 import { address } from '../scenarios';
+import { copy } from '../discovery/copy';
+import {
+  pdfPath,
+  resultsAnchor,
+  safeSearchReturn,
+  searchAddress,
+  type SearchState,
+} from '../discovery/location';
+import { SearchSettings, WorkspaceSearch } from '../discovery/search';
 import { useSession } from '../session';
 import { CreateWorkspaceDialog } from './create-workspace';
 import { HomeWidgets, materialPath } from './home';
 import { usePreferences } from './preferences';
 import { focusKey, homePath, WorkspaceSwitcher } from './switcher';
+
+const PdfScreen = lazy(() =>
+  import('../discovery/pdf').then(({ PdfScreen }) => ({ default: PdfScreen })),
+);
 
 function useWorkspaces(id?: string) {
   return useQuery({
@@ -92,18 +105,32 @@ export function WorkspaceIndex() {
 }
 
 type View =
-  { kind: 'home' } | { kind: 'search'; query: string } | { kind: 'material'; materialId: string };
+  | { kind: 'home' }
+  | { kind: 'search'; state: SearchState; settings?: string; lang: 'ru' | 'en' }
+  | { kind: 'material'; materialId: string }
+  | { kind: 'pdf'; book: string; page: number; from?: string; mark?: string };
 
 export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
   const session = useSession();
+  const router = useRouter();
   const url = '/workspaces/' + encodeURIComponent(id);
   const data = useQuery({
-    queryKey: ['workspace', session.id, id, view],
+    queryKey: [
+      'workspace',
+      session.id,
+      id,
+      view.kind,
+      view.kind === 'material' ? view.materialId : null,
+    ],
     queryFn: ({ signal }) => request(url, workspace, { signal }),
+    refetchOnWindowFocus: view.kind === 'search',
     enabled: !!session.id,
   });
   const list = useWorkspaces(session.id);
-  const [accessLost, setAccessLost] = useState<{ account: string; failure: ApiFailure }>();
+  const [accessLost, setAccessLost] = useState<{
+    account: string;
+    failure: ApiFailure;
+  }>();
   const [creating, setCreating] = useState(false);
   const main = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
@@ -144,16 +171,24 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
 
   return (
     <>
-      <Root className="app-shell" inert={creating}>
-        <a href="#main" className="skip-link">
-          К содержанию
+      <Root
+        className={'app-shell' + (view.kind === 'search' ? ' app-shell--search' : '')}
+        inert={creating}
+      >
+        <a
+          href={view.kind === 'search' && !view.settings ? '#' + resultsAnchor : '#main'}
+          className="skip-link"
+        >
+          {view.kind === 'search' && !view.settings ? copy[view.lang].skip : 'К содержанию'}
         </a>
-        <WorkspaceSidebar
-          workspace={selected}
-          view={view}
-          member={session.id}
-          onCreate={beginCreate}
-        />
+        {view.kind !== 'search' && (
+          <WorkspaceSidebar
+            workspace={selected}
+            view={view}
+            member={session.id}
+            onCreate={beginCreate}
+          />
+        )}
         <main id="main" className="workspace-main" ref={main} tabIndex={-1}>
           {view.kind === 'home' && (
             <>
@@ -167,10 +202,57 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
             </>
           )}
           {view.kind === 'search' && (
-            <>
-              <WorkspaceSwitcher workspace={selected} all={list.data} onCreate={beginCreate} />
-              <ScopedSearch workspace={selected} query={view.query} />
-            </>
+            <div className="discovery-layout" lang={view.lang}>
+              <WorkspaceSwitcher
+                workspace={selected}
+                all={list.data}
+                onCreate={beginCreate}
+                discovery={{
+                  query: view.state.q,
+                  english: view.lang === 'en',
+                  searchLabel:
+                    view.lang === 'en'
+                      ? 'Search in workspace “' + selected.name + '”'
+                      : 'Поиск в пространстве «' + selected.name + '»',
+                  submitLabel: copy[view.lang].submit,
+                  submit: (q) => router.history.push(searchAddress(id, { ...view.state, q })),
+                  href: (target) => searchAddress(target, { ...view.state, tag: undefined }),
+                  select: (target) =>
+                    router.history.push(searchAddress(target, { ...view.state, tag: undefined })),
+                }}
+              />
+              {view.settings ? (
+                <SearchSettings
+                  member={session.id}
+                  workspace={selected}
+                  state={view.state}
+                  settings={view.settings}
+                  language={view.lang}
+                />
+              ) : (
+                <WorkspaceSearch
+                  key={session.id + ':' + id}
+                  member={session.id}
+                  workspace={selected}
+                  state={view.state}
+                  language={view.lang}
+                  onSubmit={(q) => router.history.push(searchAddress(id, { ...view.state, q }))}
+                />
+              )}
+            </div>
+          )}
+          {view.kind === 'pdf' && (
+            <Suspense fallback={<p role="status">Открываем документ…</p>}>
+              <PdfScreen
+                key={session.id + ':' + id + ':' + view.book}
+                workspace={selected}
+                member={session.id}
+                book={view.book}
+                page={view.page}
+                from={view.from}
+                mark={view.mark}
+              />
+            </Suspense>
           )}
           {view.kind === 'material' && (
             <MaterialView
@@ -183,6 +265,14 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
             />
           )}
         </main>
+        {view.kind === 'search' && (
+          <WorkspaceSidebar
+            workspace={selected}
+            view={view}
+            member={session.id}
+            onCreate={beginCreate}
+          />
+        )}
       </Root>
       {creating && <CreateWorkspaceDialog onClose={closeCreate} onCreated={openCreated} />}
     </>
@@ -221,6 +311,15 @@ function WorkspaceSidebar({
       onToggle={(value) => collapse(member, value)}
       footer={
         <SidebarFooter>
+          {view.kind === 'search' &&
+            workspace.role === 'owner' &&
+            workspace.template === 'ttrpg' && (
+              <NavItem
+                icon="settings"
+                label={view.lang === 'en' ? 'Workspace settings' : 'Настройки пространства'}
+                href={searchAddress(workspace.id, view.state, 'references')}
+              />
+            )}
           <NavItem
             as="button"
             variant="account"
@@ -311,29 +410,6 @@ function HomeBanner({
   );
 }
 
-function ScopedSearch({ workspace, query }: { workspace: Workspace; query: string }) {
-  const value = query.toLocaleLowerCase('ru').trim();
-  const results = value
-    ? workspace.materials.filter((entry) => entry.title.toLocaleLowerCase('ru').includes(value))
-    : [];
-  return (
-    <section aria-labelledby="scoped-results" className="material-view">
-      <h2 id="scoped-results">Результаты поиска</h2>
-      {results.length ? (
-        <CallNumberList
-          items={results.map((entry) => ({
-            callNumber: workspace.name,
-            title: entry.title,
-            href: address(materialPath(workspace.id, entry.id)),
-          }))}
-        />
-      ) : (
-        <EmptyState title={value ? 'Ничего не найдено' : 'Введите запрос'} />
-      )}
-    </section>
-  );
-}
-
 function MaterialView({
   workspace,
   entry,
@@ -345,6 +421,13 @@ function MaterialView({
 }) {
   const path =
     '/workspaces/' + encodeURIComponent(workspace.id) + '/pages/' + encodeURIComponent(entry);
+  const router = useRouter();
+  const from = safeSearchReturn(
+    new URLSearchParams(location.search).get('from') ?? undefined,
+    workspace.id,
+  );
+  const passage = useRef<HTMLElement>(null);
+  const fromSearch = !!from;
   const result = useQuery({
     queryKey: ['material', workspace.id, entry, workspace.role],
     queryFn: ({ signal }) => request(path, pageContent, { signal }),
@@ -352,10 +435,30 @@ function MaterialView({
   useEffect(() => {
     if (isAccessError(result.error)) onAccessLost(result.error.data);
   }, [result.error, onAccessLost]);
+  const loaded = !!result.data;
+  useEffect(() => {
+    if (fromSearch && loaded) passage.current?.focus();
+  }, [fromSearch, loaded]);
   if (result.isError) return <EmptyState title="Материал недоступен" />;
   if (!result.data) return <p role="status">Открываем материал…</p>;
   return (
     <section className="material-view">
+      {from && (
+        <div>
+          <Button
+            href={from}
+            variant="secondary"
+            icon="chevronLeft"
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              router.history.push(from);
+            }}
+          >
+            К результатам «{new URL(from, location.origin).searchParams.get('q')}»
+          </Button>
+        </div>
+      )}
       <PageHeader
         title={result.data.title}
         breadcrumbs={[
@@ -363,6 +466,22 @@ function MaterialView({
           { text: result.data.title },
         ]}
       />
+      {!!result.data.pdfFiles?.length && (
+        <ul>
+          {result.data.pdfFiles.map((file) => (
+            <li key={file.id}>
+              <a href={address(pdfPath(workspace.id, file.id))}>{file.title}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {from && (
+        <article id="material-passage" tabIndex={-1} ref={passage} className="material-passage">
+          {result.data.passage?.label && <p className="kms-note">{result.data.passage.label}</p>}
+          {result.data.passage && <h2>{result.data.passage.title}</h2>}
+          <p>{result.data.passage?.text || result.data.body || result.data.title}</p>
+        </article>
+      )}
       {result.data.category === 'pages' ? (
         <MockPageEditor
           path={path}

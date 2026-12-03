@@ -13,6 +13,9 @@ export const scenarioFlags = [
   'no-ai',
   'ai-failure',
   'reference-down',
+  'reference-unconfigured',
+  'comment-fail',
+  'pdf-denied',
   'helper-offline',
 ] as const;
 
@@ -34,6 +37,8 @@ export function address(path: string, extra: Record<string, string> = {}) {
   const url = new URL(path, window.location.origin);
   const scenario = new URLSearchParams(window.location.search).get('scenario');
   if (scenario) url.searchParams.set('scenario', scenario);
+  const lang = new URLSearchParams(location.search).get('lang');
+  if (lang === 'en') url.searchParams.set('lang', lang);
   for (const [key, value] of Object.entries(extra)) url.searchParams.set(key, value);
   return url.pathname + url.search + url.hash;
 }

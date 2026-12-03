@@ -20,8 +20,8 @@ export function WorkspaceHeading(props: WorkspaceHeadingProps) {
         aria-haspopup={'menu'}
         aria-expanded={props.expanded ? 'true' : 'false'}
       >
-        {'«' + name + '»'}
-        <span className={'kms-vh'}>{' (сменить пространство)'}</span>
+        {props.displayName ?? '«' + name + '»'}
+        <span className={'kms-vh'}>{props.changeLabel ?? ' (сменить пространство)'}</span>
         <Icon name={open ? 'chevronUp' : 'chevronDown'} size={22} strokeWidth={1.8} />
       </button>
     </h1>

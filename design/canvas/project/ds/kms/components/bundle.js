@@ -311,7 +311,18 @@
       "aria-disabled": props.unavailable ? "true" : void 0,
       "aria-describedby": props.hint ? hintId : void 0
     };
-    var el = props.href ? h("a", Object.assign({ href: props.href }, common), content) : h(
+    var el = props.href ? h(
+      "a",
+      Object.assign(
+        {
+          href: props.href,
+          target: props.target,
+          rel: props.target ? "noopener noreferrer" : void 0
+        },
+        common
+      ),
+      content
+    ) : h(
       "button",
       Object.assign({ type: props.type || "button", disabled: props.disabled }, common),
       content
@@ -404,8 +415,8 @@
           "aria-haspopup": "menu",
           "aria-expanded": props.expanded ? "true" : "false"
         },
-        "\xAB" + name + "\xBB",
-        /* @__PURE__ */ h("span", { className: "kms-vh" }, " (\u0441\u043C\u0435\u043D\u0438\u0442\u044C \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u043E)"),
+        props.displayName ?? "\xAB" + name + "\xBB",
+        /* @__PURE__ */ h("span", { className: "kms-vh" }, props.changeLabel ?? " (\u0441\u043C\u0435\u043D\u0438\u0442\u044C \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u043E)"),
         /* @__PURE__ */ h(Icon, { name: open ? "chevronUp" : "chevronDown", size: 22, strokeWidth: 1.8 })
       )
     );
@@ -1560,8 +1571,8 @@
     var id = React10.useId ? React10.useId() : "kms-r";
     var external = !!props.service;
     var exp = React10.useState(!!props.expanded);
-    var expanded = exp[0], setExpanded = exp[1];
-    var badge = external ? /* @__PURE__ */ h("span", { className: "kms-badge kms-badge--service" }, /* @__PURE__ */ h(Icon, { name: "externalLink", size: 13, strokeWidth: 1.8 }), "\u0421\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A ", props.service) : /* @__PURE__ */ h("span", { className: "kms-badge" }, /* @__PURE__ */ h(Icon, { name: props.icon || "page", size: 13, strokeWidth: 1.8 }), props.type);
+    var expanded = props.onExpandedChange ? !!props.expanded : exp[0], setExpanded = exp[1];
+    var badge = external ? /* @__PURE__ */ h("span", { className: "kms-badge kms-badge--service" }, /* @__PURE__ */ h(Icon, { name: "externalLink", size: 13, strokeWidth: 1.8 }), (props.labels?.service || "\u0421\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A") + " ", props.service) : /* @__PURE__ */ h("span", { className: "kms-badge" }, /* @__PURE__ */ h(Icon, { name: props.icon || "page", size: 13, strokeWidth: 1.8 }), props.type);
     var matchNote = props.match && props.match !== "exact" ? /* @__PURE__ */ h("p", { className: "kms-result__match" }, /* @__PURE__ */ h(
       Icon,
       {
@@ -1570,46 +1581,67 @@
         strokeWidth: 1.7
       }
     ), props.matchNote || MATCH_NOTES[props.match]) : null;
-    var replaces = props.replaces ? /* @__PURE__ */ h("p", { className: "kms-result__replaces" }, /* @__PURE__ */ h("span", { className: "kms-select kms-select--info" }, "\u0417\u0430\u043C\u0435\u043D\u044F\u0435\u0442"), /* @__PURE__ */ h("span", null, props.replaces.text), /* @__PURE__ */ h("a", { href: props.replaces.href || "#" }, props.replaces.openLabel || "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043E\u0440\u0438\u0433\u0438\u043D\u0430\u043B")) : null;
-    var replacedBy = props.replacedBy ? /* @__PURE__ */ h("p", { className: "kms-result__replaced" }, /* @__PURE__ */ h(Icon, { name: "warning", size: 15, strokeWidth: 1.7 }), /* @__PURE__ */ h("span", null, "\u0412 \u044D\u0442\u043E\u043C \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0435 \u0437\u0430\u043C\u0435\u043D\u0435\u043D\u043E \u043F\u0440\u0430\u0432\u0438\u043B\u043E\u043C ", /* @__PURE__ */ h("a", { href: props.replacedBy.href || "#" }, "\xAB" + props.replacedBy.text + "\xBB"))) : null;
+    var replaces = props.replaces ? /* @__PURE__ */ h("p", { className: "kms-result__replaces" }, /* @__PURE__ */ h("span", { className: "kms-select kms-select--info" }, props.labels?.replaces || "\u0417\u0430\u043C\u0435\u043D\u044F\u0435\u0442"), /* @__PURE__ */ h("span", null, props.replaces.text), /* @__PURE__ */ h("a", { href: props.replaces.href || "#" }, props.replaces.openLabel || "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043E\u0440\u0438\u0433\u0438\u043D\u0430\u043B")) : null;
+    var replacedBy = props.replacedBy ? /* @__PURE__ */ h("p", { className: "kms-result__replaced" }, /* @__PURE__ */ h(Icon, { name: "warning", size: 15, strokeWidth: 1.7 }), /* @__PURE__ */ h("span", null, props.labels?.replacedBy ? /* @__PURE__ */ h("a", { href: props.replacedBy.href || "#" }, props.labels.replacedBy(props.replacedBy.text)) : /* @__PURE__ */ h(React10.Fragment, null, "\u0412 \u044D\u0442\u043E\u043C \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0435 \u0437\u0430\u043C\u0435\u043D\u0435\u043D\u043E \u043F\u0440\u0430\u0432\u0438\u043B\u043E\u043C", " ", /* @__PURE__ */ h("a", { href: props.replacedBy.href || "#" }, "\xAB" + props.replacedBy.text + "\xBB")))) : null;
     var comments = (props.comments || []).length ? /* @__PURE__ */ h("ul", { className: "kms-result__comments", "aria-label": "\u041A\u043E\u043C\u043C\u0435\u043D\u0442\u0430\u0440\u0438\u0438 \u043A \u0444\u0440\u0430\u0433\u043C\u0435\u043D\u0442\u0443" }, props.comments?.map(function(c, i) {
-      return /* @__PURE__ */ h("li", { key: i, className: "kms-comment" }, /* @__PURE__ */ h(Avatar, { initial: (c.author || "?").charAt(0), size: 20 }), /* @__PURE__ */ h("div", { className: "kms-comment__body" }, /* @__PURE__ */ h("span", { className: "kms-comment__meta" }, /* @__PURE__ */ h("b", null, c.author), " \xB7 ", c.visibility === "private" ? /* @__PURE__ */ h(Fragment2, null, /* @__PURE__ */ h(Icon, { name: "lock", size: 12, strokeWidth: 1.8 }), " \u0432\u0438\u0434\u043D\u043E \u0442\u043E\u043B\u044C\u043A\u043E \u0432\u0430\u043C") : "\u0434\u043B\u044F \u0433\u0440\u0443\u043F\u043F\u044B"), /* @__PURE__ */ h("span", null, renderMarked(c.text))));
+      return /* @__PURE__ */ h("li", { key: i, className: "kms-comment" }, /* @__PURE__ */ h(Avatar, { initial: (c.author || "?").charAt(0), size: 20 }), /* @__PURE__ */ h("div", { className: "kms-comment__body" }, /* @__PURE__ */ h("span", { className: "kms-comment__meta" }, /* @__PURE__ */ h("b", null, c.author), " \xB7 ", c.visibility === "private" ? /* @__PURE__ */ h(Fragment2, null, /* @__PURE__ */ h(Icon, { name: "lock", size: 12, strokeWidth: 1.8 }), " " + (props.labels?.private || "\u0432\u0438\u0434\u043D\u043E \u0442\u043E\u043B\u044C\u043A\u043E \u0432\u0430\u043C")) : props.labels?.group || "\u0434\u043B\u044F \u0433\u0440\u0443\u043F\u043F\u044B"), /* @__PURE__ */ h("span", null, renderMarked(c.text))));
     })) : null;
-    var refs = (props.references || []).length ? /* @__PURE__ */ h("p", { className: "kms-result__refs" }, /* @__PURE__ */ h("span", { className: "kms-result__label" }, "\u0421\u0441\u044B\u043B\u0430\u044E\u0442\u0441\u044F \u043D\u0430 \u0444\u0440\u0430\u0433\u043C\u0435\u043D\u0442"), props.references?.map(function(r, i) {
+    var refs = (props.references || []).length ? /* @__PURE__ */ h("p", { className: "kms-result__refs" }, /* @__PURE__ */ h("span", { className: "kms-result__label" }, props.labels?.references || "\u0421\u0441\u044B\u043B\u0430\u044E\u0442\u0441\u044F \u043D\u0430 \u0444\u0440\u0430\u0433\u043C\u0435\u043D\u0442"), props.references?.map(function(r, i) {
       return /* @__PURE__ */ h(RelationChip, { key: i, href: r.href }, r.text);
     })) : null;
-    var text = external && props.text ? /* @__PURE__ */ h(
+    var text = (external || props.expandedText) && (props.text || props.expandedText) ? /* @__PURE__ */ h(
       "div",
       {
         className: cx("kms-result__text", !expanded && "kms-result__text--clamped"),
         id: id + "-text",
         lang: props.textLang || props.lang
       },
-      renderMarkdown(props.text)
+      renderMarkdown(props.text || props.expandedText)
     ) : null;
-    var actions = /* @__PURE__ */ h("div", { className: "kms-result__actions" }, external ? /* @__PURE__ */ h(Button, { variant: "secondary", size: "sm", icon: "externalLink", href: props.href || "#" }, props.openLabel || "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0432 " + props.service) : /* @__PURE__ */ h(Button, { variant: "secondary", size: "sm", href: props.href || "#" }, props.openLabel || "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0432 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0435"), text ? /* @__PURE__ */ h(
+    var openAction = external ? /* @__PURE__ */ h(
+      Button,
+      {
+        variant: "secondary",
+        size: "sm",
+        icon: "externalLink",
+        href: props.href || "#",
+        target: props.externalTab ? "_blank" : void 0
+      },
+      props.openLabel || "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0432 " + props.service
+    ) : /* @__PURE__ */ h(Button, { variant: "secondary", size: "sm", href: props.href || "#" }, props.openLabel || "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0432 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0435");
+    var disclosure = text ? /* @__PURE__ */ h(
       Button,
       {
         variant: "text",
         expanded,
         controls: id + "-text",
         onClick: function() {
-          setExpanded(!expanded);
+          if (props.onExpandedChange) props.onExpandedChange(!expanded);
+          else setExpanded(!expanded);
         }
       },
-      expanded ? "\u0421\u0432\u0435\u0440\u043D\u0443\u0442\u044C \u0442\u0435\u043A\u0441\u0442" : "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043F\u043E\u043B\u043D\u043E\u0441\u0442\u044C\u044E"
-    ) : null, props.extraAction || null);
+      expanded ? props.labels?.collapse || "\u0421\u0432\u0435\u0440\u043D\u0443\u0442\u044C \u0442\u0435\u043A\u0441\u0442" : props.labels?.expand || "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043F\u043E\u043B\u043D\u043E\u0441\u0442\u044C\u044E"
+    ) : null;
+    var actions = /* @__PURE__ */ h("div", { className: "kms-result__actions" }, props.onExpandedChange && disclosure, openAction, !props.onExpandedChange && disclosure, props.extraAction);
     return /* @__PURE__ */ h(
       "article",
       {
         className: cx(
           "kms-result",
-          props.replaces && "kms-result--rule",
+          (props.replaces || props.houseRule) && "kms-result--rule",
           external && "kms-result--external"
         ),
         "aria-labelledby": id
       },
-      /* @__PURE__ */ h("div", { className: "kms-result__main" }, /* @__PURE__ */ h("div", { className: "kms-result__meta" }, badge, props.source ? /* @__PURE__ */ h("span", { className: "kms-result__source" }, renderSubtitle(props.source)) : null, props.callNumber ? /* @__PURE__ */ h("span", { className: "kms-result__locator" }, props.callNumber) : null), /* @__PURE__ */ h("h3", { id, className: "kms-result__title", lang: props.titleLang || props.lang }, /* @__PURE__ */ h("a", { href: props.href || "#" }, props.title)), replaces, replacedBy, props.excerpt ? /* @__PURE__ */ h("p", { className: "kms-result__excerpt", lang: props.lang }, renderMarked(props.excerpt)) : null, matchNote, text, comments, refs, actions)
+      /* @__PURE__ */ h("div", { className: "kms-result__main" }, /* @__PURE__ */ h("div", { className: "kms-result__meta" }, badge, props.source ? /* @__PURE__ */ h("span", { className: "kms-result__source" }, renderSubtitle(props.source)) : null, props.callNumber ? /* @__PURE__ */ h("span", { className: "kms-result__locator" }, props.callNumber) : null), /* @__PURE__ */ h("h3", { id, className: "kms-result__title", lang: props.titleLang || props.lang }, /* @__PURE__ */ h(
+        "a",
+        {
+          href: props.href || "#",
+          target: props.externalTab ? "_blank" : void 0,
+          rel: props.externalTab ? "noopener noreferrer" : void 0
+        },
+        props.title
+      )), replaces, replacedBy, props.excerpt ? /* @__PURE__ */ h("p", { className: "kms-result__excerpt", lang: props.lang }, renderMarked(props.excerpt)) : null, matchNote, text, comments, refs, actions)
     );
   }
 

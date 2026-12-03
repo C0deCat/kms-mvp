@@ -2,6 +2,7 @@ import { createRootRoute, createRoute, createRouter, Outlet } from '@tanstack/re
 import { EmptyState, Root } from '@kms/ui';
 import { GooglePopup } from './auth/google';
 import { InvitationScreen } from './auth/screens';
+import { readSearch } from './discovery/location';
 import { ScenarioPanel } from './scenario-panel';
 import { WorkspaceIndex, WorkspaceScreen } from './workspace/screens';
 
@@ -18,7 +19,11 @@ const root = createRootRoute({
     </main>
   ),
 });
-const index = createRoute({ getParentRoute: () => root, path: '/', component: WorkspaceIndex });
+const index = createRoute({
+  getParentRoute: () => root,
+  path: '/',
+  component: WorkspaceIndex,
+});
 const google = createRoute({
   getParentRoute: () => root,
   path: '/mock/google',
@@ -47,15 +52,40 @@ const material = createRoute({
 const search = createRoute({
   getParentRoute: () => root,
   path: '/w/$workspaceId/search',
-  validateSearch: (search) => ({ q: typeof search.q === 'string' ? search.q : '' }),
-  component: () => (
-    <WorkspaceScreen
-      id={search.useParams().workspaceId}
-      view={{ kind: 'search', query: search.useSearch().q }}
-    />
-  ),
+  validateSearch: (raw) => ({
+    ...readSearch(raw),
+    settings: raw.settings === 'ai' || raw.settings === 'references' ? raw.settings : undefined,
+    lang: raw.lang === 'en' ? ('en' as const) : ('ru' as const),
+  }),
+  component: () => {
+    const { settings, lang, ...state } = search.useSearch();
+    return (
+      <WorkspaceScreen
+        id={search.useParams().workspaceId}
+        view={{ kind: 'search', state, settings, lang }}
+      />
+    );
+  },
+});
+const pdf = createRoute({
+  getParentRoute: () => root,
+  path: '/w/$workspaceId/pdf/$book',
+  validateSearch: (raw) => ({
+    page: typeof raw.page === 'number' && Number.isSafeInteger(raw.page) ? raw.page : 1,
+    from: typeof raw.from === 'string' ? raw.from : undefined,
+    mark: typeof raw.mark === 'string' ? raw.mark : undefined,
+  }),
+  component: () => {
+    const { workspaceId, book } = pdf.useParams();
+    const { page, from, mark } = pdf.useSearch() as {
+      page: number;
+      from?: string;
+      mark?: string;
+    };
+    return <WorkspaceScreen id={workspaceId} view={{ kind: 'pdf', book, page, from, mark }} />;
+  },
 });
 
 export const router = createRouter({
-  routeTree: root.addChildren([index, google, invite, workspace, material, search]),
+  routeTree: root.addChildren([index, google, invite, workspace, material, search, pdf]),
 });

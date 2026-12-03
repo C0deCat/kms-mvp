@@ -9,7 +9,7 @@ A desktop prototype of the MVP with mocked data. It becomes the base of the appl
 | `apps/web/` | The application: router, shell, features per domain, accessibility helpers, and the MSW mocks with their seeded database and failure scenarios. |
 | `packages/ui/` | KMS Catalog in TypeScript. It builds the ES module for the application and the `window.Kms` bundle for the canvas. |
 | `packages/contracts/` | zod schemas and types of the API. |
-| `tests/e2e/` | Playwright tests, one file per screen, titled with registry IDs. |
+| `tests/e2e/` | Playwright tests grouped by screen and titled with registry IDs. |
 
 The catalog workspace exports `@kms/ui` and `@kms/ui/styles.css`. Run `npm run ui:build` to build the application package and the canvas files from the same source. Run `npm run design:install-ds` to install the new canvas files locally.
 
@@ -20,6 +20,14 @@ From the repository root, run `npm ci`, `npm run ui:build`, and `npm run web`. T
 The Google window in this prototype uses test accounts. MSW handles API requests locally and IndexedDB stores the mock workspace data. The development scenario panel can change the test role, introduce latency or a create failure, cancel the invitation, revoke Boris's access, and reset the seed. `?scenario=member` opens the same campaign as Boris in another tab. The panel accepts comma-separated flags, such as `owner,create-fail`.
 
 Run `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run test:e2e`, and `npm run e2e:matrix` for acceptance. If Chromium is missing, install it with `npx playwright install chromium`.
+
+## Run Phase 3
+
+Start the app with the same commands as Phase 2. Open `/w/campaign/search?ws=campaign&q=короткий+отдых&scenario=owner` and follow the “Short Rest” result to the PDF passage. The reader can also be opened directly at `/w/campaign/pdf/rest?page=181&scenario=owner`. The file library has a second fixture with 212 pages and a three-level contents tree.
+
+Use the scenario panel to try `no-ai`, `ai-failure`, `reference-down`, `reference-unconfigured`, `comment-fail`, and `pdf-denied`. The query “медленный ответ” exercises cancellation with earlier results still on screen. Add `lang=en` to check the English search copy. PDF content and reference lookup use mock fixtures. Saving an AI key in the prototype stores a connection flag for the test account.
+
+The English layout walkthrough records a trace and a screenshot with the Playwright evidence. The PDF reference paste and Replaces behavior are part of Phase 4.
 
 ## Specified Behavior and Tests
 

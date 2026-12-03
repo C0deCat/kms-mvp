@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from '@tanstack/react-router';
 import '@kms/ui/styles.css';
 import './styles.css';
+import './discovery/styles.css';
 import { selectInitialAccount } from './api';
 import { translationsReady } from './i18n';
 import { router } from './router';

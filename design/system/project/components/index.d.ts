@@ -26,6 +26,7 @@ export interface ButtonProps {
   iconOnly?: boolean;
   ariaLabel?: string;
   href?: string;
+  target?: '_blank';
   type?: 'button' | 'submit';
   disabled?: boolean;
   hasPopup?: string;
@@ -85,6 +86,8 @@ export interface WorkspaceHeadingProps {
   onToggle?: () => void;
   workspace: string;
   prefix?: string;
+  displayName?: string;
+  changeLabel?: string;
   /** The switcher's menu is open; pass WorkspaceMenu as children. */ expanded?: boolean;
   children?: React.ReactNode;
 }
@@ -337,6 +340,20 @@ export interface SearchResultProps {
   source?: (string | { text: string; href?: string })[];
   href?: string;
   openLabel?: string;
+  externalTab?: boolean;
+  houseRule?: boolean;
+  expandedText?: string;
+  onExpandedChange?: (expanded: boolean) => void;
+  labels?: {
+    service?: string;
+    replaces?: string;
+    replacedBy?: (title: string) => string;
+    group?: string;
+    private?: string;
+    references?: string;
+    expand?: string;
+    collapse?: string;
+  };
   excerpt?: MarkedText;
   lang?: string;
   titleLang?: string;

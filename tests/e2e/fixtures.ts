@@ -19,4 +19,17 @@ export async function google(page: Page, name: RegExp = /Войти через G
   return popup;
 }
 
+export async function finishGoogle(popup: Page, name: string) {
+  const action = popup.getByRole('button', { name });
+  await expect(action).toBeVisible();
+  await Promise.all([
+    popup.waitForEvent('close'),
+    action.click().catch((error: unknown) => {
+      // The mock sends its result and closes itself during the click.
+      if (!popup.isClosed() || !(error instanceof Error) || !error.message.includes('has been closed'))
+        throw error;
+    }),
+  ]);
+}
+
 export { expect };

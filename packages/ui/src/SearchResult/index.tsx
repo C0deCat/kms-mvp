@@ -76,12 +76,12 @@ export function SearchResult(props: SearchResultProps) {
   var id = React.useId ? React.useId() : 'kms-r';
   var external = !!props.service;
   var exp = React.useState(!!props.expanded);
-  var expanded = exp[0],
+  var expanded = props.onExpandedChange ? !!props.expanded : exp[0],
     setExpanded = exp[1];
   var badge = external ? (
     <span className={'kms-badge kms-badge--service'}>
       <Icon name={'externalLink'} size={13} strokeWidth={1.8} />
-      {'Справочник '}
+      {(props.labels?.service || 'Справочник') + ' '}
       {props.service}
     </span>
   ) : (
@@ -103,7 +103,7 @@ export function SearchResult(props: SearchResultProps) {
     ) : null;
   var replaces = props.replaces ? (
     <p className={'kms-result__replaces'}>
-      <span className={'kms-select kms-select--info'}>{'Заменяет'}</span>
+      <span className={'kms-select kms-select--info'}>{props.labels?.replaces || 'Заменяет'}</span>
       <span>{props.replaces.text}</span>
       <a href={props.replaces.href || '#'}>{props.replaces.openLabel || 'Открыть оригинал'}</a>
     </p>
@@ -112,8 +112,16 @@ export function SearchResult(props: SearchResultProps) {
     <p className={'kms-result__replaced'}>
       <Icon name={'warning'} size={15} strokeWidth={1.7} />
       <span>
-        {'В этом пространстве заменено правилом '}
-        <a href={props.replacedBy.href || '#'}>{'«' + props.replacedBy.text + '»'}</a>
+        {props.labels?.replacedBy ? (
+          <a href={props.replacedBy.href || '#'}>
+            {props.labels.replacedBy(props.replacedBy.text)}
+          </a>
+        ) : (
+          <>
+            В этом пространстве заменено правилом{' '}
+            <a href={props.replacedBy.href || '#'}>{'«' + props.replacedBy.text + '»'}</a>
+          </>
+        )}
       </span>
     </p>
   ) : null;
@@ -130,10 +138,10 @@ export function SearchResult(props: SearchResultProps) {
                 {c.visibility === 'private' ? (
                   <Fragment>
                     <Icon name={'lock'} size={12} strokeWidth={1.8} />
-                    {' видно только вам'}
+                    {' ' + (props.labels?.private || 'видно только вам')}
                   </Fragment>
                 ) : (
-                  'для группы'
+                  props.labels?.group || 'для группы'
                 )}
               </span>
               <span>{renderMarked(c.text)}</span>
@@ -145,7 +153,9 @@ export function SearchResult(props: SearchResultProps) {
   ) : null;
   var refs = (props.references || []).length ? (
     <p className={'kms-result__refs'}>
-      <span className={'kms-result__label'}>{'Ссылаются на фрагмент'}</span>
+      <span className={'kms-result__label'}>
+        {props.labels?.references || 'Ссылаются на фрагмент'}
+      </span>
       {props.references?.map(function (r, i) {
         return (
           <RelationChip key={i} href={r.href}>
@@ -156,46 +166,58 @@ export function SearchResult(props: SearchResultProps) {
     </p>
   ) : null;
   var text =
-    external && props.text ? (
+    (external || props.expandedText) && (props.text || props.expandedText) ? (
       <div
         className={cx('kms-result__text', !expanded && 'kms-result__text--clamped')}
         id={id + '-text'}
         lang={props.textLang || props.lang}
       >
-        {renderMarkdown(props.text)}
+        {renderMarkdown(props.text || props.expandedText)}
       </div>
     ) : null;
+  var openAction = external ? (
+    <Button
+      variant={'secondary'}
+      size={'sm'}
+      icon={'externalLink'}
+      href={props.href || '#'}
+      target={props.externalTab ? '_blank' : undefined}
+    >
+      {props.openLabel || 'Открыть в ' + props.service}
+    </Button>
+  ) : (
+    <Button variant={'secondary'} size={'sm'} href={props.href || '#'}>
+      {props.openLabel || 'Открыть в источнике'}
+    </Button>
+  );
+  var disclosure = text ? (
+    <Button
+      variant={'text'}
+      expanded={expanded}
+      controls={id + '-text'}
+      onClick={function () {
+        if (props.onExpandedChange) props.onExpandedChange(!expanded);
+        else setExpanded(!expanded);
+      }}
+    >
+      {expanded
+        ? props.labels?.collapse || 'Свернуть текст'
+        : props.labels?.expand || 'Показать полностью'}
+    </Button>
+  ) : null;
   var actions = (
-    <div className={'kms-result__actions'}>
-      {external ? (
-        <Button variant={'secondary'} size={'sm'} icon={'externalLink'} href={props.href || '#'}>
-          {props.openLabel || 'Открыть в ' + props.service}
-        </Button>
-      ) : (
-        <Button variant={'secondary'} size={'sm'} href={props.href || '#'}>
-          {props.openLabel || 'Открыть в источнике'}
-        </Button>
-      )}
-      {text ? (
-        <Button
-          variant={'text'}
-          expanded={expanded}
-          controls={id + '-text'}
-          onClick={function () {
-            setExpanded(!expanded);
-          }}
-        >
-          {expanded ? 'Свернуть текст' : 'Показать полностью'}
-        </Button>
-      ) : null}
-      {props.extraAction || null}
+    <div className="kms-result__actions">
+      {props.onExpandedChange && disclosure}
+      {openAction}
+      {!props.onExpandedChange && disclosure}
+      {props.extraAction}
     </div>
   );
   return (
     <article
       className={cx(
         'kms-result',
-        props.replaces && 'kms-result--rule',
+        (props.replaces || props.houseRule) && 'kms-result--rule',
         external && 'kms-result--external',
       )}
       aria-labelledby={id}
@@ -211,7 +233,13 @@ export function SearchResult(props: SearchResultProps) {
           ) : null}
         </div>
         <h3 id={id} className={'kms-result__title'} lang={props.titleLang || props.lang}>
-          <a href={props.href || '#'}>{props.title}</a>
+          <a
+            href={props.href || '#'}
+            target={props.externalTab ? '_blank' : undefined}
+            rel={props.externalTab ? 'noopener noreferrer' : undefined}
+          >
+            {props.title}
+          </a>
         </h3>
         {replaces}
         {replacedBy}

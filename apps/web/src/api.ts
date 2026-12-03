@@ -34,27 +34,46 @@ export class ApiError extends Error {
   }
 }
 
-export async function request<T>(
-  url: string,
-  result: z.ZodType<T>,
-  options: { method?: 'POST' | 'PUT'; body?: unknown; signal?: AbortSignal } = {},
-): Promise<T> {
+type RequestOptions = {
+  method?: 'POST' | 'PUT';
+  body?: unknown;
+  signal?: AbortSignal;
+};
+
+async function send(url: string, options: RequestOptions = {}) {
   const headers = new Headers();
   const account = getAccount();
-  if (account) headers.set('x-kms-demo-account', account);
+  if (account) {
+    headers.set('x-kms-demo-account', account);
+    if (localStorage.getItem('kms-demo-ai:' + account)) headers.set('x-kms-demo-ai', 'connected');
+  }
   const scenario = new URLSearchParams(location.search).get('scenario');
   if (scenario) headers.set('x-kms-demo-scenario', scenario);
   const workspaceId = url.match(/^\/workspaces\/([^/]+)$/)?.[1];
   if (workspaceId && sessionStorage.getItem(draftKey(decodeURIComponent(workspaceId))))
     headers.set('x-kms-demo-unsaved', 'yes');
   if (options.body !== undefined) headers.set('content-type', 'application/json');
-  const response = await fetch('/api' + url, {
+  return fetch('/api' + url, {
     method: options.method,
     body: options.body === undefined ? undefined : JSON.stringify(options.body),
     headers,
     signal: options.signal,
   });
+}
+
+export async function request<T>(
+  url: string,
+  result: z.ZodType<T>,
+  options?: RequestOptions,
+): Promise<T> {
+  const response = await send(url, options);
   const payload = response.status === 204 ? undefined : await response.json();
   if (!response.ok) throw new ApiError(apiError.parse(payload));
   return result.parse(payload);
+}
+
+export async function requestPdf(url: string, signal: AbortSignal) {
+  const response = await send(url, { signal });
+  if (!response.ok) throw new ApiError(apiError.parse(await response.json()));
+  return new Uint8Array(await response.arrayBuffer());
 }

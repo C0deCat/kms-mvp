@@ -3,6 +3,7 @@ import type { WorkspaceSummary } from '@kms/contracts';
 import { SearchField, WorkspaceHeading, WorkspaceMenu } from '@kms/ui';
 import { useTranslation } from 'react-i18next';
 import { address } from '../scenarios';
+import { searchAddress } from '../discovery/location';
 
 export const homePath = (id: string) => '/w/' + encodeURIComponent(id);
 export const focusKey = 'kms-home-heading-focus';
@@ -11,10 +12,20 @@ export function WorkspaceSwitcher({
   workspace,
   all,
   onCreate,
+  discovery,
 }: {
   workspace: WorkspaceSummary;
   all: WorkspaceSummary[];
   onCreate: () => void;
+  discovery?: {
+    query: string;
+    english: boolean;
+    searchLabel: string;
+    submitLabel: string;
+    submit: (query: string) => void;
+    select: (id: string) => void;
+    href: (id: string) => string;
+  };
 }) {
   const [open, setOpen] = useState(false);
   const current = Math.max(
@@ -65,11 +76,18 @@ export function WorkspaceSwitcher({
       ) {
         event.preventDefault();
         search.current?.focus();
+        search.current?.select();
       }
     }
     document.addEventListener('keydown', shortcut);
     return () => document.removeEventListener('keydown', shortcut);
   }, []);
+
+  const query = discovery?.query;
+  useEffect(() => {
+    if (query !== undefined && search.current && search.current.value !== query)
+      search.current.value = query;
+  }, [query]);
 
   function keyboard(event: KeyboardEvent<HTMLElement>) {
     if (!open) return;
@@ -89,13 +107,19 @@ export function WorkspaceSwitcher({
   function choose(index: number) {
     const entry = all[index];
     if (!entry || entry.id === workspace.id) dismiss();
-    else location.assign(address(homePath(entry.id)));
+    else if (discovery) {
+      dismiss();
+      discovery.select(entry.id);
+    } else location.assign(address(homePath(entry.id)));
   }
 
   return (
     <header className="workspace-header" ref={container} onKeyDown={keyboard}>
       <WorkspaceHeading
         workspace={workspace.name}
+        prefix={discovery?.english ? 'Search in workspace' : undefined}
+        displayName={discovery?.english ? '“' + workspace.name + '”' : undefined}
+        changeLabel={discovery?.english ? ' (switch workspace)' : undefined}
         expanded={open}
         headingRef={heading}
         buttonRef={toggle}
@@ -120,19 +144,27 @@ export function WorkspaceSwitcher({
               meta:
                 (entry.role === 'owner' ? 'Владелец' : 'Участник') +
                 (entry.template === 'ttrpg' ? ' · модуль НРИ' : ''),
-              href: address(homePath(entry.id)),
+              href: discovery?.href(entry.id) ?? address(homePath(entry.id)),
               current: entry.id === workspace.id,
             }))}
           />
         )}
       </WorkspaceHeading>
       <SearchField
-        label={t('search', { name: workspace.name })}
+        label={discovery?.searchLabel ?? t('search', { name: workspace.name })}
+        submitLabel={discovery?.submitLabel}
+        placeholder={discovery ? discovery.searchLabel : undefined}
         ref={search}
-        defaultValue={new URLSearchParams(location.search).get('q') ?? undefined}
-        onSubmit={(query) =>
-          location.assign(address(homePath(workspace.id) + '/search', { q: query.trim() }))
+        key={discovery ? 'discovery' : 'home'}
+        defaultValue={
+          discovery?.query ?? new URLSearchParams(location.search).get('q') ?? undefined
         }
+        onSubmit={(query) => {
+          const value = query.trim();
+          if (!value) return;
+          if (discovery) discovery.submit(value);
+          else location.assign(searchAddress(workspace.id, { q: value }));
+        }}
       />
     </header>
   );

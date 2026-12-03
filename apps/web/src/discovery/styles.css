@@ -1,0 +1,163 @@
+.app-shell--search .workspace-sidebar {
+  order: -1;
+}
+
+.discovery-layout,
+.discovery-results,
+.reader {
+  display: grid;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.discovery-layout {
+  gap: var(--space-24);
+}
+.discovery-results {
+  max-width: 940px;
+}
+.reader {
+  max-width: 1140px;
+  gap: var(--space-24);
+}
+
+.discovery-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-16);
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.discovery-key input,
+.discovery-tags select,
+.discovery-summary select,
+.reader select,
+.reader-page input {
+  min-height: 36px;
+  padding: 0 var(--space-8);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.discovery-key {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.discovery-loading {
+  display: grid;
+  gap: var(--space-8);
+}
+.discovery-loading p {
+  margin: 0;
+}
+.discovery-skeleton {
+  height: var(--space-40);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.reader-page,
+.reader-audience {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.reader-page input {
+  box-sizing: border-box;
+  width: 65px;
+}
+.reader .kms-pdf__edge {
+  z-index: 1;
+}
+.reader .kms-pdf__contents:not(.kms-pdf__contents--overlay) {
+  max-height: min(75vh, 760px);
+  overflow: auto;
+}
+.reader .kms-pdf__tocrow button {
+  display: flex;
+  align-items: baseline;
+  flex: 1;
+  gap: var(--space-4);
+  min-width: 0;
+  min-height: 32px;
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+.reader .kms-pdf__tocrow button:hover {
+  background: var(--surface-pressed);
+}
+.reader .kms-pdf__tocitem--current > .kms-pdf__tocrow button {
+  background: var(--tint-navy);
+  box-shadow: inset 3px 0 0 var(--navy);
+  font-weight: 600;
+}
+.pdf-viewport {
+  overflow: auto;
+}
+.pdf-paper {
+  position: relative;
+  margin: auto;
+  background: var(--surface);
+}
+.pdf-paper canvas {
+  display: block;
+}
+.pdf-text-layer,
+.pdf-region-control {
+  position: absolute;
+  inset: 0;
+}
+.pdf-text-line {
+  position: absolute;
+  white-space: pre;
+  font-family: Arial, sans-serif;
+  line-height: 1;
+  color: transparent;
+  user-select: text;
+}
+.pdf-text-line mark {
+  color: transparent;
+  background: var(--selection);
+  mix-blend-mode: multiply;
+}
+.pdf-text-line ::selection {
+  background: var(--selection);
+  color: var(--ink);
+}
+.pdf-region-control {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: crosshair;
+  touch-action: none;
+}
+.pdf-region-box {
+  position: absolute;
+  min-width: 6px;
+  min-height: 6px;
+  border: 2px dashed var(--focus);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+@media (max-width: 1060px) {
+  .reader .kms-pdf__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

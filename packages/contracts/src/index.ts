@@ -30,7 +30,11 @@ export const createWorkspace = z.object({
   requestId: z.uuid(),
 });
 export const savePage = z.object({ body: z.string().max(100000) });
-export const pageContent = material.extend({ body: z.string() });
+export const pageContent = material.extend({
+  body: z.string(),
+  passage: z.object({ title: z.string(), text: z.string(), label: z.string().optional() }).optional(),
+  pdfFiles: z.array(z.object({ id: z.string(), title: z.string() })).optional(),
+});
 
 export const invitation = z.discriminatedUnion('status', [
   z.object({
@@ -78,3 +82,5 @@ export type Material = z.infer<typeof material>;
 export type Invitation = z.infer<typeof invitation>;
 export type CreateWorkspace = z.infer<typeof createWorkspace>;
 export type ApiFailure = z.infer<typeof apiError>;
+
+export * from './discovery';

@@ -1,4 +1,4 @@
-import type { AccountId, Material, WorkspaceTemplate } from '@kms/contracts';
+import type { AccountId, FragmentComment, Material, WorkspaceTemplate } from '@kms/contracts';
 
 export const accounts = {
   owner: { id: 'owner', name: 'Вика', email: 'vika@example.com' },
@@ -35,6 +35,8 @@ export type Database = {
   pages: Record<string, string>;
   createRequests: Record<string, string>;
   failedCreates: AccountId[];
+  pdfComments?: Record<string, (FragmentComment & { account: AccountId })[]>;
+  failedPdfComments?: string[];
 };
 
 const fileLibrary: StoredMaterial = {
@@ -44,14 +46,25 @@ const fileLibrary: StoredMaterial = {
   icon: 'files',
   count: 0,
 };
-const rules: StoredMaterial = { id: 'rules', title: 'Правила', category: 'pages', icon: 'page' };
+const rules: StoredMaterial = {
+  id: 'rules',
+  title: 'Правила',
+  category: 'pages',
+  icon: 'page',
+};
 const databases: StoredMaterial[] = [
   ['npc', 'НПС'],
   ['locations', 'Локации'],
   ['factions', 'Фракции'],
   ['sessions', 'Сессии'],
   ['encounters', 'Случайные встречи'],
-].map(([id, title]) => ({ id, title, category: 'databases', icon: 'database', count: 0 }));
+].map(([id, title]) => ({
+  id,
+  title,
+  category: 'databases',
+  icon: 'database',
+  count: 0,
+}));
 
 export function initialMaterials(template: WorkspaceTemplate): StoredMaterial[] {
   const rulesFolder: StoredMaterial = {
@@ -66,13 +79,44 @@ export function initialMaterials(template: WorkspaceTemplate): StoredMaterial[] 
 
 const campaign: StoredMaterial[] = [
   { id: 'world', title: 'Мир Вейрмута', category: 'pages', icon: 'page' },
-  { id: 'lower-city', title: 'Нижний город', category: 'pages', icon: 'page', indent: true },
-  { id: 'guilds', title: 'Гильдии и ордена', category: 'pages', icon: 'page', indent: true },
-  { id: 'players', title: 'Персонажи игроков', category: 'pages', icon: 'page' },
-  { id: 'chronicle', title: 'Хроника кампании', category: 'pages', icon: 'page' },
+  {
+    id: 'lower-city',
+    title: 'Нижний город',
+    category: 'pages',
+    icon: 'page',
+    indent: true,
+  },
+  {
+    id: 'guilds',
+    title: 'Гильдии и ордена',
+    category: 'pages',
+    icon: 'page',
+    indent: true,
+  },
+  {
+    id: 'players',
+    title: 'Персонажи игроков',
+    category: 'pages',
+    icon: 'page',
+  },
+  {
+    id: 'chronicle',
+    title: 'Хроника кампании',
+    category: 'pages',
+    icon: 'page',
+  },
   rules,
-  { id: 'house-rules', title: 'Домашние правила', category: 'pages', icon: 'page', indent: true },
-  ...databases.map((entry, index) => ({ ...entry, count: [48, 31, 8, 14, 9][index] })),
+  {
+    id: 'house-rules',
+    title: 'Домашние правила',
+    category: 'pages',
+    icon: 'page',
+    indent: true,
+  },
+  ...databases.map((entry, index) => ({
+    ...entry,
+    count: [48, 31, 8, 14, 9][index],
+  })),
   {
     id: 'gm',
     title: 'Сессия 14 · экран мастера',
@@ -82,7 +126,13 @@ const campaign: StoredMaterial[] = [
   },
   { id: 'map', title: 'Карта региона', category: 'boards', icon: 'board' },
   { ...fileLibrary, count: 126 },
-  { id: 'rules-files', title: 'Правила', category: 'files', icon: 'folder', count: 18 },
+  {
+    id: 'rules-files',
+    title: 'Правила',
+    category: 'files',
+    icon: 'folder',
+    count: 18,
+  },
   {
     id: 'audio',
     title: 'Аудиозаписи',
@@ -91,7 +141,12 @@ const campaign: StoredMaterial[] = [
     count: 13,
     ownerOnly: true,
   },
-  { id: 'session-14', title: 'Сессия 14 · Затопленный архив', category: 'pages', icon: 'page' },
+  {
+    id: 'session-14',
+    title: 'Сессия 14 · Затопленный архив',
+    category: 'pages',
+    icon: 'page',
+  },
 ];
 
 export function seed(): Database {
@@ -125,7 +180,12 @@ export function seed(): Database {
         template: 'blank',
         established: false,
         materials: [
-          { id: 'chronicle', title: 'Хроника кампании', category: 'pages', icon: 'page' },
+          {
+            id: 'chronicle',
+            title: 'Хроника кампании',
+            category: 'pages',
+            icon: 'page',
+          },
           fileLibrary,
         ],
         memberships: { boris: { role: 'member', welcome: true } },
@@ -150,5 +210,7 @@ export function seed(): Database {
     },
     createRequests: {},
     failedCreates: [],
+    pdfComments: {},
+    failedPdfComments: [],
   };
 }

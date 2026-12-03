@@ -1,4 +1,4 @@
-import { google, test, expect } from './fixtures';
+import { finishGoogle, google, test, expect } from './fixtures';
 
 test('S13-S1 Google sign-in keeps focus, recovers from closure and failure, and returns to the deep link', async ({
   page,
@@ -17,10 +17,10 @@ test('S13-S1 Google sign-in keeps focus, recovers from closure and failure, and 
   await page.clock.runFor(500);
   await expect(page.getByRole('button', { name: 'Повторить вход' })).toBeFocused();
   const second = await google(page);
-  await second.getByRole('button', { name: 'Ошибка входа' }).click();
+  await finishGoogle(second, 'Ошибка входа');
   await expect(page.getByRole('button', { name: 'Повторить вход' })).toBeFocused();
   const third = await google(page);
-  await third.getByRole('button', { name: 'Борис Ким · boris.kim@example.com' }).click();
+  await finishGoogle(third, 'Борис Ким · boris.kim@example.com');
   await expect(page).toHaveURL(/\/w\/chronicles\/page\/chronicle/);
   await expect(page.getByRole('heading', { name: 'Хроника кампании' })).toBeVisible();
 });
@@ -33,18 +33,18 @@ test('S13-S2 invitation verifies the account, is single-use, and opens the works
   await expect(page.getByText('boris.kim@example.com', { exact: true })).toHaveCount(0);
   await expect(page.getByText('b•••@example.com')).toBeVisible();
   const wrong = await google(page);
-  await wrong.getByRole('button', { name: 'Борис Ким · b.kim@work.example' }).click();
+  await finishGoogle(wrong, 'Борис Ким · b.kim@work.example');
   await expect(
     page.getByRole('heading', { name: 'Приглашение отправлено на другой адрес' }),
   ).toBeVisible();
   await expect(page.getByRole('button', { name: 'Принять приглашение' })).toHaveCount(0);
   const correct = await google(page, /Войти другим аккаунтом/);
-  await correct.getByRole('button', { name: 'Борис Ким · boris.kim@example.com' }).click();
+  await finishGoogle(correct, 'Борис Ким · boris.kim@example.com');
   const switchAccount = await google(page, /Сменить аккаунт/);
-  await switchAccount.getByRole('button', { name: 'Ошибка входа' }).click();
+  await finishGoogle(switchAccount, 'Ошибка входа');
   await expect(page.getByRole('button', { name: 'Повторить вход' })).toBeFocused();
   const retry = await google(page);
-  await retry.getByRole('button', { name: 'Борис Ким · boris.kim@example.com' }).click();
+  await finishGoogle(retry, 'Борис Ким · boris.kim@example.com');
   await axe();
   await page.getByRole('button', { name: 'Принять приглашение' }).click();
   await expect(page).toHaveURL(/\/w\/campaign$/);
