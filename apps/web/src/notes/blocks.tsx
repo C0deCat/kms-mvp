@@ -1,10 +1,11 @@
 import { Button, Icon, RecordCard } from '@kms/ui';
-import type { Note, NoteBlock, Workspace } from '@kms/contracts';
+import type { Note, NoteBlock, RecordFilter, Workspace } from '@kms/contracts';
 import { address } from '../scenarios';
 import { pdfPath } from '../discovery/location';
 import { formatPdfRegion, PdfRegionPreview } from '../discovery/pdf-region';
 import { materialPath } from '../workspace/home';
 import { LinkedRecords } from './session';
+import { recordProperties } from '../records/model';
 
 export function newBlock(kind: NoteBlock['kind'] = 'text', text = ''): NoteBlock {
   return { id: crypto.randomUUID(), kind, text };
@@ -18,6 +19,7 @@ export function BlockContent({
   toggleRole,
   download,
   updateRecord,
+  updateFilter,
 }: {
   item: NoteBlock;
   data: Note;
@@ -26,6 +28,7 @@ export function BlockContent({
   toggleRole: () => void;
   download: (id: string, title: string) => void;
   updateRecord: (record: Note['records'][number]) => void;
+  updateFilter?: (filter: RecordFilter) => void;
 }) {
   switch (item.kind) {
     case 'heading':
@@ -104,8 +107,8 @@ export function BlockContent({
       return record ? (
         <RecordCard
           title={record.title}
-          callNumber=""
-          properties={[]}
+          callNumber={record.number ?? ''}
+          properties={recordProperties(record)}
           href={address(materialPath(workspace.id, record.database)) + '#record-' + record.id}
         />
       ) : null;
@@ -115,10 +118,12 @@ export function BlockContent({
         <LinkedRecords
           db={item.target}
           session={item.source}
+          filter={item.filter}
           records={data.records}
           workspace={workspace}
-          canEdit={workspace.role === 'owner'}
+          canEdit={data.canEdit && !item.readOnly && workspace.role === 'owner'}
           onEdit={updateRecord}
+          onFilter={updateFilter}
         />
       ) : null;
     case 'recording':

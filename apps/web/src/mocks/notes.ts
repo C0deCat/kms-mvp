@@ -166,7 +166,16 @@ export function isWorkspaceOwner(workspace: StoredWorkspace, viewer: AccountId) 
   return workspace.memberships[viewer]?.role === 'owner';
 }
 
-export function canOpen(db: Database, workspace: StoredWorkspace, id: string, viewer: AccountId) {
+export function canOpen(
+  db: Database,
+  workspace: StoredWorkspace,
+  id: string,
+  viewer: AccountId,
+): boolean {
+  if (id.startsWith('record:'))
+    return projectedRecords(db, workspace, viewer).some(
+      (item) => item.id === id.slice('record:'.length),
+    );
   const entry = workspace.materials.find((item) => item.id === id);
   if (!entry || !workspace.memberships[viewer] || workspace.memberships[viewer]?.revoked)
     return false;
@@ -240,6 +249,105 @@ export function canReadAttachment(
 
 const records: Note['records'] = [
   {
+    id: 'npc-ilmar',
+    title: 'Илмар Ворс',
+    database: 'npc',
+    session: 'session-14',
+    number: 'НПС-01',
+    body: 'Илмар следит за мостом через Северную переправу.',
+    values: {
+      location: 'Северная переправа',
+      faction: 'Гильдия паромщиков',
+      sessions: '3',
+      'public-sessions': '2',
+      owner: 'Вика',
+      disposition: 'Союзник',
+      meeting: '2026-11-28',
+      secret: 'Ждёт ответ на письмо',
+    },
+  },
+  {
+    id: 'npc-lena',
+    title: 'Лена Край',
+    database: 'npc',
+    session: 'session-14',
+    number: 'НПС-02',
+    body: 'Выдаёт разрешения на перевозку у северных ворот.',
+    values: {
+      location: 'Нижний город',
+      faction: 'Гильдия паромщиков',
+      sessions: '2',
+      owner: 'Борис',
+      disposition: 'Нейтральное',
+      meeting: '2026-11-28',
+    },
+  },
+  {
+    id: 'npc-sal',
+    title: 'Саль Тихий',
+    database: 'npc',
+    session: 'session-14',
+    number: 'НПС-03',
+    values: {
+      location: 'Вейрмут',
+      faction: 'Орден Фонаря',
+      sessions: '1',
+      owner: 'Олег',
+      disposition: 'Нейтральное',
+      meeting: '2026-11-29',
+    },
+  },
+  {
+    id: 'npc-watch',
+    title: 'Ночной дозорный',
+    database: 'npc',
+    session: 'session-14',
+    number: 'НПС-04',
+    values: {
+      location: 'Северная переправа',
+      sessions: '1',
+      owner: 'Вика',
+      disposition: 'Враждебное',
+      meeting: '2026-11-30',
+      secret: 'Знает про тайный ход',
+    },
+  },
+  {
+    id: 'location-crossing',
+    title: 'Северная переправа',
+    database: 'locations',
+    number: 'Л-01',
+    body: 'Переправа через реку к северу от города.',
+  },
+  { id: 'location-lower-city', title: 'Нижний город', database: 'locations', number: 'Л-02' },
+  { id: 'location-weyrmouth', title: 'Вейрмут', database: 'locations', number: 'Л-03' },
+  { id: 'faction-ferry', title: 'Гильдия паромщиков', database: 'factions', number: 'Ф-01' },
+  { id: 'faction-lantern', title: 'Орден Фонаря', database: 'factions', number: 'Ф-02' },
+  {
+    id: 'encounter-letter',
+    title: 'Письмо у моста',
+    database: 'encounters',
+    values: { weight: '3', related: 'npc-ilmar' },
+  },
+  {
+    id: 'encounter-traders',
+    title: 'Торговцы на рассвете',
+    database: 'encounters',
+    values: { weight: '2', related: 'location-crossing' },
+  },
+  {
+    id: 'encounter-patrol',
+    title: 'Гильдейский обход',
+    database: 'encounters',
+    values: { weight: '1', related: 'faction-ferry' },
+  },
+  {
+    id: 'encounter-hidden',
+    title: 'Зов архива',
+    database: 'encounters',
+    values: { weight: '25', related: 'npc-keeper' },
+  },
+  {
     id: 'gm-astrid',
     title: 'Астрид',
     database: 'gm-npc',
@@ -248,10 +356,27 @@ const records: Note['records'] = [
   {
     id: 'npc-mara',
     title: 'Мара Вест',
+    number: 'НПС-05',
+    values: { location: 'Нижний город', disposition: 'Нейтральное' },
     database: 'npc',
     session: 'session-14',
   },
-  { id: 'npc-garen', title: 'Гарен', database: 'npc', session: 'session-14' },
+  {
+    id: 'npc-mara-archive',
+    title: 'Мара Веста',
+    database: 'npc',
+    session: 'session-13',
+    number: 'НПС-07',
+    values: { location: 'Вейрмут' },
+  },
+  {
+    id: 'npc-garen',
+    title: 'Гарен',
+    database: 'npc',
+    session: 'session-14',
+    number: 'НПС-06',
+    values: { disposition: 'Союзник' },
+  },
   {
     id: 'npc-keeper',
     title: 'Хранитель архива',
@@ -271,16 +396,59 @@ const records: Note['records'] = [
     session: 'session-14',
   },
 ];
-export function projectedRecords(db: Database, workspace: StoredWorkspace, viewer: AccountId) {
-  if (workspace.id !== 'campaign') return [];
-  return [...records, ...(db.addedRecords?.[workspace.id] ?? [])]
+function recordEditor(workspace: StoredWorkspace, id: string) {
+  return workspace.id === 'campaign' && id === 'npc-lena' ? ('boris' as const) : undefined;
+}
+
+export function projectedRecords(
+  db: Database,
+  workspace: StoredWorkspace,
+  viewer: AccountId,
+): Note['records'] {
+  const owner = isWorkspaceOwner(workspace, viewer);
+  const allowed = [
+    ...(workspace.id === 'campaign' ? records : []),
+    ...(db.addedRecords?.[workspace.id] ?? []),
+  ]
     .filter(
       (item) =>
         canOpen(db, workspace, item.database, viewer) &&
         (isWorkspaceOwner(workspace, viewer) ||
-          !['npc-keeper', 'faction-archive'].includes(item.id)),
+          !['npc-keeper', 'npc-watch', 'faction-archive', 'encounter-hidden'].includes(item.id)),
     )
-    .map((item) => ({ ...item, title: db.records?.[item.id] ?? item.title }));
+    .map((item) => ({
+      ...item,
+      ...db.recordEdits?.[workspace.id]?.[item.id],
+      title:
+        db.recordEdits?.[workspace.id]?.[item.id]?.title ?? db.records?.[item.id] ?? item.title,
+      values: { ...item.values, ...db.recordEdits?.[workspace.id]?.[item.id]?.values },
+    }));
+  const authorizedIds = new Set(allowed.map((item) => item.id));
+  return allowed.map((item) => {
+    const values = { ...item.values };
+    if (!owner) {
+      delete values.secret;
+      if (values['public-sessions']) values.sessions = values['public-sessions'];
+      for (const property of Object.keys(values)) {
+        if (property.startsWith('custom-')) delete values[property];
+      }
+    }
+    delete values['public-sessions'];
+    if (values.related && !authorizedIds.has(values.related)) delete values.related;
+    if (values.related === undefined && item.database === 'encounters' && !owner)
+      delete values.weight;
+    const session =
+      !item.session || owner || canOpen(db, workspace, item.session, viewer)
+        ? item.session
+        : undefined;
+    return {
+      ...item,
+      canEdit: owner || recordEditor(workspace, item.id) === viewer,
+      session,
+      body: owner ? item.body : undefined,
+      values,
+    };
+  });
 }
 
 export function visibleBlocks(
@@ -302,6 +470,47 @@ export function visibleBlocks(
   });
 }
 
+function publicFilter(
+  group: NonNullable<NoteBlock['filter']>,
+  canReadSession: (id: string) => boolean,
+): NonNullable<NoteBlock['filter']> {
+  return {
+    ...group,
+    conditions: group.conditions.map((condition) => {
+      if ('conditions' in condition) return publicFilter(condition, canReadSession);
+      if (
+        condition.property === 'secret' ||
+        condition.property.startsWith('custom-') ||
+        (condition.property === 'session' && condition.value && !canReadSession(condition.value))
+      ) {
+        return { property: 'restricted', operator: 'это', value: '' };
+      }
+      return condition;
+    }),
+  };
+}
+
+export function recordPage(
+  db: Database,
+  workspace: StoredWorkspace,
+  record: Note['records'][number],
+) {
+  const id = 'record:' + record.id;
+  const key = workspace.id + '/' + id;
+  const exists = !!db.notes?.[key];
+  const stored = readNote(db, workspace, id);
+  const editor = recordEditor(workspace, record.id);
+  if (editor) (stored.grants ??= {})[editor] = 'edit';
+  if (!exists) {
+    const seed =
+      (workspace.id === 'campaign' ? records.find(({ id }) => id === record.id) : undefined) ??
+      db.addedRecords?.[workspace.id]?.find(({ id }) => id === record.id);
+    const body = db.recordEdits?.[workspace.id]?.[record.id]?.body ?? record.body ?? seed?.body;
+    if (body) stored.blocks = [block('body', body)];
+  }
+  return { id, stored };
+}
+
 export function noteProjection(
   db: Database,
   workspace: StoredWorkspace,
@@ -314,6 +523,19 @@ export function noteProjection(
   const owner = canManage(note, viewer);
   const visible = visibleBlocks(db, workspace, note, viewer);
   const blocks = visible.map((item) => {
+    if (item.kind === 'view' && !isWorkspaceOwner(workspace, viewer)) {
+      const canReadSession = (session: string) => canOpen(db, workspace, session, viewer);
+      const source = item.source && canReadSession(item.source) ? item.source : undefined;
+      const filter = item.filter
+        ? publicFilter(item.filter, canReadSession)
+        : item.source && !source
+          ? {
+              operator: 'И' as const,
+              conditions: [{ property: 'restricted', operator: 'это' as const, value: '' }],
+            }
+          : undefined;
+      return { ...item, source, filter };
+    }
     if (item.kind === 'link' && item.target && !canOpen(db, workspace, item.target, viewer)) {
       const deletedFor = db.deletedPages?.[workspace.id + '/' + item.target];
       return {
@@ -387,9 +609,13 @@ export function noteProjection(
     }),
     backlinks: materials.flatMap((entry) => {
       const link = visibleBlocks(db, workspace, readNote(db, workspace, entry.id), viewer).find(
-        (item) => item.kind === 'link' && item.target === id,
+        (item) =>
+          (item.kind === 'link' && item.target === id) ||
+          (id.startsWith('record:') &&
+            item.kind === 'card' &&
+            item.target === id.slice('record:'.length)),
       );
-      return link ? [{ id: entry.id, title: entry.title, context: link.text }] : [];
+      return link ? [{ id: entry.id, title: entry.title, context: link.text || entry.title }] : [];
     }),
   };
 }
@@ -401,6 +627,7 @@ const same = (a: NoteBlock, b: NoteBlock) =>
   JSON.stringify(audienceMembers(a)) === JSON.stringify(audienceMembers(b)) &&
   a.target === b.target &&
   a.source === b.source &&
+  JSON.stringify(a.filter) === JSON.stringify(b.filter) &&
   a.page === b.page &&
   JSON.stringify(a.region) === JSON.stringify(b.region) &&
   a.sourceKind === b.sourceKind &&
@@ -435,6 +662,8 @@ export function mergeNote(
     }
     if (!stored && before) continue;
     const item = { ...proposed, editedAt: update.sentAt };
+    if (stored?.kind === 'view' && !isWorkspaceOwner(workspace, viewer))
+      item.filter = stored.filter;
     if (stored?.unavailable || proposed.unavailable) {
       item.target = stored?.target;
       item.source = stored?.source;
@@ -508,7 +737,19 @@ export function mergeNote(
   ];
 }
 
-export function createSession(db: Database, workspace: StoredWorkspace, viewer: AccountId) {
+export function createSession(
+  db: Database,
+  workspace: StoredWorkspace,
+  viewer: AccountId,
+  options: {
+    blank?: boolean;
+    introduction?: string;
+    date?: string;
+    status?: string;
+    values?: Record<string, string>;
+    copyId?: string;
+  } = {},
+) {
   const number =
     Math.max(
       13,
@@ -518,12 +759,32 @@ export function createSession(db: Database, workspace: StoredWorkspace, viewer: 
     ) + 1;
   const id = 'session-' + crypto.randomUUID();
   const title = 'Сессия ' + number;
-  workspace.materials.push({ id, title, category: 'pages', icon: 'page' });
+  workspace.materials.push({
+    id,
+    title,
+    category: 'pages',
+    icon: 'page',
+    sessionDate: options.date,
+    sessionStatus: options.status ?? 'Запланирована',
+    sessionValues: options.values,
+  });
+  const original = options.copyId ? readNote(db, workspace, options.copyId) : undefined;
   (db.notes ??= {})[workspace.id + '/' + id] = {
     owner: viewer,
     access: 'inherit',
     session: number,
-    blocks: outline(number, id),
+    blocks: original
+      ? structuredClone(original.blocks).map((item) => ({
+          ...item,
+          text: item.kind === 'recording' ? 'Сессия ' + number + ' · аудиозапись' : item.text,
+          source: item.kind === 'view' && item.source === options.copyId ? id : item.source,
+        }))
+      : options.blank
+        ? []
+        : [
+            ...(options.introduction ? [block('template-introduction', options.introduction)] : []),
+            ...outline(number, id),
+          ],
   };
   return { id, title };
 }

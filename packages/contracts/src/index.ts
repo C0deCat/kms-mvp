@@ -18,6 +18,9 @@ export const material = z.object({
   icon: z.string(),
   count: z.number().optional(),
   indent: z.boolean().optional(),
+  sessionDate: z.string().optional(),
+  sessionStatus: z.string().optional(),
+  sessionValues: z.record(z.string(), z.string()).optional(),
 });
 export const workspace = workspaceSummary.extend({
   established: z.boolean(),
@@ -34,7 +37,9 @@ export const savePage = z.object({ body: z.string().max(100000) });
 export const pageContent = material.extend({
   body: z.string(),
   note: note.optional(),
-  passage: z.object({ title: z.string(), text: z.string(), label: z.string().optional() }).optional(),
+  passage: z
+    .object({ title: z.string(), text: z.string(), label: z.string().optional() })
+    .optional(),
   pdfFiles: z.array(z.object({ id: z.string(), title: z.string() })).optional(),
 });
 
@@ -81,6 +86,18 @@ export type Workspace = z.infer<typeof workspace>;
 export type WorkspaceSummary = z.infer<typeof workspaceSummary>;
 export type WorkspaceTemplate = z.infer<typeof workspaceTemplate>;
 export type Material = z.infer<typeof material>;
+export function sessionRow(entry: Material) {
+  return {
+    id: entry.id,
+    title: entry.title,
+    database: 'sessions',
+    values: {
+      ...entry.sessionValues,
+      date: entry.sessionDate ?? (entry.id === 'session-14' ? '2026-11-30' : ''),
+      status: entry.sessionStatus ?? 'Запланирована',
+    },
+  };
+}
 export type Invitation = z.infer<typeof invitation>;
 export type CreateWorkspace = z.infer<typeof createWorkspace>;
 export type ApiFailure = z.infer<typeof apiError>;

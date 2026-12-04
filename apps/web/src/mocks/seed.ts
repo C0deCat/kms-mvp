@@ -1,4 +1,4 @@
-import type { AccountId, FragmentComment, Material, WorkspaceTemplate } from '@kms/contracts';
+import type { AccountId, FragmentComment, Material, Note, WorkspaceTemplate } from '@kms/contracts';
 
 export const accounts = {
   owner: { id: 'owner', name: 'Вика', email: 'vika@example.com' },
@@ -38,6 +38,7 @@ export type Database = NotesState & {
   pages: Record<string, string>;
   createRequests: Record<string, string>;
   failedCreates: AccountId[];
+  recordEdits?: Record<string, Record<string, Pick<Note['records'][number], 'title' | 'values' | 'body'>>>;
   pdfComments?: Record<string, (FragmentComment & { account: AccountId })[]>;
   failedPdfComments?: string[];
 };
@@ -148,6 +149,9 @@ const campaign: StoredMaterial[] = [
   {
     id: 'session-14',
     title: 'Сессия 14 · Затопленный архив',
+    sessionDate: '2026-11-30',
+    sessionStatus: 'Запланирована',
+    sessionValues: { location: 'Северная переправа', participants: 'Вика, Борис, Аня' },
     category: 'pages',
     icon: 'page',
   },

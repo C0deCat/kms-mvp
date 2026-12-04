@@ -47,6 +47,7 @@ export interface SplitButtonProps {
   menuLabel?: string;
   href?: string;
   menuHref?: string;
+  onMenu?: () => void;
   expanded?: boolean;
   onClick?: () => void;
 }
@@ -225,12 +226,16 @@ export type DataTableCell =
       href?: string | null;
       icon?: string;
       dateTime?: string;
+      onOpen?: React.MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
+      openId?: string;
     };
 
 export interface DataTableProps {
   label?: string;
   layout?: 'phone';
-  columns: { label: string; icon?: string; href?: string; onOpen?: () => void }[];
+  columns: { label: string; icon?: string; href?: string; onOpen?: () => void; width?: number; onResize?: (width: number) => void }[];
+  wrap?: boolean;
+  groupLabels?: Record<number, string>;
   rows: DataTableCell[][];
   count?: number;
   newLabel?: string;
@@ -252,7 +257,13 @@ export interface DatabaseControls {
   onSelectAll?: React.ChangeEventHandler<HTMLInputElement>;
   onSelectRow?: (index: number, selected: boolean) => void;
   search?: string;
-  tabs?: { label: string; href?: string; active?: boolean }[];
+  onSearch?: (value: string) => void;
+  selection?: {
+    clearHref?: string;
+    onClear?: () => void;
+    actions: { label: string; href?: string; onClick?: () => void }[];
+  };
+  tabs?: { label: string; href?: string; active?: boolean; onClick?: () => void }[];
   tools?: {
     label: string;
     icon?: string;
@@ -263,10 +274,13 @@ export interface DatabaseControls {
   }[];
   filters?: { label: string; onClick?: () => void }[];
   clearHref?: string;
+  onClearFilters?: () => void;
   newLabel?: string;
   newHref?: string;
   menuHref?: string;
   menuOpen?: boolean;
+  onNew?: () => void;
+  onTemplates?: () => void;
   calculations?: ({ label: string; value: string | number } | null)[];
 }
 
@@ -1257,6 +1271,9 @@ export interface DatabaseFilterCondition {
   value: string;
   values?: FieldOption[];
   onRemove?: () => void;
+  onProperty?: (value: string) => void;
+  onOperator?: (value: string) => void;
+  onValue?: (value: string) => void;
 }
 
 export interface DatabaseFilterGroup {
@@ -1264,6 +1281,8 @@ export interface DatabaseFilterGroup {
   conditions: (DatabaseFilterCondition | DatabaseFilterGroup)[];
   onAdd?: () => void;
   onAddGroup?: () => void;
+  onOperator?: (value: 'И' | 'ИЛИ') => void;
+  onRemove?: () => void;
 }
 
 export interface FilterBuilderProps {
@@ -1300,6 +1319,7 @@ export interface PropertyListProps {
   layout?: 'phone';
   label?: string;
   editable?: boolean;
+  hideAdd?: boolean;
   addHref?: string;
   onAdd?: () => void;
   items: {
@@ -1309,6 +1329,8 @@ export interface PropertyListProps {
     visibility?: 'always' | 'whenFilled' | 'hidden';
     locked?: boolean;
     editHref?: string;
+    onEdit?: () => void;
+    editor?: React.ReactNode;
     editing?: PropertyValueEditor;
   }[];
 }
@@ -1322,20 +1344,29 @@ export interface RecordPeekProps {
   resizing?: boolean;
   save?: 'saving' | 'saved' | 'offline';
   breadcrumbs?: { text: string; href?: string }[];
+  headerStart?: React.ReactNode;
   expandHref?: string;
   closeHref?: string;
   onExpand?: () => void;
   onClose?: () => void;
+  titleRef?: React.Ref<HTMLHeadingElement>;
+  expanded?: boolean;
+  onResizeKeyDown?: React.KeyboardEventHandler<HTMLDivElement>;
+  onResizePointerDown?: React.PointerEventHandler<HTMLDivElement>;
+  onResizePointerMove?: React.PointerEventHandler<HTMLDivElement>;
+  onResizePointerUp?: React.PointerEventHandler<HTMLDivElement>;
   children?: React.ReactNode;
 }
 
 export interface TemplateMenuProps {
   layout?: 'phone';
   blankHref?: string;
+  onBlank?: () => void;
+  onCreateTemplate?: () => void;
   editHref?: string;
   readOnly?: boolean;
   createTemplateHref?: string;
-  items: { name: string; createHref?: string; editHref?: string }[];
+  items: { name: string; createHref?: string; editHref?: string; onCreate?: () => void; onEdit?: () => void }[];
 }
 
 /** Screen 9 (ADR 0048–0050). */

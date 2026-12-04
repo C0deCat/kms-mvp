@@ -16,6 +16,7 @@
     label: 'НПС', tabs: [{ label: 'Сессия 14', active: true }, { label: 'Союзники' }],
     tools: [{ label: 'Фильтр', icon: 'filter' }, { label: 'Сортировка', icon: 'list' }],
     selectable: true, selectedRows: [0], openRow: 0, addProperty: true, newLabel: 'Новая',
+    selection: { actions: [{ label: 'Изменить свойство' }, { label: 'Дублировать' }] },
     filters: [{ label: 'Сессия: Сессия 14' }], calculations: [{ label: 'Количество', value: 1 }, null, { label: 'Сумма', value: 3 }]
   };
   ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null,

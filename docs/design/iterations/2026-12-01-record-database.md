@@ -66,3 +66,32 @@ After the fix, `design:check` reported 141 artboards with zero errors, and all 2
 ## Open Findings
 
 [F-18](../../plans/open-findings.md) now also covers relation chips that wrap in `DataTable`. The linked Session 14 destinations are included in the next screen 8 phase.
+
+## Second iteration · Selection bar
+
+### Scenario and baseline
+
+In the Session 14 NPC view, Vika selects the records she can see, edits a property for the selection, duplicates records, or leaves selection. Boris opens the same view with reader access. Baseline `7eed82b`. The affected boards are [desktop Selected](../../../design/canvas/project/DS-Database-Selected.dc.html) and [phone Selected](../../../design/canvas-phone/project/DS-Database-Phone-Selected.dc.html).
+
+### Shaping
+
+The Impeccable project context and the existing artboards set the visual baseline. The control copy names the operations in place. The same Catalog pattern sits above the desktop table and stays at the bottom of the phone list. [ADR 0064](../../decisions/0064-record-selection-actions.md)
+
+### Independent review and acceptance
+
+The first independent review found that the clear label extended beyond its button and that the phone frame cropped the control. It also identified a missing mixed state on the desktop header checkbox. The repeat review accepted the re-rendered 1440 × 890 desktop and 390 × 1722 phone boards. It checked visible action targets, the two checked rows, the matching count, the mixed state, and the absence of selection controls in the reader boards.
+
+**Verdict: Accepted** for the selection design, with no remaining F-24 visual findings. The desktop dialogue is covered by S04-B2. The phone board shows the active state, with long-press entry and the bulk interaction still specified for phone release. [Phone selection specification](2026-12-02-phone-databases.md#specified-behavior)
+
+## Prototype acceptance
+
+The Phase 5 review compares the desktop prototype with the approved Screen 4 table, selected state, filters, templates, weighted draw, and owner and player peeks. The design baseline is `7eed82b`. The [acceptance matrix](../../prototype/acceptance-matrix.md) lists the Chromium and Firefox traces for S04-B1 through S04-B8. The local screenshots `database-selection.png`, `database-editable-peek.png`, `database-reader-peek.png` and `weighted-draw.png` are in the corresponding Playwright result folders. They were compared with [Selected](../../../design/canvas/project/DS-Database-Selected.dc.html), [Peek](../../../design/canvas/project/DS-Database-Peek.dc.html), [Player Peek](../../../design/canvas/project/DS-Database-PlayerPeek.dc.html) and [Random Draw](../../../design/canvas/project/DS-Database-RandomDraw.dc.html).
+
+| Registry | Dialogue checked |
+| --- | --- |
+| S04-B1, S04-B7 | Open the non-modal peek by keyboard, edit the Tiptap body, expand with the edit and scroll intact, reload, then return to the row with its focus, selection and table context. |
+| S04-B2, S04-B3 | Apply nested conditions, save a named view, wrap and group rows, reach the calculation footer, change sort and property order beside the peek, and create two records from successive template versions. Select-all applies only to the visible rows. Cancel, edit and duplicate are distinct selection actions. |
+| S04-B4, S04-B8 | Compare owner and reader table, search and draw data. Check a denied write and a granted write on Lena's card. The reader has no editing controls or private metadata. |
+| S04-B5, S04-B6 | Make one weighted draw and check the unavailable state and explanation. Resize the peek with both pointer and keyboard, check both bounds and reopen it under two accounts. |
+
+The implementation uses the existing live workspace sidebar and seeded material names. The review found overlapping labels in the first prototype table capture. Explicit column widths and label overflow were corrected before the repeat check. The independent review also led to applying the same privacy projection to direct Session reads and suppressing inaccessible legacy filter values. Phone gestures and interactions remain specified for the phone release.

@@ -50,7 +50,6 @@ body{margin:0;background:var(--ground)}
 <div style="position: relative">
     <x-import component-from-global-scope="Kms.DataTable" columns="{{columns}}" rows="{{rows}}" database="{{database}}" flush="{{no}}"></x-import>
 </div>
-    <x-import component-from-global-scope="Kms.StatusLine">Выбрано записей: 2</x-import>
   </div>
   </main>
 </div>
@@ -305,7 +304,18 @@ class Component extends DCLogic {
         "selectedRows": [
           0,
           1
-        ]
+        ],
+        "selection": {
+          "clearHref": "#artboard-DS-Database-Table",
+          "actions": [
+            {
+              "label": "Изменить свойство"
+            },
+            {
+              "label": "Дублировать"
+            }
+          ]
+        }
       }
     };
   }

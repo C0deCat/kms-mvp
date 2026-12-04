@@ -155,18 +155,6 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.note-sessions {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-}
-.note-sessions > div {
-  flex: 1;
-  min-width: 0;
-}
-.note-session-peek .kms-recordpeek {
-  width: 100%;
-}
 .note-unresolved {
   text-decoration-style: dashed;
 }
@@ -185,10 +173,4 @@
   text-align: end;
   font-size: 0.85rem;
   color: var(--muted-text, #4b5661);
-}
-
-.note-sessions .kms-table {
-  width: 100%;
-  min-width: 0;
-  table-layout: fixed;
 }

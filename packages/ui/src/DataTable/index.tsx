@@ -17,7 +17,7 @@ export function renderCell(c: DataTableCell | undefined) {
   switch (c.kind) {
     case 'title':
       return (
-        <a href={c.href || '#'} className={'kms-table__title'} title={c.text}>
+        <a href={c.href || '#'} onClick={c.onOpen} className={'kms-table__title'} title={c.text}>
           <Icon name={c.icon || 'user'} size={16} color={'var(--navy)'} strokeWidth={1.5} />
           <span className={'kms-table__title-text'}>{c.text}</span>
         </a>
@@ -47,11 +47,19 @@ export function tableSelection(
   label: string,
   checked?: boolean,
   onChange?: React.ChangeEventHandler<HTMLInputElement>,
+  mixed?: boolean,
 ) {
   return (
     <label className={'kms-db__check'}>
       <input
         type={'checkbox'}
+        ref={
+          mixed === undefined
+            ? undefined
+            : (input) => {
+                if (input) input.indeterminate = mixed;
+              }
+        }
         aria-label={label}
         checked={onChange ? !!checked : undefined}
         defaultChecked={onChange ? undefined : checked}
@@ -71,6 +79,14 @@ export function databaseControls(db: DatabaseControls, phone = false) {
               <a
                 key={tab.label}
                 href={tab.href || '#'}
+                onClick={
+                  tab.onClick
+                    ? (event) => {
+                        event.preventDefault();
+                        tab.onClick?.();
+                      }
+                    : undefined
+                }
                 aria-current={tab.active ? 'page' : undefined}
               >
                 {tab.label}
@@ -86,6 +102,9 @@ export function databaseControls(db: DatabaseControls, phone = false) {
               hideLabel={true}
               placeholder={'Поиск в базе'}
               value={db.search}
+              controlled={!!db.onSearch}
+              autoFocus={!!db.onSearch}
+              onChange={db.onSearch ? (event) => db.onSearch?.(event.target.value) : undefined}
             />
           ) : null}
           {(db.tools || []).map(function (tool) {
@@ -107,7 +126,13 @@ export function databaseControls(db: DatabaseControls, phone = false) {
             );
           })}
           {!db.readOnly && db.newLabel ? (
-            <SplitButton href={db.newHref} menuHref={db.menuHref} expanded={db.menuOpen}>
+            <SplitButton
+              href={db.newHref}
+              menuHref={db.menuHref}
+              expanded={db.menuOpen}
+              onClick={db.onNew}
+              onMenu={db.onTemplates}
+            >
               {db.newLabel}
             </SplitButton>
           ) : null}
@@ -122,14 +147,45 @@ export function databaseControls(db: DatabaseControls, phone = false) {
               </Chip>
             );
           })}
-          {db.clearHref ? (
-            <Button size={'sm'} variant={'text'} href={db.clearHref}>
+          {db.clearHref || db.onClearFilters ? (
+            <Button size={'sm'} variant={'text'} href={db.clearHref} onClick={db.onClearFilters}>
               {'Сбросить фильтры'}
             </Button>
           ) : null}
         </div>
       ) : null}
     </Fragment>
+  );
+}
+
+export function DatabaseSelection({ db }: { db: DatabaseControls }) {
+  const count = db.selectedRows?.length ?? 0;
+  if (!count || db.readOnly || !db.selection) return null;
+  return (
+    <div className="kms-db__selection-bar" role="group" aria-label="Выбранные записи">
+      <span role="status">Выбрано записей: {count}</span>
+      <div className="kms-actions">
+        {db.selection.actions.map((action) => (
+          <Button
+            key={action.label}
+            size="sm"
+            variant="secondary"
+            href={action.href}
+            onClick={action.onClick}
+          >
+            {action.label}
+          </Button>
+        ))}
+        <Button
+          size="sm"
+          variant="text"
+          href={db.selection.clearHref}
+          onClick={db.selection.onClear}
+        >
+          Отменить выбор
+        </Button>
+      </div>
+    </div>
   );
 }
 
@@ -179,7 +235,7 @@ export function DataTable(props: DataTableProps) {
       aria-label={tableLabel}
     >
       <table
-        className={'kms-table kms-record-table'}
+        className={cx('kms-table kms-record-table', props.wrap && 'kms-record-table--wrap')}
         style={props.minWidth ? { minWidth: props.minWidth } : undefined}
         aria-label={tableLabel}
       >
@@ -191,6 +247,7 @@ export function DataTable(props: DataTableProps) {
                   'Выбрать все видимые записи',
                   db.selectedRows && rows.length > 0 && db.selectedRows.length === rows.length,
                   db.onSelectAll,
+                  !!(db.selectedRows?.length && db.selectedRows.length < rows.length),
                 )}
               </th>
             ) : null}
@@ -199,6 +256,7 @@ export function DataTable(props: DataTableProps) {
                 <th
                   key={i}
                   scope={'col'}
+                  style={c.width ? { minWidth: c.width, width: c.width } : undefined}
                   className={cx(
                     'kms-record-table__col--' + kinds[i],
                     i === 0 && 'kms-db__titlecell',
@@ -213,13 +271,43 @@ export function DataTable(props: DataTableProps) {
                       onClick={c.onOpen}
                       ariaLabel={'Свойство: ' + c.label}
                     >
-                      {c.label}
+                      <span className="kms-record-table__column-label">{c.label}</span>
                     </Button>
                   ) : (
                     <span>
                       {c.icon ? <Icon name={c.icon} size={14} /> : null}
                       {c.label}
                     </span>
+                  )}
+                  {c.onResize && (
+                    <button
+                      type="button"
+                      className="kms-db__column-resize"
+                      aria-label={'Ширина свойства: ' + c.label}
+                      onPointerDown={(event) => {
+                        event.currentTarget.setPointerCapture(event.pointerId);
+                        event.currentTarget.dataset.start = String(event.clientX);
+                        event.currentTarget.dataset.width = String(
+                          event.currentTarget.parentElement?.getBoundingClientRect().width ?? 140,
+                        );
+                      }}
+                      onPointerMove={(event) => {
+                        if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+                        c.onResize?.(
+                          Number(event.currentTarget.dataset.width) +
+                            event.clientX -
+                            Number(event.currentTarget.dataset.start),
+                        );
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                        event.preventDefault();
+                        c.onResize?.(
+                          (event.currentTarget.parentElement?.getBoundingClientRect().width ??
+                            140) + (event.key === 'ArrowRight' ? 16 : -16),
+                        );
+                      }}
+                    />
                   )}
                 </th>
               );
@@ -245,73 +333,83 @@ export function DataTable(props: DataTableProps) {
             var selected = !!(selectable && (db?.selectedRows || []).indexOf(i) >= 0);
             var open = db && db.openRow === i;
             return (
-              <tr
-                key={i}
-                data-selected={selected ? '' : undefined}
-                data-open={open ? '' : undefined}
-              >
-                {db && selectable ? (
-                  <td className={'kms-db__selection'}>
-                    {tableSelection(
-                      'Выбрать «' + title + '»',
-                      selected,
-                      db.onSelectRow
-                        ? function (e) {
-                            db?.onSelectRow?.(i, e.target.checked);
-                          }
-                        : undefined,
-                    )}
-                  </td>
-                ) : null}
-                {r.map(function (c, j) {
-                  var cell = renderCell(c);
-                  if (typeof c === 'string' && c.length > 18) {
-                    cell = (
-                      <span className={'kms-record-table__text'} title={c} tabIndex={0}>
-                        {c}
-                      </span>
-                    );
-                  }
-                  if (
-                    db &&
-                    j === 0 &&
-                    first &&
-                    typeof first === 'object' &&
-                    first.kind === 'title'
-                  ) {
-                    cell = (
-                      <div className={'kms-db__title'}>
-                        {cell}
-                        <span className={'kms-db__open'}>
-                          <Button
-                            size={'sm'}
-                            variant={'ghost'}
-                            icon={'externalLink'}
-                            iconOnly={true}
-                            className={'kms-db__open-button'}
-                            href={first.href ?? undefined}
-                            ariaLabel={'Открыть «' + title + '»'}
-                          >
-                            {'Открыть'}
-                          </Button>
-                        </span>
-                      </div>
-                    );
-                  }
-                  return (
-                    <td
-                      key={j}
-                      className={cx(
-                        'kms-record-table__col--' + kinds[j],
-                        j === 0 && 'kms-db__titlecell',
-                      )}
+              <Fragment key={i}>
+                {props.groupLabels?.[i] !== undefined && (
+                  <tr>
+                    <th
+                      className="kms-db__group"
+                      scope="row"
+                      colSpan={cols.length + Number(!!selectable) + Number(!!extend)}
                     >
-                      {cell}
+                      {props.groupLabels[i]}
+                    </th>
+                  </tr>
+                )}
+                <tr data-selected={selected ? '' : undefined} data-open={open ? '' : undefined}>
+                  {db && selectable ? (
+                    <td className={'kms-db__selection'}>
+                      {tableSelection(
+                        'Выбрать «' + title + '»',
+                        selected,
+                        db.onSelectRow
+                          ? function (e) {
+                              db?.onSelectRow?.(i, e.target.checked);
+                            }
+                          : undefined,
+                      )}
                     </td>
-                  );
-                })}
-                {extend ? <td /> : null}
-              </tr>
+                  ) : null}
+                  {r.map(function (c, j) {
+                    var cell = renderCell(c);
+                    if (typeof c === 'string' && c.length > 18) {
+                      cell = (
+                        <span className={'kms-record-table__text'} title={c} tabIndex={0}>
+                          {c}
+                        </span>
+                      );
+                    }
+                    if (
+                      db &&
+                      j === 0 &&
+                      first &&
+                      typeof first === 'object' &&
+                      first.kind === 'title'
+                    ) {
+                      cell = (
+                        <div className={'kms-db__title'}>
+                          {cell}
+                          <span className={'kms-db__open'} id={first.openId}>
+                            <Button
+                              size={'sm'}
+                              variant={'ghost'}
+                              icon={'externalLink'}
+                              iconOnly={true}
+                              className={'kms-db__open-button'}
+                              href={first.href ?? undefined}
+                              onClick={first.onOpen}
+                              ariaLabel={'Открыть «' + title + '»'}
+                            >
+                              {'Открыть'}
+                            </Button>
+                          </span>
+                        </div>
+                      );
+                    }
+                    return (
+                      <td
+                        key={j}
+                        className={cx(
+                          'kms-record-table__col--' + kinds[j],
+                          j === 0 && 'kms-db__titlecell',
+                        )}
+                      >
+                        {cell}
+                      </td>
+                    );
+                  })}
+                  {extend ? <td /> : null}
+                </tr>
+              </Fragment>
             );
           })}
         </tbody>
@@ -335,7 +433,13 @@ export function DataTable(props: DataTableProps) {
                 {!db.readOnly ? (
                   <tr>
                     <td colSpan={cols.length + Number(!!selectable) + Number(!!extend)}>
-                      <Button size={'sm'} variant={'text'} icon={'plus'} href={db.newHref}>
+                      <Button
+                        size={'sm'}
+                        variant={'text'}
+                        icon={'plus'}
+                        href={db.newHref}
+                        onClick={db.onNew}
+                      >
                         {props.newLabel || 'Новая запись'}
                       </Button>
                     </td>
@@ -347,7 +451,11 @@ export function DataTable(props: DataTableProps) {
                     {cols.map(function (col, i) {
                       var result = calculations[i];
                       return (
-                        <td key={i} className={'kms-db__calc'}>
+                        <td
+                          key={i}
+                          className={'kms-db__calc'}
+                          tabIndex={db?.onSearch && result ? 0 : undefined}
+                        >
                           {result ? (
                             <Fragment>
                               {result.label} <b>{result.value}</b>
@@ -370,6 +478,7 @@ export function DataTable(props: DataTableProps) {
   return (
     <div className={'kms-db'}>
       {databaseControls(db)}
+      <DatabaseSelection db={db} />
       {table}
       {props.children}
     </div>

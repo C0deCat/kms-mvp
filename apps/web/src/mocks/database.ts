@@ -40,7 +40,13 @@ export function resetDatabase() {
   return transaction((state) =>
     Object.assign(
       state,
-      { notes: undefined, files: undefined, records: undefined, addedRecords: undefined },
+      {
+        notes: undefined,
+        files: undefined,
+        records: undefined,
+        addedRecords: undefined,
+        recordEdits: undefined,
+      },
       seed(),
     ),
   );

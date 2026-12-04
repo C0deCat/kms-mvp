@@ -55,6 +55,7 @@ Each phase closes after the following checks and records are complete. [ADR 0061
   - tables, views, AND/OR filters, the editable and resizable peek, templates and weighted draws;
   - apply the shared peek, session table and template controls, filter builder, and record presentation to the Phase 4 Session Plan findings F-27, F-35, F-36, and F-39;
   - tests and acceptance of S04.
+  - The selection iteration uses `DS-Database-Selected` and `DS-Database-Phone-Selected` against `7eed82b`. Accept the clearance and bulk actions, and compare the desktop prototype owner and reader paths with the local boards.
 - [ ] Phase 6. Screens 5, 10 and 11:
   - uploads, OCR, file access and the panel;
   - helper pairing, routes, progress and retries;
@@ -68,6 +69,7 @@ Each phase closes after the following checks and records are complete. [ADR 0061
   - the Notion import;
   - review Phase 2 and 3 acceptance evidence against the current criteria and walk through scenarios that lack the required evidence;
   - resolve F-41 from Phase 3. Check PDF contents during loading, after rendering, and with a selection. Verify mouse expansion separately from navigation, nested keyboard paths, pinning, and focus restoration;
+  - recheck the second-tab Firefox service-worker startup reported in F-44;
   - the desktop parts of MVP validation scenarios 1 to 15 as end-to-end tests;
   - a summary acceptance, the design status at Ready, and `$doc-gardening`.
 
@@ -106,6 +108,7 @@ The pre-Phase-5 follow-up closed F-40, F-42, and F-43. Chromium passed 63 tests 
 - [ADR 0061](../../decisions/0061-prototype-phase-design-acceptance.md). Phase acceptance compares the running prototype with approved design and verifies the specifications used to accept the artboards.
 - [ADR 0062](../../decisions/0062-prototype-browser-and-interaction-evidence.md). Browser evidence covers Chromium and affected Firefox scenarios, separate input paths and intermediate states.
 - [ADR 0063](../../decisions/0063-note-editor-continuation.md). An editable note ends in one continuation line for the next editing action.
+- [ADR 0064](../../decisions/0064-record-selection-actions.md). A shared selection bar exposes the count, clear action, property editing and duplication for editable selections.
 
 ## Next Step
 

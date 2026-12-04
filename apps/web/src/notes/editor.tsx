@@ -22,7 +22,9 @@ import { Picker, type Choice } from './picker';
 import { positionNotePopover } from './popover';
 import { InsertField, InsertFile } from './insert';
 import { blockMime, copyToken, pastedBlock } from './references';
-import { LinkedRecords, SessionProperties } from './session';
+import { SessionProperties } from './session';
+import { RecordFilters } from '../records/filter';
+import { columnsFor, recordProperties, sessionFilter } from '../records/model';
 import { useNoteSave } from './save';
 import { NoteText } from './text';
 import './styles.css';
@@ -113,41 +115,6 @@ function updateRecords(records: Note['records'], record: Note['records'][number]
     : [...records, record];
 }
 
-export function DatabaseRecords({
-  source,
-  data,
-  workspace,
-}: {
-  source: string;
-  data: Note;
-  workspace: Workspace;
-}) {
-  const [records, setRecords] = useState(data.records);
-  const selected = records.find(
-    (item) => item.database === source && location.hash === '#record-' + item.id,
-  );
-  const activeRecord = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    activeRecord.current?.focus();
-  }, [selected?.id]);
-  return (
-    <>
-      {selected && (
-        <h2 id={'record-' + selected.id} ref={activeRecord} tabIndex={-1}>
-          {selected.title}
-        </h2>
-      )}
-      <LinkedRecords
-        db={source}
-        workspace={workspace}
-        records={records}
-        canEdit={workspace.role === 'owner'}
-        onEdit={(record) => setRecords((current) => updateRecords(current, record))}
-      />
-    </>
-  );
-}
-
 export function NoteEditor({
   initial,
   title,
@@ -155,8 +122,12 @@ export function NoteEditor({
   workspace,
   path,
   onAccessLost,
+  embedded = false,
+  onSaveState,
 }: {
   initial: Note;
+  embedded?: boolean;
+  onSaveState?: (state?: 'saved' | 'saving' | 'offline') => void;
   title: string;
   id: string;
   workspace: Workspace;
@@ -167,6 +138,9 @@ export function NoteEditor({
   const { document: data, blocks, latest } = save;
   const query = useQueryClient();
   const editable = data.canEdit;
+  useEffect(() => {
+    onSaveState?.(editable && !save.error ? save.state : undefined);
+  }, [editable, onSaveState, save.error, save.state]);
   const [draftTail, setDraftTail] = useState(() => newBlock());
   const savedTail = emptyTail(blocks);
   const editorBlocks = editable && !savedTail ? [...blocks, draftTail] : blocks;
@@ -178,6 +152,9 @@ export function NoteEditor({
   const [access, setAccess] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const [source, setSource] = useState('npc');
+  const [linkedFilter, setLinkedFilter] = useState(() =>
+    sessionFilter(initial.session ? id : undefined),
+  );
   const [privateFile, setPrivateFile] = useState(false);
   const [upload, setUpload] = useState<{
     name: string;
@@ -301,7 +278,10 @@ export function NoteEditor({
       return;
     }
     trigger.current = element ?? null;
-    if (type === 'view') setSource('npc');
+    if (type === 'view') {
+      setSource('npc');
+      setLinkedFilter(sessionFilter(data.session ? id : undefined));
+    }
     setPopup({ type, id: target, at });
   }
 
@@ -334,6 +314,10 @@ export function NoteEditor({
       kind === 'link' ||
       kind === 'file'
     ) {
+      if (kind === 'view') {
+        setSource('npc');
+        setLinkedFilter(sessionFilter(data.session ? id : undefined));
+      }
       setPopup({ ...popup, type: kind });
       return;
     }
@@ -668,6 +652,15 @@ export function NoteEditor({
             id: record.id,
             label: record.title,
             icon: 'card',
+            group: workspace.materials.find((entry) => entry.id === record.database)?.title,
+            hint: [
+              record.number,
+              ...recordProperties(record)
+                .slice(0, 2)
+                .map(({ value }) => value),
+            ]
+              .filter(Boolean)
+              .join(' · '),
           }))}
           empty="Нет подходящих записей"
           accept={(target) => {
@@ -692,7 +685,7 @@ export function NoteEditor({
               onChange={(event) => setSource(event.target.value)}
             >
               {workspace.materials
-                .filter((entry) => ['npc', 'factions', 'gm-npc'].includes(entry.id))
+                .filter((entry) => entry.category === 'databases' && entry.id !== 'sessions')
                 .map((entry) => (
                   <option key={entry.id} value={entry.id}>
                     {entry.title}
@@ -701,23 +694,28 @@ export function NoteEditor({
             </select>
           </label>
           {data.session && <p className="kms-note">Фильтр: текущая сессия</p>}
-          <div className="kms-actions">
-            <Button
-              onClick={() => {
-                insert(item.id, {
-                  ...newBlock('view'),
-                  target: source,
-                  source: data.session ? id : undefined,
-                });
-                close();
-              }}
-            >
-              Применить
-            </Button>
-            <Button variant="secondary" onClick={() => close()}>
-              Отмена
-            </Button>
-          </div>
+          <RecordFilters
+            draft={linkedFilter}
+            columns={columnsFor(source, workspace.role === 'owner')}
+            sessions={workspace.materials
+              .filter((entry) => entry.id.startsWith('session-'))
+              .map((entry) => ({ value: entry.id, label: entry.title }))}
+            onChange={setLinkedFilter}
+            onCancel={() => {
+              setLinkedFilter(sessionFilter(data.session ? id : undefined));
+              close();
+            }}
+            onApply={() => {
+              insert(item.id, {
+                ...newBlock('view'),
+                target: source,
+                source: data.session ? id : undefined,
+                filter: linkedFilter,
+              });
+              setLinkedFilter(sessionFilter(data.session ? id : undefined));
+              close();
+            }}
+          />
         </div>
       );
     if (popup.type === 'audience')
@@ -848,6 +846,13 @@ export function NoteEditor({
   const readerLabel = editable ? 'Доступ' : 'Может читать';
   const sourceDenied = replacement?.unavailable;
   const openedFromSessions = data.session && new URLSearchParams(location.search).has('sessions');
+  useEffect(() => {
+    if (!openedFromSessions || embedded) return;
+    const key = 'kms:session-page-scroll:' + location.pathname;
+    const offset = Number(sessionStorage.getItem(key));
+    sessionStorage.removeItem(key);
+    if (offset > 0) requestAnimationFrame(() => window.scrollTo(0, offset));
+  }, [embedded, openedFromSessions]);
   return (
     <div className="note-page" ref={root}>
       {openedFromSessions && (
@@ -862,32 +867,45 @@ export function NoteEditor({
           К списку сессий
         </Button>
       )}
-      <PageHeader
-        title={title}
-        access={false}
-        menu={false}
-        save={editable && !save.error ? save.state : undefined}
-        breadcrumbs={[
-          { text: workspace.name, href: address(homePath(workspace.id)) },
-          ...(parent ? [{ text: parent.title, href: href(parent.id) }] : []),
-          { text: title },
-        ]}
-        actions={
-          <Button
-            size="sm"
-            variant="secondary"
-            icon="users"
-            hasPopup="dialog"
-            expanded={access}
-            onClick={(event) => {
-              accessTrigger.current = event.currentTarget;
-              setAccess(!access);
-            }}
-          >
-            {readerLabel}
-          </Button>
-        }
-      />
+      {!embedded && (
+        <PageHeader
+          title={title}
+          access={false}
+          menu={false}
+          save={editable && !save.error ? save.state : undefined}
+          breadcrumbs={[
+            { text: workspace.name, href: address(homePath(workspace.id)) },
+            ...(parent ? [{ text: parent.title, href: href(parent.id) }] : []),
+            { text: title },
+          ]}
+          actions={
+            <Button
+              size="sm"
+              variant="secondary"
+              icon="users"
+              hasPopup="dialog"
+              expanded={access}
+              onClick={(event) => {
+                accessTrigger.current = event.currentTarget;
+                setAccess(!access);
+              }}
+            >
+              {readerLabel}
+            </Button>
+          }
+        />
+      )}
+      {embedded && editable && (!onSaveState || save.error) && (
+        <p className="kms-note" role="status">
+          {save.error
+            ? 'Не удалось сохранить'
+            : save.state === 'offline'
+              ? 'Нет сети'
+              : save.state === 'saving'
+                ? 'Сохраняем…'
+                : 'Сохранено'}
+        </p>
+      )}
       {replacement && (
         <p className="kms-pagehead__rule">
           <span className="kms-badge kms-badge--rule">Домашнее правило</span>
@@ -899,7 +917,13 @@ export function NoteEditor({
       {data.updated > 0 && (
         <p className="kms-note">Изменено {new Date(data.updated).toLocaleDateString('ru-RU')}</p>
       )}
-      {data.session && <SessionProperties number={data.session} />}
+      {data.session && !embedded && (
+        <SessionProperties
+          workspace={workspace}
+          id={id}
+          editable={editable && workspace.role === 'owner'}
+        />
+      )}
       {access && (
         <NoteAccessPanel
           data={data}
@@ -1037,6 +1061,9 @@ export function NoteEditor({
                       : open('role', item.id, window.document.activeElement as HTMLElement)
                   }
                   download={(target, name) => void download(target, name)}
+                  updateFilter={
+                    blockEditable ? (filter) => patch(item.id, { filter }, true) : undefined
+                  }
                   updateRecord={(record) =>
                     save.setDocument({
                       ...data,

@@ -16,18 +16,24 @@ export function filterCondition(
         label={'Свойство'}
         options={condition.properties}
         value={condition.property}
+        controlled={!!condition.onProperty}
+        onChange={condition.onProperty ? (e) => condition.onProperty?.(e.target.value) : undefined}
       />
       <Field
         kind={'select'}
         label={'Условие'}
         options={condition.operators}
         value={condition.operator}
+        controlled={!!condition.onOperator}
+        onChange={condition.onOperator ? (e) => condition.onOperator?.(e.target.value) : undefined}
       />
       <Field
         kind={condition.values ? 'select' : 'text'}
         label={'Значение'}
         options={condition.values}
         value={condition.value}
+        controlled={!!condition.onValue}
+        onChange={condition.onValue ? (e) => condition.onValue?.(e.target.value) : undefined}
       />
       <Button
         size={'sm'}
@@ -57,6 +63,12 @@ export function FilterGroup(props: { group: DatabaseFilterGroup; depth?: number 
             { value: 'ИЛИ', label: 'ИЛИ · любое' },
           ]}
           value={group.operator}
+          controlled={!!group.onOperator}
+          onChange={
+            group.onOperator
+              ? (e) => group.onOperator?.(e.target.value === 'ИЛИ' ? 'ИЛИ' : 'И')
+              : undefined
+          }
         />
       </div>
       {(group.conditions || []).map(filterCondition)}
@@ -67,6 +79,11 @@ export function FilterGroup(props: { group: DatabaseFilterGroup; depth?: number 
         <Button size={'sm'} variant={'text'} onClick={group.onAddGroup}>
           {'Добавить группу'}
         </Button>
+        {group.onRemove && (
+          <Button size="sm" variant="text" onClick={group.onRemove}>
+            Удалить группу
+          </Button>
+        )}
       </div>
     </fieldset>
   );

@@ -81,18 +81,33 @@ export function PropertyList(props: PropertyListProps) {
               {item.icon ? <Icon name={item.icon} size={16} color={'var(--navy)'} /> : null}
               {item.label}
             </dt>
-            <dd data-editing={item.editing ? 'true' : undefined}>
-              {props.editable && !item.locked
+            <dd
+              data-editing={item.editing || item.editor ? 'true' : undefined}
+              data-interactive={props.editable && item.onEdit ? 'true' : undefined}
+            >
+              {props.editable && !item.locked && !item.onEdit
                 ? h(item.editHref ? 'a' : 'button', {
                     type: item.editHref ? undefined : 'button',
                     href: item.editHref,
+                    onClick: item.onEdit,
                     className: 'kms-propertylist__edit',
                     'aria-label': 'Изменить «' + item.label + '»',
-                    'aria-haspopup': 'dialog',
-                    'aria-expanded': item.editing ? 'true' : 'false',
+                    'aria-haspopup': item.onEdit ? undefined : 'dialog',
+                    'aria-expanded': item.editing || item.editor ? 'true' : 'false',
                   })
                 : null}
-              <span className={'kms-propertylist__value'}>{shown}</span>
+              {item.editor || <span className={'kms-propertylist__value'}>{shown}</span>}
+              {props.editable && !item.locked && item.onEdit && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  icon="edit"
+                  iconOnly
+                  ariaLabel={'Изменить «' + item.label + '»'}
+                  expanded={!!item.editor}
+                  onClick={item.onEdit}
+                />
+              )}
               {item.editing && props.layout !== 'phone' ? propertyPicker(item.editing) : null}
             </dd>
           </Fragment>
@@ -104,16 +119,18 @@ export function PropertyList(props: PropertyListProps) {
   return (
     <div className={'kms-propertylist__wrap'}>
       {list}
-      <Button
-        size={'sm'}
-        variant={'ghost'}
-        icon={'plus'}
-        href={props.addHref}
-        onClick={props.onAdd}
-        className={'kms-propertylist__add'}
-      >
-        {'Добавить свойство'}
-      </Button>
+      {!props.hideAdd && (
+        <Button
+          size={'sm'}
+          variant={'ghost'}
+          icon={'plus'}
+          href={props.addHref}
+          onClick={props.onAdd}
+          className={'kms-propertylist__add'}
+        >
+          {'Добавить свойство'}
+        </Button>
+      )}
     </div>
   );
 }

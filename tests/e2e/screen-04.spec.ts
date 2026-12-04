@@ -1,0 +1,297 @@
+import { expect, test, type Page } from '@playwright/test';
+
+test.use({ viewport: { width: 1440, height: 890 } });
+
+const npc = '/w/campaign/page/npc?scenario=';
+const ilmar = 'Илмар Ворс';
+const region = (page: Page, label = 'НПС') =>
+  page.getByRole('region', { name: label, exact: true });
+const open = (page: Page, title = ilmar) =>
+  page.getByRole('link', { name: 'Открыть «' + title + '»', exact: true });
+const peek = (page: Page, title = ilmar) =>
+  page.getByRole('complementary', { name: title, exact: true });
+
+test('S04-B1 peek and full record preserve selection, search, offset and originating focus @firefox', async ({
+  page,
+}, testInfo) => {
+  await page.goto(npc + 'owner');
+  await page.getByRole('button', { name: 'Поиск', exact: true }).click();
+  const search = page.getByRole('searchbox', { name: 'Поиск в базе' });
+  await search.fill('Илмар');
+  await page.getByRole('checkbox', { name: 'Выбрать «Илмар Ворс»' }).check();
+  await region(page).evaluate((node) => {
+    node.scrollLeft = 85;
+  });
+  await open(page).focus();
+  await open(page).press('Enter');
+  await expect(peek(page)).toBeVisible();
+  await expect(search).toHaveValue('Илмар');
+  await expect(page.getByRole('checkbox', { name: 'Выбрать «Илмар Ворс»' })).toBeChecked();
+  await page.getByRole('button', { name: 'Открыть как страницу' }).click();
+  await expect(page).toHaveURL(/#record-npc-ilmar$/);
+  await page.goBack();
+  await expect(open(page)).toBeFocused();
+  await expect(search).toHaveValue('Илмар');
+  await expect(page.getByRole('checkbox', { name: 'Выбрать «Илмар Ворс»' })).toBeChecked();
+  expect(await region(page).evaluate((node) => node.scrollLeft)).toBeGreaterThan(0);
+  await page.screenshot({ path: testInfo.outputPath('npc-filtered-selection.png') });
+});
+
+test('S04-B2 nested filters, saved view, scoped selection and bulk actions @firefox', async ({
+  page,
+}, testInfo) => {
+  await page.goto(npc + 'owner');
+  await page.getByRole('button', { name: 'Фильтр', exact: true }).click();
+  const filter = page.getByRole('region', { name: 'Расширенный фильтр' });
+  await filter.getByRole('button', { name: 'Добавить группу' }).first().click();
+  const group = filter.getByRole('group', { name: 'Вложенная группа' });
+  await group.getByLabel('Значение', { exact: true }).fill('Илмар');
+  await group.getByRole('button', { name: 'Добавить условие' }).click();
+  await group.getByLabel('Значение', { exact: true }).nth(1).fill('Лена');
+  await filter.getByRole('button', { name: 'Применить' }).click();
+  await expect(
+    region(page)
+      .getByRole('row')
+      .filter({ hasText: /Илмар|Лена/ }),
+  ).toHaveCount(2);
+  await expect(region(page).getByText('Гарен', { exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Вид', exact: true }).click();
+  await page.getByLabel('Название представления').fill('У переправы');
+  await page.getByLabel('Группировка').selectOption('disposition');
+  await page.getByRole('checkbox', { name: 'Переносить текст в строках' }).check();
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'У переправы' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await page.reload();
+  await expect(region(page).getByText('Лена Край', { exact: true })).toBeVisible();
+  await expect(region(page).getByRole('table')).toHaveClass(/kms-record-table--wrap/);
+  await region(page).getByRole('cell', { name: 'Количество 2' }).focus();
+  await expect(region(page).getByRole('cell', { name: 'Количество 2' })).toBeFocused();
+  await expect(region(page).getByText('Гарен', { exact: true })).toHaveCount(0);
+  const all = page.getByRole('checkbox', { name: 'Выбрать все видимые записи' });
+  await all.focus();
+  await all.press('Space');
+  const selection = page.getByRole('group', { name: 'Выбранные записи' });
+  await expect(selection).toContainText('Выбрано записей: 2');
+  await page.screenshot({ path: testInfo.outputPath('database-selection.png') });
+  await selection.getByRole('button', { name: 'Изменить свойство' }).click();
+  await page.getByRole('button', { name: 'Отмена', exact: true }).click();
+  await expect(selection).toContainText('Выбрано записей: 2');
+  await selection.getByRole('button', { name: 'Отменить выбор' }).press('Enter');
+  await expect(all).toBeFocused();
+  await all.press('Space');
+  await selection.getByRole('button', { name: 'Изменить свойство' }).click();
+  await page.getByLabel('Свойство', { exact: true }).selectOption('owner');
+  await page.getByLabel('Значение', { exact: true }).fill('Вика');
+  await page.getByRole('button', { name: 'Применить', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Обновлено записей: 2' })).toBeVisible();
+  await all.press('Space');
+  await selection.getByRole('button', { name: 'Дублировать' }).click();
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Дублировано записей: 2' }),
+  ).toBeVisible();
+  await expect(region(page).getByText('Илмар Ворс · копия', { exact: true })).toBeVisible();
+  await expect(region(page).getByText('Гарен · копия')).toHaveCount(0);
+});
+
+test('S04-B3 table controls remain available beside a peek and template defaults are copied @firefox', async ({
+  page,
+}) => {
+  await page.goto(npc + 'owner');
+  await open(page).click();
+  await expect(peek(page)).toBeVisible();
+  const table = region(page);
+  const width = table.getByRole('button', { name: 'Ширина свойства: Имя' });
+  const before = (await width.evaluate((node) => node.parentElement!.getBoundingClientRect()))
+    .width;
+  await width.press('ArrowRight');
+  expect(
+    (await width.evaluate((node) => node.parentElement!.getBoundingClientRect())).width,
+  ).toBeGreaterThan(before);
+  await table.getByRole('button', { name: 'Свойство: Локация' }).click();
+  await page.getByRole('button', { name: 'Переместить вправо', exact: true }).click();
+  await expect(table.getByRole('columnheader').nth(1)).toContainText('Имя');
+  await expect(table.getByRole('columnheader').nth(2)).toContainText('Фракция');
+  await page.getByRole('button', { name: 'Отмена', exact: true }).click();
+  await page.getByRole('button', { name: 'Сортировка', exact: true }).click();
+  await page.getByRole('button', { name: 'Добавить сортировку' }).click();
+  await page.getByLabel('Порядок').selectOption('desc');
+  await page.getByRole('button', { name: 'Готово', exact: true }).click();
+  await expect(peek(page)).toBeVisible();
+  await expect(table.locator('tbody tr').first()).toContainText('Хранитель архива');
+  await page.getByRole('button', { name: 'Закрыть боковой просмотр' }).click();
+  const templates = page.getByRole('button', { name: 'Создать из шаблона' });
+  await templates.click();
+  await page.getByRole('button', { name: 'НПС · базовый', exact: true }).click();
+  await page.getByLabel('Название записи', { exact: true }).fill('Новый проводник');
+  await page.getByRole('button', { name: 'Создать запись', exact: true }).click();
+  const old = peek(page, 'Новый проводник');
+  await expect(old).toContainText('Северная переправа');
+  const number = await old.getByText(/^№ /).innerText();
+  await page.getByRole('button', { name: 'Закрыть боковой просмотр' }).click();
+  await templates.click();
+  await page.getByRole('button', { name: 'Изменить шаблон «НПС · базовый»' }).click();
+  await page.getByLabel('Локация', { exact: true }).fill('Нижний город');
+  await page.getByRole('button', { name: 'Сохранить шаблон' }).click();
+  await templates.click();
+  await page.getByRole('button', { name: 'НПС · базовый', exact: true }).click();
+  await page.getByLabel('Название записи', { exact: true }).fill('Новый проводник у ворот');
+  await page.getByRole('button', { name: 'Создать запись', exact: true }).click();
+  const next = peek(page, 'Новый проводник у ворот');
+  await expect(next).toContainText('Нижний город');
+  await expect(next.getByText(/^№ /)).not.toHaveText(number);
+  await page.getByRole('button', { name: 'Закрыть боковой просмотр' }).click();
+  await open(page, 'Новый проводник').click();
+  await expect(old).toContainText('Северная переправа');
+});
+
+test('S04-B4 reader projection removes restrictions before searching and drawing @firefox', async ({
+  page,
+}) => {
+  await page.goto(npc + 'reader');
+  const table = region(page);
+  await expect(table.getByText(ilmar, { exact: true })).toBeVisible();
+  await expect(table).not.toContainText(
+    /Заметки мастера|Ночной дозорный|Хранитель архива|Ждёт ответ/,
+  );
+  await page.getByRole('button', { name: 'Поиск', exact: true }).click();
+  const projection = await page.evaluate(async () => {
+    const response = await fetch('/api/workspaces/campaign/pages/npc', {
+      headers: { 'x-kms-demo-account': 'anya' },
+    });
+    return (await response.json()).note.records as {
+      id: string;
+      body?: string;
+      session?: string;
+      values?: Record<string, string>;
+    }[];
+  });
+  expect(projection.every((row) => !row.body && !row.values?.secret)).toBe(true);
+  expect(projection.find((row) => row.id === 'npc-mara-archive')?.session).toBeUndefined();
+  await page.getByRole('searchbox', { name: 'Поиск в базе' }).fill('Ждёт ответ');
+  await expect(page.getByText('Записи не найдены')).toBeVisible();
+  const status = await page.evaluate(async () => {
+    const response = await fetch('/api/workspaces/campaign/records/npc-ilmar', {
+      method: 'PUT',
+      headers: { 'x-kms-demo-account': 'anya', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: 'Переименовано' }),
+    });
+    return response.status;
+  });
+  expect(status).toBe(403);
+  await page.goto('/w/campaign/page/encounters?scenario=reader');
+  await expect(region(page, 'Случайные встречи')).not.toContainText('Зов архива');
+  await expect(region(page, 'Случайные встречи')).toContainText('Сумма весов 6');
+  await page.goto(npc + 'member');
+  await open(page, 'Лена Край').click();
+  await peek(page, 'Лена Край')
+    .getByRole('textbox', { name: 'Название записи' })
+    .fill('Лена Край, проводник');
+  await expect(peek(page, 'Лена Край, проводник')).toBeVisible();
+  await expect(
+    peek(page, 'Лена Край, проводник').getByRole('status').filter({ hasText: 'Сохранено' }),
+  ).toBeVisible();
+});
+
+test('S04-B5 a weighted draw opens one eligible card and explains an empty draw @firefox', async ({
+  page,
+}, testInfo) => {
+  await page.addInitScript(() => {
+    Math.random = () => 0.12;
+  });
+  await page.goto('/w/campaign/page/encounters?scenario=owner');
+  const draw = page.getByRole('button', { name: 'Бросить', exact: true });
+  await draw.click();
+  await expect(page.getByText('Выпало: Торговцы на рассвете')).toBeVisible();
+  await expect(peek(page, 'Северная переправа')).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath('weighted-draw.png') });
+  await page.getByRole('button', { name: 'Поиск', exact: true }).click();
+  await page.getByRole('searchbox', { name: 'Поиск в базе' }).fill('нет такой встречи');
+  await expect(draw).toHaveAttribute('aria-disabled', 'true');
+  await draw.focus();
+  await expect(
+    page.getByText('Добавьте строку с положительным весом и связанной карточкой.'),
+  ).toBeVisible();
+});
+
+test('S04-B6 pointer and keyboard resize the peek and persist per reader @firefox', async ({
+  page,
+}) => {
+  await page.goto(npc + 'owner');
+  await open(page).click();
+  const handle = page.getByRole('separator', { name: 'Ширина бокового просмотра' });
+  await expect(handle).toHaveAttribute('aria-valuenow', '50');
+  await handle.press('ArrowLeft');
+  await expect(handle).toHaveAttribute('aria-valuenow', '55');
+  await handle.press('ArrowRight');
+  await expect(handle).toHaveAttribute('aria-valuenow', '50');
+  await handle.press('Home');
+  await expect(handle).toHaveAttribute('aria-valuenow', '30');
+  await handle.press('End');
+  await expect(handle).toHaveAttribute('aria-valuenow', '70');
+  await handle.press('ArrowRight');
+  await handle.press('ArrowRight');
+  await handle.press('ArrowRight');
+  await handle.press('ArrowRight');
+  const box = (await handle.boundingBox())!;
+  await page.mouse.move(box.x + box.width - 3, box.y + 120);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 90, box.y + 120, { steps: 5 });
+  await page.mouse.up();
+  const dragged = Number(await handle.getAttribute('aria-valuenow'));
+  expect(dragged).toBeLessThan(50);
+  await page.reload();
+  await open(page).click();
+  await expect(handle).toHaveAttribute('aria-valuenow', String(dragged));
+  await page.goto(npc + 'reader');
+  await open(page).click();
+  await expect(handle).toHaveAttribute('aria-valuenow', '50');
+});
+
+test('S04-B7 editable peek keeps immediate draft on expand and restores keyboard focus @firefox', async ({
+  page,
+}, testInfo) => {
+  await page.goto(npc + 'owner');
+  await open(page).focus();
+  await open(page).press('Enter');
+  await expect(peek(page).getByRole('heading', { name: ilmar, exact: true })).toBeFocused();
+  const history = page.getByRole('textbox', { name: 'Заметка', exact: true }).first();
+  await history.fill(
+    'История отредактирована в боковой панели.\n' + 'Подробности встречи.\n'.repeat(70),
+  );
+  const scroller = page.locator('.record-pane');
+  await scroller.evaluate((element) => {
+    element.scrollTop = 110;
+  });
+  await page.getByRole('button', { name: 'Открыть как страницу' }).click();
+  await expect(history).toContainText('История отредактирована в боковой панели.');
+  await expect.poll(() => scroller.evaluate((element) => element.scrollTop)).toBe(110);
+  await expect(page.getByRole('status').filter({ hasText: 'Сохранено' })).toBeVisible();
+  await page.reload();
+  await expect(history).toContainText('История отредактирована в боковой панели.');
+  await page.getByRole('button', { name: 'К таблице' }).click();
+  await open(page).press('Enter');
+  await page.keyboard.press('Escape');
+  await expect(open(page)).toBeFocused();
+  await open(page).click();
+  await page.screenshot({ path: testInfo.outputPath('database-editable-peek.png') });
+});
+
+test('S04-B8 the reader peek offers no edit targets and omits restricted data @firefox', async ({
+  page,
+}, testInfo) => {
+  await page.goto(npc + 'reader');
+  await open(page).click();
+  await expect(peek(page)).toBeVisible();
+  await expect(peek(page).getByRole('textbox')).toHaveCount(0);
+  await expect(peek(page)).not.toContainText(/Заметки мастера|Ждёт ответ/);
+  await expect(
+    page.getByRole('button', { name: /Добавить свойство|Создать из шаблона/ }),
+  ).toHaveCount(0);
+  await page.screenshot({ path: testInfo.outputPath('database-reader-peek.png') });
+  await page.goto(npc + 'reader#record-npc-watch');
+  await expect(page.getByText('Запись недоступна')).toBeVisible();
+  await expect(page.getByText('Ночной дозорный')).toHaveCount(0);
+});

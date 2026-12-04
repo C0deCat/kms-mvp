@@ -30,7 +30,9 @@ export function Picker({
   const input = useRef<HTMLInputElement>(null);
   const list = useId();
   const available = options.filter((item) =>
-    item.label.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()),
+    [item.label, item.hint, item.group].some((text) =>
+      text?.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()),
+    ),
   );
   const active = available[selection];
   const groups = new Map<string | undefined, { item: Choice; index: number }[]>();

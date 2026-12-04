@@ -56,20 +56,28 @@ export function RecordPeek(props: RecordPeekProps) {
       aria-labelledby={id}
       style={props.width ? { flex: '0 0 ' + width + '%' } : undefined}
     >
-      <div
-        className={'kms-recordpeek__resize'}
-        role={'separator'}
-        tabIndex={0}
-        aria-orientation={'vertical'}
-        aria-label={'Ширина бокового просмотра'}
-        aria-valuemin={30}
-        aria-valuemax={70}
-        aria-valuenow={width}
-        aria-valuetext={width + '% окна'}
-        data-active={props.resizing ? 'true' : undefined}
-      />
+      {!props.expanded && (
+        <div
+          className={'kms-recordpeek__resize'}
+          role={'separator'}
+          tabIndex={0}
+          aria-orientation={'vertical'}
+          aria-label={'Ширина бокового просмотра'}
+          aria-valuemin={30}
+          aria-valuemax={70}
+          aria-valuenow={width}
+          aria-valuetext={width + '% окна'}
+          data-active={props.resizing ? 'true' : undefined}
+          onKeyDown={props.onResizeKeyDown}
+          onPointerDown={props.onResizePointerDown}
+          onPointerMove={props.onResizePointerMove}
+          onPointerUp={props.onResizePointerUp}
+          onPointerCancel={props.onResizePointerUp}
+        />
+      )}
       <div className={'kms-recordpeek__bar'}>
-        {props.breadcrumbs ? <Breadcrumbs items={props.breadcrumbs} /> : <span />}
+        {props.headerStart ??
+          (props.breadcrumbs ? <Breadcrumbs items={props.breadcrumbs} /> : <span />)}
         <div className={'kms-recordpeek__tools'}>
           {save ? (
             <span role={'status'} className={cx('kms-savestate', 'kms-savestate--' + props.save)}>
@@ -77,12 +85,17 @@ export function RecordPeek(props: RecordPeekProps) {
               {save.text}
             </span>
           ) : null}
-          {expand}
+          {!props.expanded && expand}
           {close}
         </div>
       </div>
       <div className={'kms-recordpeek__page'}>
-        <h2 id={id} className={'kms-pagetitle kms-recordpeek__title'}>
+        <h2
+          id={id}
+          className={'kms-pagetitle kms-recordpeek__title'}
+          ref={props.titleRef}
+          tabIndex={props.titleRef ? -1 : undefined}
+        >
           {props.title}
         </h2>
         {props.children}

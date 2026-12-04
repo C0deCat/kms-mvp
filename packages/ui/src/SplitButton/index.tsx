@@ -14,6 +14,7 @@ export function SplitButton(props: SplitButtonProps) {
         iconOnly={true}
         hasPopup={'menu'}
         href={props.menuHref}
+        onClick={props.onMenu}
         expanded={props.expanded}
         ariaLabel={props.menuLabel || 'Создать из шаблона'}
       />

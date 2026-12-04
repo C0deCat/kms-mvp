@@ -45,13 +45,8 @@ import { focusKey, homePath, WorkspaceSwitcher } from './switcher';
 const NoteEditor = lazy(() =>
   import('../notes/editor').then(({ NoteEditor }) => ({ default: NoteEditor })),
 );
-const DatabaseRecords = lazy(() =>
-  import('../notes/editor').then(({ DatabaseRecords }) => ({
-    default: DatabaseRecords,
-  })),
-);
-const Sessions = lazy(() =>
-  import('../notes/session').then(({ Sessions }) => ({ default: Sessions })),
+const RecordDatabase = lazy(() =>
+  import('../records/database').then(({ RecordDatabase }) => ({ default: RecordDatabase })),
 );
 
 const PdfScreen = lazy(() =>
@@ -461,7 +456,13 @@ function MaterialView({
   if (result.isError) return <EmptyState title="Материал недоступен" />;
   if (!result.data) return <p role="status">Открываем материал…</p>;
   return (
-    <section className="material-view">
+    <section
+      className={
+        result.data.category === 'databases'
+          ? 'material-view material-view--database'
+          : 'material-view'
+      }
+    >
       {from && (
         <div>
           <Button
@@ -478,7 +479,7 @@ function MaterialView({
           </Button>
         </div>
       )}
-      {result.data.category !== 'pages' && entry !== 'sessions' && (
+      {result.data.category !== 'pages' && result.data.category !== 'databases' && (
         <PageHeader
           access={false}
           menu={false}
@@ -515,10 +516,14 @@ function MaterialView({
             path={path}
             onAccessLost={onAccessLost}
           />
-        ) : entry === 'sessions' ? (
-          <Sessions workspace={workspace} title={result.data.title} onAccessLost={onAccessLost} />
-        ) : result.data.note ? (
-          <DatabaseRecords source={entry} workspace={workspace} data={result.data.note} />
+        ) : result.data.category === 'databases' && result.data.note ? (
+          <RecordDatabase
+            source={entry}
+            workspace={workspace}
+            title={result.data.title}
+            initial={result.data.note}
+            onAccessLost={onAccessLost}
+          />
         ) : (
           result.data.category !== 'files' && (
             <p className="kms-note">Обзор материала в этом пространстве.</p>

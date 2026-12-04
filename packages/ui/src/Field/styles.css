@@ -305,3 +305,7 @@
 .kms-propertylist__option--on { background: var(--tint-navy); }
 .kms-propertylist__wrap .kms-propertylist__add.kms-btn--ghost { width: auto; margin: 0; padding-inline: var(--space-6); color: var(--ink-muted); }
 @media (max-width: 600px) { .kms-filterline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.kms-propertylist--editable dd[data-interactive] { display:flex; justify-content:space-between; align-items:center; gap:var(--space-4); }
+.kms-propertylist--editable dd[data-interactive] > .kms-btn { flex:none; }
+.kms-propertylist--editable dd[data-interactive] > .kms-field { flex:1; min-width:0; }

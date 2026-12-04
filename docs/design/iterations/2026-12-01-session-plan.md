@@ -91,3 +91,16 @@ Paired evidence is in `test-results/phase-4-reacceptance/`. The `artboard-DS-Ses
 ### Phase 4 follow-up regression
 
 The full Chromium run on `9309e74` passed the automated S08-B1 through S08-B3 paths with the editor fixes in place. Session Plan remains `Partial`. The equalized table and template controls, editable and resizable peek, full linked-view filter, and record context remain Phase 5 work under F-27, F-35, F-36, and F-39. The S08-B3 result in the artboard comparison remains `FAIL` for the missing independent filter controls. [Acceptance matrix](../../prototype/acceptance-matrix.md) · [Open findings](../../plans/open-findings.md)
+
+## Phase 5 reacceptance
+
+The shared record database closes the Session Plan discrepancies carried from Phase 4. The baseline is `7eed82b`. Compare the owner and player tests in the [acceptance matrix](../../prototype/acceptance-matrix.md) with the local [Sessions table](../../../design/canvas/project/DS-Session-Database.dc.html), [Peek](../../../design/canvas/project/DS-Session-Peek.dc.html), [Templates](../../../design/canvas/project/DS-Session-Templates.dc.html), [Picker](../../../design/canvas/project/DS-Session-Picker.dc.html), and [View Settings](../../../design/canvas/project/DS-Session-ViewSettings.dc.html). The S08-B1 trace includes `session-editable-peek.png`.
+
+| Finding | Dialogue checked |
+| --- | --- |
+| F-27 | S08-B1 checks the shared keyboard resize, editable place and plan, focus on open and return, and continuation from peek to full page. The review added editable Session metadata, Add Property, and the shared header save status. |
+| F-35 | S08-B1 checks date and status in the upcoming view, template selection, a distinct Session ID, outline, and its own named recording link. |
+| F-36 | S08-B3 checks the default current-session filter, independently editable AND/OR conditions, Apply, Cancel, and the saved reader projection. |
+| F-39 | S08-B2 distinguishes two similarly named records using source and call number and rechecks the selected ID and the visible card properties. |
+
+The Session Plan remains **Partial** for the recording and GM board flows in Phases 6 and 7. A Firefox developer-server diagnostic found an intermittent service-worker startup problem when the test created a second tab. The reader-projection check switched accounts in the same tab and exercised the saved state in both browsers. The separate-tab startup check is tracked in [F-44](../../plans/open-findings.md).

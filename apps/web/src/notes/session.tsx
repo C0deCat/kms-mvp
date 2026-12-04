@@ -1,212 +1,167 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import {
-  pageContent,
   noteRecord,
-  type ApiFailure,
+  sessionRow,
   type Note,
+  type RecordFilter,
   type Workspace,
 } from '@kms/contracts';
-import { useQuery } from '@tanstack/react-query';
-import { Button, LinkedView, PageHeader, PropertyList, RecordPeek } from '@kms/ui';
-import { z } from 'zod';
-import { ApiError, request } from '../api';
+import { useQueryClient } from '@tanstack/react-query';
+import { Button, LinkedView } from '@kms/ui';
+import { getAccount, request } from '../api';
+import {
+  cellFor,
+  columnsFor,
+  matches,
+  sessionFilter,
+  recordStorageKey,
+  type Column,
+  type RecordRow,
+} from '../records/model';
+import { RecordFields } from '../records/record-fields';
+import { RecordFilters } from '../records/filter';
 import { address } from '../scenarios';
 import { materialPath } from '../workspace/home';
 import './styles.css';
 
-const created = z.object({ id: z.string(), title: z.string() });
 export const notePath = (workspace: string, id: string) =>
   '/workspaces/' + encodeURIComponent(workspace) + '/pages/' + encodeURIComponent(id);
 
-export function SessionProperties({ number }: { number: number }) {
-  return (
-    <PropertyList
-      items={[
-        { label: 'Номер', icon: 'card', value: String(number) },
-        { label: 'Статус', value: 'Подготовка' },
-      ]}
-    />
+export function saveSessionMetadata(workspace: string, row: RecordRow, previous: RecordRow) {
+  const values = Object.fromEntries(
+    Object.entries(row.values ?? {}).filter(([id, value]) => previous.values?.[id] !== value),
+  );
+  return request(
+    '/workspaces/' + encodeURIComponent(workspace) + '/sessions/' + encodeURIComponent(row.id),
+    noteRecord,
+    {
+      method: 'PUT',
+      body: { title: row.title === previous.title ? undefined : row.title, values },
+    },
   );
 }
 
-export function Sessions({
+export function SessionProperties({
+  id,
   workspace,
-  title,
-  onAccessLost,
+  editable,
 }: {
+  id: string;
   workspace: Workspace;
-  title: string;
-  onAccessLost: (error: ApiFailure) => void;
+  editable: boolean;
 }) {
-  const [peek, setPeek] = useState<string>();
-  const [creating, setCreating] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const pane = useRef<HTMLDivElement>(null);
-  const sessions = workspace.materials.filter((item) => item.id.startsWith('session-'));
-  const selected = sessions.find((item) => item.id === peek);
-  const record = useQuery({
-    queryKey: ['session-peek', workspace.id, workspace.role, peek],
-    queryFn: ({ signal }) => request(notePath(workspace.id, peek!), pageContent, { signal }),
-    enabled: !!selected,
-    staleTime: 0,
-  });
-  useEffect(() => {
-    if (record.error instanceof ApiError && record.error.data.code === 'revoked')
-      onAccessLost(record.error.data);
-  }, [onAccessLost, record.error]);
-  useEffect(() => {
-    if (peek) pane.current?.querySelector<HTMLElement>('a')?.focus();
-    else if (new URLSearchParams(location.search).has('session')) {
-      const id = new URLSearchParams(location.search).get('session');
-      document.getElementById('row-' + id)?.focus();
-    }
-  }, [peek]);
-
-  function close() {
-    const closed = peek;
-    setPeek(undefined);
-    requestAnimationFrame(() => document.getElementById('row-' + closed)?.focus());
-  }
-
-  async function create() {
-    setCreating(true);
-    setFailed(false);
+  const query = useQueryClient();
+  const key = recordStorageKey(workspace.id, 'sessions', getAccount()) + ':columns';
+  const [custom, setCustom] = useState<Column[]>(() => {
+    if (!editable) return [];
     try {
-      const result = await request('/workspaces/' + workspace.id + '/sessions', created, {
-        method: 'POST',
-      });
-      location.assign(address(materialPath(workspace.id, result.id)));
+      return JSON.parse(localStorage.getItem(key) ?? '[]') as Column[];
     } catch {
-      setFailed(true);
-      setCreating(false);
+      return [];
     }
-  }
-
+  });
+  const entry = workspace.materials.find((entry) => entry.id === id);
+  if (!entry) return null;
   return (
-    <>
-      <PageHeader title={title} access={false} menu={false} />
-      <div className="note-sessions">
-        <div>
-          {workspace.role === 'owner' && (
-            <Button icon="plus" disabled={creating} onClick={() => void create()}>
-              Создать из шаблона
-            </Button>
-          )}
-          {failed && <p role="alert">Не удалось создать сессию. Попробуйте ещё раз.</p>}
-          <table className="kms-table" aria-label="Сессии">
-            <thead>
-              <tr>
-                <th scope="col">Название</th>
-              </tr>
-            </thead>
-            <tbody>
-              {sessions.map((item) => (
-                <tr key={item.id}>
-                  <td>
-                    <button
-                      id={'row-' + item.id}
-                      type="button"
-                      className="note-row"
-                      aria-expanded={item.id === peek}
-                      onClick={() => setPeek(item.id)}
-                    >
-                      {item.title}
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {selected && (
-          <div
-            className="note-session-peek"
-            ref={pane}
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') close();
-            }}
-          >
-            <RecordPeek
-              title={selected.title}
-              onClose={close}
-              expandHref={address(materialPath(workspace.id, selected.id), {
-                sessions: 'yes',
-              })}
-            >
-              {record.isPending ? (
-                <p role="status">Открываем план…</p>
-              ) : record.data?.note ? (
-                <>
-                  {record.data.note.session && (
-                    <SessionProperties number={record.data.note.session} />
-                  )}
-                  {record.data.note.blocks
-                    .filter(
-                      (item) => item.text && (item.kind === 'text' || item.kind === 'heading'),
-                    )
-                    .map((item) =>
-                      item.kind === 'heading' ? (
-                        <h3 key={item.id}>{item.text}</h3>
-                      ) : (
-                        <p key={item.id}>{item.text}</p>
-                      ),
-                    )}
-                </>
-              ) : (
-                <p role="status">План недоступен</p>
-              )}
-            </RecordPeek>
-          </div>
-        )}
-      </div>
-    </>
+    <RecordFields
+      row={sessionRow(entry)}
+      titleLabel="Название сессии"
+      columns={[
+        ...columnsFor('sessions', editable),
+        ...custom.filter(({ id }) => id.startsWith('custom-')),
+      ]}
+      records={[]}
+      href={() => address(materialPath(workspace.id, id))}
+      editable={editable}
+      onSave={async (row, previous) => {
+        await saveSessionMetadata(workspace.id, row, previous);
+        void query.invalidateQueries({ queryKey: ['workspace', getAccount(), workspace.id] });
+        void query.invalidateQueries({ queryKey: ['material', workspace.id, id] });
+      }}
+      onAdd={(label) => {
+        const definitions = [
+          ...custom,
+          { id: 'custom-' + crypto.randomUUID(), label, icon: 'text' },
+        ];
+        localStorage.setItem(key, JSON.stringify(definitions));
+        setCustom(definitions);
+      }}
+    />
   );
 }
 
 export function LinkedRecords({
   db,
   session,
+  filter,
   records,
   workspace,
   canEdit,
   onEdit,
+  onFilter,
 }: {
   db: string;
   session?: string;
+  filter?: RecordFilter;
   records: Note['records'];
   workspace: Workspace;
   canEdit: boolean;
   onEdit: (record: Note['records'][number]) => void;
+  onFilter?: (filter: RecordFilter) => void;
 }) {
+  const [draft, setDraft] = useState<RecordFilter>();
   const [editing, setEditing] = useState<Note['records'][number]>();
   const [failed, setFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const title = workspace.materials.find((item) => item.id === db)?.title;
-  const rows = records.filter(
-    (item) => item.database === db && (!session || item.session === session),
+  const columns = columnsFor(db, canEdit);
+  const properties = new Set([...columns.map(({ id }) => id), 'session']);
+  const displayedColumns = columns.filter((column) =>
+    ['title', 'location', 'disposition'].includes(column.id),
   );
+  const recordHref = (record: Note['records'][number]) =>
+    address(materialPath(workspace.id, record.database)) + '#record-' + record.id;
+  const applied = filter ?? sessionFilter(session);
+  const usesCurrent = applied.conditions.some(
+    (entry) =>
+      !('conditions' in entry) &&
+      entry.property === 'session' &&
+      entry.value === session &&
+      entry.operator === 'это',
+  );
+  const rows = records.filter((item) => item.database === db && matches(item, applied, properties));
   if (!title) return null;
   return (
     <>
       <LinkedView
         title={title}
         href={address(materialPath(workspace.id, db))}
-        subtitle={session ? 'Фильтр: текущая сессия' : undefined}
-        columns={[{ label: '№' }, { label: 'Название' }]}
-        rows={rows.map((entry, index) => [
-          String(index + 1).padStart(2, '0'),
-          {
-            kind: 'title',
-            text: entry.title,
-            href: address(materialPath(workspace.id, db)) + '#record-' + entry.id,
-          },
-        ])}
+        subtitle={
+          usesCurrent
+            ? 'Фильтр: текущая сессия'
+            : applied.conditions.length
+              ? 'Условия: ' + applied.conditions.length
+              : undefined
+        }
+        columns={displayedColumns}
+        rows={rows.map((entry) =>
+          displayedColumns.map((column) =>
+            column.id === 'title'
+              ? { kind: 'title', text: entry.title, icon: 'card', href: recordHref(entry) }
+              : cellFor(entry, column, records, recordHref),
+          ),
+        )}
         footer={false}
         state={rows.length ? undefined : 'empty'}
       />
       {!!rows.length && <p className="note-view-count">Количество {rows.length}</p>}
       {canEdit && (
         <div className="kms-actions">
+          {onFilter && (
+            <Button size="sm" variant="text" onClick={() => setDraft(draft ? undefined : applied)}>
+              Изменить фильтр
+            </Button>
+          )}
           <Button
             size="sm"
             variant="text"
@@ -234,6 +189,21 @@ export function LinkedRecords({
           ))}
         </div>
       )}
+      {canEdit && onFilter && draft && (
+        <RecordFilters
+          draft={draft}
+          columns={columns}
+          sessions={workspace.materials
+            .filter((entry) => entry.id.startsWith('session-'))
+            .map((entry) => ({ value: entry.id, label: entry.title }))}
+          onChange={setDraft}
+          onCancel={() => setDraft(undefined)}
+          onApply={() => {
+            onFilter(draft);
+            setDraft(undefined);
+          }}
+        />
+      )}
       {editing && (
         <form
           className="note-settings"
@@ -247,7 +217,10 @@ export function LinkedRecords({
               const saved = await request(
                 editing.id ? endpoint + '/' + editing.id : endpoint,
                 noteRecord,
-                { method: editing.id ? 'PUT' : 'POST', body: editing },
+                {
+                  method: editing.id ? 'PUT' : 'POST',
+                  body: editing.id ? { title: editing.title } : editing,
+                },
               );
               onEdit(saved);
               setEditing(undefined);

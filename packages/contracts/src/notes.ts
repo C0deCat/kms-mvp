@@ -28,6 +28,28 @@ export const pdfRegion = z
   .refine(({ left, top, right, bottom }) => left < right && top < bottom);
 export type PdfRegion = z.infer<typeof pdfRegion>;
 
+export type RecordFilter = {
+  operator: 'И' | 'ИЛИ';
+  conditions: (RecordFilter | RecordCondition)[];
+};
+export type RecordCondition = {
+  property: string;
+  operator: 'это' | 'не это' | 'содержит' | 'не содержит';
+  value: string;
+};
+const recordCondition = z.object({
+  property: z.string().max(80),
+  operator: z.enum(['это', 'не это', 'содержит', 'не содержит']),
+  value: z.string().max(300),
+});
+export const recordFilter: z.ZodType<RecordFilter> = z.object({
+  operator: z.enum(['И', 'ИЛИ']),
+  conditions: z.array(z.union([recordCondition, z.lazy(() => recordFilter)])).max(20),
+});
+export const recordValues = z.record(
+  z.string().regex(/^[a-z][a-z0-9-]{0,79}$/),
+  z.string().max(1000),
+);
 export const noteBlock = z.object({
   id: z.string().max(100),
   kind: z.enum([
@@ -58,6 +80,7 @@ export const noteBlock = z.object({
   page: z.number().int().positive().optional(),
   region: pdfRegion.optional(),
   source: z.string().optional(),
+  filter: recordFilter.optional(),
   sourceKind: z.enum(['pdf', 'reference']).optional(),
   replaces: z.boolean().optional(),
   unavailable: z.boolean().optional(),
@@ -66,7 +89,11 @@ export const noteRecord = z.object({
   id: z.string(),
   title: z.string(),
   database: z.string(),
+  canEdit: z.boolean().optional(),
   session: z.string().optional(),
+  number: z.string().optional(),
+  values: recordValues.optional(),
+  body: z.string().max(10000).optional(),
 });
 export const note = z.object({
   blocks: z.array(noteBlock),

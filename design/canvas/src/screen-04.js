@@ -61,6 +61,7 @@ const tools = [
   { label: 'Сортировка', icon: 'list', href: to('Sort') },
   { label: 'Вид', icon: 'settings', href: to('View') },
 ];
+const selection = (clearHref) => ({ clearHref, actions: [{ label: 'Изменить свойство' }, { label: 'Дублировать' }] });
 const sessionFilter = [{ label: 'Сессия: Сессия 14' }];
 const advancedGroup = {
   operator: 'И', conditions: [
@@ -230,7 +231,7 @@ function desktopBoards() {
       values: { visibility: ['Все доступные', 'Выбрать свойства'], groups: ['Без группировки', 'Локация', 'Отношение'], wrapping: ['Переносить', 'Одна строка'] } }),
     npcTable('Property', 'НПС · меню свойства', { height: 940,
       alignProperty: true, popover: k('PropertyMenu', { title: 'Локация', type: 'Связь', items: '{{propertyActions}}' }), values: { propertyActions } }),
-    npcTable('Selected', 'НПС · выбранные строки', { db: { selectedRows: [0, 1] }, after: k('StatusLine', {}, 'Выбрано записей: 2') }),
+    npcTable('Selected', 'НПС · выбранные строки', { db: { selectedRows: [0, 1], selection: selection(to('Table')) } }),
     npcTable('Peek', 'НПС · боковой просмотр', { height: 900, db: { openRow: 0 }, side: peek('Table'), values: npcValues }),
     npcTable('PeekEdit', 'НПС · боковой просмотр, изменение свойства', { height: 900, db: { openRow: 0 }, side: peek('Table', { properties: '{{editProperties}}' }),
       values: { ...npcValues, editProperties: npcProperties.map((p) => (p.label === 'Отношение' ? { ...p, editing: dispositionEditor } : p)) } }),
@@ -408,7 +409,7 @@ function phoneBoards() {
       { ...pListVals({ activeTool: 'Сортировка' }), sortColumns: ['Имя', 'Встреча', 'Сессии'], sortOrders: ['Сначала ближайшие', 'Сначала поздние'] }),
     pb('View', 'НПС · телефон, параметры представления', 844, { body: pListBody(), overlay: pView }, { ...pListVals({ activeTool: 'Вид' }), ...pViewVals }),
     pb('Property', 'НПС · телефон, меню свойства', 844, { body: pListBody(), overlay: pProperty }, { ...pListVals({ activeTool: 'Вид' }), propertyActions: propertyActions.map(({ label, icon }) => ({ label, icon })) }),
-    pb('Selected', 'НПС · телефон, выбранные записи', 1616, { body: pListBody(k('StatusLine', {}, 'Выбрано записей: 2')) }, pListVals({ selectedRows: [0, 1] })),
+    pb('Selected', 'НПС · телефон, выбранные записи', 1722, { body: pListBody() }, pListVals({ selectedRows: [0, 1], selection: selection('#artboard-DS-Database-Phone') })),
     pb('Record', 'Илмар Ворс · телефон, карточка', 1103, { body: pRecord() }, pRecordVals()),
     pb('RecordEdit', 'Илмар Ворс · телефон, изменение свойства', 844, { body: pRecord(), overlay: pValueSheet }, pRecordVals({ dispositionItems: pDispositions })),
     ...second.map(([stem, label, html, vals]) => pb(stem, label, 844, { body: html }, vals)),

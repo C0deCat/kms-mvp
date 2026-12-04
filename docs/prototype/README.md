@@ -35,6 +35,12 @@ Open `/w/campaign/page/world?scenario=owner` for the in-place Tiptap editor or `
 
 Open the editor before switching the browser offline. Edits queue in the current tab and save in order on reconnect. Pages, access settings, session records, and attachments use the browser-local mock database.
 
+## Run Phase 5
+
+Open `/w/campaign/page/npc?scenario=owner` for the NPC table, saved views, nested filters, bulk actions and editable side peek. The record body uses the note editor in both peek and full-page mode. Open `/w/campaign/page/encounters?scenario=owner` for weighted encounters. Compare with `scenario=reader` to check the authorized rows, properties and links.
+
+Open `/w/campaign/page/sessions?scenario=owner` for the Sessions table and the «План сессии» template. The existing plan at `/w/campaign/page/session-14?scenario=owner` also shows the shared filter builder and the record card picker with call numbers and properties. Saved views, templates and peek width are stored in the browser.
+
 ## Specified Behavior and Tests
 
 The [specified behavior registry](specified-behaviors.md) lists every desktop `SPECIFIED` item with an ID, its GOST subclauses, how it is checked, and its phase. A test title starts with the ID. One item can have several tests. A `manual` item is walked through in the prototype and recorded with a Playwright trace or video. A `release` item stays `SPECIFIED`.

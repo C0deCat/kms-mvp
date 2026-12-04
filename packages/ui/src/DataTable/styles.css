@@ -13,3 +13,13 @@
 .kms-table__new { display: inline-flex; align-items: center; gap: var(--space-6); min-height: 32px; padding: 0 var(--space-6); border: 0; background: transparent; color: var(--ink-muted); font: 400 13.5px/1.2 var(--font-sans); cursor: pointer; }
 .kms-table__count { text-align: right; font-size: 13px; color: var(--ink-muted); }
 .kms-table__count b { font: 400 13px var(--font-mono); color: var(--ink); }
+
+.kms-db__selection-bar { display:flex; flex-wrap:wrap; gap:var(--space-8) var(--space-14); align-items:center; padding:var(--space-8) var(--space-12); border:1px solid var(--line); border-radius:8px; background:var(--surface); font-size:14px; }
+.kms-db__selection-bar .kms-actions { margin-inline-start:auto; flex-wrap:wrap; }
+.kms-db--phone .kms-db__selection-bar { position:sticky; bottom:0; z-index:4; }
+.kms-db--phone .kms-db__selection-bar .kms-actions { margin-inline-start:0; }
+.kms-db--phone .kms-db__selection-bar .kms-btn { min-height:44px; }
+.kms-record-table--wrap .kms-record-table__text,
+.kms-record-table--wrap .kms-table__title-text,
+.kms-record-table--wrap .kms-relation__text { white-space:normal; overflow-wrap:anywhere; }
+.kms-record-table .kms-db__group { background:var(--surface-hover); padding-inline-start:var(--space-12); }

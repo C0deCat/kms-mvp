@@ -341,6 +341,7 @@
         iconOnly: true,
         hasPopup: "menu",
         href: props.menuHref,
+        onClick: props.onMenu,
         expanded: props.expanded,
         ariaLabel: props.menuLabel || "\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0438\u0437 \u0448\u0430\u0431\u043B\u043E\u043D\u0430"
       }
@@ -1073,7 +1074,7 @@
     ), /* @__PURE__ */ h("span", { className: "kms-table__count" }, "\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E ", /* @__PURE__ */ h("b", null, String(props.count !== void 0 ? props.count : rows.length)), calcs ? /* @__PURE__ */ h("span", { className: "kms-dtlist__calcs" }, calcs) : null));
     var body = /* @__PURE__ */ h("div", { className: "kms-dtlistwrap" }, list, foot);
     if (!db) return body;
-    return /* @__PURE__ */ h("div", { className: "kms-db kms-db--phone" }, databaseControls(db, true), body, props.children);
+    return /* @__PURE__ */ h("div", { className: "kms-db kms-db--phone" }, databaseControls(db, true), body, /* @__PURE__ */ h(DatabaseSelection, { db }), props.children);
   }
   function PinnedLinks(props) {
     return /* @__PURE__ */ h(Fragment2, null, /* @__PURE__ */ h("ul", { className: cx("kms-pins", props.layout === "phone" && "kms-pins--phone") }, (props.items || []).map(function(it, i) {
@@ -1088,7 +1089,7 @@
     if (typeof c === "string") return c;
     switch (c.kind) {
       case "title":
-        return /* @__PURE__ */ h("a", { href: c.href || "#", className: "kms-table__title", title: c.text }, /* @__PURE__ */ h(Icon, { name: c.icon || "user", size: 16, color: "var(--navy)", strokeWidth: 1.5 }), /* @__PURE__ */ h("span", { className: "kms-table__title-text" }, c.text));
+        return /* @__PURE__ */ h("a", { href: c.href || "#", onClick: c.onOpen, className: "kms-table__title", title: c.text }, /* @__PURE__ */ h(Icon, { name: c.icon || "user", size: 16, color: "var(--navy)", strokeWidth: 1.5 }), /* @__PURE__ */ h("span", { className: "kms-table__title-text" }, c.text));
       case "relation":
         return /* @__PURE__ */ h(RelationChip, { href: c.href }, c.text);
       case "select":
@@ -1105,11 +1106,14 @@
         return c.text;
     }
   }
-  function tableSelection(label, checked, onChange) {
+  function tableSelection(label, checked, onChange, mixed) {
     return /* @__PURE__ */ h("label", { className: "kms-db__check" }, /* @__PURE__ */ h(
       "input",
       {
         type: "checkbox",
+        ref: mixed === void 0 ? void 0 : (input) => {
+          if (input) input.indeterminate = mixed;
+        },
         "aria-label": label,
         checked: onChange ? !!checked : void 0,
         defaultChecked: onChange ? void 0 : checked,
@@ -1124,6 +1128,10 @@
         {
           key: tab.label,
           href: tab.href || "#",
+          onClick: tab.onClick ? (event) => {
+            event.preventDefault();
+            tab.onClick?.();
+          } : void 0,
           "aria-current": tab.active ? "page" : void 0
         },
         tab.label
@@ -1135,7 +1143,10 @@
         kind: "search",
         hideLabel: true,
         placeholder: "\u041F\u043E\u0438\u0441\u043A \u0432 \u0431\u0430\u0437\u0435",
-        value: db.search
+        value: db.search,
+        controlled: !!db.onSearch,
+        autoFocus: !!db.onSearch,
+        onChange: db.onSearch ? (event) => db.onSearch?.(event.target.value) : void 0
       }
     ) : null, (db.tools || []).map(function(tool) {
       return /* @__PURE__ */ h(
@@ -1154,9 +1165,43 @@
         },
         tool.label
       );
-    }), !db.readOnly && db.newLabel ? /* @__PURE__ */ h(SplitButton, { href: db.newHref, menuHref: db.menuHref, expanded: db.menuOpen }, db.newLabel) : null)), db.filters && db.filters.length ? /* @__PURE__ */ h("div", { className: "kms-db__filters", "aria-label": "\u0410\u043A\u0442\u0438\u0432\u043D\u044B\u0435 \u0444\u0438\u043B\u044C\u0442\u0440\u044B" }, db.filters.map(function(filter) {
+    }), !db.readOnly && db.newLabel ? /* @__PURE__ */ h(
+      SplitButton,
+      {
+        href: db.newHref,
+        menuHref: db.menuHref,
+        expanded: db.menuOpen,
+        onClick: db.onNew,
+        onMenu: db.onTemplates
+      },
+      db.newLabel
+    ) : null)), db.filters && db.filters.length ? /* @__PURE__ */ h("div", { className: "kms-db__filters", "aria-label": "\u0410\u043A\u0442\u0438\u0432\u043D\u044B\u0435 \u0444\u0438\u043B\u044C\u0442\u0440\u044B" }, db.filters.map(function(filter) {
       return /* @__PURE__ */ h(Chip, { key: filter.label, active: true, icon: "filter", onClick: filter.onClick }, filter.label);
-    }), db.clearHref ? /* @__PURE__ */ h(Button, { size: "sm", variant: "text", href: db.clearHref }, "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u0444\u0438\u043B\u044C\u0442\u0440\u044B") : null) : null);
+    }), db.clearHref || db.onClearFilters ? /* @__PURE__ */ h(Button, { size: "sm", variant: "text", href: db.clearHref, onClick: db.onClearFilters }, "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u0444\u0438\u043B\u044C\u0442\u0440\u044B") : null) : null);
+  }
+  function DatabaseSelection({ db }) {
+    const count = db.selectedRows?.length ?? 0;
+    if (!count || db.readOnly || !db.selection) return null;
+    return /* @__PURE__ */ h("div", { className: "kms-db__selection-bar", role: "group", "aria-label": "\u0412\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0435 \u0437\u0430\u043F\u0438\u0441\u0438" }, /* @__PURE__ */ h("span", { role: "status" }, "\u0412\u044B\u0431\u0440\u0430\u043D\u043E \u0437\u0430\u043F\u0438\u0441\u0435\u0439: ", count), /* @__PURE__ */ h("div", { className: "kms-actions" }, db.selection.actions.map((action) => /* @__PURE__ */ h(
+      Button,
+      {
+        key: action.label,
+        size: "sm",
+        variant: "secondary",
+        href: action.href,
+        onClick: action.onClick
+      },
+      action.label
+    )), /* @__PURE__ */ h(
+      Button,
+      {
+        size: "sm",
+        variant: "text",
+        href: db.selection.clearHref,
+        onClick: db.selection.onClear
+      },
+      "\u041E\u0442\u043C\u0435\u043D\u0438\u0442\u044C \u0432\u044B\u0431\u043E\u0440"
+    )));
   }
   function tableColumnKind(column, rows, index) {
     if (index === 0) return "title";
@@ -1194,20 +1239,22 @@
       /* @__PURE__ */ h(
         "table",
         {
-          className: "kms-table kms-record-table",
+          className: cx("kms-table kms-record-table", props.wrap && "kms-record-table--wrap"),
           style: props.minWidth ? { minWidth: props.minWidth } : void 0,
           "aria-label": tableLabel
         },
         /* @__PURE__ */ h("thead", null, /* @__PURE__ */ h("tr", null, db && selectable ? /* @__PURE__ */ h("th", { className: "kms-db__selection", scope: "col" }, tableSelection(
           "\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u0432\u0441\u0435 \u0432\u0438\u0434\u0438\u043C\u044B\u0435 \u0437\u0430\u043F\u0438\u0441\u0438",
           db.selectedRows && rows.length > 0 && db.selectedRows.length === rows.length,
-          db.onSelectAll
+          db.onSelectAll,
+          !!(db.selectedRows?.length && db.selectedRows.length < rows.length)
         )) : null, cols.map(function(c, i) {
           return /* @__PURE__ */ h(
             "th",
             {
               key: i,
               scope: "col",
+              style: c.width ? { minWidth: c.width, width: c.width } : void 0,
               className: cx(
                 "kms-record-table__col--" + kinds[i],
                 i === 0 && "kms-db__titlecell"
@@ -1223,8 +1270,36 @@
                 onClick: c.onOpen,
                 ariaLabel: "\u0421\u0432\u043E\u0439\u0441\u0442\u0432\u043E: " + c.label
               },
-              c.label
-            ) : /* @__PURE__ */ h("span", null, c.icon ? /* @__PURE__ */ h(Icon, { name: c.icon, size: 14 }) : null, c.label)
+              /* @__PURE__ */ h("span", { className: "kms-record-table__column-label" }, c.label)
+            ) : /* @__PURE__ */ h("span", null, c.icon ? /* @__PURE__ */ h(Icon, { name: c.icon, size: 14 }) : null, c.label),
+            c.onResize && /* @__PURE__ */ h(
+              "button",
+              {
+                type: "button",
+                className: "kms-db__column-resize",
+                "aria-label": "\u0428\u0438\u0440\u0438\u043D\u0430 \u0441\u0432\u043E\u0439\u0441\u0442\u0432\u0430: " + c.label,
+                onPointerDown: (event) => {
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                  event.currentTarget.dataset.start = String(event.clientX);
+                  event.currentTarget.dataset.width = String(
+                    event.currentTarget.parentElement?.getBoundingClientRect().width ?? 140
+                  );
+                },
+                onPointerMove: (event) => {
+                  if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+                  c.onResize?.(
+                    Number(event.currentTarget.dataset.width) + event.clientX - Number(event.currentTarget.dataset.start)
+                  );
+                },
+                onKeyDown: (event) => {
+                  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+                  event.preventDefault();
+                  c.onResize?.(
+                    (event.currentTarget.parentElement?.getBoundingClientRect().width ?? 140) + (event.key === "ArrowRight" ? 16 : -16)
+                  );
+                }
+              }
+            )
           );
         }), db && extend ? /* @__PURE__ */ h("th", { scope: "col" }, /* @__PURE__ */ h(
           Button,
@@ -1242,63 +1317,80 @@
           var title = typeof first === "string" ? first : first?.text || "\u0417\u0430\u043F\u0438\u0441\u044C";
           var selected = !!(selectable && (db?.selectedRows || []).indexOf(i) >= 0);
           var open = db && db.openRow === i;
+          return /* @__PURE__ */ h(Fragment2, { key: i }, props.groupLabels?.[i] !== void 0 && /* @__PURE__ */ h("tr", null, /* @__PURE__ */ h(
+            "th",
+            {
+              className: "kms-db__group",
+              scope: "row",
+              colSpan: cols.length + Number(!!selectable) + Number(!!extend)
+            },
+            props.groupLabels[i]
+          )), /* @__PURE__ */ h("tr", { "data-selected": selected ? "" : void 0, "data-open": open ? "" : void 0 }, db && selectable ? /* @__PURE__ */ h("td", { className: "kms-db__selection" }, tableSelection(
+            "\u0412\u044B\u0431\u0440\u0430\u0442\u044C \xAB" + title + "\xBB",
+            selected,
+            db.onSelectRow ? function(e) {
+              db?.onSelectRow?.(i, e.target.checked);
+            } : void 0
+          )) : null, r.map(function(c, j) {
+            var cell = renderCell(c);
+            if (typeof c === "string" && c.length > 18) {
+              cell = /* @__PURE__ */ h("span", { className: "kms-record-table__text", title: c, tabIndex: 0 }, c);
+            }
+            if (db && j === 0 && first && typeof first === "object" && first.kind === "title") {
+              cell = /* @__PURE__ */ h("div", { className: "kms-db__title" }, cell, /* @__PURE__ */ h("span", { className: "kms-db__open", id: first.openId }, /* @__PURE__ */ h(
+                Button,
+                {
+                  size: "sm",
+                  variant: "ghost",
+                  icon: "externalLink",
+                  iconOnly: true,
+                  className: "kms-db__open-button",
+                  href: first.href ?? void 0,
+                  onClick: first.onOpen,
+                  ariaLabel: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \xAB" + title + "\xBB"
+                },
+                "\u041E\u0442\u043A\u0440\u044B\u0442\u044C"
+              )));
+            }
+            return /* @__PURE__ */ h(
+              "td",
+              {
+                key: j,
+                className: cx(
+                  "kms-record-table__col--" + kinds[j],
+                  j === 0 && "kms-db__titlecell"
+                )
+              },
+              cell
+            );
+          }), extend ? /* @__PURE__ */ h("td", null) : null));
+        })),
+        props.footer === false ? null : /* @__PURE__ */ h("tfoot", null, !db ? /* @__PURE__ */ h("tr", null, /* @__PURE__ */ h("td", null, /* @__PURE__ */ h("button", { type: "button", className: "kms-table__new" }, /* @__PURE__ */ h(Icon, { name: "plus", size: 15, strokeWidth: 1.8 }), props.newLabel || "\u041D\u043E\u0432\u0430\u044F \u0437\u0430\u043F\u0438\u0441\u044C")), /* @__PURE__ */ h("td", { colSpan: Math.max(1, cols.length - 1), className: "kms-table__count" }, "\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E ", /* @__PURE__ */ h("b", null, String(props.count !== void 0 ? props.count : rows.length)))) : /* @__PURE__ */ h(Fragment2, null, !db.readOnly ? /* @__PURE__ */ h("tr", null, /* @__PURE__ */ h("td", { colSpan: cols.length + Number(!!selectable) + Number(!!extend) }, /* @__PURE__ */ h(
+          Button,
+          {
+            size: "sm",
+            variant: "text",
+            icon: "plus",
+            href: db.newHref,
+            onClick: db.onNew
+          },
+          props.newLabel || "\u041D\u043E\u0432\u0430\u044F \u0437\u0430\u043F\u0438\u0441\u044C"
+        ))) : null, calculations ? /* @__PURE__ */ h("tr", null, selectable ? /* @__PURE__ */ h("td", null) : null, cols.map(function(col, i) {
+          var result = calculations[i];
           return /* @__PURE__ */ h(
-            "tr",
+            "td",
             {
               key: i,
-              "data-selected": selected ? "" : void 0,
-              "data-open": open ? "" : void 0
+              className: "kms-db__calc",
+              tabIndex: db?.onSearch && result ? 0 : void 0
             },
-            db && selectable ? /* @__PURE__ */ h("td", { className: "kms-db__selection" }, tableSelection(
-              "\u0412\u044B\u0431\u0440\u0430\u0442\u044C \xAB" + title + "\xBB",
-              selected,
-              db.onSelectRow ? function(e) {
-                db?.onSelectRow?.(i, e.target.checked);
-              } : void 0
-            )) : null,
-            r.map(function(c, j) {
-              var cell = renderCell(c);
-              if (typeof c === "string" && c.length > 18) {
-                cell = /* @__PURE__ */ h("span", { className: "kms-record-table__text", title: c, tabIndex: 0 }, c);
-              }
-              if (db && j === 0 && first && typeof first === "object" && first.kind === "title") {
-                cell = /* @__PURE__ */ h("div", { className: "kms-db__title" }, cell, /* @__PURE__ */ h("span", { className: "kms-db__open" }, /* @__PURE__ */ h(
-                  Button,
-                  {
-                    size: "sm",
-                    variant: "ghost",
-                    icon: "externalLink",
-                    iconOnly: true,
-                    className: "kms-db__open-button",
-                    href: first.href ?? void 0,
-                    ariaLabel: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \xAB" + title + "\xBB"
-                  },
-                  "\u041E\u0442\u043A\u0440\u044B\u0442\u044C"
-                )));
-              }
-              return /* @__PURE__ */ h(
-                "td",
-                {
-                  key: j,
-                  className: cx(
-                    "kms-record-table__col--" + kinds[j],
-                    j === 0 && "kms-db__titlecell"
-                  )
-                },
-                cell
-              );
-            }),
-            extend ? /* @__PURE__ */ h("td", null) : null
+            result ? /* @__PURE__ */ h(Fragment2, null, result.label, " ", /* @__PURE__ */ h("b", null, result.value)) : null
           );
-        })),
-        props.footer === false ? null : /* @__PURE__ */ h("tfoot", null, !db ? /* @__PURE__ */ h("tr", null, /* @__PURE__ */ h("td", null, /* @__PURE__ */ h("button", { type: "button", className: "kms-table__new" }, /* @__PURE__ */ h(Icon, { name: "plus", size: 15, strokeWidth: 1.8 }), props.newLabel || "\u041D\u043E\u0432\u0430\u044F \u0437\u0430\u043F\u0438\u0441\u044C")), /* @__PURE__ */ h("td", { colSpan: Math.max(1, cols.length - 1), className: "kms-table__count" }, "\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E ", /* @__PURE__ */ h("b", null, String(props.count !== void 0 ? props.count : rows.length)))) : /* @__PURE__ */ h(Fragment2, null, !db.readOnly ? /* @__PURE__ */ h("tr", null, /* @__PURE__ */ h("td", { colSpan: cols.length + Number(!!selectable) + Number(!!extend) }, /* @__PURE__ */ h(Button, { size: "sm", variant: "text", icon: "plus", href: db.newHref }, props.newLabel || "\u041D\u043E\u0432\u0430\u044F \u0437\u0430\u043F\u0438\u0441\u044C"))) : null, calculations ? /* @__PURE__ */ h("tr", null, selectable ? /* @__PURE__ */ h("td", null) : null, cols.map(function(col, i) {
-          var result = calculations[i];
-          return /* @__PURE__ */ h("td", { key: i, className: "kms-db__calc" }, result ? /* @__PURE__ */ h(Fragment2, null, result.label, " ", /* @__PURE__ */ h("b", null, result.value)) : null);
         }), extend ? /* @__PURE__ */ h("td", null) : null) : null))
       )
     );
     if (!db) return table;
-    return /* @__PURE__ */ h("div", { className: "kms-db" }, databaseControls(db), table, props.children);
+    return /* @__PURE__ */ h("div", { className: "kms-db" }, databaseControls(db), /* @__PURE__ */ h(DatabaseSelection, { db }), table, props.children);
   }
 
   // packages/ui/src/RecordCard/index.tsx
@@ -4487,7 +4579,9 @@
         kind: "select",
         label: "\u0421\u0432\u043E\u0439\u0441\u0442\u0432\u043E",
         options: condition.properties,
-        value: condition.property
+        value: condition.property,
+        controlled: !!condition.onProperty,
+        onChange: condition.onProperty ? (e) => condition.onProperty?.(e.target.value) : void 0
       }
     ), /* @__PURE__ */ h(
       Field,
@@ -4495,7 +4589,9 @@
         kind: "select",
         label: "\u0423\u0441\u043B\u043E\u0432\u0438\u0435",
         options: condition.operators,
-        value: condition.operator
+        value: condition.operator,
+        controlled: !!condition.onOperator,
+        onChange: condition.onOperator ? (e) => condition.onOperator?.(e.target.value) : void 0
       }
     ), /* @__PURE__ */ h(
       Field,
@@ -4503,7 +4599,9 @@
         kind: condition.values ? "select" : "text",
         label: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435",
         options: condition.values,
-        value: condition.value
+        value: condition.value,
+        controlled: !!condition.onValue,
+        onChange: condition.onValue ? (e) => condition.onValue?.(e.target.value) : void 0
       }
     ), /* @__PURE__ */ h(
       Button,
@@ -4529,9 +4627,11 @@
           { value: "\u0418", label: "\u0418 \xB7 \u0432\u0441\u0435" },
           { value: "\u0418\u041B\u0418", label: "\u0418\u041B\u0418 \xB7 \u043B\u044E\u0431\u043E\u0435" }
         ],
-        value: group.operator
+        value: group.operator,
+        controlled: !!group.onOperator,
+        onChange: group.onOperator ? (e) => group.onOperator?.(e.target.value === "\u0418\u041B\u0418" ? "\u0418\u041B\u0418" : "\u0418") : void 0
       }
-    )), (group.conditions || []).map(filterCondition), /* @__PURE__ */ h("div", { className: "kms-actions" }, /* @__PURE__ */ h(Button, { size: "sm", variant: "text", icon: "plus", onClick: group.onAdd }, "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0443\u0441\u043B\u043E\u0432\u0438\u0435"), /* @__PURE__ */ h(Button, { size: "sm", variant: "text", onClick: group.onAddGroup }, "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0433\u0440\u0443\u043F\u043F\u0443")));
+    )), (group.conditions || []).map(filterCondition), /* @__PURE__ */ h("div", { className: "kms-actions" }, /* @__PURE__ */ h(Button, { size: "sm", variant: "text", icon: "plus", onClick: group.onAdd }, "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0443\u0441\u043B\u043E\u0432\u0438\u0435"), /* @__PURE__ */ h(Button, { size: "sm", variant: "text", onClick: group.onAddGroup }, "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0433\u0440\u0443\u043F\u043F\u0443"), group.onRemove && /* @__PURE__ */ h(Button, { size: "sm", variant: "text", onClick: group.onRemove }, "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0433\u0440\u0443\u043F\u043F\u0443")));
   }
   function FilterBuilder(props) {
     if (props.layout === "phone")
@@ -4615,7 +4715,7 @@
         "aria-labelledby": id,
         style: props.width ? { flex: "0 0 " + width + "%" } : void 0
       },
-      /* @__PURE__ */ h(
+      !props.expanded && /* @__PURE__ */ h(
         "div",
         {
           className: "kms-recordpeek__resize",
@@ -4627,11 +4727,25 @@
           "aria-valuemax": 70,
           "aria-valuenow": width,
           "aria-valuetext": width + "% \u043E\u043A\u043D\u0430",
-          "data-active": props.resizing ? "true" : void 0
+          "data-active": props.resizing ? "true" : void 0,
+          onKeyDown: props.onResizeKeyDown,
+          onPointerDown: props.onResizePointerDown,
+          onPointerMove: props.onResizePointerMove,
+          onPointerUp: props.onResizePointerUp,
+          onPointerCancel: props.onResizePointerUp
         }
       ),
-      /* @__PURE__ */ h("div", { className: "kms-recordpeek__bar" }, props.breadcrumbs ? /* @__PURE__ */ h(Breadcrumbs, { items: props.breadcrumbs }) : /* @__PURE__ */ h("span", null), /* @__PURE__ */ h("div", { className: "kms-recordpeek__tools" }, save ? /* @__PURE__ */ h("span", { role: "status", className: cx("kms-savestate", "kms-savestate--" + props.save) }, /* @__PURE__ */ h(Icon, { name: save.icon, size: 15, strokeWidth: 1.8 }), save.text) : null, expand, close)),
-      /* @__PURE__ */ h("div", { className: "kms-recordpeek__page" }, /* @__PURE__ */ h("h2", { id, className: "kms-pagetitle kms-recordpeek__title" }, props.title), props.children)
+      /* @__PURE__ */ h("div", { className: "kms-recordpeek__bar" }, props.headerStart ?? (props.breadcrumbs ? /* @__PURE__ */ h(Breadcrumbs, { items: props.breadcrumbs }) : /* @__PURE__ */ h("span", null)), /* @__PURE__ */ h("div", { className: "kms-recordpeek__tools" }, save ? /* @__PURE__ */ h("span", { role: "status", className: cx("kms-savestate", "kms-savestate--" + props.save) }, /* @__PURE__ */ h(Icon, { name: save.icon, size: 15, strokeWidth: 1.8 }), save.text) : null, !props.expanded && expand, close)),
+      /* @__PURE__ */ h("div", { className: "kms-recordpeek__page" }, /* @__PURE__ */ h(
+        "h2",
+        {
+          id,
+          className: "kms-pagetitle kms-recordpeek__title",
+          ref: props.titleRef,
+          tabIndex: props.titleRef ? -1 : void 0
+        },
+        props.title
+      ), props.children)
     );
   }
 
@@ -4697,18 +4811,40 @@
         var shown = empty ? props.editable ? /* @__PURE__ */ h("span", { className: "kms-table__muted" }, "\u041F\u0443\u0441\u0442\u043E") : renderCell(null) : values.map(function(value, index) {
           return /* @__PURE__ */ h(Fragment2, { key: index }, renderCell(value));
         });
-        return /* @__PURE__ */ h(Fragment2, { key: item.label }, /* @__PURE__ */ h("dt", null, item.icon ? /* @__PURE__ */ h(Icon, { name: item.icon, size: 16, color: "var(--navy)" }) : null, item.label), /* @__PURE__ */ h("dd", { "data-editing": item.editing ? "true" : void 0 }, props.editable && !item.locked ? h(item.editHref ? "a" : "button", {
-          type: item.editHref ? void 0 : "button",
-          href: item.editHref,
-          className: "kms-propertylist__edit",
-          "aria-label": "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C \xAB" + item.label + "\xBB",
-          "aria-haspopup": "dialog",
-          "aria-expanded": item.editing ? "true" : "false"
-        }) : null, /* @__PURE__ */ h("span", { className: "kms-propertylist__value" }, shown), item.editing && props.layout !== "phone" ? propertyPicker(item.editing) : null));
+        return /* @__PURE__ */ h(Fragment2, { key: item.label }, /* @__PURE__ */ h("dt", null, item.icon ? /* @__PURE__ */ h(Icon, { name: item.icon, size: 16, color: "var(--navy)" }) : null, item.label), /* @__PURE__ */ h(
+          "dd",
+          {
+            "data-editing": item.editing || item.editor ? "true" : void 0,
+            "data-interactive": props.editable && item.onEdit ? "true" : void 0
+          },
+          props.editable && !item.locked && !item.onEdit ? h(item.editHref ? "a" : "button", {
+            type: item.editHref ? void 0 : "button",
+            href: item.editHref,
+            onClick: item.onEdit,
+            className: "kms-propertylist__edit",
+            "aria-label": "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C \xAB" + item.label + "\xBB",
+            "aria-haspopup": item.onEdit ? void 0 : "dialog",
+            "aria-expanded": item.editing || item.editor ? "true" : "false"
+          }) : null,
+          item.editor || /* @__PURE__ */ h("span", { className: "kms-propertylist__value" }, shown),
+          props.editable && !item.locked && item.onEdit && /* @__PURE__ */ h(
+            Button,
+            {
+              size: "sm",
+              variant: "ghost",
+              icon: "edit",
+              iconOnly: true,
+              ariaLabel: "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C \xAB" + item.label + "\xBB",
+              expanded: !!item.editor,
+              onClick: item.onEdit
+            }
+          ),
+          item.editing && props.layout !== "phone" ? propertyPicker(item.editing) : null
+        ));
       })
     );
     if (!props.editable) return list;
-    return /* @__PURE__ */ h("div", { className: "kms-propertylist__wrap" }, list, /* @__PURE__ */ h(
+    return /* @__PURE__ */ h("div", { className: "kms-propertylist__wrap" }, list, !props.hideAdd && /* @__PURE__ */ h(
       Button,
       {
         size: "sm",
@@ -4745,8 +4881,8 @@
           )
         }
       );
-    return /* @__PURE__ */ h("section", { className: "kms-menu kms-dbmenu", "aria-label": "\u0428\u0430\u0431\u043B\u043E\u043D\u044B \u0437\u0430\u043F\u0438\u0441\u0435\u0439" }, /* @__PURE__ */ h("div", { className: "kms-dbmenu__head" }, /* @__PURE__ */ h("h2", null, "\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0437\u0430\u043F\u0438\u0441\u044C")), /* @__PURE__ */ h(Button, { size: "sm", variant: "ghost", icon: "plus", href: props.blankHref }, "\u041F\u0443\u0441\u0442\u0430\u044F \u0437\u0430\u043F\u0438\u0441\u044C"), /* @__PURE__ */ h("div", { className: "kms-menu__sep" }), /* @__PURE__ */ h("p", { className: "kms-menu__foot" }, "\u0428\u0430\u0431\u043B\u043E\u043D\u044B"), (props.items || []).map(function(item) {
-      return /* @__PURE__ */ h("div", { key: item.name, className: "kms-dbtemplate" }, /* @__PURE__ */ h(Button, { size: "sm", variant: "ghost", icon: "page", href: item.createHref }, item.name), props.readOnly ? null : /* @__PURE__ */ h(
+    return /* @__PURE__ */ h("section", { className: "kms-menu kms-dbmenu", "aria-label": "\u0428\u0430\u0431\u043B\u043E\u043D\u044B \u0437\u0430\u043F\u0438\u0441\u0435\u0439" }, /* @__PURE__ */ h("div", { className: "kms-dbmenu__head" }, /* @__PURE__ */ h("h2", null, "\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0437\u0430\u043F\u0438\u0441\u044C")), /* @__PURE__ */ h(Button, { size: "sm", variant: "ghost", icon: "plus", href: props.blankHref, onClick: props.onBlank }, "\u041F\u0443\u0441\u0442\u0430\u044F \u0437\u0430\u043F\u0438\u0441\u044C"), /* @__PURE__ */ h("div", { className: "kms-menu__sep" }), /* @__PURE__ */ h("p", { className: "kms-menu__foot" }, "\u0428\u0430\u0431\u043B\u043E\u043D\u044B"), (props.items || []).map(function(item) {
+      return /* @__PURE__ */ h("div", { key: item.name, className: "kms-dbtemplate" }, /* @__PURE__ */ h(Button, { size: "sm", variant: "ghost", icon: "page", href: item.createHref, onClick: item.onCreate }, item.name), props.readOnly ? null : /* @__PURE__ */ h(
         Button,
         {
           size: "sm",
@@ -4754,10 +4890,11 @@
           icon: "edit",
           iconOnly: true,
           ariaLabel: "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u0448\u0430\u0431\u043B\u043E\u043D \xAB" + item.name + "\xBB",
-          href: item.editHref
+          href: item.editHref,
+          onClick: item.onEdit
         }
       ));
-    }), props.readOnly ? null : /* @__PURE__ */ h(Button, { size: "sm", variant: "text", icon: "plus", href: props.createTemplateHref }, "\u041D\u043E\u0432\u044B\u0439 \u0448\u0430\u0431\u043B\u043E\u043D"));
+    }), props.readOnly ? null : /* @__PURE__ */ h(Button, { size: "sm", variant: "text", icon: "plus", href: props.createTemplateHref, onClick: props.onCreateTemplate }, "\u041D\u043E\u0432\u044B\u0439 \u0448\u0430\u0431\u043B\u043E\u043D"));
   }
 
   // packages/ui/src/BoardCanvas/index.tsx

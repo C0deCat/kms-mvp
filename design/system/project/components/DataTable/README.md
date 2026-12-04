@@ -10,4 +10,6 @@ Desktop dates and rollups use narrow columns. Titles, relations, and text use th
 
 On a phone ([ADR 0053](../../../../../docs/decisions/0053-phone-layout-scope.md)) pass `layout="phone"`: each row becomes a card with its title and the view's other properties, labelled by their column, and the footer keeps «Новая запись», the count and the view's calculations, each named by its property. A database config keeps its tabs above the list as one scrolling row, and its tools become icon buttons beside «Новая»; a `search` string adds the search field above them. Tools with `popup` open a sheet. `selectedRows` puts the list in selection mode, which a long press starts: each card shows a 44 px checkbox and selected cards are tinted.
 
+Pass `database.selection` with its actions and clear callback to show the selected-record bar for a nonempty editable selection. The bar stays above the rows on desktop and at the bottom of the scrolling viewport on a phone. Supply `onSelectAll` and `onSelectRow` with `selectedRows` for controlled desktop selection. The header checkbox shows a mixed state when only part of the visible table is selected. [ADR 0064](../../../../../docs/decisions/0064-record-selection-actions.md)
+
 The scroll region has no visible perimeter. The document or widget supplies the background for the pinned column, with opaque hover and selection states.

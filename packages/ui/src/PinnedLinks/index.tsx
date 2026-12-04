@@ -1,5 +1,5 @@
 import { Button } from '../Button/index';
-import { databaseControls, renderCell } from '../DataTable/index';
+import { DatabaseSelection, databaseControls, renderCell } from '../DataTable/index';
 import { Icon } from '../Icon/index';
 import { Fragment, cx, h } from '../lib/react';
 import type { DataTableCell, DataTableProps, PinnedLinksProps } from '../types';
@@ -111,6 +111,7 @@ export function DataList(props: DataTableProps) {
     <div className={'kms-db kms-db--phone'}>
       {databaseControls(db, true)}
       {body}
+      <DatabaseSelection db={db} />
       {props.children}
     </div>
   );

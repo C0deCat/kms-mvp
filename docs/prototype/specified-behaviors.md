@@ -107,7 +107,7 @@ Phone items are out of scope for the prototype and are not listed.
 | ID | Behavior | GOST | Check | Phase |
 | --- | --- | --- | --- | --- |
 | S04-B1 | A row opens a non-modal peek. Expand opens the same record. Close or Back restores the view, filter, sort, offset, selection and row focus. | 4.5.7, 4.7.2 | auto | 5 |
-| S04-B2 | Search and temporary filters stay in the view context. Saving keeps named filters, sorts, group and properties. Nested AND/OR groups apply in order. Open, scrolling and the footer are reachable by keyboard. Select-all covers visible authorized rows. | 4.7.6, 4.9.1 | auto | 5 |
+| S04-B2 | Search and temporary filters stay in the view context. Saving keeps named filters, sorts, group and properties. Nested AND/OR groups apply in order. Open, scrolling and the footer are reachable by keyboard. Select-all covers visible authorized rows. The selection bar shows the count, offers property editing and duplication, and lets the user clear the selection. | 4.3.2, 4.7.2, 4.7.6, 4.9.1 | auto | 5 |
 | S04-B3 | The title stays first. Properties, resize, reorder, wrapping and sorts work beside the peek. A new record gets its own ID and the template's defaults. Editing the template affects only later records. | 4.7.2 | auto | 5 |
 | S04-B4 | Permissions apply before tables, search, calculations, embeds, pickers and draws. Restricted properties and rows leave no trace. Edits are authorized separately. | 4.3.4, 4.8.1 | auto | 5 |
 | S04-B5 | A draw uses eligible rows with a positive weight and a link, in proportion to weight, with one result per draw. With no eligible row the action is unavailable and the board explains why. | 4.8.1, 4.8.3 | auto | 5 |

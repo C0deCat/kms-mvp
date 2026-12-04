@@ -26,15 +26,13 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.PageHeader" title="НПС" breadcrumbs="{{crumbs}}" menu="{{no}}" access="{{yes}}"></x-import>
 
     <x-import component-from-global-scope="Kms.DataTable" columns="{{columns}}" rows="{{rows}}" database="{{database}}" layout="phone" flush="{{no}}"></x-import>
-
-    <x-import component-from-global-scope="Kms.StatusLine">Выбрано записей: 2</x-import>
   </div>
   </main>
   </div>
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1616}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1722}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
@@ -275,7 +273,18 @@ class Component extends DCLogic {
         "selectedRows": [
           0,
           1
-        ]
+        ],
+        "selection": {
+          "clearHref": "#artboard-DS-Database-Phone",
+          "actions": [
+            {
+              "label": "Изменить свойство"
+            },
+            {
+              "label": "Дублировать"
+            }
+          ]
+        }
       }
     };
   }
