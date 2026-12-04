@@ -99,4 +99,4 @@ Known limits: the review ran on static boards. The tools lose their visible labe
 
 ## Open Findings
 
-[F-23, F-24 and F-25](../../plans/open-findings.md) are open. None blocks acceptance.
+[F-23 and F-25](../../plans/open-findings.md) remain open. The [Phase 5 selection-bar review](2026-12-01-record-database.md#second-iteration--selection-bar) closed F-24 for the local phone and desktop designs.

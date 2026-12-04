@@ -43,7 +43,7 @@ The current state of each screen on the [canvas](https://claude.ai/artifact/5P2R
 | 1 | Workspace Home | Confirmed | Complete | Ready | Accepted | Accepted |
 | 2 | Notion Import Wizard | Confirmed | Complete | None | Accepted | Out of scope |
 | 3 | Note Page and Editor | Confirmed | Complete | Ready | Accepted | Accepted |
-| 4 | Record Database and Entity Card | Confirmed | Complete | None | Accepted | Accepted |
+| 4 | Record Database and Entity Card | Confirmed | Complete | Ready | Accepted | Accepted |
 | 5 | File Library | Confirmed | Complete | None | Accepted | Accepted |
 | 6 | PDF Viewer | Confirmed | Complete | Partial | Accepted | Accepted |
 | 7 | Workspace Search | Confirmed | Complete | Ready | Accepted | Accepted |

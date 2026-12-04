@@ -85,7 +85,7 @@ The first independent review found that the clear label extended beyond its butt
 
 ## Prototype acceptance
 
-The Phase 5 review compares the desktop prototype with the approved Screen 4 table, selected state, filters, templates, weighted draw, and owner and player peeks. The design baseline is `7eed82b`. The [acceptance matrix](../../prototype/acceptance-matrix.md) lists the Chromium and Firefox traces for S04-B1 through S04-B8. The local screenshots `database-selection.png`, `database-editable-peek.png`, `database-reader-peek.png` and `weighted-draw.png` are in the corresponding Playwright result folders. They were compared with [Selected](../../../design/canvas/project/DS-Database-Selected.dc.html), [Peek](../../../design/canvas/project/DS-Database-Peek.dc.html), [Player Peek](../../../design/canvas/project/DS-Database-PlayerPeek.dc.html) and [Random Draw](../../../design/canvas/project/DS-Database-RandomDraw.dc.html).
+The Phase 5 review compares the desktop prototype with the approved Screen 4 table, selected state, filters, templates, weighted draw, and owner and player peeks. The design baseline is `7eed82b`. The reviewed implementation and matrix commit is `b08cf8e`. The [acceptance matrix](../../prototype/acceptance-matrix.md) lists the Chromium and Firefox traces for S04-B1 through S04-B8. The local screenshots `database-selection.png`, `database-editable-peek.png`, `database-reader-peek.png` and `weighted-draw.png` are in the corresponding Playwright result folders. They were compared with [Selected](../../../design/canvas/project/DS-Database-Selected.dc.html), [Peek](../../../design/canvas/project/DS-Database-Peek.dc.html), [Player Peek](../../../design/canvas/project/DS-Database-PlayerPeek.dc.html) and [Random Draw](../../../design/canvas/project/DS-Database-RandomDraw.dc.html).
 
 | Registry | Dialogue checked |
 | --- | --- |
@@ -95,3 +95,5 @@ The Phase 5 review compares the desktop prototype with the approved Screen 4 tab
 | S04-B5, S04-B6 | Make one weighted draw and check the unavailable state and explanation. Resize the peek with both pointer and keyboard, check both bounds and reopen it under two accounts. |
 
 The implementation uses the existing live workspace sidebar and seeded material names. The review found overlapping labels in the first prototype table capture. Explicit column widths and label overflow were corrected before the repeat check. The independent review also led to applying the same privacy projection to direct Session reads and suppressing inaccessible legacy filter values. Phone gestures and interactions remain specified for the phone release.
+
+**Verdict: Accepted.** S04-B1 through S04-B8 passed in Chromium and Firefox. The desktop prototype is Ready.

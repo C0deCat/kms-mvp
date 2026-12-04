@@ -94,7 +94,7 @@ The full Chromium run on `9309e74` passed the automated S08-B1 through S08-B3 pa
 
 ## Phase 5 reacceptance
 
-The shared record database closes the Session Plan discrepancies carried from Phase 4. The baseline is `7eed82b`. Compare the owner and player tests in the [acceptance matrix](../../prototype/acceptance-matrix.md) with the local [Sessions table](../../../design/canvas/project/DS-Session-Database.dc.html), [Peek](../../../design/canvas/project/DS-Session-Peek.dc.html), [Templates](../../../design/canvas/project/DS-Session-Templates.dc.html), [Picker](../../../design/canvas/project/DS-Session-Picker.dc.html), and [View Settings](../../../design/canvas/project/DS-Session-ViewSettings.dc.html). The S08-B1 trace includes `session-editable-peek.png`.
+The shared record database closes the Session Plan discrepancies carried from Phase 4. The baseline is `7eed82b`. The reviewed implementation and matrix commit is `b08cf8e`. Compare the owner and player tests in the [acceptance matrix](../../prototype/acceptance-matrix.md) with the local [Sessions table](../../../design/canvas/project/DS-Session-Database.dc.html), [Peek](../../../design/canvas/project/DS-Session-Peek.dc.html), [Templates](../../../design/canvas/project/DS-Session-Templates.dc.html), [Picker](../../../design/canvas/project/DS-Session-Picker.dc.html), and [View Settings](../../../design/canvas/project/DS-Session-ViewSettings.dc.html). The S08-B1 trace includes `session-editable-peek.png`.
 
 | Finding | Dialogue checked |
 | --- | --- |
@@ -103,4 +103,4 @@ The shared record database closes the Session Plan discrepancies carried from Ph
 | F-36 | S08-B3 checks the default current-session filter, independently editable AND/OR conditions, Apply, Cancel, and the saved reader projection. |
 | F-39 | S08-B2 distinguishes two similarly named records using source and call number and rechecks the selected ID and the visible card properties. |
 
-The Session Plan remains **Partial** for the recording and GM board flows in Phases 6 and 7. A Firefox developer-server diagnostic found an intermittent service-worker startup problem when the test created a second tab. The reader-projection check switched accounts in the same tab and exercised the saved state in both browsers. The separate-tab startup check is tracked in [F-44](../../plans/open-findings.md).
+**Verdict: Accepted** for the Phase 5 scope. S08-B1 through S08-B3 passed in Chromium and Firefox. The Session Plan remains **Partial** for the recording and GM board flows in Phases 6 and 7. A Firefox developer-server diagnostic found an intermittent service-worker startup problem when the test created a second tab. The reader-projection check switched accounts in the same tab and exercised the saved state in both browsers. The separate-tab startup check is tracked in [F-44](../../plans/open-findings.md).

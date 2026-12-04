@@ -50,7 +50,7 @@ Each phase closes after the following checks and records are complete. [ADR 0061
   - the Tiptap editor with keys, the insert menu, saving, offline and conflict, access, restricted blocks and Replaces;
   - the session plan with cards and the linked view;
   - tests and acceptance of S03, S08-B1 through S08-B3, and S06-B5.
-- [ ] Phase 5. Screen 4:
+- [x] Phase 5. Screen 4. The desktop database is Ready and the Phase 5 Session Plan findings are closed:
   - a `$design-iteration` for F-24, the selection bar;
   - tables, views, AND/OR filters, the editable and resizable peek, templates and weighted draws;
   - apply the shared peek, session table and template controls, filter builder, and record presentation to the Phase 4 Session Plan findings F-27, F-35, F-36, and F-39;
@@ -82,7 +82,7 @@ Each phase closes after the following checks and records are complete. [ADR 0061
 
 ## Current State
 
-Branch `main`. Latest verified implementation commit `6124401`. Phases 0 to 4 are complete under this plan. The pre-Phase-5 follow-up accepted S03-S12 and the affected PDF loading and region transfer paths. The PDF Viewer is `Partial` pending F-41 in Phase 8. Confirmed Session Plan discrepancies have Phase 5 assignments. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 103 desktop items, with 99 `auto`, 1 `manual`, and 3 `release`.
+Branch `main`. Latest verified implementation commit `b08cf8e`. Phases 0 to 5 are complete under this plan. The pre-Phase-5 follow-up accepted S03-S12 and the affected PDF loading and region transfer paths. The PDF Viewer is `Partial` pending F-41 in Phase 8. Session Plan remains Partial for the recording and GM board flows and the separate Firefox startup check. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 103 desktop items, with 99 `auto`, 1 `manual`, and 3 `release`.
 
 Phase 1 acceptance compared 193 desktop artboards and 104 component previews in Chromium against the React 18.3.1 baseline. In the first controlled comparison, 295 matched pixel for pixel. The `BoardCanvas` preview and `DS-Settings-Entry` differed in six pixels and one pixel respectively. Repeated captures produced exact matches for both, and repeated captures within the same React version reproduced the pixel variation. The final build matched all 297 cases, including recaptures. The report is `design/.shots/phase1-parity-final/report.json`.
 
@@ -100,6 +100,8 @@ The initial follow-up on 2026-12-04 closed F-28 through F-34 and F-37 through F-
 
 The pre-Phase-5 follow-up closed F-40, F-42, and F-43. Chromium passed 63 tests and Firefox passed nine affected tests. All 640 design tests and five unit tests passed. The production build rendered the PDF with its bundled worker in both browsers. The Note Page remains `Ready`. The desktop artboard changes are local, with Claude Design sync pending for `6124401`. [Editor follow-up](../../design/iterations/2026-12-01-note-page.md#pre-phase-5-continuation-acceptance) · [PDF follow-up](../../design/iterations/2026-12-01-pdf-viewer.md#pre-phase-5-pdf-follow-up) · [Acceptance matrix](../../prototype/acceptance-matrix.md)
 
+Phase 5 implemented the desktop record database and reused it in Sessions. It closed F-24, F-27, F-35, F-36 and F-39. All eight Screen 4 IDs and the three affected Session Plan IDs passed in both browsers. Full verification passed 71 Chromium, 20 Firefox, 640 design, and five unit tests. TypeScript, ESLint, the production build, the design checker and the staged harness validator passed. Claude Design sync is pending for `b08cf8e`. [Record database acceptance](../../design/iterations/2026-12-01-record-database.md#prototype-acceptance) · [Session reacceptance](../../design/iterations/2026-12-01-session-plan.md#phase-5-reacceptance) · [Acceptance matrix](../../prototype/acceptance-matrix.md)
+
 ## Decision Log
 
 - [ADR 0056](../../decisions/0056-prototype-as-application-base.md). A desktop prototype that becomes the application, with acceptance from its tests. The user chose desktop only, tests as the basis for status changes, and a prototype that is the base of the real application.
@@ -112,4 +114,4 @@ The pre-Phase-5 follow-up closed F-40, F-42, and F-43. Chromium passed 63 tests 
 
 ## Next Step
 
-Start Phase 5 with the selection-bar design iteration for F-24 and implement the record database dialogue (S04), including the Sessions checks for F-27, F-35, F-36, and F-39.
+Start Phase 6 with the Files, Audio Processing, and Transcript flows. Implement uploads, OCR, file access, helper pairing, processing and the recap. Verify S05, S10, S11, and the Session recording path S08-B4.
