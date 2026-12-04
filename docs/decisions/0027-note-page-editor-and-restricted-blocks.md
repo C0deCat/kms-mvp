@@ -25,6 +25,7 @@ Screen 3, Note Page and Editor, needs an editing model, a way for authors to see
 
 ## Consequences
 
+- [ADR 0063](0063-note-editor-continuation.md) specifies the editable continuation at the end of the note.
 - The KMS Catalog design system gains page components: breadcrumbs, page header, blocks with a restricted variant, quote block with a role control, attachment, child pages, linked view, block and insert menus, and the page and block access panels.
 - The [glossary](../design/glossary.md) adds the terms for access, the reference role, and backlinks.
 - The search screen already shows the result of a Replaces reference. The PDF viewer (screen 6) still has to copy the fragment reference.

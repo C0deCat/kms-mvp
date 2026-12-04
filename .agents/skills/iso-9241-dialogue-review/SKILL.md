@@ -31,6 +31,8 @@ Apply this review at the close of each [desktop prototype](../../../docs/prototy
 
 ### Verify the specified behavior
 
+After each implementation iteration, run the changed scenarios and affected adjacent transitions with Playwright in Chromium and Firefox. At phase close run the complete Chromium project and the affected `@firefox` cases. Use normal entry points and exercise the next useful action, repeat, cancel, and every supported input method where applicable. Capture intermediate states when they affect the outcome. Examples include rendering after loading, retry after a stalled worker, a list during loading, and layout or scroll during a drag. Keep the failing regression check and passing follow-up. Record browser, input method, state, and trace in the review. [ADR 0062](../../../docs/decisions/0062-prototype-browser-and-interaction-evidence.md)
+
 Trace the requirements recorded during artboard acceptance to the [specified behavior registry](../../../docs/prototype/specified-behaviors.md). Record missing registry items or gaps in evidence and include them in the review. Run `npm run test:e2e` and `npm run e2e:matrix` and use the [acceptance matrix](../../../docs/prototype/README.md#acceptance-matrix) as evidence for each registry item.
 
 - Use `PASS` for an automated item when the passing test and a walkthrough confirm the full requirement. Check each specified interaction method and applicable state. Use `NOT_VERIFIED` and name the missing evidence if coverage is incomplete.

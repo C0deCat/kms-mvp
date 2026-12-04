@@ -57,15 +57,15 @@ Phone items are out of scope for the prototype and are not listed.
 
 | ID | Behavior | GOST | Check | Phase |
 | --- | --- | --- | --- | --- |
-| S06-B1 | From search, the PDF opens at the matching page with focus on the passage. Back restores query, scope, filters, scroll and focus. A direct link returns to its entry context or the library. | 4.4.3, 4.7.6 | auto | 3 |
+| S06-B1 | From search, the PDF opens at the matching page with focus on the passage. Back restores query, scope, filters, scroll and focus. A direct link returns to its entry context or the library. Direct and library entry render the page and text layer. When the document loader does not finish within ten seconds, it cancels the attempt and offers Retry. | 4.4.3, 4.7.6, 4.8.3 | auto | 3 |
 | S06-B2 | Page entry and contents navigate within the document. An out-of-range page is rejected and the current page stays. | 4.8.3 | auto | 3 |
-| S06-B3 | Keyboard selection: text, or region mode with arrows to move the corner, Enter to anchor, arrows to extend, Enter to confirm and Escape to cancel. | 4.7.6 | auto | 3 |
+| S06-B3 | Keyboard selection supports arrows and Enter to anchor, extend, and confirm a region. Pointer selection preserves canvas width and scroll during first and replacement drags. Escape during a replacement restores the confirmed region. Clearing the selection or leaving region mode discards any pending rectangle. | 4.7.6, 4.9.1 | auto | 3 |
 | S06-B4 | The selection survives composing and retrying a failed comment. Private comments follow owner access, and group comments need file access. | 4.8.3, 4.3.4 | auto | 3 |
-| S06-B5 | Copy confirms only after success. Pasting carries the excerpt, file and page. The editor assigns Replaces. | 4.4.3 | auto | 4 |
+| S06-B5 | Copy confirms only after success and shows paste guidance. Pasting carries the excerpt or selected rectangle, file and page. Reopening restores the original region. The editor assigns Replaces. | 4.4.3 | auto | 4 |
 | S06-B6 | On access loss, cached content, selection and comments are cleared before the generic denial. | 4.3.4 | auto | 3 |
 | S06-B7 | «Отменить» closes the comment form, discards the draft and returns focus to «Комментировать». | 4.7.2, 4.7.6 | auto | 3 |
-| S06-B8 | Hover on the toggle or the right edge, focus and click open the contents overlay. Escape or leaving closes it and returns focus to the toggle. | 4.7.6 | auto | 3 |
-| S06-B9 | Focus enters the contents tree on the current item. Arrows move, Left and Right collapse and expand. | 4.7.6 | auto | 3 |
+| S06-B8 | Hover on the toggle or the right edge, focus and click open the contents overlay. The list remains usable during loading, after rendering, and with a selection. Escape or leaving closes it and returns focus to the toggle. | 4.7.6 | auto | 3 |
+| S06-B9 | Focus enters the contents tree on the current item. Arrows move, and Left and Right collapse and expand. Clicking a branch chevron toggles its children on the current page. Clicking the section title navigates. | 4.7.6 | auto | 3 |
 | S06-B10 | Pinning is stored per member and device. With contents pinned, a selection moves them to the overlay, and clearing it returns them. | 4.9.1 | auto | 3 |
 | S06-B11 | The page field accepts 1 to N, and Enter moves to that page. | 4.8.3 | auto | 3 |
 
@@ -86,6 +86,7 @@ Phone items are out of scope for the prototype and are not listed.
 | S03-S9 | Pasting a reference creates a quote with «Роль: нет» and announces «Цитата вставлена». | 4.4.3 | auto | 4 |
 | S03-S10 | Duplicating, converting or copying a restricted block keeps its audience. A block link outside the audience opens the page without it. | 4.3.4 | auto | 4 |
 | S03-S11 | Files up to 50 MB upload. A larger one fails with the message and «Повторить». Attachments follow the file's own access. | 4.8.3 | auto | 4 |
+| S03-S12 | An editable note always ends in an empty text line that accepts text and «/». Reuse an existing unrestricted empty text block. Inserting content keeps one continuation at the end, including after a quote, attachment, card, and linked view. Opening a page does not save a block, and readers have no continuation field. | 4.3.7, 4.4.1, 4.7.6 | auto | 4 |
 
 ## 8 · Session Plan
 

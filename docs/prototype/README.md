@@ -19,7 +19,7 @@ From the repository root, run `npm ci`, `npm run ui:build`, and `npm run web`. T
 
 The Google window in this prototype uses test accounts. MSW handles API requests locally and IndexedDB stores the mock workspace data. The development scenario panel can change the test role, introduce latency or a create failure, cancel the invitation, revoke Boris's access, and reset the seed. `?scenario=member` opens the same campaign as Boris in another tab. The panel accepts comma-separated flags, such as `owner,create-fail`.
 
-Run `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run test:e2e`, and `npm run e2e:matrix` for acceptance. If Chromium is missing, install it with `npx playwright install chromium`.
+Run `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run test:e2e`, and `npm run e2e:matrix` for acceptance. Install the browser engines with `npx playwright install chromium firefox`. The test command runs the complete Chromium project and the affected cases tagged `@firefox` in Firefox. After an isolated diagnostic run, regenerate the matrix from a full acceptance run so it includes both projects. [ADR 0062](../decisions/0062-prototype-browser-and-interaction-evidence.md)
 
 ## Run Phase 3
 

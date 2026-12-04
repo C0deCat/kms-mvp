@@ -107,3 +107,19 @@ Paired evidence is in `test-results/phase-4-reacceptance/`. The `artboard-DS-PDF
 - **F-38 · PASS.** The clipboard URL carries the page-relative rectangle. A pasted quote shows a small diagram of the selected rectangle. Reopening the source after a reload restores the same selection on page 181.
 
 Paired captures are in `test-results/phase-4-follow-up/`. The text fixture uses the original local PDF and the existing viewer controls for direct entry. [Copied artboard](../../../design/canvas/project/DS-PDF-Copied.dc.html) · [Region artboard](../../../design/canvas/project/DS-PDF-Region.dc.html) · [Editor quote artboard](../../../design/canvas/project/DS-Page-Replaces.dc.html)
+
+
+### Pre-Phase-5 PDF follow-up
+
+**Verdict — Accepted for the affected loading and region-transfer paths on 2026-12-04.** Baseline `b9d04e0`, reviewed implementation `6124401`, approved local artboards from `54b5ce3`. The PDF Viewer remains `Partial` for F-41. [ADR 0061](../../decisions/0061-prototype-phase-design-acceptance.md) · [ADR 0062](../../decisions/0062-prototype-browser-and-interaction-evidence.md) · [Acceptance matrix](../../prototype/acceptance-matrix.md)
+
+| Item | Result | Browser, input and checked state |
+| --- | --- | --- |
+| S06-B1 · F-40 | PASS in the fixed paths | Chromium and Firefox opened the file with a pointer click from Files and a direct URL. Both rendered the page and selectable text. An idle worker reached the ten-second error, was terminated, and Retry rendered the same page with a fresh worker. The production preview rendered page 181 using the bundled worker in Chromium 159 and Firefox 159. |
+| S06-B3, S06-B5 · F-42 | PASS | Chromium and Firefox. First and replacement pointer drags with pinned contents held canvas width and scroll through multiple frames. Escape during the replacement restored the confirmed area. Clearing the selection and switching mode discarded the draft. Keyboard selection, copy, native paste in the editor, reload, and reopening restored the same rectangle. Chromium also passed the existing text citation and Replaces path. |
+| S06-B8, S06-B9 · F-41 | FAIL in the reported paths | The Firefox production trace with a stalled worker shows a 50 px contents overlay and a clipped branch. The Chromium and Firefox exploration on the baseline found that clicking a branch chevron navigated to page 180 while Right expanded the same branch in place. The existing Chromium contents tests cover the earlier navigation and keyboard assertions. |
+| S06-B10 | PASS in the exercised paths | Chromium and Firefox opened the tree, pinned the contents, and moved them to the overlay on confirmation. The replacement kept the fragment panel and the prior layout during the gesture. Full contents verification remains in Phase 8 under F-41. |
+
+Independent review caught two adjacent defects. PDF.js could wait indefinitely for worker setup during destruction, and a pending region could survive explicit clearing or a mode change. The prototype now owns the worker and explicitly terminates a pending attempt. It also discards the pending region at those transitions. The reviewer accepted the fixes on source recheck, and the browser assertions passed.
+
+Failing baseline cases are in `test-results/pre-phase-5-before/`. Passing browser traces and the region capture are in `test-results/pre-phase-5-after/`. Production traces, including the remaining clipped overlay, are in `test-results/pre-phase-5-production/`. [Region artboard](../../../design/canvas/project/DS-PDF-Region.dc.html) · [Copied artboard](../../../design/canvas/project/DS-PDF-Copied.dc.html) · [Open findings](../../plans/open-findings.md)

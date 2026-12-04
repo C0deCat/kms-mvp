@@ -67,6 +67,8 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0059](0059-shared-catalog-density.md) | Compact layouts in shared KMS Catalog components | Accepted |
 | [0060](0060-collections-on-page-surface.md) | Collections on the page surface | Accepted |
 | [0061](0061-prototype-phase-design-acceptance.md) | Accept prototype phases against approved design and specifications | Accepted |
+| [0062](0062-prototype-browser-and-interaction-evidence.md) | Require browser and interaction evidence for prototype acceptance | Accepted |
+| [0063](0063-note-editor-continuation.md) | Keep an editable continuation at the end of a note | Accepted |
 
 ## Writing an ADR
 

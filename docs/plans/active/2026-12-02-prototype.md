@@ -10,7 +10,7 @@ Acceptance of the whole plan:
 - the Prototype column of the [design status](../../design/screens.md#design-status) is Ready for every screen;
 - the desktop parts of the [MVP validation scenarios](../../product/mvp-validation.md) run end to end.
 
-Each phase closes after the following checks and records are complete. [ADR 0061](../../decisions/0061-prototype-phase-design-acceptance.md)
+Each phase closes after the following checks and records are complete. [ADR 0061](../../decisions/0061-prototype-phase-design-acceptance.md) · [ADR 0062](../../decisions/0062-prototype-browser-and-interaction-evidence.md)
 
 - `tsc`, lint, and Vitest pass. Run Playwright and resolve any failures or record them as deferred findings under the criteria below.
 - Compare the running prototype with approved local artboards and established interface conventions for each affected screen, state, and transition. Use comparable roles, data, and viewports and check KMS Catalog components, layout, copy, states, and interaction patterns. If the phase has no user-facing changes, record visual comparison as `N/A` with a reason.
@@ -67,6 +67,7 @@ Each phase closes after the following checks and records are complete. [ADR 0061
 - [ ] Phase 8. Screen 2 and end-to-end acceptance:
   - the Notion import;
   - review Phase 2 and 3 acceptance evidence against the current criteria and walk through scenarios that lack the required evidence;
+  - resolve F-41 from Phase 3. Check PDF contents during loading, after rendering, and with a selection. Verify mouse expansion separately from navigation, nested keyboard paths, pinning, and focus restoration;
   - the desktop parts of MVP validation scenarios 1 to 15 as end-to-end tests;
   - a summary acceptance, the design status at Ready, and `$doc-gardening`.
 
@@ -74,11 +75,12 @@ Each phase closes after the following checks and records are complete. [ADR 0061
 
 - [x] Repeat acceptance of the Phase 4 scope under ADR 0061. The review of S03, S08-B1 through S08-B3, and S06-B5 returned Changes Required on 2026-12-04.
 - [x] Close F-28 through F-34 and F-37 through F-38 before Phase 5. Repeat the affected acceptance scenarios, including separate checks of pointer drag, menu movement, and keyboard movement.
-- Apply the revised closeout criteria to Phases 5 through 8. Keep the Phase 2 and 3 evidence review in Phase 8.
+- [x] Close F-40, F-42, and F-43 before Phase 5. Run the full Chromium project and the affected Firefox scenarios. Update the continuation artboards and accept their implementation.
+- Apply the revised closeout criteria to Phases 5 through 8. After each implementation iteration, run the changed scenarios and affected adjacent transitions in both browsers. At phase close run complete Chromium coverage and affected Firefox cases in Playwright. Keep the Phase 2 and 3 evidence review and F-41 closeout in Phase 8.
 
 ## Current State
 
-Branch `main`. Latest verified implementation and acceptance matrix commit `9309e74`. Phases 0 to 4 are complete under this plan. The Phase 4 follow-up under ADR 0061 accepted S03 and S06-B5. Confirmed Session Plan discrepancies have Phase 5 assignments. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 102 desktop items, with 98 `auto`, 1 `manual`, and 3 `release`.
+Branch `main`. Latest verified implementation commit `6124401`. Phases 0 to 4 are complete under this plan. The pre-Phase-5 follow-up accepted S03-S12 and the affected PDF loading and region transfer paths. The PDF Viewer is `Partial` pending F-41 in Phase 8. Confirmed Session Plan discrepancies have Phase 5 assignments. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 103 desktop items, with 99 `auto`, 1 `manual`, and 3 `release`.
 
 Phase 1 acceptance compared 193 desktop artboards and 104 component previews in Chromium against the React 18.3.1 baseline. In the first controlled comparison, 295 matched pixel for pixel. The `BoardCanvas` preview and `DS-Settings-Entry` differed in six pixels and one pixel respectively. Repeated captures produced exact matches for both, and repeated captures within the same React version reproduced the pixel variation. The final build matched all 297 cases, including recaptures. The report is `design/.shots/phase1-parity-final/report.json`.
 
@@ -92,7 +94,9 @@ The Phase 4 follow-up connected the Catalog `BlockMenu` to the editor and verifi
 
 The Phase 4 repeat review used checkout `54b5ce3` and the approved desktop artboards rendered locally. All 48 prototype tests passed and the matrix was regenerated. The comparison and supplemental browser walkthroughs found unmet design or behavioral requirements. That review returned `Partial` for the Note Page, Session Plan, and PDF Viewer. Findings F-27, F-35, F-36, and F-39 have Phase 5 assignments. [Editor repeat review](../../design/iterations/2026-12-01-note-page.md#phase-4-reacceptance) · [Session Plan repeat review](../../design/iterations/2026-12-01-session-plan.md#phase-4-reacceptance) · [PDF repeat review](../../design/iterations/2026-12-01-pdf-viewer.md#phase-4-reacceptance)
 
-The follow-up on 2026-12-04 closed F-28 through F-34 and F-37 through F-38. Note Page and PDF Viewer are `Ready`. Session Plan is `Partial` with the Phase 5 findings and the Phase 6 and 7 scenarios recorded. All 54 prototype tests, 640 design tests, and five unit tests passed. TypeScript, ESLint, the Vite build, the design check, and the staged harness validator passed. The KMS Catalog callback change is installed locally. [Editor fixes acceptance](../../design/iterations/2026-12-01-note-page.md#phase-4-fixes-acceptance) · [PDF fixes acceptance](../../design/iterations/2026-12-01-pdf-viewer.md#phase-4-fixes-acceptance) · [Session Plan regression](../../design/iterations/2026-12-01-session-plan.md#phase-4-follow-up-regression)
+The initial follow-up on 2026-12-04 closed F-28 through F-34 and F-37 through F-38. Its verdict set Note Page and PDF Viewer to `Ready`. Session Plan is `Partial` with the Phase 5 findings and the Phase 6 and 7 scenarios recorded. All 54 prototype tests, 640 design tests, and five unit tests passed. TypeScript, ESLint, the Vite build, the design check, and the staged harness validator passed. The KMS Catalog callback change is installed locally. [Editor fixes acceptance](../../design/iterations/2026-12-01-note-page.md#phase-4-fixes-acceptance) · [PDF fixes acceptance](../../design/iterations/2026-12-01-pdf-viewer.md#phase-4-fixes-acceptance) · [Session Plan regression](../../design/iterations/2026-12-01-session-plan.md#phase-4-follow-up-regression)
+
+The pre-Phase-5 follow-up closed F-40, F-42, and F-43. Chromium passed 63 tests and Firefox passed nine affected tests. All 640 design tests and five unit tests passed. The production build rendered the PDF with its bundled worker in both browsers. The Note Page remains `Ready`. The desktop artboard changes are local, with Claude Design sync pending for `6124401`. [Editor follow-up](../../design/iterations/2026-12-01-note-page.md#pre-phase-5-continuation-acceptance) · [PDF follow-up](../../design/iterations/2026-12-01-pdf-viewer.md#pre-phase-5-pdf-follow-up) · [Acceptance matrix](../../prototype/acceptance-matrix.md)
 
 ## Decision Log
 
@@ -100,6 +104,8 @@ The follow-up on 2026-12-04 closed F-28 through F-34 and F-37 through F-38. Note
 - [ADR 0057](../../decisions/0057-prototype-stack.md). The stack: Vite, TypeScript, React 19, TanStack Router and Query, MSW, Tiptap, pdf.js, Playwright.
 - [ADR 0058](../../decisions/0058-kms-catalog-typescript-package.md). KMS Catalog moves to `packages/ui`, with the canvas bundle as a build output.
 - [ADR 0061](../../decisions/0061-prototype-phase-design-acceptance.md). Phase acceptance compares the running prototype with approved design and verifies the specifications used to accept the artboards.
+- [ADR 0062](../../decisions/0062-prototype-browser-and-interaction-evidence.md). Browser evidence covers Chromium and affected Firefox scenarios, separate input paths and intermediate states.
+- [ADR 0063](../../decisions/0063-note-editor-continuation.md). An editable note ends in one continuation line for the next editing action.
 
 ## Next Step
 

@@ -16,4 +16,4 @@ The desktop prototype already requires tests and walkthroughs for the behavior s
 
 ## Consequences
 
-The active prototype plan and the dialogue review skill apply these checks at phase close. Repeat acceptance of the Phase 4 scope before starting Phase 5. In Phase 8, review the evidence for previously completed Phases 2 and 3 and walk through cases that lack the required evidence. Apply the new criteria at the close of Phases 5 through 8. [Desktop prototype plan](../plans/active/2026-12-02-prototype.md)
+The active prototype plan and the dialogue review skill apply these checks at phase close. Repeat acceptance of the Phase 4 scope before starting Phase 5. In Phase 8, review the evidence for previously completed Phases 2 and 3 and walk through cases that lack the required evidence. Apply the new criteria at the close of Phases 5 through 8. [ADR 0062](0062-prototype-browser-and-interaction-evidence.md) adds browser, input-path, and intermediate-state evidence. [Desktop prototype plan](../plans/active/2026-12-02-prototype.md)

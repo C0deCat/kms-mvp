@@ -27,6 +27,7 @@ function collect(suite) {
       for (const id of ids)
         results.get(id).push({
           title: spec.title,
+          browser: test.projectName ?? test.projectId,
           status: result?.status ?? 'not run',
           trace: evidence,
         });
@@ -41,7 +42,7 @@ for (const suite of report.suites) collect(suite);
 const lines = [
   '# Prototype Acceptance Matrix',
   '',
-  'This table is generated from the [behavior registry](specified-behaviors.md) and the local Playwright JSON report. Run the tests to regenerate traces under test-results/e2e/. The screen records give the dialogue review verdicts.',
+  'This table is generated from the [behavior registry](specified-behaviors.md) and the local Playwright JSON report. Run the tests to regenerate traces under test-results/e2e/. Each automated result names the browser project. The screen records give the dialogue review verdicts, including findings outside an automated case.',
   '',
   '| ID | GOST | Phase | Result | Playwright evidence |',
   '| --- | --- | --- | --- | --- |',
@@ -65,8 +66,8 @@ for (const [, id, gost, check, phase] of rows) {
             ? 'FAIL'
             : 'NOT RUN';
   const tests = cases.map(
-    ({ title, status, trace }) =>
-      escape(title) + ' (' + status + ')' + (trace ? ' — \`' + trace + '\`' : ''),
+    ({ title, browser, status, trace }) =>
+      escape(browser + ': ' + title) + ' (' + status + ')' + (trace ? ' — \`' + trace + '\`' : ''),
   );
   lines.push('| ' + [id, gost, phase, status, tests.join('<br>') || '—'].join(' | ') + ' |');
 }
