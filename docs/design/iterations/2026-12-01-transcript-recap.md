@@ -71,3 +71,13 @@ Dialogue acceptance on local renders:
   - During generation the bar is indeterminate until the service reports progress.
 
 Verdict: **Accepted** on [screen-11](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-11). The [shared control-border pass](2026-12-01-kms-catalog-design-system.md#shared-control-borders-and-sidebar) later closed F-17.
+
+## Prototype acceptance
+
+The approved desktop artboard sources are from `382f328`. The reviewed implementation is `b3a64b3`. The full matrix and final affected browser traces are in `test-results/e2e/` and `test-results/phase-6-final/`, respectively.
+
+Phase 6 covers local and server recordings, timecode search, in-place correction, AI setup, generation and cancellation, draft recovery, and creating a page with the confirmed audience. The comparison uses `DS-Transcript-Server`, `DS-Transcript-Local`, `DS-Transcript-Edit`, `DS-Transcript-Generating`, `DS-Transcript-Draft`, and `DS-Transcript-Saved`. Compare the 1440 px browser captures for the server player, correction error, generation, and recap audience with those artboards.
+
+The independent review found an inherited edit grant on a shared recap and a source link that attempted a download for local audio. The follow-up caps inherited access at read, uses the recording page as the source, and shows session entity cards through the existing note and record permissions. The [browser matrix](../../prototype/acceptance-matrix.md) records S11-B1 through S11-B8.
+
+**Verdict: Accepted.** S11-B1 through S11-B8 passed in Chromium and Firefox. The final comparison in `test-results/phase-6-final/` rechecks that seeking to a timecode highlights the matching line and that saving a correction preserves playback.

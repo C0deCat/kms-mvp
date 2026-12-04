@@ -41,6 +41,14 @@ Open `/w/campaign/page/npc?scenario=owner` for the NPC table, saved views, neste
 
 Open `/w/campaign/page/sessions?scenario=owner` for the Sessions table and the «План сессии» template. The existing plan at `/w/campaign/page/session-14?scenario=owner` also shows the shared filter builder and the record card picker with call numbers and properties. Saved views, templates and peek width are stored in the browser.
 
+## Run Phase 6
+
+Open `/w/campaign/page/files?scenario=owner` for the file library. Choose a folder from the workspace navigation, upload a document, and open its row to see recognition progress, links, and access. Open the same workspace with `scenario=member` to check the visible files and folders.
+
+Open `/w/campaign/page/session-14?scenario=owner` and follow the recording placeholder to name the file from the link. Audio selected in the library opens the same recognition route choice. The local helper dialog includes a helper simulation in development mode. The server route and the helper both produce a mock transcript. Search it by timecode, save a correction, and choose «Краткое содержание» to review a draft before saving it under a page.
+
+Use `no-ai`, `helper-offline`, `ocr-fail`, `recognition-fail`, `audio-action-fail`, and `recap-save-fail` to exercise recovery. The mock upload queue and processing state use browser-local IndexedDB. The actual local helper installer, device detection, and pairing remain release checks under `S10-B2`.
+
 ## Specified Behavior and Tests
 
 The [specified behavior registry](specified-behaviors.md) lists every desktop `SPECIFIED` item with an ID, its GOST subclauses, how it is checked, and its phase. A test title starts with the ID. One item can have several tests. A `manual` item is walked through in the prototype and recorded with a Playwright trace or video. A `release` item stays `SPECIFIED`.

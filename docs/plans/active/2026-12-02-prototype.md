@@ -56,7 +56,7 @@ Each phase closes after the following checks and records are complete. [ADR 0061
   - apply the shared peek, session table and template controls, filter builder, and record presentation to the Phase 4 Session Plan findings F-27, F-35, F-36, and F-39;
   - tests and acceptance of S04.
   - The selection iteration uses `DS-Database-Selected` and `DS-Database-Phone-Selected` against `7eed82b`. Accept the clearance and bulk actions, and compare the desktop prototype owner and reader paths with the local boards.
-- [ ] Phase 6. Screens 5, 10 and 11:
+- [x] Phase 6. Screens 5, 10 and 11. The desktop flows and S08-B4 are accepted. F-44 and F-54 carry to Phase 8:
   - uploads, OCR, file access and the panel;
   - helper pairing, routes, progress and retries;
   - the transcript, corrections, Summarize and the recap;
@@ -70,12 +70,13 @@ Each phase closes after the following checks and records are complete. [ADR 0061
   - review Phase 2 and 3 acceptance evidence against the current criteria and walk through scenarios that lack the required evidence;
   - resolve F-41 from Phase 3. Check PDF contents during loading, after rendering, and with a selection. Verify mouse expansion separately from navigation, nested keyboard paths, pinning, and focus restoration;
   - recheck the second-tab Firefox service-worker startup reported in F-44;
+  - check direct opening and return for newly uploaded PDFs and images under F-54;
   - the desktop parts of MVP validation scenarios 1 to 15 as end-to-end tests;
   - a summary acceptance, the design status at Ready, and `$doc-gardening`.
 
 ### Acceptance follow-up
 
-- [ ] Recheck the page and database issues from the user review under [ADR 0065](../../decisions/0065-page-database-acceptance-follow-up.md). F-45, F-46, F-49, F-50 and F-51 are prototype findings. Repeat the affected editor, record and Session scenarios before final desktop acceptance. F-47, F-48 and F-52 belong to the MVP. F-53 follows the Phase 6 file and recording checks.
+- [ ] Recheck the page and database issues from the user review under [ADR 0065](../../decisions/0065-page-database-acceptance-follow-up.md). F-45, F-46, F-49, F-50 and F-51 are prototype findings. Repeat the affected editor, record and Session scenarios before final desktop acceptance. F-47, F-48 and F-52 belong to the MVP. Phase 6 closed F-53.
 
 - [x] Repeat acceptance of the Phase 4 scope under ADR 0061. The review of S03, S08-B1 through S08-B3, and S06-B5 returned Changes Required on 2026-12-04.
 - [x] Close F-28 through F-34 and F-37 through F-38 before Phase 5. Repeat the affected acceptance scenarios, including separate checks of pointer drag, menu movement, and keyboard movement.
@@ -84,7 +85,7 @@ Each phase closes after the following checks and records are complete. [ADR 0061
 
 ## Current State
 
-Branch `main`. Latest verified implementation commit `b08cf8e`. Phases 0 to 5 are complete under this plan. The pre-Phase-5 follow-up accepted S03-S12 and the affected PDF loading and region transfer paths. The PDF Viewer is `Partial` pending F-41 in Phase 8. Session Plan remains Partial for the recording and GM board flows and the separate Firefox startup check. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 103 desktop items, with 99 `auto`, 1 `manual`, and 3 `release`.
+Branch `main`. Latest verified implementation commit `b3a64b3`. Phases 0 to 6 are complete under this plan, with the Phase 8 deferrals below. PDF Viewer remains `Partial` for F-41. Session Plan remains `Partial` for the GM board flow and Firefox startup. Files and Audio Processing remain `Partial` for F-54 and F-44 respectively. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 103 desktop items, with 99 `auto`, 1 `manual`, and 3 `release`.
 
 Phase 1 acceptance compared 193 desktop artboards and 104 component previews in Chromium against the React 18.3.1 baseline. In the first controlled comparison, 295 matched pixel for pixel. The `BoardCanvas` preview and `DS-Settings-Entry` differed in six pixels and one pixel respectively. Repeated captures produced exact matches for both, and repeated captures within the same React version reproduced the pixel variation. The final build matched all 297 cases, including recaptures. The report is `design/.shots/phase1-parity-final/report.json`.
 
@@ -104,6 +105,8 @@ The pre-Phase-5 follow-up closed F-40, F-42, and F-43. Chromium passed 63 tests 
 
 Phase 5 implemented the desktop record database and reused it in Sessions. It closed F-24, F-27, F-35, F-36 and F-39. All eight Screen 4 IDs and the three affected Session Plan IDs passed in both browsers. Full verification passed 71 Chromium, 20 Firefox, 640 design, and five unit tests. TypeScript, ESLint, the production build, the design checker and the staged harness validator passed. Claude Design sync is pending for `b08cf8e`. [Record database acceptance](../../design/iterations/2026-12-01-record-database.md#prototype-acceptance) · [Session reacceptance](../../design/iterations/2026-12-01-session-plan.md#phase-5-reacceptance) · [Acceptance matrix](../../prototype/acceptance-matrix.md)
 
+Phase 6 added the Files library, simulated OCR and speech recognition, helper pairing, transcript editing and recap pages. It resolved the Session template placeholder to the same file block used by the editor and closed F-53. The [acceptance matrix](../../prototype/acceptance-matrix.md) records all 23 automated Phase 6 IDs. The real helper installation and on-device pairing remain `SPECIFIED` under S10-B2. The full browser run covered 100 Chromium and 48 Firefox cases. One Chromium pairing test passed on retry. The final run of 16 affected browser cases passed without retries after waiting for the lock response before advancing the clock. The final Catalog bundle passed 640 design tests. The build, TypeScript, ESLint, five unit tests, design check, and staged harness check passed. Claude Design sync is pending for `b3a64b3`. [Files](../../design/iterations/2026-12-01-file-library.md#prototype-acceptance) · [Audio Processing](../../design/iterations/2026-12-01-audio-processing.md#prototype-acceptance) · [Transcript and Recap](../../design/iterations/2026-12-01-transcript-recap.md#prototype-acceptance) · [Session Plan](../../design/iterations/2026-12-01-session-plan.md#phase-6-prototype-acceptance)
+
 ## Decision Log
 
 - [ADR 0056](../../decisions/0056-prototype-as-application-base.md). A desktop prototype that becomes the application, with acceptance from its tests. The user chose desktop only, tests as the basis for status changes, and a prototype that is the base of the real application.
@@ -118,4 +121,4 @@ Phase 5 implemented the desktop record database and reused it in Sessions. It cl
 
 ## Next Step
 
-Start Phase 6 with the Files, Audio Processing, and Transcript flows. Implement uploads, OCR, file access, helper pairing, processing and the recap. Verify S05, S10, S11, and the Session recording path S08-B4.
+Start Phase 7 with the GM screen and Settings. Implement board tools, cross-tab chat, dice and pinning, and the Settings dialogs for access, revocation, export, and the AI connection. Verify S09, S12, and the Session Plan's GM board link under S08-B5.

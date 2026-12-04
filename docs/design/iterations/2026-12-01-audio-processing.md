@@ -99,3 +99,15 @@ Dialogue acceptance on local renders:
   - Creating a file whose name is already taken asks whether to link to the existing file instead.
 
 Verdict: **Accepted** on [screen-10](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-10).
+
+## Prototype acceptance
+
+The approved desktop artboard sources are from `382f328`. The reviewed implementation is `b3a64b3`. The full matrix and final affected browser traces are in `test-results/e2e/` and `test-results/phase-6-final/`, respectively.
+
+Phase 6 covers the Session placeholder and library upload entry points, the mock local helper, route and AI availability, cancellation, explicit server retry, local resume, and the transfer to the transcript. The approved local baseline includes `DS-Audio-Link`, `DS-Audio-Start`, `DS-Audio-Pair`, `DS-Audio-Status`, and `DS-Audio-States`. Compare the 1440 px `s10-local-route.png`, `s10-job-progress.png`, and `s10-transferring-transcript.png` captures with those artboards.
+
+The independent review found that recognition skipped its final transfer state and that an uploaded audio extension could prevent reuse of a matching recording. The follow-up added the transfer step and normalizes the standalone filename for duplicate detection. The [browser matrix](../../prototype/acceptance-matrix.md) records S10-S1 through S10-S7 and S10-B1. The real installer, device detection, and on-device pairing (S10-B2) remain `SPECIFIED`.
+
+For S10-S4, Firefox checks progress and return after leaving the route. The check that closes the recording tab and opens a replacement tab runs in Chromium. Firefox startup interrupted the same replacement-tab check during review, so that part remains `NOT_VERIFIED` under [F-44](../../plans/open-findings.md). Repeat it in development and production preview in Phase 8.
+
+**Verdict: Accepted with the F-44 deferral.** The recording progress, retry, pairing, and reuse paths passed their browser checks. The prototype status is **Partial** until the Firefox replacement-tab check passes.

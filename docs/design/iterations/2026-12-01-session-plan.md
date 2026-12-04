@@ -104,3 +104,11 @@ The shared record database closes the Session Plan discrepancies carried from Ph
 | F-39 | S08-B2 distinguishes two similarly named records using source and call number and rechecks the selected ID and the visible card properties. |
 
 **Verdict: Accepted** for the Phase 5 scope. S08-B1 through S08-B3 passed in Chromium and Firefox. The Session Plan remains **Partial** for the recording and GM board flows in Phases 6 and 7. A Firefox developer-server diagnostic found an intermittent service-worker startup problem when the test created a second tab. The reader-projection check switched accounts in the same tab and exercised the saved state in both browsers. The separate-tab startup check is tracked in [F-44](../../plans/open-findings.md).
+
+## Phase 6 prototype acceptance
+
+The approved desktop artboard sources are from `382f328`. The reviewed implementation is `b3a64b3`. The full matrix and final affected browser traces are in `test-results/e2e/` and `test-results/phase-6-final/`, respectively.
+
+The Session outline opens the named recording dialogue, returns focus on cancellation, and resolves to the file on creation or reuse. The reviewed baseline is `DS-Session-Recording`, `DS-Session-RecordingLinked`, and `DS-Audio-Start`. The `s08-recording-link.png` capture shows the named dialogue and its selected route on the live Session Plan. The [browser matrix](../../prototype/acceptance-matrix.md) records creation, reuse, the transition to related pages, and the shared document and recording link check for S08-B4.
+
+**Verdict: Accepted** for S08-B4 and F-53 in Chromium and Firefox. Session Plan remains **Partial** for S08-B5 and the separate Firefox startup check.

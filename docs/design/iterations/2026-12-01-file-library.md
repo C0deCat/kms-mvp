@@ -76,3 +76,13 @@ Scenarios: Вика browses all files and their states; uploads into «Прав�
 ## Open Findings
 
 [F-16](../../plans/open-findings.md): the workspace default access for files and the folder visibility setting belong to Settings (screen 12).
+
+## Prototype acceptance
+
+The approved desktop artboard sources are from `382f328`. The reviewed implementation is `b3a64b3`. The full matrix and final affected browser traces are in `test-results/e2e/` and `test-results/phase-6-final/`, respectively.
+
+The Phase 6 review covers owner and member file lists, folder and file access, upload validation and reconnection, partial recognition and replacement, panel focus, and both kinds of page link. The approved local baseline includes `DS-Files`, `DS-Files-Upload`, `DS-Files-Peek`, `DS-Files-Access`, `DS-Files-Player`, and `DS-Files-States`. The prototype uses the existing Catalog table, queue, panel, and picker. It retains the two PDF reader fixtures with explicit access and adds recognized and uploaded files to the same library.
+
+The independent review found a clipped table beside the peek, an out-of-panel page picker, and inconsistent access labels for the PDF fixtures. The follow-up widened the content layout, moved the picker into the panel, and represented the fixture access as explicit overrides. Compare the 1440 px `s05-file-peek.png` and `s05-ocr-progress.png` captures with the corresponding local artboards. The [browser matrix](../../prototype/acceptance-matrix.md) records S05-S1 through S05-S6 and the related PDF and Session paths.
+
+**Verdict: Accepted for the tested registry paths.** The prototype status is **Partial**. The approved «Открыть» action for uploaded documents and images is still missing from the side panel (GOST 4.3.2 and 4.5.7). [F-54](../../plans/open-findings.md) assigns the direct-open and return checks to Phase 8.
