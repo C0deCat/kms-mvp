@@ -18,6 +18,7 @@ async function expectPdf(page: Page, number: number, textLayer = true) {
 test('S06-B1 PDF renders from the file list and a direct link', firefox, async ({ page }) => {
   await page.goto(fileList);
   await page.getByRole('link', { name: 'PHB 2024.pdf' }).click();
+  await page.locator('.kms-peek').getByRole('link', { name: 'Открыть', exact: true }).click();
   await expectPdf(page, 1);
   await page.goto(pdf + '&page=181');
   await expectPdf(page, 181);

@@ -1,0 +1,126 @@
+.workspace-main:has(> .file-library),
+.workspace-main:has(> .file-recording) {
+  padding: 0;
+  max-width: none;
+}
+.file-library {
+  position: relative;
+  padding: 40px clamp(20px, 4vw, 56px) 56px;
+}
+.file-library--peek {
+  display: grid;
+  min-height: 100vh;
+  padding: 0;
+  grid-template-columns: minmax(0, 1fr) min(400px, 36%);
+}
+.file-library--peek .file-main {
+  align-content: start;
+  padding: 40px clamp(20px, 3vw, 40px) 56px;
+}
+.file-main .kms-tablewrap {
+  margin-inline: 0;
+}
+.file-peek {
+  min-width: 0;
+  background: var(--surface);
+}
+.file-main,
+.file-form {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.file-main {
+  max-width: 1180px;
+  gap: 20px;
+}
+.file-library-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.file-library-header h1 {
+  margin: 0;
+}
+.file-library-header .kms-note {
+  margin-block: 6px 0;
+}
+.file-peek .kms-peek {
+  width: 100%;
+  min-height: 100%;
+}
+.file-uploads {
+  position: fixed;
+  inset: auto 24px 24px auto;
+  z-index: 12;
+  max-width: calc(100vw - 48px);
+}
+.file-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: max-content;
+  height: max-content;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: calc(100% - 32px);
+  max-height: calc(100% - 32px);
+  color: inherit;
+}
+.file-dialog::backdrop {
+  background: color-mix(in srgb, var(--navy) 48%, transparent);
+}
+.file-dialog .kms-dialog {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.file-helper-tools {
+  margin-block: 16px;
+}
+.file-helper-tools form {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.file-recording {
+  display: grid;
+  gap: 20px;
+  width: min(920px, calc(100% - 80px));
+  margin-inline: clamp(40px, 6vw, 86px) auto;
+  padding: 32px 0 56px;
+}
+.file-recording-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 3;
+  background: var(--ground);
+  padding-block: 8px;
+}
+.file-recording-audio {
+  display: none;
+}
+.file-recording .kms-transcript {
+  width: 100%;
+}
+.file-recording .kms-job {
+  max-width: 680px;
+}
+.file-transcript-toolbar {
+  align-items: end;
+  justify-content: space-between;
+}
+.file-transcript-toolbar h2 {
+  margin: 0;
+}
+@media (max-width: 960px) {
+  .file-library--peek {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.file-library--peek .file-uploads {
+  inset-inline-end: min(400px, 32vw);
+}

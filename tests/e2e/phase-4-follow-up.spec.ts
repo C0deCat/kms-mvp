@@ -120,7 +120,7 @@ test('S03-S2 empty block and grouped commands insert lists, a citation, pages an
   await insert('Связанное представление');
   await page.getByRole('button', { name: 'Применить' }).click();
   await expect(page.locator('.note-block').getByText('НПС', { exact: true }).first()).toBeVisible();
-  await insert('Файл');
+  await insert('Ссылка на файл');
   const chooser = page.waitForEvent('filechooser');
   await page.getByRole('button', { name: 'Загрузить файл' }).click();
   await (
@@ -128,7 +128,7 @@ test('S03-S2 empty block and grouped commands insert lists, a citation, pages an
   ).setFiles({ name: 'port.txt', mimeType: 'text/plain', buffer: Buffer.from('порт') });
   await expect(page.getByRole('button', { name: 'port.txt' })).toBeVisible();
   await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
-  await insert('Файл');
+  await insert('Ссылка на файл');
   await page.getByRole('combobox', { name: 'Файлы пространства' }).fill('port.txt');
   await page.getByRole('combobox', { name: 'Файлы пространства' }).press('Enter');
   await expect(page.getByRole('button', { name: 'port.txt' })).toHaveCount(2);

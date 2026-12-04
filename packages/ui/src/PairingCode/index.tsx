@@ -56,7 +56,7 @@ export function PairingCode(props: PairingCodeProps) {
                 .join(' ')}
         </span>
         {expired ? null : (
-          <Button variant={'secondary'} size={'sm'} icon={'copy'}>
+          <Button variant={'secondary'} size={'sm'} icon={'copy'} onClick={props.onCopy}>
             {props.copied ? 'Скопировано' : 'Скопировать'}
           </Button>
         )}
@@ -74,6 +74,8 @@ export function PairingCode(props: PairingCodeProps) {
         <Button
           variant={expired ? 'primary' : 'text'}
           icon={'refresh'}
+          onClick={props.onRenew}
+          ref={props.renewRef}
           size={expired ? 'sm' : undefined}
         >
           {'Новый код'}

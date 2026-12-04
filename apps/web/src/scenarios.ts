@@ -18,6 +18,10 @@ export const scenarioFlags = [
   'comment-fail',
   'pdf-denied',
   'helper-offline',
+  'ocr-fail',
+  'recognition-fail',
+  'audio-action-fail',
+  'recap-save-fail',
 ] as const;
 
 export type ScenarioFlag = (typeof scenarioFlags)[number];

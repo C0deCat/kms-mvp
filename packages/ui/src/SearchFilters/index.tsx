@@ -34,6 +34,7 @@ export function SearchFilters(props: SearchFiltersProps) {
             type={'button'}
             className={cx('kms-chip', f.active && 'kms-chip--active')}
             aria-pressed={!!f.active}
+            onClick={props.onSelect ? () => props.onSelect?.(i) : undefined}
             disabled={f.count === 0 && !f.active}
           >
             {f.icon ? <Icon name={f.icon} size={15} /> : null}
@@ -51,7 +52,7 @@ export function SearchFilters(props: SearchFiltersProps) {
         </button>
       )}
       {anyActive ? (
-        <Button variant={'text'} icon={'close'}>
+        <Button variant={'text'} icon={'close'} onClick={props.onClear}>
           {props.clearLabel || 'Сбросить фильтр'}
         </Button>
       ) : null}

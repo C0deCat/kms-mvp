@@ -21,7 +21,21 @@ export function PagePicker(props: PagePickerProps) {
         aria-expanded={'true'}
         aria-controls={items.length ? id + '-l' : undefined}
         aria-activedescendant={items[focused] ? id + '-o' + focused : undefined}
-        defaultValue={props.query}
+        ref={props.inputRef}
+        value={props.onQueryChange ? props.query : undefined}
+        defaultValue={props.onQueryChange ? undefined : props.query}
+        onChange={props.onQueryChange ? (event) => props.onQueryChange?.(event.target.value) : undefined}
+        onKeyDown={props.onSelect ? (event) => {
+          if (event.key === 'Enter' && items[focused] && !items[focused].disabled) {
+            event.preventDefault();
+            props.onSelect?.(focused);
+          }
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            const step = event.key === 'ArrowDown' ? 1 : -1;
+            props.onFocusOption?.(Math.max(0, Math.min(items.length - 1, focused + step)));
+          }
+        } : undefined}
         placeholder={props.placeholder || 'Название страницы'}
       />
       {items.length ? (
@@ -55,6 +69,7 @@ export function PagePicker(props: PagePickerProps) {
               'aria-disabled': it.disabled ? 'true' : undefined,
               className: cx('kms-menuitem', it.disabled && 'kms-picker__off'),
               'data-focused': i === focused ? 'true' : undefined,
+              onClick: props.onSelect && !it.disabled ? () => props.onSelect?.(i) : undefined,
             };
             return href ? (
               <li key={i} role={'presentation'}>

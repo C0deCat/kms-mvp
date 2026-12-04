@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { fileKind } from './files';
 import { account, accountId } from './index';
 
 export const noteAccess = z.enum(['inherit', 'read', 'edit', 'private']);
@@ -77,6 +78,8 @@ export const noteBlock = z.object({
   restrictedBy: z.enum(['owner', 'boris', 'anya', 'wrong']).optional(),
   editedAt: z.number().optional(),
   target: z.string().optional(),
+  fileKind: fileKind.optional(),
+  fileHiddenFor: z.array(z.string()).optional(),
   page: z.number().int().positive().optional(),
   region: pdfRegion.optional(),
   source: z.string().optional(),

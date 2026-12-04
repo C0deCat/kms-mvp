@@ -1,3 +1,5 @@
+import { fileChange, folderChange, helperChange, validateLibraryUpload } from '@kms/contracts';
+import { addLibraryFile, canManageFolders, fileProjection, foldersFor, helperFor, helperProjection, libraryProjection, modifyHelper, modifyLibraryFile } from './files';
 import { delay, http, HttpResponse } from 'msw';
 import { z } from 'zod';
 import {
@@ -69,12 +71,13 @@ function changeSessionValues(entry: Material, values: Record<string, string>) {
 }
 
 type Flags = ReturnType<typeof parseScenario>;
+const hasAi = (request: Request, flags: Flags) =>
+  !flags.has('no-ai') || request.headers.get('x-kms-demo-ai') === 'connected';
 const failure = (status: number, body: ApiFailure) => HttpResponse.json(body, { status });
 const signInRequired = () => failure(401, { code: 'unauthenticated' });
 const campaignMemberCounts: Record<string, number> = {
   npc: 31,
   locations: 22,
-  files: 84,
 };
 
 function readAccount(request: Request) {
@@ -224,7 +227,7 @@ export const handlers = [
     });
   }),
   http.get('/api/workspaces/:id', ({ request, params }) =>
-    run(request, (db, account) => {
+    run(request, (db, account, flags) => {
       const target = db.workspaces[String(params.id)];
       const membership = access(
         target,
@@ -232,8 +235,8 @@ export const handlers = [
         request.headers.get('x-kms-demo-unsaved') === 'yes',
       );
       if (membership instanceof Response) return membership;
-      const materials = target.materials
-        .filter((item) => account && canOpen(db, target, item.id, account))
+      const materials: Material[] = target.materials
+        .filter((item) => item.category !== 'files' && account && canOpen(db, target, item.id, account))
         .map((item) => ({
           ...materialProjection(item, membership.role === 'owner'),
           count:
@@ -241,6 +244,14 @@ export const handlers = [
               ? (campaignMemberCounts[item.id] ?? item.count)
               : item.count,
         }));
+      if (account) {
+        const { files, folders } = libraryProjection(db, target, account, hasAi(request, flags), flags.has('helper-offline'), flags.has('pdf-denied'));
+        materials.push({ id: 'files', title: 'Все файлы', category: 'files', icon: 'files', count: files.length });
+        for (const folder of folders) materials.push({
+          id: folder.id, title: folder.name, category: 'files', icon: 'folder', indent: true,
+          count: files.filter((file) => file.folder === folder.id).length,
+        });
+      }
       const banner = membership.dismissed
         ? null
         : membership.created
@@ -714,11 +725,13 @@ export const handlers = [
     });
   }),
   http.get('/api/workspaces/:id/attachments', ({ request, params }) =>
-    run(request, (db, account) => {
+    run(request, (db, account, flags) => {
       const target = db.workspaces[String(params.id)];
       const membership = access(target, account);
       if (membership instanceof Response) return membership;
-      return HttpResponse.json(account ? libraryFiles(db, target, account) : []);
+      const fixtures = listedBooks(target.id, membership.role === 'owner', flags.has('pdf-denied'))
+        .map((file) => ({ id: 'pdf-' + file.id, title: file.title, kind: 'document' }));
+      return HttpResponse.json(account ? [...libraryFiles(db, target, account), ...fixtures] : []);
     }),
   ),
   http.get('/api/workspaces/:id/attachments/:fileId', ({ request, params }) =>
@@ -727,21 +740,147 @@ export const handlers = [
       const membership = access(target, account);
       if (membership instanceof Response) return membership;
       const file = db.files?.[String(params.fileId)];
-      if (!file || !account || !canReadAttachment(target, file, account))
+      if (!file || !account || !file.blob || !canReadAttachment(target, file, account, db))
         return failure(404, { code: 'missing' });
       return new HttpResponse(file.blob, {
-        headers: { 'Content-Type': 'application/octet-stream' },
+        headers: { 'Content-Type': file.blob.type || 'application/octet-stream' },
       });
     }),
   ),
 
+
+  http.get('/api/workspaces/:id/library', ({ request, params }) =>
+    run(request, (db, account, flags) => {
+      const workspace = db.workspaces[String(params.id)];
+      const membership = access(workspace, account);
+      if (membership instanceof Response) return membership;
+      if (!account) return signInRequired();
+      return HttpResponse.json(libraryProjection(db, workspace, account, hasAi(request, flags), flags.has('helper-offline'), flags.has('pdf-denied')));
+    }),
+  ),
+  http.post('/api/workspaces/:id/library', async ({ request, params }) => {
+    const form = await request.formData();
+    return run(request, (db, account, flags) => {
+      const workspace = db.workspaces[String(params.id)];
+      const membership = access(workspace, account);
+      if (membership instanceof Response) return membership;
+      if (!account) return signInRequired();
+      const result = addLibraryFile(db, workspace, account, form, {
+        ai: hasAi(request, flags), offline: flags.has('helper-offline'),
+        fail: flags.has('recognition-fail'), ocrFail: flags.has('ocr-fail'),
+      });
+      return typeof result === 'string' ? failure(result === 'denied' ? 403 : 400, { code: result }) : HttpResponse.json(result);
+    });
+  }),
+  http.put('/api/workspaces/:id/library/folders', async ({ request, params }) => {
+    const data = folderChange.safeParse(await request.json());
+    if (!data.success) return failure(400, { code: 'invalid' });
+    return run(request, (db, account) => {
+      const workspace = db.workspaces[String(params.id)];
+      const membership = access(workspace, account);
+      if (membership instanceof Response) return membership;
+      if (!account || !canManageFolders(workspace, account)) return failure(403, { code: 'denied' });
+      const folders = foldersFor(db, workspace);
+      const folder = folders.find(({ id }) => id === data.data.id);
+      if (folder) folder.access = data.data.access;
+      else if (data.data.name && !folders.some(({ name }) => name.toLowerCase() === data.data.name?.toLowerCase()))
+        folders.push({ ...data.data, name: data.data.name });
+      else return failure(409, { code: 'conflict' });
+      return new HttpResponse(null, { status: 204 });
+    });
+  }),
+  http.get('/api/workspaces/:id/library/:fileId', ({ request, params }) =>
+    run(request, (db, account, flags) => {
+      const workspace = db.workspaces[String(params.id)];
+      const membership = access(workspace, account);
+      if (membership instanceof Response) return membership;
+      const id = String(params.fileId);
+      const file = db.files?.[id];
+      if (!account || !file || !canReadAttachment(workspace, file, account, db)) return failure(404, { code: 'missing' });
+      return HttpResponse.json(fileProjection(db, workspace, id, file, account, flags.has('helper-offline')));
+    }),
+  ),
+  http.put('/api/workspaces/:id/library/:fileId/replace', async ({ request, params }) => {
+    const form = await request.formData();
+    const input = form.get('file');
+    return run(request, (db, account, flags) => {
+      const workspace = db.workspaces[String(params.id)];
+      const membership = access(workspace, account);
+      if (membership instanceof Response) return membership;
+      const id = String(params.fileId);
+      const file = db.files?.[id];
+      if (!account || !file || file.workspace !== workspace.id || (file.owner !== account && membership.role !== 'owner'))
+        return failure(404, { code: 'missing' });
+      if (!(input instanceof File) || file.kind === 'audio' || validateLibraryUpload(input).kind !== file.kind)
+        return failure(400, { code: 'invalid' });
+      file.blob = input;
+      file.size = input.size;
+      file.updated = Date.now();
+      file.ocr = { start: Date.now(), failure: false };
+      return HttpResponse.json(fileProjection(db, workspace, id, file, account, flags.has('helper-offline')));
+    });
+  }),
+  http.put('/api/workspaces/:id/library/:fileId/switch-route', async ({ request, params }) => {
+    const form = await request.formData();
+    return run(request, (db, account, flags) => {
+      const workspace = db.workspaces[String(params.id)];
+      const membership = access(workspace, account);
+      if (membership instanceof Response) return membership;
+      const id = String(params.fileId);
+      const file = db.files?.[id];
+      const input = form.get('file');
+      if (!account || !file || !canReadAttachment(workspace, file, account, db) ||
+          file.processor !== account || file.job?.route !== 'local' || !file.job.reason || !hasAi(request, flags))
+        return failure(403, { code: 'denied' });
+      if (!(input instanceof File) || validateLibraryUpload(input, true).kind !== 'audio')
+        return failure(400, { code: 'invalid' });
+      file.blob = input;
+      file.job = { route: 'server', elapsed: 0, started: Date.now() };
+      return HttpResponse.json(fileProjection(db, workspace, id, file, account, false));
+    });
+  }),
+  http.put('/api/workspaces/:id/library/:fileId', async ({ request, params }) => {
+    const change = fileChange.safeParse(await request.json());
+    if (!change.success) return failure(400, { code: 'invalid' });
+    return run(request, (db, account, flags) => {
+      const workspace = db.workspaces[String(params.id)];
+      const membership = access(workspace, account);
+      if (membership instanceof Response) return membership;
+      if (!account) return signInRequired();
+      const id = String(params.fileId);
+      const result = modifyLibraryFile(db, workspace, account, id, change.data, {
+        ai: hasAi(request, flags), offline: flags.has('helper-offline'),
+        fail: flags.has('audio-action-fail') || flags.has('ai-failure'), recapSaveFail: flags.has('recap-save-fail'),
+      });
+      if (result) return failure(result === 'missing' ? 404 : result === 'offline' ? 503 : 403, { code: result });
+      return HttpResponse.json(fileProjection(db, workspace, id, db.files![id], account, flags.has('helper-offline')));
+    });
+  }),
+  http.get('/api/helper', ({ request }) =>
+    run(request, (db, account, flags) => {
+      if (!account) return signInRequired();
+      return HttpResponse.json(helperProjection(helperFor(db, account), flags.has('helper-offline')));
+    }),
+  ),
+  http.post('/api/helper', async ({ request }) => {
+    const data = helperChange.safeParse(await request.json());
+    if (!data.success) return failure(400, { code: 'invalid' });
+    return run(request, (db, account, flags) => {
+      if (!account) return signInRequired();
+      const issue = modifyHelper(db, account, data.data);
+      if (issue) return failure(issue === 'offline' ? 429 : 400, { code: issue });
+      return HttpResponse.json(helperProjection(helperFor(db, account), flags.has('helper-offline')));
+    });
+  }),
   http.get('/api/workspaces/:id/search-access', ({ request, params }) =>
     run(request, (db, account, flags) => {
       const id = String(params.id);
       const membership = access(db.workspaces[id], account);
       if (membership instanceof Response) return membership;
       const files = listedBooks(id, membership.role === 'owner', flags.has('pdf-denied'));
-      return HttpResponse.json({ pdfs: files.map(({ id }) => id) });
+      const uploaded = Object.entries(db.files ?? {}).filter(([, file]) =>
+        account && canReadAttachment(db.workspaces[id], file, account, db));
+      return HttpResponse.json({ pdfs: files.map(({ id }) => id), files: uploaded.map(([id]) => id) });
     }),
   ),
   http.get('/api/workspaces/:id/search', async ({ request, params }) => {

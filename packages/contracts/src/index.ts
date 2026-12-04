@@ -104,3 +104,4 @@ export type ApiFailure = z.infer<typeof apiError>;
 
 export * from './discovery';
 export * from './notes';
+export * from './files';

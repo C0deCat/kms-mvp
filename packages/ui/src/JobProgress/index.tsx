@@ -18,6 +18,7 @@ export function JobProgress(props: JobProgressProps) {
     waiting: 0,
     uploading: 0,
     recognizing: 1,
+    transferring: 2,
     done: 3,
     error: props.failedStep !== undefined ? props.failedStep : 1,
   }[stage];

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
+import { fileKind } from '@kms/contracts';
 import { Button } from '@kms/ui';
 import { request } from '../api';
 import { Picker } from './picker';
 
-const files = z.array(z.object({ id: z.string(), title: z.string() }));
+const files = z.array(z.object({ id: z.string(), title: z.string(), kind: fileKind.optional() }));
 
 export function InsertField({
   title,
@@ -85,7 +86,7 @@ export function InsertFile({
     staleTime: 0,
   });
   return (
-    <div className="kms-menu note-settings" role="dialog" aria-label="Вставить файл">
+    <div className="kms-menu note-settings" role="dialog" aria-label="Ссылка на файл">
       <Button variant="secondary" icon="paperclip" onClick={upload}>
         Загрузить файл
       </Button>

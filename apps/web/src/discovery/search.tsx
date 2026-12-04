@@ -3,6 +3,7 @@ import { useRouter } from '@tanstack/react-router';
 import { resultType, type SearchHit, type Workspace } from '@kms/contracts';
 import { Button, EmptyState, Icon, Notice, SearchResult } from '@kms/ui';
 import { address } from '../scenarios';
+import { recordingPath } from '../files/api';
 import { materialPath } from '../workspace/home';
 import { copy } from './copy';
 import { pdfPath, resultsAnchor, searchAddress, type SearchState } from './location';
@@ -143,6 +144,9 @@ export function WorkspaceSearch({
 
   function destination(hit: SearchHit) {
     if (hit.url) return hit.url;
+    if (hit.uploadedFile) return hit.uploadedFile.kind === 'audio'
+      ? address(recordingPath(workspace.id, hit.id))
+      : address(materialPath(workspace.id, 'files'), { file: hit.id });
     if (hit.type === 'pdf')
       return address(pdfPath(workspace.id, hit.id), {
         page: String(hit.page ?? 1),

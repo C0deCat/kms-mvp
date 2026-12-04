@@ -35,6 +35,9 @@
 .kms-hint__bubble::before { content: ""; position: absolute; top: -5px; right: 18px; width: 10px; height: 10px; background: var(--ink); transform: rotate(45deg); }
 .kms-hint:hover .kms-hint__bubble, .kms-hint:focus-within .kms-hint__bubble, .kms-hint--open .kms-hint__bubble { visibility: visible; opacity: 1; }
 
+.kms-hint.kms-hint--dismissed .kms-hint__bubble { visibility: hidden; opacity: 0; }
+.kms-hint__bubble::after { content: ""; position: absolute; inset: -8px 0 auto; height: 8px; }
+
 /* Split button */
 .kms-split { display: inline-flex; }
 .kms-split > .kms-btn:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }

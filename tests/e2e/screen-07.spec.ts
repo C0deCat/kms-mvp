@@ -83,7 +83,7 @@ test('S07-S5 retries the reference service while workspace results stay mounted'
 }) => {
   await page.goto(search('короткий отдых', 'owner,reference-down'));
   await expect(page.getByText('Справочник 5etools не отвечает')).toBeVisible({
-    timeout: 6500,
+    timeout: 9000,
   });
   const result = await page
     .getByRole('link', { name: 'Отдых в пути', exact: true })

@@ -1,5 +1,7 @@
 import { Button, Icon, RecordCard } from '@kms/ui';
 import type { Note, NoteBlock, RecordFilter, Workspace } from '@kms/contracts';
+import { SessionRecordingLink } from '../files/create-recording';
+import { recordingPath } from '../files/api';
 import { address } from '../scenarios';
 import { pdfPath } from '../discovery/location';
 import { formatPdfRegion, PdfRegionPreview } from '../discovery/pdf-region';
@@ -13,6 +15,7 @@ export function newBlock(kind: NoteBlock['kind'] = 'text', text = ''): NoteBlock
 
 export function BlockContent({
   item,
+  page,
   data,
   workspace,
   roleOpen,
@@ -22,6 +25,7 @@ export function BlockContent({
   updateFilter,
 }: {
   item: NoteBlock;
+  page: string;
   data: Note;
   workspace: Workspace;
   roleOpen: boolean;
@@ -128,18 +132,20 @@ export function BlockContent({
       ) : null;
     case 'recording':
       return (
-        <a className="note-unresolved" href={'#recording-' + item.id}>
-          {item.text}
-        </a>
+        <SessionRecordingLink workspace={workspace.id} page={page} block={item.id} name={item.text}
+          file={item.target} editable={data.canEdit && !item.readOnly} />
       );
     case 'attachment':
       return (
         item.target && (
           <div className="kms-attach">
             <Icon name="files" size={21} />
-            <Button variant="text" onClick={() => download(item.target!, item.text)}>
+            <Button variant="text" href={item.fileKind === 'audio' ? address(recordingPath(workspace.id, item.target!)) :
+                item.target.startsWith('pdf-') ? address(pdfPath(workspace.id, item.target.slice(4))) : undefined}
+              onClick={item.fileKind === 'audio' || item.target.startsWith('pdf-') ? undefined : () => download(item.target!, item.text)}>
               {item.text}
             </Button>
+            {!!item.fileHiddenFor?.length && <p className="kms-note">Файл недоступен: {item.fileHiddenFor.join(', ')}</p>}
           </div>
         )
       );

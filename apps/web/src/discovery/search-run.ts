@@ -77,6 +77,7 @@ async function loadReferences(
 
 export function useSearchRun(workspace: string, q: string, restored?: SearchResults) {
   const [results, setResults] = useState<SearchResults>();
+  const [allowedFiles, setAllowedFiles] = useState<string[]>([]);
   const [allowedPdfs, setAllowedPdfs] = useState<string[]>();
   const [accessLost, setAccessLost] = useState(false);
   const [loading, setLoading] = useState<'waiting' | 'skeleton' | 'slow'>();
@@ -107,8 +108,8 @@ export function useSearchRun(workspace: string, q: string, restored?: SearchResu
       const controller = new AbortController();
       activeCheck = controller;
       void request(base + '/search-access', searchAccess, { signal: controller.signal })
-        .then(({ pdfs }) => {
-          if (!controller.signal.aborted) setAllowedPdfs(pdfs);
+        .then(({ pdfs, files }) => {
+          if (!controller.signal.aborted) { setAllowedPdfs(pdfs); setAllowedFiles(files); }
         })
         .catch((error: unknown) => {
           if (controller.signal.aborted) return;
@@ -227,7 +228,7 @@ export function useSearchRun(workspace: string, q: string, restored?: SearchResu
           local: {
             ...results.local,
             results: results.local.results
-              .filter((hit) => hit.type !== 'pdf' || allowedPdfs.includes(hit.id))
+              .filter((hit) => hit.uploadedFile ? allowedFiles.includes(hit.id) : hit.type !== 'pdf' || allowedPdfs.includes(hit.id))
               .map((hit) =>
                 hit.replacement?.kind === 'pdf' && !allowedPdfs.includes(hit.replacement.target)
                   ? { ...hit, replaces: undefined, replacement: undefined }

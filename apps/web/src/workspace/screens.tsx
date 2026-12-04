@@ -36,6 +36,9 @@ import {
   type SearchState,
 } from '../discovery/location';
 import { SearchSettings, WorkspaceSearch } from '../discovery/search';
+import { FileLibrary } from '../files/library';
+import { RecordingScreen } from '../files/recording';
+import { useResumeUploads } from '../files/uploads';
 import { useSession } from '../session';
 import { CreateWorkspaceDialog } from './create-workspace';
 import { HomeWidgets, materialPath } from './home';
@@ -114,6 +117,7 @@ type View =
   | { kind: 'home' }
   | { kind: 'search'; state: SearchState; settings?: string; lang: 'ru' | 'en' }
   | { kind: 'material'; materialId: string }
+  | { kind: 'recording'; fileId: string }
   | {
       kind: 'pdf';
       book: string;
@@ -125,6 +129,7 @@ type View =
 
 export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
   const session = useSession();
+  useResumeUploads(session.id, id);
   const router = useRouter();
   const url = '/workspaces/' + encodeURIComponent(id);
   const data = useQuery({
@@ -268,7 +273,11 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
               />
             </Suspense>
           )}
-          {view.kind === 'material' && (
+          {view.kind === 'recording' && <RecordingScreen key={view.fileId} id={view.fileId} workspace={selected} />}
+          {view.kind === 'material' && (selected.materials.some((entry) => entry.id === view.materialId && entry.category === 'files') || view.materialId === 'audio') && (
+            <FileLibrary key={view.materialId} workspace={selected} folderId={view.materialId === 'audio' ? 'audio-files' : view.materialId} />
+          )}
+          {view.kind === 'material' && !selected.materials.some((entry) => entry.id === view.materialId && entry.category === 'files') && view.materialId !== 'audio' && (
             <MaterialView
               key={session.id + ':' + id + ':' + view.materialId}
               workspace={selected}
@@ -370,7 +379,7 @@ function WorkspaceSidebar({
                 indent={entry.indent}
                 href={address(materialPath(workspace.id, entry.id))}
                 count={entry.count}
-                current={view.kind === 'material' && entry.id === view.materialId}
+                current={(view.kind === 'material' && entry.id === view.materialId) || (view.kind === 'recording' && entry.id === 'audio-files')}
               />
             ))}
           </NavGroup>

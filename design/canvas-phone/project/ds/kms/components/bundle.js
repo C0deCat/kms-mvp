@@ -288,6 +288,7 @@
   // packages/ui/src/Button/index.tsx
   var React2 = __toESM(require_react(), 1);
   function Button(props) {
+    const [hintDismissed, setHintDismissed] = React2.useState(false);
     var hintId = React2.useId ? React2.useId() : "kms-hint";
     var variant = props.variant || "primary";
     var cls = cx(
@@ -324,11 +325,26 @@
       content
     ) : h(
       "button",
-      Object.assign({ type: props.type || "button", disabled: props.disabled }, common),
+      Object.assign({ type: props.type || "button", disabled: props.disabled, ref: props.ref }, common),
       content
     );
     if (!props.hint) return el;
-    return /* @__PURE__ */ h("span", { className: cx("kms-hint", props.hintOpen && "kms-hint--open") }, el, /* @__PURE__ */ h("span", { id: hintId, role: "tooltip", className: "kms-hint__bubble" }, props.hint));
+    return /* @__PURE__ */ h(
+      "span",
+      {
+        className: cx("kms-hint", props.hintOpen && "kms-hint--open", hintDismissed && "kms-hint--dismissed"),
+        onPointerEnter: () => setHintDismissed(false),
+        onFocus: () => setHintDismissed(false),
+        onKeyDown: (event) => {
+          if (event.key === "Escape" && !hintDismissed) {
+            event.stopPropagation();
+            setHintDismissed(true);
+          }
+        }
+      },
+      el,
+      /* @__PURE__ */ h("span", { id: hintId, role: "tooltip", className: "kms-hint__bubble" }, props.hint)
+    );
   }
 
   // packages/ui/src/SplitButton/index.tsx
@@ -1606,6 +1622,7 @@
             type: "button",
             className: cx("kms-chip", f.active && "kms-chip--active"),
             "aria-pressed": !!f.active,
+            onClick: props.onSelect ? () => props.onSelect?.(i) : void 0,
             disabled: f.count === 0 && !f.active
           },
           f.icon ? /* @__PURE__ */ h(Icon, { name: f.icon, size: 15 }) : null,
@@ -1614,7 +1631,7 @@
         );
       }),
       props.tags === false ? null : /* @__PURE__ */ h("button", { type: "button", className: "kms-chip", "aria-haspopup": "listbox" }, "\u041C\u0435\u0442\u043A\u0438", /* @__PURE__ */ h(Icon, { name: "chevronDown", size: 15 })),
-      anyActive ? /* @__PURE__ */ h(Button, { variant: "text", icon: "close" }, props.clearLabel || "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u0444\u0438\u043B\u044C\u0442\u0440") : null
+      anyActive ? /* @__PURE__ */ h(Button, { variant: "text", icon: "close", onClick: props.onClear }, props.clearLabel || "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u0444\u0438\u043B\u044C\u0442\u0440") : null
     );
   }
 
@@ -2805,16 +2822,17 @@
         "aria-labelledby": id,
         style: props.style
       },
-      /* @__PURE__ */ h("div", { className: "kms-peek__head" }, /* @__PURE__ */ h(Icon, { name: props.icon || "pdf", size: 24, strokeWidth: 1.5, color: "var(--navy)" }), /* @__PURE__ */ h("div", { className: "kms-peek__titles" }, h(phone ? "h1" : "h2", { id, className: "kms-peek__title" }, props.name), props.meta ? /* @__PURE__ */ h("p", { className: "kms-peek__meta" }, renderSubtitle(props.meta)) : null), phone ? null : /* @__PURE__ */ h(
+      /* @__PURE__ */ h("div", { className: "kms-peek__head" }, /* @__PURE__ */ h(Icon, { name: props.icon || "pdf", size: 24, strokeWidth: 1.5, color: "var(--navy)" }), /* @__PURE__ */ h("div", { className: "kms-peek__titles" }, h(phone ? "h1" : "h2", { id, ref: props.headingRef, tabIndex: props.headingRef ? -1 : void 0, className: "kms-peek__title" }, props.name), props.meta ? /* @__PURE__ */ h("p", { className: "kms-peek__meta" }, renderSubtitle(props.meta)) : null), phone ? null : /* @__PURE__ */ h(
         Button,
         {
           variant: "ghost",
           icon: "close",
           iconOnly: true,
-          ariaLabel: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C \u043F\u0430\u043D\u0435\u043B\u044C \u0444\u0430\u0439\u043B\u0430"
+          ariaLabel: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C \u043F\u0430\u043D\u0435\u043B\u044C \u0444\u0430\u0439\u043B\u0430",
+          onClick: props.onClose
         }
       )),
-      /* @__PURE__ */ h("div", { className: "kms-peek__actions" }, props.canOpen === false ? null : /* @__PURE__ */ h(Button, { size: "sm", href: props.href || "#" }, props.openLabel || "\u041E\u0442\u043A\u0440\u044B\u0442\u044C"), /* @__PURE__ */ h(Button, { variant: "secondary", size: "sm", icon: "download" }, "\u0421\u043A\u0430\u0447\u0430\u0442\u044C"), phone && props.canEdit === false ? null : /* @__PURE__ */ h(
+      /* @__PURE__ */ h("div", { className: "kms-peek__actions" }, props.canOpen === false ? null : /* @__PURE__ */ h(Button, { size: "sm", href: props.href || "#" }, props.openLabel || "\u041E\u0442\u043A\u0440\u044B\u0442\u044C"), !props.onClose || props.onDownload ? /* @__PURE__ */ h(Button, { variant: "secondary", size: "sm", icon: "download", onClick: props.onDownload }, "\u0421\u043A\u0430\u0447\u0430\u0442\u044C") : null, phone && props.canEdit === false || props.onClose && !props.menuHref ? null : /* @__PURE__ */ h(
         Button,
         {
           href: props.menuHref,
@@ -2857,7 +2875,7 @@
       )) : null,
       /* @__PURE__ */ h(PeekSection, { title: "\u0421\u0432\u044F\u0437\u0430\u043D\u043D\u044B\u0435 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B" }, links.length ? /* @__PURE__ */ h("ul", { className: "kms-peek__links" }, links.map(function(l, i) {
         return /* @__PURE__ */ h("li", { key: i }, /* @__PURE__ */ h("a", { href: l.href || "#", className: "kms-pagelink" }, /* @__PURE__ */ h(Icon, { name: l.icon || "page", size: 15, strokeWidth: 1.6 }), l.text), l.context ? /* @__PURE__ */ h("span", { className: "kms-backlinks__ctx" }, " \u2014 ", l.context) : null);
-      })) : /* @__PURE__ */ h("p", { className: "kms-note" }, props.linksEmpty || "\u0424\u0430\u0439\u043B \u043F\u043E\u043A\u0430 \u043D\u0435 \u043F\u0440\u0438\u0432\u044F\u0437\u0430\u043D \u043D\u0438 \u043A \u043E\u0434\u043D\u043E\u0439 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435."), props.canEdit === false ? null : /* @__PURE__ */ h(Button, { href: props.linkHref, variant: "text", icon: "link" }, "\u041F\u0440\u0438\u0432\u044F\u0437\u0430\u0442\u044C \u043A \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435")),
+      })) : /* @__PURE__ */ h("p", { className: "kms-note" }, props.linksEmpty || "\u0424\u0430\u0439\u043B \u043F\u043E\u043A\u0430 \u043D\u0435 \u043F\u0440\u0438\u0432\u044F\u0437\u0430\u043D \u043D\u0438 \u043A \u043E\u0434\u043D\u043E\u0439 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435."), props.canEdit === false ? null : /* @__PURE__ */ h(Button, { href: props.linkHref, onClick: props.onLink, variant: "text", icon: "link" }, "\u041F\u0440\u0438\u0432\u044F\u0437\u0430\u0442\u044C \u043A \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435"), props.linkContent),
       props.access ? /* @__PURE__ */ h(PeekSection, { title: "\u0414\u043E\u0441\u0442\u0443\u043F" }, !phone && props.accessEditor && props.canEdit !== false ? /* @__PURE__ */ h(Fragment2, null, !editorState[0] ? /* @__PURE__ */ h("p", { className: "kms-peek__access" }, h(FileAccess, props.access)) : null, !editorState[0] && props.access.description ? /* @__PURE__ */ h("p", { className: "kms-peek__desc" }, props.access.description) : null, /* @__PURE__ */ h(
         Button,
         {
@@ -2877,12 +2895,13 @@
           variant: "secondary",
           size: "sm",
           href: props.accessHref,
+          onClick: props.onAccess,
           icon: "users",
           hasPopup: phone ? "dialog" : void 0,
-          expanded: props.accessHref ? !!props.accessOpen : void 0
+          expanded: props.accessHref || props.onAccess ? !!props.accessOpen : void 0
         },
         "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u0434\u043E\u0441\u0442\u0443\u043F"
-      ))) : null,
+      )), props.accessContent) : null,
       props.children || null
     );
   }
@@ -2916,7 +2935,8 @@
         icon: "close",
         iconOnly: true,
         ariaLabel: "\u0421\u043A\u0440\u044B\u0442\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438",
-        href: props.closeHref
+        href: props.closeHref,
+        onClick: props.onClose
       }
     )), /* @__PURE__ */ h("ul", { className: "kms-uploads__list" }, items.map(function(it, i) {
       var err = it.state === "error", up = it.state === "uploading";
@@ -2932,6 +2952,7 @@
         Button,
         {
           variant: "text",
+          onClick: props.onItemAction ? () => props.onItemAction?.(i) : void 0,
           ariaLabel: (it.actionLabel || "\u0423\u0431\u0440\u0430\u0442\u044C") + " \xAB" + it.name + "\xBB"
         },
         it.actionLabel || "\u0423\u0431\u0440\u0430\u0442\u044C"
@@ -3067,7 +3088,7 @@
     var expired = state === "expired";
     return /* @__PURE__ */ h("div", { className: "kms-pairing" }, /* @__PURE__ */ h("ol", { className: "kms-pairing__steps" }, steps.map(function(s, i) {
       return /* @__PURE__ */ h("li", { key: i }, renderParts(s));
-    })), /* @__PURE__ */ h("div", { className: cx("kms-pairing__codebox", expired && "kms-pairing__codebox--expired") }, /* @__PURE__ */ h("span", { className: "kms-pairing__label" }, "\u041A\u043E\u0434 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u044F"), /* @__PURE__ */ h("span", { className: "kms-pairing__code", "aria-hidden": "true" }, props.code), /* @__PURE__ */ h("span", { className: "kms-vh" }, expired ? "\u041A\u043E\u0434 \u0438\u0441\u0442\u0451\u043A" : String(props.code || "").split("").join(" ")), expired ? null : /* @__PURE__ */ h(Button, { variant: "secondary", size: "sm", icon: "copy" }, props.copied ? "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043E" : "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C")), /* @__PURE__ */ h(
+    })), /* @__PURE__ */ h("div", { className: cx("kms-pairing__codebox", expired && "kms-pairing__codebox--expired") }, /* @__PURE__ */ h("span", { className: "kms-pairing__label" }, "\u041A\u043E\u0434 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u044F"), /* @__PURE__ */ h("span", { className: "kms-pairing__code", "aria-hidden": "true" }, props.code), /* @__PURE__ */ h("span", { className: "kms-vh" }, expired ? "\u041A\u043E\u0434 \u0438\u0441\u0442\u0451\u043A" : String(props.code || "").split("").join(" ")), expired ? null : /* @__PURE__ */ h(Button, { variant: "secondary", size: "sm", icon: "copy", onClick: props.onCopy }, props.copied ? "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043E" : "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C")), /* @__PURE__ */ h(
       "p",
       {
         className: cx("kms-pairing__expiry", expired && "kms-pairing__expiry--expired"),
@@ -3080,6 +3101,8 @@
       {
         variant: expired ? "primary" : "text",
         icon: "refresh",
+        onClick: props.onRenew,
+        ref: props.renewRef,
         size: expired ? "sm" : void 0
       },
       "\u041D\u043E\u0432\u044B\u0439 \u043A\u043E\u0434"
@@ -3166,6 +3189,7 @@
       waiting: 0,
       uploading: 0,
       recognizing: 1,
+      transferring: 2,
       done: 3,
       error: props.failedStep !== void 0 ? props.failedStep : 1
     }[stage];
@@ -3231,7 +3255,21 @@
         "aria-expanded": "true",
         "aria-controls": items.length ? id + "-l" : void 0,
         "aria-activedescendant": items[focused] ? id + "-o" + focused : void 0,
-        defaultValue: props.query,
+        ref: props.inputRef,
+        value: props.onQueryChange ? props.query : void 0,
+        defaultValue: props.onQueryChange ? void 0 : props.query,
+        onChange: props.onQueryChange ? (event) => props.onQueryChange?.(event.target.value) : void 0,
+        onKeyDown: props.onSelect ? (event) => {
+          if (event.key === "Enter" && items[focused] && !items[focused].disabled) {
+            event.preventDefault();
+            props.onSelect?.(focused);
+          }
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            const step = event.key === "ArrowDown" ? 1 : -1;
+            props.onFocusOption?.(Math.max(0, Math.min(items.length - 1, focused + step)));
+          }
+        } : void 0,
         placeholder: props.placeholder || "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B"
       }
     ), items.length ? /* @__PURE__ */ h(
@@ -3263,7 +3301,8 @@
           "aria-selected": String(i === focused),
           "aria-disabled": it.disabled ? "true" : void 0,
           className: cx("kms-menuitem", it.disabled && "kms-picker__off"),
-          "data-focused": i === focused ? "true" : void 0
+          "data-focused": i === focused ? "true" : void 0,
+          onClick: props.onSelect && !it.disabled ? () => props.onSelect?.(i) : void 0
         };
         return href ? /* @__PURE__ */ h("li", { key: i, role: "presentation" }, h("a", Object.assign({ href }, option), content)) : h("li", Object.assign({ key: i }, option), content);
       })
@@ -3678,7 +3717,8 @@
         variant: "secondary",
         icon: props.playing ? "pause" : "play",
         iconOnly: true,
-        ariaLabel: props.playing ? "\u041F\u0430\u0443\u0437\u0430" : "\u0412\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0441\u0442\u0438"
+        ariaLabel: props.playing ? "\u041F\u0430\u0443\u0437\u0430" : "\u0412\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0441\u0442\u0438",
+        onClick: props.onToggle
       }
     ), /* @__PURE__ */ h("div", { className: "kms-player__body" }, /* @__PURE__ */ h("p", { className: "kms-player__title" }, props.title), /* @__PURE__ */ h("div", { className: "kms-player__track" }, /* @__PURE__ */ h(
       "input",
@@ -3687,7 +3727,9 @@
         className: "kms-player__seek",
         min: 0,
         max: 100,
-        defaultValue: props.value || 0,
+        value: props.onSeek ? props.value ?? 0 : void 0,
+        defaultValue: props.onSeek ? void 0 : props.value || 0,
+        onChange: props.onSeek ? (event) => props.onSeek?.(Number(event.currentTarget.value)) : void 0,
         "aria-label": "\u041F\u043E\u0437\u0438\u0446\u0438\u044F \u0432\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0434\u0435\u043D\u0438\u044F",
         "aria-valuetext": props.position + " \u0438\u0437 " + props.duration
       }
@@ -3803,7 +3845,8 @@
           {
             type: "button",
             className: "kms-transcript__seek",
-            "aria-label": "\u0421\u043B\u0443\u0448\u0430\u0442\u044C \u0441 " + r.time
+            "aria-label": "\u0421\u043B\u0443\u0448\u0430\u0442\u044C \u0441 " + r.time,
+            onClick: props.onSeek ? () => props.onSeek?.(i) : void 0
           },
           /* @__PURE__ */ h(Icon, { name: "play", size: 13, strokeWidth: 1.8 }),
           r.time
@@ -3815,16 +3858,19 @@
             kind: "textarea",
             label: "\u0420\u0435\u043F\u043B\u0438\u043A\u0430 " + r.speaker + ", " + r.time,
             hideLabel: true,
-            value: ed.value || r.text,
+            value: ed.value ?? r.text,
+            controlled: !!props.onChange,
+            onChange: props.onChange ? (event) => props.onChange?.(event.target.value) : void 0,
             rows: 2,
             error: ed.error
           }
-        ), /* @__PURE__ */ h("div", { className: "kms-actions" }, /* @__PURE__ */ h(Button, { size: "sm", icon: ed.error ? "refresh" : "check" }, ed.error ? "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u0435" : "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C"), /* @__PURE__ */ h(Button, { variant: "secondary", size: "sm" }, "\u041E\u0442\u043C\u0435\u043D\u0438\u0442\u044C"))) : r.text),
+        ), /* @__PURE__ */ h("div", { className: "kms-actions" }, /* @__PURE__ */ h(Button, { size: "sm", icon: ed.error ? "refresh" : "check", onClick: props.onSave, disabled: ed.saving }, ed.error ? "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u0435" : "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C"), /* @__PURE__ */ h(Button, { variant: "secondary", size: "sm", onClick: props.onCancel, disabled: ed.saving }, "\u041E\u0442\u043C\u0435\u043D\u0438\u0442\u044C"))) : r.text),
         /* @__PURE__ */ h("td", { className: "kms-transcript__act" }, open ? null : /* @__PURE__ */ h(
           Button,
           {
             variant: "text",
             disabled: !!ed,
+            onClick: props.onEdit ? () => props.onEdit?.(i) : void 0,
             ariaLabel: "\u0418\u0441\u043F\u0440\u0430\u0432\u0438\u0442\u044C \u0440\u0435\u043F\u043B\u0438\u043A\u0443 " + r.speaker + ", " + r.time
           },
           "\u0418\u0441\u043F\u0440\u0430\u0432\u0438\u0442\u044C"
@@ -3836,15 +3882,18 @@
   // packages/ui/src/RecapDraft/index.tsx
   var React29 = __toESM(require_react(), 1);
   function RecapDraft(props) {
+    var headingId = React29.useId();
     var destination = React29.useState(props.parent || "");
     var saveHref = props.saveByParent ? props.saveByParent[destination[0]] : props.saveHref;
-    var missingParent = props.saveByParent && !saveHref;
-    return /* @__PURE__ */ h("section", { className: "kms-recap", "aria-labelledby": "kms-recap-t" }, /* @__PURE__ */ h("h2", { id: "kms-recap-t", className: "kms-recap__title" }, props.title), props.source ? /* @__PURE__ */ h("p", { className: "kms-recap__meta" }, renderParts(props.source)) : null, /* @__PURE__ */ h(
+    var missingParent = props.onSave ? !props.parent : props.saveByParent && !saveHref;
+    return /* @__PURE__ */ h("section", { className: "kms-recap", "aria-labelledby": headingId }, /* @__PURE__ */ h("h2", { id: headingId, className: "kms-recap__title" }, props.title), props.source ? /* @__PURE__ */ h("p", { className: "kms-recap__meta" }, renderParts(props.source)) : null, /* @__PURE__ */ h(
       Field,
       {
         kind: "textarea",
         label: "\u0422\u0435\u043A\u0441\u0442 \u0440\u0435\u043A\u0430\u043F\u0430",
         value: props.text,
+        controlled: !!props.onText,
+        onChange: props.onText ? (event) => props.onText?.(event.target.value) : void 0,
         rows: props.rows || 4,
         hint: "\u0427\u0435\u0440\u043D\u043E\u0432\u0438\u043A \u043C\u043E\u0436\u043D\u043E \u043F\u0440\u0430\u0432\u0438\u0442\u044C \u0434\u043E \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u044F."
       }
@@ -3854,9 +3903,10 @@
         kind: "select",
         label: "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u043F\u043E\u0434 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435\u0439",
         value: props.parent,
+        controlled: !!props.onParent,
         options: props.parents,
         hint: props.parentHint,
-        onChange: props.saveByParent ? function(event) {
+        onChange: props.onParent ? (event) => props.onParent?.(event.target.value) : props.saveByParent ? function(event) {
           destination[1](event.target.value);
         } : void 0
       }
@@ -3866,6 +3916,8 @@
         kind: "select",
         label: "\u041A\u0442\u043E \u043C\u043E\u0436\u0435\u0442 \u0447\u0438\u0442\u0430\u0442\u044C",
         value: props.access,
+        controlled: !!props.onAccess,
+        onChange: props.onAccess ? (event) => props.onAccess?.(event.target.value) : void 0,
         options: props.accessOptions,
         hint: props.accessHint || "\u0414\u043E\u0441\u0442\u0443\u043F \u043A \u0430\u0443\u0434\u0438\u043E\u0437\u0430\u043F\u0438\u0441\u0438 \u0438 \u0442\u0440\u0430\u043D\u0441\u043A\u0440\u0438\u043F\u0442\u0443 \u043D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442\u0441\u044F."
       }
@@ -3874,11 +3926,13 @@
       {
         icon: "check",
         href: saveHref,
+        onClick: props.onSave,
+        disabled: props.saving,
         unavailable: missingParent,
         hint: missingParent ? "\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0443." : void 0
       },
       "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u043A\u0430\u043A \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0443"
-    ), /* @__PURE__ */ h(Button, { variant: "secondary", href: props.backHref }, "\u041A \u0442\u0440\u0430\u043D\u0441\u043A\u0440\u0438\u043F\u0442\u0443"), /* @__PURE__ */ h(Button, { variant: "text", tone: "danger", icon: "trash", href: props.deleteHref }, "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0447\u0435\u0440\u043D\u043E\u0432\u0438\u043A")), props.note ? /* @__PURE__ */ h("p", { className: "kms-recap__meta" }, renderParts(props.note)) : null);
+    ), /* @__PURE__ */ h(Button, { variant: "secondary", href: props.backHref, onClick: props.onBack }, "\u041A \u0442\u0440\u0430\u043D\u0441\u043A\u0440\u0438\u043F\u0442\u0443"), /* @__PURE__ */ h(Button, { variant: "text", tone: "danger", icon: "trash", href: props.deleteHref, onClick: props.onDelete }, "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0447\u0435\u0440\u043D\u043E\u0432\u0438\u043A")), props.note ? /* @__PURE__ */ h("p", { className: "kms-recap__meta" }, renderParts(props.note)) : null);
   }
 
   // packages/ui/src/SettingsWindow/index.tsx

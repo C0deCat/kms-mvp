@@ -37,6 +37,7 @@ export function UploadQueue(props: UploadQueueProps) {
           iconOnly={true}
           ariaLabel={'Скрыть загрузки'}
           href={props.closeHref}
+          onClick={props.onClose}
         />
       </div>
       <ul className={'kms-uploads__list'}>
@@ -69,6 +70,7 @@ export function UploadQueue(props: UploadQueueProps) {
               {err ? (
                 <Button
                   variant={'text'}
+                  onClick={props.onItemAction ? () => props.onItemAction?.(i) : undefined}
                   ariaLabel={(it.actionLabel || 'Убрать') + ' «' + it.name + '»'}
                 >
                   {it.actionLabel || 'Убрать'}

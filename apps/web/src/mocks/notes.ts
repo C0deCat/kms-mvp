@@ -1,9 +1,12 @@
 import type { AccountId, Note, NoteAccess, NoteBlock, NoteUpdate, PageGrant } from '@kms/contracts';
+import { canReadBook } from './discovery';
+import { effectiveFileAccess, type StoredFile } from './files';
 import { accounts, type Database, type StoredWorkspace } from './seed';
 
 type StoredNote = {
   owner: AccountId;
   parent?: string;
+  parentReadOnly?: boolean;
   access: NoteAccess;
   grants?: Partial<Record<AccountId, PageGrant>>;
   blocks: NoteBlock[];
@@ -13,16 +16,7 @@ type StoredNote = {
 
 export type NotesState = {
   notes?: Record<string, StoredNote>;
-  files?: Record<
-    string,
-    {
-      workspace: string;
-      name: string;
-      access: 'private' | 'read';
-      owner: AccountId;
-      blob: Blob;
-    }
-  >;
+  files?: Record<string, StoredFile>;
   deletedPages?: Record<string, AccountId[]>;
   records?: Record<string, string>;
   addedRecords?: Record<string, Note['records']>;
@@ -159,7 +153,8 @@ function explicitAccess(
   if (note.owner === viewer) return 'edit';
   if (note.grants?.[viewer]) return note.grants[viewer];
   if (note.access !== 'inherit') return note.access;
-  return note.parent ? explicitAccess(db, workspace, note.parent, viewer) : 'read';
+  const inherited = note.parent ? explicitAccess(db, workspace, note.parent, viewer) : 'read';
+  return inherited === 'edit' && note.parentReadOnly ? 'read' : inherited;
 }
 
 export function isWorkspaceOwner(workspace: StoredWorkspace, viewer: AccountId) {
@@ -231,19 +226,25 @@ export function createChild(
 
 export function libraryFiles(db: Database, workspace: StoredWorkspace, viewer: AccountId) {
   return Object.entries(db.files ?? {})
-    .filter(([, file]) => canReadAttachment(workspace, file, viewer))
-    .map(([id, file]) => ({ id, title: file.name }));
+    .filter(([, file]) => canReadAttachment(workspace, file, viewer, db))
+    .map(([id, file]) => ({ id, title: file.name, kind: file.kind }));
+}
+
+export function canReadFileTarget(db: Database, workspace: StoredWorkspace, id: string, viewer: AccountId) {
+  return id.startsWith('pdf-') ? canReadBook(workspace.id, id.slice(4), isWorkspaceOwner(workspace, viewer)) :
+    canReadAttachment(workspace, db.files?.[id], viewer, db);
 }
 
 export function canReadAttachment(
   workspace: StoredWorkspace,
   file: NonNullable<NotesState['files']>[string] | undefined,
   viewer: AccountId,
+  db: Database,
 ) {
   return (
     !!file &&
     file.workspace === workspace.id &&
-    (file.access === 'read' || file.owner === viewer || isWorkspaceOwner(workspace, viewer))
+    ((file.grants?.[viewer] ?? effectiveFileAccess(db, workspace, file)) === 'read' || file.owner === viewer || isWorkspaceOwner(workspace, viewer))
   );
 }
 
@@ -462,9 +463,8 @@ export function visibleBlocks(
     if (item.kind === 'card')
       return projectedRecords(db, workspace, viewer).some((row) => row.id === item.target);
     if (item.kind === 'view') return !!item.target && canOpen(db, workspace, item.target, viewer);
-    if (item.kind === 'attachment') {
-      const file = db.files?.[item.target ?? ''];
-      return canReadAttachment(workspace, file, viewer);
+    if (item.kind === 'attachment' || (item.kind === 'recording' && item.target)) {
+      return !!item.target && canReadFileTarget(db, workspace, item.target, viewer);
     }
     return true;
   });
@@ -521,7 +521,8 @@ export function noteProjection(
 ): Note {
   const note = readNote(db, workspace, id);
   const owner = canManage(note, viewer);
-  const visible = visibleBlocks(db, workspace, note, viewer);
+  const visible = visibleBlocks(db, workspace, note, viewer).filter((item) =>
+    !pdfDenied || item.kind !== 'attachment' || !item.target?.startsWith('pdf-'));
   const blocks = visible.map((item) => {
     if (item.kind === 'view' && !isWorkspaceOwner(workspace, viewer)) {
       const canReadSession = (session: string) => canOpen(db, workspace, session, viewer);
@@ -558,6 +559,13 @@ export function noteProjection(
         region: undefined,
         unavailable: true,
       };
+    if (item.kind === 'attachment' && item.target && viewerAccess(db, workspace, id, viewer) === 'edit') {
+      const target = item.target;
+      const fileHiddenFor = (Object.keys(workspace.memberships) as AccountId[])
+        .filter((member) => canOpen(db, workspace, id, member) && !canReadFileTarget(db, workspace, target, member))
+        .map((member) => accounts[member].name);
+      item = { ...item, fileHiddenFor };
+    }
     if (!item.audience) return item;
     const names = [...new Set([item.restrictedBy, ...audienceMembers(item)])]
       .filter((member): member is AccountId => !!member && canOpen(db, workspace, id, member))
@@ -672,6 +680,7 @@ export function mergeNote(
     }
     delete item.unavailable;
     delete item.audienceLabel;
+    delete item.fileHiddenFor;
     delete item.readOnly;
     delete item.copiedFrom;
     const source = proposed.copiedFrom;

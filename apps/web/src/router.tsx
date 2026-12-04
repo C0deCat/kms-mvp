@@ -90,6 +90,15 @@ const pdf = createRoute({
   },
 });
 
+const recording = createRoute({
+  getParentRoute: () => root,
+  path: '/w/$workspaceId/file/$fileId',
+  component: () => {
+    const { workspaceId, fileId } = recording.useParams();
+    return <WorkspaceScreen id={workspaceId} view={{ kind: 'recording', fileId }} />;
+  },
+});
+
 export const router = createRouter({
-  routeTree: root.addChildren([index, google, invite, workspace, material, search, pdf]),
+  routeTree: root.addChildren([index, google, invite, workspace, material, search, pdf, recording]),
 });

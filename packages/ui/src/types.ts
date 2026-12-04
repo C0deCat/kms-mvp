@@ -18,6 +18,7 @@ export interface IconProps {
 }
 
 export interface ButtonProps {
+  ref?: React.Ref<HTMLButtonElement>;
   'aria-label'?: string;
   variant?: 'primary' | 'secondary' | 'danger' | 'text' | 'ghost';
   tone?: 'danger';
@@ -397,6 +398,8 @@ export interface SearchSummaryProps {
 }
 
 export interface SearchFiltersProps {
+  onSelect?: (index: number) => void;
+  onClear?: () => void;
   layout?: 'phone';
   items: { label: string; count?: number; active?: boolean; all?: boolean; icon?: string }[];
   tags?: boolean;
@@ -795,6 +798,13 @@ export interface FileTableProps {
 }
 
 export interface FilePeekProps {
+  headingRef?: React.Ref<HTMLHeadingElement>;
+  onClose?: () => void;
+  onDownload?: () => void;
+  onLink?: () => void;
+  linkContent?: React.ReactNode;
+  onAccess?: () => void;
+  accessContent?: React.ReactNode;
   layout?: 'phone';
   name: string;
   menuHref?: string;
@@ -837,6 +847,8 @@ export interface DropzoneProps {
 }
 
 export interface UploadQueueProps {
+  onClose?: () => void;
+  onItemAction?: (index: number) => void;
   title?: string;
   closeHref?: string;
   items: {
@@ -893,6 +905,9 @@ export interface ModeChoiceProps {
 }
 
 export interface PairingCodeProps {
+  onCopy?: () => void;
+  onRenew?: () => void;
+  renewRef?: React.Ref<HTMLButtonElement>;
   code?: string;
   copied?: boolean;
   state?: 'waiting' | 'expired' | 'paired';
@@ -932,7 +947,7 @@ export interface DeviceListProps {
 export interface JobProgressProps {
   route?: 'local' | 'server';
   device?: string;
-  stage?: 'queued' | 'waiting' | 'uploading' | 'recognizing' | 'done' | 'error';
+  stage?: 'queued' | 'waiting' | 'uploading' | 'recognizing' | 'transferring' | 'done' | 'error';
   failedStep?: number;
   progress?: number;
   started?: string;
@@ -942,6 +957,10 @@ export interface JobProgressProps {
 }
 
 export interface PagePickerProps {
+  inputRef?: React.Ref<HTMLInputElement>;
+  onQueryChange?: (query: string) => void;
+  onFocusOption?: (index: number) => void;
+  onSelect?: (index: number) => void;
   layout?: 'phone';
   label?: string;
   resultsLabel?: string;
@@ -1106,6 +1125,8 @@ export interface FragmentActionsProps {
 }
 
 export interface AudioPlayerProps {
+  onToggle?: () => void;
+  onSeek?: (percent: number) => void;
   title?: string;
   position?: string;
   duration?: string;
@@ -1127,12 +1148,18 @@ export interface TranscriptRow {
 }
 
 export interface TranscriptTableProps {
+  onSeek?: (index: number) => void;
+  onEdit?: (index: number) => void;
+  onChange?: (text: string) => void;
+  onSave?: () => void;
+  onCancel?: () => void;
   layout?: 'phone';
   rows: TranscriptRow[];
   seek?: boolean;
   caption?: string;
   editing?: {
     index: number;
+    saving?: boolean;
     saveHref?: string;
     cancelHref?: string;
     value?: string;
@@ -1141,6 +1168,13 @@ export interface TranscriptTableProps {
 }
 
 export interface RecapDraftProps {
+  onText?: (text: string) => void;
+  onParent?: (parent: string) => void;
+  onAccess?: (access: string) => void;
+  onSave?: () => void;
+  onBack?: () => void;
+  onDelete?: () => void;
+  saving?: boolean;
   title: string;
   saveHref?: string;
   saveByParent?: Record<string, string>;

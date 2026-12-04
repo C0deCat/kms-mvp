@@ -7,3 +7,5 @@ When picking a database record, pass a label and resultsLabel that name records,
 On a phone ([ADR 0053](../../../../../docs/decisions/0053-phone-layout-scope.md)) pass `layout="phone"` inside a full `BottomSheet`: no frame, and no keyboard focus on the first result until the user moves to the list.
 
 Phone results may supply href for a selectable destination on the canvas. Disabled results retain their reason and ignore href.
+
+The live picker can receive inputRef and controlled query, focus and selection callbacks. Enter selects an enabled option, and arrows move the active option.

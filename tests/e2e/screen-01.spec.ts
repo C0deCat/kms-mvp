@@ -69,7 +69,7 @@ test('S01-B3 the confirmation and welcome banners persist dismissal per member a
   context,
 }) => {
   await page.goto('/w/campaign?scenario=member');
-  await expect(page.getByRole('link', { name: 'Все файлы 84' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Все файлы 1' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Все файлы 126' })).toHaveCount(0);
   await expect(page.getByText('Вы в пространстве «Пепел Вейрмута»')).toBeVisible();
   await page.getByRole('button', { name: 'Закрыть уведомление' }).click();

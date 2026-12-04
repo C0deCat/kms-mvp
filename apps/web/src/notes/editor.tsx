@@ -84,7 +84,7 @@ const insertOptions: Choice[] = [
   },
   {
     id: 'file',
-    label: 'Файл',
+    label: 'Ссылка на файл',
     icon: 'paperclip',
     hint: 'Загрузить или выбрать из файлов пространства',
     group: 'Страницы и данные',
@@ -638,6 +638,7 @@ export function NoteEditor({
             insert(item.id, {
               ...newBlock('attachment', file.title),
               target: file.id,
+              fileKind: file.kind,
             });
             close();
           }}
@@ -1052,6 +1053,7 @@ export function NoteEditor({
               ) : (
                 <BlockContent
                   item={item}
+                  page={id}
                   data={data}
                   workspace={workspace}
                   roleOpen={popup?.type === 'role' && popup.id === item.id}

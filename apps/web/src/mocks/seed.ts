@@ -7,10 +7,12 @@ export const accounts = {
   wrong: { id: 'wrong', name: 'Борис Ким', email: 'b.kim@work.example' },
 } as const;
 
+import type { FileState } from './files';
 import type { NotesState } from './notes';
 
 type StoredMaterial = Material & { ownerOnly?: boolean };
 type Membership = {
+  canCreateFolders?: boolean;
   role: 'owner' | 'member';
   welcome?: boolean;
   created?: boolean;
@@ -22,6 +24,7 @@ export type StoredWorkspace = {
   name: string;
   template: WorkspaceTemplate;
   established: boolean;
+  fileSettings?: { access?: 'private' | 'read'; showEmptyFolders?: boolean };
   materials: StoredMaterial[];
   memberships: Partial<Record<AccountId, Membership>>;
 };
@@ -32,7 +35,10 @@ type StoredInvite = {
   expiresAt: number;
   status: 'pending' | 'accepted' | 'cancelled' | 'declined';
 };
-export type Database = NotesState & {
+import type { QueuedUpload } from '../files/uploads';
+
+export type Database = NotesState & FileState & {
+  uploads?: Record<string, QueuedUpload>;
   workspaces: Record<string, StoredWorkspace>;
   invites: Record<string, StoredInvite>;
   pages: Record<string, string>;

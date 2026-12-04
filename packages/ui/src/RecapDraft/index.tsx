@@ -7,12 +7,13 @@ import type { RecapDraftProps } from '../types';
 
 // An AI draft of the session recap: editable text, where to save it, and who can read the page.
 export function RecapDraft(props: RecapDraftProps) {
+  var headingId = React.useId();
   var destination = React.useState(props.parent || '');
   var saveHref = props.saveByParent ? props.saveByParent[destination[0]] : props.saveHref;
-  var missingParent = props.saveByParent && !saveHref;
+  var missingParent = props.onSave ? !props.parent : props.saveByParent && !saveHref;
   return (
-    <section className={'kms-recap'} aria-labelledby={'kms-recap-t'}>
-      <h2 id={'kms-recap-t'} className={'kms-recap__title'}>
+    <section className={'kms-recap'} aria-labelledby={headingId}>
+      <h2 id={headingId} className={'kms-recap__title'}>
         {props.title}
       </h2>
       {props.source ? <p className={'kms-recap__meta'}>{renderParts(props.source)}</p> : null}
@@ -20,6 +21,8 @@ export function RecapDraft(props: RecapDraftProps) {
         kind={'textarea'}
         label={'Текст рекапа'}
         value={props.text}
+        controlled={!!props.onText}
+        onChange={props.onText ? (event) => props.onText?.(event.target.value) : undefined}
         rows={props.rows || 4}
         hint={'Черновик можно править до сохранения.'}
       />
@@ -28,10 +31,13 @@ export function RecapDraft(props: RecapDraftProps) {
           kind={'select'}
           label={'Сохранить под страницей'}
           value={props.parent}
+          controlled={!!props.onParent}
           options={props.parents}
           hint={props.parentHint}
           onChange={
-            props.saveByParent
+            props.onParent
+              ? (event) => props.onParent?.(event.target.value)
+              : props.saveByParent
               ? function (event) {
                   destination[1](event.target.value);
                 }
@@ -42,6 +48,8 @@ export function RecapDraft(props: RecapDraftProps) {
           kind={'select'}
           label={'Кто может читать'}
           value={props.access}
+          controlled={!!props.onAccess}
+          onChange={props.onAccess ? (event) => props.onAccess?.(event.target.value) : undefined}
           options={props.accessOptions}
           hint={props.accessHint || 'Доступ к аудиозаписи и транскрипту не меняется.'}
         />
@@ -50,15 +58,17 @@ export function RecapDraft(props: RecapDraftProps) {
         <Button
           icon={'check'}
           href={saveHref}
+          onClick={props.onSave}
+          disabled={props.saving}
           unavailable={missingParent}
           hint={missingParent ? 'Сначала выберите страницу.' : undefined}
         >
           {'Сохранить как страницу'}
         </Button>
-        <Button variant={'secondary'} href={props.backHref}>
+        <Button variant={'secondary'} href={props.backHref} onClick={props.onBack}>
           {'К транскрипту'}
         </Button>
-        <Button variant={'text'} tone={'danger'} icon={'trash'} href={props.deleteHref}>
+        <Button variant={'text'} tone={'danger'} icon={'trash'} href={props.deleteHref} onClick={props.onDelete}>
           {'Удалить черновик'}
         </Button>
       </div>

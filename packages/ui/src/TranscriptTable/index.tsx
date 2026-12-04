@@ -158,6 +158,7 @@ export function TranscriptTable(props: TranscriptTableProps) {
                     type={'button'}
                     className={'kms-transcript__seek'}
                     aria-label={'Слушать с ' + r.time}
+                    onClick={props.onSeek ? () => props.onSeek?.(i) : undefined}
                   >
                     <Icon name={'play'} size={13} strokeWidth={1.8} />
                     {r.time}
@@ -174,15 +175,17 @@ export function TranscriptTable(props: TranscriptTableProps) {
                       kind={'textarea'}
                       label={'Реплика ' + r.speaker + ', ' + r.time}
                       hideLabel={true}
-                      value={ed.value || r.text}
+                      value={ed.value ?? r.text}
+                      controlled={!!props.onChange}
+                      onChange={props.onChange ? (event) => props.onChange?.(event.target.value) : undefined}
                       rows={2}
                       error={ed.error}
                     />
                     <div className={'kms-actions'}>
-                      <Button size={'sm'} icon={ed.error ? 'refresh' : 'check'}>
+                      <Button size={'sm'} icon={ed.error ? 'refresh' : 'check'} onClick={props.onSave} disabled={ed.saving}>
                         {ed.error ? 'Повторить сохранение' : 'Сохранить'}
                       </Button>
-                      <Button variant={'secondary'} size={'sm'}>
+                      <Button variant={'secondary'} size={'sm'} onClick={props.onCancel} disabled={ed.saving}>
                         {'Отменить'}
                       </Button>
                     </div>
@@ -196,6 +199,7 @@ export function TranscriptTable(props: TranscriptTableProps) {
                   <Button
                     variant={'text'}
                     disabled={!!ed}
+                    onClick={props.onEdit ? () => props.onEdit?.(i) : undefined}
                     ariaLabel={'Исправить реплику ' + r.speaker + ', ' + r.time}
                   >
                     {'Исправить'}

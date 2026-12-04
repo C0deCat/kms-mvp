@@ -28,6 +28,7 @@ export function AudioPlayer(props: AudioPlayerProps) {
         icon={props.playing ? 'pause' : 'play'}
         iconOnly={true}
         ariaLabel={props.playing ? 'Пауза' : 'Воспроизвести'}
+        onClick={props.onToggle}
       />
       <div className={'kms-player__body'}>
         <p className={'kms-player__title'}>{props.title}</p>
@@ -37,7 +38,9 @@ export function AudioPlayer(props: AudioPlayerProps) {
             className={'kms-player__seek'}
             min={0}
             max={100}
-            defaultValue={props.value || 0}
+            value={props.onSeek ? props.value ?? 0 : undefined}
+            defaultValue={props.onSeek ? undefined : props.value || 0}
+            onChange={props.onSeek ? (event) => props.onSeek?.(Number(event.currentTarget.value)) : undefined}
             aria-label={'Позиция воспроизведения'}
             aria-valuetext={props.position + ' из ' + props.duration}
           />

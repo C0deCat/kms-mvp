@@ -37,7 +37,7 @@ export function FilePeek(props: FilePeekProps) {
     <div className={'kms-peek__head'}>
       <Icon name={props.icon || 'pdf'} size={24} strokeWidth={1.5} color={'var(--navy)'} />
       <div className={'kms-peek__titles'}>
-        {h(phone ? 'h1' : 'h2', { id: id, className: 'kms-peek__title' }, props.name)}
+        {h(phone ? 'h1' : 'h2', { id: id, ref: props.headingRef, tabIndex: props.headingRef ? -1 : undefined, className: 'kms-peek__title' }, props.name)}
         {props.meta ? <p className={'kms-peek__meta'}>{renderSubtitle(props.meta)}</p> : null}
       </div>
       {phone ? null : (
@@ -46,6 +46,7 @@ export function FilePeek(props: FilePeekProps) {
           icon={'close'}
           iconOnly={true}
           ariaLabel={'Закрыть панель файла'}
+          onClick={props.onClose}
         />
       )}
     </div>,
@@ -55,10 +56,12 @@ export function FilePeek(props: FilePeekProps) {
           {props.openLabel || 'Открыть'}
         </Button>
       )}
-      <Button variant={'secondary'} size={'sm'} icon={'download'}>
-        {'Скачать'}
-      </Button>
-      {phone && props.canEdit === false ? null : (
+      {!props.onClose || props.onDownload ? (
+        <Button variant={'secondary'} size={'sm'} icon={'download'} onClick={props.onDownload}>
+          {'Скачать'}
+        </Button>
+      ) : null}
+      {(phone && props.canEdit === false) || (props.onClose && !props.menuHref) ? null : (
         <Button
           href={props.menuHref}
           variant={'ghost'}
@@ -137,10 +140,11 @@ export function FilePeek(props: FilePeekProps) {
         </p>
       )}
       {props.canEdit === false ? null : (
-        <Button href={props.linkHref} variant={'text'} icon={'link'}>
+        <Button href={props.linkHref} onClick={props.onLink} variant={'text'} icon={'link'}>
           {'Привязать к странице'}
         </Button>
       )}
+      {props.linkContent}
     </PeekSection>,
     props.access ? (
       <PeekSection title={'Доступ'}>
@@ -181,15 +185,17 @@ export function FilePeek(props: FilePeekProps) {
                 variant={'secondary'}
                 size={'sm'}
                 href={props.accessHref}
+                onClick={props.onAccess}
                 icon={'users'}
                 hasPopup={phone ? 'dialog' : undefined}
-                expanded={props.accessHref ? !!props.accessOpen : undefined}
+                expanded={props.accessHref || props.onAccess ? !!props.accessOpen : undefined}
               >
                 {'Изменить доступ'}
               </Button>
             )}
           </Fragment>
         )}
+        {props.accessContent}
       </PeekSection>
     ) : null,
     props.children || null,

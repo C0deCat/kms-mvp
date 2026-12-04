@@ -1,7 +1,8 @@
 import type { AccountId, FragmentComment, SearchHit } from '@kms/contracts';
 import { accounts, type Database, type StoredWorkspace } from './seed';
 
-import { canOpen, noteProjection } from './notes';
+import { ocrProjection, ocrText } from './files';
+import { canReadAttachment, canOpen, noteProjection } from './notes';
 
 export const restPassage =
   'Short Rest. During a short rest, adventurers can bind their wounds and check their equipment before continuing.';
@@ -193,6 +194,17 @@ export function workspaceHits(
                 kind: replaced.sourceKind,
               }
             : undefined,
+      });
+    }
+  }
+  if (account) {
+    for (const [id, file] of Object.entries(db.files ?? {})) {
+      if (!canReadAttachment(workspace, file, account, db) || !file.kind) continue;
+      const recognized = ocrProjection(file)?.pages ?? 0;
+      hits.push({
+        id, title: file.name, type: file.kind === 'audio' ? 'audio' : 'pdf',
+        uploadedFile: { folder: file.folder ?? '', kind: file.kind },
+        excerpt: ocrText(file, recognized).join(' · ') || file.name, match: 'exact', lang: 'ru',
       });
     }
   }
