@@ -88,6 +88,8 @@ Phone items are out of scope for the prototype and are not listed.
 | S03-S11 | Files up to 50 MB upload. A larger one fails with the message and «Повторить». Attachments follow the file's own access. | 4.8.3 | auto | 4 |
 | S03-S12 | An editable note always ends in an empty text line that accepts text and «/». Reuse an existing unrestricted empty text block. Inserting content keeps one continuation at the end, including after a quote, attachment, card, and linked view. Opening a page does not save a block, and readers have no continuation field. | 4.3.7, 4.4.1, 4.7.6 | auto | 4 |
 
+The [later user review](../decisions/0065-page-database-acceptance-follow-up.md) adds prototype rechecks for the visible slash and dismissal, in-place titles, movable child-page blocks, backlink layout, and the standalone file controls. The [open findings](../plans/open-findings.md) track the rechecks separately from the earlier matrix results.
+
 ## 8 · Session Plan
 
 [Session plan record](../design/iterations/2026-12-01-session-plan.md#specified-behavior)

@@ -50,7 +50,7 @@ Each phase closes after the following checks and records are complete. [ADR 0061
   - the Tiptap editor with keys, the insert menu, saving, offline and conflict, access, restricted blocks and Replaces;
   - the session plan with cards and the linked view;
   - tests and acceptance of S03, S08-B1 through S08-B3, and S06-B5.
-- [x] Phase 5. Screen 4. The desktop database is Ready and the Phase 5 Session Plan findings are closed:
+- [x] Phase 5. Screen 4. The initial desktop database acceptance passed and the Phase 5 Session Plan findings were closed. The later user review is tracked under Acceptance Follow-up:
   - a `$design-iteration` for F-24, the selection bar;
   - tables, views, AND/OR filters, the editable and resizable peek, templates and weighted draws;
   - apply the shared peek, session table and template controls, filter builder, and record presentation to the Phase 4 Session Plan findings F-27, F-35, F-36, and F-39;
@@ -74,6 +74,8 @@ Each phase closes after the following checks and records are complete. [ADR 0061
   - a summary acceptance, the design status at Ready, and `$doc-gardening`.
 
 ### Acceptance follow-up
+
+- [ ] Recheck the page and database issues from the user review under [ADR 0065](../../decisions/0065-page-database-acceptance-follow-up.md). F-45, F-46, F-49, F-50 and F-51 are prototype findings. Repeat the affected editor, record and Session scenarios before final desktop acceptance. F-47, F-48 and F-52 belong to the MVP. F-53 follows the Phase 6 file and recording checks.
 
 - [x] Repeat acceptance of the Phase 4 scope under ADR 0061. The review of S03, S08-B1 through S08-B3, and S06-B5 returned Changes Required on 2026-12-04.
 - [x] Close F-28 through F-34 and F-37 through F-38 before Phase 5. Repeat the affected acceptance scenarios, including separate checks of pointer drag, menu movement, and keyboard movement.
@@ -111,6 +113,8 @@ Phase 5 implemented the desktop record database and reused it in Sessions. It cl
 - [ADR 0062](../../decisions/0062-prototype-browser-and-interaction-evidence.md). Browser evidence covers Chromium and affected Firefox scenarios, separate input paths and intermediate states.
 - [ADR 0063](../../decisions/0063-note-editor-continuation.md). An editable note ends in one continuation line for the next editing action.
 - [ADR 0064](../../decisions/0064-record-selection-actions.md). A shared selection bar exposes the count, clear action, property editing and duplication for editable selections.
+
+- [ADR 0065](../../decisions/0065-page-database-acceptance-follow-up.md). The user review distinguishes prototype reacceptance, remaining MVP property behavior, and the two directions of file links.
 
 ## Next Step
 
