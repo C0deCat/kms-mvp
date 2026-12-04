@@ -371,7 +371,7 @@ function PdfReader({
           aria-pressed={mode === 'region'}
           onClick={() => {
             setMode('region');
-            setSelection(undefined);
+            if (selection?.kind === 'text') updateSelection();
             requestAnimationFrame(() => region.current?.focus({ preventScroll: true }));
           }}
         >

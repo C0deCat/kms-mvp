@@ -14,6 +14,7 @@ test('S03-S1 keyboard moves between blocks and restores focus after the menu', a
   await expect(blocks.nth(1)).toBeFocused();
   await page.keyboard.press('Alt+Shift+ArrowUp');
   await expect(blocks.first()).toContainText('Соляные ворота');
+  await expect(blocks.first()).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Прикрепить файл' })).toBeFocused();
 });
@@ -84,8 +85,10 @@ test('S03-S4 access changes, inheritance, explicit override and moving a child',
   await expect(page.getByLabel('Родительская страница')).toHaveValue('world');
   await page.getByLabel('Родительская страница').selectOption('guilds');
   await expect(page.getByText('Доступ изменён', { exact: true })).toHaveCount(1);
+  await page.keyboard.press('Escape');
   await member.goto(lower + '?scenario=member');
   await expect(member.getByText('Материал недоступен')).toBeVisible();
+  await page.getByRole('button', { name: 'Доступ', exact: true }).click();
   await page.getByLabel('Доступ участников').selectOption('read');
   await expect(page.getByRole('alert')).toContainText('Гильдии и ордена');
   await page.getByRole('button', { name: 'Открыть доступ', exact: true }).click();
@@ -164,7 +167,7 @@ test('S03-S8 a locked personal note is visible to its author and owner and can b
   const tree = page.getByRole('navigation').getByRole('link', { name: 'Личные заметки Бориса' });
   await expect(tree).toBeVisible();
   await expect(tree.locator('svg')).toHaveCount(1);
-  await page.getByRole('textbox', { name: 'Заметка', exact: true }).fill('План Бориса');
+  await page.locator('#block-body').getByRole('textbox', { name: 'Заметка' }).fill('План Бориса');
   await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
   const owner = await context.newPage();
   await owner.goto(personal + '?scenario=owner');

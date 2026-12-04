@@ -76,6 +76,13 @@ body{margin:0;background:var(--ground)}
       <x-import component-from-global-scope="Kms.Attachment" name="Таблица слухов.xlsx" state="error" error="Не загружено: файл больше 50 МБ. Уменьшите его или загрузите по частям."></x-import>
       </div>
     </section>
+    <section aria-labelledby="st-continue" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
+      <h2 id="st-continue" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Продолжение после вложения</h2>
+      <div class="kms-page" style="margin: 0; gap: 8px">
+        <x-import component-from-global-scope="Kms.Attachment" name="Карта Вейрмута.pdf" meta="PDF · 4,2 МБ"></x-import>
+        <x-import component-from-global-scope="Kms.Block" placeholder="Начните писать или нажмите «/», чтобы вставить блок" caret="{{yes}}"></x-import>
+      </div>
+    </section>
     <section aria-labelledby="st-noview" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line-strong)">
       <h2 id="st-noview" style="margin: 0; font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted)">Представление скрыто от части участников</h2>
       <div class="kms-page" style="margin: 0">

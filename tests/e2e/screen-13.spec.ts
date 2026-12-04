@@ -91,8 +91,11 @@ test('S13-S3 revocation applies to an open tab on save and removes the workspace
   await owner.getByText('Сценарии прототипа', { exact: true }).click();
   await owner.getByRole('button', { name: 'Отозвать доступ Бориса' }).click();
   await expect(owner.getByText('Доступ Бориса отозван')).toBeVisible();
-  await expect(page.getByRole('textbox', { name: 'Заметка' })).toBeVisible();
-  await page.getByRole('textbox', { name: 'Заметка' }).fill('Черновик, который не должен сохраниться');
+  await expect(page.locator('#block-body').getByRole('textbox', { name: 'Заметка' })).toBeVisible();
+  await page
+    .locator('#block-body')
+    .getByRole('textbox', { name: 'Заметка' })
+    .fill('Черновик, который не должен сохраниться');
   await expect(
     page.getByRole('heading', { name: 'У вас больше нет доступа к «Пепел Вейрмута»' }),
   ).toBeVisible();
@@ -157,7 +160,10 @@ test('S13-S3 a revoked member with an unsaved draft sees the warning on the next
   await page.evaluate(() => {
     Object.defineProperty(navigator, 'onLine', { value: false, configurable: true });
   });
-  await page.getByRole('textbox', { name: 'Заметка' }).fill('Несохранённый черновик');
+  await page
+    .locator('#block-body')
+    .getByRole('textbox', { name: 'Заметка' })
+    .fill('Несохранённый черновик');
   const owner = await context.newPage();
   await owner.goto('/w/campaign?scenario=owner');
   await owner.getByText('Сценарии прототипа', { exact: true }).click();

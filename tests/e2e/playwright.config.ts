@@ -15,7 +15,11 @@ export default defineConfig({
       { outputFile: fileURLToPath(new URL('../../test-results/e2e-report.json', import.meta.url)) },
     ],
   ],
-  use: { ...devices['Desktop Chrome'], baseURL, locale: 'ru-RU', trace: 'on' },
+  use: { baseURL, locale: 'ru-RU', trace: 'on' },
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, grep: /@firefox/ },
+  ],
   webServer: {
     command: 'npm run web -- --host 127.0.0.1 --port ' + port + ' --strictPort',
     cwd: '../..',

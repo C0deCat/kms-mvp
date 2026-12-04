@@ -79,6 +79,8 @@ test('S03-S2 empty block and grouped commands insert lists, a citation, pages an
   await page.screenshot({ path: info.outputPath('s03-insert.png') });
   await options.fill('Список');
   await options.press('Enter');
+  await expect(body.locator('ul > li')).toHaveCount(1);
+  await expect(body).toBeFocused();
   await body.pressSequentially('First');
   await body.press('Enter');
   await body.pressSequentially('Second');
@@ -184,7 +186,11 @@ test('S03-S4 S03-S6 grant, revoke, and block audience produce different projecti
   await borisBody.press('Control+/');
   await expect(boris.getByRole('menuitem', { name: 'Кто видит блок' })).toHaveCount(0);
   await boris.getByRole('menuitem', { name: 'Дублировать' }).click();
-  await expect(boris.getByRole('textbox', { name: 'Заметка', exact: true })).toHaveCount(2);
+  await expect(
+    boris
+      .getByRole('textbox', { name: 'Заметка', exact: true })
+      .filter({ hasText: 'Именной секрет порта' }),
+  ).toHaveCount(2);
   await expect(boris.getByText('Сохранено', { exact: true })).toBeVisible();
   await anya.reload();
   await expect(anya.getByText('Именной секрет порта')).toHaveCount(0);

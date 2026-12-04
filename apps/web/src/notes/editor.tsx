@@ -102,6 +102,11 @@ const textBlock = (item: NoteBlock) =>
   item.kind === 'bulletList' ||
   item.kind === 'orderedList';
 
+function emptyTail(blocks: NoteBlock[]) {
+  const last = blocks.at(-1);
+  if (last?.kind === 'text' && !last.text && !last.audience && !last.readOnly) return last;
+}
+
 function updateRecords(records: Note['records'], record: Note['records'][number]) {
   return records.some((item) => item.id === record.id)
     ? records.map((item) => (item.id === record.id ? record : item))
@@ -162,6 +167,10 @@ export function NoteEditor({
   const { document: data, blocks, latest } = save;
   const query = useQueryClient();
   const editable = data.canEdit;
+  const [draftTail, setDraftTail] = useState(() => newBlock());
+  const savedTail = emptyTail(blocks);
+  const editorBlocks = editable && !savedTail ? [...blocks, draftTail] : blocks;
+  const tailId = editable ? (savedTail?.id ?? draftTail.id) : undefined;
   const [focused, setFocused] = useState(() => blocks.find(textBlock)?.id);
   const [popup, setPopup] = useState<Popup>();
   const dragged = useRef<string>(undefined);
@@ -183,7 +192,9 @@ export function NoteEditor({
   const popover = useRef<HTMLDivElement>(null);
 
   const href = (target: string) => address(materialPath(workspace.id, target));
-  const getBlock = (target: string) => latest.current.find((item) => item.id === target);
+  const getBlock = (target: string) =>
+    latest.current.find((item) => item.id === target) ??
+    (target === draftTail.id ? draftTail : undefined);
 
   function focusBlock(target: string, at?: number) {
     setFocused(target);
@@ -262,6 +273,13 @@ export function NoteEditor({
   }, [popup]);
 
   function patch(target: string, changes: Partial<NoteBlock>, immediate = false) {
+    if (target === draftTail.id && !latest.current.some((item) => item.id === target)) {
+      const next = { ...draftTail, ...changes };
+      if (next.kind === 'text' && !next.text) return;
+      setDraftTail(newBlock());
+      save.change([...latest.current, next], immediate);
+      return;
+    }
     save.change(
       latest.current.map((item) => (item.id === target ? { ...item, ...changes } : item)),
       immediate,
@@ -271,7 +289,9 @@ export function NoteEditor({
   function insert(after: string, item: NoteBlock) {
     const index = latest.current.findIndex((entry) => entry.id === after) + 1;
     const next = latest.current.slice();
-    next.splice(index || next.length, 0, item);
+    const last = emptyTail(next);
+    const at = last && (!index || after === last.id) ? next.length - 1 : index || next.length;
+    next.splice(at, 0, item);
     save.change(next);
   }
 
@@ -342,7 +362,7 @@ export function NoteEditor({
   }
 
   function dropPosition(event: DragEvent<HTMLDivElement>, id: string) {
-    if (!dragged.current || dragged.current === id) return;
+    if (!dragged.current || dragged.current === id || id === draftTail.id) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     return { id, after: event.clientY > bounds.top + bounds.height / 2 };
   }
@@ -395,14 +415,16 @@ export function NoteEditor({
       event.key === '/' &&
       (event.ctrlKey || event.metaKey || at === 0 || /\s/.test(item.text.charAt(at - 1)))
     ) {
+      const blockMenu = event.ctrlKey || event.metaKey;
       event.preventDefault();
-      open(event.ctrlKey || event.metaKey ? 'block' : 'insert', item.id, target, at);
+      if (!blockMenu || item.id !== draftTail.id)
+        open(blockMenu ? 'block' : 'insert', item.id, target, at);
     } else if (event.key === '@' && (at === 0 || /\s/.test(item.text.charAt(at - 1)))) {
       event.preventDefault();
       open('link', item.id, target, at);
     } else if (event.altKey && event.shiftKey && ['ArrowUp', 'ArrowDown'].includes(event.key)) {
       event.preventDefault();
-      move(item, event.key === 'ArrowUp' ? -1 : 1);
+      if (item.id !== draftTail.id) move(item, event.key === 'ArrowUp' ? -1 : 1);
     } else if (
       ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key) &&
       !event.shiftKey &&
@@ -414,7 +436,7 @@ export function NoteEditor({
       const edge = upwards ? at === 0 : at === item.text.length;
       const vertical = event.key === 'ArrowUp' || event.key === 'ArrowDown';
       if (edge || (vertical && !item.text.includes('\n') && target.scrollHeight < 44)) {
-        const texts = latest.current.filter(textBlock);
+        const texts = editorBlocks.filter((block) => textBlock(block) && !block.readOnly);
         const next = texts[texts.findIndex((entry) => entry.id === item.id) + (upwards ? -1 : 1)];
         if (next) {
           event.preventDefault();
@@ -429,6 +451,7 @@ export function NoteEditor({
       item.kind !== 'orderedList'
     ) {
       event.preventDefault();
+      if (item.id === draftTail.id) return;
       const added = newBlock('text', item.text.slice(at));
       added.audience = item.audience;
       added.audienceMembers = item.audienceMembers;
@@ -898,8 +921,9 @@ export function NoteEditor({
         />
       )}
       <div className="note-body" role="group" aria-label="Содержимое страницы">
-        {blocks.map((item) => {
+        {editorBlocks.map((item) => {
           const blockEditable = editable && !item.readOnly;
+          const isDraftTail = item.id === draftTail.id;
           if (!blockEditable && textBlock(item) && !item.text) return null;
           const canRestrict = data.canManage || item.restrictedBy === getAccount();
           const audience =
@@ -910,6 +934,7 @@ export function NoteEditor({
             <div
               className={'kms-block note-block' + (item.audience ? ' kms-restricted' : '')}
               id={'block-' + item.id}
+              data-note-tail={item.id === tailId ? (isDraftTail ? 'draft' : 'existing') : undefined}
               data-drop={drop?.id === item.id ? (drop.after ? 'after' : 'before') : undefined}
               onDragOver={(event) => {
                 if (!dragged.current) return;
@@ -929,7 +954,7 @@ export function NoteEditor({
               tabIndex={-1}
               onFocus={() => setFocused(item.id)}
             >
-              {blockEditable && (
+              {blockEditable && !isDraftTail && (
                 <div className="kms-block__gutter">
                   <button
                     type="button"
@@ -989,9 +1014,9 @@ export function NoteEditor({
                     block={item}
                     active={
                       (
-                        blocks.find(
+                        editorBlocks.find(
                           (block) => block.id === focused && textBlock(block) && !block.readOnly,
-                        ) ?? blocks.find((block) => textBlock(block) && !block.readOnly)
+                        ) ?? editorBlocks.find((block) => textBlock(block) && !block.readOnly)
                       )?.id === item.id
                     }
                     change={(text) => patch(item.id, { text })}
@@ -1068,17 +1093,6 @@ export function NoteEditor({
       </div>
       {editable && (
         <div className="note-footer">
-          {!blocks.some(textBlock) && (
-            <Button
-              onClick={() => {
-                const next = newBlock();
-                insert('', next);
-                focusBlock(next.id, 0);
-              }}
-            >
-              Добавить текст
-            </Button>
-          )}
           <button
             type="button"
             className="note-row"

@@ -1,49 +1,96 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import {
-  getDocument,
-  GlobalWorkerOptions,
-  Util,
-  type PDFDocumentProxy,
-  type RenderTask,
-} from 'pdfjs-dist';
+import { getDocument, PDFWorker, Util, type PDFDocumentProxy, type RenderTask } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import type { PdfRegion } from '@kms/contracts';
 import { requestPdf } from '../api';
 import { formatPdfRegion, parsePdfRegion } from './pdf-region';
 
-GlobalWorkerOptions.workerSrc = workerUrl;
+const pdfWorkerUrl = import.meta.env.DEV ? '/__kms/pdf.worker.min.mjs' : workerUrl;
+const pdfLoadTimeout = 10_000;
 
 export function usePdfFile(path: string, onDenied: () => void, attempt: number) {
   const [file, setFile] = useState<PDFDocumentProxy>();
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     setFailed(false);
+    setFile(undefined);
     const controller = new AbortController();
     let loading: ReturnType<typeof getDocument> | undefined;
+    let port: Worker | undefined;
+    let worker: PDFWorker | undefined;
+    let ready = false;
+
+    function stop() {
+      window.clearTimeout(timeout);
+      controller.abort();
+      const task = loading;
+      const ownedPort = port;
+      const ownedWorker = worker;
+      loading = port = worker = undefined;
+      if (!ownedPort) return;
+
+      let disposed = false;
+      function dispose() {
+        if (disposed) return;
+        disposed = true;
+        ownedWorker?.destroy();
+        ownedPort?.terminate();
+      }
+
+      const close = task?.destroy().catch(() => {});
+      if (!ready || !close) {
+        dispose();
+        return;
+      }
+      const force = window.setTimeout(dispose, 1000);
+      void close.then(() => {
+        window.clearTimeout(force);
+        dispose();
+      });
+    }
+
+    const timeout = window.setTimeout(() => {
+      stop();
+      setFailed(true);
+    }, pdfLoadTimeout);
+
     requestPdf(path + '/content', controller.signal)
       .then((data) => {
         if (controller.signal.aborted) return;
-        loading = getDocument({ data });
+        // Own the port so an attempt can terminate it even before PDF.js finishes setup.
+        port = new Worker(pdfWorkerUrl, { type: 'module' });
+        port.addEventListener(
+          'error',
+          () => {
+            stop();
+            setFailed(true);
+          },
+          { once: true, signal: controller.signal },
+        );
+        worker = PDFWorker.create({ port });
+        loading = getDocument({ data, worker });
         return loading.promise.then((document) => {
-          if (!controller.signal.aborted) setFile(document);
+          if (controller.signal.aborted) return;
+          ready = true;
+          window.clearTimeout(timeout);
+          setFile(document);
         });
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
+        stop();
         if (error instanceof Error && ['missing', 'denied', 'revoked'].includes(error.message))
           onDenied();
         else setFailed(true);
       });
-    return () => {
-      controller.abort();
-      void loading?.destroy();
-    };
+
+    return stop;
   }, [path, onDenied, attempt]);
   return { file, failed };
 }
 
 type Point = { x: number; y: number };
-type Region = { anchor?: Point; cursor: Point; done?: boolean };
+type RegionDraft = { anchor?: Point; cursor: Point };
 export type Selection =
   { kind: 'text'; fragment: string } | { kind: 'region'; fragment: string; region: PdfRegion };
 type TextLine = {
@@ -93,8 +140,15 @@ export function PdfSurface({
   const [width, setWidth] = useState(0);
   const [frame, setFrame] = useState<Frame>();
   const [error, setError] = useState(false);
-  const [region, setRegion] = useState<Region>({ cursor: start });
+  const [draft, setDraft] = useState<RegionDraft>();
+  const drag = useRef<{ id: number; anchor: Point }>(undefined);
   const [focusedMark, setFocusedMark] = useState(false);
+
+  useEffect(() => {
+    if (mode === 'region' && selection) return;
+    drag.current = undefined;
+    setDraft(undefined);
+  }, [mode, selection]);
 
   useEffect(() => {
     const node = area.current;
@@ -190,10 +244,8 @@ export function PdfSurface({
   }
 
   function confirmRegion(anchor: Point, cursor: Point) {
-    if (anchor.x === cursor.x && anchor.y === cursor.y) {
-      setRegion({ cursor });
-      return;
-    }
+    setDraft(undefined);
+    if (anchor.x === cursor.x && anchor.y === cursor.y) return;
     const left = Math.min(anchor.x, cursor.x, 98);
     const top = Math.min(anchor.y, cursor.y, 98);
     const fragment = formatPdfRegion({
@@ -202,38 +254,32 @@ export function PdfSurface({
       right: Math.max(anchor.x, cursor.x, left + 2),
       bottom: Math.max(anchor.y, cursor.y, top + 2),
     });
-    const selected = parsePdfRegion(fragment);
-    if (!selected) {
-      setRegion({ cursor });
-      return;
-    }
-    setRegion({ anchor, cursor, done: true });
-    select({ kind: 'region', fragment, region: selected });
+    const region = parsePdfRegion(fragment);
+    if (region) select({ kind: 'region', fragment, region });
+  }
+
+  function cancelDrag() {
+    drag.current = undefined;
+    setDraft(undefined);
   }
 
   function keyboard(event: KeyboardEvent<HTMLButtonElement>) {
     const delta = deltas[event.key];
+    const position = draft?.cursor ?? (selected ? { x: selected.left, y: selected.top } : start);
     if (event.key === 'Escape') {
       event.preventDefault();
-      setRegion({ cursor: start });
-      select();
-    } else if (delta) {
+      if (drag.current || draft) cancelDrag();
+      else select();
+    } else if (delta && !drag.current) {
       event.preventDefault();
-      if (region.done || selected) select();
-      setRegion({
-        anchor: region.done || selected ? undefined : region.anchor,
-        cursor: {
-          x: clamp(region.cursor.x + delta.x),
-          y: clamp(region.cursor.y + delta.y),
-        },
+      setDraft({
+        anchor: draft?.anchor,
+        cursor: { x: clamp(position.x + delta.x), y: clamp(position.y + delta.y) },
       });
-    } else if (event.key === 'Enter') {
+    } else if (event.key === 'Enter' && !drag.current) {
       event.preventDefault();
-      if (region.anchor && !region.done) confirmRegion(region.anchor, region.cursor);
-      else {
-        select();
-        setRegion({ anchor: region.cursor, cursor: region.cursor });
-      }
+      if (draft?.anchor) confirmRegion(draft.anchor, position);
+      else setDraft({ anchor: position, cursor: position });
     }
   }
 
@@ -250,10 +296,12 @@ export function PdfSurface({
     (line) => match && line.text.toLocaleLowerCase().includes(match),
   );
   const selected = selection?.kind === 'region' ? selection.region : undefined;
-  const anchor = selected
-    ? { x: selected.left, y: selected.top }
-    : (region.anchor ?? region.cursor);
-  const cursor = selected ? { x: selected.right, y: selected.bottom } : region.cursor;
+  const anchor = draft
+    ? (draft.anchor ?? draft.cursor)
+    : selected
+      ? { x: selected.left, y: selected.top }
+      : start;
+  const cursor = draft?.cursor ?? (selected ? { x: selected.right, y: selected.bottom } : start);
 
   return (
     <div className="pdf-viewport" ref={area}>
@@ -318,19 +366,28 @@ export function PdfSurface({
             aria-label="Выбор области на странице"
             onKeyDown={keyboard}
             onPointerDown={(event) => {
+              if (drag.current || event.button !== 0) return;
+              event.currentTarget.focus({ preventScroll: true });
               event.currentTarget.setPointerCapture(event.pointerId);
               const point = pointer(event);
-              select();
-              setRegion({ anchor: point, cursor: point });
+              drag.current = { id: event.pointerId, anchor: point };
+              setDraft({ anchor: point, cursor: point });
             }}
             onPointerMove={(event) => {
-              if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-                const cursor = pointer(event);
-                setRegion((old) => ({ ...old, cursor }));
-              }
+              if (drag.current?.id === event.pointerId)
+                setDraft({ anchor: drag.current.anchor, cursor: pointer(event) });
             }}
             onPointerUp={(event) => {
-              if (region.anchor) confirmRegion(region.anchor, pointer(event));
+              if (drag.current?.id !== event.pointerId) return;
+              const { anchor } = drag.current;
+              drag.current = undefined;
+              confirmRegion(anchor, pointer(event));
+            }}
+            onLostPointerCapture={(event) => {
+              if (drag.current?.id === event.pointerId) cancelDrag();
+            }}
+            onPointerCancel={(event) => {
+              if (drag.current?.id === event.pointerId) cancelDrag();
             }}
           >
             <span
