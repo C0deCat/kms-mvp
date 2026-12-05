@@ -71,6 +71,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0063](0063-note-editor-continuation.md) | Keep an editable continuation at the end of a note | Accepted |
 | [0064](0064-record-selection-actions.md) | Make record selection actions visible | Accepted |
 | [0065](0065-page-database-acceptance-follow-up.md) | Record the page and database acceptance follow-up | Accepted |
+| [0066](0066-task-acceptance-requirements.md) | Plan a project skill for collecting task acceptance requirements | Accepted |
 
 ## Writing an ADR
 
