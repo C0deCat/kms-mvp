@@ -11,22 +11,26 @@ Create a project skill that turns a request and its applicable sources into one 
 | CR-3 | It consolidates duplicates, checks source scope and superseded decisions, and presents genuine conflicts or missing decisions to the user with their consequences. | In a pilot with conflicting inputs, the draft shows both sources and the pending decision. After a user decision the same record reflects the agreed outcome. |
 | CR-4 | Implementation and review can use the agreed criteria throughout the task. Later discoveries distinguish a defect against an agreed criterion from a proposed change to scope. | Exercise one change after agreement. Preserve the decision and link the affected criterion, evidence and final disposition, including an explicitly agreed deferral where applicable. |
 | CR-5 | The skill works for UI and non-UI work and can be discovered from the project workflows in both supported runtimes. | Run both pilots below, check the canonical skill and Claude wrapper, and run the project harness. |
+| CR-6 | The agreed record contains the applicable obligations regardless of source. Each acceptance verdict cites criterion IDs and evidence. Specialist methods remain available for design and evidence collection. | In the Files pilot, have a reviewer work from the record and its linked evidence. Trace a GOST subclause to a scenario and verdict, and distinguish an Impeccable heuristic from a binding design requirement. |
 
 ## Progress
 
 - [x] Record the purpose, scope and skill acceptance criteria under [ADR 0066](../../decisions/0066-task-acceptance-requirements.md).
 - [ ] Draft the canonical skill under `.agents/skills/collect-requirements/` and its Claude wrapper. Include a compact example of the acceptance record.
+- [ ] Change the project-owned [dialogue review skill](../../../.agents/skills/iso-9241-dialogue-review/SKILL.md), [design iteration skill](../../../.agents/skills/design-iteration/SKILL.md), review brief and workflow entry points together. Select applicable GOST subclauses during collection. At review, use the record's scenario criteria, methods and evidence to issue the verdict. Preserve independent review and the existing design and browser evidence rules.
+- [ ] Document how the project uses vendored Impeccable and environment skills. Extract relevant obligations and agreed design choices into the record. Use shaping, critique, renders or audits where appropriate. Exercise a late discovery in the pilot: restore a missed binding requirement and recheck it, or record an optional recommendation separately.
 - [ ] Replay the Files slice of Phase 6 using its original inputs. Check that the resulting criteria cover opening an uploaded PDF or image and returning to the same file and list position. Use [F-54](../open-findings.md) as the answer key after collection.
 - [ ] Pilot a non-UI task with a user constraint, overlapping guidance and a material conflict. Check that only relevant skills contribute requirements and user input resolves the conflict.
-- [ ] Refine the skill from both pilots, link it from the agent workflow, validate, and record acceptance against CR-1 through CR-5.
+- [ ] Refine the skill from both pilots, link it from the agent workflow, validate, and record acceptance against CR-1 through CR-6.
 
 ## Current State
 
-Branch `main`. Latest verified commit `d7474b5`. Planning is complete. Skill authoring and pilots are pending.
+Branch `main`. Latest verified commit `6850420`. The plan includes the specialist review migration. Skill authoring, migration and pilots are pending.
 
 ## Decision Log
 
 - 2026-12-05. [ADR 0066](../../decisions/0066-task-acceptance-requirements.md) records the agreed purpose. Use the existing [project skill and wrapper convention](../../development/agent-workflow.md#skills).
+- 2026-12-05. [ADR 0067](../../decisions/0067-specialist-input-to-task-acceptance.md) defines how specialist input and late findings enter the agreed record.
 
 ## Next Step
 

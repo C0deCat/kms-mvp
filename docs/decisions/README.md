@@ -72,6 +72,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0064](0064-record-selection-actions.md) | Make record selection actions visible | Accepted |
 | [0065](0065-page-database-acceptance-follow-up.md) | Record the page and database acceptance follow-up | Accepted |
 | [0066](0066-task-acceptance-requirements.md) | Plan a project skill for collecting task acceptance requirements | Accepted |
+| [0067](0067-specialist-input-to-task-acceptance.md) | Use specialist skills to inform one task acceptance record | Accepted |
 
 ## Writing an ADR
 
