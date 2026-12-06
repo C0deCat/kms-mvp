@@ -129,6 +129,34 @@ The [later user review](../decisions/0065-page-database-acceptance-follow-up.md)
 | S05-S4 | A file name opens the panel with focus on its heading. Esc or close returns focus to the row. Arrows move between rows, and Enter opens the panel. | 4.4.5, 4.7.6 | auto | 6 |
 | S05-S5 | «Привязать к странице» focuses the picker field. Typing filters, Enter links and announces. Pages the member cannot edit are disabled with a reason. | 4.4.5, 4.7.6 | auto | 6 |
 | S05-S6 | Access changes apply at once and announce «Доступ изменён». Folder changes keep files with their own setting and say how many. «Вернуть доступ папки» removes the file's setting. | 4.3.4, 4.8.2 | auto | 6 |
+| S05-B1 | «Все файлы» has the board's summary, actions, columns, units, footer total and compact mode with the selected row marked. | 4.3.2, 4.4.6, 4.5.4 | auto | 8 |
+| S05-B2 | The sidebar lists folders with counts and marks the current one. Breadcrumbs read «Файлы › Папка». | 4.5.4, 4.7.2 | auto | 8 |
+| S05-B3 | Each text state has the board's icon and words, and the panel explains it. | 4.4.3, 4.5.1 | auto | 8 |
+| S05-B4 | Type chips with counts filter the folder. A no-match state explains the filter, and «Сбросить фильтр» restores rows and focus. | 4.7.5, 4.8.9 | auto | 8 |
+| S05-B5 | The empty library and an empty folder show the board copy, and an empty folder uploads into itself with its access. | 4.4.1, 4.6.3 | auto | 8 |
+| S05-B6 | A reader gets no folder, upload, access or link controls, and the panel says where access comes from and who may change it. | 4.3.4, 4.4.5 | auto | 8 |
+| S05-B7 | The drop area names the destination, the limits, the new files' access and the audio route. Leaving the drag changes nothing. | 4.4.4, 4.4.6 | auto | 8 |
+| S05-B8 | The upload queue shows the summary, each row's progress and each rejection with its cause and fix. «Убрать» removes one row and keeps focus. | 4.4.3, 4.8.3 | auto | 8 |
+| S05-B9 | A lost connection names the percentage, offers «Отменить», and resumes from that point. | 4.7.3, 4.8.6 | auto | 8 |
+| S05-B10 | Dropped or chosen audio opens the recognition route choice without uploading. | 4.7.2 | auto | 8 |
+| S05-B11 | A password-protected scan shows «Не распознано», explains the fix, and offers only «Заменить файл», which keeps links and access. | 4.8.3, 4.8.4 | auto | 8 |
+| S05-B12 | The panel header shows the icon, name and meta with «Открыть», «Скачать» and «…», and its sections follow the board's order. | 4.3.2, 4.6.4 | auto | 8 |
+| S05-B13 | «Открыть» on a PDF opens the viewer. «К файлам» and Back restore folder, filter and panel, with focus on «Открыть». | 4.5.7, 4.7.3 | auto | 8 |
+| S05-B14 | «Открыть» on an image shows it in an in-app viewer. On a recording it opens the transcript, or the route choice without one. | 4.3.2, 4.5.7 | auto | 8 |
+| S05-B15 | «Скачать» downloads the original for everyone who can open the file. A hidden file's URL returns the generic denial. | 4.3.4, 4.3.7 | auto | 8 |
+| S05-B16 | «…» opens the file menu with Esc back to «…». «Вернуть доступ папки» is there for those who may change access. | 4.7.6 | auto | 8 |
+| S05-B17 | A linked page opens from the panel or a chip, and Back restores folder, filter and panel. | 4.7.3 | auto | 8 |
+| S05-B18 | «Изменить доступ» expands the access editor in the panel with the board's sources, members, levels and the foot naming who loses access. | 4.4.3, 4.6.4 | auto | 8 |
+| S05-B19 | «Доступ к папке» opens a non-modal panel naming the folder, with its explanation, members, levels and the foot naming files with their own access. | 4.6.4, 4.7.6 | auto | 8 |
+| S05-B20 | Picker results show their place in the tree, a disabled note gives its reason, the foot says access is unchanged, and Esc returns focus. | 4.4.1, 4.7.6 | auto | 8 |
+| S05-B21 | Every Files state passes axe with no serious or critical violations, and focus stays visible. | 4.7.6, 4.9.1 | auto | 8 |
+| S05-B22 | The library matches the six approved boards in components, layout, copy and states for the same roles and data. | 4.3.2, 4.4.6 | auto | 8 |
+| S05-B23 | Editor attachments keep the 50 MB rule and the file's own access. | 4.3.4 | auto | 8 |
+| S05-B24 | «Новая папка» adds a folder through an inline name field with the default access. Esc cancels and focus returns. | 4.7.6 | auto | 8 |
+| S05-B25 | Uploads from «Все файлы» and the empty library land outside any folder with the default access, and the copy says so. | 4.4.4 | auto | 8 |
+| S05-B26 | The owner does everything, editors upload and link in folders they can edit, and readers only open and download. The mock denies the rest. | 4.3.4 | auto | 8 |
+| S05-B27 | Russian counts agree in number at 1, 2 and 5. | 4.5.5 | auto | 8 |
+| S05-B28 | Esc in the file access editor collapses it and returns focus to its disclosure. | 4.7.6 | auto | 8 |
 
 ## 10 · Audio Recording Processing
 
@@ -224,3 +252,8 @@ The [later user review](../decisions/0065-page-database-acceptance-follow-up.md)
 | S02-B3 | A parse failure keeps the destination and focuses the picker. «Выбрать другой ZIP-файл» focuses the file input. | 4.8.3, 4.7.6 | auto | 8 |
 | S02-B4 | The import cannot start twice. Completion is announced with focus on the report heading. | 4.4.3, 4.8.1 | auto | 8 |
 | S02-B5 | Imported pages resolve nested pages, attachments and links. An NPC shows its faction relation. Counts match the archive, including skipped items. | 4.3.1 | auto | 8 |
+| S02-B6 | The blank home's start panel matches the board and «Импорт из Notion» opens the wizard with its breadcrumb, title, line and stepper, preselecting the current workspace. | 4.4.1, 4.7.2 | auto | 8 |
+| S02-B7 | Mapping shows the summary, the databases with fields and alternatives, the fixed title and the skipped items before any write. The chosen mapping decides the result. | 4.3.1, 4.5.2 | auto | 8 |
+| S02-B8 | An interrupted import keeps what was transferred. The report names where it stopped and offers no resume. | 4.7.3, 4.8.3 | auto | 8 |
+| S02-B9 | The report gives the counts, the three checks with working links, the skipped items and «На главную». The sidebar lists the imported material. | 4.3.1, 4.4.3 | auto | 8 |
+| S02-B10 | Every supported property type imports with its type and values. Status, formula and button properties and non-table layouts are skipped and reported. | 4.3.6 | auto | 8 |

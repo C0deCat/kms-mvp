@@ -75,6 +75,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0067](0067-specialist-input-to-task-acceptance.md) | Use specialist skills to inform one task acceptance record | Accepted |
 | [0068](0068-validate-acceptance-records.md) | Validate the format of acceptance records in plans | Accepted |
 | [0069](0069-phase-7-settings-pointers-preferences-board-images.md) | Point to the Settings window, apply existing preferences, and place board images from Files | Accepted |
+| [0070](0070-phase-8-import-files-one-record.md) | Phase 8 as one record, a real Notion archive, and the open Files behavior | Accepted |
 
 ## Writing an ADR
 
