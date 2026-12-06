@@ -74,6 +74,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0066](0066-task-acceptance-requirements.md) | Plan a project skill for collecting task acceptance requirements | Accepted |
 | [0067](0067-specialist-input-to-task-acceptance.md) | Use specialist skills to inform one task acceptance record | Accepted |
 | [0068](0068-validate-acceptance-records.md) | Validate the format of acceptance records in plans | Accepted |
+| [0069](0069-phase-7-settings-pointers-preferences-board-images.md) | Point to the Settings window, apply existing preferences, and place board images from Files | Accepted |
 
 ## Writing an ADR
 

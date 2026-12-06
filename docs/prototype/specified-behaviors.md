@@ -171,13 +171,22 @@ The [later user review](../decisions/0065-page-database-acceptance-follow-up.md)
 | S09-B2 | The tool palette is one tab stop with ↑ and ↓ and letter keys. Escape returns to Выбор. Arrows move items, Shift+arrows resize, Delete removes with undo. Enter on a preview opens the peek, and closing returns focus. | 4.7.6 | auto | 7 |
 | S09-B3 | Previews are checked against access on every load. An inaccessible one is a placeholder with no title, type or excerpt. A closed board answers the same whether it exists or not. | 4.3.4 | auto | 7 |
 | S09-B4 | Messages reach other open viewers without a reload and are announced politely. «Только броски» keeps the composer. | 4.4.3 | auto | 7 |
-| S09-B5 | Rolls run from 1d2 to 100d1000 with a modifier. Quick dice append «+1dN». Enter rolls. An invalid expression keeps focus with a linked message. | 4.8.1, 4.8.3 | auto | 7 |
+| S09-B5 | Rolls run from 1d2 to 100d1000 with a modifier. A quick die sets the expression to «1dN» (ADR 0052). Enter rolls. An invalid expression keeps focus with a linked message. | 4.8.1, 4.8.3 | auto | 7 |
 | S09-B6 | The dice block keeps its last five rolls. Readers roll but cannot edit. Inside a restricted block it follows that audience. | 4.3.4 | auto | 7 |
 | S09-B7 | Overlays keep the camera and item positions. Escape closes the top overlay. Closing returns focus to the trigger. A peek from the chat restores the chat with its filter and draft. | 4.7.2, 4.7.6 | auto | 7 |
 | S09-B8 | Board roles can use chat. A reader gets a neutral placeholder, and a private board's denial carries no board data. | 4.3.4 | auto | 7 |
 | S09-B9 | The form and the slash expression use one validation and roll. One submit gives one result. Errors keep the draft. Rolls stay in the board history. | 4.8.3, 4.8.9 | auto | 7 |
 | S09-B10 | The dice pin is a per-member preference across reloads, isolated by workspace, and reversible. | 4.9.1, 4.9.10 | auto | 7 |
 | S09-B11 | Server-side authorization and delivery of chat to the board's audience. | 4.3.4 | release | 7 |
+| S09-B12 | A new GM board is private: «Только вы», an access panel with only its creator, a locked entry under «Доски». The workspace home «Экран мастера» opens the Session 14 board. | 4.4.1 | auto | 7 |
+| S09-B13 | Each tool adds its item. «Изображение» and «Страница или запись» use «Добавить на доску», images from the file library. Pointer drag moves and resizes. Items persist after reload. | 4.3.1, 4.7.6 | auto | 7 |
+| S09-B14 | Editors see «Сохранено». Readers see «Только просмотр», no tools, and a selection outline without handles. | 4.4.3, 4.9.1 | auto | 7 |
+| S09-B15 | A record preview opens the split peek, editable by editors. A PDF preview opens the passage, and Back returns to the board with its camera. | 4.5.7, 4.7.3 | auto | 7 |
+| S09-B16 | A group board is shared through the access panel. A change of the general level applies to a reader after a refresh. | 4.3.4 | auto | 7 |
+| S09-B17 | Without the module, the chat has no dice strip, menu items or roll filter, and creates no roll message. | 4.9.1 | auto | 7 |
+| S09-B18 | The chat starts closed and toggles from «Чат». The audience line names who sees it. An empty private chat explains its use. | 4.4.1 | auto | 7 |
+| S09-B19 | The dice form starts hidden. The chat menu opens it or pins it. `/roll` opens it focused, and `/roll NdM+K` posts one result and returns focus to the message field. | 4.7.2, 4.7.6 | auto | 7 |
+| S09-B20 | «Бросок кубиков» is last in the «Модуль НРИ» insert group when the module is on. Editors edit in place. An invalid expression disables «Бросить» with an explanation. | 4.8.1, 4.8.3 | auto | 7 |
 
 ## 12 · Settings
 
@@ -194,6 +203,15 @@ The [later user review](../decisions/0065-page-database-acceptance-follow-up.md)
 | S12-B7 | «Проверить подключение» sends one request and saves only on pass, keeping the values on failure. Changing the provider refills the address and clears models. | 4.8.1, 4.8.3 | auto | 7 |
 | S12-B8 | Model rows list the provider's models. «Ввести вручную…» swaps to a focused text field. An unsupported task disables its feature with the missing-AI explanation. | 4.7.2, 4.6.1 | auto | 7 |
 | S12-B9 | Keys never reach logs, screenshots or exports. Write authority is rechecked at every endpoint. The installer matches the platform. | 4.3.4 | release | 7 |
+| S12-B10 | The account menu opens Аккаунт and KMS, and «Настройки» in the sidebar opens Общие, on every workspace screen. Экспорт is owner only, Модуль НРИ only with the module. The section is kept in the URL. | 4.5.7 | auto | 7 |
+| S12-B11 | The AI connection shows the empty, compatible, checking, rejected, unreachable and connected states, with «Отмена» and the «Отключить AI?» confirmation. | 4.4.3, 4.8.3 | auto | 7 |
+| S12-B12 | Every «Подключить AI» pointer opens Аккаунт › Доступ к AI, and closing returns to the same query, file or transcript. The connection changes AI states on those screens. | 4.5.7, 4.7.3 | auto | 7 |
+| S12-B13 | Language and theme are saved per account. English applies where it exists. Helper devices show status and «Отключить», and a new pairing appears in the list. | 4.9.1 | auto | 7 |
+| S12-B14 | Renaming the workspace shows «Изменения сохранены» and the new name in the switcher, sidebar and heading. «Отмена» discards. | 4.4.3 | auto | 7 |
+| S12-B15 | The owner invites with address validation, cancels pending invitations and revokes access after a confirmation that keeps notes. | 4.8.1, 4.8.10 | auto | 7 |
+| S12-B16 | Saved file rules change the effective access of files without their own setting and the folder visibility for members in Files. | 4.3.4 | auto | 7 |
+| S12-B17 | Export moves from «Подготовить архив» through progress or a retryable error to «Скачать архив». | 4.4.3 | auto | 7 |
+| S12-B18 | The module section saves source versions and adds sources from a menu. Turning 5etools off shows it as not connected in search. When it is down, local search still works. | 4.8.9 | auto | 7 |
 
 ## 2 · Notion Import Wizard
 
