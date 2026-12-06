@@ -16,21 +16,22 @@ Create a project skill that turns a request and its applicable sources into one 
 ## Progress
 
 - [x] Record the purpose, scope and skill acceptance criteria under [ADR 0066](../../decisions/0066-task-acceptance-requirements.md).
-- [ ] Draft the canonical skill under `.agents/skills/collect-requirements/` and its Claude wrapper. Include a compact example of the acceptance record.
+- [x] Draft the canonical skill under `.agents/skills/collect-requirements/` and its Claude wrapper. Include a compact example of the acceptance record.
 - [ ] Change the project-owned [dialogue review skill](../../../.agents/skills/iso-9241-dialogue-review/SKILL.md), [design iteration skill](../../../.agents/skills/design-iteration/SKILL.md), review brief and workflow entry points together. Select applicable GOST subclauses during collection. At review, use the record's scenario criteria, methods and evidence to issue the verdict. Preserve independent review and the existing design and browser evidence rules.
 - [ ] Document how the project uses vendored Impeccable and environment skills. Extract relevant obligations and agreed design choices into the record. Use shaping, critique, renders or audits where appropriate. Exercise a late discovery in the pilot: restore a missed binding requirement and recheck it, or record an optional recommendation separately.
 - [ ] Replay the Files slice of Phase 6 using its original inputs. Check that the resulting criteria cover opening an uploaded PDF or image and returning to the same file and list position. Use [F-54](../open-findings.md) as the answer key after collection.
-- [ ] Pilot a non-UI task with a user constraint, overlapping guidance and a material conflict. Check that only relevant skills contribute requirements and user input resolves the conflict.
-- [ ] Refine the skill from both pilots, link it from the agent workflow, validate, and record acceptance against CR-1 through CR-6.
+- [ ] Pilot a non-UI task with a user constraint, overlapping guidance and a material conflict. Check that only relevant skills contribute requirements and user input resolves the conflict. The pilot task is a `scripts/check-docs.py` rule that enforces the acceptance record format in active plans dated from 2026-12-05. Record the agreed rule in an ADR before building it, then update the harness map and the validator list in the agent workflow.
+- [ ] Refine the skill from both pilots, link it from `AGENTS.md` and the agent workflow, validate, and record acceptance against CR-1 through CR-6.
 
 ## Current State
 
-Branch `main`. Latest verified commit `6850420`. The plan includes the specialist review migration. Skill authoring, migration and pilots are pending.
+Branch `main`. Latest verified commit `ff4ad13`. The plan includes the specialist review migration and the validator pilot. The skill and wrapper are drafted. Migration and pilots are pending.
 
 ## Decision Log
 
 - 2026-12-05. [ADR 0066](../../decisions/0066-task-acceptance-requirements.md) records the agreed purpose. Use the existing [project skill and wrapper convention](../../development/agent-workflow.md#skills).
 - 2026-12-05. [ADR 0067](../../decisions/0067-specialist-input-to-task-acceptance.md) defines how specialist input and late findings enter the agreed record.
+- 2026-12-06. The user chose to run the whole plan, including both pilots, in one session. The validator will enforce the record format in active plans dated from 2026-12-05, and collecting the requirements for that check is the non-UI pilot.
 
 ## Next Step
 
