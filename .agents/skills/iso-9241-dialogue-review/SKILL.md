@@ -12,7 +12,7 @@ Run the review after a design iteration is complete when the user or workflow in
 The task's agreed acceptance record, written with [`$collect-requirements`](../collect-requirements/SKILL.md), is the basis for acceptance ([ADR 0067](../../../docs/decisions/0067-specialist-input-to-task-acceptance.md)). During collection, the [checklist](references/checklist.md) supplies the applicable GOST subclauses as task-specific criteria with their scenarios and verification methods. At review:
 
 - Read the record in the task's plan. Use its scenarios, criteria, methods and evidence. If no record exists, stop and ask for one to be collected, or collect it with the user before reviewing.
-- Use the checklist independently to challenge coverage. A binding subclause that applies to the scope but is missing from the record is a missed obligation. Report it with its source, add it to the record, and check the affected scope before closing the review. An optional improvement is a recommendation and does not affect the verdict unless the user adopts it.
+- Use the checklist independently to challenge coverage. A binding subclause that applies to the scope but is missing from the record is a missed obligation. Report it with its source. The task owner adds it to the record, and the affected scope is checked before closing the review. An optional improvement is a recommendation and does not affect the verdict unless the user adopts it.
 - Cite criterion IDs, and registry IDs where the criterion reuses one, in each status, finding and verdict.
 
 ## Define the Scope

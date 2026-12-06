@@ -19,14 +19,27 @@ Create a project skill that turns a request and its applicable sources into one 
 - [x] Draft the canonical skill under `.agents/skills/collect-requirements/` and its Claude wrapper. Include a compact example of the acceptance record.
 - [x] Change the project-owned [dialogue review skill](../../../.agents/skills/iso-9241-dialogue-review/SKILL.md), [design iteration skill](../../../.agents/skills/design-iteration/SKILL.md), review brief and workflow entry points together. Select applicable GOST subclauses during collection. At review, use the record's scenario criteria, methods and evidence to issue the verdict. Preserve independent review and the existing design and browser evidence rules.
 - [x] Document how the project uses vendored Impeccable and environment skills in the [agent workflow](../../development/agent-workflow.md#specialist-and-environment-skills). Extract relevant obligations and agreed design choices into the record. Use shaping, critique, renders or audits where appropriate.
-- [ ] Exercise a late discovery in the Files pilot: restore a missed binding requirement and recheck it, or record an optional recommendation separately.
-- [ ] Replay the Files slice of Phase 6 using its original inputs. Check that the resulting criteria cover opening an uploaded PDF or image and returning to the same file and list position. Use [F-54](../open-findings.md) as the answer key after collection.
+- [x] Exercise a late discovery in the Files pilot: restore a missed binding requirement and recheck it, or record an optional recommendation separately.
+- [x] Replay the Files slice of Phase 6 using its original inputs. Check that the resulting criteria cover opening an uploaded PDF or image and returning to the same file and list position. Use [F-54](../open-findings.md) as the answer key after collection. Done in the [Files replay pilot](../pilots/2026-12-06-files-replay.md).
 - [x] Pilot a non-UI task with a user constraint, overlapping guidance and a material conflict. Check that only relevant skills contribute requirements and user input resolves the conflict. The pilot task is a `scripts/check-docs.py` rule that enforces the acceptance record format in active plans dated from 2026-12-05. Record the agreed rule in an ADR before building it, then update the harness map and the validator list in the agent workflow. Done in the [validator pilot record](../pilots/2026-12-06-validator-record.md) and [ADR 0068](../../decisions/0068-validate-acceptance-records.md).
-- [ ] Refine the skill from both pilots, link it from `AGENTS.md` and the agent workflow, validate, and record acceptance against CR-1 through CR-6.
+- [x] Refine the skill from both pilots, link it from `AGENTS.md` and the agent workflow, validate, and record acceptance against CR-1 through CR-6.
+
+## Acceptance
+
+Verdict: **Accepted** on 2026-12-06, with the limits below. Evidence: the [Files replay pilot](../pilots/2026-12-06-files-replay.md), the [validator pilot](../pilots/2026-12-06-validator-record.md), and `python scripts/check-docs.py` passing at the closing commit.
+
+| ID | Status | Evidence |
+| --- | --- | --- |
+| CR-1 | PASS | Both records cite user decisions, ADRs, boards, the registry, findings and skill provisions. The Files pilot lists the skills it used and left out, with reasons. Both separate binding rows from advice and assumptions. The refined skill now keeps only binding rows in the table. |
+| CR-2 | PASS | Every row has an ID, a source and a check, and the records list constraints, scope and questions. The Files record reuses S05-S1 to S05-S6 and S06-B1. The CR-6 reviewer picked the check for each row. ADR 0068 makes the validator enforce the columns. |
+| CR-3 | PASS | The validator pilot put the Source-column conflict to the user with both sources and options. After the decision, the same record reflects it as VR-6 and ADR 0068. The Files pilot merged duplicates and wrote 15 questions with sources, options and recommendations. |
+| CR-4 | PASS | MO-1 and MO-2 are recorded as missed obligations with their sources. R-1 to R-3 are separate recommendations. The disposition is [F-55](../open-findings.md), with a later phase and a recheck. Limit: the Files record was a replay and was never agreed with the user, so its post-agreement change was simulated. |
+| CR-5 | PASS | The UI and non-UI pilots both ran. The canonical skill and its Claude wrapper pass the validator. The skill is linked from `AGENTS.md`, the agent workflow, the design workflow, `$design-iteration` and the prototype overview. Limit: the skill was run only in Claude Code. Codex reads the same `.agents/skills/` source. |
+| CR-6 | PASS | The reviewer judged the Phase 6 build against the record alone and cited criterion IDs and evidence. It traced GOST 4.7.3 to P6F-13, its scenario and FAIL. It separated binding missed obligations from Impeccable and Nielsen heuristics. |
 
 ## Current State
 
-Branch `main`. Latest verified commit `ff4ad13`. The plan includes the specialist review migration and the validator pilot. The skill and wrapper are drafted at `22a0a89`, and the review skills, brief and workflow documents use the record. The validator pilot is complete and the record check is in `scripts/check-docs.py`. The Files replay is running.
+Branch `main`. Latest verified commit `f6274c8`. The skill, the review migration, the record check and both pilots are complete, and the plan is accepted. The Files pilot found more Phase 6 differences from the boards, tracked as F-55 for Phase 8.
 
 ## Decision Log
 
@@ -34,7 +47,8 @@ Branch `main`. Latest verified commit `ff4ad13`. The plan includes the specialis
 - 2026-12-05. [ADR 0067](../../decisions/0067-specialist-input-to-task-acceptance.md) defines how specialist input and late findings enter the agreed record.
 - 2026-12-06. The user chose to run the whole plan, including both pilots, in one session. The validator will enforce the record format in active plans dated from 2026-12-05, and collecting the requirements for that check is the non-UI pilot.
 - 2026-12-06. The validator pilot raised a conflict: this plan's own table had no Source column. After asking what the column holds and why, the user chose to add it rather than exempt the plan. The user also chose to check `ID | Criterion` tables in any active plan, so phase records in the prototype plan are covered. [ADR 0068](../../decisions/0068-validate-acceptance-records.md).
+- 2026-12-06. The Files pilot was replayed blind from `382f328` and recovered F-54 before implementation. Its review found more board differences in the Phase 6 build, opened as [F-55](../open-findings.md). The skill was refined from both pilots. Changes include source precedence, component READMEs, binding board actions, registry IDs for board-only criteria, regression, data and boundary rows, the coverage list, committing the record before the build, and the reviewer's role.
 
 ## Next Step
 
-Draft the skill instructions and example. Start with source selection, the user decision step, and the handoff of agreed criteria to implementation and review.
+None. Phase 7 of the [prototype plan](../active/2026-12-02-prototype.md) starts with its acceptance record.

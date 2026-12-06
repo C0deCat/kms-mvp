@@ -13,4 +13,4 @@ Plan a project skill named `collect-requirements`. For a task, feature, phase or
 
 ## Consequences
 
-Implementation, review and closeout can reference the same criteria. The originating documents retain their broader authority, and generated test reports provide evidence for individual criteria. The [skill creation plan](../plans/active/2026-12-05-collect-requirements.md) defines the work and pilot cases. Adoption of the detailed workflow follows validation of the skill.
+Implementation, review and closeout can reference the same criteria. The originating documents retain their broader authority, and generated test reports provide evidence for individual criteria. The [skill creation plan](../plans/completed/2026-12-05-collect-requirements.md) defines the work and pilot cases. Adoption of the detailed workflow follows validation of the skill.

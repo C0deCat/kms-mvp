@@ -15,4 +15,4 @@ Reviewers use the agreed record to determine acceptance. They can use specialist
 
 ## Consequences
 
-The [skill plan](../plans/active/2026-12-05-collect-requirements.md) includes changes to project-owned review instructions and a pilot of the revised handoff. Existing design comparison and browser evidence requirements in [ADR 0061](0061-prototype-phase-design-acceptance.md) and [ADR 0062](0062-prototype-browser-and-interaction-evidence.md) carry through to the applicable task records.
+The [skill plan](../plans/completed/2026-12-05-collect-requirements.md) includes changes to project-owned review instructions and a pilot of the revised handoff. Existing design comparison and browser evidence requirements in [ADR 0061](0061-prototype-phase-design-acceptance.md) and [ADR 0062](0062-prototype-browser-and-interaction-evidence.md) carry through to the applicable task records.

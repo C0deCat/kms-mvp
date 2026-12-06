@@ -1,6 +1,6 @@
 # Pilot 2: Acceptance Record for the Record-Format Check
 
-A non-UI pilot of [`$collect-requirements`](../../../.agents/skills/collect-requirements/SKILL.md) for the [collect-requirements plan](../active/2026-12-05-collect-requirements.md) (CR-3, CR-5). The task is the validator rule that enforces the acceptance record format. This file keeps the agreed record and the questions put to the user before agreement. Agreed on 2026-12-06, before the rule was built.
+A non-UI pilot of [`$collect-requirements`](../../../.agents/skills/collect-requirements/SKILL.md) for the [collect-requirements plan](../completed/2026-12-05-collect-requirements.md) (CR-3, CR-5). The task is the validator rule that enforces the acceptance record format. This file keeps the agreed record and the questions put to the user before agreement. Agreed on 2026-12-06, before the rule was built.
 
 ## Record
 
@@ -21,10 +21,10 @@ Skills considered: `$doc-gardening` contributes only the boundary that meaning s
 
 Questions put to the user, both decided on 2026-12-06:
 
-- **Q1, conflict.** The [collect-requirements plan](../active/2026-12-05-collect-requirements.md) is dated 2026-12-05, but its criteria table has the columns `ID | The skill is ready when… | Verification` and no Source column. VR-1 would fail it. One option is to add a Source column to that plan, which keeps one format. The other is to exempt it or accept its header, which leaves an exception in the first plan the rule covers. Recommendation: add the column. **Decided:** after asking what the column holds and why, the user chose to add the column.
+- **Q1, conflict.** The [collect-requirements plan](../completed/2026-12-05-collect-requirements.md) is dated 2026-12-05, but its criteria table has the columns `ID | The skill is ready when… | Verification` and no Source column. VR-1 would fail it. One option is to add a Source column to that plan, which keeps one format. The other is to exempt it or accept its header, which leaves an exception in the first plan the rule covers. Recommendation: add the column. **Decided:** after asking what the column holds and why, the user chose to add the column.
 - **Q2, missing decision.** The prototype overview now asks for a phase record as a subsection of the 2026-12-02 prototype plan, which VR-3 exempts by date. One option is to also check any table in an active plan whose header starts with `ID | Criterion`, whatever the plan's date. That validates the Phase 7 and 8 records without touching older content. The other is to keep the date rule only. Recommendation: check the opt-in tables too. **Decided:** check them, now VR-6.
 - **Assumption A1.** Columns are matched by name, case-insensitively. Extra columns, such as Status, are allowed.
 
 ## Changes After Agreement
 
-None yet. The ADR, implementation and verification are recorded in the [collect-requirements plan](../active/2026-12-05-collect-requirements.md).
+None yet. The ADR, implementation and verification are recorded in the [collect-requirements plan](../completed/2026-12-05-collect-requirements.md).

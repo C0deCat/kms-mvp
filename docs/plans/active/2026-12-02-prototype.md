@@ -71,6 +71,7 @@ Each phase starts with its acceptance record, collected with [`$collect-requirem
   - resolve F-41 from Phase 3. Check PDF contents during loading, after rendering, and with a selection. Verify mouse expansion separately from navigation, nested keyboard paths, pinning, and focus restoration;
   - recheck the second-tab Firefox service-worker startup reported in F-44;
   - check direct opening and return for newly uploaded PDFs and images under F-54;
+  - agree a Files acceptance record and fix or defer the board differences in F-55 before the end-to-end acceptance;
   - the desktop parts of MVP validation scenarios 1 to 15 as end-to-end tests;
   - a summary acceptance, the design status at Ready, and `$doc-gardening`.
 
