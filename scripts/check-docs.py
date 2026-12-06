@@ -53,6 +53,9 @@ ADR_STATUSES = {"Proposed", "Accepted", "Deprecated"}
 ADR_SECTIONS = {"Context", "Decision", "Alternatives", "Consequences"}
 ADR_REQUIRED = ("Context", "Decision", "Consequences")
 PLAN_SECTIONS = ("Task and Acceptance", "Progress", "Current State", "Decision Log", "Next Step")
+RECORD_FROM = "2026-12-05"
+RECORD_COLUMNS = ("ID", "Criterion", "Source", "Verification")
+CELL_SPLIT = re.compile(r"(?<!\\)\|")
 FINDING = re.compile(r"^F-\d{2,}$")
 FINDING_STATUSES = {"Open", "Closed", "Dropped"}
 STATUS_VALUES = {
@@ -410,6 +413,60 @@ def decision_errors(documents):
             yield f"{DECISION_INDEX}:{line_number}: status {shown!r} must match {statuses[path]!r} in {path}"
 
 
+def tables(lines):
+    """Yield (header line number, header cells, body rows) for each Markdown table, keeping escaped pipes in cells."""
+    def split(text):
+        return [cell.strip() for cell in CELL_SPLIT.split(text.strip().strip("|"))]
+
+    lines = list(lines)
+    index = 0
+    while index < len(lines):
+        number, line = lines[index]
+        text = line.strip()
+        if text.startswith("|") and index + 1 < len(lines) and SEPARATOR.match(lines[index + 1][1].strip()):
+            rows = []
+            index += 2
+            while index < len(lines) and lines[index][1].strip().startswith("|"):
+                rows.append((lines[index][0], split(lines[index][1])))
+                index += 1
+            yield number, split(text), rows
+            continue
+        index += 1
+
+
+def record_errors(path, document):
+    """ADR 0068: acceptance record tables give every criterion an ID, Criterion, Source and Verification."""
+    dated = re.match(r"(\d{4}-\d{2}-\d{2})-", path[len(ACTIVE_PLANS):])
+    required = bool(dated) and dated.group(1) >= RECORD_FROM
+    task = {number for number, _ in section(document, "Task and Acceptance")}
+    checked, found = [], False
+    for number, header, rows in tables(markdown_lines(document)):
+        names = [cell.lower() for cell in header]
+        in_task = number in task and names[:1] == ["id"]
+        if names[:2] == ["id", "criterion"] or (required and in_task):
+            checked.append((number, names, rows))
+            found = found or number in task
+    columns = " | ".join(RECORD_COLUMNS)
+    if required and not found:
+        yield f"{path}: add an acceptance record table with the columns {columns} under '## Task and Acceptance' (ADR 0068)"
+    for number, names, rows in checked:
+        missing = [column for column in RECORD_COLUMNS if column.lower() not in names]
+        if missing:
+            yield f"{path}:{number}: add the {', '.join(missing)} column(s) to this acceptance record table: {columns} (ADR 0068)"
+            continue
+        positions = {column: names.index(column.lower()) for column in RECORD_COLUMNS}
+        seen = {}
+        for row_number, cells in rows:
+            for column, position in positions.items():
+                if position >= len(cells) or not cells[position]:
+                    yield f"{path}:{row_number}: fill the {column} cell of this acceptance criterion"
+            identifier = cells[positions["ID"]] if positions["ID"] < len(cells) else ""
+            if identifier in seen:
+                yield f"{path}:{row_number}: criterion ID {identifier} repeats line {seen[identifier]}; give it a unique ID"
+            elif identifier:
+                seen[identifier] = row_number
+
+
 def plan_errors(documents):
     has_head = git_ok("rev-parse", "--verify", "--quiet", "HEAD")
     index = documents.get(PLANS_INDEX, "")
@@ -433,6 +490,7 @@ def plan_errors(documents):
         for required in PLAN_SECTIONS:
             if required not in sections:
                 yield f"{path}: add a '## {required}' section"
+        yield from record_errors(path, documents[path])
         state = "\n".join(line for _, line in section(documents[path], "Current State"))
         commit = re.search(r"commit \x60([0-9a-f]{7,40})\x60", state)
         if not commit:

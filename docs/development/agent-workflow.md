@@ -12,7 +12,7 @@ The validator checks:
 - that the harness map covers every tracked file and that every document under `docs/` is reachable from `AGENTS.md`, which stays within 40 lines;
 - unique story IDs, the mapping of first-release stories to screens, and a Design Status row with allowed values for every screen;
 - ADR numbering, titles, fields, sections, and the ADR index;
-- active plan sections and that the named commit exists in the branch history;
+- active plan sections, that the named commit exists in the branch history, and the columns, filled cells and unique IDs of acceptance record tables ([ADR 0068](../decisions/0068-validate-acceptance-records.md));
 - finding IDs and statuses, and a scenario and verdict in every iteration record;
 - the IDs, GOST subclauses, checks and phases of the [specified behavior registry](../prototype/specified-behaviors.md);
 - the canvas index, its board files, and the glossary's forbidden phrases on current canvas pages;
