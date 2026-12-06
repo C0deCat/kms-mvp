@@ -45,9 +45,30 @@ export function DiceBlock(props: DiceBlockProps) {
 
   function expressionError(value: string) {
     if (parseRoll(value)) return '';
-    return /[+−-]$/.test(value.trim())
-      ? 'После знака нужно целое число, например 1d8+3.'
-      : ROLL_ERROR;
+    var sign = value.trim().match(/[+−-]$/);
+    return sign ? 'После «' + sign[0] + '» нужно целое число, например 1d8+3.' : ROLL_ERROR;
+  }
+
+  // The desktop application edits in place and saves through the server (ADR 0050).
+  var app = !phone && !!props.onSave;
+  React.useEffect(
+    function () {
+      if (!app || props.editing) return;
+      setLabel(props.label);
+      setExpression(props.expression);
+      setError(props.error);
+      setLabelError('');
+    },
+    [app, props.editing, props.label, props.expression, props.error],
+  );
+
+  function saveInPlace() {
+    var invalid = expressionError(expression);
+    var missing = label.trim() ? '' : 'Введите название блока.';
+    setError(invalid);
+    setLabelError(missing);
+    if (!invalid && !missing && props.onSave)
+      props.onSave({ label: label.trim(), expression: expression.trim() });
   }
 
   function save(event: React.MouseEvent<HTMLButtonElement | HTMLAnchorElement>) {
@@ -96,9 +117,11 @@ export function DiceBlock(props: DiceBlockProps) {
           <Field
             label={'Название'}
             value={label}
+            controlled={app || undefined}
+            autoFocus={app || undefined}
             error={labelError || undefined}
             onChange={
-              phone
+              phone || app
                 ? function (event) {
                     setLabel(event.target.value);
                     if (labelError && event.target.value.trim()) setLabelError('');
@@ -109,13 +132,14 @@ export function DiceBlock(props: DiceBlockProps) {
           <Field
             label={'Выражение'}
             value={expression}
+            controlled={app || undefined}
             error={error}
             hint={error ? undefined : 'Вид NdM+K, например 1d20+5.'}
             onChange={
-              phone
+              phone || app
                 ? function (event) {
                     setExpression(event.target.value);
-                    if (error) setError(expressionError(event.target.value));
+                    if (error || app) setError(expressionError(event.target.value));
                   }
                 : undefined
             }
@@ -127,6 +151,16 @@ export function DiceBlock(props: DiceBlockProps) {
           <code>{expression}</code>
         </div>
       )}
+      {app && props.editing ? (
+        <div className={'kms-diceblock__actions'}>
+          <Button icon={'check'} onClick={saveInPlace}>
+            {'Сохранить блок'}
+          </Button>
+          <Button variant={'secondary'} onClick={props.onCancel}>
+            {'Отменить'}
+          </Button>
+        </div>
+      ) : null}
       {editActions ? (
         <div className={'kms-diceblock__actions'}>
           <Button
@@ -146,20 +180,33 @@ export function DiceBlock(props: DiceBlockProps) {
         {phone && props.editing ? null : (
           <Button
             icon={'dice'}
-            unavailable={!!props.error}
-            hint={props.error ? 'Исправьте выражение, чтобы бросить.' : undefined}
-            onClick={phone && !props.error ? roll : undefined}
+            unavailable={!!(app ? error : props.error)}
+            hint={(app ? error : props.error) ? 'Исправьте выражение, чтобы бросить.' : undefined}
+            onClick={
+              app
+                ? error || props.editing
+                  ? undefined
+                  : props.onRoll
+                : phone && !props.error
+                  ? roll
+                  : undefined
+            }
           >
             {'Бросить'}
           </Button>
         )}
+        {app && props.onEdit && !props.editing ? (
+          <Button variant={'secondary'} icon={'edit'} onClick={props.onEdit}>
+            {'Изменить блок'}
+          </Button>
+        ) : null}
         {phone && props.editHref ? (
           <Button variant={'secondary'} icon={'edit'} href={props.editHref}>
             {'Изменить блок'}
           </Button>
         ) : null}
         {last ? (
-          <div className={'kms-diceblock__last'} role={phone ? 'status' : undefined}>
+          <div className={'kms-diceblock__last'} role={phone || app ? 'status' : undefined}>
             <RollResult
               expression={last.expression || props.expression}
               dice={last.dice}
@@ -171,7 +218,7 @@ export function DiceBlock(props: DiceBlockProps) {
           </div>
         ) : phone && props.editing ? null : (
           <p className={'kms-note'}>
-            {props.error
+            {(app ? error : props.error)
               ? 'Бросок станет доступен, когда выражение будет исправлено.'
               : 'Ещё не бросали.'}
           </p>

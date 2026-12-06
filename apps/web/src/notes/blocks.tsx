@@ -7,6 +7,7 @@ import { pdfPath } from '../discovery/location';
 import { formatPdfRegion, PdfRegionPreview } from '../discovery/pdf-region';
 import { materialPath } from '../workspace/home';
 import { LinkedRecords } from './session';
+import { PageDiceBlock, SessionBoardLink } from './board-blocks';
 import { recordProperties } from '../records/model';
 
 export function newBlock(kind: NoteBlock['kind'] = 'text', text = ''): NoteBlock {
@@ -23,6 +24,7 @@ export function BlockContent({
   download,
   updateRecord,
   updateFilter,
+  updateBlock,
 }: {
   item: NoteBlock;
   page: string;
@@ -33,6 +35,7 @@ export function BlockContent({
   download: (id: string, title: string) => void;
   updateRecord: (record: Note['records'][number]) => void;
   updateFilter?: (filter: RecordFilter) => void;
+  updateBlock?: (values: Partial<NoteBlock>) => void;
 }) {
   switch (item.kind) {
     case 'heading':
@@ -135,6 +138,10 @@ export function BlockContent({
         <SessionRecordingLink workspace={workspace.id} page={page} block={item.id} name={item.text}
           file={item.target} editable={data.canEdit && !item.readOnly} />
       );
+    case 'board':
+      return <SessionBoardLink workspace={workspace.id} page={page} item={item} />;
+    case 'dice':
+      return <PageDiceBlock key={item.id} workspace={workspace} page={page} item={item} update={updateBlock} />;
     case 'attachment':
       return (
         item.target && (

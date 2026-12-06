@@ -29,6 +29,7 @@ export function DeviceList(props: DeviceListProps) {
               size={'sm'}
               icon={'unlink'}
               ariaLabel={'Отключить помощник «' + d.name + '»'}
+              onClick={d.onDisconnect}
             >
               {'Отключить'}
             </Button>

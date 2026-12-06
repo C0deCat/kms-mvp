@@ -12,6 +12,7 @@ import {
   type WorkspaceSummary,
 } from '@kms/contracts';
 import {
+  AccountMenu,
   Button,
   EmptyState,
   NavGroup,
@@ -35,13 +36,17 @@ import {
   searchAddress,
   type SearchState,
 } from '../discovery/location';
-import { SearchSettings, WorkspaceSearch } from '../discovery/search';
+import { WorkspaceSearch } from '../discovery/search';
+import { settingsAddress, settingsTrigger, useOpenSettings, useSettingsSection } from '../settings/location';
+import { SettingsDialog, useAccountSettings } from '../settings/window';
 import { FileLibrary } from '../files/library';
 import { RecordingScreen } from '../files/recording';
 import { useResumeUploads } from '../files/uploads';
 import { useSession } from '../session';
 import { CreateWorkspaceDialog } from './create-workspace';
-import { HomeWidgets, materialPath } from './home';
+import { entryPath, HomeWidgets, materialPath } from './home';
+import { useBoard } from '../boards/api';
+import { BoardNoAccess } from '../boards/closed';
 import { usePreferences } from './preferences';
 import { focusKey, homePath, WorkspaceSwitcher } from './switcher';
 
@@ -50,6 +55,10 @@ const NoteEditor = lazy(() =>
 );
 const RecordDatabase = lazy(() =>
   import('../records/database').then(({ RecordDatabase }) => ({ default: RecordDatabase })),
+);
+
+const BoardScreen = lazy(() =>
+  import('../boards/board').then(({ BoardScreen }) => ({ default: BoardScreen })),
 );
 
 const PdfScreen = lazy(() =>
@@ -117,6 +126,7 @@ type View =
   | { kind: 'home' }
   | { kind: 'search'; state: SearchState; settings?: string; lang: 'ru' | 'en' }
   | { kind: 'material'; materialId: string }
+  | { kind: 'board'; boardId: string }
   | { kind: 'recording'; fileId: string }
   | {
       kind: 'pdf';
@@ -138,7 +148,7 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
       session.id,
       id,
       view.kind,
-      view.kind === 'material' ? view.materialId : null,
+      view.kind === 'material' ? view.materialId : view.kind === 'board' ? view.boardId : null,
     ],
     queryFn: ({ signal }) => request(url, workspace, { signal }),
     refetchOnWindowFocus: view.kind === 'search',
@@ -152,6 +162,9 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
   const [creating, setCreating] = useState(false);
   const main = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
+  const settings = useSettingsSection();
+  const preferences = useAccountSettings();
+  const boardQuery = useBoard(id, view.kind === 'board' ? view.boardId : '', view.kind === 'board');
   if (!session.id) return <SignIn />;
   const failure =
     (accessLost?.account === session.id ? accessLost.failure : undefined) ??
@@ -173,6 +186,27 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
       </main>
     );
   const selected = data.data;
+  const language =
+    view.kind === 'search' && (view.lang === 'en' || preferences.data?.language === 'en') ? 'en' : 'ru';
+  // An old page address of a board still opens the board.
+  const boardId =
+    view.kind === 'board'
+      ? view.boardId
+      : view.kind === 'material' &&
+          selected.materials.some((entry) => entry.id === view.materialId && entry.category === 'boards')
+        ? view.materialId
+        : undefined;
+  const boardClosed = view.kind === 'board' && boardQuery.isError;
+  const board = !!boardId && !boardClosed;
+
+  function closeSettings() {
+    router.history.push(settingsAddress());
+    requestAnimationFrame(() => {
+      const back = settingsTrigger();
+      if (back) back.focus();
+      else (document.querySelector<HTMLElement>('.kms-board__surface [tabindex="0"]') ?? main.current)?.focus();
+    });
+  }
 
   function beginCreate() {
     trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -190,8 +224,12 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
   return (
     <>
       <Root
-        className={'app-shell' + (view.kind === 'search' ? ' app-shell--search' : '')}
-        inert={creating}
+        className={
+          'app-shell' +
+          (view.kind === 'search' ? ' app-shell--search' : '') +
+          (board ? ' app-shell--board' : '')
+        }
+        inert={creating || !!settings}
       >
         <a
           href={view.kind === 'search' && !view.settings ? '#' + resultsAnchor : '#main'}
@@ -199,7 +237,7 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
         >
           {view.kind === 'search' && !view.settings ? copy[view.lang].skip : 'К содержанию'}
         </a>
-        {view.kind !== 'search' && (
+        {view.kind !== 'search' && !board && (
           <WorkspaceSidebar
             workspace={selected}
             view={view}
@@ -220,43 +258,33 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
             </>
           )}
           {view.kind === 'search' && (
-            <div className="discovery-layout" lang={view.lang}>
+            <div className="discovery-layout" lang={language}>
               <WorkspaceSwitcher
                 workspace={selected}
                 all={list.data}
                 onCreate={beginCreate}
                 discovery={{
                   query: view.state.q,
-                  english: view.lang === 'en',
+                  english: language === 'en',
                   searchLabel:
-                    view.lang === 'en'
+                    language === 'en'
                       ? 'Search in workspace “' + selected.name + '”'
                       : 'Поиск в пространстве «' + selected.name + '»',
-                  submitLabel: copy[view.lang].submit,
+                  submitLabel: copy[language].submit,
                   submit: (q) => router.history.push(searchAddress(id, { ...view.state, q })),
                   href: (target) => searchAddress(target, { ...view.state, tag: undefined }),
                   select: (target) =>
                     router.history.push(searchAddress(target, { ...view.state, tag: undefined })),
                 }}
               />
-              {view.settings ? (
-                <SearchSettings
-                  member={session.id}
-                  workspace={selected}
-                  state={view.state}
-                  settings={view.settings}
-                  language={view.lang}
-                />
-              ) : (
-                <WorkspaceSearch
-                  key={session.id + ':' + id}
-                  member={session.id}
-                  workspace={selected}
-                  state={view.state}
-                  language={view.lang}
-                  onSubmit={(q) => router.history.push(searchAddress(id, { ...view.state, q }))}
-                />
-              )}
+              <WorkspaceSearch
+                key={session.id + ':' + id}
+                member={session.id}
+                workspace={selected}
+                state={view.state}
+                language={language}
+                onSubmit={(q) => router.history.push(searchAddress(id, { ...view.state, q }))}
+              />
             </div>
           )}
           {view.kind === 'pdf' && (
@@ -277,7 +305,25 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
           {view.kind === 'material' && (selected.materials.some((entry) => entry.id === view.materialId && entry.category === 'files') || view.materialId === 'audio') && (
             <FileLibrary key={view.materialId} workspace={selected} folderId={view.materialId === 'audio' ? 'audio-files' : view.materialId} />
           )}
-          {view.kind === 'material' && !selected.materials.some((entry) => entry.id === view.materialId && entry.category === 'files') && view.materialId !== 'audio' && (
+          {board && boardId && (
+            <Suspense fallback={<p role="status">Открываем доску…</p>}>
+              <BoardScreen
+                key={session.id + ':' + id + ':' + boardId}
+                workspace={selected}
+                id={boardId}
+                sidebar={() => (
+                  <WorkspaceSidebar
+                    workspace={selected}
+                    view={view}
+                    member={session.id!}
+                    onCreate={beginCreate}
+                  />
+                )}
+              />
+            </Suspense>
+          )}
+          {boardClosed && <BoardNoAccess workspace={selected} />}
+          {view.kind === 'material' && !board && !selected.materials.some((entry) => entry.id === view.materialId && entry.category === 'files') && view.materialId !== 'audio' && (
             <MaterialView
               key={session.id + ':' + id + ':' + view.materialId}
               workspace={selected}
@@ -298,6 +344,14 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
         )}
       </Root>
       {creating && <CreateWorkspaceDialog onClose={closeCreate} onCreated={openCreated} />}
+      {settings && !creating && (
+        <SettingsDialog
+          workspace={selected}
+          section={settings}
+          navigate={(section) => router.history.push(settingsAddress(section))}
+          close={closeSettings}
+        />
+      )}
     </>
   );
 }
@@ -321,7 +375,10 @@ function WorkspaceSidebar({
   onCreate: () => void;
 }) {
   const session = useSession();
+  const openSettings = useOpenSettings();
+  const settings = useSettingsSection();
   const [accountMenu, showAccount] = useState(false);
+  const accountButton = useRef<HTMLDivElement>(null);
   const collapsed = usePreferences((state) => state.collapsed[member]);
   const collapse = usePreferences((state) => state.setCollapsed);
   const { t } = useTranslation();
@@ -334,29 +391,45 @@ function WorkspaceSidebar({
       onToggle={(value) => collapse(member, value)}
       footer={
         <SidebarFooter>
-          {view.kind === 'search' &&
-            workspace.role === 'owner' &&
-            workspace.template === 'ttrpg' && (
-              <NavItem
-                icon="settings"
-                label={view.lang === 'en' ? 'Workspace settings' : 'Настройки пространства'}
-                href={searchAddress(workspace.id, view.state, 'references')}
-              />
-            )}
           <NavItem
             as="button"
-            variant="account"
-            label={session.account?.name ?? 'Аккаунт'}
-            expanded={accountMenu}
-            onClick={() => showAccount(!accountMenu)}
+            icon="settings"
+            label="Настройки"
+            ariaLabel="Настройки пространства"
+            current={!!settings && !['account', 'ai', 'kms'].includes(settings)}
+            onClick={() => openSettings('workspace')}
           />
+          <div ref={accountButton} className="sidebar-account-button">
+            <NavItem
+              as="button"
+              variant="account"
+              label={session.account?.name ?? 'Аккаунт'}
+              expanded={accountMenu}
+              onClick={() => showAccount(!accountMenu)}
+            />
+          </div>
           {accountMenu && (
-            <div className="sidebar-account">
-              <span>{session.account?.email}</span>
-              <Button variant="secondary" size="sm" onClick={session.signOut}>
-                Выйти
-              </Button>
-            </div>
+            <AccountMenu
+              name={session.account?.name ?? ''}
+              email={session.account?.email}
+              docked
+              autoFocus
+              onAccount={() => {
+                showAccount(false);
+                accountButton.current?.querySelector('button')?.focus();
+                openSettings('account');
+              }}
+              onKms={() => {
+                showAccount(false);
+                accountButton.current?.querySelector('button')?.focus();
+                openSettings('kms');
+              }}
+              onSignOut={session.signOut}
+              onClose={() => {
+                showAccount(false);
+                accountButton.current?.querySelector('button')?.focus();
+              }}
+            />
           )}
         </SidebarFooter>
       }
@@ -377,9 +450,9 @@ function WorkspaceSidebar({
                 label={entry.title}
                 icon={entry.icon}
                 indent={entry.indent}
-                href={address(materialPath(workspace.id, entry.id))}
+                href={address(entryPath(workspace, entry.id))}
                 count={entry.count}
-                current={(view.kind === 'material' && entry.id === view.materialId) || (view.kind === 'recording' && entry.id === 'audio-files')}
+                current={(view.kind === 'material' && entry.id === view.materialId) || (view.kind === 'board' && entry.id === view.boardId) || (view.kind === 'recording' && entry.id === 'audio-files')}
               />
             ))}
           </NavGroup>

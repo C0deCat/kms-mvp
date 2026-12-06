@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { fileKind } from './files';
+import { diceRoll } from './boards';
 import { account, accountId } from './index';
 
 export const noteAccess = z.enum(['inherit', 'read', 'edit', 'private']);
@@ -64,6 +65,8 @@ export const noteBlock = z.object({
     'link',
     'attachment',
     'recording',
+    'board',
+    'dice',
   ]),
   text: z.string().max(100000),
   audience: z.enum(['author', 'member']).optional(),
@@ -75,7 +78,7 @@ export const noteBlock = z.object({
   readOnly: z.boolean().optional(),
   copiedFrom: z.object({ page: z.string(), block: z.string() }).optional(),
   deleted: z.boolean().optional(),
-  restrictedBy: z.enum(['owner', 'boris', 'anya', 'wrong']).optional(),
+  restrictedBy: z.enum(['owner', 'boris', 'anya', 'wrong', 'oleg']).optional(),
   editedAt: z.number().optional(),
   target: z.string().optional(),
   fileKind: fileKind.optional(),
@@ -87,6 +90,8 @@ export const noteBlock = z.object({
   sourceKind: z.enum(['pdf', 'reference']).optional(),
   replaces: z.boolean().optional(),
   unavailable: z.boolean().optional(),
+  expression: z.string().max(40).optional(),
+  rolls: z.array(diceRoll).max(5).optional(),
 });
 export const noteRecord = z.object({
   id: z.string(),

@@ -165,6 +165,15 @@ export function SettingsWindow(props: SettingsWindowProps) {
                       <a
                         href={item.href || '#'}
                         aria-current={props.active === item.id ? 'page' : undefined}
+                        onClick={
+                          props.onNavigate
+                            ? function (event) {
+                                if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                                event.preventDefault();
+                                props.onNavigate!(item.id);
+                              }
+                            : undefined
+                        }
                       >
                         {item.label}
                       </a>
@@ -176,7 +185,12 @@ export function SettingsWindow(props: SettingsWindowProps) {
           );
         })}
       </nav>
-      <section className={'kms-settings__content'} aria-label={props.sectionLabel}>
+      <section
+        ref={props.sectionRef}
+        tabIndex={props.sectionRef ? -1 : undefined}
+        className={'kms-settings__content'}
+        aria-label={props.sectionLabel}
+      >
         {props.children}
       </section>
     </div>
@@ -196,6 +210,13 @@ export function SettingsWindow(props: SettingsWindowProps) {
       modal={props.modal}
       scrim={props.scrim}
       placement={props.placement}
+      onOpenChange={
+        props.onClose
+          ? function (open: boolean) {
+              if (!open) props.onClose!();
+            }
+          : undefined
+      }
       style={{ boxSizing: 'border-box', maxHeight: 'calc(100vh - 48px)', overflow: 'auto' }}
     >
       {interior}

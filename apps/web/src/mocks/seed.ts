@@ -5,10 +5,13 @@ export const accounts = {
   boris: { id: 'boris', name: 'Борис Ким', email: 'boris.kim@example.com' },
   anya: { id: 'anya', name: 'Аня', email: 'anya@example.com' },
   wrong: { id: 'wrong', name: 'Борис Ким', email: 'b.kim@work.example' },
+  oleg: { id: 'oleg', name: 'Олег', email: 'oleg@example.com' },
 } as const;
 
 import type { FileState } from './files';
 import type { NotesState } from './notes';
+import type { BoardsState } from './boards';
+import type { SettingsState } from './settings';
 
 type StoredMaterial = Material & { ownerOnly?: boolean };
 type Membership = {
@@ -24,7 +27,12 @@ export type StoredWorkspace = {
   name: string;
   template: WorkspaceTemplate;
   established: boolean;
-  fileSettings?: { access?: 'private' | 'read'; showEmptyFolders?: boolean };
+  description?: string;
+  fileSettings?: {
+    access?: 'private' | 'read';
+    default?: 'read' | 'edit' | 'owner';
+    showEmptyFolders?: boolean;
+  };
   materials: StoredMaterial[];
   memberships: Partial<Record<AccountId, Membership>>;
 };
@@ -34,10 +42,12 @@ type StoredInvite = {
   email: string;
   expiresAt: number;
   status: 'pending' | 'accepted' | 'cancelled' | 'declined';
+  /** Sent from Settings › Участники, so it is listed there while pending. */
+  listed?: boolean;
 };
 import type { QueuedUpload } from '../files/uploads';
 
-export type Database = NotesState & FileState & {
+export type Database = NotesState & FileState & BoardsState & SettingsState & {
   uploads?: Record<string, QueuedUpload>;
   workspaces: Record<string, StoredWorkspace>;
   invites: Record<string, StoredInvite>;
@@ -133,7 +143,6 @@ const campaign: StoredMaterial[] = [
     title: 'Сессия 14 · экран мастера',
     category: 'boards',
     icon: 'lock',
-    ownerOnly: true,
   },
   { id: 'map', title: 'Карта региона', category: 'boards', icon: 'board' },
   { ...fileLibrary, count: 126 },
@@ -175,6 +184,7 @@ export function seed(): Database {
       campaign: {
         id: 'campaign',
         name: 'Пепел Вейрмута',
+        description: 'Страницы игры, правила и записи сессий.',
         template: 'ttrpg',
         established: true,
         materials: campaign,
@@ -185,7 +195,7 @@ export function seed(): Database {
         name: 'Заметки по ваншотам',
         template: 'blank',
         established: false,
-        materials: [fileLibrary],
+        materials: [fileLibrary, { id: 'plot', title: 'Схема сюжета', category: 'boards', icon: 'board' }],
         memberships: { owner: { role: 'owner' } },
       },
       chronicles: {

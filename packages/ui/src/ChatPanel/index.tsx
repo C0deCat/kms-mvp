@@ -52,7 +52,7 @@ export function ChatPanel(props: ChatPanelProps) {
   var dice = props.dice;
   var canRoll = !!dice && !props.readOnly;
   var preferenceKey = props.preferenceKey ? 'kms:preview:dice-pin:' + props.preferenceKey : '';
-  var [pinned, setPinned] = React.useState(function () {
+  var [storedPin, setPinned] = React.useState(function () {
     if (dice && dice.view === 'pinned') return true;
     if (!canRoll || !preferenceKey) return false;
     try {
@@ -61,6 +61,7 @@ export function ChatPanel(props: ChatPanelProps) {
       return false;
     }
   });
+  var pinned = props.pinned !== undefined && canRoll ? props.pinned : storedPin;
   var [temporary, setTemporary] = React.useState(!!dice && dice.view === 'temporary');
   var [menu, setMenu] = React.useState(!!(dice && dice.menuOpen));
   var [focusRequest, setFocusRequest] = React.useState(0);
@@ -135,10 +136,11 @@ export function ChatPanel(props: ChatPanelProps) {
 
   function changePin() {
     var next = !pinned;
-    setPinned(next);
     setMenu(false);
     setTemporary(false);
-    if (preferenceKey) {
+    if (props.onPinChange) props.onPinChange(next);
+    else setPinned(next);
+    if (preferenceKey && !props.onPinChange) {
       try {
         window.localStorage.setItem(preferenceKey, String(next));
       } catch (_) {
@@ -168,6 +170,13 @@ export function ChatPanel(props: ChatPanelProps) {
   );
 
   function post(message: Omit<ChatMessageProps, 'time'>) {
+    if (props.onPost) {
+      return props.onPost(
+        message.kind === 'roll'
+          ? { kind: 'roll', expression: message.expression || '' }
+          : { kind: 'text', text: String(message.text || '') },
+      );
+    }
     var time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
     setPosted(function (previous) {
       return previous.concat(
@@ -177,12 +186,16 @@ export function ChatPanel(props: ChatPanelProps) {
   }
 
   function roll(expression: string, showError: (error: string) => void) {
-    var result = previewRoll(expression);
+    // The application sends the validated expression and the server rolls (S09-B9).
+    var parsed = parseRoll(expression);
+    var result = props.onPost
+      ? parsed && { kind: 'roll' as const, expression: parsed.expression }
+      : previewRoll(expression);
     if (!result) {
       showError(ROLL_ERROR);
       return false;
     }
-    post(result);
+    if (post(result) === false) return false;
     closeDice();
     return true;
   }
@@ -199,7 +212,7 @@ export function ChatPanel(props: ChatPanelProps) {
         return;
       }
     } else {
-      post({ kind: 'text', text: text });
+      if (post({ kind: 'text', text: text }) === false) return;
       setRollsOnly(false);
     }
     setDraft('');
@@ -272,6 +285,7 @@ export function ChatPanel(props: ChatPanelProps) {
             iconOnly={true}
             ariaLabel={'Закрыть чат'}
             href={props.closeHref}
+            onClick={props.onClose}
           />
         </div>
       </div>

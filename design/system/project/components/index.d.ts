@@ -162,6 +162,12 @@ export interface AccountMenuProps {
   docked?: boolean;
   signOutLabel?: string;
   style?: React.CSSProperties;
+  /** Application: the items act, ↑ ↓ move between them, and Escape closes the menu. */
+  onAccount?: () => void;
+  onKms?: () => void;
+  onSignOut?: () => void;
+  onClose?: () => void;
+  autoFocus?: boolean;
 }
 
 export interface HomeIntroProps {
@@ -342,6 +348,9 @@ export interface ConfirmDialogProps {
   contained?: boolean;
   placement?: 'center' | 'top';
   modal?: boolean;
+  /** Application: Cancel takes focus on open, and Escape cancels. */
+  onConfirm?: () => void;
+  onCancel?: () => void;
 }
 
 export type MarkedText = (string | { mark: string } | { text: string })[];
@@ -458,6 +467,9 @@ export interface PageHeaderProps {
   houseRule?: { text: string; href?: string; lang?: string };
   actions?: React.ReactNode;
   children?: React.ReactNode;
+  onNavigation?: React.MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
+  onBack?: React.MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
+  onAccess?: React.MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
 }
 
 export interface BlockProps {
@@ -941,6 +953,7 @@ export interface DeviceListProps {
     statusText: string;
     meta?: string;
     current?: boolean;
+    onDisconnect?: () => void;
   }[];
 }
 
@@ -1218,6 +1231,10 @@ export interface SettingsWindowProps {
   placement?: 'center' | 'top';
   background?: boolean;
   children?: React.ReactNode;
+  /** Application: the sections switch in place and the window closes from its button or Escape. */
+  onNavigate?: (id: string) => void;
+  onClose?: () => void;
+  sectionRef?: React.Ref<HTMLElement>;
 }
 
 export interface SettingRowProps {
@@ -1281,6 +1298,9 @@ export interface AiConnectionProps {
   onEdit?: () => void;
   onRemove?: () => void;
   onCancel?: () => void;
+  /** Desktop application: controlled provider, address and key, and model changes per task. */
+  onChange?: (values: { provider: 'openai' | 'anthropic' | 'google' | 'compatible'; address: string; key: string }) => void;
+  onModelChange?: (task: AiTaskModel['task'], value: string, manual: boolean) => void;
 }
 
 export interface SourceVersionListProps {
@@ -1288,6 +1308,7 @@ export interface SourceVersionListProps {
   readOnly?: boolean;
   emptyTitle?: string;
   emptyDescription?: string;
+  onVersionChange?: (title: string, version: string) => void;
   items: {
     title: string;
     lang?: string;
@@ -1428,6 +1449,8 @@ export interface BoardItemProps {
   caption?: string;
   label?: string;
   selected?: boolean;
+  /** Attributes and handlers for the item's root element, for an editable board in the application. */
+  itemProps?: React.HTMLAttributes<HTMLElement> & { [data: `data-${string}`]: string | undefined };
 }
 
 export interface BoardToolbarProps {
@@ -1440,6 +1463,9 @@ export interface BoardToolbarProps {
   onZoomOut?: () => void;
   onFit?: () => void;
   active?: 'select' | 'text' | 'note' | 'shape' | 'arrow' | 'image' | 'page';
+  /** Desktop: makes the tools selectable. ↑ and ↓ move between them within one tab stop. */
+  onSelect?: (tool: NonNullable<BoardToolbarProps['active']>) => void;
+  toolbarRef?: React.Ref<HTMLDivElement>;
 }
 
 export interface BoardCanvasProps {
@@ -1459,6 +1485,14 @@ export interface BoardCanvasProps {
   emptyTitle?: string;
   emptyDescription?: string;
   children?: React.ReactNode;
+  /** Desktop: the application drives the camera, tools, zoom and item handlers. */
+  onToolChange?: BoardToolbarProps['onSelect'];
+  toolbarRef?: React.Ref<HTMLDivElement>;
+  onZoomIn?: () => void;
+  onZoomOut?: () => void;
+  onFit?: () => void;
+  surfaceProps?: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> };
+  overlay?: React.ReactNode;
 }
 
 export interface RollResultProps {
@@ -1520,6 +1554,12 @@ export interface ChatPanelProps {
   readOnlyNote?: string;
   emptyTitle?: string;
   emptyDescription?: string;
+  /** Application: the server posts and rolls. Returning false keeps the draft. */
+  onPost?: (post: { kind: 'text'; text: string } | { kind: 'roll'; expression: string }) => boolean | void;
+  onClose?: () => void;
+  /** Application: the member's pin preference, kept by the server (S09-B10). */
+  pinned?: boolean;
+  onPinChange?: (pinned: boolean) => void;
 }
 
 export interface DiceBlockProps {
@@ -1544,6 +1584,11 @@ export interface DiceBlockProps {
     expression?: string;
   };
   history?: { author: string; time: string; expression: string; total: number }[];
+  /** Desktop application: rolling, editing in place and saving go through the server. */
+  onRoll?: () => void;
+  onEdit?: () => void;
+  onSave?: (block: { label: string; expression: string }) => void;
+  onCancel?: () => void;
 }
 
 export declare function Root(props: RootProps): React.JSX.Element;
@@ -1578,7 +1623,7 @@ export declare function NavGroup(props: NavGroupProps): import("react").JSX.Elem
 
 export declare function NavItem(props: NavItemProps): import("react").JSX.Element;
 
-export declare function AccountMenu(props: AccountMenuProps): import("react").JSX.Element;
+export declare function AccountMenu(props: AccountMenuProps): React.JSX.Element;
 
 export declare function HomeIntro(props: HomeIntroProps): import("react").JSX.Element;
 

@@ -85,8 +85,10 @@ test('S11-B3 @firefox a local transcript keeps saved corrections while connectin
   await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
   await expect(page.getByText('Эта правка входит в черновик.')).toBeVisible();
   await page.getByRole('button', { name: 'Настроить доступ к AI' }).click();
-  await page.getByLabel('Ключ API').fill('demo');
-  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
+  await page.getByLabel('Ключ API').fill('sk-demo-key-77AB');
+  await page.getByRole('button', { name: 'Проверить подключение' }).click();
+  await expect(page.getByText('ключ •••• 77AB')).toBeVisible();
+  await page.keyboard.press('Escape');
   await createDraft(page);
   await expect(draft(page)).toHaveValue(/Эта правка входит в черновик/);
 });

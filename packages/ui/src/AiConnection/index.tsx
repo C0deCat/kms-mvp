@@ -479,6 +479,15 @@ export function AiConnection(props: AiConnectionProps) {
                     value={m.value}
                     width={'300px'}
                     placeholder={'ID модели'}
+                    autoFocus={m.justOpened}
+                    controlled={props.onModelChange ? true : undefined}
+                    onChange={
+                      props.onModelChange
+                        ? function (event) {
+                            props.onModelChange!(task.task, event.target.value, true);
+                          }
+                        : undefined
+                    }
                   />
                 ) : (
                   <Field
@@ -488,6 +497,19 @@ export function AiConnection(props: AiConnectionProps) {
                     value={m.value}
                     options={options}
                     width={'300px'}
+                    controlled={props.onModelChange ? true : undefined}
+                    onChange={
+                      props.onModelChange
+                        ? function (event) {
+                            var value = event.target.value;
+                            props.onModelChange!(
+                              task.task,
+                              value === '__manual' ? '' : value,
+                              value === '__manual',
+                            );
+                          }
+                        : undefined
+                    }
                   />
                 )}
               </SettingRow>
@@ -498,6 +520,23 @@ export function AiConnection(props: AiConnectionProps) {
     );
   }
   var checking = state === 'checking';
+  var change = props.onChange;
+  function values(next: Partial<{ provider: string; address: string; key: string }>) {
+    var chosen = (next.provider || provider.value) as NonNullable<AiConnectionProps['provider']>;
+    var preset = AI_PROVIDERS.filter(function (p) {
+      return p.value === chosen;
+    })[0];
+    return {
+      provider: chosen,
+      address:
+        next.address !== undefined
+          ? next.address
+          : next.provider
+            ? preset?.address || ''
+            : props.address || '',
+      key: next.key !== undefined ? next.key : props.value || '',
+    };
+  }
   var keyHint = compatible
     ? 'Для сервера в локальной сети ключ можно не указывать.'
     : 'Ключ хранится в вашем аккаунте и виден только как последние четыре символа.';
@@ -511,6 +550,7 @@ export function AiConnection(props: AiConnectionProps) {
       aria-busy={checking ? 'true' : undefined}
       onSubmit={function (e) {
         e.preventDefault();
+        if (change && !checking && props.onCheck) props.onCheck();
       }}
     >
       <Field
@@ -519,10 +559,27 @@ export function AiConnection(props: AiConnectionProps) {
         value={provider.value}
         options={AI_PROVIDERS}
         width={'320px'}
+        controlled={change ? true : undefined}
+        disabled={change && checking ? true : undefined}
+        onChange={
+          change
+            ? function (event) {
+                change!(values({ provider: event.target.value }));
+              }
+            : undefined
+        }
       />
       <Field
         label={'Адрес API'}
         value={address}
+        controlled={change ? true : undefined}
+        onChange={
+          change
+            ? function (event) {
+                change!(values({ address: event.target.value }));
+              }
+            : undefined
+        }
         readOnly={!compatible}
         placeholder={compatible ? 'https://' : undefined}
         hint={addressHint}
@@ -537,6 +594,14 @@ export function AiConnection(props: AiConnectionProps) {
         label={compatible ? 'Ключ API (необязательно)' : 'Ключ API'}
         kind={'password'}
         value={props.value}
+        controlled={change ? true : undefined}
+        onChange={
+          change
+            ? function (event) {
+                change!(values({ key: event.target.value }));
+              }
+            : undefined
+        }
         placeholder={'Вставьте ключ'}
         autoComplete={'off'}
         hint={keyHint}
@@ -552,7 +617,7 @@ export function AiConnection(props: AiConnectionProps) {
           icon={checking ? 'refresh' : 'link'}
           disabled={checking}
           className={checking ? 'kms-ai__checking' : undefined}
-          onClick={props.onCheck}
+          onClick={change ? undefined : props.onCheck}
         >
           {checking ? 'Проверяем подключение…' : 'Проверить подключение'}
         </Button>

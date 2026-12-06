@@ -107,15 +107,16 @@ test('S07-S6 corrects the query and clears the type without losing the query', a
 
 test('S07-S7 connects the mock AI key and limits settings actions to editors', async ({ page }) => {
   await page.goto(search('короткий отдых', 'owner,no-ai'));
-  await page.getByRole('link', { name: 'Подключить ключ' }).click();
-  await page.getByLabel('Ключ API').fill('demo-key');
-  await page.getByRole('button', { name: 'Сохранить' }).click();
-  await page.getByRole('link', { name: 'Вернуться к поиску' }).click();
+  await page.getByRole('button', { name: 'Подключить ключ' }).click();
+  await page.getByLabel('Ключ API').fill('sk-demo-key-77AB');
+  await page.getByRole('button', { name: 'Проверить подключение' }).click();
+  await expect(page.getByText('ключ •••• 77AB')).toBeVisible();
+  await page.keyboard.press('Escape');
   await expect(page.getByRole('searchbox')).toHaveValue('короткий отдых');
   await expect(page.getByRole('link', { name: 'Short Rest', exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Подключить ключ' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Подключить ключ' })).toHaveCount(0);
   await page.goto(search('короткий отдых', 'member,no-ai'));
-  await expect(page.getByRole('link', { name: 'Подключить ключ' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Подключить ключ' })).toHaveCount(0);
 });
 
 test('S07-S7 remembers notice dismissal per member and restores it from workspace settings', async ({
@@ -128,9 +129,10 @@ test('S07-S7 remembers notice dismissal per member and restores it from workspac
   await page.reload();
   await expect(page.getByRole('link', { name: 'Отдых в пути', exact: true }).first()).toBeVisible();
   await expect(notice).toHaveCount(0);
-  await page.getByRole('link', { name: 'Настройки пространства' }).click();
-  await page.getByRole('checkbox', { name: 'Показывать уведомление' }).check();
-  await page.getByRole('link', { name: 'Вернуться к поиску' }).click();
+  await page.getByRole('button', { name: 'Настройки пространства' }).click();
+  await page.getByRole('navigation', { name: 'Разделы настроек' }).getByRole('link', { name: 'Модуль НРИ' }).click();
+  await page.getByRole('button', { name: 'Показывать снова' }).click();
+  await page.keyboard.press('Escape');
   await expect(notice).toBeVisible();
 });
 

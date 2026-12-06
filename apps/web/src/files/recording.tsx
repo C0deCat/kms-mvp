@@ -1,3 +1,4 @@
+import { useOpenSettings } from '../settings/location';
 import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
@@ -24,7 +25,7 @@ import { getAccount, request, requestAttachment } from '../api';
 import { address } from '../scenarios';
 import { materialPath } from '../workspace/home';
 import { fileSize, libraryPath } from './api';
-import { AiConnection, changeHelper, useHelper, useLibrary } from './create-recording';
+import { changeHelper, useHelper, useLibrary } from './create-recording';
 import { FileDialog } from './dialog';
 import './styles.css';
 
@@ -80,7 +81,7 @@ export function RecordingScreen({ workspace, id }: { workspace: Workspace; id: s
   const [draftHidden, setDraftHidden] = useState(false);
   const [confirm, setConfirm] = useState<'cancel-job' | 'disconnect' | 'save' | 'switch'>();
   const [source, setSource] = useState<File>();
-  const [settings, setSettings] = useState(false);
+  const openSettings = useOpenSettings();
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
@@ -130,7 +131,7 @@ export function RecordingScreen({ workspace, id }: { workspace: Workspace; id: s
   const writable = library.data?.pages.filter((page) => page.editable) ?? [];
   const defaultParent = file.pages.length === 1 && file.pages[0].editable ? file.pages[0].id : '';
   const parent = draft.parent ?? recap?.parent ?? defaultParent;
-  const canSummarize = !!library.data?.ai && !!items.length;
+  const canSummarize = !!(library.data?.summaryAi ?? library.data?.ai) && !!items.length;
   const draftText = draft.text ?? recap?.text ?? '';
   const draftAccess = draft.access ?? recap?.access ?? 'read';
   const showingDraft = recap?.state === 'draft' && !draftHidden;
@@ -361,7 +362,7 @@ export function RecordingScreen({ workspace, id }: { workspace: Workspace; id: s
           )}
           {!library.data?.ai && (
             <Notice icon="key" title="Краткое содержание недоступно: нет доступа к AI">
-              <Button variant="secondary" onClick={() => setSettings(true)}>
+              <Button variant="secondary" hasPopup="dialog" onClick={() => openSettings('ai')}>
                 Настроить доступ к AI
               </Button>
             </Notice>
@@ -549,9 +550,6 @@ export function RecordingScreen({ workspace, id }: { workspace: Workspace; id: s
       <p className="kms-vh" role="status">
         {status}
       </p>
-      {settings && (
-        <AiConnection close={() => setSettings(false)} connected={() => void library.refetch()} />
-      )}
       {confirm && (
         <FileDialog
           width={480}

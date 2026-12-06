@@ -29,7 +29,12 @@ import {
   visibleComments,
   workspaceHits,
 } from './discovery';
-import { resetDatabase, transaction } from './database';
+import { resetDatabase } from './database';
+import { access, failure, hasAi, run, signInRequired } from './run';
+import { boardHandlers } from './board-handlers';
+import { settingsHandlers } from './settings-handlers';
+import { boardIcon } from './boards';
+import { referenceEnabled } from './settings';
 import { accounts, initialMaterials, type Database, type StoredWorkspace } from './seed';
 
 import {
@@ -70,56 +75,10 @@ function changeSessionValues(entry: Material, values: Record<string, string>) {
   if (Object.keys(other).length) entry.sessionValues = { ...entry.sessionValues, ...other };
 }
 
-type Flags = ReturnType<typeof parseScenario>;
-const hasAi = (request: Request, flags: Flags) =>
-  !flags.has('no-ai') || request.headers.get('x-kms-demo-ai') === 'connected';
-const failure = (status: number, body: ApiFailure) => HttpResponse.json(body, { status });
-const signInRequired = () => failure(401, { code: 'unauthenticated' });
 const campaignMemberCounts: Record<string, number> = {
   npc: 31,
   locations: 22,
 };
-
-function readAccount(request: Request) {
-  return accountId.safeParse(request.headers.get('x-kms-demo-account')).data;
-}
-
-function run(
-  request: Request,
-  action: (db: Database, account: AccountId | undefined, flags: Flags) => Response,
-) {
-  const account = readAccount(request);
-  const flags = parseScenario(request.headers.get('x-kms-demo-scenario'));
-  if (flags.has('offline')) return failure(503, { code: 'offline' });
-  return transaction((db) => {
-    const campaign = db.workspaces.campaign;
-    if (account === 'boris' && flags.has('revoked'))
-      campaign.memberships.boris = { role: 'member', revoked: true };
-    else if (account === 'boris' && flags.has('member') && !campaign.memberships.boris) {
-      campaign.memberships.boris = { role: 'member', welcome: true };
-    }
-    if (account === 'anya' && flags.has('reader')) campaign.memberships.anya ??= { role: 'member' };
-    if (campaign.memberships.boris) personalNote(campaign);
-    return action(db, account, flags);
-  });
-}
-
-function access(
-  workspace: StoredWorkspace | undefined,
-  account: AccountId | undefined,
-  lostEdits = false,
-) {
-  if (!account) return signInRequired();
-  const membership = workspace?.memberships?.[account];
-  if (membership?.revoked)
-    return failure(403, {
-      code: 'revoked',
-      knownWorkspace: workspace?.name,
-      lostEdits,
-    });
-  if (!workspace || !membership) return failure(404, { code: 'denied' });
-  return membership;
-}
 
 function summaries(db: Database, account: AccountId) {
   return Object.values(db.workspaces).flatMap((workspace): WorkspaceSummary[] => {
@@ -177,6 +136,8 @@ function getInvitation(db: Database, token: string, account?: AccountId): Invita
 }
 
 export const handlers = [
+  ...boardHandlers,
+  ...settingsHandlers,
   http.get('/api/session', ({ request }) =>
     run(request, (_, account) =>
       account ? HttpResponse.json(accounts[account]) : signInRequired(),
@@ -239,13 +200,14 @@ export const handlers = [
         .filter((item) => item.category !== 'files' && account && canOpen(db, target, item.id, account))
         .map((item) => ({
           ...materialProjection(item, membership.role === 'owner'),
+          ...(item.category === 'boards' ? { icon: boardIcon(db, target, item.id) } : {}),
           count:
             target.id === 'campaign' && membership.role === 'member'
               ? (campaignMemberCounts[item.id] ?? item.count)
               : item.count,
         }));
       if (account) {
-        const { files, folders } = libraryProjection(db, target, account, hasAi(request, flags), flags.has('helper-offline'), flags.has('pdf-denied'));
+        const { files, folders } = libraryProjection(db, target, account, hasAi(db, account, flags, 'speech'), flags.has('helper-offline'), flags.has('pdf-denied'));
         materials.push({ id: 'files', title: 'Все файлы', category: 'files', icon: 'files', count: files.length });
         for (const folder of folders) materials.push({
           id: folder.id, title: folder.name, category: 'files', icon: 'folder', indent: true,
@@ -755,7 +717,10 @@ export const handlers = [
       const membership = access(workspace, account);
       if (membership instanceof Response) return membership;
       if (!account) return signInRequired();
-      return HttpResponse.json(libraryProjection(db, workspace, account, hasAi(request, flags), flags.has('helper-offline'), flags.has('pdf-denied')));
+      return HttpResponse.json({
+        ...libraryProjection(db, workspace, account, hasAi(db, account, flags, 'speech'), flags.has('helper-offline'), flags.has('pdf-denied')),
+        summaryAi: hasAi(db, account, flags, 'text'),
+      });
     }),
   ),
   http.post('/api/workspaces/:id/library', async ({ request, params }) => {
@@ -766,7 +731,7 @@ export const handlers = [
       if (membership instanceof Response) return membership;
       if (!account) return signInRequired();
       const result = addLibraryFile(db, workspace, account, form, {
-        ai: hasAi(request, flags), offline: flags.has('helper-offline'),
+        ai: hasAi(db, account, flags, 'speech'), offline: flags.has('helper-offline'),
         fail: flags.has('recognition-fail'), ocrFail: flags.has('ocr-fail'),
       });
       return typeof result === 'string' ? failure(result === 'denied' ? 403 : 400, { code: result }) : HttpResponse.json(result);
@@ -830,7 +795,7 @@ export const handlers = [
       const file = db.files?.[id];
       const input = form.get('file');
       if (!account || !file || !canReadAttachment(workspace, file, account, db) ||
-          file.processor !== account || file.job?.route !== 'local' || !file.job.reason || !hasAi(request, flags))
+          file.processor !== account || file.job?.route !== 'local' || !file.job.reason || !hasAi(db, account, flags, 'speech'))
         return failure(403, { code: 'denied' });
       if (!(input instanceof File) || validateLibraryUpload(input, true).kind !== 'audio')
         return failure(400, { code: 'invalid' });
@@ -849,7 +814,7 @@ export const handlers = [
       if (!account) return signInRequired();
       const id = String(params.fileId);
       const result = modifyLibraryFile(db, workspace, account, id, change.data, {
-        ai: hasAi(request, flags), offline: flags.has('helper-offline'),
+        ai: hasAi(db, account, flags, 'speech'), offline: flags.has('helper-offline'),
         fail: flags.has('audio-action-fail') || flags.has('ai-failure'), recapSaveFail: flags.has('recap-save-fail'),
       });
       if (result) return failure(result === 'missing' ? 404 : result === 'offline' ? 503 : 403, { code: result });
@@ -899,7 +864,7 @@ export const handlers = [
       if (membership instanceof Response) return membership;
       const ai = flags.has('ai-failure')
         ? 'failed'
-        : flags.has('no-ai') && request.headers.get('x-kms-demo-ai') !== 'connected'
+        : !hasAi(db, account, flags, 'search')
           ? 'missing'
           : 'available';
       return HttpResponse.json({
@@ -914,7 +879,10 @@ export const handlers = [
         ),
         suggested: query.toLocaleLowerCase() === 'короткий отдх' ? 'короткий отдых' : undefined,
         ai,
-        references: target.template === 'ttrpg' && !flags.has('reference-unconfigured'),
+        references:
+          target.template === 'ttrpg' &&
+          !flags.has('reference-unconfigured') &&
+          referenceEnabled(db, target),
       });
     });
   }),
@@ -927,11 +895,14 @@ export const handlers = [
       const target = db.workspaces[String(params.id)];
       const membership = access(target, account);
       if (membership instanceof Response) return membership;
-      if (down || target.template !== 'ttrpg' || flags.has('reference-unconfigured'))
+      if (
+        down ||
+        target.template !== 'ttrpg' ||
+        flags.has('reference-unconfigured') ||
+        !referenceEnabled(db, target)
+      )
         return failure(503, { code: 'offline' });
-      const ai =
-        !flags.has('ai-failure') &&
-        (!flags.has('no-ai') || request.headers.get('x-kms-demo-ai') === 'connected');
+      const ai = !flags.has('ai-failure') && hasAi(db, account, flags, 'search');
       return HttpResponse.json(externalHits(url.searchParams.get('q') ?? '', ai));
     });
   }),

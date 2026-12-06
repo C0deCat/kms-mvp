@@ -45,7 +45,6 @@ async function send(url: string, options: RequestOptions = {}) {
   const account = getAccount();
   if (account) {
     headers.set('x-kms-demo-account', account);
-    if (localStorage.getItem('kms-demo-ai:' + account)) headers.set('x-kms-demo-ai', 'connected');
   }
   const scenario = new URLSearchParams(location.search).get('scenario');
   if (scenario) headers.set('x-kms-demo-scenario', scenario);

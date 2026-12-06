@@ -5,7 +5,15 @@ import type { ConfirmDialogProps } from '../types';
 
 export function ConfirmDialog(props: ConfirmDialogProps) {
   var id = React.useId ? React.useId() : 'kms-dlg';
-  if (props.open === false) return null;
+  var cancel = React.useRef<HTMLButtonElement>(null);
+  var open = props.open !== false;
+  React.useEffect(
+    function () {
+      if (open) cancel.current?.focus();
+    },
+    [open],
+  );
+  if (!open) return null;
   return (
     <div
       className={cx('kms-scrim', props.placement === 'top' && 'kms-scrim--top')}
@@ -13,6 +21,15 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
     >
       <div
         role={'dialog'}
+        onKeyDown={
+          props.onCancel
+            ? function (event) {
+                if (event.key !== 'Escape') return;
+                event.stopPropagation();
+                props.onCancel!();
+              }
+            : undefined
+        }
         aria-modal={props.modal === false ? undefined : 'true'}
         aria-labelledby={id + '-t'}
         aria-describedby={id + '-d'}
@@ -27,11 +44,13 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
         <div className={'kms-dialog__actions'}>
           <Button
             variant={'secondary'}
-            style={{ outline: '2px solid var(--focus)', outlineOffset: 2 }}
+            ref={props.onCancel ? cancel : undefined}
+            onClick={props.onCancel}
+            style={props.onCancel ? undefined : { outline: '2px solid var(--focus)', outlineOffset: 2 }}
           >
             {props.cancelLabel || 'Отмена'}
           </Button>
-          <Button variant={props.tone === 'danger' ? 'danger' : 'primary'}>
+          <Button variant={props.tone === 'danger' ? 'danger' : 'primary'} onClick={props.onConfirm}>
             {props.confirmLabel || 'Подтвердить'}
           </Button>
         </div>

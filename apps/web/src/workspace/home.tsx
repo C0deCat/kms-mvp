@@ -19,6 +19,13 @@ export function materialPath(workspaceId: string, pageId: string) {
   return homePath(workspaceId) + '/page/' + encodeURIComponent(pageId);
 }
 
+/** Boards open on their own route (screen 9); every other material opens as a page. */
+export function entryPath(workspace: Workspace, id: string) {
+  return workspace.materials.some((entry) => entry.id === id && entry.category === 'boards')
+    ? homePath(workspace.id) + '/board/' + encodeURIComponent(id)
+    : materialPath(workspace.id, id);
+}
+
 const widgetNames: Record<string, string> = {
   session: 'Ближайшая сессия',
   recent: 'Недавние материалы',
@@ -69,7 +76,7 @@ export function HomeWidgets({ workspace, member }: { workspace: Workspace; membe
     );
   }
 
-  const href = (id: string) => address(materialPath(workspace.id, id));
+  const href = (id: string) => address(entryPath(workspace, id));
   function body(kind: string) {
     if (kind === 'session')
       return workspace.established ? (

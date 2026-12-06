@@ -67,8 +67,10 @@ test('S10-S1 @firefox route availability follows detected helper and AI access',
   await expect(page.getByText('Файл не выбран')).toHaveCount(0);
   await page.screenshot({ path: info.outputPath('s10-local-route.png') });
   await page.getByRole('button', { name: 'Настроить доступ к AI' }).click();
-  await page.getByLabel('Ключ API').fill('demo');
-  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
+  await page.getByLabel('Ключ API').fill('sk-demo-key-77AB');
+  await page.getByRole('button', { name: 'Проверить подключение' }).click();
+  await expect(page.getByText('ключ •••• 77AB')).toBeVisible();
+  await page.keyboard.press('Escape');
   await expect(page.getByRole('radio', { name: 'На сервере KMS' })).toBeEnabled();
 });
 

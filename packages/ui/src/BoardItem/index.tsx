@@ -33,6 +33,7 @@ export function BoardItem(props: BoardItemProps) {
         viewBox={'0 0 ' + w + ' ' + hgt}
         role={'img'}
         aria-label={props.label || 'Стрелка'}
+        {...(props.itemProps as React.SVGAttributes<SVGSVGElement>)}
       >
         <defs>
           <marker
@@ -82,7 +83,7 @@ export function BoardItem(props: BoardItemProps) {
   );
   if (kind === 'hidden') {
     return (
-      <div className={cls} style={style} role={'note'}>
+      <div className={cls} style={style} role={'note'} {...props.itemProps}>
         <Icon name={'lock'} size={18} color={'var(--ink-muted)'} />
         <span>
           <strong>{'Нет доступа к материалу'}</strong>
@@ -94,7 +95,7 @@ export function BoardItem(props: BoardItemProps) {
   }
   if (kind === 'page') {
     return (
-      <a className={cls} style={style} href={props.href || '#'}>
+      <a className={cls} style={style} href={props.href || '#'} {...props.itemProps}>
         <span className={'kms-bitem__kind'}>
           <Icon name={props.icon || 'page'} size={15} color={'var(--navy)'} />
           {props.kindLabel || 'Страница'}
@@ -120,7 +121,7 @@ export function BoardItem(props: BoardItemProps) {
   }
   if (kind === 'image') {
     return (
-      <figure className={cls} style={style}>
+      <figure className={cls} style={style} {...props.itemProps}>
         <img src={props.src} alt={props.alt || ''} />
         {props.caption ? <figcaption>{props.caption}</figcaption> : null}
         {handles}
@@ -129,7 +130,7 @@ export function BoardItem(props: BoardItemProps) {
   }
   if (kind === 'text')
     return (
-      <div className={cls} style={style}>
+      <div className={cls} style={style} {...props.itemProps}>
         <p>{props.text}</p>
         {handles}
       </div>
@@ -141,13 +142,14 @@ export function BoardItem(props: BoardItemProps) {
         style={style}
         role={'img'}
         aria-label={props.label || props.text || 'Фигура'}
+        {...props.itemProps}
       >
         {props.text ? <span>{props.text}</span> : null}
         {handles}
       </div>
     );
   return (
-    <div className={cls} style={style} role={'note'}>
+    <div className={cls} style={style} role={'note'} {...props.itemProps}>
       <p>{props.text}</p>
       {props.author ? <span className={'kms-bitem__author'}>{props.author}</span> : null}
       {handles}

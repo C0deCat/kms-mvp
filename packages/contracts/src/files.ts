@@ -61,7 +61,10 @@ export const library = z.object({
     }),
   ),
   pages: z.array(relatedPage),
+  /** Speech recognition can use AI. */
   ai: z.boolean(),
+  /** Summarize can use AI: the account's text model is supported (S12-B8). */
+  summaryAi: z.boolean().optional(),
   manage: z.boolean(),
 });
 export const helperState = z.object({

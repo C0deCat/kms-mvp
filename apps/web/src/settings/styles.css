@@ -1,0 +1,12 @@
+/* The Settings window opens under the workspace heading, as on the screen 12 boards (ADR 0042). */
+.settings-layer .kms-scrim--top { padding-top: 96px; }
+.settings-layer .kms-settings__content:focus { outline: none; }
+.settings-section { display: flex; flex-direction: column; gap: var(--space-12); }
+.settings-section:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-md); }
+.settings-lead { margin: 0; font-size: 14px; color: var(--ink-muted); }
+.settings-status:focus { outline: none; }
+.settings-status:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-md); }
+.settings-form { display: flex; flex-direction: column; gap: var(--space-12); max-width: 560px; }
+.settings-menu-anchor { position: relative; display: inline-flex; }
+.settings-menu { position: absolute; z-index: 5; top: calc(100% + var(--space-4)); left: 0; min-width: 260px; }
+.settings-nested .kms-scrim { z-index: 60; }

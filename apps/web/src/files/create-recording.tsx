@@ -1,3 +1,4 @@
+import { useOpenSettings } from '../settings/location';
 import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button, Field, ModeChoice, PairingCode } from '@kms/ui';
@@ -36,7 +37,7 @@ export function useLibrary(workspace: string, poll = false) {
   });
 }
 
-function PairHelper({ close }: { close: () => void }) {
+export function PairHelper({ close }: { close: () => void }) {
   const query = useQueryClient();
   const { data } = useHelper();
   const [copied, setCopied] = useState(false);
@@ -129,35 +130,6 @@ function PairHelper({ close }: { close: () => void }) {
     </FileDialog>
   );
 }
-export function AiConnection({ close, connected }: { close: () => void; connected: () => void }) {
-  return (
-    <FileDialog title="Подключение к AI" onClose={close} width={480} focus="input[type=password]">
-      <form
-        className="file-form"
-        onSubmit={(event) => {
-          event.preventDefault();
-          const key = event.currentTarget.querySelector<HTMLInputElement>('input')?.value.trim();
-          if (!key) return;
-          localStorage.setItem('kms-demo-ai:' + getAccount(), 'connected');
-          connected();
-          close();
-        }}
-      >
-        <label className="file-form">
-          Ключ API
-          <input type="password" autoComplete="off" required />
-        </label>
-        <div className="kms-actions">
-          <Button type="submit">Сохранить</Button>
-          <Button variant="secondary" onClick={close}>
-            Отмена
-          </Button>
-        </div>
-      </form>
-    </FileDialog>
-  );
-}
-
 export function CreateRecording({
   workspace,
   target,
@@ -179,7 +151,7 @@ export function CreateRecording({
   const [route, setRoute] = useState<RecognitionRoute>();
   const [file, setFile] = useState(source);
   const [pairing, setPairing] = useState(false);
-  const [settings, setSettings] = useState(false);
+  const openSettings = useOpenSettings();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [duplicate, setDuplicate] = useState<string>();
@@ -338,7 +310,7 @@ export function CreateRecording({
                     reason: files && !files.ai ? 'Нужен доступ к AI.' : undefined,
                     action:
                       files && !files.ai ? (
-                        <Button variant="secondary" size="sm" onClick={() => setSettings(true)}>
+                        <Button variant="secondary" size="sm" hasPopup="dialog" onClick={() => openSettings('ai')}>
                           Настроить доступ к AI
                         </Button>
                       ) : undefined,
@@ -351,9 +323,6 @@ export function CreateRecording({
         </div>
       </FileDialog>
       {pairing && <PairHelper close={() => setPairing(false)} />}
-      {settings && (
-        <AiConnection close={() => setSettings(false)} connected={() => void refetch()} />
-      )}
     </>
   );
 }

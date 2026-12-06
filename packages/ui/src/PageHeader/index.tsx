@@ -33,6 +33,7 @@ export function PageHeader(props: PageHeaderProps) {
         }
         expanded={!!props.navigationOpen}
         href={props.navigationHref}
+        onClick={props.onNavigation}
       />
     ) : null;
   return (
@@ -51,6 +52,7 @@ export function PageHeader(props: PageHeaderProps) {
                       size={'sm'}
                       icon={'chevronLeft'}
                       href={props.backHref}
+                      onClick={props.onBack}
                       ariaLabel={'К плану сессии'}
                     >
                       {'К плану'}
@@ -84,6 +86,7 @@ export function PageHeader(props: PageHeaderProps) {
               size={'sm'}
               icon={props.accessIcon || 'users'}
               href={props.accessHref}
+              onClick={props.onAccess}
               hasPopup={'dialog'}
               expanded={props.accessHref ? !!props.accessOpen : props.accessOpen ? true : undefined}
             >

@@ -86,12 +86,37 @@ export function PhoneBoardToolbar(props: BoardToolbarProps) {
 export function BoardToolbar(props: BoardToolbarProps) {
   if (props.layout === 'phone') return h(PhoneBoardToolbar, props);
   var active = props.active || 'select';
+  var select = props.onSelect;
+  type Tool = NonNullable<BoardToolbarProps['active']>;
+  function keyboard(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (!select || event.altKey || event.ctrlKey || event.metaKey) return;
+    var index = BOARD_TOOLS.findIndex(function (t) {
+      return t.id === active;
+    });
+    var next = -1;
+    if (event.key === 'ArrowDown') next = (index + 1) % BOARD_TOOLS.length;
+    else if (event.key === 'ArrowUp') next = (index - 1 + BOARD_TOOLS.length) % BOARD_TOOLS.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = BOARD_TOOLS.length - 1;
+    else
+      next = BOARD_TOOLS.findIndex(function (t) {
+        return t.key === event.key.toUpperCase();
+      });
+    if (next < 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    select(BOARD_TOOLS[next].id as Tool);
+    var buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>('button');
+    buttons[next]?.focus();
+  }
   return (
     <div
+      ref={props.toolbarRef}
       role={'toolbar'}
       aria-label={'Инструменты доски'}
       aria-orientation={'vertical'}
       className={'kms-boardtools'}
+      onKeyDown={select ? keyboard : undefined}
     >
       {BOARD_TOOLS.map(function (t) {
         var on = t.id === active;
@@ -105,6 +130,13 @@ export function BoardToolbar(props: BoardToolbarProps) {
             aria-label={t.label}
             aria-keyshortcuts={t.key}
             title={t.label + ' · ' + t.key}
+            onClick={
+              select
+                ? function () {
+                    select!(t.id as Tool);
+                  }
+                : undefined
+            }
           >
             <Icon name={t.icon} size={20} strokeWidth={1.6} />
           </button>

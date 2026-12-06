@@ -18,6 +18,8 @@ import { homePath } from '../workspace/switcher';
 import { NoteAccessPanel } from './access';
 import { BlockContent, newBlock } from './blocks';
 import { BlockAccess } from './block-access';
+import { SessionBoardButton } from './board-blocks';
+import { planScrollKey } from '../boards/api';
 import { Picker, type Choice } from './picker';
 import { positionNotePopover } from './popover';
 import { InsertField, InsertFile } from './insert';
@@ -96,6 +98,13 @@ const insertOptions: Choice[] = [
     hint: 'Выбрать существующую запись из базы',
     group: 'Записи',
   },
+  {
+    id: 'dice',
+    label: 'Бросок кубиков',
+    icon: 'dice',
+    hint: 'Название и выражение, например 1d20+5',
+    group: 'Модуль НРИ',
+  },
 ];
 const created = z.object({ id: z.string(), title: z.string() });
 const textBlock = (item: NoteBlock) =>
@@ -141,6 +150,15 @@ export function NoteEditor({
   useEffect(() => {
     onSaveState?.(editable && !save.error ? save.state : undefined);
   }, [editable, onSaveState, save.error, save.state]);
+  useEffect(() => {
+    // «К плану» on the board returns to where the plan was left (S09-B1).
+    if (embedded) return;
+    const key = planScrollKey(workspace.id, id);
+    const stored = sessionStorage.getItem(key);
+    if (stored === null) return;
+    sessionStorage.removeItem(key);
+    requestAnimationFrame(() => window.scrollTo(0, Number(stored)));
+  }, [embedded, id, workspace.id]);
   const [draftTail, setDraftTail] = useState(() => newBlock());
   const savedTail = emptyTail(blocks);
   const editorBlocks = editable && !savedTail ? [...blocks, draftTail] : blocks;
@@ -319,6 +337,14 @@ export function NoteEditor({
         setLinkedFilter(sessionFilter(data.session ? id : undefined));
       }
       setPopup({ ...popup, type: kind });
+      return;
+    }
+    if (kind === 'dice') {
+      const inserted = { ...newBlock('dice', 'Бросок'), expression: '1d20' };
+      insert(popup.id, inserted);
+      trigger.current = null;
+      setPopup(undefined);
+      setAnnouncement('Блок броска вставлен');
       return;
     }
     if (kind !== 'text' && kind !== 'heading' && kind !== 'bulletList' && kind !== 'orderedList')
@@ -537,7 +563,11 @@ export function NoteEditor({
         <Picker
           key="insert"
           label="Тип блока"
-          options={insertOptions.filter((option) => option.id !== 'card' || data.session)}
+          options={insertOptions.filter(
+            (option) =>
+              (option.id !== 'card' || data.session) &&
+              (option.id !== 'dice' || workspace.template === 'ttrpg'),
+          )}
           insertMenu
           empty="Нет такого блока"
           spaceCloses
@@ -880,6 +910,10 @@ export function NoteEditor({
             { text: title },
           ]}
           actions={
+            <>
+            {data.session !== undefined && data.blocks.some((block) => block.kind === 'board') && (
+              <SessionBoardButton workspace={workspace.id} page={id} />
+            )}
             <Button
               size="sm"
               variant="secondary"
@@ -893,6 +927,7 @@ export function NoteEditor({
             >
               {readerLabel}
             </Button>
+            </>
           }
         />
       )}
@@ -1065,6 +1100,9 @@ export function NoteEditor({
                   download={(target, name) => void download(target, name)}
                   updateFilter={
                     blockEditable ? (filter) => patch(item.id, { filter }, true) : undefined
+                  }
+                  updateBlock={
+                    blockEditable ? (values) => patch(item.id, values, true) : undefined
                   }
                   updateRecord={(record) =>
                     save.setDocument({

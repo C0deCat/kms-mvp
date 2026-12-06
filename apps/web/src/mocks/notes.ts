@@ -1,4 +1,5 @@
 import type { AccountId, Note, NoteAccess, NoteBlock, NoteUpdate, PageGrant } from '@kms/contracts';
+import { canOpenBoard } from './boards';
 import { canReadBook } from './discovery';
 import { effectiveFileAccess, type StoredFile } from './files';
 import { accounts, type Database, type StoredWorkspace } from './seed';
@@ -35,6 +36,12 @@ export function outline(number: number, id: string) {
       ...block('recording', 'Сессия ' + number + ' · аудиозапись', 'recording'),
       audience: 'author',
       restrictedBy: 'owner',
+    } as NoteBlock,
+    {
+      ...block('gm-board', 'Сессия ' + number + ' · экран мастера', 'board'),
+      audience: 'author',
+      restrictedBy: 'owner',
+      ...(number === 14 ? { target: 'gm' } : {}),
     } as NoteBlock,
     block('scenes', 'Сцены', 'heading'),
     block('scene', number === 14 ? 'Спуск в затопленный архив.' : ''),
@@ -175,6 +182,7 @@ export function canOpen(
   if (!entry || !workspace.memberships[viewer] || workspace.memberships[viewer]?.revoked)
     return false;
   const owner = isWorkspaceOwner(workspace, viewer);
+  if (entry.category === 'boards') return canOpenBoard(db, workspace, id, viewer);
   if (entry.ownerOnly) return owner;
   if (entry.category !== 'pages' || owner) return true;
   return viewerAccess(db, workspace, id, viewer) !== 'private';
@@ -537,6 +545,9 @@ export function noteProjection(
           : undefined;
       return { ...item, source, filter };
     }
+    if (item.kind === 'board')
+      return item.target && canOpen(db, workspace, item.target, viewer) ? item : { ...item, target: undefined };
+    if (item.kind === 'dice') return { ...item, rolls: db.diceRolls?.[workspace.id + '/' + id + '/' + item.id] ?? [] };
     if (item.kind === 'link' && item.target && !canOpen(db, workspace, item.target, viewer)) {
       const deletedFor = db.deletedPages?.[workspace.id + '/' + item.target];
       return {
@@ -678,6 +689,8 @@ export function mergeNote(
       item.page = stored?.page;
       item.region = stored?.region;
     }
+    if (stored?.kind === 'board' || proposed.kind === 'board') item.target = stored?.target;
+    delete item.rolls;
     delete item.unavailable;
     delete item.audienceLabel;
     delete item.fileHiddenFor;

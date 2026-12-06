@@ -49,12 +49,20 @@ const material = createRoute({
     return <WorkspaceScreen id={workspaceId} view={{ kind: 'material', materialId }} />;
   },
 });
+const board = createRoute({
+  getParentRoute: () => root,
+  path: '/w/$workspaceId/board/$boardId',
+  component: () => {
+    const { workspaceId, boardId } = board.useParams();
+    return <WorkspaceScreen id={workspaceId} view={{ kind: 'board', boardId }} />;
+  },
+});
 const search = createRoute({
   getParentRoute: () => root,
   path: '/w/$workspaceId/search',
   validateSearch: (raw) => ({
     ...readSearch(raw),
-    settings: raw.settings === 'ai' || raw.settings === 'references' ? raw.settings : undefined,
+    settings: typeof raw.settings === 'string' ? raw.settings : undefined,
     lang: raw.lang === 'en' ? ('en' as const) : ('ru' as const),
   }),
   component: () => {
@@ -100,5 +108,5 @@ const recording = createRoute({
 });
 
 export const router = createRouter({
-  routeTree: root.addChildren([index, google, invite, workspace, material, search, pdf, recording]),
+  routeTree: root.addChildren([index, google, invite, workspace, material, board, search, pdf, recording]),
 });

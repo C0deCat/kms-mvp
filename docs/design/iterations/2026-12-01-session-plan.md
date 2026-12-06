@@ -112,3 +112,11 @@ The approved desktop artboard sources are from `382f328`. The reviewed implement
 The Session outline opens the named recording dialogue, returns focus on cancellation, and resolves to the file on creation or reuse. The reviewed baseline is `DS-Session-Recording`, `DS-Session-RecordingLinked`, and `DS-Audio-Start`. The `s08-recording-link.png` capture shows the named dialogue and its selected route on the live Session Plan. The [browser matrix](../../prototype/acceptance-matrix.md) records creation, reuse, the transition to related pages, and the shared document and recording link check for S08-B4.
 
 **Verdict: Accepted** for S08-B4 and F-53 in Chromium and Firefox. Session Plan remains **Partial** for S08-B5 and the separate Firefox startup check.
+
+## Phase 7 prototype acceptance
+
+The approved desktop artboard sources are from `1acf69a`. The reviewed implementation is the Phase 7 commit that adds this section. The comparison pairs `DS-Session-Plan` with `s08-session-14.png` and `s08-session-15.png` in `test-results/phase-7-final/`.
+
+S08-B5 passes in Chromium and Firefox. «Открыть экран мастера» and the template link open or create the session's board, and «К плану» returns to the plan's scroll position. The GM link sits in a «Только Вика» restricted block, following the accepted S08-B4 recording link. This is recorded as an intended difference in the plan's Decision Log. The page dice block and its insert option pass under S09-B6 and S09-B20.
+
+**Verdict: Accepted.** Session Plan is Ready. The Firefox second-tab startup check remains under F-44.

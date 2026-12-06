@@ -125,3 +125,23 @@ Accepted on local artboards under [ADR 0025](../../decisions/0025-acceptance-on-
 ### Open Findings
 
 None new. Synced to Claude Design as canvas `1796210481-8c5c` with KMS Catalog `1796210415-4e87`. See the [completed plan](../../plans/completed/2026-12-02-screen-09-full-viewport.md).
+
+## Prototype acceptance
+
+The approved desktop artboard sources are from `1acf69a`. The reviewed implementation is the Phase 7 commit that adds this section. The full matrix is in `test-results/e2e/`, and the final 1440 px captures are in `test-results/phase-7-final/`. The criteria are the [Phase 7 acceptance record](../../plans/active/2026-12-02-prototype.md#phase-7-acceptance).
+
+The comparison pairs `DS-Board-Gm` and `DS-Board-GmAccess` with `s09-gm-access.png`, `DS-Board-Player` with `s09-player-view.png`, `DS-Board-Share` with `s09-share.png`, `DS-Board-GmChat` with `s09-gm-chat.png`, `DS-Board-NoModule` with `s09-no-module.png`, and `DS-Board-NoAccess` with `s09-closed.png`. Layout, components, copy and items match. The intended differences are listed in the plan's Decision Log: Shift places an ellipse, choosing the active tool places its item at the centre, the access panel uses native selects, the header of «Схема сюжета» names the general level, and previews show live page titles.
+
+A general-purpose subagent reviewed the captures, a live probe, the code and the matrix with the [review brief](../../../.agents/skills/design-iteration/references/review-brief.md). It accepted with seven minor findings. The closed board now asks the workspace owner and is centred, and the prototype's scenario panel no longer covers the zoom controls. The access controls, the «Схема сюжета» label and the live page title are recorded as intended differences. F-44 now lists S09-B4 in Firefox. The final captures were taken after these fixes.
+
+| Registry item | Status | Observation |
+| --- | --- | --- |
+| S09-B1 | PASS | The plan action and the template link create the board once, private to Вика, with «Доска создана.». «К плану» and the breadcrumb return to the plan's scroll position. |
+| S09-B2 | PASS | The palette is one tab stop with arrows and letters. Arrows move, Shift+arrows resize, Delete removes with «Вернуть». Enter on a preview opens the peek and closing returns focus. |
+| S09-B3 | PASS | Inaccessible previews arrive as `hidden` with no title, type or excerpt. A closed and a missing board answer the same. |
+| S09-B4 | PASS in Chromium | A message reaches the second tab without a reload. Firefox is `fixme` under F-44. |
+| S09-B5 to S09-B10 | PASS | Roll limits, quick dice, the linked error, one result per submit, history after reload, and the pin across boards and members. |
+| S09-B11 | SPECIFIED | A release item: server-side chat authorization and delivery. |
+| S09-B12 to S09-B20 | PASS | Tools, read-only view for readers, the split peek, sharing «Карта региона», the chat toggle and audience, `/roll`, the board without the module, and the page dice block. |
+
+**Verdict: Accepted** for screen 9 in Chromium, and in Firefox for every `@firefox` case except S09-B4 (F-44). Test stability is tracked in F-57.

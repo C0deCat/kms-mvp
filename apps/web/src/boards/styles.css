@@ -1,0 +1,82 @@
+/* Screen 9: the board fills the window; the Catalog places the header and overlays (ADR 0048). */
+.app-shell--board .workspace-main {
+  max-width: none;
+  padding: 0;
+  display: block;
+  height: 100dvh;
+  overflow: hidden;
+}
+.board-view {
+  height: 100dvh;
+}
+.board-surface--place {
+  cursor: crosshair;
+}
+.board-text-editor {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  padding: var(--space-8) var(--space-12);
+  border: 2px solid var(--navy);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font: inherit;
+  resize: none;
+}
+.kms-board-drawer {
+  height: calc(100% - var(--kms-board-overlay-top) - var(--space-16));
+}
+.board-peek {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+.board-peek__body {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.board-chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.board-chat .kms-chat {
+  flex: 1;
+  min-height: 0;
+}
+.board-chat__error {
+  margin: var(--space-8) 0 0;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--danger, #a33);
+}
+.board-picker {
+  display: grid;
+  gap: var(--space-8);
+  width: min(360px, calc(100vw - 112px));
+  padding: var(--space-12);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-menu);
+}
+.board-picker__note {
+  margin: 0;
+}
+.board-closed {
+  display: grid;
+  place-items: center;
+  min-height: calc(100dvh - 160px);
+}
+.board-closed .kms-actions,
+.board-closed .kms-authcard {
+  gap: var(--space-8);
+}
+/* The empty state sits over the surface; clicks with a tool still place items on the board. */
+.board-view .kms-board__empty {
+  pointer-events: none;
+}
+/* The prototype's scenario panel would cover the zoom controls, so it sits above them. */
+body:has(.app-shell--board) .scenario-panel {
+  bottom: 72px;
+}

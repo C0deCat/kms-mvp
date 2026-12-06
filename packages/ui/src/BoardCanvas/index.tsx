@@ -312,16 +312,33 @@ export function PhoneBoardCanvas(props: BoardCanvasProps) {
 export function BoardCanvas(props: BoardCanvasProps) {
   if (props.layout === 'phone') return h(PhoneBoardCanvas, props);
   var items = props.items || [];
+  var camera = props.camera;
+  var surface = props.surfaceProps || {};
   return (
     <section
       className={cx('kms-board', props.viewport && 'kms-board--viewport')}
       aria-label={props.label || 'Доска'}
       style={props.viewport ? undefined : { height: num(props.height, 720) }}
     >
-      <div className={'kms-board__surface'}>
+      <div
+        {...surface}
+        className={cx('kms-board__surface', surface.className)}
+        style={Object.assign(
+          {},
+          camera
+            ? {
+                transform:
+                  'translate(' + camera.x + 'px, ' + camera.y + 'px) scale(' + camera.scale + ')',
+                transformOrigin: '0 0',
+              }
+            : null,
+          surface.style,
+        )}
+      >
         {items.map(function (it, i) {
           return h(BoardItem, Object.assign({ key: i }, it, { readOnly: props.readOnly }));
         })}
+        {props.overlay}
       </div>
       {props.readOnly ? (
         props.viewport ? null : (
@@ -331,7 +348,11 @@ export function BoardCanvas(props: BoardCanvasProps) {
           </span>
         )
       ) : (
-        <BoardToolbar active={props.tool} />
+        <BoardToolbar
+          active={props.tool}
+          onSelect={props.onToolChange}
+          toolbarRef={props.toolbarRef}
+        />
       )}
       {!items.length && props.emptyTitle ? (
         <div className={'kms-board__empty'}>
@@ -349,6 +370,7 @@ export function BoardCanvas(props: BoardCanvasProps) {
           icon={'minus'}
           iconOnly={true}
           ariaLabel={'Уменьшить'}
+          onClick={props.onZoomOut}
         />
         <span className={'kms-board__zoomvalue'}>{props.zoom || '100 %'}</span>
         <Button
@@ -357,6 +379,7 @@ export function BoardCanvas(props: BoardCanvasProps) {
           icon={'plus'}
           iconOnly={true}
           ariaLabel={'Увеличить'}
+          onClick={props.onZoomIn}
         />
         <Button
           variant={'ghost'}
@@ -364,6 +387,7 @@ export function BoardCanvas(props: BoardCanvasProps) {
           icon={'fit'}
           iconOnly={true}
           ariaLabel={'Показать всю доску'}
+          onClick={props.onFit}
         />
       </div>
     </section>

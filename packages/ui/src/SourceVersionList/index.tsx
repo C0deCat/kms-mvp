@@ -49,6 +49,14 @@ export function SourceVersionList(props: SourceVersionListProps) {
                   hideLabel={true}
                   value={item.version}
                   options={item.versions}
+                  controlled={props.onVersionChange ? true : undefined}
+                  onChange={
+                    props.onVersionChange
+                      ? function (event) {
+                          props.onVersionChange!(item.title, event.target.value);
+                        }
+                      : undefined
+                  }
                 />
               )}
             </SettingRow>

@@ -7,6 +7,7 @@ import { recordingPath } from '../files/api';
 import { materialPath } from '../workspace/home';
 import { copy } from './copy';
 import { pdfPath, resultsAnchor, searchAddress, type SearchState } from './location';
+import { useOpenSettings, useSettingsSection } from '../settings/location';
 import { forgetSearch, rememberSearch, takeSearch, useSearchRun } from './search-run';
 
 const types = [undefined, ...resultType.options];
@@ -17,72 +18,6 @@ function marked(excerpt: string, match?: string) {
   if (index < 0 || !match) return [excerpt];
   const end = index + match.length;
   return [excerpt.slice(0, index), { mark: excerpt.slice(index, end) }, excerpt.slice(end)];
-}
-
-export function SearchSettings({
-  member,
-  workspace,
-  state,
-  settings,
-  language,
-}: {
-  member: string;
-  workspace: Workspace;
-  state: SearchState;
-  settings: string;
-  language: 'ru' | 'en';
-}) {
-  const text = copy[language];
-  const ai = settings === 'ai';
-  const key = 'kms-search-notice:' + member + ':' + workspace.id;
-  const [hidden, setHidden] = useState(!!localStorage.getItem(key));
-  const [saved, setSaved] = useState(false);
-  return (
-    <section className="material-view">
-      <h2>{ai ? text.aiSettings : text.workspaceSettings}</h2>
-      {workspace.role === 'owner' &&
-        (ai ? (
-          <form
-            className="form-stack"
-            onSubmit={(event) => {
-              event.preventDefault();
-              const key = String(new FormData(event.currentTarget).get('key') ?? '').trim();
-              if (!key) return;
-              localStorage.setItem('kms-demo-ai:' + member, 'connected');
-              event.currentTarget.reset();
-              setSaved(true);
-            }}
-          >
-            <label className="discovery-key">
-              {text.key}
-              <input type="password" name="key" required autoComplete="off" />
-            </label>
-            <div className="kms-actions">
-              <Button type="submit">{text.save}</Button>
-            </div>
-            {saved && <p role="status">{text.saved}</p>}
-          </form>
-        ) : (
-          <label>
-            <input
-              type="checkbox"
-              checked={!hidden}
-              onChange={(event) => {
-                if (event.target.checked) localStorage.removeItem(key);
-                else localStorage.setItem(key, 'hidden');
-                setHidden(!event.target.checked);
-              }}
-            />{' '}
-            {text.show}
-          </label>
-        ))}
-      <div className="kms-actions">
-        <Button href={searchAddress(workspace.id, state)} variant="secondary">
-          {text.back}
-        </Button>
-      </div>
-    </section>
-  );
 }
 
 export function WorkspaceSearch({
@@ -99,6 +34,8 @@ export function WorkspaceSearch({
   onSubmit: (q: string) => void;
 }) {
   const router = useRouter();
+  const openSettings = useOpenSettings();
+  const settings = useSettingsSection();
   const text = copy[language];
   const returnUrl = searchAddress(workspace.id, state);
   const returnKey = member + ':' + returnUrl;
@@ -110,6 +47,19 @@ export function WorkspaceSearch({
   const { results, loading } = run;
   const noticeKey = 'kms-search-notice:' + member + ':' + workspace.id;
   const [noticeHidden, hideNotice] = useState(() => !!localStorage.getItem(noticeKey));
+  // Settings › Модуль НРИ can show the notice again; read the choice when the window closes.
+  // AI and reference settings can change while Settings is open: search again when it closes (S12-B12).
+  const settingsWereOpen = useRef(false);
+  useLayoutEffect(() => {
+    if (settings) settingsWereOpen.current = true;
+    else {
+      hideNotice(!!localStorage.getItem(noticeKey));
+      if (settingsWereOpen.current) {
+        settingsWereOpen.current = false;
+        run.rerun();
+      }
+    }
+  }, [settings, noticeKey]);
   const local = results?.local.results ?? [];
   const references = results?.references ?? [];
   const tagged = (hits: SearchHit[]) => hits.filter((hit) => !state.tag || hit.tag === state.tag);
@@ -261,7 +211,7 @@ export function WorkspaceSearch({
       </div>
       {editor && ai && ai !== 'available' && (
         <Notice tone="warning" title={text.ai}>
-          <Button variant="text" href={searchAddress(workspace.id, state, 'ai')}>
+          <Button variant="text" hasPopup="dialog" onClick={() => openSettings('ai')}>
             {text.connect}
           </Button>
         </Notice>
@@ -272,7 +222,7 @@ export function WorkspaceSearch({
         workspace.template === 'ttrpg' && (
           <Notice tone="warning" title={text.unconfigured}>
             <div className="kms-actions">
-              <Button variant="text" href={searchAddress(workspace.id, state, 'references')}>
+              <Button variant="text" hasPopup="dialog" onClick={() => openSettings('module')}>
                 {text.settings}
               </Button>
               <Button

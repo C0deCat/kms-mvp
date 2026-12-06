@@ -22,6 +22,11 @@ export const scenarioFlags = [
   'recognition-fail',
   'audio-action-fail',
   'recap-save-fail',
+  'team',
+  'ai-key-invalid',
+  'ai-unreachable',
+  'settings-fail',
+  'export-fail',
 ] as const;
 
 export type ScenarioFlag = (typeof scenarioFlags)[number];

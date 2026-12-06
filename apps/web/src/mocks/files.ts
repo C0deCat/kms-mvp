@@ -26,6 +26,9 @@ export type StoredFile = {
   grants?: Partial<Record<AccountId, FileAccess>>;
   owner: AccountId;
   blob?: Blob;
+  /** A seeded image's own source, for board previews. */
+  src?: string;
+  alt?: string;
   folder?: string;
   kind?: FileKind;
   size?: number;

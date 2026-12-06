@@ -1,7 +1,7 @@
 import { note } from './notes';
 import { z } from 'zod';
 
-export const accountId = z.enum(['owner', 'boris', 'anya', 'wrong']);
+export const accountId = z.enum(['owner', 'boris', 'anya', 'wrong', 'oleg']);
 export const account = z.object({ id: accountId, name: z.string(), email: z.email() });
 export const role = z.enum(['owner', 'member']);
 export const workspaceTemplate = z.enum(['blank', 'ttrpg']);
@@ -75,6 +75,8 @@ export const apiError = z.object({
     'expired',
     'create-failed',
     'conflict',
+    'rejected',
+    'unreachable',
   ]),
   knownWorkspace: z.string().optional(),
   lostEdits: z.boolean().optional(),
@@ -105,3 +107,5 @@ export type ApiFailure = z.infer<typeof apiError>;
 export * from './discovery';
 export * from './notes';
 export * from './files';
+export * from './boards';
+export * from './settings';
