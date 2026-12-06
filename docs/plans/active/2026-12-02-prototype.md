@@ -10,7 +10,7 @@ Acceptance of the whole plan:
 - the Prototype column of the [design status](../../design/screens.md#design-status) is Ready for every screen;
 - the desktop parts of the [MVP validation scenarios](../../product/mvp-validation.md) run end to end.
 
-Each phase closes after the following checks and records are complete. [ADR 0061](../../decisions/0061-prototype-phase-design-acceptance.md) · [ADR 0062](../../decisions/0062-prototype-browser-and-interaction-evidence.md)
+Each phase starts with its acceptance record, collected with [`$collect-requirements`](../../../.agents/skills/collect-requirements/SKILL.md) and agreed with the user, as described in the [prototype overview](../../prototype/README.md#phase-acceptance-record). From Phase 7, the phase review and verdict cite its criterion IDs. Each phase closes after the following checks and records are complete. [ADR 0061](../../decisions/0061-prototype-phase-design-acceptance.md) · [ADR 0062](../../decisions/0062-prototype-browser-and-interaction-evidence.md)
 
 - `tsc`, lint, and Vitest pass. Run Playwright and resolve any failures or record them as deferred findings under the criteria below.
 - Compare the running prototype with approved local artboards and established interface conventions for each affected screen, state, and transition. Use comparable roles, data, and viewports and check KMS Catalog components, layout, copy, states, and interaction patterns. If the phase has no user-facing changes, record visual comparison as `N/A` with a reason.

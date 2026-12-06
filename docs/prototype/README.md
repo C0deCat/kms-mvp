@@ -49,6 +49,10 @@ Open `/w/campaign/page/session-14?scenario=owner` and follow the recording place
 
 Use `no-ai`, `helper-offline`, `ocr-fail`, `recognition-fail`, `audio-action-fail`, and `recap-save-fail` to exercise recovery. The mock upload queue and processing state use browser-local IndexedDB. The actual local helper installer, device detection, and pairing remain release checks under `S10-B2`.
 
+## Phase Acceptance Record
+
+Each phase starts by collecting its acceptance record with [`$collect-requirements`](../../.agents/skills/collect-requirements/SKILL.md) in the [prototype plan](../plans/active/2026-12-02-prototype.md), as a subsection for that phase ([ADR 0067](../decisions/0067-specialist-input-to-task-acceptance.md)). The record reuses the registry IDs of the phase. It adds every action, state and return path the approved boards show for the affected screens, the open findings assigned to the phase, and the comparison and browser evidence that [ADR 0061](../decisions/0061-prototype-phase-design-acceptance.md) and [ADR 0062](../decisions/0062-prototype-browser-and-interaction-evidence.md) require. The phase verdict cites the record's criterion IDs.
+
 ## Specified Behavior and Tests
 
 The [specified behavior registry](specified-behaviors.md) lists every desktop `SPECIFIED` item with an ID, its GOST subclauses, how it is checked, and its phase. A test title starts with the ID. One item can have several tests. A `manual` item is walked through in the prototype and recorded with a Playwright trace or video. A `release` item stays `SPECIFIED`.

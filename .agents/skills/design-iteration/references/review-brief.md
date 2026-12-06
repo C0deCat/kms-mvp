@@ -18,16 +18,19 @@ Components are in design/system/project/components/.
 
 The previous accepted version is commit <baseline>. Compare where a step changed.
 
-Acceptance criteria:
-1. <criterion from the plan, observable on the boards>
-2. <…>
-N. General: no content taller than its frame; no clipped, wrapped or overlapping elements except intended overlays and hints;
+The acceptance record is in <plan path>, section <section>. Its criteria, with their IDs and sources:
+<ID>: <criterion> (source: <source>; verification: <method>)
+<…>
+General (G): no content taller than its frame; no clipped, wrapped or overlapping elements except intended overlays and hints;
    copy consistent with the glossary and the ADRs; controls are KMS Catalog components; visible WCAG 2.2 AA concerns
    (contrast, target size, focus, names of icon-only controls).
 
-Report each finding with: board, severity (blocking or minor), the criterion, the observation, and a suggested fix.
-Then list the criteria that pass, and give a verdict: accepted, or not accepted with the blocking findings.
+Report each finding with: board, severity (blocking or minor), the criterion ID, the observation, and a suggested fix.
+You may challenge coverage. If a binding source (an approved board, a specified behavior, an applicable GOST subclause in
+.agents/skills/iso-9241-dialogue-review/references/checklist.md, an ADR) applies to this scope but the record leaves it out,
+report it as a missed obligation with its source. Report optional improvements separately as recommendations.
+Then list the criterion IDs that pass, and give a verdict: accepted, or not accepted with the blocking findings.
 Keep it under 600 words.
 ```
 
-After the review, record the findings, what you fixed and what you kept open in the iteration record's «Independent review» part.
+After the review, record the findings, what you fixed and what you kept open in the iteration record's «Independent review» part. Add each missed obligation the reviewer found to the acceptance record with its source, and recheck the affected boards.

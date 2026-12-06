@@ -11,12 +11,13 @@ Every agent runs a design iteration the same way ([ADR 0040](../../../docs/decis
 
 1. Read the screen's row in the [screen map](../../../docs/design/screens.md), its last iteration record in `docs/design/iterations/`, the open findings, and the ADRs the change touches.
 2. Note the baseline: the last accepted commit for the screen, from its iteration record or `git log -- design/canvas/project/<board>` (phone boards: `design/canvas-phone/project/<board>`).
-3. Write or update the milestone plan in `docs/plans/active/`. Include the task, the acceptance criteria, the affected boards, and the next step. Draft it in your runtime's planner if you have one, but the repository file is the plan. List a new plan in the [plans index](../../../docs/plans/README.md).
-4. Record every decision the user makes in chat as an ADR before building on it.
+3. Write or update the milestone plan in `docs/plans/active/`. Include the affected boards and the next step. Draft it in your runtime's planner if you have one, but the repository file is the plan. List a new plan in the [plans index](../../../docs/plans/README.md).
+4. Run `$collect-requirements` to write the iteration's acceptance record in the plan: the scenarios, the applicable GOST subclauses as criteria, the approved boards and specified behavior it must keep, and the open findings it closes. Agree the record with the user before building.
+5. Record every decision the user makes in chat as an ADR before building on it.
 
 ## 2. Shaping
 
-Run `$impeccable` on the scenario before building. Typical commands are `shape` for a new screen or state, `critique` or `audit` for a revision, and `clarify` for copy. It reads [PRODUCT.md](../../../PRODUCT.md). Note each command and its main outcome for the `## Shaping` section of the iteration record. If you skip it, say why there.
+Run `$impeccable` on the scenario before building. Typical commands are `shape` for a new screen or state, `critique` or `audit` for a revision, and `clarify` for copy. It reads [PRODUCT.md](../../../PRODUCT.md). Note each command and its main outcome for the `## Shaping` section of the iteration record. If you skip it, say why there. Design choices the user agrees with become criteria in the acceptance record, with `$impeccable` as their source. Other suggestions stay recommendations.
 
 ## 3. Components First
 
@@ -45,18 +46,19 @@ List the controls and patterns the boards need, and find each one in KMS Catalog
 
 ## 6. Independent Review
 
-Required for changes to end-to-end flows, permissions or navigation, and recommended for any new screen. Give a separate reviewer (another agent, a subagent or a person) the brief in [review-brief.md](references/review-brief.md), filled in. Don't add your own conclusions to it. Fix the blocking findings, and fix or record the minor ones. Then reshoot the boards.
+Required for changes to end-to-end flows, permissions or navigation, and recommended for any new screen. Give a separate reviewer (another agent, a subagent or a person) the brief in [review-brief.md](references/review-brief.md), filled in with the record's criteria. Don't add your own conclusions to it. Fix the blocking findings, and fix or record the minor ones. Add any missed obligation the reviewer reports to the record with its source. Then reshoot the boards.
 
 ## 7. Acceptance
 
-Run `$iso-9241-dialogue-review` on the local renders. Name the reviewed commit and the baseline commit. If the verdict is Changes Required, fix and repeat from step 5.
+Run `$iso-9241-dialogue-review` on the local renders against the acceptance record. Name the reviewed commit and the baseline commit. If the verdict is Changes Required, fix and repeat from step 5.
 
 ## 8. Records
 
 1. **Iteration record.**
    - The first iteration of a screen gets a new file, `docs/design/iterations/YYYY-MM-DD-<topic>.md`.
    - A later iteration of the same screen appends a `## Second iteration: <topic>` (Third, and so on) section to that file, with the same parts.
-   - Parts: scenario and baseline, links and scope, `## Shaping`, decisions with ADR links, independent review, specified behaviour, verdict, open findings.
+   - Parts: scenario and baseline, a link to the acceptance record, links and scope, `## Shaping`, decisions with ADR links, independent review, specified behaviour, verdict with criterion IDs, open findings.
+   - Label each change found after the record was agreed as a defect, missed obligation, scope change or recommendation, as `$collect-requirements` describes.
    - Link boards with the canvas fragments `#page-…` and `#artboard-…`.
 2. **Other documents.** Update:
    - the Design Status table and the summary in the [screen map](../../../docs/design/screens.md);
