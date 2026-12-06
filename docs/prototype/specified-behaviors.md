@@ -206,7 +206,7 @@ The [later user review](../decisions/0065-page-database-acceptance-follow-up.md)
 | S12-B10 | The account menu opens Аккаунт and KMS, and «Настройки» in the sidebar opens Общие, on every workspace screen. Экспорт is owner only, Модуль НРИ only with the module. The section is kept in the URL. | 4.5.7 | auto | 7 |
 | S12-B11 | The AI connection shows the empty, compatible, checking, rejected, unreachable and connected states, with «Отмена» and the «Отключить AI?» confirmation. | 4.4.3, 4.8.3 | auto | 7 |
 | S12-B12 | Every «Подключить AI» pointer opens Аккаунт › Доступ к AI, and closing returns to the same query, file or transcript. The connection changes AI states on those screens. | 4.5.7, 4.7.3 | auto | 7 |
-| S12-B13 | The language is saved per account and English applies where it exists. The prototype has no theme setting (F-56). Helper devices show status and «Отключить», and a new pairing appears in the list. | 4.9.1 | auto | 7 |
+| S12-B13 | The language is saved per account and English applies where it exists. The «Тема» row is shown without its function (F-56). Helper devices show status and «Отключить», and a new pairing appears in the list. | 4.9.1 | auto | 7 |
 | S12-B14 | Renaming the workspace shows «Изменения сохранены» and the new name in the switcher, sidebar and heading. «Отмена» discards. | 4.4.3 | auto | 7 |
 | S12-B15 | The owner invites with address validation, cancels pending invitations and revokes access after a confirmation that keeps notes. | 4.8.1, 4.8.10 | auto | 7 |
 | S12-B16 | Saved file rules change the effective access of files without their own setting and the folder visibility for members in Files. | 4.3.4 | auto | 7 |
