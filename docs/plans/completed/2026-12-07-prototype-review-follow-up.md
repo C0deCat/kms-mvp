@@ -23,7 +23,7 @@ Constraints: the «@» page picker and the record, view, quote and file pickers 
 
 ## Current State
 
-Latest verified commit `9eef39e`, with the popover reposition fix on top of it. F-58, F-59 and F-60 are closed in the [open findings](../open-findings.md) and the note page, GM board and workspace home iteration records. A final full run on the last commit confirms the suite.
+Complete. Latest verified commit `1394ed5`: the full run passed 347 of 347 tests in Chromium and Firefox, and the regenerated [acceptance matrix](../../prototype/acceptance-matrix.md) shows F-58, F-59 and F-60 as PASS. The findings are closed in the [open findings](../open-findings.md) and the note page, GM board and workspace home iteration records.
 
 ## Decision Log
 
@@ -36,4 +36,4 @@ Latest verified commit `9eef39e`, with the popover reposition fix on top of it. 
 
 ## Next Step
 
-Record the final full run and `npm run e2e:matrix`, then move this plan to `completed/`.
+None. The next prototype review reopens work through a new plan.

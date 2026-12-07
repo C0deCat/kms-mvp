@@ -95,7 +95,7 @@ Dialogue acceptance against GOST R ISO 9241-110-2016: 4.4.3, 4.5.4, 4.7.6, 4.8.1
 
 ## Prototype follow-up: sidebar footer (F-59)
 
-The user noticed on 2026-12-07 a double divider above «Настройки». The workspace sidebar passed a `SidebarFooter` into `Sidebar`'s `footer`, which already wraps it in `.kms-sidebar__footer`, so two borders and two paddings stacked. The criteria are the F-59 row of the [follow-up plan](../../plans/active/2026-12-07-prototype-review-follow-up.md#task-and-acceptance). The sidebar now passes the footer contents, as the boards show: one footer, one divider. `f59.spec.ts` passes in Chromium and Firefox, and the preview shows the single divider.
+The user noticed on 2026-12-07 a double divider above «Настройки». The workspace sidebar passed a `SidebarFooter` into `Sidebar`'s `footer`, which already wraps it in `.kms-sidebar__footer`, so two borders and two paddings stacked. The criteria are the F-59 row of the [follow-up plan](../../plans/completed/2026-12-07-prototype-review-follow-up.md#task-and-acceptance). The sidebar now passes the footer contents, as the boards show: one footer, one divider. `f59.spec.ts` passes in Chromium and Firefox, and the preview shows the single divider.
 
 Dialogue acceptance against GOST R ISO 9241-110-2016: 4.4.5 PASS. No regressions against the accepted artboards.
 

@@ -10,10 +10,10 @@ Execution plans for work that spans sessions, in the spirit of versioned plans t
 ## Active
 
 - [KMS MVP design](active/2026-11-27-kms-mvp-design.md)
-- [Prototype review follow-up](active/2026-12-07-prototype-review-follow-up.md)
 
 ## Completed
 
+- [Prototype review follow-up](completed/2026-12-07-prototype-review-follow-up.md)
 - [Desktop prototype](completed/2026-12-02-prototype.md)
 - [Create the collect-requirements skill](completed/2026-12-05-collect-requirements.md)
 - [Phone layout](completed/2026-12-02-phone-layout.md)
