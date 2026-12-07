@@ -97,3 +97,11 @@ The Phase 5 review compares the desktop prototype with the approved Screen 4 tab
 The implementation uses the existing live workspace sidebar and seeded material names. The review found overlapping labels in the first prototype table capture. Explicit column widths and label overflow were corrected before the repeat check. The independent review also led to applying the same privacy projection to direct Session reads and suppressing inaccessible legacy filter values. Phone gestures and interactions remain specified for the phone release.
 
 **Verdict: Accepted.** S04-B1 through S04-B8 passed in Chromium and Firefox. The desktop prototype is Ready.
+
+## Phase 8 follow-up: F-46
+
+The record heading is the title field in the side peek and the full record, through the `titleEditable` props of `RecordPeek` ([ADR 0046](../../decisions/0046-side-peek-half-screen-page.md)). It writes through the record's properties, which autosave, so the separate «Название записи» field is gone and a rename keeps the draft across «Открыть как страницу». A reader gets the plain heading. The backlinks heading in the peek keeps the Catalog size (F-49). The `F-46` and `F-49` tests pass in Chromium and Firefox, and `f46-peek-title.png` is in `test-results/phase-8-evidence/`. F-47 and F-48 belong to the MVP.
+
+Dialogue acceptance against GOST R ISO 9241-110-2016: 4.5.7 and 4.7.6 PASS. No regressions against the accepted artboards.
+
+**Verdict: Accepted.** Record Database is Ready.

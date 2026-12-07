@@ -27,6 +27,8 @@ import { blockMime, copyToken, pastedBlock } from './references';
 import { SessionProperties } from './session';
 import { RecordFilters } from '../records/filter';
 import { columnsFor, recordProperties, sessionFilter } from '../records/model';
+import type { EditorView } from '@tiptap/pm/view';
+import { TextSelection } from '@tiptap/pm/state';
 import { useNoteSave } from './save';
 import { NoteText } from './text';
 import './styles.css';
@@ -147,6 +149,29 @@ export function NoteEditor({
   const { document: data, blocks, latest } = save;
   const query = useQueryClient();
   const editable = data.canEdit;
+  // F-46: the heading is the title field. A page saves its title on commit; a Session page writes
+  // through its record fields, which autosave like its other properties.
+  const [liveTitle, setLiveTitle] = useState(title);
+  const [shownTitle, setShownTitle] = useState(title);
+  if (shownTitle !== title) {
+    setShownTitle(title);
+    setLiveTitle(title);
+  }
+  const sessionTitle = useRef<(title: string) => void>(undefined);
+  const [renameFailed, setRenameFailed] = useState(false);
+  const titleEditable =
+    editable && !embedded && (data.session === undefined || workspace.role === 'owner');
+  async function rename(next: string) {
+    setRenameFailed(false);
+    try {
+      await request(path + '/title', created, { method: 'PUT', body: { title: next } });
+      void query.invalidateQueries({ queryKey: ['workspace'] });
+      void query.invalidateQueries({ queryKey: ['material', workspace.id, id] });
+      setAnnouncement('Название сохранено');
+    } catch {
+      setRenameFailed(true);
+    }
+  }
   useEffect(() => {
     onSaveState?.(editable && !save.error ? save.state : undefined);
   }, [editable, onSaveState, save.error, save.state]);
@@ -165,6 +190,9 @@ export function NoteEditor({
   const tailId = editable ? (savedTail?.id ?? draftTail.id) : undefined;
   const [focused, setFocused] = useState(() => blocks.find(textBlock)?.id);
   const [popup, setPopup] = useState<Popup>();
+  // The slash and the typed query stay visible in the block while the insert menu is open (F-45).
+  // They are shown, not saved: Escape keeps them as text, a chosen block or Backspace removes them.
+  const [slashQuery, setSlashQuery] = useState('');
   const dragged = useRef<string>(undefined);
   const [drop, setDrop] = useState<{ id: string; after: boolean }>();
   const [access, setAccess] = useState(false);
@@ -183,7 +211,6 @@ export function NoteEditor({
   const trigger = useRef<HTMLElement | null>(null);
   const fileField = useRef<HTMLInputElement>(null);
   const fileAnchor = useRef<string | undefined>(undefined);
-  const fileButton = useRef<HTMLButtonElement>(null);
   const popover = useRef<HTMLDivElement>(null);
 
   const href = (target: string) => address(materialPath(workspace.id, target));
@@ -214,7 +241,13 @@ export function NoteEditor({
         remaining -= node.textContent?.length ?? 0;
         node = walker.nextNode();
       }
-      if (node) window.getSelection()?.collapse(node, remaining);
+      // Firefox lets ProseMirror restore its own selection on focus, so the caret is set through the editor
+      // that Tiptap attaches to its element; the DOM selection is the fallback.
+      const view = (text as HTMLElement & { editor?: { view: EditorView } }).editor?.view;
+      if (view && node) {
+        const position = view.posAtDOM(node, remaining);
+        view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, position)));
+      } else if (node) window.getSelection()?.collapse(node, remaining);
       else window.getSelection()?.collapse(text, 0);
     });
   }
@@ -304,6 +337,7 @@ export function NoteEditor({
       setSource('npc');
       setLinkedFilter(sessionFilter(data.session ? id : undefined));
     }
+    setSlashQuery('');
     setPopup({ type, id: target, at });
   }
 
@@ -405,11 +439,6 @@ export function NoteEditor({
   function onKey(event: KeyboardEvent<HTMLDivElement>, item: NoteBlock) {
     const target = (event.target as HTMLElement).closest<HTMLElement>('[data-note-text]');
     if (!target) return;
-    if (event.key === 'Tab' && !event.shiftKey && fileButton.current) {
-      event.preventDefault();
-      fileButton.current.focus();
-      return;
-    }
     const selection = window.getSelection();
     let at = item.text.length;
     if (selection?.focusNode && target.contains(selection.focusNode)) {
@@ -575,6 +604,12 @@ export function NoteEditor({
           insertMenu
           empty="Нет такого блока"
           spaceCloses
+          onQuery={setSlashQuery}
+          onClear={
+            popup.at === undefined
+              ? undefined
+              : () => close(item.id, popup.at)
+          }
           accept={selectInsert}
           close={(value) => {
             if (popup.at !== undefined) insertText(item.id, popup.at, '/' + value);
@@ -611,7 +646,7 @@ export function NoteEditor({
       return (
         <InsertField
           title="Вложенная страница"
-          label="Название страницы"
+          label="Название вложенной страницы"
           action="Создать страницу"
           error="Не удалось создать страницу."
           cancel={() => close()}
@@ -661,6 +696,8 @@ export function NoteEditor({
       return (
         <InsertFile
           workspace={workspace.id}
+          privateFile={privateFile}
+          setPrivateFile={setPrivateFile}
           cancel={() => close()}
           upload={() => {
             if (upload?.state === 'sending') return;
@@ -904,14 +941,21 @@ export function NoteEditor({
       )}
       {!embedded && (
         <PageHeader
-          title={title}
+          title={liveTitle}
+          titleEditable={titleEditable}
+          titleLabel={data.session !== undefined ? 'Название сессии' : 'Название страницы'}
+          onTitleChange={(next) => {
+            setLiveTitle(next);
+            if (data.session !== undefined && next.trim()) sessionTitle.current?.(next);
+          }}
+          onTitleCommit={data.session !== undefined ? undefined : (next) => void rename(next)}
           access={false}
           menu={false}
           save={editable && !save.error ? save.state : undefined}
           breadcrumbs={[
             { text: workspace.name, href: address(homePath(workspace.id)) },
             ...(parent ? [{ text: parent.title, href: href(parent.id) }] : []),
-            { text: title },
+            { text: liveTitle },
           ]}
           actions={
             <>
@@ -962,7 +1006,14 @@ export function NoteEditor({
           workspace={workspace}
           id={id}
           editable={editable && workspace.role === 'owner'}
+          titleChannel={sessionTitle}
         />
+      )}
+      {renameFailed && (
+        <p role="alert">
+          Не удалось сохранить название.{' '}
+          <Button onClick={() => void rename(liveTitle)}>Повторить</Button>
+        </p>
       )}
       {access && (
         <NoteAccessPanel
@@ -1075,7 +1126,18 @@ export function NoteEditor({
                     <h2 className="note-semantic-heading">{item.text}</h2>
                   )}
                   <NoteText
-                    block={item}
+                    block={
+                      popup?.type === 'insert' && popup.id === item.id && popup.at !== undefined
+                        ? {
+                            ...item,
+                            text:
+                              item.text.slice(0, popup.at) +
+                              '/' +
+                              slashQuery +
+                              item.text.slice(popup.at),
+                          }
+                        : item
+                    }
                     active={
                       (
                         editorBlocks.find(
@@ -1164,26 +1226,6 @@ export function NoteEditor({
       </div>
       {editable && (
         <div className="note-footer">
-          <button
-            type="button"
-            className="note-row"
-            ref={fileButton}
-            disabled={upload?.state === 'sending'}
-            onClick={() => {
-              fileAnchor.current = undefined;
-              fileField.current?.click();
-            }}
-          >
-            Прикрепить файл
-          </button>
-          <label>
-            <input
-              type="checkbox"
-              checked={privateFile}
-              onChange={(event) => setPrivateFile(event.target.checked)}
-            />{' '}
-            Личный файл
-          </label>
           <input
             aria-label="Выбрать файл"
             type="file"
@@ -1207,8 +1249,9 @@ export function NoteEditor({
               onRetry={() => fileField.current?.click()}
               onRemove={() => {
                 setUpload(undefined);
+                const anchor = fileAnchor.current;
                 fileAnchor.current = undefined;
-                fileButton.current?.focus();
+                if (anchor) focusBlock(anchor);
               }}
             />
           )}

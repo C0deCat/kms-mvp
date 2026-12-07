@@ -13,6 +13,8 @@ export function RecordFields({
   onSave,
   onAdd,
   onSaveState,
+  titleChannel,
+  onTitle,
 }: {
   row: RecordRow;
   titleLabel?: string;
@@ -23,6 +25,9 @@ export function RecordFields({
   onSave: (row: RecordRow, previous: RecordRow) => Promise<void>;
   onAdd?: (label: string) => void;
   onSaveState?: (state?: 'saved' | 'saving' | 'offline') => void;
+  /** With a channel the title is edited in the visible heading, which writes through it (F-46). */
+  titleChannel?: { current?: (title: string) => void };
+  onTitle?: (title: string) => void;
 }) {
   const [draft, setDraft] = useState(row);
   const [status, setStatus] = useState('Сохранено');
@@ -100,6 +105,17 @@ export function RecordFields({
     return () => window.clearTimeout(timer.current);
   });
 
+  useEffect(() => {
+    if (!titleChannel) return;
+    titleChannel.current = (title) => change({ ...latest.current, title });
+    return () => {
+      titleChannel.current = undefined;
+    };
+  });
+  useEffect(() => {
+    onTitle?.(draft.title);
+  }, [draft.title, onTitle]);
+
   function change(next: RecordRow) {
     latest.current = next;
     setDraft(next);
@@ -109,7 +125,7 @@ export function RecordFields({
   return (
     <div className="record-fields">
       {draft.number && <p className="kms-note">№ {draft.number}</p>}
-      {editable && (
+      {editable && !titleChannel && (
         <Field
           label={titleLabel}
           value={draft.title}

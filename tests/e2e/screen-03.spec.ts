@@ -15,17 +15,36 @@ test('S03-S1 keyboard moves between blocks and restores focus after the menu', a
   await page.keyboard.press('Alt+Shift+ArrowUp');
   await expect(blocks.first()).toContainText('Соляные ворота');
   await expect(blocks.first()).toBeFocused();
+  // Tab leaves the page body; F-51 removed the persistent file controls that used to come next.
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('button', { name: 'Прикрепить файл' })).toBeFocused();
+  await expect(blocks.first()).not.toBeFocused();
+  expect(
+    await page.evaluate(() => !!document.activeElement?.closest('[data-note-text]')),
+  ).toBe(false);
 });
 
-test('S03-S2 slash combobox filters, inserts and preserves a cancelled slash', async ({ page }) => {
+test('S03-S2 @firefox slash combobox filters, inserts and preserves a cancelled slash', async ({ page }) => {
   await page.goto(world + '?scenario=owner');
   const note = page.getByRole('textbox', { name: 'Заметка', exact: true }).first();
+  const original = await note.textContent();
   await note.press('Control+Home');
   await note.press('/');
   const picker = page.getByRole('combobox', { name: 'Тип блока' });
   await expect(picker).toHaveAttribute('aria-activedescendant', /./);
+  // F-45: the slash and the query stay visible in the block while the menu is open.
+  await expect(note).toHaveText(/^\//);
+  await picker.pressSequentially('за');
+  await expect(note).toHaveText(/^\/за/);
+  await picker.press('Backspace');
+  await picker.press('Backspace');
+  await expect(note).toHaveText(/^\//);
+  await expect(picker).toBeVisible();
+  // Deleting the slash closes the menu and leaves the caret where the slash was.
+  await picker.press('Backspace');
+  await expect(picker).toBeHidden();
+  await expect(note).toBeFocused();
+  await expect(note).toHaveText(original ?? '');
+  await note.press('/');
   await picker.fill('xyz');
   await expect(page.getByText('Нет такого блока')).toBeVisible();
   await picker.press('Escape');
@@ -254,12 +273,28 @@ test('S03-S10 duplicate, convert, copy and direct block links preserve the audie
   await expect(member.getByText('Тайный ход под архивом.')).toHaveCount(0);
 });
 
-test('S03-S11 S05-B23 attachment size failure offers retry and file-level access persists', async ({
+test('S03-S11 S05-B23 F-51 @firefox attachment size failure offers retry and file-level access persists', async ({
   page,
   context,
 }, info) => {
   await page.goto(world + '?scenario=owner');
-  await page.getByRole('button', { name: 'Прикрепить файл' }).waitFor();
+  const tail = page.getByRole('textbox', { name: 'Заметка', exact: true }).last();
+  await tail.waitFor();
+  // F-51: a file reaches the page as a block from the insert menu, with its own access set there.
+  async function attach(name: string, personal: boolean) {
+    await tail.click();
+    await tail.press('End');
+    await tail.press('/');
+    await page.getByRole('combobox', { name: 'Тип блока' }).fill('Ссылка на файл');
+    await page.getByRole('combobox', { name: 'Тип блока' }).press('Enter');
+    const box = page.getByRole('checkbox', { name: 'Личный файл: видите только вы' });
+    await box.setChecked(personal);
+    const chooser = page.waitForEvent('filechooser');
+    await page.getByRole('button', { name: 'Загрузить файл' }).click();
+    await (await chooser).setFiles({ name, mimeType: 'text/plain', buffer: Buffer.from(name) });
+    await expect(page.getByRole('button', { name })).toBeVisible();
+    await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+  }
   await page.getByLabel('Выбрать файл').evaluate((element) => {
     const input = element as HTMLInputElement;
     const transfer = new DataTransfer();
@@ -276,18 +311,10 @@ test('S03-S11 S05-B23 attachment size failure offers retry and file-level access
   await chooser;
   await page.getByRole('button', { name: 'Убрать' }).click();
   await expect(page.getByText('large.pdf')).toHaveCount(0);
-  await page.getByRole('checkbox', { name: 'Личный файл' }).check();
-  await page
-    .getByLabel('Выбрать файл')
-    .setInputFiles({ name: 'private.txt', mimeType: 'text/plain', buffer: Buffer.from('private') });
-  await expect(page.getByRole('button', { name: 'private.txt' })).toBeVisible();
-  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
-  await page.getByRole('checkbox', { name: 'Личный файл' }).uncheck();
-  await page
-    .getByLabel('Выбрать файл')
-    .setInputFiles({ name: 'group.txt', mimeType: 'text/plain', buffer: Buffer.from('group') });
-  await expect(page.getByRole('button', { name: 'group.txt' })).toBeVisible();
-  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+  await attach('private.txt', true);
+  await attach('group.txt', false);
+  await expect(page.getByRole('button', { name: 'Прикрепить файл' })).toHaveCount(0);
+  await expect(page.getByRole('checkbox', { name: 'Личный файл' })).toHaveCount(0);
   const member = await context.newPage();
   await member.goto(world + '?scenario=member');
   await expect(member.getByRole('button', { name: 'group.txt' })).toBeVisible();

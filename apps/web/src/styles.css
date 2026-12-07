@@ -76,8 +76,8 @@ body {
   display: grid;
   gap: var(--space-16);
 }
-.workspace-start h2,
-.material-view h2 {
+/* Prototype headings only: Catalog headings such as the backlinks title keep their own font (F-49). */
+:where(.workspace-start, .material-view) h2:not([class*='kms-']) {
   font: 600 22px/1.25 var(--font-serif);
   margin: 0;
 }

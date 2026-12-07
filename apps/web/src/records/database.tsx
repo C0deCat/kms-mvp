@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   note,
@@ -226,6 +226,16 @@ export function RecordDatabase({
     : localRows;
   const current = [...sourceRows, ...records].find((row) => row.id === opened);
   const canEditCurrent = editable || !!current?.canEdit;
+  // The record's heading is its title field; it writes through the open record's fields (F-46).
+  const titleChannel = useRef<(title: string) => void>(undefined);
+  const [liveTitle, setLiveTitle] = useState<{ id: string; title: string }>();
+  const currentId = current?.id;
+  const trackTitle = useCallback(
+    (title: string) => {
+      if (currentId) setLiveTitle({ id: currentId, title });
+    },
+    [currentId],
+  );
   const needle = search?.trim().toLocaleLowerCase();
   const readable = (row: RecordRow, id: string) =>
     id === 'related'
@@ -901,7 +911,9 @@ export function RecordDatabase({
       {current && (
         <RecordPane
           key={current.id}
-          title={current.title}
+          title={liveTitle?.id === current.id ? liveTitle.title : current.title}
+          titleLabel={current.database === 'sessions' ? 'Название сессии' : 'Название записи'}
+          onTitleChange={canEditCurrent ? (title) => titleChannel.current?.(title) : undefined}
           expanded={expanded}
           save={
             canEditCurrent && (sessionPath ? plan.data : description.data) ? saveState : undefined
@@ -933,6 +945,8 @@ export function RecordDatabase({
                 editable={canEditCurrent}
                 onSave={update}
                 onSaveState={setMetadataSave}
+                titleChannel={titleChannel}
+                onTitle={trackTitle}
                 onAdd={(label) => storeProperty('', label)}
               />
               {plan.data?.note ? (
@@ -962,6 +976,8 @@ export function RecordDatabase({
                 editable={canEditCurrent}
                 onSave={update}
                 onSaveState={setMetadataSave}
+                titleChannel={titleChannel}
+                onTitle={trackTitle}
                 onAdd={
                   editable && current.database === source
                     ? (label) => storeProperty('', label)

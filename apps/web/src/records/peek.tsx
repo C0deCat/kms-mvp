@@ -12,8 +12,13 @@ export function RecordPane({
   onExpand,
   onClose,
   children,
+  titleLabel,
+  onTitleChange,
 }: {
   title: string;
+  /** Present when the reader may rename the record in its heading (F-46). */
+  titleLabel?: string;
+  onTitleChange?: (title: string) => void;
   expanded: boolean;
   save?: 'saving' | 'saved' | 'offline';
   expandHref?: string;
@@ -62,6 +67,9 @@ export function RecordPane({
           undefined
         }
         title={title}
+        titleEditable={!!onTitleChange}
+        titleLabel={titleLabel}
+        onTitleChange={onTitleChange}
         width={width}
         titleRef={heading}
         resizing={resizing}

@@ -45,10 +45,12 @@ export function SessionProperties({
   id,
   workspace,
   editable,
+  titleChannel,
 }: {
   id: string;
   workspace: Workspace;
   editable: boolean;
+  titleChannel?: { current?: (title: string) => void };
 }) {
   const query = useQueryClient();
   const key = recordStorageKey(workspace.id, 'sessions', getAccount()) + ':columns';
@@ -66,6 +68,7 @@ export function SessionProperties({
     <RecordFields
       row={sessionRow(entry)}
       titleLabel="Название сессии"
+      titleChannel={titleChannel}
       columns={[
         ...columnsFor('sessions', editable),
         ...custom.filter(({ id }) => id.startsWith('custom-')),

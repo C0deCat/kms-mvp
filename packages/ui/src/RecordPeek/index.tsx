@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Breadcrumbs } from '../Breadcrumbs/index';
 import { Button } from '../Button/index';
 import { Icon } from '../Icon/index';
-import { SAVE_STATES } from '../PageHeader/index';
+import { SAVE_STATES, TitleInput } from '../PageHeader/index';
 import { cx, h } from '../lib/react';
 import type { RecordPeekProps } from '../types';
 
@@ -37,7 +37,16 @@ export function RecordPeek(props: RecordPeekProps) {
         <header className={'kms-recordpeek__head'}>
           <h2 id={id}>
             <Icon name={props.icon || 'card'} size={20} color={'var(--navy)'} />
-            {props.title}
+            {props.titleEditable ? (
+              <TitleInput
+                title={props.title}
+                label={props.titleLabel}
+                onChange={props.onTitleChange}
+                onCommit={props.onTitleCommit}
+              />
+            ) : (
+              props.title
+            )}
           </h2>
           <div className={'kms-actions'}>
             {expand}
@@ -96,7 +105,16 @@ export function RecordPeek(props: RecordPeekProps) {
           ref={props.titleRef}
           tabIndex={props.titleRef ? -1 : undefined}
         >
-          {props.title}
+          {props.titleEditable ? (
+            <TitleInput
+              title={props.title}
+              label={props.titleLabel}
+              onChange={props.onTitleChange}
+              onCommit={props.onTitleCommit}
+            />
+          ) : (
+            props.title
+          )}
         </h2>
         {props.children}
       </div>

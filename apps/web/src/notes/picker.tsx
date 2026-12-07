@@ -16,6 +16,8 @@ export function Picker({
   close,
   spaceCloses,
   insertMenu,
+  onQuery,
+  onClear,
 }: {
   label: string;
   options: Choice[];
@@ -24,6 +26,10 @@ export function Picker({
   close: (value: string) => void;
   spaceCloses?: boolean;
   insertMenu?: boolean;
+  /** Mirrors the typed query, so the editor can show it after the slash in the block. */
+  onQuery?: (query: string) => void;
+  /** Backspace in an empty query deletes the trigger character and closes the menu. */
+  onClear?: () => void;
 }) {
   const [query, setQuery] = useState('');
   const [selection, setSelection] = useState(0);
@@ -89,10 +95,14 @@ export function Picker({
         value={query}
         onChange={(event) => {
           setQuery(event.target.value);
+          onQuery?.(event.target.value);
           setSelection(0);
         }}
         onKeyDown={(event) => {
-          if (event.key === 'Escape' || (spaceCloses && event.key === ' ' && !active)) {
+          if (event.key === 'Backspace' && !query && onClear) {
+            event.preventDefault();
+            onClear();
+          } else if (event.key === 'Escape' || (spaceCloses && event.key === ' ' && !active)) {
             event.preventDefault();
             close(query + (event.key === ' ' ? ' ' : ''));
           } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {

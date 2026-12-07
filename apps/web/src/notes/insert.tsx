@@ -71,11 +71,15 @@ export function InsertField({
 
 export function InsertFile({
   workspace,
+  privateFile,
+  setPrivateFile,
   cancel,
   upload,
   select,
 }: {
   workspace: string;
+  privateFile: boolean;
+  setPrivateFile: (value: boolean) => void;
   cancel: () => void;
   upload: () => void;
   select: (file: z.infer<typeof files>[number]) => void;
@@ -90,6 +94,15 @@ export function InsertFile({
       <Button variant="secondary" icon="paperclip" onClick={upload}>
         Загрузить файл
       </Button>
+      {/* A new file gets its own access, set here, before it becomes a block on the page (F-51, ADR 0031). */}
+      <label className="note-file-private">
+        <input
+          type="checkbox"
+          checked={privateFile}
+          onChange={(event) => setPrivateFile(event.target.checked)}
+        />{' '}
+        Личный файл: видите только вы
+      </label>
       <Picker
         label="Файлы пространства"
         options={(library.data ?? []).map((file) => ({

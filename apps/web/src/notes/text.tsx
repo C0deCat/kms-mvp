@@ -61,8 +61,13 @@ export function NoteText({
     if (
       editorText(editor) !== block.text ||
       editor.getJSON().content?.[0]?.type !== document.content[0]?.type
-    )
+    ) {
+      // Keep the caret where it was: replacing the content otherwise moves the editor's selection to
+      // the end, and Firefox then restores that position on focus (F-45 shows and hides the slash).
+      const from = editor.state.selection.from;
       editor.commands.setContent(document, { emitUpdate: false });
+      editor.commands.setTextSelection(Math.min(from, editor.state.doc.content.size - 1));
+    }
   }, [block.kind, block.text, editor]);
 
   useEffect(() => {

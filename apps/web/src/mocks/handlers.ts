@@ -325,6 +325,32 @@ export const handlers = [
       );
     });
   }),
+  // F-46: a page is renamed through its visible heading.
+  http.put('/api/workspaces/:id/pages/:pageId/title', async ({ request, params }) => {
+    const input = z.object({ title: z.string() }).safeParse(await request.json());
+    if (!input.success || !input.data.title.trim() || input.data.title.length > 150)
+      return failure(400, { code: 'invalid' });
+    return run(request, (db, account, flags) => {
+      const target = db.workspaces[String(params.id)];
+      const membership = access(target, account, true);
+      if (membership instanceof Response) return membership;
+      const id = String(params.pageId);
+      const entry = target.materials.find((item) => item.id === id && item.category === 'pages');
+      if (!account || !entry || !canOpen(db, target, id, account))
+        return failure(404, { code: 'missing' });
+      const projection = noteProjection(
+        db,
+        target,
+        id,
+        account,
+        flags.has('pdf-denied'),
+        flags.has('reference-unconfigured'),
+      );
+      if (!projection.canEdit) return failure(403, { code: 'denied' });
+      entry.title = input.data.title.trim();
+      return HttpResponse.json({ id, title: entry.title });
+    });
+  }),
   http.put('/api/workspaces/:id/pages/:pageId/access', async ({ request, params }) => {
     const settings = noteSettings.safeParse(await request.json());
     if (!settings.success) return failure(400, { code: 'invalid' });

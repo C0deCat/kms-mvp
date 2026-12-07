@@ -1,3 +1,4 @@
+import * as React from 'react';
 import { Breadcrumbs } from '../Breadcrumbs/index';
 import { Button } from '../Button/index';
 import { Icon } from '../Icon/index';
@@ -11,14 +12,74 @@ export var SAVE_STATES = {
   offline: { icon: 'cloudOff', text: 'Нет связи. Изменения сохранятся, когда она вернётся' },
 };
 
+/**
+ * The title text of a heading, edited in place: the heading stays a heading and holds the field,
+ * so there is no second title input. Enter and leaving the field commit; Escape restores the title.
+ */
+export function TitleInput(props: {
+  title?: string;
+  label?: string;
+  placeholder?: string;
+  onChange?: (value: string) => void;
+  onCommit?: (value: string) => void;
+}) {
+  var initial = React.useRef(props.title || '');
+  return (
+    <input
+      className={'kms-titleinput'}
+      aria-label={props.label || 'Название'}
+      placeholder={props.placeholder}
+      maxLength={150}
+      {...(props.onChange
+        ? { value: props.title || '', onChange: (event: React.ChangeEvent<HTMLInputElement>) => props.onChange?.(event.target.value) }
+        : { defaultValue: props.title })}
+      onFocus={function (event) {
+        initial.current = event.currentTarget.value;
+      }}
+      onKeyDown={function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          event.currentTarget.blur();
+        } else if (event.key === 'Escape') {
+          props.onChange?.(initial.current);
+          event.currentTarget.value = initial.current;
+          event.currentTarget.blur();
+        }
+      }}
+      onBlur={function (event) {
+        var value = event.currentTarget.value.trim();
+        if (!value) {
+          props.onChange?.(initial.current);
+          event.currentTarget.value = initial.current;
+          return;
+        }
+        if (value !== initial.current) props.onCommit?.(value);
+      }}
+    />
+  );
+}
+
 export function PageHeader(props: PageHeaderProps) {
   var save = props.save ? SAVE_STATES[props.save] : null;
   var boardLayout = props.layout === 'board';
   var title = (
     <h1
-      className={cx('kms-pagetitle', props.placeholder && !props.title && 'kms-pagetitle--empty')}
+      className={cx(
+        'kms-pagetitle',
+        props.placeholder && !props.title && !props.titleEditable && 'kms-pagetitle--empty',
+      )}
     >
-      {props.title || props.placeholder}
+      {props.titleEditable ? (
+        <TitleInput
+          title={props.title}
+          label={props.titleLabel}
+          placeholder={props.placeholder}
+          onChange={props.onTitleChange}
+          onCommit={props.onTitleCommit}
+        />
+      ) : (
+        props.title || props.placeholder
+      )}
     </h1>
   );
   var breadcrumbs = props.breadcrumbs ? <Breadcrumbs items={props.breadcrumbs} /> : null;

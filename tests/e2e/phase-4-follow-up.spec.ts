@@ -100,7 +100,7 @@ test('S03-S2 empty block and grouped commands insert lists, a citation, pages an
   await page.getByRole('button', { name: 'Вставить цитату' }).click();
   await expect(page.locator('blockquote')).toContainText('Short Rest');
   await insert('Вложенная страница');
-  await page.getByLabel('Название страницы').fill('Документы порта');
+  await page.getByLabel('Название вложенной страницы').fill('Документы порта');
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await expect(page.getByRole('link', { name: 'Документы порта' }).first()).toBeVisible();
   await insert('Ссылка на страницу');

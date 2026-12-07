@@ -457,6 +457,13 @@ export interface PageHeaderProps {
   breadcrumbs?: { text: string; href?: string }[];
   title?: string;
   placeholder?: string;
+  /** Edit the title in place inside the heading. */
+  titleEditable?: boolean;
+  /** Accessible name of the title field, such as «Название страницы». */
+  titleLabel?: string;
+  onTitleChange?: (value: string) => void;
+  /** Called with the trimmed title on Enter or blur when it changed and is not empty. */
+  onTitleCommit?: (value: string) => void;
   meta?: React.ReactNode | (string | { text: string; href?: string })[];
   save?: 'saved' | 'saving' | 'offline';
   access?: boolean;
@@ -1413,6 +1420,13 @@ export interface PropertyListProps {
 /** `layout="split"` is the half-screen editable record page with a resize separator (ADR 0046). `width` is a percentage of the window, 30 to 70. */
 export interface RecordPeekProps {
   title: string;
+  /** Edit the title in place inside the heading. */
+  titleEditable?: boolean;
+  /** Accessible name of the title field, such as «Название страницы». */
+  titleLabel?: string;
+  onTitleChange?: (value: string) => void;
+  /** Called with the trimmed title on Enter or blur when it changed and is not empty. */
+  onTitleCommit?: (value: string) => void;
   icon?: string;
   layout?: 'card' | 'split';
   width?: number;
@@ -1685,7 +1699,7 @@ export declare function Notice(props: NoticeProps): import("react").JSX.Element;
 
 export declare function Breadcrumbs(props: BreadcrumbsProps): import("react").JSX.Element;
 
-export declare function PageHeader(props: PageHeaderProps): import("react").JSX.Element;
+export declare function PageHeader(props: PageHeaderProps): React.JSX.Element;
 
 export declare function Block(props: BlockProps): import("react").JSX.Element;
 
