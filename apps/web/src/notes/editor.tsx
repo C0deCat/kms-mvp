@@ -322,6 +322,13 @@ export function NoteEditor({
     if (popup?.type !== 'insert' && slashRef.current) setSlash(undefined);
   }, [popup]);
 
+  // The block under an open popup can move without a resize or a scroll, for example when the typed slash
+  // replaces an empty block's hint, so the popup follows it after every render (F-58).
+  useLayoutEffect(() => {
+    if (popup && popover.current && trigger.current?.isConnected)
+      positionNotePopover(popover.current, trigger.current);
+  });
+
   function patch(target: string, changes: Partial<NoteBlock>, immediate = false) {
     if (target === draftTail.id && !latest.current.some((item) => item.id === target)) {
       const next = { ...draftTail, ...changes };

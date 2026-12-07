@@ -113,3 +113,19 @@ test('F-58 @firefox the insert menu has one scroll area with the query line and 
   await expect(page.locator('.kms-insert__query')).toBeInViewport();
   await expect(page.locator('.note-popover .kms-menu__foot')).toBeInViewport();
 });
+
+test('F-58 @firefox the insert menu stays under an empty block that changes as the slash is typed', async ({
+  page,
+}) => {
+  await page.goto('/w/campaign/page/lower-city?scenario=owner');
+  const note = page.locator('[data-note-text]').first();
+  await expect(note).toHaveText('');
+  await note.focus();
+  await slash(page);
+  const gap = await page.evaluate(() => {
+    const menu = document.querySelector('.note-popover')!.getBoundingClientRect();
+    const block = document.activeElement!.getBoundingClientRect();
+    return menu.top - block.bottom;
+  });
+  expect(Math.abs(gap)).toBeLessThan(2);
+});

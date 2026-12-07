@@ -18,12 +18,12 @@ Constraints: the «@» page picker and the record, view, quote and file pickers 
 - [x] F-59: pass the footer contents to `Sidebar` without a second `SidebarFooter`.
 - [x] F-58: type the slash query in the block, a controlled insert list without a field, one scroll area. `f58.spec.ts`, `f59.spec.ts` and the migrated slash tests pass in both browsers.
 - [x] F-60: Catalog cursors, handle hit areas and non-draggable media; corner-aware resize and drag handling on the board.
-- [ ] Update the tests, run both browsers, one full run, the matrix, and the preview walkthrough.
-- [ ] Record the prototype follow-up in the note page, GM board and home iteration records and close the findings.
+- [x] Update the tests, run both browsers, one full run, the matrix, and the preview walkthrough. The full run at `9eef39e` passed 344 of 345; the one failure was a Firefox `page.goto` load timeout in an F-58 test that passed in every other run. The walkthrough found the menu covering an empty block, fixed by repositioning after each render.
+- [x] Record the prototype follow-up in the note page, GM board and home iteration records and close the findings.
 
 ## Current State
 
-Branch `main`. Latest verified commit `fb41c61`, the close of the [desktop prototype plan](../completed/2026-12-02-prototype.md). F-58, F-59 and F-60 are fixed with their tests (`f58`, `f59`, `f60` specs) in both browsers; the full run, the matrix and the preview walkthrough are next. The findings stay open until the full run and the iteration records.
+Latest verified commit `9eef39e`, with the popover reposition fix on top of it. F-58, F-59 and F-60 are closed in the [open findings](../open-findings.md) and the note page, GM board and workspace home iteration records. A final full run on the last commit confirms the suite.
 
 ## Decision Log
 
@@ -31,8 +31,9 @@ Branch `main`. Latest verified commit `fb41c61`, the close of the [desktop proto
 - 2026-12-07. Cancelling a picker opened at a slash puts the caret back where the slash was, so a refocused block does not restore an older caret a frame later.
 - 2026-12-07. F-60 does not capture the pointer on the surface: the window already receives the moves, and capture would retarget the click that opens a page card. Placing tools show the default cursor over items, because a press on an item selects it rather than placing.
 - 2026-12-07. A resize starts from the item's laid-out size, so a card without a stored height no longer jumps to 120 px when pulled from a north corner.
+- 2026-12-07. The walkthrough showed the insert menu placed before an empty block moved as the slash was typed, covering the block. An open popup is now repositioned after every render, not only on resize and scroll.
 - 2026-12-07. [ADR 0071](../../decisions/0071-inline-slash-query-and-board-pointer.md): the slash query is typed in the block, nothing is saved while the menu is open, and board drags suppress selection and the browser's own drag.
 
 ## Next Step
 
-Run one full `npm run test:e2e` in `../kms-runs`, then `npm run e2e:matrix`, walk through the preview, record the follow-up in the iteration records and close F-58 to F-60.
+Record the final full run and `npm run e2e:matrix`, then move this plan to `completed/`.

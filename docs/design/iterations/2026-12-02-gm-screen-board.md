@@ -151,3 +151,15 @@ A general-purpose subagent reviewed the captures, a live probe, the code and the
 S09-B4 runs in Firefox again after the F-44 fix described in the [audio recheck](2026-12-01-audio-processing.md#phase-8-recheck). Its second tab now opens like a new browser tab, and the message reaches it without a reload. Three consecutive full runs with no retries passed, which closes F-57 for the board tests.
 
 **Verdict: Accepted** for screen 9 in Chromium and Firefox, with no deferral.
+
+## Prototype follow-up: board drag and resize (F-60)
+
+The user reported on 2026-12-07 that the cursor did not change near the frame handles and that a drag could select text or start the browser's own drag of an image or a card. The criteria are the F-60 row of the [follow-up plan](../../plans/active/2026-12-07-prototype-review-follow-up.md#task-and-acceptance), decided in [ADR 0071](../../decisions/0071-inline-slash-query-and-board-pointer.md). The accepted GM board artboards are the baseline; their visuals do not change.
+
+- **Catalog.** Through `$design-system-component`, an editor's `BoardItem` gets `kms-bitem--editable`: the move cursor, no text selection, and a non-draggable image and page link. Corner handles show `nwse-resize` or `nesw-resize` and have a 28 px hit area around the 10 px square. The surface keeps the drag cursor while `data-dragging` is set. Readers keep their link and default cursors.
+- **App.** A press on an item prevents the browser's default, focuses the item without scrolling, and starts a move or a resize from the pressed corner. Each corner keeps the opposite one fixed, from the item's laid-out size, down to 48 × 40. Keyboard move and resize (S09-B2) are unchanged.
+- **Evidence.** `f60.spec.ts` checks the cursors and hit areas, an image and a card drag with no `dragstart`, selection or navigation, and all four corners, in Chromium and Firefox. The board specs `S09` and `S10` still pass. A preview walkthrough dragged the coast map on the GM board.
+
+Dialogue acceptance against GOST R ISO 9241-110-2016: 4.4.5 PASS (the cursor shows what a press will do), 4.7.6 PASS (a drag does what it shows and nothing else). No regressions against the accepted artboards.
+
+**Verdict: Accepted** for F-60.
