@@ -65,16 +65,16 @@ Each phase starts with its acceptance record, collected with [`$collect-requirem
   - the board tools, chat between tabs, dice and the pin;
   - Settings dialogs, revocation, export and the AI connection;
   - tests and acceptance of S09, S12 and S08-B5.
-- [ ] Phase 8. Screen 2 and end-to-end acceptance:
+- [x] Phase 8. Screen 2 and end-to-end acceptance:
   - [x] the Notion import (part B, screen 2 Ready);
   - [x] review Phase 2 and 3 acceptance evidence against the current criteria and walk through scenarios that lack the required evidence (part D, P8D-1);
   - [x] resolve F-41 from Phase 3. Check PDF contents during loading, after rendering, and with a selection. Verify mouse expansion separately from navigation, nested keyboard paths, pinning, and focus restoration;
   - [x] recheck the second-tab Firefox service-worker startup reported in F-44, including S09-B4 (part A);
-  - make three consecutive full runs pass without retries under F-57;
+  - [x] make three consecutive full runs pass without retries under F-57 (part E close: three runs of 327 tests);
   - [x] check direct opening and return for newly uploaded PDFs and images under F-54 (part C);
   - [x] agree a Files acceptance record and fix or defer the board differences in F-55 before the end-to-end acceptance (part C, screen 5 Ready);
   - [x] the desktop parts of MVP validation scenarios 1 to 15 as end-to-end tests (MVP-9 is phone only);
-  - a summary acceptance, the design status at Ready, and `$doc-gardening`.
+  - [x] a summary acceptance, the design status at Ready, and `$doc-gardening`.
 
 ### Acceptance follow-up
 
@@ -285,7 +285,18 @@ Open questions: none.
 
 ## Current State
 
-Branch `main`. Latest verified implementation commit `b3a64b3`. Phases 0 to 7 are complete under this plan, with the Phase 8 deferrals below. Phase 8 parts A to C are built: Audio Processing, Notion Import and Files are Ready, F-44, F-54 and F-55 are closed, and a full run of 235 tests passed without retries. Part D is done: F-41, F-45, F-46, F-49, F-50 and F-51 are closed, and PDF Viewer, Note Page and Record Database are Ready; P8D-1 evidence is recorded for screens 13, 1, 7 and 6. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 154 desktop items, with 150 `auto`, 1 `manual`, and 3 `release`.
+Branch `main`. Latest verified implementation commit `003681f`. Phases 0 to 8 are complete under this plan, and every desktop screen's prototype is Ready.
+
+Phase 8:
+- Parts A to C made Audio Processing, Notion Import and Files Ready, and closed F-44, F-54 and F-55.
+- Part D closed F-41, F-45, F-46, F-49, F-50 and F-51, made PDF Viewer, Note Page and Record Database Ready, and recorded P8D-1 evidence for screens 13, 1, 7 and 6.
+- Part E added MVP-1 to MVP-15 as end-to-end tests. MVP-9 is phone use and stays a release check.
+
+Part E evidence:
+- P8E-1: three consecutive full runs of `003681f` in `../kms-runs` each passed 327 of 327 tests, with two workers and no retries (about 12.5 minutes each). The [acceptance matrix](../../prototype/acceptance-matrix.md) was regenerated from the last run. Two tests changed afterwards (the MVP-2 locator and the MVP-6 board save), and both passed again in both browsers.
+- P8E-2: TypeScript, ESLint, the unit tests (nine), the Vite build, the design check (514 artboards, 103 components, 0 errors) with 640 design tests, and the staged harness validator all passed.
+- P8E-3: the screen records hold their prototype acceptances and ISO verdicts. The independent review of part E did not accept the first version. Every finding was fixed, and the recheck accepted MVP-1 to MVP-15; see the Decision Log.
+- P8E-4: every desktop registry item is `PASS` except the three release items (S10-B2, S09-B11 and S12-B9), which stay `SPECIFIED`. The MVP and finding rows are `PASS`. Every screen's Prototype column is Ready. KMS Catalog has 103 TypeScript components in `packages/ui`. The build produces `@kms/ui` for the application and an IIFE for both canvases. The local workbench runs React 19.3.1. The registry lists 154 desktop items, with 150 `auto`, 1 `manual`, and 3 `release`.
 
 Phase 1 acceptance compared 193 desktop artboards and 104 component previews in Chromium against the React 18.3.1 baseline. In the first controlled comparison, 295 matched pixel for pixel. The `BoardCanvas` preview and `DS-Settings-Entry` differed in six pixels and one pixel respectively. Repeated captures produced exact matches for both, and repeated captures within the same React version reproduced the pixel variation. The final build matched all 297 cases, including recaptures. The report is `design/.shots/phase1-parity-final/report.json`.
 
@@ -356,6 +367,7 @@ Phase 7 added the GM board (`apps/web/src/boards/`), the Settings window (`apps/
     - MVP-1: the test downloads the imported file, and its property-type check shares S02-B10's test.
     - MVP-4: an English query finds Russian text, and the row now says what the test opens.
   - Every MVP test except the clipboard MVP-11 test runs in Firefox; Firefox cannot grant clipboard permissions, as for S03-S9. The matrix script lists MVP and finding rows and accepts an `F-n` title only for a finding in the open findings.
+  - The recheck of `003681f` accepted MVP-1 to MVP-8 and MVP-10 to MVP-15, with MVP-9 a phone release check. Its two new minor notes were fixed: a misspelled locator in MVP-2, and the MVP-6 board save now sends the items as received.
 
 ## Next Step
 

@@ -301,7 +301,7 @@ test('MVP-2 an NPC from a template links to a faction, filters in a saved view a
 }) => {
   const plan = page.getByRole('region', { name: /НПС/ }).first();
   await page.goto('/w/campaign/page/session-14?scenario=owner');
-  await expect(plan.getByText('Ильмар', { exact: false }).or(plan.getByText(ilmar))).toBeVisible();
+  await expect(plan.getByText(ilmar)).toBeVisible();
   await expect(plan.getByText('Мира Солт', { exact: true })).toHaveCount(0);
   await page.goto(npc + 'owner');
   // The NPC joins the session because it is created in the view filtered to that session.

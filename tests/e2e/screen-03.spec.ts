@@ -415,10 +415,8 @@ test('MVP-6 @firefox leakage: a player cannot reach a restricted block by link, 
     const path = '/api/workspaces/campaign/boards/map';
     const headers = { 'x-kms-demo-account': 'owner', 'Content-Type': 'application/json' };
     const board = await (await fetch(path, { headers })).json();
-    const items = board.items.map(({ id, kind, x, y, w, h, x2, y2, tone, shape, target }: Record<string, unknown>) =>
-      ({ id, kind, x, y, w, h, x2, y2, tone, shape, target }),
-    );
-    const response = await fetch(path, { method: 'PUT', headers, body: JSON.stringify({ items }) });
+    // The items go back as received; the save keeps the input fields and ignores the projected ones.
+    const response = await fetch(path, { method: 'PUT', headers, body: JSON.stringify({ items: board.items }) });
     return (await response.json()).items.find((item: { target?: string }) => item.target === 'world')?.excerpt;
   });
   expect(saved).toBe(secret);
