@@ -128,7 +128,7 @@ None new. Synced to Claude Design as canvas `1796210481-8c5c` with KMS Catalog `
 
 ## Prototype acceptance
 
-The approved desktop artboard sources are from `1acf69a`. The reviewed implementation is the Phase 7 commit that adds this section. The full matrix is in `test-results/e2e/`, and the final 1440 px captures are in `test-results/phase-7-final/`. The criteria are the [Phase 7 acceptance record](../../plans/active/2026-12-02-prototype.md#phase-7-acceptance).
+The approved desktop artboard sources are from `1acf69a`. The reviewed implementation is the Phase 7 commit that adds this section. The full matrix is in `test-results/e2e/`, and the final 1440 px captures are in `test-results/phase-7-final/`. The criteria are the [Phase 7 acceptance record](../../plans/completed/2026-12-02-prototype.md#phase-7-acceptance).
 
 The comparison pairs `DS-Board-Gm` and `DS-Board-GmAccess` with `s09-gm-access.png`, `DS-Board-Player` with `s09-player-view.png`, `DS-Board-Share` with `s09-share.png`, `DS-Board-GmChat` with `s09-gm-chat.png`, `DS-Board-NoModule` with `s09-no-module.png`, and `DS-Board-NoAccess` with `s09-closed.png`. Layout, components, copy and items match. The intended differences are listed in the plan's Decision Log: Shift places an ellipse, choosing the active tool places its item at the centre, the access panel uses native selects, the header of «Схема сюжета» names the general level, and previews show live page titles.
 

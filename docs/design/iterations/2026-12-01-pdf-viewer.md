@@ -126,7 +126,7 @@ Failing baseline cases are in `test-results/pre-phase-5-before/`. Passing browse
 
 ## Phase 8 evidence and F-41 acceptance
 
-The criteria are P8D-1 of the [Phase 8 acceptance record](../../plans/active/2026-12-02-prototype.md#phase-8-acceptance). The 1440 px captures are in `test-results/phase-8-evidence/`, and the board renders in `design/.shots/canvas/`. Every test for this screen carries `@firefox` and passes in Chromium and Firefox. F-41 has its own tests in `tests/e2e/f41.spec.ts`.
+The criteria are P8D-1 of the [Phase 8 acceptance record](../../plans/completed/2026-12-02-prototype.md#phase-8-acceptance). The 1440 px captures are in `test-results/phase-8-evidence/`, and the board renders in `design/.shots/canvas/`. Every test for this screen carries `@firefox` and passes in Chromium and Firefox. F-41 has its own tests in `tests/e2e/f41.spec.ts`.
 
 F-41 is fixed. The chevron is a 24 px target that toggles its branch without changing the page, and the label navigates. The overlay keeps a usable height while the document loads. The tree takes focus only on a new request, so a keyboard Enter on «Оглавление» with a selection no longer activates a chapter.
 

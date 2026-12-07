@@ -17,7 +17,7 @@ Every MVP screen is Accepted on its artboards ([ADR 0025](0025-acceptance-on-art
   - a manual item gets `PASS` or `FAIL` from its recorded walkthrough with a Playwright trace or video;
   - a release item stays `SPECIFIED`.
 - The canvas stays the design source. When the prototype reveals a design problem, the fix is a `$design-iteration` on the canvas first, then in the prototype. The prototype adds no visual pattern that is not a KMS Catalog component.
-- Work runs in phases, one or two sessions each, in the [prototype plan](../plans/active/2026-12-02-prototype.md). Each feature phase ends with tests and acceptance for its screens. The last phase runs the desktop parts of the [MVP validation scenarios](../product/mvp-validation.md) end to end.
+- Work runs in phases, one or two sessions each, in the [prototype plan](../plans/completed/2026-12-02-prototype.md). Each feature phase ends with tests and acceptance for its screens. The last phase runs the desktop parts of the [MVP validation scenarios](../product/mvp-validation.md) end to end.
 - Phone `SPECIFIED` items stay as they are until the release.
 
 ## Alternatives

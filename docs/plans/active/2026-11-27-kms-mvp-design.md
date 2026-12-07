@@ -48,4 +48,4 @@ Decisions are recorded as ADRs in the [decision index](../../decisions/README.md
 
 ## Next Step
 
-The phone layout milestone is complete. The next stage is the [desktop prototype](2026-12-02-prototype.md). F-24 closed with the [selection bar acceptance](../../design/iterations/2026-12-01-record-database.md#second-iteration--selection-bar). F-06 still tracks the product design source summary.
+The phone layout milestone is complete. The next stage is the [desktop prototype](../completed/2026-12-02-prototype.md), now complete. F-24 closed with the [selection bar acceptance](../../design/iterations/2026-12-01-record-database.md#second-iteration--selection-bar). F-06 still tracks the product design source summary.

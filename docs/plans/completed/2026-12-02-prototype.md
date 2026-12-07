@@ -371,4 +371,6 @@ Phase 7 added the GM board (`apps/web/src/boards/`), the Settings window (`apps/
 
 ## Next Step
 
-Part E of Phase 8: MVP-1 to MVP-15, three consecutive clean full runs in `../kms-runs`, and P8E-1 to P8E-5.
+None in this plan: Phases 0 to 8 are complete and the plan moved to `completed/` after `$doc-gardening`. Still open outside it:
+- Claude Design was last synced at `32c2474`, so the boards Phase 8 changed (Files, the page boards for F-50, the PDF and search captures) are not published yet. Sync them with `$claude-design-sync`.
+- The release checks (S10-B2, S09-B11, S12-B9, MVP-9, uploaded-scan page opening and recognition quality) wait for a real server, account or device.

@@ -51,4 +51,4 @@ Branch `main`. Latest verified commit `f6274c8`. The skill, the review migration
 
 ## Next Step
 
-None. Phase 7 of the [prototype plan](../active/2026-12-02-prototype.md) starts with its acceptance record.
+None. Phase 7 of the [prototype plan](../completed/2026-12-02-prototype.md) starts with its acceptance record.

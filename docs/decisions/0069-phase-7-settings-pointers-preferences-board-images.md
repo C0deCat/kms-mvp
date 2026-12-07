@@ -5,7 +5,7 @@
 
 ## Context
 
-The Phase 7 acceptance record of the [prototype plan](../plans/active/2026-12-02-prototype.md#phase-7-acceptance) found three gaps between the approved boards and what the prototype can show:
+The Phase 7 acceptance record of the [prototype plan](../plans/completed/2026-12-02-prototype.md#phase-7-acceptance) found three gaps between the approved boards and what the prototype can show:
 
 - Search, audio recognition and Summarize each have a temporary one-field AI key form from Phases 3 and 6. [ADR 0045](0045-ai-connection-provider-address-models.md) puts the connection in Settings › Аккаунт with a provider, an address, a key and a model per task.
 - Settings › KMS shows «Язык интерфейса» and «Тема». Only search has English copy, and no dark theme has been designed.

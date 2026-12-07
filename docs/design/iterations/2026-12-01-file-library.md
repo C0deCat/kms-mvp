@@ -89,7 +89,7 @@ The independent review found a clipped table beside the peek, an out-of-panel pa
 
 ## Phase 8 prototype acceptance
 
-The approved desktop artboard sources are the six `DS-Files*` boards at `2af2b61`. The reviewed implementation is the Phase 8 part C commit that adds this section. The criteria are part C of the [Phase 8 acceptance record](../../plans/active/2026-12-02-prototype.md#phase-8-acceptance) ([ADR 0070](../../decisions/0070-phase-8-import-files-one-record.md)), which replaces the Phase 6 slice above. The 1440 px captures and the board renders are in `test-results/phase-8-files/`.
+The approved desktop artboard sources are the six `DS-Files*` boards at `2af2b61`. The reviewed implementation is the Phase 8 part C commit that adds this section. The criteria are part C of the [Phase 8 acceptance record](../../plans/completed/2026-12-02-prototype.md#phase-8-acceptance) ([ADR 0070](../../decisions/0070-phase-8-import-files-one-record.md)), which replaces the Phase 6 slice above. The 1440 px captures and the board renders are in `test-results/phase-8-files/`.
 
 The `library` scenario flag seeds the nine board files, the members Борис, Аня and Олег, and Аня as an editor of «Карты». The plan's Decision Log records where the seed differs from the boards: Олег in place of Дима, the campaign pages in place of the boards' page names, and the 184,1 МБ total that the rows add up to. Uploads go in 256 KB chunks to an upload session in the mock server, so a lost connection resumes from the byte the server holds.
 

@@ -37,5 +37,5 @@ The desktop prototype becomes the application's frontend ([ADR 0056](0056-protot
 
 ## Consequences
 
-- Phase 1 of the [prototype plan](../plans/active/2026-12-02-prototype.md) moves the workspaces and the catalog. Phase 2 sets up the application and the test harness.
+- Phase 1 of the [prototype plan](../plans/completed/2026-12-02-prototype.md) moves the workspaces and the catalog. Phase 2 sets up the application and the test harness.
 - Replacing the mocks with a backend means turning MSW off and implementing the same contracts.

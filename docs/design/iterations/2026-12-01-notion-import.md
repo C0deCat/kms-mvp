@@ -50,7 +50,7 @@ Verdict: **Accepted** on [screen-02](https://claude.ai/artifact/5P2RGfyZESU7QEJT
 
 ## Prototype acceptance
 
-The approved desktop artboard sources are the six `DS-Import-*` boards and `DS-Home-Blank` at `2af2b61`. The reviewed implementation is the Phase 8 part B commit that adds this section. The criteria are part B of the [Phase 8 acceptance record](../../plans/active/2026-12-02-prototype.md#phase-8-acceptance) ([ADR 0070](../../decisions/0070-phase-8-import-files-one-record.md)). The 1440 px captures and the board renders are in `test-results/phase-8-import/`.
+The approved desktop artboard sources are the six `DS-Import-*` boards and `DS-Home-Blank` at `2af2b61`. The reviewed implementation is the Phase 8 part B commit that adds this section. The criteria are part B of the [Phase 8 acceptance record](../../plans/completed/2026-12-02-prototype.md#phase-8-acceptance) ([ADR 0070](../../decisions/0070-phase-8-import-files-one-record.md)). The 1440 px captures and the board renders are in `test-results/phase-8-import/`.
 
 The wizard reads a real ZIP archive in the mock server. `npm run fixtures:notion` builds `Вейрмут.zip` as Notion's «Markdown & CSV» export of the boards' campaign, with 12 pages, the databases NPC (48), Сессии (14) and Фракции (6), and 6 files. It also builds an archive with every property type, a damaged archive and a ZIP of photos. The `import` scenario flag opens the empty «Пепел Вейрмута» in place of the full campaign, and `import-fail` stops the import after eight pages.
 

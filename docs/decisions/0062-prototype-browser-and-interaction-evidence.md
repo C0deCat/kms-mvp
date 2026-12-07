@@ -15,4 +15,4 @@ The Phase 4 follow-up passed in Chromium. Firefox subsequently stalled while ope
 
 ## Consequences
 
-The [prototype plan](../plans/active/2026-12-02-prototype.md) and [dialogue review skill](../../.agents/skills/iso-9241-dialogue-review/SKILL.md) apply this rule alongside ADR 0061. Browser acceptance runs through Playwright.
+The [prototype plan](../plans/completed/2026-12-02-prototype.md) and [dialogue review skill](../../.agents/skills/iso-9241-dialogue-review/SKILL.md) apply this rule alongside ADR 0061. Browser acceptance runs through Playwright.

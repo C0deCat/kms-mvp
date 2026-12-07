@@ -154,7 +154,7 @@ The review covered retrieval during play, empty and slow responses, service reco
 
 ## Phase 8 evidence (P8D-1)
 
-The criteria are P8D-1 of the [Phase 8 acceptance record](../../plans/active/2026-12-02-prototype.md#phase-8-acceptance). The 1440 px captures are in `test-results/phase-8-evidence/`, and the board renders in `design/.shots/canvas/`. Every test for this screen carries `@firefox` and passes in Chromium and Firefox.
+The criteria are P8D-1 of the [Phase 8 acceptance record](../../plans/completed/2026-12-02-prototype.md#phase-8-acceptance). The 1440 px captures are in `test-results/phase-8-evidence/`, and the board renders in `design/.shots/canvas/`. Every test for this screen carries `@firefox` and passes in Chromium and Firefox.
 
 The comparison pairs `DS-Search` with `s07-search.png` and the no-AI state board with `s07-no-ai.png`. It found one difference, now fixed: the result count was small grey text instead of the board's summary heading. Intended differences: «Метки» and the sort order are native selects because the Catalog chips for them are static; the type labels are plural as in the filter chips; result paths are shown for pages and PDFs only; and the seed has six results where the board shows seven. The semantic board has no matching query in the mock, so semantic ranking is covered by MVP-3 in part E.
 

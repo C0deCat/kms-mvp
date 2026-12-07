@@ -79,7 +79,7 @@ The review checked suitability, self-descriptiveness, expectations, learning, co
 
 ## Phase 8 evidence (P8D-1)
 
-The criteria are P8D-1 of the [Phase 8 acceptance record](../../plans/active/2026-12-02-prototype.md#phase-8-acceptance). The 1440 px captures are in `test-results/phase-8-evidence/`, and the board renders in `design/.shots/canvas/`. Every test for this screen carries `@firefox` and passes in Chromium and Firefox.
+The criteria are P8D-1 of the [Phase 8 acceptance record](../../plans/completed/2026-12-02-prototype.md#phase-8-acceptance). The 1440 px captures are in `test-results/phase-8-evidence/`, and the board renders in `design/.shots/canvas/`. Every test for this screen carries `@firefox` and passes in Chromium and Firefox.
 
 The comparison pairs `DS-Home` with `s01-home.png`, the switcher board with `s01-switch.png`, and the create dialog boards with `s01-create.png`, `s01-creating.png` and `s01-create-error.png`. It found differences in the established home, now fixed: the session card lacked two players and the NPC row, recent materials lacked the PDF fragment and the recording, the NPC table had fewer columns and rows, the chronicle preview was cut short, the pins were in another order, and widgets lacked their subtitles. The switcher now marks an empty workspace «пустое», as the board does, through an `empty` flag on the workspace summary. Intended differences: the home has no «Все изменения» link and no NPC view tools or footer, because those belong to the database screen.
 

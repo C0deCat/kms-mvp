@@ -1,6 +1,6 @@
 # Desktop Prototype
 
-A desktop prototype of the MVP with mocked data. It becomes the base of the application ([ADR 0056](../decisions/0056-prototype-as-application-base.md)). It is used to see the design in motion and to finish dialogue acceptance of the behavior the artboards could only specify. The stack is [ADR 0057](../decisions/0057-prototype-stack.md), and KMS Catalog moves into a TypeScript package under [ADR 0058](../decisions/0058-kms-catalog-typescript-package.md). The work runs in the phases of the [prototype plan](../plans/active/2026-12-02-prototype.md).
+A desktop prototype of the MVP with mocked data. It becomes the base of the application ([ADR 0056](../decisions/0056-prototype-as-application-base.md)). It is used to see the design in motion and to finish dialogue acceptance of the behavior the artboards could only specify. The stack is [ADR 0057](../decisions/0057-prototype-stack.md), and KMS Catalog moves into a TypeScript package under [ADR 0058](../decisions/0058-kms-catalog-typescript-package.md). The work runs in the phases of the [prototype plan](../plans/completed/2026-12-02-prototype.md).
 
 ## Layout
 
@@ -49,9 +49,15 @@ Open `/w/campaign/page/session-14?scenario=owner` and follow the recording place
 
 Use `no-ai`, `helper-offline`, `ocr-fail`, `recognition-fail`, `audio-action-fail`, and `recap-save-fail` to exercise recovery. The mock upload queue and processing state use browser-local IndexedDB. The actual local helper installer, device detection, and pairing remain release checks under `S10-B2`.
 
+## Run Phases 7 and 8
+
+Open `/w/campaign/board/gm?scenario=owner,team` for the Session 14 GM board, or `/w/campaign/board/map?scenario=member,team` for the shared board a player can read. The avatar menu and the sidebar open Settings, which holds members, export and the AI connection.
+
+Open `/w/weirmouth?scenario=owner,import` and choose «Импорт из Notion» to import the fixture archives in `tests/e2e/fixtures/notion/`. The end-to-end tests named `MVP-1` to `MVP-15` walk the [MVP validation scenarios](../product/mvp-validation.md) through these screens. MVP-9 is phone use and stays a release check.
+
 ## Phase Acceptance Record
 
-Each phase starts by collecting its acceptance record with [`$collect-requirements`](../../.agents/skills/collect-requirements/SKILL.md) in the [prototype plan](../plans/active/2026-12-02-prototype.md), as a subsection for that phase ([ADR 0067](../decisions/0067-specialist-input-to-task-acceptance.md)). The record reuses the registry IDs of the phase. It adds every action, state and return path the approved boards show for the affected screens, the open findings assigned to the phase, and the comparison and browser evidence that [ADR 0061](../decisions/0061-prototype-phase-design-acceptance.md) and [ADR 0062](../decisions/0062-prototype-browser-and-interaction-evidence.md) require. The phase verdict cites the record's criterion IDs.
+Each phase starts by collecting its acceptance record with [`$collect-requirements`](../../.agents/skills/collect-requirements/SKILL.md) in the [prototype plan](../plans/completed/2026-12-02-prototype.md), as a subsection for that phase ([ADR 0067](../decisions/0067-specialist-input-to-task-acceptance.md)). The record reuses the registry IDs of the phase. It adds every action, state and return path the approved boards show for the affected screens, the open findings assigned to the phase, and the comparison and browser evidence that [ADR 0061](../decisions/0061-prototype-phase-design-acceptance.md) and [ADR 0062](../decisions/0062-prototype-browser-and-interaction-evidence.md) require. The phase verdict cites the record's criterion IDs.
 
 ## Specified Behavior and Tests
 
@@ -59,7 +65,7 @@ The [specified behavior registry](specified-behaviors.md) lists every desktop `S
 
 ## Acceptance Matrix
 
-`npm run e2e:matrix` turns the Playwright JSON report into the [acceptance matrix](acceptance-matrix.md). Each registry ID lists its tests, results and trace. Acceptance with `$iso-9241-dialogue-review` reads the matrix:
+`npm run e2e:matrix` turns the Playwright JSON report into the [acceptance matrix](acceptance-matrix.md). Each registry ID lists its tests, results and trace. A second table lists the `MVP-n` scenario tests and the `F-n` finding rechecks; an `F-n` title must name a finding in the [open findings](../plans/open-findings.md). Acceptance with `$iso-9241-dialogue-review` reads the matrix:
 
 - a passing test, confirmed by a walkthrough, turns the item into `PASS`;
 - a failing test turns it into `FAIL` with its origin;

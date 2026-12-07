@@ -7,7 +7,7 @@ Every desktop `SPECIFIED` item from the iteration records, with an ID that tests
   - `auto`: a Playwright test in `tests/e2e/`.
   - `manual`: a recorded walkthrough with a trace or video, when a test cannot judge the outcome alone.
   - `release`: depends on a real server, account or device, and stays `SPECIFIED` until the release.
-- **Phase.** The phase of the [prototype plan](../plans/active/2026-12-02-prototype.md) that builds and tests it.
+- **Phase.** The phase of the [prototype plan](../plans/completed/2026-12-02-prototype.md) that builds and tests it.
 
 Phone items are out of scope for the prototype and are not listed.
 

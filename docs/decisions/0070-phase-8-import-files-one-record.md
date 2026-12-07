@@ -5,7 +5,7 @@
 
 ## Context
 
-Phase 8 of the [prototype plan](../plans/active/2026-12-02-prototype.md#phase-8-acceptance) covers five slices: test stability, the Notion import, Files, the earlier evidence with the follow-up findings, and the end-to-end acceptance. Collecting its record raised decisions the sources leave open:
+Phase 8 of the [prototype plan](../plans/completed/2026-12-02-prototype.md#phase-8-acceptance) covers five slices: test stability, the Notion import, Files, the earlier evidence with the follow-up findings, and the end-to-end acceptance. Collecting its record raised decisions the sources leave open:
 
 - The import boards bring `Вейрмут.zip` into an empty «Пепел Вейрмута», but the seed's «Пепел Вейрмута» is full.
 - The boards do not say how the archive is read, and the Progress board promises that an interrupted import keeps what was transferred without showing that report.

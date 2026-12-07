@@ -33,5 +33,5 @@ The canvas and the published design system artifact load that bundle. Most compo
 
 ## Consequences
 
-- Phase 1 of the [prototype plan](../plans/active/2026-12-02-prototype.md) is the port, with screenshot parity as its acceptance.
+- Phase 1 of the [prototype plan](../plans/completed/2026-12-02-prototype.md) is the port, with screenshot parity as its acceptance.
 - The [canvas reference](../references/claude-design-canvas.md) and the [design workbench](../development/design-workbench.md) describe the new source and the build step once the port lands.
