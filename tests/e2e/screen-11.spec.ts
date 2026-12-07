@@ -4,8 +4,10 @@ import {
   audioFile,
   finishAudio,
   openAudioDialog,
+  openFiles,
   pairHelper,
   sessionPath,
+  upload,
   startAudio,
 } from './phase-6-fixtures';
 
@@ -186,4 +188,84 @@ test('S11-B8 @firefox recap generation reports indeterminate progress and retain
   await expect.poll(async () => (await title.boundingBox())?.y ?? 1000).toBeLessThan(180);
   await page.screenshot({ path: info.outputPath('s11-recap-progress.png') });
   await expect(draft(page)).toBeVisible();
+});
+
+test('MVP-8 @firefox the server route shows progress, a corrected transcript becomes a session recap, and a player cannot read it', async ({
+  page,
+}) => {
+  // The server route from the Session plan.
+  await page.goto(sessionPath + '?scenario=owner');
+  await page.getByRole('link', { name: /Сессия 14 · аудиозапись.*ещё не создана/ }).click();
+  await page.locator('dialog[open] input[type=file]').setInputFiles(audioFile);
+  await startAudio(page);
+  await expect(page.getByRole('progressbar')).toBeVisible();
+  await finishAudio(page);
+  const recording = new URL(page.url()).pathname;
+  await edit(page).click();
+  await page.getByRole('textbox', { name: /^Реплика/ }).fill('Отряд договорился встретиться у Северной переправы.');
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
+  await expect(page.getByText('Отряд договорился встретиться у Северной переправы.')).toBeVisible();
+  await createDraft(page);
+  await expect(draft(page)).toHaveValue(/Северной переправы/);
+  await expect(page.getByLabel('Сохранить под страницей')).toHaveValue('session-14');
+  await page.getByRole('button', { name: 'Сохранить как страницу' }).click();
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
+  // Records are not changed from the recap: the transcript only points at the databases to update by hand.
+  await expect(page.getByRole('region', { name: 'Обновите вручную' })).toContainText('НПС');
+  await page.getByRole('link', { name: 'Открыть рекап' }).click();
+  await expect(page.getByRole('navigation', { name: 'Путь' })).toContainText('Сессия 14');
+  await expect(page.getByText(/Северной переправы/).first()).toBeVisible();
+  await page.goto(recording + '?scenario=member');
+  await expect(page.getByText('Файл недоступен')).toBeVisible();
+  await expect(page.getByRole('table', { name: 'Транскрипт' })).toHaveCount(0);
+});
+
+test('MVP-8 @firefox the local route through the paired helper shows progress and ends in a transcript', async ({
+  page,
+}) => {
+  await openFiles(page);
+  await upload(page, { ...audioFile, name: 'Сессия 13.wav' });
+  await pairHelper(page);
+  await startAudio(page, 'local');
+  await expect(page.getByRole('progressbar')).toBeVisible();
+  await finishAudio(page);
+});
+
+test('MVP-10 the saved Session 14 recap and its records prepare the Session 15 plan', async ({
+  page,
+}) => {
+  test.setTimeout(60000);
+  await sessionTranscript(page);
+  await createDraft(page);
+  await draft(page).fill('Отряд ушёл к Северной переправе, Мара Вест ждёт ответа.');
+  await page.getByRole('button', { name: 'Сохранить как страницу' }).click();
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
+  await page.getByRole('link', { name: 'Открыть рекап' }).click();
+  await expect(page.getByText('Мара Вест ждёт ответа', { exact: false })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Мара Вест' }).first()).toBeVisible();
+  await page.goto('/w/campaign/page/sessions?scenario=owner');
+  await page.getByRole('button', { name: 'Создать из шаблона' }).click();
+  await page.getByRole('button', { name: 'План сессии', exact: true }).click();
+  await expect(page).toHaveURL(/session-[a-f0-9]{8}-/);
+  await expect(page.getByRole('heading', { name: 'Сцены', exact: true })).toBeVisible();
+  const scene = page.locator('#block-scene').getByRole('textbox');
+  await scene.click();
+  await scene.press('/');
+  const types = page.getByRole('combobox', { name: 'Тип блока' });
+  await types.fill('карточка');
+  await types.press('Enter');
+  const records = page.getByRole('combobox', { name: 'Найти запись' });
+  await records.fill('Мара Вест');
+  await records.press('Enter');
+  await expect(scene).toBeFocused();
+  await scene.press('@');
+  const pages = page.getByRole('combobox', { name: 'Найти страницу' });
+  await pages.fill('Краткое содержание');
+  await pages.press('Enter');
+  await expect(scene).toBeFocused();
+  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.locator('.kms-record').getByRole('link', { name: 'Мара Вест' })).toBeVisible();
+  await page.getByRole('main').getByRole('link', { name: /Краткое содержание · Сессия 14/ }).first().click();
+  await expect(page.getByText('Мара Вест ждёт ответа', { exact: false })).toBeVisible();
 });

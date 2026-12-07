@@ -327,3 +327,53 @@ test('S02-B10 every supported property type imports and the unsupported ones are
     await expect(table.getByRole('columnheader', { name: column })).toBeVisible();
   await expect(table.getByRole('row', { name: /Вторая/ })).toContainText('Рынок');
 });
+
+test('MVP-1 a reviewed Notion import opens its pages, nesting, files and links and reports what was skipped', async ({
+  page,
+}) => {
+  await openWizard(page);
+  await readArchive(page);
+  const mapping = page.getByRole('region', { name: 'Сопоставление полей' });
+  await expect(mapping.getByRole('heading', { level: 3 })).toHaveText([
+    /NPC\s*48 записей/,
+    /Сессии\s*14 записей/,
+    /Фракции\s*6 записей/,
+    'Не будут перенесены',
+  ]);
+  await expect(page.getByLabel('Свойство для «Фракция»')).toHaveValue(/relation/);
+  await importButton(page).click();
+  await expect(page.getByText(/Перенесено в «Пепел Вейрмута»/)).toBeVisible({ timeout: 20000 });
+  await expect(page.getByText(/Пропущено 3 объект/)).toBeVisible();
+  await expect(page.locator('.kms-import__table--skip tbody tr')).toHaveText([
+    /NPC › Влияние/,
+    /NPC › По фракциям/,
+    /Сессии › Новая сессия/,
+  ]);
+  await page.getByRole('link', { name: 'Мир Вейрмута › Северная переправа' }).click();
+  await expect(page.getByRole('navigation', { name: 'Путь' })).toContainText('Мир Вейрмута');
+  await expect(page.getByRole('button', { name: 'Карта переправы.png' })).toBeVisible();
+  await page.getByRole('link', { name: 'Нижний город', exact: true }).last().click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Нижний город' })).toBeVisible();
+  const sidebar = page.getByRole('navigation', { name: 'Навигация по пространству' });
+  await sidebar.getByRole('link', { name: /^NPC/ }).click();
+  const npc = page.getByRole('table').first();
+  await expect(npc.locator('tbody tr')).toHaveCount(48);
+  await npc.getByRole('row', { name: /Мара Вест/ }).getByRole('link', { name: 'Орден Пепла' }).click();
+  await expect(page.getByRole('heading', { name: 'Орден Пепла' }).first()).toBeVisible();
+});
+
+test('MVP-1 every supported Notion property type imports and the unsupported ones are listed in the report', async ({
+  page,
+}) => {
+  await runImport(page, 'Все типы.zip');
+  await expect(page.getByText(/Пропущено 5 объектов\./)).toBeVisible({ timeout: 20000 });
+  await expect(page.locator('.kms-import__table--skip tbody tr')).toHaveCount(5);
+  await page
+    .getByRole('navigation', { name: 'Навигация по пространству' })
+    .getByRole('link', { name: /^Все типы/ })
+    .click();
+  const table = page.getByRole('table').first();
+  for (const column of ['Описание', 'Уровень', 'Отношение', 'Метки', 'Встреча', 'Готово', 'Источник', 'Место', 'Ответственный'])
+    await expect(table.getByRole('columnheader', { name: column })).toBeVisible();
+  await expect(table.getByRole('row', { name: /Вторая/ })).toContainText('Рынок');
+});

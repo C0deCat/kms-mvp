@@ -295,3 +295,62 @@ test('S04-B8 the reader peek offers no edit targets and omits restricted data @f
   await expect(page.getByText('Запись недоступна')).toBeVisible();
   await expect(page.getByText('Ночной дозорный')).toHaveCount(0);
 });
+
+test('MVP-2 an NPC from a template links to a faction, filters in a saved view and appears in the session plan @firefox', async ({
+  page,
+}) => {
+  await page.goto(npc + 'owner');
+  await page.getByRole('button', { name: 'Создать из шаблона' }).click();
+  await page.getByRole('button', { name: 'НПС · базовый', exact: true }).click();
+  await page.getByLabel('Название записи', { exact: true }).fill('Мира Солт');
+  await page.getByLabel('Фракция', { exact: true }).fill('Орден Фонаря');
+  await page.getByRole('button', { name: 'Создать запись', exact: true }).click();
+  const card = peek(page, 'Мира Солт');
+  await expect(card).toContainText('Северная переправа');
+  await expect(card.getByRole('link', { name: 'Орден Фонаря' })).toBeVisible();
+  await page.getByRole('button', { name: 'Закрыть боковой просмотр' }).click();
+  await page.getByRole('button', { name: 'Фильтр', exact: true }).click();
+  const filter = page.getByRole('region', { name: 'Расширенный фильтр' });
+  await filter.getByRole('button', { name: 'Добавить условие' }).first().click();
+  await filter.getByLabel('Свойство', { exact: true }).last().selectOption('faction');
+  await filter.getByLabel('Значение', { exact: true }).last().fill('Фонар');
+  await filter.getByRole('button', { name: 'Применить' }).click();
+  await page.getByRole('button', { name: 'Вид', exact: true }).click();
+  await page.getByLabel('Название представления').fill('Люди Фонаря');
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
+  await page.reload();
+  await expect(page.getByRole('link', { name: 'Люди Фонаря', exact: true })).toHaveAttribute('aria-current', 'page');
+  await expect(open(page, 'Мира Солт')).toBeVisible();
+  await expect(open(page)).toHaveCount(0);
+  await open(page, 'Мира Солт').click();
+  await expect(card).toBeVisible();
+  await page.getByRole('button', { name: 'Открыть как страницу' }).click();
+  await expect(page.getByRole('heading', { name: 'Мира Солт' })).toBeVisible();
+  await page.goto('/w/campaign/page/session-14?scenario=owner');
+  const linked = page.getByRole('region', { name: /НПС/ }).first();
+  await expect(linked.getByText('Мира Солт', { exact: true })).toBeVisible();
+});
+
+test('MVP-12 a weighted draw opens the card and an empty table explains why nothing is drawn @firefox', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Math.random = () => 0.12;
+  });
+  await page.goto('/w/campaign/page/encounters?scenario=owner');
+  const draw = page.getByRole('button', { name: 'Бросить', exact: true });
+  await draw.click();
+  await expect(page.getByText('Выпало: Торговцы на рассвете')).toBeVisible();
+  const card = peek(page, 'Северная переправа');
+  await expect(card).toBeVisible();
+  await card.getByRole('button', { name: 'Открыть как страницу' }).click();
+  await expect(page.getByRole('heading', { name: 'Северная переправа' })).toBeVisible();
+  await page.goBack();
+  await page.getByRole('button', { name: 'Поиск', exact: true }).click();
+  await page.getByRole('searchbox', { name: 'Поиск в базе' }).fill('нет такой встречи');
+  await expect(draw).toHaveAttribute('aria-disabled', 'true');
+  await draw.focus();
+  await expect(
+    page.getByText('Добавьте строку с положительным весом и связанной карточкой.'),
+  ).toBeVisible();
+});

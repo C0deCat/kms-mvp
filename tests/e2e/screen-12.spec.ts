@@ -2,7 +2,7 @@ import { inflateRawSync } from 'node:zlib';
 import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { audioFile, openAudioDialog, pairHelper, upload } from './phase-6-fixtures';
+import { audioFile, finishAudio, openAudioDialog, pairHelper, startAudio, upload } from './phase-6-fixtures';
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -421,4 +421,75 @@ test('S12-B18 the module section manages sources and 5etools', async ({ page }, 
   await expect(settings(page).getByRole('button', { name: 'Проверить ещё раз' })).toBeVisible({ timeout: 10_000 });
   await openSettings(page, 'module', 'owner', 'one-shots');
   await expect(sections(page).getByRole('link', { name: 'Модуль НРИ' })).toHaveCount(0);
+});
+
+test('MVP-13 a revoked member loses links and search, and the export keeps record IDs and relations', async ({
+  page,
+}) => {
+  await openSettings(page, 'members');
+  await settings(page).getByRole('button', { name: 'Отозвать доступ: Борис' }).click();
+  await page
+    .getByRole('dialog', { name: 'Отозвать доступ у Бориса?' })
+    .getByRole('button', { name: 'Отозвать доступ' })
+    .click();
+  await expect(settings(page).getByText('Доступ Бориса отозван')).toBeVisible();
+  for (const path of ['/w/campaign/page/world', '/w/campaign/page/npc#record-npc-ilmar', '/w/campaign/search?ws=campaign&q=' + encodeURIComponent('Вейрмут')]) {
+    await page.goto(path + (path.includes('?') ? '&' : '?') + 'scenario=member,team');
+    await expect(page.getByText(/доступ.*отозван|Доступ закрыт|больше нет доступа/i).first()).toBeVisible();
+    await expect(page.getByText('Вейрмут стоит у моря')).toHaveCount(0);
+    await expect(page.getByText('Илмар следит за мостом')).toHaveCount(0);
+  }
+
+  await openSettings(page, 'export');
+  await settings(page).getByRole('button', { name: 'Подготовить архив' }).click();
+  await expect(settings(page).getByText('Архив готов')).toBeVisible({ timeout: 10_000 });
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    settings(page).getByRole('button', { name: 'Скачать архив' }).click(),
+  ]);
+  const files = unzip(await readFile((await download.path())!));
+  const records = JSON.parse(files['records.json']) as { id: string; relations: Record<string, string> }[];
+  const ids = new Set(records.map((record) => record.id));
+  expect(ids.has('npc-ilmar')).toBe(true);
+  const related = records.filter((record) => Object.keys(record.relations).length);
+  expect(related.length).toBeGreaterThan(0);
+  // Every relation in the archive points at a record ID or a page the archive also holds.
+  const pages = new Set((JSON.parse(files['pages.json']) as { id: string }[]).map((entry) => entry.id));
+  for (const record of related)
+    for (const target of Object.values(record.relations))
+      expect(ids.has(target) || pages.has(target) || target.startsWith('session-')).toBe(true);
+});
+
+test('MVP-14 without AI exact search works and recognition and summaries explain how to connect it', async ({
+  page,
+}) => {
+  await page.goto('/w/campaign/search?q=' + encodeURIComponent('Отдых в пути') + '&scenario=owner,no-ai');
+  await expect(page.getByRole('link', { name: 'Отдых в пути', exact: true }).first()).toBeVisible();
+  await page.goto('/w/campaign/search?q=' + encodeURIComponent('короткий отдых') + '&scenario=owner,no-ai');
+  await expect(page.getByRole('button', { name: 'Подключить ключ' })).toBeVisible();
+  await expect(page.getByText('Найдено в тексте на другом языке')).toHaveCount(0);
+  await openAudioDialog(page, 'owner,no-ai');
+  await expect(page.getByRole('radio', { name: 'На сервере KMS' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Настроить доступ к AI' })).toBeVisible();
+  await pairHelper(page);
+  await startAudio(page, 'local');
+  await finishAudio(page);
+  const summary = page.getByRole('button', { name: 'Краткое содержание', exact: true });
+  await expect(summary).toHaveAttribute('aria-disabled', 'true');
+  await summary.focus();
+  await expect(page.getByRole('tooltip')).toBeVisible();
+});
+
+test('MVP-14 a connected AI key transcribes on the server and summarizes the session', async ({ page }) => {
+  await openAudioDialog(page, 'owner,no-ai');
+  await page.getByRole('button', { name: 'Настроить доступ к AI' }).click();
+  await page.getByLabel('Ключ API').fill('sk-demo-key-77AB');
+  await page.getByRole('button', { name: 'Проверить подключение' }).click();
+  await expect(section(page, 'Доступ к AI')).toContainText('•••• 77AB');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('radio', { name: 'На сервере KMS' })).toBeEnabled();
+  await startAudio(page);
+  await finishAudio(page);
+  await page.getByRole('button', { name: 'Краткое содержание', exact: true }).click();
+  await expect(page.getByRole('textbox', { name: 'Текст рекапа' })).not.toHaveValue('');
 });

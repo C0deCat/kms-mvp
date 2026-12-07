@@ -541,3 +541,112 @@ test('S09-B6 the dice block keeps five rolls and readers roll without editing', 
   await reader.getByRole('button', { name: 'Бросить' }).click();
   await expect(reader).toContainText('Борис');
 });
+
+test('MVP-7 @firefox the GM board opens from the session, keeps its camera, and players see only the shared board', async ({
+  page,
+}) => {
+  await page.goto(session14 + '?scenario=owner,team');
+  await page.getByRole('button', { name: 'Открыть экран мастера' }).click();
+  await expect(page).toHaveURL(/\/board\/gm/);
+  await page.getByRole('button', { name: 'Увеличить' }).press('Enter');
+  const card = page.getByRole('link', { name: /Илмар Ворс/ });
+  const before = await card.boundingBox();
+  const nav = page.getByRole('link', { name: 'Открыть навигацию пространства' });
+  await nav.click();
+  await expect(page.locator('.kms-board-drawer')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.kms-board-drawer')).toHaveCount(0);
+  const access = page.getByRole('link', { name: 'Только вы' });
+  await access.click();
+  await expect(page.getByRole('dialog', { name: /Доступ к доске/ })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(access).toBeFocused();
+  await chatButton(page).click();
+  await expect(chat(page)).toBeVisible();
+  await chatButton(page).click();
+  await expect(chat(page)).toBeHidden();
+  expect(await card.boundingBox()).toEqual(before);
+  await expect(page.locator('.kms-board__zoomvalue')).toHaveText('125 %');
+  await page.getByRole('link', { name: 'К плану сессии' }).click();
+  await expect(page).toHaveURL(/session-14/);
+
+  await openBoard(page, 'map', 'owner,team');
+  await page.getByRole('link', { name: 'Все участники · могут читать' }).click();
+  await page.getByRole('combobox', { name: 'Остальные участники' }).selectOption('none');
+  await expect(page.getByRole('link', { name: 'Выбранные участники' })).toBeVisible();
+  await page.goto(boardUrl('map', 'member,team'));
+  await expect(page.getByRole('heading', { name: 'Нет доступа к этой доске' })).toBeVisible();
+  await page.goto(boardUrl('gm', 'member,team'));
+  await expect(page.getByRole('heading', { name: 'Нет доступа к этой доске' })).toBeVisible();
+  await openBoard(page, 'map', 'owner,team');
+  await page.getByRole('link', { name: 'Выбранные участники' }).click();
+  await page.getByRole('combobox', { name: 'Остальные участники' }).selectOption('read');
+  await expect(page.getByRole('link', { name: 'Все участники · могут читать' })).toBeVisible();
+  await openBoard(page, 'map', 'member,team');
+  await page.reload();
+  await expect(page.getByText('Только просмотр')).toBeVisible();
+});
+
+test('MVP-15 board chat and dice: audiences, the hidden form, /roll, the filter, invalid input and the pin', async ({
+  page,
+}) => {
+  await openBoard(page);
+  await chatButton(page).click();
+  await expect(chat(page).getByText('Видите только вы')).toBeVisible();
+  await expect(chat(page).getByRole('textbox', { name: 'Выражение броска' })).toHaveCount(0);
+  await chat(page).getByRole('button', { name: 'Меню чата' }).click();
+  await chat(page).getByRole('button', { name: /Открыть бросок кубиков/ }).click();
+  const field = chat(page).getByRole('textbox', { name: 'Выражение броска' });
+  await expect(field).toBeFocused();
+  const modified = chat(page).getByRole('group', { name: /^1d20\+3: \d+, плюс 3, итого \d+$/ });
+  const earlier = await modified.count();
+  await field.fill('1d20+3');
+  await field.press('Enter');
+  await expect(modified).toHaveCount(earlier + 1);
+  await expect(message(page)).toBeFocused();
+  await message(page).fill('/roll 2d');
+  await message(page).press('Enter');
+  await expect(message(page)).toHaveValue('/roll 2d');
+  await expect(chat(page).getByRole('alert')).toContainText('Нужен вид NdM+K');
+  await expect(chat(page).getByRole('group', { name: /^2d:/ })).toHaveCount(0);
+  const pairs = chat(page).getByRole('group', { name: /^2d6:/ });
+  const before = await pairs.count();
+  await message(page).fill('/roll 2d6');
+  await message(page).press('Enter');
+  await expect(pairs).toHaveCount(before + 1);
+  await message(page).fill('Пометка без броска');
+  await message(page).press('Enter');
+  await chat(page).getByRole('button', { name: 'Только броски' }).click();
+  await expect(chat(page).getByRole('log')).not.toContainText('Пометка без броска');
+  await chat(page).getByRole('button', { name: 'Только броски' }).click();
+
+  await chat(page).getByRole('button', { name: 'Меню чата' }).click();
+  const pinned = page.waitForResponse((r) => r.url().includes('/preferences') && r.request().method() === 'PUT');
+  await chat(page).getByRole('button', { name: 'Закрепить в чатах пространства' }).click();
+  await pinned;
+  await page.reload();
+  await chatButton(page).click();
+  await expect(chat(page).getByText('Закреплено')).toBeVisible();
+  await openBoard(page, 'map', 'owner,team');
+  await chatButton(page).click();
+  await expect(chat(page)).toContainText('— все, кто может открыть доску');
+  await expect(chat(page).getByText('Закреплено')).toBeVisible();
+  await openBoard(page, 'map', 'member,team');
+  await chatButton(page).click();
+  await expect(chat(page).getByRole('textbox', { name: 'Выражение броска' })).toHaveCount(0);
+  await openBoard(page, 'plot', 'owner,team', 'one-shots');
+  await chatButton(page).click();
+  await expect(chat(page).getByRole('button', { name: 'Меню чата' })).toHaveCount(0);
+  await message(page).fill('/roll 1d20');
+  await message(page).press('Enter');
+  await expect(chat(page).getByRole('group', { name: /^1d20:/ })).toHaveCount(0);
+  await openBoard(page);
+  await chatButton(page).click();
+  await chat(page).getByRole('button', { name: 'Меню чата' }).click();
+  const unpinned = page.waitForResponse((r) => r.url().includes('/preferences') && r.request().method() === 'PUT');
+  await chat(page).getByRole('button', { name: 'Открепить в чатах пространства' }).click();
+  await unpinned;
+  await page.reload();
+  await chatButton(page).click();
+  await expect(chat(page).getByRole('textbox', { name: 'Выражение броска' })).toHaveCount(0);
+});

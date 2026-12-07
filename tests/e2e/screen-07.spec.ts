@@ -210,3 +210,53 @@ test('S07-S11 @firefox revalidates an open search after access is revoked in ano
   await page.bringToFront();
   await expect(page.getByRole('link', { name: 'Стоянки на дороге', exact: true })).toHaveCount(0);
 });
+
+test('MVP-3 @firefox a note by name, a rule by a term, rules from a situation, and the passage in its source', async ({
+  page,
+}) => {
+  await page.goto(search('Нижний город'));
+  await expect(page.getByRole('link', { name: 'Нижний город', exact: true }).first()).toBeVisible();
+  await page.goto(search('короткий отдых'));
+  await expect(page.locator('.kms-result').first()).toContainText('Отдых в пути');
+  await page.goto(search('где отряду передохнуть в дороге'));
+  await expect(page.getByText('Совпадение по смыслу').first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Отдых в пути', exact: true }).first()).toBeVisible();
+  await page.goto(search('short rest', 'owner', '&type=pdf'));
+  await page.getByRole('link', { name: /Открыть в источнике/ }).first().click();
+  await expect(page.locator('mark').getByText('Short Rest', { exact: true })).toBeFocused();
+  await expect(page.getByRole('spinbutton').first()).toHaveValue('181');
+});
+
+test('MVP-5 @firefox a 5etools entry by title shows its book, opens the source, and an outage has its own state', async ({
+  page,
+}) => {
+  await page.goto(search('Short Rest'));
+  const entry = page.getByRole('link', { name: /Открыть в 5etools/ });
+  await expect(entry).toBeVisible({ timeout: 9000 });
+  await expect(page.getByText('Player’s Handbook 2024').first()).toBeVisible();
+  await expect(entry).toHaveAttribute('href', /5e\.tools/);
+  await expect(entry).toHaveAttribute('target', '_blank');
+  await page.goto(search('Short Rest', 'owner,reference-down'));
+  await expect(page.getByText('Справочник 5etools не отвечает')).toBeVisible({ timeout: 9000 });
+  await expect(page.getByRole('link', { name: /Открыть в 5etools/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Повторить', exact: true })).toBeVisible();
+});
+
+test('MVP-11 @firefox the house rule ranks first, opens its original for the owner, and stays in its campaign', async ({
+  page,
+}) => {
+  await page.goto(search('короткий отдых'));
+  const first = page.locator('.kms-result').first();
+  await expect(first).toContainText('Отдых в пути');
+  await expect(first).toContainText('Заменяет');
+  await first.getByRole('link', { name: 'Открыть оригинал' }).click();
+  await expect(page).toHaveURL(/\/pdf\/rest/);
+  await expect(page.getByRole('spinbutton').first()).toHaveValue('181');
+  await page.goto(search('короткий отдых', 'member'));
+  await expect(page.locator('.kms-result').first()).toContainText('Отдых в пути');
+  await expect(page.getByText(/Заменяет/)).toHaveCount(0);
+  await page.goto('/w/one-shots/search?ws=one-shots&q=' + encodeURIComponent('короткий отдых') + '&scenario=owner');
+  await expect(page.getByRole('searchbox', { name: /Заметки по ваншотам/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Отдых в пути', exact: true })).toHaveCount(0);
+  await expect(page.getByText(/Заменяет|Домашнее правило/)).toHaveCount(0);
+});

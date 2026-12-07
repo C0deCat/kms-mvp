@@ -1,7 +1,7 @@
 import type { AccountId, FragmentComment, SearchHit } from '@kms/contracts';
 import { accounts, type Database, type StoredWorkspace } from './seed';
 
-import { ocrProjection, ocrText } from './files';
+import { ocrLanguage, ocrProjection, ocrText } from './files';
 import { canReadAttachment, canOpen, noteProjection } from './notes';
 
 export const restPassage =
@@ -228,7 +228,7 @@ export function workspaceHits(
       hits.push({
         id, title: file.name, type: file.kind === 'audio' ? 'audio' : 'pdf',
         uploadedFile: { folder: file.folder ?? '', kind: file.kind },
-        excerpt: ocrText(file, recognized).join(' · ') || file.name, match: 'exact', lang: 'ru',
+        excerpt: ocrText(file, recognized).join(' · ') || file.name, match: 'exact', lang: ocrLanguage(file),
       });
     }
   }

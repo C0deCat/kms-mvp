@@ -378,3 +378,61 @@ test('S03-S1 Catalog block menu stays anchored and closes outside or from its ha
   const popup = await page.locator('.note-popover--block-menu').boundingBox();
   expect(popup!.y + popup!.height).toBeLessThanOrEqual(380);
 });
+
+test('MVP-11 a pasted PDF reference set to Replaces makes the page a house rule found in search', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/w/campaign/pdf/rest?page=181&scenario=owner');
+  await page.getByRole('button', { name: 'Выделить текст' }).click();
+  await page.getByRole('button', { name: 'Копировать ссылку' }).click();
+  await expect(page.getByText('Ссылка на фрагмент скопирована')).toBeVisible();
+  await page.goto(world + '?scenario=owner');
+  await page.getByRole('textbox', { name: 'Заметка', exact: true }).first().press('Control+v');
+  await page.getByRole('button', { name: /Роль цитаты.*нет/ }).click();
+  await page.getByRole('menuitem', { name: 'Заменяет', exact: true }).click();
+  await expect(page.getByText('Домашнее правило', { exact: true })).toBeVisible();
+  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+  await page.goto('/w/campaign/search?ws=campaign&q=' + encodeURIComponent('Short Rest') + '&scenario=owner');
+  const local = page.getByRole('article', { name: 'Мир Вейрмута' });
+  await expect(local).toContainText('Заменяет');
+});
+
+test('MVP-6 a player cannot reach a restricted block by link, search, previews or AI, and edits an authorized card and a personal note', async ({
+  page,
+  context,
+}) => {
+  const secret = 'Тайна маяка для мастера';
+  await page.goto(world + '?scenario=owner');
+  await page.getByRole('textbox', { name: 'Заметка', exact: true }).nth(2).fill(secret);
+  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+  const player = await context.newPage();
+  const bodies: Promise<string>[] = [];
+  player.on('response', (response) => {
+    if (response.url().includes('/api/')) bodies.push(response.text().catch(() => ''));
+  });
+  await player.goto(world + '?scenario=member#block-secret');
+  await expect(player.getByRole('heading', { name: 'Мир Вейрмута' })).toBeVisible();
+  await expect(player.locator('#block-secret')).toHaveCount(0);
+  await player.goto('/w/campaign/search?ws=campaign&q=' + encodeURIComponent(secret) + '&scenario=member');
+  await expect(player.getByText('Ничего не найдено')).toBeVisible();
+  await player.goto('/w/campaign/search?ws=campaign&q=' + encodeURIComponent('где передохнуть') + '&scenario=member');
+  await expect(player.getByRole('heading', { level: 1 })).toBeVisible();
+  await player.goto('/w/campaign/page/lower-city?scenario=member');
+  await expect(player.getByRole('region', { name: /Ссылаются/ })).toContainText('Мир Вейрмута');
+  await player.goto('/w/campaign/page/npc?scenario=member');
+  await player.getByRole('link', { name: 'Открыть «Лена Край»', exact: true }).click();
+  const card = player.getByRole('complementary', { name: 'Лена Край', exact: true });
+  await card.getByRole('textbox', { name: 'Название записи' }).fill('Лена Край, лоцман');
+  const renamed = player.getByRole('complementary', { name: 'Лена Край, лоцман', exact: true });
+  await expect(renamed.getByRole('status').filter({ hasText: 'Сохранено' })).toBeVisible();
+  await player.goto('/w/campaign/page/personal-note?scenario=member');
+  await player.locator('#block-body').getByRole('textbox', { name: 'Заметка' }).fill('Спросить про маяк');
+  await expect(player.getByText('Сохранено', { exact: true })).toBeVisible();
+  await player.reload();
+  await expect(player.getByText('Спросить про маяк', { exact: true })).toBeVisible();
+  const responses = await Promise.all(bodies);
+  expect(responses.some((body) => body.includes('Соляные ворота'))).toBe(true);
+  for (const body of responses) expect(body).not.toContain(secret);
+});

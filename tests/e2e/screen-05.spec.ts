@@ -746,3 +746,32 @@ test('S05-B21 every Files state passes axe', async ({ page, axe }) => {
   await expect(page.getByText('Здесь будут книги правил, карты и записи сессий', { exact: true })).toBeVisible();
   await axe();
 });
+
+test('MVP-4 recognized Russian and English scans are found, also by a query in the other language, and open at the source', async ({
+  page,
+}) => {
+  const english = { ...documentFile, name: 'Harbour log, scan.pdf' };
+  await openFiles(page);
+  await upload(page);
+  await upload(page, english);
+  await fileRow(page).click();
+  await expect(peek(page).locator('.kms-peek__state')).toContainText('Текст распознан на всех страницах', {
+    timeout: 12000,
+  });
+  await fileRow(page, english.name).click();
+  await expect(peek(page).locator('.kms-peek__state')).toContainText('Текст распознан на всех страницах', {
+    timeout: 12000,
+  });
+  const search = (term: string) =>
+    page.goto('/w/campaign/search?ws=campaign&q=' + encodeURIComponent(term) + '&scenario=owner');
+  await search('Соляная гавань');
+  await expect(page.getByRole('link', { name: documentFile.name, exact: true })).toBeVisible();
+  await search('Salt Harbour');
+  await expect(page.getByRole('link', { name: english.name, exact: true })).toBeVisible();
+  await search('короткий отдых');
+  const result = page.getByRole('article', { name: english.name });
+  await expect(result).toContainText('Найдено в тексте на другом языке');
+  await result.getByRole('link', { name: english.name, exact: true }).click();
+  await expect(peek(page).getByRole('heading', { name: english.name })).toBeVisible();
+  await expect(peek(page)).toContainText('Текст распознан на всех страницах');
+});

@@ -73,7 +73,7 @@ Each phase starts with its acceptance record, collected with [`$collect-requirem
   - make three consecutive full runs pass without retries under F-57;
   - [x] check direct opening and return for newly uploaded PDFs and images under F-54 (part C);
   - [x] agree a Files acceptance record and fix or defer the board differences in F-55 before the end-to-end acceptance (part C, screen 5 Ready);
-  - the desktop parts of MVP validation scenarios 1 to 15 as end-to-end tests;
+  - [x] the desktop parts of MVP validation scenarios 1 to 15 as end-to-end tests (MVP-9 is phone only);
   - a summary acceptance, the design status at Ready, and `$doc-gardening`.
 
 ### Acceptance follow-up
@@ -342,6 +342,7 @@ Phase 7 added the GM board (`apps/web/src/boards/`), the Settings window (`apps/
 - 2026-12-07. P8D-1 captures. Tests save paired captures through the `capture` helper in Chromium only, at 1440 px. The comparison fixed the sign-in foot, the revoked card, the established home's widgets, the switcher's «пустое» label (an optional `empty` flag on the workspace summary), the search summary heading, and the PDF tree's level styles and toolbar icons. The intended differences are in the four iteration records.
 - 2026-12-07. F-45 to F-51. The slash and query are shown in the block while the insert menu is open but are not saved; the caret goes back through ProseMirror's selection, because Firefox restores the editor's own selection on focus. Titles are edited in the heading: `PageHeader` and `RecordPeek` gained `titleEditable`, `titleLabel`, `onTitleChange` and `onTitleCommit` through `$design-system-component`, a page saves on commit through `PUT /pages/:id/title`, and records and the Session page write through their autosaving properties. The nested-page dialog field is now «Название вложенной страницы», so it does not share a name with the heading. The backlinks title uses two classes so container heading rules cannot restyle it. The file controls under the body are gone; the personal-file choice moved into the «Ссылка на файл» dialog, which no board shows, so no board changed.
 - 2026-12-07. F-50. The page boards and the phone source show one `ChildPages` block per child page, among the other blocks, with no Catalog change. In the prototype a child page is a `page` block. The mock places existing children at the end of the parent's body once (`childBlocks`), so a deleted child block stays deleted and the page stays in the sidebar; a new nested page is placed after the block where it was created, with the block ID the client sends. Child blocks are projected only to members who can open the child.
+- 2026-12-07. MVP end-to-end tests. Each scenario is one or two tests named `MVP-n` in the spec of the screen where it ends, and a scenario is split where the mock clock would leave later checks unstable (MVP-8, MVP-14) or where it needs a second archive (MVP-1). To test MVP-4, the mock recognizes a scan with no Cyrillic letters in its name as English text, so a cross-language query finds it. An uploaded scan opens in the Files peek; opening it at the matching page, like the seeded books, and recognition quality stay release checks. MVP-6 records every API response the player receives and checks that none contains the restricted text.
 
 ## Next Step
 

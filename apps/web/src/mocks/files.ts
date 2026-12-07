@@ -341,12 +341,23 @@ export function ocrProjection(file: StoredFile, now = Date.now()): LibraryItem['
   };
 }
 
+/** A scan whose name has no Cyrillic letters is treated as an English document. */
+export const ocrLanguage = (file: StoredFile) => (/[а-яё]/i.test(file.name) ? 'ru' : 'en');
+
 export function ocrText(file: StoredFile, pages: number) {
-  return [
-    file.name + ' · Распознанный текст первой страницы',
-    'Архив Северной переправы',
-    'Соляная гавань · третья страница',
-  ].slice(0, pages);
+  return (
+    ocrLanguage(file) === 'en'
+      ? [
+          file.name + ' · Recognized text of the first page',
+          'North Ferry archive',
+          'Short rest at Salt Harbour · page three',
+        ]
+      : [
+          file.name + ' · Распознанный текст первой страницы',
+          'Архив Северной переправы',
+          'Соляная гавань · третья страница',
+        ]
+  ).slice(0, pages);
 }
 
 function canEditPage(db: Database, workspace: StoredWorkspace, page: string, viewer: AccountId) {
