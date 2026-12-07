@@ -1,4 +1,4 @@
-import { expect, test } from './fixtures';
+import { expect, insertMenu, slash, test } from './fixtures';
 
 const world = '/w/campaign/page/world';
 
@@ -25,36 +25,36 @@ test('S03-S1 keyboard moves between blocks and restores focus after the menu', a
 
 test('S03-S2 @firefox slash combobox filters, inserts and preserves a cancelled slash', async ({ page }) => {
   await page.goto(world + '?scenario=owner');
-  const note = page.getByRole('textbox', { name: 'Заметка', exact: true }).first();
+  // The block itself becomes the combobox while the menu is open (ADR 0071), so it is located by its element.
+  const note = page.locator('[data-note-text]').first();
   const original = await note.textContent();
+  await note.focus();
   await note.press('Control+Home');
-  await note.press('/');
-  const picker = page.getByRole('combobox', { name: 'Тип блока' });
-  await expect(picker).toHaveAttribute('aria-activedescendant', /./);
-  // F-45: the slash and the query stay visible in the block while the menu is open.
+  await slash(page);
+  await expect(note).toHaveAttribute('role', 'combobox');
+  await expect(note).toHaveAttribute('aria-activedescendant', /./);
   await expect(note).toHaveText(/^\//);
-  await picker.pressSequentially('за');
+  await page.keyboard.type('за');
   await expect(note).toHaveText(/^\/за/);
-  await picker.press('Backspace');
-  await picker.press('Backspace');
+  await page.keyboard.press('Backspace');
+  await page.keyboard.press('Backspace');
   await expect(note).toHaveText(/^\//);
-  await expect(picker).toBeVisible();
+  await expect(insertMenu(page)).toBeVisible();
   // Deleting the slash closes the menu and leaves the caret where the slash was.
-  await picker.press('Backspace');
-  await expect(picker).toBeHidden();
+  await page.keyboard.press('Backspace');
+  await expect(insertMenu(page)).toBeHidden();
   await expect(note).toBeFocused();
   await expect(note).toHaveText(original ?? '');
-  await note.press('/');
-  await picker.fill('xyz');
+  await slash(page, 'xyz');
   await expect(page.getByText('Нет такого блока')).toBeVisible();
-  await picker.press('Escape');
-  await expect(note).toHaveText(/^\//);
+  await page.keyboard.press('Escape');
+  await expect(note).toHaveText(/^\/xyz/);
   await expect(note).toBeFocused();
-  const next = page.getByRole('textbox', { name: 'Заметка', exact: true }).nth(1);
+  const next = page.locator('[data-note-text]').nth(1);
+  await next.focus();
   await next.press('Home');
-  await next.press('/');
-  await picker.fill('заголовок');
-  await picker.press('Enter');
+  await slash(page, 'заголовок');
+  await page.keyboard.press('Enter');
   await expect(page.locator('.note-text--heading')).toBeVisible();
 });
 
@@ -284,9 +284,8 @@ test('S03-S11 S05-B23 F-51 @firefox attachment size failure offers retry and fil
   async function attach(name: string, personal: boolean) {
     await tail.click();
     await tail.press('End');
-    await tail.press('/');
-    await page.getByRole('combobox', { name: 'Тип блока' }).fill('Ссылка на файл');
-    await page.getByRole('combobox', { name: 'Тип блока' }).press('Enter');
+    await slash(page, 'Ссылка на файл');
+    await page.keyboard.press('Enter');
     const box = page.getByRole('checkbox', { name: 'Личный файл: видите только вы' });
     await box.setChecked(personal);
     const chooser = page.waitForEvent('filechooser');

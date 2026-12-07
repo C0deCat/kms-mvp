@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, test } from './fixtures';
+import { expect, slash, test } from './fixtures';
 
 const fileList = '/w/campaign/page/files?scenario=owner';
 const pdf = '/w/campaign/pdf/rest?scenario=owner';
@@ -184,12 +184,11 @@ for (const kind of ['attachment', 'quote', 'card', 'view'] as const) {
       await expect(body.getByRole('button', { name: 'port.txt' })).toBeVisible();
     } else {
       await finalText.press('Control+Home');
-      await finalText.press('/');
-      const picker = page.getByRole('combobox', { name: 'Тип блока' });
-      await picker.fill(
+      await slash(
+        page,
         { quote: 'Цитата', card: 'Карточка записи', view: 'Связанное представление' }[kind],
       );
-      await picker.press('Enter');
+      await page.keyboard.press('Enter');
       if (kind === 'quote') {
         await page
           .getByLabel('Ссылка на фрагмент PDF или статью справочника')
@@ -228,10 +227,11 @@ for (const kind of ['attachment', 'quote', 'card', 'view'] as const) {
     if (kind === 'quote' || kind === 'attachment' || kind === 'view') {
       await page.screenshot({ path: info.outputPath('page-after-' + kind + '.png') });
     }
-    await tail.press('/');
-    await expect(page.getByRole('combobox', { name: 'Тип блока' })).toBeFocused();
-    await page.getByRole('combobox', { name: 'Тип блока' }).fill('Текст');
-    await page.getByRole('combobox', { name: 'Тип блока' }).press('Enter');
+    const tailBlock = body.locator('[data-note-tail] [data-note-text]');
+    await tailBlock.focus();
+    await slash(page, 'Текст');
+    await expect(tailBlock).toBeFocused();
+    await page.keyboard.press('Enter');
     await expect(tail).toBeFocused();
     await page.keyboard.insertText('Продолжение после блока');
     await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();

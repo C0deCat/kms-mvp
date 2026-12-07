@@ -21,7 +21,6 @@ import {
   PageHeader,
   Root,
   Sidebar,
-  SidebarFooter,
   WorkspaceList,
 } from '@kms/ui';
 import { useTranslation } from 'react-i18next';
@@ -393,8 +392,9 @@ function WorkspaceSidebar({
       createLabel="Создать пространство"
       collapsed={collapsed}
       onToggle={(value) => collapse(member, value)}
+      // Sidebar wraps the footer in its own `.kms-sidebar__footer`, so a SidebarFooter here would add a second divider (F-59).
       footer={
-        <SidebarFooter>
+        <>
           <NavItem
             as="button"
             icon="settings"
@@ -435,7 +435,7 @@ function WorkspaceSidebar({
               }}
             />
           )}
-        </SidebarFooter>
+        </>
       }
     >
       <NavItem

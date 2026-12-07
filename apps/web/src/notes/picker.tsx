@@ -139,3 +139,94 @@ export function Picker({
     </div>
   );
 }
+
+/** Options whose label, hint or group contain the query. */
+export function filterChoices(options: Choice[], query: string) {
+  const term = query.trim().toLocaleLowerCase();
+  return options.filter((item) =>
+    [item.label, item.hint, item.group].some((text) => text?.toLocaleLowerCase().includes(term)),
+  );
+}
+
+/**
+ * The insert menu while the query is typed in the block (ADR 0071). It has no field of its own: the block is the
+ * combobox, the editor owns the query and the active option, and the menu only shows them.
+ */
+export function InsertList({
+  id,
+  query,
+  options,
+  active,
+  onActive,
+  accept,
+}: {
+  id: string;
+  query: string;
+  options: Choice[];
+  active: number;
+  onActive: (index: number) => void;
+  accept: (id: string) => void;
+}) {
+  const current = options[active];
+  useEffect(() => {
+    if (current)
+      document.getElementById(id + '-' + current.id)?.scrollIntoView({ block: 'nearest' });
+  }, [current, id]);
+  const groups = new Map<string | undefined, { item: Choice; index: number }[]>();
+  options.forEach((item, index) => {
+    const group = groups.get(item.group) ?? [];
+    group.push({ item, index });
+    groups.set(item.group, group);
+  });
+  return (
+    <div className="kms-menu kms-insert note-picker note-picker--insert">
+      <p className="kms-insert__query" aria-hidden="true">
+        /{query ? query : ' '}
+        {!query && (
+          <span className="kms-insert__hint">Выберите тип блока или продолжайте печатать</span>
+        )}
+      </p>
+      <div className="note-picker-options" role="listbox" id={id} aria-label="Вставить блок">
+        {[...groups].map(([group, entries]) => (
+          <div key={group ?? ''} role="group" aria-label={group}>
+            {group && (
+              <p className="kms-insert__group" aria-hidden="true">
+                {group}
+              </p>
+            )}
+            {entries.map(({ item, index }) => (
+              <div
+                key={item.id}
+                role="option"
+                id={id + '-' + item.id}
+                aria-selected={index === active}
+                // The pointer must not take focus from the block, or the caret leaves the slash.
+                onMouseDown={(event) => event.preventDefault()}
+              >
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  className="kms-menuitem"
+                  onClick={() => accept(item.id)}
+                  onMouseEnter={() => onActive(index)}
+                >
+                  {item.icon && <Icon name={item.icon} size={20} />}
+                  <span>
+                    <span className="kms-menuitem__title">{item.label}</span>
+                    {item.hint && <span className="kms-menuitem__hint">{item.hint}</span>}
+                  </span>
+                </button>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      {!options.length && (
+        <p className="kms-note" role="status">
+          Нет такого блока. Нажмите Esc, чтобы оставить «/» в тексте.
+        </p>
+      )}
+      <p className="kms-menu__foot">↑ ↓ выбрать · Enter вставить · Esc закрыть</p>
+    </div>
+  );
+}

@@ -76,7 +76,7 @@ Phone items are out of scope for the prototype and are not listed.
 | ID | Behavior | GOST | Check | Phase |
 | --- | --- | --- | --- | --- |
 | S03-S1 | Arrows move between blocks, Tab leaves the body, Ctrl+/ opens the block menu, Esc closes menus and returns focus, Alt+Shift+↑/↓ moves the block. Handles are out of the tab order. | 4.4.5, 4.7.6 | auto | 4 |
-| S03-S2 | «/» opens the insert combobox with a filter and `aria-activedescendant`. Enter inserts, Esc leaves «/» as text, and no match says «Нет такого блока». | 4.4.5, 4.7.6 | auto | 4 |
+| S03-S2 | «/» opens the insert menu and the block becomes its combobox, with the query typed after the slash and `aria-activedescendant` ([ADR 0071](../decisions/0071-inline-slash-query-and-board-pointer.md)). Enter inserts, Esc leaves «/» as text, and no match says «Нет такого блока». | 4.4.5, 4.7.6 | auto | 4 |
 | S03-S3 | Changes save within 1 s with a polite «Сохраняется…» and «Сохранено». Offline edits queue and send in order. A conflict keeps the later version. Ctrl+Z undoes in the session. | 4.4.3, 4.8.3 | auto | 4 |
 | S03-S4 | Access changes apply at once and announce «Доступ изменён». Inheritance, the more-open warning, and moving a page follow the record. | 4.7.3 | auto | 4 |
 | S03-S5 | A reader's «Может читать» opens a read-only panel with their own level and the owner only. | 4.7.3 | auto | 4 |

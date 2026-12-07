@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, test } from './fixtures';
+import { expect, slash, test } from './fixtures';
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -491,12 +491,11 @@ test('S09-B20 the dice block is inserted from the module group and edited in pla
   await body.click();
   await page.keyboard.press('End');
   await page.keyboard.press('Enter');
-  await page.keyboard.press('/');
-  const types = page.getByRole('combobox', { name: 'Тип блока' });
+  await slash(page);
   const options = page.getByRole('option');
   await expect(options.last()).toContainText('Бросок кубиков');
-  await types.fill('бросок');
-  await types.press('Enter');
+  await page.keyboard.type('бросок');
+  await page.keyboard.press('Enter');
   const block = page.locator('.kms-diceblock');
   await expect(block).toBeVisible();
   await block.getByRole('button', { name: 'Изменить блок' }).click();
@@ -513,8 +512,7 @@ test('S09-B20 the dice block is inserted from the module group and edited in pla
   await page.goto('/w/chronicles/page/chronicle?scenario=member');
   const plain = page.getByRole('textbox', { name: 'Заметка', exact: true }).last();
   await plain.click();
-  await page.keyboard.press('/');
-  await page.getByRole('combobox', { name: 'Тип блока' }).fill('бросок');
+  await slash(page, 'бросок');
   await expect(page.getByRole('option')).toHaveCount(0);
 });
 
@@ -524,9 +522,8 @@ test('S09-B6 the dice block keeps five rolls and readers roll without editing', 
   await body.click();
   await page.keyboard.press('End');
   await page.keyboard.press('Enter');
-  await page.keyboard.press('/');
-  await page.getByRole('combobox', { name: 'Тип блока' }).fill('бросок');
-  await page.getByRole('combobox', { name: 'Тип блока' }).press('Enter');
+  await slash(page, 'бросок');
+  await page.keyboard.press('Enter');
   await expect(page.locator('.kms-savestate--saved')).toBeVisible();
   const block = page.locator('.kms-diceblock');
   for (let roll = 0; roll < 6; roll++) {

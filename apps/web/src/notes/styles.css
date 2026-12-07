@@ -91,6 +91,26 @@
   max-width: 100%;
   box-shadow: none;
 }
+/* A popover that holds a picker has one scroll area: the options list (F-58). The query line, the field and the
+   foot stay in view, and the popover itself does not scroll. */
+.note-popover:has(> .note-picker) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.note-popover > .note-picker {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 0 1 auto;
+}
+.note-popover > .note-picker > * {
+  flex: none;
+}
+.note-popover > .note-picker > .note-picker-options {
+  flex: 0 1 auto;
+  min-height: 0;
+}
 .note-picker,
 .note-settings {
   display: grid;

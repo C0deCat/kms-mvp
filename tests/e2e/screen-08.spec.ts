@@ -1,4 +1,4 @@
-import { expect, test } from './fixtures';
+import { expect, insertMenu, slash, test } from './fixtures';
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -56,16 +56,18 @@ test('S08-B2 focused slash picker inserts a record by ID and restores focus one 
   await page.goto(session + '?scenario=owner');
   const body = page.getByRole('textbox', { name: 'Заметка', exact: true }).nth(1);
   await body.press('Home');
-  await body.press('/');
-  const types = page.getByRole('combobox', { name: 'Тип блока' });
-  await types.fill('карточка');
-  await types.press('Enter');
+  await slash(page, 'карточка');
+  await page.keyboard.press('Enter');
   const picker = page.getByRole('combobox', { name: 'Найти запись' });
   await expect(picker).toBeFocused();
   await picker.press('Escape');
-  await expect(types).toBeFocused();
-  await types.fill('карточка');
-  await types.press('Enter');
+  // One level back: the insert menu again, with focus in the block after the slash (ADR 0071).
+  await expect(insertMenu(page)).toBeVisible();
+  const typing = page.locator('[data-note-text]').nth(1);
+  await expect(typing).toBeFocused();
+  await expect(typing).toHaveText('/Спуск в затопленный архив.');
+  await page.keyboard.type('карточка');
+  await page.keyboard.press('Enter');
   await picker.fill('Мара');
   await expect(page.getByRole('option').filter({ hasText: 'Мара Вест' })).toHaveCount(2);
   await expect(page.getByRole('option').filter({ hasText: 'НПС-05' })).toContainText(
@@ -95,10 +97,8 @@ test('S08-B3 linked view retains the plan, filters to the session and projects a
   const body = page.getByRole('textbox', { name: 'Заметка', exact: true }).nth(1);
   async function setupView() {
     await body.press('Home');
-    await body.press('/');
-    const types = page.getByRole('combobox', { name: 'Тип блока' });
-    await types.fill('связанное');
-    await types.press('Enter');
+    await slash(page, 'связанное');
+    await page.keyboard.press('Enter');
     await expect(
       page.getByRole('dialog', { name: 'Настройка связанного представления' }),
     ).toBeVisible();
@@ -106,6 +106,7 @@ test('S08-B3 linked view retains the plan, filters to the session and projects a
   await setupView();
   await page.getByRole('button', { name: 'Отмена', exact: true }).click();
   await expect(body).toHaveText('Спуск в затопленный архив.');
+  await expect(body).toBeFocused();
   await expect(page.getByRole('region', { name: 'НПС', exact: true })).toHaveCount(1);
   await setupView();
   await page.getByRole('button', { name: 'Применить', exact: true }).click();

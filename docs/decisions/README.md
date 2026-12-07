@@ -76,6 +76,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0068](0068-validate-acceptance-records.md) | Validate the format of acceptance records in plans | Accepted |
 | [0069](0069-phase-7-settings-pointers-preferences-board-images.md) | Point to the Settings window, apply existing preferences, and place board images from Files | Accepted |
 | [0070](0070-phase-8-import-files-one-record.md) | Phase 8 as one record, a real Notion archive, and the open Files behavior | Accepted |
+| [0071](0071-inline-slash-query-and-board-pointer.md) | Type the slash query in the block and handle board pointer drags | Accepted |
 
 ## Writing an ADR
 

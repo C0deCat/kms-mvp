@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -20,7 +21,7 @@ import { BlockContent, newBlock } from './blocks';
 import { BlockAccess } from './block-access';
 import { SessionBoardButton } from './board-blocks';
 import { planScrollKey } from '../boards/api';
-import { Picker, type Choice } from './picker';
+import { InsertList, Picker, filterChoices, type Choice } from './picker';
 import { positionNotePopover } from './popover';
 import { InsertField, InsertFile } from './insert';
 import { blockMime, copyToken, pastedBlock } from './references';
@@ -190,9 +191,18 @@ export function NoteEditor({
   const tailId = editable ? (savedTail?.id ?? draftTail.id) : undefined;
   const [focused, setFocused] = useState(() => blocks.find(textBlock)?.id);
   const [popup, setPopup] = useState<Popup>();
-  // The slash and the typed query stay visible in the block while the insert menu is open (F-45).
-  // They are shown, not saved: Escape keeps them as text, a chosen block or Backspace removes them.
-  const [slashQuery, setSlashQuery] = useState('');
+  // The slash and the query are typed in the block while the insert menu is open (ADR 0071, F-58). The block
+  // keeps its text from before the slash (`base`) and the typed text (`live`); nothing is saved until the menu
+  // closes. Escape, Tab or Space with no match keep the live text; a chosen block or a removed slash drop it.
+  type Slash = { id: string; at: number; base: string; live: string };
+  const [slash, setSlashState] = useState<Slash>();
+  const slashRef = useRef<Slash>(undefined);
+  const [insertActive, setInsertActive] = useState(0);
+  const insertListId = useId();
+  function setSlash(next: Slash | undefined) {
+    slashRef.current = next;
+    setSlashState(next);
+  }
   const dragged = useRef<string>(undefined);
   const [drop, setDrop] = useState<{ id: string; after: boolean }>();
   const [access, setAccess] = useState(false);
@@ -286,8 +296,11 @@ export function NoteEditor({
         event.target instanceof Node &&
         !menu?.contains(event.target) &&
         !anchor?.contains(event.target)
-      )
-        setPopup(undefined);
+      ) {
+        const typing = slashRef.current;
+        if (typing) keepSlash(typing);
+        else setPopup(undefined);
+      }
     }
 
     position();
@@ -302,6 +315,11 @@ export function NoteEditor({
       window.removeEventListener('scroll', position, true);
       document.removeEventListener('pointerdown', dismiss, true);
     };
+  }, [popup]);
+
+  useEffect(() => {
+    // Any other way out of the insert menu drops the unsaved slash.
+    if (popup?.type !== 'insert' && slashRef.current) setSlash(undefined);
   }, [popup]);
 
   function patch(target: string, changes: Partial<NoteBlock>, immediate = false) {
@@ -337,11 +355,13 @@ export function NoteEditor({
       setSource('npc');
       setLinkedFilter(sessionFilter(data.session ? id : undefined));
     }
-    setSlashQuery('');
+    setSlash(undefined);
+    setInsertActive(0);
     setPopup({ type, id: target, at });
   }
 
   function close(nextFocus = popup?.id, at?: number) {
+    setSlash(undefined);
     setPopup(undefined);
     if (
       trigger.current &&
@@ -358,6 +378,59 @@ export function NoteEditor({
       patch(target, {
         text: item.text.slice(0, at) + value + item.text.slice(at),
       });
+  }
+
+  const availableInsert = insertOptions.filter(
+    (option) =>
+      (option.id !== 'card' || data.session) &&
+      (option.id !== 'dice' || workspace.template === 'ttrpg'),
+  );
+
+  function slashQuery(state: Slash) {
+    return state.live.slice(
+      state.at + 1,
+      state.at + 1 + (state.live.length - state.base.length - 1),
+    );
+  }
+
+  /** Close the insert menu and keep what was typed after the slash as text. */
+  function keepSlash(state: Slash) {
+    setSlash(undefined);
+    setPopup(undefined);
+    patch(state.id, { text: state.live });
+  }
+
+  /** Reopen the insert menu with the slash typed back, as a picker opened from it is left (S08-B2). */
+  function reopenInsert(target: string, at: number) {
+    const item = getBlock(target);
+    if (!item) return;
+    setSlash({
+      id: target,
+      at,
+      base: item.text,
+      live: item.text.slice(0, at) + '/' + item.text.slice(at),
+    });
+    setInsertActive(0);
+    setPopup({ type: 'insert', id: target, at });
+    requestAnimationFrame(() => focusBlock(target, at + 1));
+  }
+
+  function slashChange(item: NoteBlock, text: string) {
+    const state = slashRef.current;
+    if (!state || state.id !== item.id) {
+      patch(item.id, { text });
+      return;
+    }
+    if (text.charAt(state.at) !== '/' || text.length <= state.base.length) {
+      // The slash is gone: the menu closes and the block keeps its text from before the slash.
+      setSlash(undefined);
+      setPopup(undefined);
+      focusBlock(item.id, state.at);
+      return;
+    }
+    const next = { ...state, live: text };
+    if (slashQuery(next) !== slashQuery(state)) setInsertActive(0);
+    setSlash(next);
   }
 
   function selectInsert(kind: string) {
@@ -397,6 +470,12 @@ export function NoteEditor({
       trigger.current = null;
       close(inserted.id, 0);
     }
+  }
+
+  function acceptInsert(kind: string) {
+    // The slash and the query go; the chosen block replaces them (S03-S2).
+    setSlash(undefined);
+    selectInsert(kind);
   }
 
   function move(item: NoteBlock, delta: number) {
@@ -454,14 +533,40 @@ export function NoteEditor({
         at += (preceding.textContent?.length ?? 0) + 1;
       }
     }
+    const typing = slashRef.current;
+    if (typing && typing.id === item.id && popup?.type === 'insert') {
+      if (event.nativeEvent.isComposing) return;
+      const choices = filterChoices(availableInsert, slashQuery(typing));
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (choices.length)
+          setInsertActive(
+            (current) =>
+              (current + (event.key === 'ArrowDown' ? 1 : -1) + choices.length) % choices.length,
+          );
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        const chosen = choices[insertActive] ?? choices[0];
+        if (chosen) acceptInsert(chosen.id);
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        keepSlash(typing);
+      } else if (event.key === 'Tab' || (event.key === ' ' && !choices.length)) keepSlash(typing);
+      return;
+    }
     if (
       event.key === '/' &&
       (event.ctrlKey || event.metaKey || at === 0 || /\s/.test(item.text.charAt(at - 1)))
     ) {
       const blockMenu = event.ctrlKey || event.metaKey;
-      event.preventDefault();
-      if (!blockMenu || item.id !== draftTail.id)
-        open(blockMenu ? 'block' : 'insert', item.id, target, at);
+      if (blockMenu) {
+        event.preventDefault();
+        if (item.id !== draftTail.id) open('block', item.id, target, at);
+      } else {
+        // ProseMirror types the slash itself; the menu follows what is typed after it (ADR 0071).
+        open('insert', item.id, target, at);
+        setSlash({ id: item.id, at, base: item.text, live: item.text });
+      }
     } else if (event.key === '@' && (at === 0 || /\s/.test(item.text.charAt(at - 1)))) {
       event.preventDefault();
       open('link', item.id, target, at);
@@ -591,32 +696,22 @@ export function NoteEditor({
 
   function renderPopup(item: NoteBlock) {
     if (!popup || popup.id !== item.id) return null;
-    if (popup.type === 'insert')
+    if (popup.type === 'insert') {
+      const typed = slash?.id === item.id ? slash : undefined;
+      const query = typed ? slashQuery(typed) : '';
+      const choices = filterChoices(availableInsert, query);
       return (
-        <Picker
+        <InsertList
           key="insert"
-          label="Тип блока"
-          options={insertOptions.filter(
-            (option) =>
-              (option.id !== 'card' || data.session) &&
-              (option.id !== 'dice' || workspace.template === 'ttrpg'),
-          )}
-          insertMenu
-          empty="Нет такого блока"
-          spaceCloses
-          onQuery={setSlashQuery}
-          onClear={
-            popup.at === undefined
-              ? undefined
-              : () => close(item.id, popup.at)
-          }
-          accept={selectInsert}
-          close={(value) => {
-            if (popup.at !== undefined) insertText(item.id, popup.at, '/' + value);
-            close(item.id, popup.at === undefined ? undefined : popup.at + value.length + 1);
-          }}
+          id={insertListId}
+          query={query}
+          options={choices}
+          active={Math.min(insertActive, Math.max(choices.length - 1, 0))}
+          onActive={setInsertActive}
+          accept={acceptInsert}
         />
       );
+    }
     if (popup.type === 'link')
       return (
         <Picker
@@ -649,7 +744,7 @@ export function NoteEditor({
           label="Название вложенной страницы"
           action="Создать страницу"
           error="Не удалось создать страницу."
-          cancel={() => close()}
+          cancel={() => close(item.id, popup.at)}
           submit={async (title) => {
             const placed = newBlock('page', title);
             const page = await request(path + '/children', created, {
@@ -678,7 +773,7 @@ export function NoteEditor({
           label="Ссылка на фрагмент PDF или статью справочника"
           action="Вставить цитату"
           error="Проверьте ссылку на фрагмент PDF или статью справочника."
-          cancel={() => close()}
+          cancel={() => close(item.id, popup.at)}
           submit={async (value) => {
             const quote = pastedBlock(value, workspace.id);
             if (quote?.kind !== 'quote') throw new Error('Invalid citation source');
@@ -700,7 +795,7 @@ export function NoteEditor({
           workspace={workspace.id}
           privateFile={privateFile}
           setPrivateFile={setPrivateFile}
-          cancel={() => close()}
+          cancel={() => close(item.id, popup.at)}
           upload={() => {
             if (upload?.state === 'sending') return;
             fileAnchor.current = item.id;
@@ -741,7 +836,11 @@ export function NoteEditor({
             insert(item.id, { ...newBlock('card'), target });
             close();
           }}
-          close={() => setPopup({ ...popup, type: 'insert' })}
+          close={() =>
+            popup.at === undefined
+              ? setPopup({ ...popup, type: 'insert' })
+              : reopenInsert(item.id, popup.at)
+          }
         />
       );
     if (popup.type === 'view')
@@ -777,7 +876,7 @@ export function NoteEditor({
             onChange={setLinkedFilter}
             onCancel={() => {
               setLinkedFilter(sessionFilter(data.session ? id : undefined));
-              close();
+              close(item.id, popup.at);
             }}
             onApply={() => {
               insert(item.id, {
@@ -961,22 +1060,23 @@ export function NoteEditor({
           ]}
           actions={
             <>
-            {data.session !== undefined && data.blocks.some((block) => block.kind === 'board') && (
-              <SessionBoardButton workspace={workspace.id} page={id} />
-            )}
-            <Button
-              size="sm"
-              variant="secondary"
-              icon="users"
-              hasPopup="dialog"
-              expanded={access}
-              onClick={(event) => {
-                accessTrigger.current = event.currentTarget;
-                setAccess(!access);
-              }}
-            >
-              {readerLabel}
-            </Button>
+              {data.session !== undefined &&
+                data.blocks.some((block) => block.kind === 'board') && (
+                  <SessionBoardButton workspace={workspace.id} page={id} />
+                )}
+              <Button
+                size="sm"
+                variant="secondary"
+                icon="users"
+                hasPopup="dialog"
+                expanded={access}
+                onClick={(event) => {
+                  accessTrigger.current = event.currentTarget;
+                  setAccess(!access);
+                }}
+              >
+                {readerLabel}
+              </Button>
             </>
           }
         />
@@ -1128,17 +1228,19 @@ export function NoteEditor({
                     <h2 className="note-semantic-heading">{item.text}</h2>
                   )}
                   <NoteText
-                    block={
-                      popup?.type === 'insert' && popup.id === item.id && popup.at !== undefined
+                    block={slash?.id === item.id ? { ...item, text: slash.live } : item}
+                    combobox={
+                      slash?.id === item.id && popup?.type === 'insert'
                         ? {
-                            ...item,
-                            text:
-                              item.text.slice(0, popup.at) +
-                              '/' +
-                              slashQuery +
-                              item.text.slice(popup.at),
+                            list: insertListId,
+                            active: (() => {
+                              const choices = filterChoices(availableInsert, slashQuery(slash));
+                              const chosen =
+                                choices[Math.min(insertActive, Math.max(choices.length - 1, 0))];
+                              return chosen ? insertListId + '-' + chosen.id : undefined;
+                            })(),
                           }
-                        : item
+                        : undefined
                     }
                     active={
                       (
@@ -1147,7 +1249,7 @@ export function NoteEditor({
                         ) ?? editorBlocks.find((block) => textBlock(block) && !block.readOnly)
                       )?.id === item.id
                     }
-                    change={(text) => patch(item.id, { text })}
+                    change={(text) => slashChange(item, text)}
                     onKey={(event) => onKey(event, item)}
                     onPaste={(event) => paste(event, item)}
                     onCopy={(event) => copyRestricted(event, item)}
@@ -1169,9 +1271,7 @@ export function NoteEditor({
                   updateFilter={
                     blockEditable ? (filter) => patch(item.id, { filter }, true) : undefined
                   }
-                  updateBlock={
-                    blockEditable ? (values) => patch(item.id, values, true) : undefined
-                  }
+                  updateBlock={blockEditable ? (values) => patch(item.id, values, true) : undefined}
                   updateRecord={(record) =>
                     save.setDocument({
                       ...data,

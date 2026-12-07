@@ -1,4 +1,4 @@
-import { expect, test } from './fixtures';
+import { expect, slash, test } from './fixtures';
 
 const world = '/w/campaign/page/world';
 const lower = '/w/campaign/page/lower-city';
@@ -59,12 +59,11 @@ test('S03-S2 empty block and grouped commands insert lists, a citation, pages an
   page,
 }, info) => {
   await page.goto(lower + '?scenario=owner');
-  const body = page.locator('#block-body').getByRole('textbox');
-  const options = page.getByRole('combobox', { name: 'Тип блока' });
+  // The block keeps its element while it is the insert menu's combobox (ADR 0071).
+  const body = page.locator('#block-body [data-note-text]');
   const insert = async (label: string) => {
     await body.press('Control+Home');
-    await body.press('/');
-    await options.fill(label);
+    await slash(page, label);
     await page
       .getByRole('option')
       .filter({ has: page.getByText(label, { exact: true }) })
@@ -73,12 +72,13 @@ test('S03-S2 empty block and grouped commands insert lists, a citation, pages an
   await expect(body).toHaveAttribute('aria-placeholder', hint);
   await expect(body).toHaveCSS('min-height', /px/);
   await page.screenshot({ path: info.outputPath('s03-empty.png') });
-  await body.press('/');
+  await body.focus();
+  await slash(page);
   await expect(page.getByRole('group', { name: 'Страницы и данные' })).toBeVisible();
   await expect(page.getByText('Загрузить или выбрать из файлов пространства')).toBeVisible();
   await page.screenshot({ path: info.outputPath('s03-insert.png') });
-  await options.fill('Список');
-  await options.press('Enter');
+  await page.keyboard.type('Список');
+  await page.keyboard.press('Enter');
   await expect(body.locator('ul > li')).toHaveCount(1);
   await expect(body).toBeFocused();
   await body.pressSequentially('First');

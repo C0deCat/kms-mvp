@@ -1,4 +1,4 @@
-import { capture, expect, test } from './fixtures';
+import { capture, expect, slash, test } from './fixtures';
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -69,9 +69,9 @@ test('F-50 @firefox a new nested page becomes a block where the slash was typed'
   await first.press('End');
   await first.press('Enter');
   const empty = page.getByRole('textbox', { name: 'Заметка', exact: true }).nth(1);
-  await empty.press('/');
-  await page.getByRole('combobox', { name: 'Тип блока' }).fill('Вложенная');
-  await page.getByRole('combobox', { name: 'Тип блока' }).press('Enter');
+  await empty.focus();
+  await slash(page, 'Вложенная');
+  await page.keyboard.press('Enter');
   await page.getByLabel('Название вложенной страницы').fill('Причалы');
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   const blocks = page.locator('.note-block');

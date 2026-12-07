@@ -1,0 +1,36 @@
+# Prototype Review Follow-Up
+
+## Task and Acceptance
+
+Fix the three problems the user found in the running prototype after Phase 8 ([ADR 0071](../../decisions/0071-inline-slash-query-and-board-pointer.md)). The user approved this record with the plan in chat on 2026-12-07.
+
+| ID | Criterion | Source | Verification |
+| --- | --- | --- | --- |
+| F-58 | «/» opens the insert menu with focus and the caret still in the block after the slash. The query is typed in the block and filters the menu. ↑ and ↓ move the active option, exposed through `aria-activedescendant` on the block. Enter inserts and removes «/» and the query. Esc and Space with no match close the menu and leave «/» and the query as saved text. Backspace over the slash closes the menu with focus and the caret in the same block. Nothing is saved while the menu is open. The menu has one scroll area, and its query line and foot stay visible. | User review 2026-12-07, [F-58](../open-findings.md), [F-45](../open-findings.md), S03-S2, [editor board](../../../design/canvas/project/DS-Page-Editor.dc.html), Catalog `InsertMenu`, GOST 4.4.5, 4.7.6 | `F-58` tests in both browsers and the updated `S03-S2` tests |
+| F-59 | The workspace sidebar has one footer with one divider, as on the boards. | User review, [F-59](../open-findings.md), Sidebar boards, GOST 4.4.5 | `F-59` test and a paired capture |
+| F-60 | For an editor with Выбор, an item shows the move cursor and each corner handle its resize cursor, with a hit area of at least 20 px. A drag moves the item without selecting text or starting the browser's own drag of images and links. Each corner resizes from that corner and keeps the opposite corner fixed. A reader's items keep their link and default cursors. Keyboard move and resize under S09-B2 are unchanged. | User review, [F-60](../open-findings.md), S09-B2, GOST 4.4.5, 4.7.6 | `F-60` tests in both browsers and the `S09-B2` tests |
+
+Constraints: the «@» page picker and the record, view, quote and file pickers keep their search fields. Catalog changes go through `$design-system-component`. Each test title starts with its ID. A full run passes before the findings close.
+
+## Progress
+
+- [x] Record ADR 0071, the findings and the S03-S2 wording.
+- [x] F-59: pass the footer contents to `Sidebar` without a second `SidebarFooter`.
+- [x] F-58: type the slash query in the block, a controlled insert list without a field, one scroll area. `f58.spec.ts`, `f59.spec.ts` and the migrated slash tests pass in both browsers.
+- [ ] F-60: Catalog cursors, handle hit areas and non-draggable media; corner-aware resize and drag handling on the board.
+- [ ] Update the tests, run both browsers, one full run, the matrix, and the preview walkthrough.
+- [ ] Record the prototype follow-up in the note page, GM board and home iteration records and close the findings.
+
+## Current State
+
+Branch `main`. Latest verified commit `fb41c61`, the close of the [desktop prototype plan](../completed/2026-12-02-prototype.md). F-59 and F-58 are fixed in the working tree with their tests; F-60 is next. The findings stay open until the full run and the iteration records.
+
+## Decision Log
+
+- 2026-12-07. `NoteText` ignores echoes of text it reported itself, because React renders a reported text after ProseMirror has applied the next keystroke; without this, fast typing after the slash reset the editor in Firefox.
+- 2026-12-07. Cancelling a picker opened at a slash puts the caret back where the slash was, so a refocused block does not restore an older caret a frame later.
+- 2026-12-07. [ADR 0071](../../decisions/0071-inline-slash-query-and-board-pointer.md): the slash query is typed in the block, nothing is saved while the menu is open, and board drags suppress selection and the browser's own drag.
+
+## Next Step
+
+Fix F-60: the Catalog cursors and handle hit areas through `$design-system-component`, then corner-aware drag and resize in `apps/web/src/boards/board.tsx`.

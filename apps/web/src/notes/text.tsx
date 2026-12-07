@@ -27,15 +27,21 @@ export function NoteText({
   onKey,
   onPaste,
   onCopy,
+  combobox,
 }: {
   block: NoteBlock;
   active: boolean;
+  /** While the insert menu is open, the block is its combobox (ADR 0071). */
+  combobox?: { list: string; active?: string };
   change: (text: string) => void;
   onKey: (event: KeyboardEvent<HTMLDivElement>) => void;
   onPaste: (event: ClipboardEvent<HTMLDivElement>) => void;
   onCopy: (event: ClipboardEvent<HTMLDivElement>) => void;
 }) {
   const update = useRef(change);
+  // Texts this editor reported that the block prop has not caught up with yet. React renders the reported text
+  // later than ProseMirror applies the next keystroke, so an older echo must not reset the editor (F-58).
+  const emitted = useRef<string[]>([]);
   useEffect(() => {
     update.current = change;
   }, [change]);
@@ -52,12 +58,22 @@ export function NoteText({
         'data-note-text': block.id,
       },
     },
-    onUpdate: ({ editor }) => update.current(editorText(editor)),
+    onUpdate: ({ editor }) => {
+      const text = editorText(editor);
+      emitted.current.push(text);
+      update.current(text);
+    },
   });
 
   useEffect(() => {
     if (!editor || editor.isDestroyed) return;
     const document = content(block.text, block.kind);
+    const sameKind = editor.getJSON().content?.[0]?.type === document.content[0]?.type;
+    const echo = emitted.current.lastIndexOf(block.text);
+    if (echo !== -1) {
+      emitted.current = emitted.current.slice(echo + 1);
+      if (sameKind) return;
+    } else emitted.current = [];
     if (
       editorText(editor) !== block.text ||
       editor.getJSON().content?.[0]?.type !== document.content[0]?.type
@@ -76,6 +92,34 @@ export function NoteText({
     if (block.text) editor.view.dom.removeAttribute('aria-placeholder');
     else editor.view.dom.setAttribute('aria-placeholder', emptyHint);
   }, [active, block.text, editor]);
+
+  const list = combobox?.list;
+  const option = combobox?.active;
+  useEffect(() => {
+    if (!editor || editor.isDestroyed || !list) return;
+    const dom = editor.view.dom;
+    dom.setAttribute('role', 'combobox');
+    dom.setAttribute('aria-expanded', 'true');
+    dom.setAttribute('aria-controls', list);
+    dom.setAttribute('aria-autocomplete', 'list');
+    dom.removeAttribute('aria-multiline');
+    return () => {
+      dom.setAttribute('role', 'textbox');
+      dom.setAttribute('aria-multiline', 'true');
+      for (const name of [
+        'aria-expanded',
+        'aria-controls',
+        'aria-autocomplete',
+        'aria-activedescendant',
+      ])
+        dom.removeAttribute(name);
+    };
+  }, [editor, list]);
+  useEffect(() => {
+    if (!editor || editor.isDestroyed || !list) return;
+    if (option) editor.view.dom.setAttribute('aria-activedescendant', option);
+    else editor.view.dom.removeAttribute('aria-activedescendant');
+  }, [editor, list, option]);
 
   return (
     <EditorContent

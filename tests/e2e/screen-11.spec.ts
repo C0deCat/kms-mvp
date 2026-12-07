@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, test } from './fixtures';
+import { expect, slash, test } from './fixtures';
 import {
   audioFile,
   finishAudio,
@@ -260,10 +260,8 @@ test('MVP-10 @firefox the saved Session 14 recap and its records prepare the Ses
   await expect(page.getByRole('heading', { name: 'Сцены', exact: true })).toBeVisible();
   const scene = page.locator('#block-scene').getByRole('textbox');
   await scene.click();
-  await scene.press('/');
-  const types = page.getByRole('combobox', { name: 'Тип блока' });
-  await types.fill('карточка');
-  await types.press('Enter');
+  await slash(page, 'карточка');
+  await page.keyboard.press('Enter');
   const records = page.getByRole('combobox', { name: 'Найти запись' });
   await records.fill('Мара Вест');
   await records.press('Enter');

@@ -66,3 +66,13 @@ export async function capture(
 }
 
 export { expect };
+
+/** The insert menu: the block is its combobox, and the query is typed in the block after the slash (ADR 0071). */
+export const insertMenu = (page: Page) => page.getByRole('listbox', { name: 'Вставить блок' });
+
+/** Type «/» and a query in the focused block, and wait for the insert menu. */
+export async function slash(page: Page, query = '') {
+  await page.keyboard.type('/');
+  await expect(insertMenu(page)).toBeVisible();
+  if (query) await page.keyboard.type(query);
+}
