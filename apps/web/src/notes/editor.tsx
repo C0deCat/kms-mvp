@@ -651,10 +651,12 @@ export function NoteEditor({
           error="Не удалось создать страницу."
           cancel={() => close()}
           submit={async (title) => {
+            const placed = newBlock('page', title);
             const page = await request(path + '/children', created, {
               method: 'POST',
-              body: { title },
+              body: { title, block: placed.id, after: item.id },
             });
+            insert(item.id, { ...placed, text: page.title, target: page.id });
             save.setDocument((current) => ({
               ...current,
               children: current.children.some((child) => child.id === page.id)
@@ -1262,24 +1264,6 @@ export function NoteEditor({
           Не удалось сохранить изменения.{' '}
           <Button onClick={() => void save.flush()}>Повторить</Button>
         </p>
-      )}
-      {!!data.children.length && (
-        <section className="note-settings">
-          <h2>Подстраницы</h2>
-          <ul>
-            {data.children.map((item) => (
-              <li key={item.id}>
-                <Icon name={item.icon} size={14} /> <a href={href(item.id)}>{item.title}</a>
-                {!!item.updated && (
-                  <span className="kms-note">
-                    {' '}
-                    · Изменено {new Date(item.updated).toLocaleDateString('ru-RU')}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
       )}
       <Backlinks items={data.backlinks.map((item) => ({ ...item, href: href(item.id) }))} />
       <Button

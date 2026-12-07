@@ -42,7 +42,7 @@ The current state of each screen on the [canvas](https://claude.ai/artifact/5P2R
 |---|---|---|---|---|---|---|
 | 1 | Workspace Home | Confirmed | Complete | Ready | Accepted | Accepted |
 | 2 | Notion Import Wizard | Confirmed | Complete | Ready | Accepted | Out of scope |
-| 3 | Note Page and Editor | Confirmed | Complete | Partial | Accepted | Accepted |
+| 3 | Note Page and Editor | Confirmed | Complete | Ready | Accepted | Accepted |
 | 4 | Record Database and Entity Card | Confirmed | Complete | Ready | Accepted | Accepted |
 | 5 | File Library | Confirmed | Complete | Ready | Accepted | Accepted |
 | 6 | PDF Viewer | Confirmed | Complete | Ready | Accepted | Accepted |
@@ -54,7 +54,7 @@ The current state of each screen on the [canvas](https://claude.ai/artifact/5P2R
 | 12 | Settings | Confirmed | Complete | Ready | Accepted | Accepted |
 | 13 | Sign-in and Invitation | Confirmed | Complete | Ready | Accepted | Accepted |
 
-Screen 3 is Partial for prototype reacceptance of F-50 after the user review in [ADR 0065](../decisions/0065-page-database-acceptance-follow-up.md); Phase 8 closed the other prototype findings of that review. The previously accepted artboards remain the comparison baseline until the follow-up updates the affected designs.
+Phase 8 closed the prototype findings of the user review in [ADR 0065](../decisions/0065-page-database-acceptance-follow-up.md), so screens 3 and 4 are Ready. The previously accepted artboards remain the comparison baseline until the follow-up updates the affected designs.
 
 Phase 6 accepts the desktop recording link and transcript and recap workflow. Phase 7 accepts the GM board, the Settings window and the Session Plan's board link, so screens 8, 9 and 12 are Ready. Phase 8 fixes the Firefox second-tab startup (F-44) and the full-run races (F-57), so Audio Processing is Ready and S09-B4 runs in Firefox. Phase 8 builds the Notion import, so screen 2 is Ready. Phase 8 rebuilds Files against its six boards and closes F-54 and F-55, so screen 5 is Ready. Phase 8 closes F-41, so PDF Viewer is Ready, and F-46, so Record Database is Ready. [Open findings](../plans/open-findings.md) · [Browser matrix](../prototype/acceptance-matrix.md)
 

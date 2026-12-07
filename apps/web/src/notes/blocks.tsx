@@ -1,4 +1,4 @@
-import { Button, Icon, RecordCard } from '@kms/ui';
+import { Button, ChildPages, Icon, RecordCard } from '@kms/ui';
 import type { Note, NoteBlock, RecordFilter, Workspace } from '@kms/contracts';
 import { SessionRecordingLink } from '../files/create-recording';
 import { recordingPath } from '../files/api';
@@ -49,6 +49,29 @@ export function BlockContent({
             <li key={index}>{line}</li>
           ))}
         </List>
+      );
+    }
+    case 'page': {
+      // F-50: a child page is a block in the body, so it moves among the other blocks.
+      const child = data.children.find((entry) => entry.id === item.target);
+      return (
+        <ChildPages
+          label="Вложенная страница"
+          items={[
+            {
+              title: item.text,
+              icon: child?.icon ?? 'page',
+              href: item.target ? address(materialPath(workspace.id, item.target)) : undefined,
+              meta: child?.updated
+                ? 'Изменена ' +
+                  new Date(child.updated).toLocaleDateString('ru-RU', {
+                    day: 'numeric',
+                    month: 'short',
+                  })
+                : undefined,
+            },
+          ]}
+        />
       );
     }
     case 'link':

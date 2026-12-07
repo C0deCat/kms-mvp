@@ -56,7 +56,10 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.Block" kind="ul" items="{{known}}"></x-import>
     <x-import component-from-global-scope="Kms.Attachment" name="Карта Вейрмута.pdf" meta="{{mapMeta}}"></x-import>
     <x-import component-from-global-scope="Kms.Block" kind="h2" content="Кварталы"></x-import>
-    <x-import component-from-global-scope="Kms.ChildPages" items="{{children}}"></x-import>
+    <x-import component-from-global-scope="Kms.ChildPages" items="{{childLower}}" label="Вложенная страница"></x-import>
+    <x-import component-from-global-scope="Kms.Block" content="{{harbourText}}"></x-import>
+    <x-import component-from-global-scope="Kms.ChildPages" items="{{childPort}}" label="Вложенная страница"></x-import>
+    <x-import component-from-global-scope="Kms.ChildPages" items="{{childTemple}}" label="Вложенная страница"></x-import>
     <x-import component-from-global-scope="Kms.LinkedView" title="NPC в Вейрмуте" subtitle="{{npcSub}}" columns="{{npcCols}}" rows="{{npcRows}}" count="{{npcCount}}" footer="{{npcFooter}}"></x-import>
     <x-import component-from-global-scope="Kms.Backlinks" items="{{backlinks}}"></x-import>
     </div>
@@ -109,15 +112,20 @@ class Component extends DCLogic {
         "4,2 МБ",
         "3 с."
       ],
-      "children": [
+      "childLower": [
         {
           "title": "Нижний город",
           "meta": "Изменена 18 нояб."
-        },
+        }
+      ],
+      "harbourText": "У воды стоят порт и храм. Отряд ходит туда между экспедициями.",
+      "childPort": [
         {
           "title": "Порт",
           "meta": "Изменена 21 нояб."
-        },
+        }
+      ],
+      "childTemple": [
         {
           "title": "Храм Отлива",
           "meta": "Изменена 2 нояб."

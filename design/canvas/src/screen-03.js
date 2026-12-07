@@ -22,11 +22,11 @@ const weirmut = {
     ['Лодку на север нанимают у ', { page: 'Илмар Ворс', href: '#' }, ' на третьем причале.'],
   ],
   mapMeta: ['PDF', '4,2 МБ', '3 с.'],
-  children: [
-    { title: 'Нижний город', meta: 'Изменена 18 нояб.' },
-    { title: 'Порт', meta: 'Изменена 21 нояб.' },
-    { title: 'Храм Отлива', meta: 'Изменена 2 нояб.' },
-  ],
+  // F-50: each child page is its own block in the body (ADR 0027).
+  childLower: [{ title: 'Нижний город', meta: 'Изменена 18 нояб.' }],
+  harbourText: 'У воды стоят порт и храм. Отряд ходит туда между экспедициями.',
+  childPort: [{ title: 'Порт', meta: 'Изменена 21 нояб.' }],
+  childTemple: [{ title: 'Храм Отлива', meta: 'Изменена 2 нояб.' }],
   npcSub: ['Связанное представление', { text: 'База «НПС»', href: '#' }, 'Локация: Вейрмут'],
   gmOnly: { names: ['Вы'] },
   gmAnya: { names: ['Вы', 'Аня'] },
@@ -70,7 +70,10 @@ function weirmutPage(role, { header = {}, anya = {}, extra = '' } = {}) {
     + (reader ? '' : block({ restricted: gm ? '{{gmAnya}}' : '{{anyaView}}', content: '{{anyaSecret}}', editable, ...anya }))
     + extra
     + block({ kind: 'h2', content: 'Кварталы', editable })
-    + k('ChildPages', { items: '{{children}}', editable })
+    + k('ChildPages', { items: '{{childLower}}', label: 'Вложенная страница', editable })
+    + block({ content: '{{harbourText}}', editable })
+    + k('ChildPages', { items: '{{childPort}}', label: 'Вложенная страница', editable })
+    + k('ChildPages', { items: '{{childTemple}}', label: 'Вложенная страница', editable })
     + k('LinkedView', { title: 'NPC в Вейрмуте', subtitle: '{{npcSub}}', layout: 'phone', columns: '{{npcCols}}', rows: '{{npcRows}}', count: '{{npcCount}}', footer: editable, editable })
     + k('Backlinks', { items: '{{backlinks}}' })));
 }

@@ -13,6 +13,8 @@ type StoredNote = {
   blocks: NoteBlock[];
   session?: number;
   history?: NoteBlock[];
+  /** Set once the page's existing child pages have been placed as blocks in its body (F-50). */
+  childBlocks?: boolean;
 };
 
 export type NotesState = {
@@ -96,11 +98,13 @@ export function readNote(db: Database, workspace: StoredWorkspace, id: string): 
       initial.blocks = [
         block('body', 'Вейрмут стоит у моря.'),
         block('gates', 'Соляные ворота ведут в Нижний город.'),
+        { ...block('child-lower-city', 'Нижний город', 'page'), target: 'lower-city' },
         {
           ...block('secret', 'Тайный ход под архивом.'),
           audience: 'author',
           restrictedBy: 'owner',
         },
+        { ...block('child-guilds', 'Гильдии и ордена', 'page'), target: 'guilds' },
         {
           ...block('lower-link', 'Нижний город', 'link'),
           target: 'lower-city',
@@ -223,6 +227,7 @@ export function createChild(
   parent: string,
   viewer: AccountId,
   title: string,
+  placement?: { block: string; after?: string },
 ) {
   const id = crypto.randomUUID();
   workspace.materials.push({
@@ -238,7 +243,34 @@ export function createChild(
     access: 'inherit',
     blocks: [block('body', '')],
   };
+  // F-50: the new page is a block in its parent's body, after the block where it was created.
+  const host = readNote(db, workspace, parent);
+  placeChildBlocks(db, workspace, parent, host);
+  if (placement && !host.blocks.some((item) => item.id === placement.block)) {
+    const index = host.blocks.findIndex((item) => item.id === placement.after);
+    host.blocks.splice(index < 0 ? host.blocks.length : index + 1, 0, {
+      ...block(placement.block, title, 'page'),
+      target: id,
+    });
+  } else if (!placement) host.blocks.push({ ...block('child-' + id, title, 'page'), target: id });
   return { id, title };
+}
+
+/** Places existing child pages that have no block yet at the end of the parent's body, once (F-50). */
+export function placeChildBlocks(
+  db: Database,
+  workspace: StoredWorkspace,
+  id: string,
+  note: StoredNote,
+) {
+  if (note.childBlocks) return;
+  note.childBlocks = true;
+  for (const entry of workspace.materials) {
+    if (entry.category !== 'pages' || entry.id === id) continue;
+    if (note.blocks.some((item) => item.kind === 'page' && item.target === entry.id)) continue;
+    if (readNote(db, workspace, entry.id).parent !== id) continue;
+    note.blocks.push({ ...block('child-' + entry.id, entry.title, 'page'), target: entry.id });
+  }
 }
 
 export function libraryFiles(db: Database, workspace: StoredWorkspace, viewer: AccountId) {
@@ -480,6 +512,8 @@ export function visibleBlocks(
     if (item.kind === 'card')
       return projectedRecords(db, workspace, viewer).some((row) => row.id === item.target);
     if (item.kind === 'view') return !!item.target && canOpen(db, workspace, item.target, viewer);
+    // A child page block is shown only to members who may open that page, with no placeholder.
+    if (item.kind === 'page') return !!item.target && canOpen(db, workspace, item.target, viewer);
     if (item.kind === 'attachment' || (item.kind === 'recording' && item.target)) {
       return !!item.target && canReadFileTarget(db, workspace, item.target, viewer);
     }
@@ -537,6 +571,7 @@ export function noteProjection(
   referenceDenied: boolean,
 ): Note {
   const note = readNote(db, workspace, id);
+  placeChildBlocks(db, workspace, id, note);
   const owner = canManage(note, viewer);
   const visible = visibleBlocks(db, workspace, note, viewer).filter((item) =>
     !pdfDenied || item.kind !== 'attachment' || !item.target?.startsWith('pdf-'));
@@ -554,6 +589,11 @@ export function noteProjection(
           : undefined;
       return { ...item, source, filter };
     }
+    if (item.kind === 'page')
+      return {
+        ...item,
+        text: workspace.materials.find((entry) => entry.id === item.target)?.title ?? item.text,
+      };
     if (item.kind === 'board')
       return item.target && canOpen(db, workspace, item.target, viewer) ? item : { ...item, target: undefined };
     if (item.kind === 'dice') return { ...item, rolls: db.diceRolls?.[workspace.id + '/' + id + '/' + item.id] ?? [] };

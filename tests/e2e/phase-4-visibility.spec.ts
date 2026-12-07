@@ -51,14 +51,14 @@ test('S03-S6 S03-S8 semantic search, child dates, deleted markers and private ba
     page
       .getByRole('listitem')
       .filter({ has: page.getByRole('link', { name: 'Нижний город' }) })
-      .filter({ hasText: /Изменено/ }),
+      .filter({ hasText: /Изменен/ }),
   ).toBeVisible();
   await anya.goto(world + '?scenario=reader');
   await expect(
     anya
       .getByRole('listitem')
       .filter({ has: anya.getByRole('link', { name: 'Нижний город' }) })
-      .filter({ hasText: /Изменено/ }),
+      .filter({ hasText: /Изменен/ }),
   ).toHaveCount(0);
   const semantic = '/w/campaign/search?ws=campaign&type=pages&q=' + encodeURIComponent('передышка');
   await page.goto(semantic + '&scenario=owner');

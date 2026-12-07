@@ -67,6 +67,7 @@ export const noteBlock = z.object({
     'recording',
     'board',
     'dice',
+    'page',
   ]),
   text: z.string().max(100000),
   audience: z.enum(['author', 'member']).optional(),

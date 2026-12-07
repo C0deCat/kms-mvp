@@ -107,9 +107,10 @@ test('S03-S2 empty block and grouped commands insert lists, a citation, pages an
   await page.getByRole('combobox', { name: 'Найти страницу' }).fill('Документы порта');
   await expect(page.getByRole('option', { name: 'Документы порта' })).toBeVisible();
   await page.getByRole('combobox', { name: 'Найти страницу' }).press('Enter');
+  // F-50: the child page block and the page link both lead to the new page.
   await expect(
     page.locator('.note-block').getByRole('link', { name: 'Документы порта' }),
-  ).toBeVisible();
+  ).toHaveCount(2);
   await body.press('Control+Home');
   await body.press('@');
   await page.getByRole('combobox', { name: 'Найти страницу' }).fill('Мир Вейрмута');

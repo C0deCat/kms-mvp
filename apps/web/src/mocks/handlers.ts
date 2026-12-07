@@ -436,8 +436,12 @@ export const handlers = [
     });
   }),
   http.post('/api/workspaces/:id/pages/:pageId/children', async ({ request, params }) => {
-    const body = (await request.json()) as { title?: unknown };
+    const body = (await request.json()) as { title?: unknown; block?: unknown; after?: unknown };
     const title = typeof body.title === 'string' ? body.title.trim() : '';
+    const placement =
+      typeof body.block === 'string'
+        ? { block: body.block, after: typeof body.after === 'string' ? body.after : undefined }
+        : undefined;
     if (!title || title.length > 150) return failure(400, { code: 'invalid' });
     return run(request, (db, account) => {
       const target = db.workspaces[String(params.id)];
@@ -451,7 +455,7 @@ export const handlers = [
         viewerAccess(db, target, id, account) !== 'edit'
       )
         return failure(403, { code: 'denied' });
-      return HttpResponse.json(createChild(db, target, id, account, title));
+      return HttpResponse.json(createChild(db, target, id, account, title, placement));
     });
   }),
   http.post('/api/workspaces/:id/sessions', async ({ request, params }) => {
