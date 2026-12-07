@@ -299,7 +299,14 @@ test('S04-B8 the reader peek offers no edit targets and omits restricted data @f
 test('MVP-2 an NPC from a template links to a faction, filters in a saved view and appears in the session plan @firefox', async ({
   page,
 }) => {
+  const plan = page.getByRole('region', { name: /НПС/ }).first();
+  await page.goto('/w/campaign/page/session-14?scenario=owner');
+  await expect(plan.getByText('Ильмар', { exact: false }).or(plan.getByText(ilmar))).toBeVisible();
+  await expect(plan.getByText('Мира Солт', { exact: true })).toHaveCount(0);
   await page.goto(npc + 'owner');
+  // The NPC joins the session because it is created in the view filtered to that session.
+  await page.getByRole('link', { name: 'Сессия 14', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Сессия 14', exact: true })).toHaveAttribute('aria-current', 'page');
   await page.getByRole('button', { name: 'Создать из шаблона' }).click();
   await page.getByRole('button', { name: 'НПС · базовый', exact: true }).click();
   await page.getByLabel('Название записи', { exact: true }).fill('Мира Солт');
@@ -327,8 +334,7 @@ test('MVP-2 an NPC from a template links to a faction, filters in a saved view a
   await page.getByRole('button', { name: 'Открыть как страницу' }).click();
   await expect(page.getByRole('heading', { name: 'Мира Солт' })).toBeVisible();
   await page.goto('/w/campaign/page/session-14?scenario=owner');
-  const linked = page.getByRole('region', { name: /НПС/ }).first();
-  await expect(linked.getByText('Мира Солт', { exact: true })).toBeVisible();
+  await expect(plan.getByText('Мира Солт', { exact: true })).toBeVisible();
 });
 
 test('MVP-12 a weighted draw opens the card and an empty table explains why nothing is drawn @firefox', async ({

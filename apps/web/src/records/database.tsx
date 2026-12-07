@@ -391,6 +391,12 @@ export function RecordDatabase({
     }
   }
 
+  function viewSession(filter: RecordFilter) {
+    const condition = filter.conditions.find(
+      (entry) => !('conditions' in entry) && entry.property === 'session' && entry.operator === 'это',
+    );
+    return condition && !('conditions' in condition) && condition.value ? condition.value : undefined;
+  }
   function startCreation(template?: Template) {
     if (sessionTable) {
       void createSession(template);
@@ -402,7 +408,8 @@ export function RecordDatabase({
       title: '',
       values: { ...template?.values },
       body: template?.body,
-      session: source === 'npc' && campaignSession ? 'session-14' : undefined,
+      // A record created in a view filtered to one session joins that session, so it stays in the view.
+      session: viewSession(view.filter),
     });
     setPanel('create');
     setFailure('');

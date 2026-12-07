@@ -574,20 +574,19 @@ test('MVP-7 @firefox the GM board opens from the session, keeps its camera, and 
   await page.getByRole('link', { name: 'Все участники · могут читать' }).click();
   await page.getByRole('combobox', { name: 'Остальные участники' }).selectOption('none');
   await expect(page.getByRole('link', { name: 'Выбранные участники' })).toBeVisible();
-  await page.goto(boardUrl('map', 'member,team'));
-  await expect(page.getByRole('heading', { name: 'Нет доступа к этой доске' })).toBeVisible();
-  await page.goto(boardUrl('gm', 'member,team'));
-  await expect(page.getByRole('heading', { name: 'Нет доступа к этой доске' })).toBeVisible();
-  await openBoard(page, 'map', 'owner,team');
-  await page.getByRole('link', { name: 'Выбранные участники' }).click();
+  const player = await page.context().newPage();
+  await player.goto(boardUrl('gm', 'member,team'));
+  await expect(player.getByRole('heading', { name: 'Нет доступа к этой доске' })).toBeVisible();
+  await player.goto(boardUrl('map', 'member,team'));
+  await expect(player.getByRole('heading', { name: 'Нет доступа к этой доске' })).toBeVisible();
   await page.getByRole('combobox', { name: 'Остальные участники' }).selectOption('read');
   await expect(page.getByRole('link', { name: 'Все участники · могут читать' })).toBeVisible();
-  await openBoard(page, 'map', 'member,team');
-  await page.reload();
-  await expect(page.getByText('Только просмотр')).toBeVisible();
+  // The player's open tab shows the published board after a refresh.
+  await player.reload();
+  await expect(player.getByText('Только просмотр')).toBeVisible();
 });
 
-test('MVP-15 board chat and dice: audiences, the hidden form, /roll, the filter, invalid input and the pin', async ({
+test('MVP-15 @firefox board chat and dice: audiences, the hidden form, /roll, the filter, invalid input and the pin', async ({
   page,
 }) => {
   await openBoard(page);
@@ -624,6 +623,19 @@ test('MVP-15 board chat and dice: audiences, the hidden form, /roll, the filter,
   const pinned = page.waitForResponse((r) => r.url().includes('/preferences') && r.request().method() === 'PUT');
   await chat(page).getByRole('button', { name: 'Закрепить в чатах пространства' }).click();
   await pinned;
+  // The pin is stored per member and per workspace: the same member elsewhere and another member here stay unpinned.
+  const pins = await page.evaluate(async () => {
+    const read = async (workspace: string, account: string) =>
+      (
+        await (
+          await fetch('/api/workspaces/' + workspace + '/preferences', {
+            headers: { 'x-kms-demo-account': account, 'x-kms-demo-scenario': 'team' },
+          })
+        ).json()
+      ).dicePinned;
+    return [await read('campaign', 'owner'), await read('one-shots', 'owner'), await read('campaign', 'boris')];
+  });
+  expect(pins).toEqual([true, false, false]);
   await page.reload();
   await chatButton(page).click();
   await expect(chat(page).getByText('Закреплено')).toBeVisible();

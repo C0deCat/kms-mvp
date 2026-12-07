@@ -747,7 +747,7 @@ test('S05-B21 every Files state passes axe', async ({ page, axe }) => {
   await axe();
 });
 
-test('MVP-4 recognized Russian and English scans are found, also by a query in the other language, and open at the source', async ({
+test('MVP-4 @firefox recognized Russian and English scans are found, also by a query in the other language, and open in Files', async ({
   page,
 }) => {
   const english = { ...documentFile, name: 'Harbour log, scan.pdf' };
@@ -768,6 +768,11 @@ test('MVP-4 recognized Russian and English scans are found, also by a query in t
   await expect(page.getByRole('link', { name: documentFile.name, exact: true })).toBeVisible();
   await search('Salt Harbour');
   await expect(page.getByRole('link', { name: english.name, exact: true })).toBeVisible();
+  // An English query also finds Russian text, and the result says it matched in another language.
+  await search('short rest');
+  await expect(
+    page.getByRole('article', { name: 'Соляные ворота' }).getByText('Найдено в тексте на другом языке'),
+  ).toBeVisible();
   await search('короткий отдых');
   const result = page.getByRole('article', { name: english.name });
   await expect(result).toContainText('Найдено в тексте на другом языке');

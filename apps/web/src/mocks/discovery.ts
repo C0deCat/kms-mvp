@@ -305,7 +305,7 @@ export function externalHits(query: string, ai: boolean) {
       text: 'Characters can rest during a journey.\n\n- Find a safe location.\n- Decide when to continue.',
       match: 'exact',
       lang: 'en',
-      url: 'https://5e.tools/variantrules.html',
+      url: 'https://5e.tools/variantrules.html#short%20rest_xphb',
     },
   ];
   return hits.flatMap((hit) => match(hit, query, ai));

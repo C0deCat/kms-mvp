@@ -233,8 +233,9 @@ test('MVP-5 @firefox a 5etools entry by title shows its book, opens the source, 
   await page.goto(search('Short Rest'));
   const entry = page.getByRole('link', { name: /Открыть в 5etools/ });
   await expect(entry).toBeVisible({ timeout: 9000 });
-  await expect(page.getByText('Player’s Handbook 2024').first()).toBeVisible();
-  await expect(entry).toHaveAttribute('href', /5e\.tools/);
+  const result = page.getByRole('article', { name: 'Short Rest · Rules Glossary' });
+  await expect(result).toContainText('Player’s Handbook 2024');
+  await expect(entry).toHaveAttribute('href', 'https://5e.tools/variantrules.html#short%20rest_xphb');
   await expect(entry).toHaveAttribute('target', '_blank');
   await page.goto(search('Short Rest', 'owner,reference-down'));
   await expect(page.getByText('Справочник 5etools не отвечает')).toBeVisible({ timeout: 9000 });

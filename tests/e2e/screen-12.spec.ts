@@ -423,7 +423,7 @@ test('S12-B18 the module section manages sources and 5etools', async ({ page }, 
   await expect(sections(page).getByRole('link', { name: 'Модуль НРИ' })).toHaveCount(0);
 });
 
-test('MVP-13 a revoked member loses links and search, and the export keeps record IDs and relations', async ({
+test('MVP-13 @firefox a revoked member loses links and search, and the export keeps record IDs and relations', async ({
   page,
 }) => {
   await openSettings(page, 'members');
@@ -455,12 +455,16 @@ test('MVP-13 a revoked member loses links and search, and the export keeps recor
   expect(related.length).toBeGreaterThan(0);
   // Every relation in the archive points at a record ID or a page the archive also holds.
   const pages = new Set((JSON.parse(files['pages.json']) as { id: string }[]).map((entry) => entry.id));
+  expect(records.find((record) => record.id === 'npc-ilmar')?.relations).toEqual({
+    session: 'session-14',
+    location: 'location-crossing',
+    faction: 'faction-ferry',
+  });
   for (const record of related)
-    for (const target of Object.values(record.relations))
-      expect(ids.has(target) || pages.has(target) || target.startsWith('session-')).toBe(true);
+    for (const target of Object.values(record.relations)) expect(ids.has(target) || pages.has(target)).toBe(true);
 });
 
-test('MVP-14 without AI exact search works and recognition and summaries explain how to connect it', async ({
+test('MVP-14 @firefox without AI exact search works and recognition and summaries explain how to connect it', async ({
   page,
 }) => {
   await page.goto('/w/campaign/search?q=' + encodeURIComponent('Отдых в пути') + '&scenario=owner,no-ai');
@@ -477,10 +481,10 @@ test('MVP-14 without AI exact search works and recognition and summaries explain
   const summary = page.getByRole('button', { name: 'Краткое содержание', exact: true });
   await expect(summary).toHaveAttribute('aria-disabled', 'true');
   await summary.focus();
-  await expect(page.getByRole('tooltip')).toBeVisible();
+  await expect(page.getByRole('tooltip')).toHaveText('Подключите доступ к AI, чтобы подготовить краткое содержание.');
 });
 
-test('MVP-14 a connected AI key transcribes on the server and summarizes the session', async ({ page }) => {
+test('MVP-14 @firefox a connected AI key transcribes on the server and summarizes the session', async ({ page }) => {
   await openAudioDialog(page, 'owner,no-ai');
   await page.getByRole('button', { name: 'Настроить доступ к AI' }).click();
   await page.getByLabel('Ключ API').fill('sk-demo-key-77AB');

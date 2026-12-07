@@ -309,7 +309,7 @@ test('S02-B5 imported pages resolve nesting, attachments and links, and NPC keep
   await expect(page.getByRole('heading', { name: 'Орден Пепла' }).first()).toBeVisible();
 });
 
-test('S02-B10 every supported property type imports and the unsupported ones are reported', async ({
+test('S02-B10 MVP-1 @firefox every supported property type imports and the unsupported ones are reported', async ({
   page,
 }) => {
   await runImport(page, 'Все типы.zip');
@@ -328,7 +328,7 @@ test('S02-B10 every supported property type imports and the unsupported ones are
   await expect(table.getByRole('row', { name: /Вторая/ })).toContainText('Рынок');
 });
 
-test('MVP-1 a reviewed Notion import opens its pages, nesting, files and links and reports what was skipped', async ({
+test('MVP-1 @firefox a reviewed Notion import opens its pages, nesting, files and links and reports what was skipped', async ({
   page,
 }) => {
   await openWizard(page);
@@ -351,7 +351,11 @@ test('MVP-1 a reviewed Notion import opens its pages, nesting, files and links a
   ]);
   await page.getByRole('link', { name: 'Мир Вейрмута › Северная переправа' }).click();
   await expect(page.getByRole('navigation', { name: 'Путь' })).toContainText('Мир Вейрмута');
-  await expect(page.getByRole('button', { name: 'Карта переправы.png' })).toBeVisible();
+  const [file] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Карта переправы.png' }).click(),
+  ]);
+  expect(file.suggestedFilename()).toBe('Карта переправы.png');
   await page.getByRole('link', { name: 'Нижний город', exact: true }).last().click();
   await expect(page.getByRole('heading', { level: 1, name: 'Нижний город' })).toBeVisible();
   const sidebar = page.getByRole('navigation', { name: 'Навигация по пространству' });
@@ -360,20 +364,4 @@ test('MVP-1 a reviewed Notion import opens its pages, nesting, files and links a
   await expect(npc.locator('tbody tr')).toHaveCount(48);
   await npc.getByRole('row', { name: /Мара Вест/ }).getByRole('link', { name: 'Орден Пепла' }).click();
   await expect(page.getByRole('heading', { name: 'Орден Пепла' }).first()).toBeVisible();
-});
-
-test('MVP-1 every supported Notion property type imports and the unsupported ones are listed in the report', async ({
-  page,
-}) => {
-  await runImport(page, 'Все типы.zip');
-  await expect(page.getByText(/Пропущено 5 объектов\./)).toBeVisible({ timeout: 20000 });
-  await expect(page.locator('.kms-import__table--skip tbody tr')).toHaveCount(5);
-  await page
-    .getByRole('navigation', { name: 'Навигация по пространству' })
-    .getByRole('link', { name: /^Все типы/ })
-    .click();
-  const table = page.getByRole('table').first();
-  for (const column of ['Описание', 'Уровень', 'Отношение', 'Метки', 'Встреча', 'Готово', 'Источник', 'Место', 'Ответственный'])
-    await expect(table.getByRole('columnheader', { name: column })).toBeVisible();
-  await expect(table.getByRole('row', { name: /Вторая/ })).toContainText('Рынок');
 });

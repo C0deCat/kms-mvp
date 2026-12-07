@@ -193,8 +193,17 @@ test('S11-B8 @firefox recap generation reports indeterminate progress and retain
 test('MVP-8 @firefox the server route shows progress, a corrected transcript becomes a session recap, and a player cannot read it', async ({
   page,
 }) => {
+  const npcRecords = () =>
+    page.evaluate(async () => {
+      const response = await fetch('/api/workspaces/campaign/pages/npc', {
+        headers: { 'x-kms-demo-account': 'owner' },
+      });
+      return JSON.stringify((await response.json()).note.records);
+    });
   // The server route from the Session plan.
   await page.goto(sessionPath + '?scenario=owner');
+  const recordsBefore = await npcRecords();
+  expect(recordsBefore).toContain('npc-mara');
   await page.getByRole('link', { name: /Сессия 14 · аудиозапись.*ещё не создана/ }).click();
   await page.locator('dialog[open] input[type=file]').setInputFiles(audioFile);
   await startAudio(page);
@@ -212,6 +221,7 @@ test('MVP-8 @firefox the server route shows progress, a corrected transcript bec
   await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
   // Records are not changed from the recap: the transcript only points at the databases to update by hand.
   await expect(page.getByRole('region', { name: 'Обновите вручную' })).toContainText('НПС');
+  expect(await npcRecords()).toBe(recordsBefore);
   await page.getByRole('link', { name: 'Открыть рекап' }).click();
   await expect(page.getByRole('navigation', { name: 'Путь' })).toContainText('Сессия 14');
   await expect(page.getByText(/Северной переправы/).first()).toBeVisible();
@@ -231,7 +241,7 @@ test('MVP-8 @firefox the local route through the paired helper shows progress an
   await finishAudio(page);
 });
 
-test('MVP-10 the saved Session 14 recap and its records prepare the Session 15 plan', async ({
+test('MVP-10 @firefox the saved Session 14 recap and its records prepare the Session 15 plan', async ({
   page,
 }) => {
   test.setTimeout(60000);

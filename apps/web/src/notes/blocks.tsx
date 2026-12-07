@@ -92,7 +92,7 @@ export function BlockContent({
                 page: String(item.page ?? 1),
                 ...(item.region ? { region: formatPdfRegion(item.region) } : { mark: item.text }),
               })
-            : item.target === 'https://5e.tools/variantrules.html'
+            : item.target.startsWith('https://5e.tools/variantrules.html')
               ? item.target
               : undefined;
       return (

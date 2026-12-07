@@ -10,7 +10,14 @@ import {
 } from '@kms/contracts';
 import { coastMap } from './coast-map';
 import { canReadBook, demoBooks } from './discovery';
-import { canOpen, canReadAttachment, isWorkspaceOwner, projectedRecords, readNote } from './notes';
+import {
+  canOpen,
+  canReadAttachment,
+  isWorkspaceOwner,
+  noteProjection,
+  projectedRecords,
+  readNote,
+} from './notes';
 import { accounts, type Database, type StoredWorkspace } from './seed';
 
 // Boards (ADR 0048), their chat and the dice extension (ADR 0049, ADR 0052), and dice blocks (ADR 0050).
@@ -302,7 +309,9 @@ export function projectItem(db: Database, workspace: StoredWorkspace, item: Stor
   }
   const entry = workspace.materials.find((material) => material.id === target);
   if (!entry || !canOpen(db, workspace, target, viewer)) return hidden(item);
-  const note = entry.category === 'pages' ? readNote(db, workspace, target) : undefined;
+  // The excerpt comes from the viewer's projection, so a restricted block never reaches a preview.
+  const note =
+    entry.category === 'pages' ? noteProjection(db, workspace, target, viewer, false, false) : undefined;
   const firstText = note?.blocks.find((block) => block.kind === 'text' && block.text)?.text;
   return {
     ...base,

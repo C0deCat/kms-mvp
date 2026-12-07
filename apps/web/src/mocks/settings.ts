@@ -196,15 +196,26 @@ export function archive(db: Database, workspace: StoredWorkspace, viewer: Accoun
     pages: workspace.materials
       .filter((item) => item.category === 'pages' || item.category === 'boards')
       .map((item) => ({ id: item.id, title: item.title })),
-    records: projectedRecords(db, workspace, viewer).map((record) => ({
-      id: record.id,
-      title: record.title,
-      database: record.database,
-      relations: Object.fromEntries(
-        Object.entries(record.values ?? {}).filter(([property]) => property === 'related' || property === 'session'),
-      ),
-    })),
+    records: archivedRecords(db, workspace, viewer),
   };
+}
+
+/** Relations leave the archive as IDs: a card link, the session, and location and faction titles resolved to their records. */
+function archivedRecords(db: Database, workspace: StoredWorkspace, viewer: AccountId) {
+  const records = projectedRecords(db, workspace, viewer);
+  const targets = { location: 'locations', faction: 'factions' } as const;
+  return records.map((record) => {
+    const relations: Record<string, string> = {};
+    if (record.values?.related) relations.related = record.values.related;
+    if (record.session && workspace.materials.some((item) => item.id === record.session))
+      relations.session = record.session;
+    for (const [property, database] of Object.entries(targets)) {
+      const title = record.values?.[property];
+      const target = records.find((entry) => entry.database === database && entry.title === title);
+      if (target) relations[property] = target.id;
+    }
+    return { id: record.id, title: record.title, database: record.database, relations };
+  });
 }
 
 export function workspaceProjection(

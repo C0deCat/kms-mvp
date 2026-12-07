@@ -49,7 +49,7 @@ export function pastedBlock(value: string, workspace: string): Partial<NoteBlock
     return {
       kind: 'quote',
       sourceKind: 'reference',
-      target: url.origin + url.pathname,
+      target: url.origin + url.pathname + url.hash,
       source: '5etools · Short Rest',
       text: 'Short Rest uses a brief stop to recover before travelling again.',
       replaces: false,
