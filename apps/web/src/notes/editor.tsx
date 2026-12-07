@@ -360,7 +360,9 @@ export function NoteEditor({
     setPopup({ type, id: target, at });
   }
 
-  function close(nextFocus = popup?.id, at?: number) {
+  // A popup opened at a typed «/» or «@» returns the caret there, so the refocused block never restores an
+  // older caret a frame later (F-58).
+  function close(nextFocus = popup?.id, at = nextFocus === popup?.id ? popup?.at : undefined) {
     setSlash(undefined);
     setPopup(undefined);
     if (
@@ -732,8 +734,11 @@ export function NoteEditor({
             close();
           }}
           close={(value) => {
-            if (popup.at !== undefined) insertText(item.id, popup.at, '@' + value);
-            close();
+            if (popup.at === undefined) close();
+            else {
+              insertText(item.id, popup.at, '@' + value);
+              close(item.id, popup.at + 1 + value.length);
+            }
           }}
         />
       );

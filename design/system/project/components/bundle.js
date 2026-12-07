@@ -5201,7 +5201,12 @@
       return /* @__PURE__ */ h(
         "svg",
         {
-          className: cx("kms-bitem", "kms-bitem--arrow", props.selected && "kms-bitem--selected"),
+          className: cx(
+            "kms-bitem",
+            "kms-bitem--arrow",
+            !props.readOnly && "kms-bitem--editable",
+            props.selected && "kms-bitem--selected"
+          ),
           style: { left, top, width: w, height: hgt },
           viewBox: "0 0 " + w + " " + hgt,
           role: "img",
@@ -5252,18 +5257,34 @@
       "kms-bitem--" + kind,
       kind === "note" && "kms-bitem--tone-" + (props.tone || "amber"),
       kind === "shape" && props.shape === "ellipse" && "kms-bitem--ellipse",
+      // An editor drags and resizes items: the move cursor, no text selection, no native drag (F-60).
+      !props.readOnly && "kms-bitem--editable",
       props.selected && "kms-bitem--selected"
     );
     if (kind === "hidden") {
       return /* @__PURE__ */ h("div", { className: cls, style, role: "note", ...props.itemProps }, /* @__PURE__ */ h(Icon, { name: "lock", size: 18, color: "var(--ink-muted)" }), /* @__PURE__ */ h("span", null, /* @__PURE__ */ h("strong", null, "\u041D\u0435\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u0430 \u043A \u043C\u0430\u0442\u0435\u0440\u0438\u0430\u043B\u0443"), /* @__PURE__ */ h("span", null, "\u0415\u0433\u043E \u0432\u0438\u0434\u044F\u0442 \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u0438 \u0441 \u0434\u043E\u0441\u0442\u0443\u043F\u043E\u043C.")), handles);
     }
     if (kind === "page") {
-      return /* @__PURE__ */ h("a", { className: cls, style, href: props.href || "#", ...props.itemProps }, /* @__PURE__ */ h("span", { className: "kms-bitem__kind" }, /* @__PURE__ */ h(Icon, { name: props.icon || "page", size: 15, color: "var(--navy)" }), props.kindLabel || "\u0421\u0442\u0440\u0430\u043D\u0438\u0446\u0430"), /* @__PURE__ */ h("span", { className: "kms-bitem__title" }, props.title), props.excerpt ? /* @__PURE__ */ h("span", { className: "kms-bitem__excerpt" }, renderParts(props.excerpt)) : null, props.properties ? /* @__PURE__ */ h("span", { className: "kms-bitem__props" }, props.properties.map(function(p) {
-        return /* @__PURE__ */ h("span", { key: p.label }, /* @__PURE__ */ h("span", null, p.label), " ", renderCell(p.value));
-      })) : null, handles);
+      return /* @__PURE__ */ h(
+        "a",
+        {
+          className: cls,
+          style,
+          href: props.href || "#",
+          draggable: props.readOnly ? void 0 : false,
+          ...props.itemProps
+        },
+        /* @__PURE__ */ h("span", { className: "kms-bitem__kind" }, /* @__PURE__ */ h(Icon, { name: props.icon || "page", size: 15, color: "var(--navy)" }), props.kindLabel || "\u0421\u0442\u0440\u0430\u043D\u0438\u0446\u0430"),
+        /* @__PURE__ */ h("span", { className: "kms-bitem__title" }, props.title),
+        props.excerpt ? /* @__PURE__ */ h("span", { className: "kms-bitem__excerpt" }, renderParts(props.excerpt)) : null,
+        props.properties ? /* @__PURE__ */ h("span", { className: "kms-bitem__props" }, props.properties.map(function(p) {
+          return /* @__PURE__ */ h("span", { key: p.label }, /* @__PURE__ */ h("span", null, p.label), " ", renderCell(p.value));
+        })) : null,
+        handles
+      );
     }
     if (kind === "image") {
-      return /* @__PURE__ */ h("figure", { className: cls, style, ...props.itemProps }, /* @__PURE__ */ h("img", { src: props.src, alt: props.alt || "" }), props.caption ? /* @__PURE__ */ h("figcaption", null, props.caption) : null, handles);
+      return /* @__PURE__ */ h("figure", { className: cls, style, ...props.itemProps }, /* @__PURE__ */ h("img", { src: props.src, alt: props.alt || "", draggable: props.readOnly ? void 0 : false }), props.caption ? /* @__PURE__ */ h("figcaption", null, props.caption) : null, handles);
     }
     if (kind === "text")
       return /* @__PURE__ */ h("div", { className: cls, style, ...props.itemProps }, /* @__PURE__ */ h("p", null, props.text), handles);

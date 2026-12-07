@@ -160,9 +160,21 @@ function BoardView({
   const saved = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const drag = useRef<
-    | { mode: 'move' | 'resize'; id: string; x: number; y: number; origin: BoardItem; moved: boolean }
+    | {
+        mode: 'move' | 'resize';
+        id: string;
+        x: number;
+        y: number;
+        origin: BoardItem;
+        // The corner a resize is pulled from, and the item's laid-out size when the drag started (F-60).
+        corner?: Corner;
+        size: { w: number; h: number };
+        moved: boolean;
+      }
     | { mode: 'pan'; x: number; y: number; origin: Camera; moved: boolean }
   >(undefined);
+  // The surface keeps the drag cursor and blocks text selection while a drag is under way (F-60).
+  const [dragging, setDragging] = useState<'move' | 'nwse' | 'nesw' | 'pan'>();
   const dragged = useRef(false);
   const placed = useRef(false);
   const latest = useRef(items);
@@ -361,9 +373,22 @@ function BoardView({
     if (itemId) {
       setSelected(itemId);
       const origin = items.find((item) => item.id === itemId);
-      if (origin && data.canEdit && tool === 'select') {
-        const resize = !!(event.target as Element).closest('.kms-bitem__handle--se, .kms-bitem__handle--ne, .kms-bitem__handle--sw, .kms-bitem__handle--nw');
-        drag.current = { mode: resize ? 'resize' : 'move', id: itemId, x: event.clientX, y: event.clientY, origin, moved: false };
+      if (origin && data.canEdit && tool === 'select' && element) {
+        // The press is the drag's: no text selection, no native drag of an image or a link (F-60, ADR 0071).
+        event.preventDefault();
+        element.focus({ preventScroll: true });
+        const handle = (event.target as Element).closest('.kms-bitem__handle');
+        const corner = corners.find((name) => handle?.classList.contains('kms-bitem__handle--' + name));
+        drag.current = {
+          mode: corner ? 'resize' : 'move',
+          id: itemId,
+          x: event.clientX,
+          y: event.clientY,
+          origin,
+          corner,
+          size: { w: element.offsetWidth, h: element.offsetHeight },
+          moved: false,
+        };
       }
       return;
     }
@@ -378,6 +403,14 @@ function BoardView({
       const dx = event.clientX - current.x;
       const dy = event.clientY - current.y;
       if (!current.moved && Math.hypot(dx, dy) < 4) return;
+      if (!current.moved)
+        setDragging(
+          current.mode === 'resize'
+            ? current.corner === 'ne' || current.corner === 'sw'
+              ? 'nesw'
+              : 'nwse'
+            : current.mode,
+        );
       current.moved = true;
       dragged.current = true;
       if (current.mode === 'pan') {
@@ -397,10 +430,7 @@ function BoardView({
             }
           : origin.kind === 'arrow'
             ? { x2: (origin.x2 ?? origin.x) + dx / scale, y2: (origin.y2 ?? origin.y) + dy / scale }
-            : {
-                w: Math.max(48, (origin.w ?? 200) + dx / scale),
-                h: Math.max(40, (origin.h ?? 120) + dy / scale),
-              };
+            : resized(origin, current.size, current.corner ?? 'se', dx / scale, dy / scale);
       setItems((items) => {
         const updated = items.map((item) => (item.id === current.id ? { ...item, ...next } : item));
         latest.current = updated;
@@ -410,6 +440,7 @@ function BoardView({
     function up() {
       const current = drag.current;
       drag.current = undefined;
+      setDragging(undefined);
       if (current && current.mode !== 'pan' && current.moved) {
         persist();
         setAnnouncement(current.mode === 'move' ? 'Элемент перемещён.' : 'Размер изменён.');
@@ -417,9 +448,11 @@ function BoardView({
     }
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
     return () => {
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
     };
   }, [camera.scale, persist]);
 
@@ -640,7 +673,10 @@ function BoardView({
         }
         surfaceProps={{
           ref: surface,
+          ...({ 'data-dragging': dragging } as React.HTMLAttributes<HTMLDivElement>),
           onPointerDown: pointerDown,
+          // An image or a page link inside an item never starts the browser's own drag (F-60).
+          onDragStart: (event) => event.preventDefault(),
           onMouseDown: (event) => {
             if (!placed.current) return;
             placed.current = false;
@@ -1104,3 +1140,20 @@ function BoardPeek({
 }
 
 export { boardPath };
+
+type Corner = 'nw' | 'ne' | 'sw' | 'se';
+const corners: Corner[] = ['nw', 'ne', 'sw', 'se'];
+
+/** Resize from one corner and keep the opposite corner in place, down to 48 × 40 (F-60). */
+function resized(origin: BoardItem, size: { w: number; h: number }, corner: Corner, dx: number, dy: number) {
+  const west = corner === 'nw' || corner === 'sw';
+  const north = corner === 'nw' || corner === 'ne';
+  const w = Math.max(48, size.w + (west ? -dx : dx));
+  const h = Math.max(40, size.h + (north ? -dy : dy));
+  return {
+    w,
+    h,
+    ...(west ? { x: origin.x + size.w - w } : {}),
+    ...(north ? { y: origin.y + size.h - h } : {}),
+  };
+}

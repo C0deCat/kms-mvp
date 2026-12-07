@@ -28,7 +28,12 @@ export function BoardItem(props: BoardItemProps) {
       hgt = Math.abs(y2 - y) + 20;
     return (
       <svg
-        className={cx('kms-bitem', 'kms-bitem--arrow', props.selected && 'kms-bitem--selected')}
+        className={cx(
+          'kms-bitem',
+          'kms-bitem--arrow',
+          !props.readOnly && 'kms-bitem--editable',
+          props.selected && 'kms-bitem--selected',
+        )}
         style={{ left: left, top: top, width: w, height: hgt }}
         viewBox={'0 0 ' + w + ' ' + hgt}
         role={'img'}
@@ -79,6 +84,8 @@ export function BoardItem(props: BoardItemProps) {
     'kms-bitem--' + kind,
     kind === 'note' && 'kms-bitem--tone-' + (props.tone || 'amber'),
     kind === 'shape' && props.shape === 'ellipse' && 'kms-bitem--ellipse',
+    // An editor drags and resizes items: the move cursor, no text selection, no native drag (F-60).
+    !props.readOnly && 'kms-bitem--editable',
     props.selected && 'kms-bitem--selected',
   );
   if (kind === 'hidden') {
@@ -95,7 +102,13 @@ export function BoardItem(props: BoardItemProps) {
   }
   if (kind === 'page') {
     return (
-      <a className={cls} style={style} href={props.href || '#'} {...props.itemProps}>
+      <a
+        className={cls}
+        style={style}
+        href={props.href || '#'}
+        draggable={props.readOnly ? undefined : false}
+        {...props.itemProps}
+      >
         <span className={'kms-bitem__kind'}>
           <Icon name={props.icon || 'page'} size={15} color={'var(--navy)'} />
           {props.kindLabel || 'Страница'}
@@ -122,7 +135,7 @@ export function BoardItem(props: BoardItemProps) {
   if (kind === 'image') {
     return (
       <figure className={cls} style={style} {...props.itemProps}>
-        <img src={props.src} alt={props.alt || ''} />
+        <img src={props.src} alt={props.alt || ''} draggable={props.readOnly ? undefined : false} />
         {props.caption ? <figcaption>{props.caption}</figcaption> : null}
         {handles}
       </figure>

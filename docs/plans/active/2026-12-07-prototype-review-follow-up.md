@@ -17,20 +17,22 @@ Constraints: the «@» page picker and the record, view, quote and file pickers 
 - [x] Record ADR 0071, the findings and the S03-S2 wording.
 - [x] F-59: pass the footer contents to `Sidebar` without a second `SidebarFooter`.
 - [x] F-58: type the slash query in the block, a controlled insert list without a field, one scroll area. `f58.spec.ts`, `f59.spec.ts` and the migrated slash tests pass in both browsers.
-- [ ] F-60: Catalog cursors, handle hit areas and non-draggable media; corner-aware resize and drag handling on the board.
+- [x] F-60: Catalog cursors, handle hit areas and non-draggable media; corner-aware resize and drag handling on the board.
 - [ ] Update the tests, run both browsers, one full run, the matrix, and the preview walkthrough.
 - [ ] Record the prototype follow-up in the note page, GM board and home iteration records and close the findings.
 
 ## Current State
 
-Branch `main`. Latest verified commit `fb41c61`, the close of the [desktop prototype plan](../completed/2026-12-02-prototype.md). F-59 and F-58 are fixed in the working tree with their tests; F-60 is next. The findings stay open until the full run and the iteration records.
+Branch `main`. Latest verified commit `fb41c61`, the close of the [desktop prototype plan](../completed/2026-12-02-prototype.md). F-58, F-59 and F-60 are fixed with their tests (`f58`, `f59`, `f60` specs) in both browsers; the full run, the matrix and the preview walkthrough are next. The findings stay open until the full run and the iteration records.
 
 ## Decision Log
 
 - 2026-12-07. `NoteText` ignores echoes of text it reported itself, because React renders a reported text after ProseMirror has applied the next keystroke; without this, fast typing after the slash reset the editor in Firefox.
 - 2026-12-07. Cancelling a picker opened at a slash puts the caret back where the slash was, so a refocused block does not restore an older caret a frame later.
+- 2026-12-07. F-60 does not capture the pointer on the surface: the window already receives the moves, and capture would retarget the click that opens a page card. Placing tools show the default cursor over items, because a press on an item selects it rather than placing.
+- 2026-12-07. A resize starts from the item's laid-out size, so a card without a stored height no longer jumps to 120 px when pulled from a north corner.
 - 2026-12-07. [ADR 0071](../../decisions/0071-inline-slash-query-and-board-pointer.md): the slash query is typed in the block, nothing is saved while the menu is open, and board drags suppress selection and the browser's own drag.
 
 ## Next Step
 
-Fix F-60: the Catalog cursors and handle hit areas through `$design-system-component`, then corner-aware drag and resize in `apps/web/src/boards/board.tsx`.
+Run one full `npm run test:e2e` in `../kms-runs`, then `npm run e2e:matrix`, walk through the preview, record the follow-up in the iteration records and close F-58 to F-60.
