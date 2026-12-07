@@ -33,7 +33,7 @@ export function SignIn({ onDone }: { onDone?: () => void }) {
             ? 'Завершите вход в окне Google. Если окна не видно, вернитесь на вкладку с ним.'
             : 'Страницы, базы, файлы и поиск по ним в общих пространствах. Аккаунт создаётся при первом входе.'
         }
-        foot="KMS получает от Google имя, адрес почты и фото профиля."
+        foot="KMS получает от Google только имя, адрес почты и фото профиля."
       >
         {google.action()}
       </AuthCard>
@@ -219,10 +219,21 @@ export function AccessLost({ failure, workspaceId }: { failure: ApiFailure; work
           }
           description={
             failure.knownWorkspace
-              ? 'Владелец отозвал ваш доступ. Материалы пространства больше не открываются, в том числе по сохранённым ссылкам.'
+              ? 'Владелец пространства отозвал ваш доступ. Его страницы, базы, файлы и поиск вам больше не открываются, в том числе по сохранённым ссылкам.'
               : 'Проверьте ссылку или откройте одно из своих пространств.'
           }
-          account={session.account && { ...session.account, switchLabel: false }}
+          account={
+            session.account && {
+              ...session.account,
+              switchLabel: google.state === 'idle' ? 'Войти другим аккаунтом' : false,
+            }
+          }
+          onSwitchAccount={google.start}
+          foot={
+            failure.knownWorkspace
+              ? 'Если это ошибка, попросите владельца пространства пригласить вас снова. Новое приглашение придёт на вашу почту.'
+              : undefined
+          }
           notice={
             failure.lostEdits ? (
               <Notice
@@ -241,7 +252,7 @@ export function AccessLost({ failure, workspaceId }: { failure: ApiFailure; work
             />
           }
         >
-          {google.action('Войти другим аккаунтом')}
+          {(google.state !== 'idle' || !session.account) && google.action('Войти другим аккаунтом')}
         </AuthCard>
       </div>
     </AuthStage>

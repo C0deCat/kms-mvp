@@ -31,6 +31,13 @@
   font-size: 14px;
 }
 
+.discovery-shown {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
 .discovery-key input,
 .discovery-tags select,
 .discovery-summary select,
@@ -81,9 +88,22 @@
   max-height: min(75vh, 760px);
   overflow: auto;
 }
+.reader .kms-pdf__contents--overlay {
+  max-height: min(75vh, 760px);
+  min-height: min(320px, 60vh);
+}
+.reader .kms-pdf__twisty {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+}
+.reader .kms-pdf__twisty:has(svg):hover {
+  background: var(--surface-pressed);
+  color: var(--ink);
+}
 .reader .kms-pdf__tocrow button {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex: 1;
   gap: var(--space-4);
   min-width: 0;
@@ -160,4 +180,18 @@
   .reader .kms-pdf__body {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* The Catalog tree styles rows as links; the prototype rows are buttons, so the level styles are repeated here. */
+.reader .kms-pdf__tocitem--l1 > .kms-pdf__tocrow button {
+  font-weight: 600;
+}
+
+.reader .kms-pdf__tocitem--l3 > .kms-pdf__tocrow button {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.reader .kms-pdf__toctoggle[aria-expanded='true'] {
+  background: var(--tint-navy);
 }

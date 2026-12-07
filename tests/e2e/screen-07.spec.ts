@@ -1,9 +1,11 @@
-import { test, expect } from './fixtures';
+import { capture, test, expect } from './fixtures';
+
+test.use({ viewport: { width: 1440, height: 900 } });
 
 const search = (query = 'короткий отдых', flags = 'owner', extra = '') =>
   '/w/campaign/search?ws=campaign&q=' + encodeURIComponent(query) + '&scenario=' + flags + extra;
 
-test('S07-S1 switches workspace, preserves type, and clears workspace tags', async ({ page }) => {
+test('S07-S1 @firefox switches workspace, preserves type, and clears workspace tags', async ({ page }) => {
   await page.goto(search('короткий отдых', 'owner', '&type=pdf&tag=rules'));
   await expect(page.getByRole('link', { name: 'Short Rest', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Пепел Вейрмута' }).click();
@@ -14,7 +16,7 @@ test('S07-S1 switches workspace, preserves type, and clears workspace tags', asy
   await expect(page.getByRole('link', { name: 'Short Rest', exact: true })).toHaveCount(0);
 });
 
-test('S07-S2 shows the skeleton after 300 ms and announces the replaced list', async ({ page }) => {
+test('S07-S2 @firefox shows the skeleton after 300 ms and announces the replaced list', async ({ page }) => {
   await page.goto(search('короткий отдх'));
   await expect(page.getByText('Ничего не найдено')).toBeVisible();
   await page.clock.install();
@@ -30,7 +32,7 @@ test('S07-S2 shows the skeleton after 300 ms and announces the replaced list', a
   ).toHaveCount(1);
 });
 
-test('S07-S3 cancels slow workspace search and appends late references', async ({ page }) => {
+test('S07-S3 @firefox cancels slow workspace search and appends late references', async ({ page }) => {
   await page.goto(search());
   const first = page.getByRole('link', { name: 'Отдых в пути', exact: true }).first();
   await first.focus();
@@ -48,7 +50,7 @@ test('S07-S3 cancels slow workspace search and appends late references', async (
   await expect(page.getByRole('searchbox')).toHaveValue('короткий отдых');
 });
 
-test('S07-S4 returns to the opened result with filters and expanded text', async ({ page }) => {
+test('S07-S4 @firefox returns to the opened result with filters and expanded text', async ({ page }) => {
   await page.goto(search('короткий отдых', 'owner', '&type=pdf'));
   await page.getByRole('button', { name: 'Показать полностью' }).click();
   const source = page.getByRole('link', { name: /Открыть в источнике/ });
@@ -60,7 +62,7 @@ test('S07-S4 returns to the opened result with filters and expanded text', async
   await expect(page).toHaveURL(/type=pdf/);
 });
 
-test('S07-S4 restores workspace results and resumes reference lookup after a quick source open', async ({
+test('S07-S4 @firefox restores workspace results and resumes reference lookup after a quick source open', async ({
   page,
 }) => {
   await page.goto(search());
@@ -78,7 +80,7 @@ test('S07-S4 restores workspace results and resumes reference lookup after a qui
   );
 });
 
-test('S07-S5 retries the reference service while workspace results stay mounted', async ({
+test('S07-S5 @firefox retries the reference service while workspace results stay mounted', async ({
   page,
 }) => {
   await page.goto(search('короткий отдых', 'owner,reference-down'));
@@ -95,7 +97,7 @@ test('S07-S5 retries the reference service while workspace results stay mounted'
   expect(await result?.evaluate((item) => item.isConnected)).toBe(true);
 });
 
-test('S07-S6 corrects the query and clears the type without losing the query', async ({ page }) => {
+test('S07-S6 @firefox corrects the query and clears the type without losing the query', async ({ page }) => {
   await page.goto(search('короткий отдх', 'owner', '&type=pdf'));
   await page.getByRole('button', { name: /Искать.*короткий отдых/ }).click();
   await expect(page.getByRole('searchbox')).toHaveValue('короткий отдых');
@@ -105,8 +107,10 @@ test('S07-S6 corrects the query and clears the type without losing the query', a
   await expect(page).not.toHaveURL(/type=pdf/);
 });
 
-test('S07-S7 connects the mock AI key and limits settings actions to editors', async ({ page }) => {
+test('S07-S7 @firefox connects the mock AI key and limits settings actions to editors', async ({ page }, info) => {
   await page.goto(search('короткий отдых', 'owner,no-ai'));
+  await expect(page.getByRole('link', { name: 'Отдых в пути', exact: true }).first()).toBeVisible();
+  await capture(page, info, 's07-no-ai.png', { fullPage: true });
   await page.getByRole('button', { name: 'Подключить ключ' }).click();
   await page.getByLabel('Ключ API').fill('sk-demo-key-77AB');
   await page.getByRole('button', { name: 'Проверить подключение' }).click();
@@ -119,7 +123,7 @@ test('S07-S7 connects the mock AI key and limits settings actions to editors', a
   await expect(page.getByRole('button', { name: 'Подключить ключ' })).toHaveCount(0);
 });
 
-test('S07-S7 remembers notice dismissal per member and restores it from workspace settings', async ({
+test('S07-S7 @firefox remembers notice dismissal per member and restores it from workspace settings', async ({
   page,
 }) => {
   await page.goto(search('короткий отдых', 'owner,reference-unconfigured'));
@@ -136,22 +140,24 @@ test('S07-S7 remembers notice dismissal per member and restores it from workspac
   await expect(notice).toBeVisible();
 });
 
-test('S07-S8 marks cross-language matches in both directions', async ({ page }) => {
+test('S07-S8 @firefox marks cross-language matches in both directions', async ({ page }, info) => {
   await page.goto(search('short rest'));
   await expect(page.getByRole('article', { name: 'Отдых в пути' }).locator('mark')).toBeVisible();
   await page.goto(search());
   await expect(
     page.getByRole('article', { name: 'Short Rest', exact: true }).locator('mark'),
   ).toBeVisible();
+  await expect(page.getByRole('link', { name: /Открыть в 5etools/ }).first()).toBeVisible();
+  await capture(page, info, 's07-search.png', { fullPage: true });
 });
 
-test('S07-S9 gives a spelling tip for empty search without AI', async ({ page }) => {
+test('S07-S9 @firefox gives a spelling tip for empty search without AI', async ({ page }) => {
   await page.goto(search('???', 'owner,no-ai'));
   await expect(page.getByText('Проверьте написание или поищите другое слово')).toBeVisible();
   await expect(page.getByText(/опишите ситуацию своими словами/)).toHaveCount(0);
 });
 
-test('S07-S10 skips the sidebar and selects the query with the keyboard', async ({ page, axe }) => {
+test('S07-S10 @firefox skips the sidebar and selects the query with the keyboard', async ({ page, axe }) => {
   await page.goto(search());
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Перейти к результатам' })).toBeFocused();
@@ -175,7 +181,7 @@ test('S07-S10 skips the sidebar and selects the query with the keyboard', async 
   await axe();
 });
 
-test('S07-S11 omits restricted sources and ranks house rules first across sorts', async ({
+test('S07-S11 @firefox omits restricted sources and ranks house rules first across sorts', async ({
   page,
 }) => {
   await page.goto(search('короткий отдых', 'member'));
@@ -190,7 +196,7 @@ test('S07-S11 omits restricted sources and ranks house rules first across sorts'
   await expect(page.getByRole('link', { name: /книга мастера/ })).toHaveCount(0);
 });
 
-test('S07-S11 revalidates an open search after access is revoked in another tab', async ({
+test('S07-S11 @firefox revalidates an open search after access is revoked in another tab', async ({
   page,
   context,
 }) => {

@@ -76,3 +76,19 @@ None new. The «Экран мастера» link resolves with screen 9 in this 
 | S01-B3 | PASS | Welcome and confirmation dismissals persist by member and workspace, including when the person reloads immediately after closing a banner. |
 
 The review checked suitability, self-descriptiveness, expectations, learning, control, error tolerance, and individualization for these scenarios. The browser checks caught two regressions during implementation. The account button now uses the visible account name, and banner dismissal is recorded locally before the mock request completes. The final run passed the affected cases and the accessibility checks. Phase 3 expands the search handoff into screen 7.
+
+## Phase 8 evidence (P8D-1)
+
+The criteria are P8D-1 of the [Phase 8 acceptance record](../../plans/active/2026-12-02-prototype.md#phase-8-acceptance). The 1440 px captures are in `test-results/phase-8-evidence/`, and the board renders in `design/.shots/canvas/`. Every test for this screen carries `@firefox` and passes in Chromium and Firefox.
+
+The comparison pairs `DS-Home` with `s01-home.png`, the switcher board with `s01-switch.png`, and the create dialog boards with `s01-create.png`, `s01-creating.png` and `s01-create-error.png`. It found differences in the established home, now fixed: the session card lacked two players and the NPC row, recent materials lacked the PDF fragment and the recording, the NPC table had fewer columns and rows, the chronicle preview was cut short, the pins were in another order, and widgets lacked their subtitles. The switcher now marks an empty workspace «пустое», as the board does, through an `empty` flag on the workspace summary. Intended differences: the home has no «Все изменения» link and no NPC view tools or footer, because those belong to the database screen.
+
+| Registry item | Status | Observation |
+| --- | --- | --- |
+| S01-B1 | PASS | The switcher opens on the current workspace; arrows and Enter switch, Escape and an outside click return focus. Pointer and keyboard paths, Chromium and Firefox. |
+| S01-B2 | PASS | Creation is enabled for a non-empty name, cannot close while the server works, focuses the new heading, and offers «Повторить» after an error. Chromium and Firefox. |
+| S01-B3 | PASS | The banners show once and remember dismissal per member and workspace. Chromium and Firefox. |
+
+Dialogue acceptance against GOST R ISO 9241-110-2016: 4.4.3, 4.5.4, 4.7.6, 4.8.1 and 4.9.1 PASS. No regressions against the accepted artboards.
+
+**Verdict: Accepted** for screen 1 in both browsers.

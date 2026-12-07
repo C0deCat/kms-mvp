@@ -1,15 +1,20 @@
-import { test, expect } from './fixtures';
+import { capture, test, expect } from './fixtures';
 
-test('S01-B1 the workspace switcher follows keyboard and outside-click focus and changes the search scope', async ({
+test.use({ viewport: { width: 1440, height: 900 } });
+
+test('S01-B1 @firefox the workspace switcher follows keyboard and outside-click focus and changes the search scope', async ({
   page,
   axe,
-}) => {
+}, info) => {
   await page.goto('/w/campaign?scenario=owner');
   const toggle = page.getByRole('button', { name: /сменить пространство/ });
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await capture(page, info, 's01-home.png');
   await toggle.click();
   const current = page.getByRole('menuitemradio', { name: /Пепел Вейрмута/ });
   const other = page.getByRole('menuitemradio', { name: /Заметки по ваншотам/ });
   await expect(current).toBeFocused();
+  await capture(page, info, 's01-switch.png');
   await page.keyboard.press('ArrowDown');
   await expect(other).toBeFocused();
   await page.keyboard.press('ArrowUp');
@@ -31,10 +36,10 @@ test('S01-B1 the workspace switcher follows keyboard and outside-click focus and
   await axe();
 });
 
-test('S01-B2 creation holds the dialog open, preserves the form on failure, and focuses the new heading', async ({
+test('S01-B2 @firefox creation holds the dialog open, preserves the form on failure, and focuses the new heading', async ({
   page,
   axe,
-}) => {
+}, info) => {
   await page.clock.install();
   await page.goto('/w/campaign?scenario=owner,create-fail');
   await page.getByRole('button', { name: /сменить пространство/ }).click();
@@ -47,15 +52,19 @@ test('S01-B2 creation holds the dialog open, preserves the form on failure, and 
   await name.fill('Маяк Отлива');
   await page.getByText('Кампания НРИ', { exact: true }).click();
   await expect(page.getByRole('radio', { name: 'Кампания НРИ' })).toBeChecked();
+  await capture(page, info, 's01-create.png');
   await axe();
   await submit.click();
   await expect(page.getByText('Создаём пространство «Маяк Отлива»')).toBeVisible();
+  await capture(page, info, 's01-creating.png');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Отмена' })).toHaveCount(0);
   await page.clock.runFor(1600);
   await expect(name).toHaveValue('Маяк Отлива');
   await expect(page.getByRole('radio', { name: 'Кампания НРИ' })).toBeChecked();
+  await expect(page.getByRole('button', { name: 'Повторить' })).toBeVisible();
+  await capture(page, info, 's01-create-error.png');
   await page.getByRole('button', { name: 'Повторить' }).click();
   await page.clock.runFor(1600);
   await expect(
@@ -64,7 +73,7 @@ test('S01-B2 creation holds the dialog open, preserves the form on failure, and 
   await expect(page.getByText('Пространство «Маяк Отлива» создано')).toBeVisible();
 });
 
-test('S01-B3 the confirmation and welcome banners persist dismissal per member and workspace', async ({
+test('S01-B3 @firefox the confirmation and welcome banners persist dismissal per member and workspace', async ({
   page,
   context,
 }) => {

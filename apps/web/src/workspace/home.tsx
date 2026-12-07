@@ -10,11 +10,13 @@ import {
   PinnedLinks,
   RecordCard,
   Widget,
+  type WidgetProps,
 } from '@kms/ui';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
 import { z } from 'zod';
 import { request } from '../api';
+import { pdfPath } from '../discovery/location';
 import { importPath } from '../import/wizard';
 import { address } from '../scenarios';
 import { usePreferences } from './preferences';
@@ -73,6 +75,15 @@ const widgetNames: Record<string, string> = {
   pins: 'Под рукой',
 };
 
+const pinKinds: Record<string, string> = {
+  rules: 'Страница',
+  gm: 'Доска · только вы',
+  map: 'Доска',
+  sessions: 'База',
+  players: 'Страница',
+};
+const pinOrder = ['Правила', 'Сессия 14 · экран мастера', 'PHB 2024', 'Карта региона', 'Сессии', 'Персонажи игроков'];
+
 export function HomeWidgets({ workspace, member }: { workspace: Workspace; member: string }) {
   const key = member + '/' + workspace.id;
   const saved = usePreferences((state) => state.widgets[key]);
@@ -127,6 +138,15 @@ export function HomeWidgets({ workspace, member }: { workspace: Workspace; membe
   }
 
   const href = (id: string) => address(entryPath(workspace, id));
+  const subtitles: Record<string, WidgetProps['subtitle']> = workspace.established
+    ? {
+        session: ['Первая запись', { text: 'База «Сессии»', href: href('sessions') }, 'предстоящие, по дате'],
+        recent: 'Все участники · все типы',
+        npc: ['Представление базы', { text: 'База «НПС»', href: href('npc') }],
+        chronicle: 'Предпросмотр страницы · изменено 2 дня назад, Вика',
+        pins: 'Закреплённые ссылки',
+      }
+    : {};
   function body(kind: string) {
     if (kind === 'session')
       return workspace.established ? (
@@ -143,6 +163,8 @@ export function HomeWidgets({ workspace, member }: { workspace: Workspace; membe
                 value: [
                   { kind: 'person', text: 'Аня' },
                   { kind: 'person', text: 'Дима' },
+                  { kind: 'person', text: 'Лёша' },
+                  { kind: 'person', text: 'Соня' },
                 ],
               },
               {
@@ -152,6 +174,7 @@ export function HomeWidgets({ workspace, member }: { workspace: Workspace; membe
                   { kind: 'relation', text: 'Затопленный архив' },
                 ],
               },
+              { label: 'NPC', value: '4 записи' },
             ]}
           />
           <div className="kms-actions">
@@ -182,11 +205,25 @@ export function HomeWidgets({ workspace, member }: { workspace: Workspace; membe
               href: href('npc'),
             },
             {
+              callNumber: 'PHB 2024 с. 361',
+              title: 'Захват (Grappled)',
+              kind: 'Фрагмент PDF',
+              meta: 'открыто сегодня в 12:40',
+              href: address(pdfPath(workspace.id, 'rest') + '?page=361'),
+            },
+            {
               callNumber: 'ДП 03',
               title: 'Отдых в пути',
               kind: 'Страница',
               meta: 'заменяет PHB 2024 с. 181',
               href: href('house-rules'),
+            },
+            {
+              callNumber: 'АУД 013',
+              title: 'Сессия 13 · аудиозапись',
+              kind: 'Аудиозапись',
+              meta: 'транскрипт готов',
+              href: href('audio'),
             },
             {
               callNumber: 'ЛОК 004',
@@ -208,42 +245,82 @@ export function HomeWidgets({ workspace, member }: { workspace: Workspace; membe
       return (
         <DataTable
           footer={false}
-          columns={[{ label: 'Имя' }, { label: 'Фракция' }, { label: 'Локация' }]}
+          columns={[
+            { label: 'Имя', icon: 'text' },
+            { label: 'Фракция', icon: 'relation' },
+            { label: 'Локация', icon: 'relation' },
+            { label: 'Отношение', icon: 'select' },
+            { label: 'Связан с', icon: 'user' },
+            { label: 'Изменено', icon: 'clock' },
+          ]}
           rows={[
             [
               { kind: 'title', text: 'Илмар Ворс', href: href('npc') },
               { kind: 'relation', text: 'Гильдия соли' },
-              'Соляные ворота',
+              { kind: 'relation', text: 'Соляные ворота' },
+              { kind: 'select', text: 'Нейтрален' },
+              { kind: 'person', text: 'Аня' },
+              { kind: 'muted', text: 'вчера' },
             ],
             [
               { kind: 'title', text: 'Мара Кельд', href: href('npc') },
               { kind: 'relation', text: 'Речные клинки' },
-              'Затопленный архив',
+              { kind: 'relation', text: 'Затопленный архив' },
+              { kind: 'select', text: 'Враждебна', tone: 'danger' },
+              { kind: 'empty' },
+              { kind: 'muted', text: '3 дня назад' },
+            ],
+            [
+              { kind: 'title', text: 'Брат Отис', href: href('npc') },
+              { kind: 'relation', text: 'Орден Пепла' },
+              { kind: 'relation', text: 'Часовня на сваях' },
+              { kind: 'select', text: 'Союзник', tone: 'success' },
+              { kind: 'person', text: 'Дима' },
+              { kind: 'muted', text: '21 нояб.' },
+            ],
+            [
+              { kind: 'title', text: 'Тесса Вейл', href: href('npc') },
+              { kind: 'empty' },
+              { kind: 'relation', text: 'Причал у Соляных ворот' },
+              { kind: 'select', text: 'Неизвестно' },
+              { kind: 'empty' },
+              { kind: 'muted', text: '21 нояб.' },
             ],
           ]}
         />
       );
     if (kind === 'chronicle')
       return (
-        <PagePreview heading="Сессия 13 · Соляные ворота">
+        <PagePreview heading="Сессия 13 · Соляные ворота" more="Ещё 3 раздела на странице">
           <p>
-            Отряд добрался до Соляных ворот к закату. Илмар Ворс согласился провести их в нижний
-            город.
+            Отряд добрался до Соляных ворот к закату. <a href={href('npc')}>Илмар Ворс</a>{' '}
+            согласился провести их в нижний город, но потребовал печать <a href={href('factions')}>Гильдии соли</a>{' '}
+            в обмен на молчание.
           </p>
-          <Button href={href('chronicle')} variant="text">
-            Открыть страницу
-          </Button>
+          <p>
+            У причала отряд заметил лодку <a href={href('factions')}>Речных клинков</a>. Мара Кельд,
+            похоже, знает о затопленном архиве больше, чем говорит.
+          </p>
         </PagePreview>
       );
     return (
       <PinnedLinks
-        items={workspace.materials
-          .filter((entry) => ['rules', 'sessions', 'map', 'gm'].includes(entry.id))
-          .map((entry) => ({
-            title: entry.title,
-            icon: entry.icon,
-            href: href(entry.id),
-          }))}
+        items={[
+          ...workspace.materials
+            .filter((entry) => ['rules', 'gm', 'map', 'sessions', 'players'].includes(entry.id))
+            .map((entry) => ({
+              title: entry.title,
+              icon: entry.id === 'gm' ? 'lock' : entry.icon,
+              kind: pinKinds[entry.id],
+              href: href(entry.id),
+            })),
+          {
+            title: 'PHB 2024',
+            icon: 'pdf',
+            kind: 'PDF · папка «Правила»',
+            href: address(pdfPath(workspace.id, 'rest')),
+          },
+        ].sort((a, b) => pinOrder.indexOf(a.title) - pinOrder.indexOf(b.title))}
         hiddenCount={workspace.established && workspace.role === 'member' ? 1 : undefined}
       />
     );
@@ -279,6 +356,9 @@ export function HomeWidgets({ workspace, member }: { workspace: Workspace; membe
               key={kind}
               kind={widgetNames[kind]}
               title={widgetNames[kind]}
+              subtitle={subtitles[kind]}
+              actionLabel={kind === 'chronicle' && !draft ? 'Открыть страницу' : undefined}
+              actionHref={kind === 'chronicle' ? href('chronicle') : undefined}
               className={kind === 'npc' ? 'wide-widget' : undefined}
               appearance={['recent', 'npc', 'pins'].includes(kind) ? 'inline' : undefined}
             >

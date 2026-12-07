@@ -1,9 +1,11 @@
-import { test, expect } from './fixtures';
+import { capture, test, expect } from './fixtures';
+
+test.use({ viewport: { width: 1440, height: 900 } });
 
 const reader = '/w/campaign/pdf/rest?page=181&scenario=owner';
 const pageField = 'Страница';
 
-test('S06-B1 follows the search hit, focuses the passage, and returns to the search', async ({
+test('S06-B1 @firefox follows the search hit, focuses the passage, and returns to the search', async ({
   page,
 }, info) => {
   await page.goto('/w/campaign/search?ws=campaign&q=short+rest&type=pdf&scenario=owner');
@@ -11,14 +13,14 @@ test('S06-B1 follows the search hit, focuses the passage, and returns to the sea
   await source.click();
   await expect(page.locator('mark').getByText('Short Rest', { exact: true })).toBeFocused();
   await expect(page.locator('canvas')).toBeVisible();
-  await page.screenshot({ path: info.outputPath('pdf-passage.png'), animations: 'disabled' });
+  await capture(page, info, 's06-passage.png');
   await page.getByRole('link', { name: /К результатам/ }).click();
   await expect(source).toBeFocused();
   await page.goto(reader);
   await expect(page.getByRole('link', { name: 'К файлам' })).toBeVisible();
 });
 
-test('S06-B2 S06-B11 rejects invalid page numbers and opens contents destinations', async ({
+test('S06-B2 S06-B11 @firefox rejects invalid page numbers and opens contents destinations', async ({
   page,
 }) => {
   await page.goto(reader);
@@ -34,7 +36,7 @@ test('S06-B2 S06-B11 rejects invalid page numbers and opens contents destination
   await expect(field).toHaveValue('180');
 });
 
-test('S06-B3 selects a region with the keyboard and clears it with Escape', async ({ page }) => {
+test('S06-B3 @firefox selects a region with the keyboard and clears it with Escape', async ({ page }, info) => {
   await page.goto(reader);
   await page.getByRole('button', { name: 'Выделить область' }).click();
   const region = page.getByRole('button', {
@@ -46,11 +48,12 @@ test('S06-B3 selects a region with the keyboard and clears it with Escape', asyn
   await region.press('ArrowRight');
   await region.press('Enter');
   await expect(page.getByRole('heading', { name: 'Выделенная область' })).toBeVisible();
+  await capture(page, info, 's06-region.png');
   await region.press('Escape');
   await expect(page.getByRole('heading', { name: 'Выделенная область' })).toHaveCount(0);
 });
 
-test('S06-B4 S06-B7 retains selection and draft across retry, then cancels and restores focus', async ({
+test('S06-B4 S06-B7 @firefox retains selection and draft across retry, then cancels and restores focus', async ({
   page,
 }) => {
   await page.goto(reader + ',comment-fail');
@@ -71,7 +74,7 @@ test('S06-B4 S06-B7 retains selection and draft across retry, then cancels and r
   await expect(page.getByRole('textbox', { name: 'Комментарий' })).toHaveValue('');
 });
 
-test('S06-B4 shares group comments only with file readers and keeps private comments with their author', async ({
+test('S06-B4 @firefox shares group comments only with file readers and keeps private comments with their author', async ({
   page,
   context,
 }) => {
@@ -105,7 +108,7 @@ test('S06-B4 shares group comments only with file readers and keeps private comm
   await expect(member.getByText('Общая заметка', { exact: true })).toHaveCount(0);
 });
 
-test('S06-B6 clears selected content after document access is lost', async ({ page }) => {
+test('S06-B6 @firefox clears selected content after document access is lost', async ({ page }) => {
   await page.goto(reader);
   await page.getByRole('button', { name: 'Выделить текст' }).click();
   await expect(page.getByRole('heading', { name: 'Выделенный текст' })).toBeVisible();
@@ -122,9 +125,9 @@ test('S06-B6 clears selected content after document access is lost', async ({ pa
   await expect(page.getByRole('heading', { name: 'Выделенный текст' })).toHaveCount(0);
 });
 
-test('S06-B8 S06-B9 S06-B10 opens the tree, moves focus, and keeps pinning after reload', async ({
+test('S06-B8 S06-B9 S06-B10 @firefox opens the tree, moves focus, and keeps pinning after reload', async ({
   page,
-}) => {
+}, info) => {
   await page.goto(reader);
   const toggle = page.getByRole('button', { name: 'Оглавление', exact: true });
   await toggle.hover();
@@ -141,6 +144,8 @@ test('S06-B8 S06-B9 S06-B10 opens the tree, moves focus, and keeps pinning after
   await page.getByRole('button', { name: 'Закрепить оглавление' }).click();
   await page.reload();
   await expect(page.locator('.kms-pdf__side').getByRole('tree')).toBeVisible();
+  await expect(page.locator('canvas')).toBeVisible();
+  await capture(page, info, 's06-pinned.png');
   await page.getByRole('button', { name: 'Выделить текст' }).click();
   await expect(page.locator('.kms-pdf__side').getByRole('tree')).toHaveCount(0);
   await expect(page.locator('.kms-pdf__contents--overlay').getByRole('tree')).toBeVisible();

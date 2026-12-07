@@ -376,6 +376,7 @@ function PdfReader({
             requestAnimationFrame(() => region.current?.focus({ preventScroll: true }));
           }}
         >
+          <Icon name="layout" size={16} />
           Выделить область
         </button>
         <span className="kms-pdf__spacer" />
@@ -402,6 +403,7 @@ function PdfReader({
             setTreeFocus((count) => count + 1);
           }}
         >
+          <Icon name="list" size={16} />
           Оглавление
         </button>
       </div>

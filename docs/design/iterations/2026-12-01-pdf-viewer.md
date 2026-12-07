@@ -123,3 +123,22 @@ Paired captures are in `test-results/phase-4-follow-up/`. The text fixture uses 
 Independent review caught two adjacent defects. PDF.js could wait indefinitely for worker setup during destruction, and a pending region could survive explicit clearing or a mode change. The prototype now owns the worker and explicitly terminates a pending attempt. It also discards the pending region at those transitions. The reviewer accepted the fixes on source recheck, and the browser assertions passed.
 
 Failing baseline cases are in `test-results/pre-phase-5-before/`. Passing browser traces and the region capture are in `test-results/pre-phase-5-after/`. Production traces, including the remaining clipped overlay, are in `test-results/pre-phase-5-production/`. [Region artboard](../../../design/canvas/project/DS-PDF-Region.dc.html) · [Copied artboard](../../../design/canvas/project/DS-PDF-Copied.dc.html) · [Open findings](../../plans/open-findings.md)
+
+## Phase 8 evidence and F-41 acceptance
+
+The criteria are P8D-1 of the [Phase 8 acceptance record](../../plans/active/2026-12-02-prototype.md#phase-8-acceptance). The 1440 px captures are in `test-results/phase-8-evidence/`, and the board renders in `design/.shots/canvas/`. Every test for this screen carries `@firefox` and passes in Chromium and Firefox. F-41 has its own tests in `tests/e2e/f41.spec.ts`.
+
+F-41 is fixed. The chevron is a 24 px target that toggles its branch without changing the page, and the label navigates. The overlay keeps a usable height while the document loads. The tree takes focus only on a new request, so a keyboard Enter on «Оглавление» with a selection no longer activates a chapter.
+
+The comparison pairs `DS-PDF-Long` with `s06-contents.png`, and the passage, region and pinned boards with `s06-passage.png`, `s06-region.png` and `s06-pinned.png`. It found differences, now fixed: top-level contents rows were not bold, third-level rows were not muted, and «Выделить область» and «Оглавление» lacked their icons and the open state. Intended differences: the toolbar keeps «Выделить текст» for keyboard text selection, the header shows «Доступ» and «К файлам» from the Files phase, and the seed document has generic chapter names.
+
+| Registry item | Status | Observation |
+| --- | --- | --- |
+| S06-B1 to S06-B7, S06-B11 | PASS | Search entry, page navigation, region selection by keyboard and pointer, comments, copy, access loss and the page field. Chromium and Firefox. |
+| S06-B8 | PASS | The overlay opens by hover, focus and click, and stays usable during loading, after rendering and with a selection. Chromium and Firefox. Closes F-41. |
+| S06-B9 | PASS | Focus enters on the current item; arrows move, Left and Right collapse and expand, a chevron click toggles without navigating, and a label click navigates. Chromium and Firefox. |
+| S06-B10 | PASS | Pinning survives reload, moves to the overlay during a selection and returns after it. Chromium and Firefox. |
+
+Dialogue acceptance against GOST R ISO 9241-110-2016: 4.4.5 and 4.7.6 PASS (the F-41 criteria), and 4.3.4, 4.8.3 and 4.9.1 PASS. No regressions against the accepted artboards.
+
+**Verdict: Accepted** for screen 6 in both browsers. F-41 is closed, and PDF Viewer is Ready.

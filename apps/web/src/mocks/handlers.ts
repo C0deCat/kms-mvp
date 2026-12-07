@@ -100,6 +100,7 @@ function summaries(db: Database, account: AccountId, flags: Flags) {
         name: workspace.name,
         template: workspace.template,
         role: membership.role,
+        empty: !workspace.established,
       },
     ];
   });

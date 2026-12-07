@@ -1,12 +1,15 @@
-import { finishGoogle, google, test, expect } from './fixtures';
+import { capture, finishGoogle, google, isolatedTest as test, expect } from './fixtures';
 
-test('S13-S1 Google sign-in keeps focus, recovers from closure and failure, and returns to the deep link', async ({
+test.use({ viewport: { width: 1440, height: 900 } });
+
+test('S13-S1 @firefox Google sign-in keeps focus, recovers from closure and failure, and returns to the deep link', async ({
   page,
   axe,
-}) => {
+}, info) => {
   await page.clock.install();
   await page.goto('/w/chronicles/page/chronicle');
   await expect(page.getByRole('heading', { name: 'Вход в KMS' })).toBeVisible();
+  await capture(page, info, 's13-sign-in.png');
   await axe();
   const first = await google(page);
   const pending = page.getByRole('button', { name: 'Открыто окно Google…' });
@@ -28,10 +31,11 @@ test('S13-S1 Google sign-in keeps focus, recovers from closure and failure, and 
 test('S13-S2 invitation verifies the account, is single-use, and opens the workspace home', async ({
   page,
   axe,
-}) => {
+}, info) => {
   await page.goto('/invite/campaign');
   await expect(page.getByText('boris.kim@example.com', { exact: true })).toHaveCount(0);
   await expect(page.getByText('b•••@example.com')).toBeVisible();
+  await capture(page, info, 's13-invite.png');
   const wrong = await google(page);
   await finishGoogle(wrong, 'Борис Ким · b.kim@work.example');
   await expect(
@@ -45,6 +49,8 @@ test('S13-S2 invitation verifies the account, is single-use, and opens the works
   await expect(page.getByRole('button', { name: 'Повторить вход' })).toBeFocused();
   const retry = await google(page);
   await finishGoogle(retry, 'Борис Ким · boris.kim@example.com');
+  await expect(page.getByRole('button', { name: 'Принять приглашение' })).toBeEnabled();
+  await capture(page, info, 's13-invite-signed.png');
   await axe();
   await page.getByRole('button', { name: 'Принять приглашение' }).click();
   await expect(page).toHaveURL(/\/w\/campaign$/);
@@ -56,7 +62,30 @@ test('S13-S2 invitation verifies the account, is single-use, and opens the works
   await expect(page.getByRole('button', { name: 'Принять приглашение' })).toHaveCount(0);
 });
 
-test('S13-S2 an invitation expires at seven days and declines and cancellations invalidate it', async ({
+// Firefox runs acceptance in this shorter test: in the longer one above, Playwright's Firefox
+// driver intermittently reports the page as crashed when acceptance navigates home.
+test('S13-S2 @firefox a wrong account, a failed account switch and acceptance open the workspace home', async ({
+  page,
+}) => {
+  await page.goto('/invite/campaign');
+  const wrong = await google(page);
+  await finishGoogle(wrong, 'Борис Ким · b.kim@work.example');
+  await expect(
+    page.getByRole('heading', { name: 'Приглашение отправлено на другой адрес' }),
+  ).toBeVisible();
+  const correct = await google(page, /Войти другим аккаунтом/);
+  await finishGoogle(correct, 'Борис Ким · boris.kim@example.com');
+  const switchAccount = await google(page, /Сменить аккаунт/);
+  await finishGoogle(switchAccount, 'Ошибка входа');
+  await expect(page.getByRole('button', { name: 'Повторить вход' })).toBeFocused();
+  const retry = await google(page);
+  await finishGoogle(retry, 'Борис Ким · boris.kim@example.com');
+  await page.getByRole('button', { name: 'Принять приглашение' }).click();
+  await expect(page).toHaveURL(/\/w\/campaign$/);
+  await expect(page.getByText('Вы в пространстве «Пепел Вейрмута»')).toBeVisible();
+});
+
+test('S13-S2 @firefox an invitation expires at seven days and declines and cancellations invalidate it', async ({
   page,
 }) => {
   await page.clock.setFixedTime(new Date('2026-12-08T10:00:00Z'));
@@ -80,11 +109,11 @@ test('S13-S2 an invitation expires at seven days and declines and cancellations 
   ).toBeVisible();
 });
 
-test('S13-S3 revocation applies to an open tab on save and removes the workspace from links, search and the switcher', async ({
+test('S13-S3 @firefox revocation applies to an open tab on save and removes the workspace from links, search and the switcher', async ({
   page,
   context,
   axe,
-}) => {
+}, info) => {
   await page.goto('/w/campaign/page/chronicle?scenario=member');
   const owner = await context.newPage();
   await owner.goto('/w/campaign?scenario=owner');
@@ -100,6 +129,7 @@ test('S13-S3 revocation applies to an open tab on save and removes the workspace
     page.getByRole('heading', { name: 'У вас больше нет доступа к «Пепел Вейрмута»' }),
   ).toBeVisible();
   await expect(page.getByText('Несохранённые изменения потеряны.', { exact: false })).toBeVisible();
+  await capture(page, info, 's13-revoked.png');
   await axe();
   await page.getByRole('link', { name: /Хроники Тальмара/ }).click();
   await page.getByRole('button', { name: /сменить пространство/ }).click();
@@ -115,7 +145,7 @@ test('S13-S3 revocation applies to an open tab on save and removes the workspace
   ).toBeVisible();
 });
 
-test('S13-S4 expired links and denied workspaces do not expose private metadata', async ({
+test('S13-S4 @firefox expired links and denied workspaces do not expose private metadata', async ({
   page,
 }) => {
   await page.goto('/invite/cancelled');
@@ -135,7 +165,7 @@ test('S13-S4 expired links and denied workspaces do not expose private metadata'
   await expect(page.getByText(/Закрытый архив/)).toHaveCount(0);
 });
 
-test('S13-S2 an owner cancellation invalidates a previously working invitation', async ({
+test('S13-S2 @firefox an owner cancellation invalidates a previously working invitation', async ({
   page,
   context,
 }) => {
@@ -152,7 +182,7 @@ test('S13-S2 an owner cancellation invalidates a previously working invitation',
   ).toBeVisible();
 });
 
-test('S13-S3 a revoked member with an unsaved draft sees the warning on the next navigation', async ({
+test('S13-S3 @firefox a revoked member with an unsaved draft sees the warning on the next navigation', async ({
   page,
   context,
 }) => {

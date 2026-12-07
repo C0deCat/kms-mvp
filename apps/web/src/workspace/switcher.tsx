@@ -143,7 +143,8 @@ export function WorkspaceSwitcher({
               name: entry.name,
               meta:
                 (entry.role === 'owner' ? 'Владелец' : 'Участник') +
-                (entry.template === 'ttrpg' ? ' · модуль НРИ' : ''),
+                (entry.template === 'ttrpg' ? ' · модуль НРИ' : '') +
+                (entry.empty ? ' · пустое' : ''),
               href: discovery?.href(entry.id) ?? address(homePath(entry.id)),
               current: entry.id === workspace.id,
             }))}

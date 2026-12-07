@@ -151,3 +151,18 @@ Accepted, within the reviewed scenarios, under [ADR 0025](../../decisions/0025-a
 | S07-S12 | PASS | The recorded English walkthrough and visual inspection covered the heading, controls, result and disclosure labels, missing-AI state, and wrapping at the desktop viewport. |
 
 The review covered retrieval during play, empty and slow responses, service recovery, keyboard navigation, permission changes, and search-to-source return. The independent review identified stale access on return, a lost pending reference request, generic non-PDF source destinations, and the disclosure tab order. The final build checks access before displaying restored results, resumes pending lookup, exposes seeded source passages, and uses the specified action order.
+
+## Phase 8 evidence (P8D-1)
+
+The criteria are P8D-1 of the [Phase 8 acceptance record](../../plans/active/2026-12-02-prototype.md#phase-8-acceptance). The 1440 px captures are in `test-results/phase-8-evidence/`, and the board renders in `design/.shots/canvas/`. Every test for this screen carries `@firefox` and passes in Chromium and Firefox.
+
+The comparison pairs `DS-Search` with `s07-search.png` and the no-AI state board with `s07-no-ai.png`. It found one difference, now fixed: the result count was small grey text instead of the board's summary heading. Intended differences: «Метки» and the sort order are native selects because the Catalog chips for them are static; the type labels are plural as in the filter chips; result paths are shown for pages and PDFs only; and the seed has six results where the board shows seven. The semantic board has no matching query in the mock, so semantic ranking is covered by MVP-3 in part E.
+
+| Registry item | Status | Observation |
+| --- | --- | --- |
+| S07-S1 to S07-S11 | PASS | Workspace switching, timing, slow and failed services, return to results, corrections, AI notices, cross-language marks, the empty tip, keyboard paths and restricted material. Pointer and keyboard paths are separate tests. Chromium and Firefox. |
+| S07-S12 | SPECIFIED | Manual check of the English copy, kept for release. |
+
+Dialogue acceptance against GOST R ISO 9241-110-2016: 4.3.4, 4.4.3, 4.5.2, 4.5.3, 4.6.1, 4.7.2 and 4.7.6 PASS. No regressions against the accepted artboards.
+
+**Verdict: Accepted** for screen 7 in both browsers.

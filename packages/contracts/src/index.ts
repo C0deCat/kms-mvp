@@ -10,6 +10,8 @@ export const workspaceSummary = z.object({
   name: z.string(),
   role,
   template: workspaceTemplate,
+  /** A workspace with no content yet; the switcher marks it «пустое». */
+  empty: z.boolean().optional(),
 });
 export const material = z.object({
   id: z.string(),

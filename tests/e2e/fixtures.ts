@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { test as base, expect, type Page } from '@playwright/test';
+import { test as base, expect, type Page, type TestInfo } from '@playwright/test';
 
 export const test = base.extend<{ axe: () => Promise<void> }>({
   axe: async ({ page }, use) => {
@@ -9,6 +9,25 @@ export const test = base.extend<{ axe: () => Promise<void> }>({
         .analyze();
       expect(result.violations).toEqual([]);
     });
+  },
+});
+
+/**
+ * The same test, but in Firefox each test gets its own browser instance. Playwright's Firefox
+ * driver can report a page as crashed after earlier tests in the same instance opened popups or
+ * second tabs of the mock-worker app (sign-in, invitation and revocation flows). Chromium is
+ * unchanged.
+ */
+export const isolatedTest = test.extend({
+  context: async (
+    { context, browserName, playwright, contextOptions, baseURL, viewport, locale },
+    use,
+  ) => {
+    if (browserName !== 'firefox') return use(context);
+    const browser = await playwright.firefox.launch();
+    const fresh = await browser.newContext({ ...contextOptions, baseURL, viewport, locale });
+    await use(fresh);
+    await browser.close();
   },
 });
 
@@ -30,6 +49,20 @@ export async function finishGoogle(popup: Page, name: string) {
         throw error;
     }),
   ]);
+}
+
+/**
+ * Saves a paired capture for comparison with a board. Captures are compared at 1440 px in
+ * Chromium only; Firefox can crash on a screenshot taken before a sign-in popup.
+ */
+export async function capture(
+  page: Page,
+  info: TestInfo,
+  name: string,
+  options: { fullPage?: boolean } = {},
+) {
+  if (info.project.name !== 'chromium') return;
+  await page.screenshot({ path: info.outputPath(name), animations: 'disabled', ...options });
 }
 
 export { expect };

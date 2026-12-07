@@ -51,8 +51,12 @@ export function PdfContents({
   const visible = entries.map((_, index) => index).filter((index) => !collapsedAncestor(index));
   const active = visible.includes(focused) ? focused : visible[0];
 
+  // Only a new request moves focus into the tree. A remount, such as the overlay opening
+  // when the toggle gains focus, keeps focus where it is.
+  const handled = useRef(focus);
   useEffect(() => {
-    if (!focus) return;
+    if (focus === handled.current) return;
+    handled.current = focus;
     const selected =
       tree.current?.querySelector<HTMLButtonElement>('[aria-current="location"]') ??
       tree.current?.querySelector<HTMLButtonElement>('button');
@@ -169,7 +173,17 @@ export function PdfContents({
                   onKeyDown={(event) => keyboard(event, index, hasChildren)}
                   onClick={() => navigate(entry.page)}
                 >
-                  <span className="kms-pdf__twisty" aria-hidden="true">
+                  <span
+                    className="kms-pdf__twisty"
+                    aria-hidden="true"
+                    onClick={(event) => {
+                      if (!hasChildren) return;
+                      // The chevron toggles the branch; the rest of the row opens its page.
+                      event.stopPropagation();
+                      setFocused(index);
+                      toggle(index);
+                    }}
+                  >
                     {hasChildren && <Icon name={open ? 'chevronDown' : 'chevronRight'} size={14} />}
                   </span>
                   <span className="kms-pdf__toctext">{entry.title}</span>

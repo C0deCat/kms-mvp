@@ -148,13 +148,13 @@ export function WorkspaceSearch({
       className="discovery-results"
       aria-label={text.results}
     >
-      <div className="discovery-summary">
-        <div aria-hidden="true">
+      <div className="discovery-summary kms-summary">
+        <h2 className="kms-summary__title" aria-hidden="true">
           {results && text.count(all.length, results.q)}
-          {results &&
-            visible.length !== all.length &&
-            ' · ' + text.shown(visible.length, all.length)}
-        </div>
+          {results && visible.length !== all.length && (
+            <span className="discovery-shown">{' · ' + text.shown(visible.length, all.length)}</span>
+          )}
+        </h2>
         <span className="kms-vh" role="status" aria-atomic="true">
           {results && text.count(results.local.results.length, results.q)}
         </span>
