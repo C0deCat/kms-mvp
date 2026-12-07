@@ -4,7 +4,12 @@ import type { DataTableCell } from '@kms/ui';
 export type RecordRow = Note['records'][number];
 export const recordStorageKey = (workspace: string, source: string, member?: string) =>
   'kms:records:' + member + ':' + workspace + ':' + source;
-export type Column = { id: string; label: string; icon?: string };
+export type Column = { id: string; label: string; icon?: string; target?: string };
+const registered = new Map<string, Column[]>();
+/** Imported databases bring their own columns (ADR 0070). */
+export function registerColumns(schemas: Record<string, Column[]> | undefined) {
+  for (const [source, columns] of Object.entries(schemas ?? {})) registered.set(source, columns);
+}
 export type View = {
   name: string;
   filter: RecordFilter;
@@ -18,6 +23,8 @@ export type Template = { id: string; name: string; values: Record<string, string
 export const emptyFilter: RecordFilter = { operator: 'И', conditions: [] };
 
 export function columnsFor(source: string, edit: boolean): Column[] {
+  const imported = registered.get(source);
+  if (imported) return imported;
   const title = { id: 'title', label: source === 'npc' ? 'Имя' : 'Название', icon: 'text' };
   switch (source) {
     case 'npc':
@@ -95,7 +102,7 @@ export function cellFor(
 ): DataTableCell {
   const text = recordValue(row, column.id);
   if (!text) return null;
-  if (column.id === 'disposition' || column.id === 'status')
+  if (column.id === 'disposition' || column.id === 'status' || column.icon === 'select')
     return {
       kind: 'select',
       text,
@@ -120,6 +127,10 @@ export function cellFor(
   }
   if (column.id === 'owner') return { kind: 'person', text };
   if (column.id === 'sessions') return { kind: 'rollup', text };
+  if (column.target) {
+    const linked = records.find((record) => record.database === column.target && record.title === text);
+    return linked ? { kind: 'relation', text: linked.title, href: href(linked) } : text;
+  }
   const target = records.find((record) =>
     column.id === 'related'
       ? record.id === text

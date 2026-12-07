@@ -53,6 +53,8 @@ import { focusKey, homePath, WorkspaceSwitcher } from './switcher';
 const NoteEditor = lazy(() =>
   import('../notes/editor').then(({ NoteEditor }) => ({ default: NoteEditor })),
 );
+import { ImportWizard } from '../import/wizard';
+import { registerColumns } from '../records/model';
 const RecordDatabase = lazy(() =>
   import('../records/database').then(({ RecordDatabase }) => ({ default: RecordDatabase })),
 );
@@ -128,6 +130,7 @@ type View =
   | { kind: 'material'; materialId: string }
   | { kind: 'board'; boardId: string }
   | { kind: 'recording'; fileId: string }
+  | { kind: 'import'; job?: string }
   | {
       kind: 'pdf';
       book: string;
@@ -301,6 +304,7 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
               />
             </Suspense>
           )}
+          {view.kind === 'import' && <ImportWizard key={view.job ?? 'setup'} workspace={selected} job={view.job} />}
           {view.kind === 'recording' && <RecordingScreen key={view.fileId} id={view.fileId} workspace={selected} />}
           {view.kind === 'material' && (selected.materials.some((entry) => entry.id === view.materialId && entry.category === 'files') || view.materialId === 'audio') && (
             <FileLibrary key={view.materialId} workspace={selected} folderId={view.materialId === 'audio' ? 'audio-files' : view.materialId} />
@@ -537,6 +541,7 @@ function MaterialView({
   }, [fromSearch, loaded]);
   if (result.isError) return <EmptyState title="Материал недоступен" />;
   if (!result.data) return <p role="status">Открываем материал…</p>;
+  registerColumns(result.data.note?.schemas);
   return (
     <section
       className={

@@ -2356,11 +2356,42 @@
 
   // packages/ui/src/AccessPanel/index.tsx
   var React14 = __toESM(require_react(), 1);
+  var ACCESS_LEVELS = ["\u041C\u043E\u0436\u0435\u0442 \u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C", "\u041C\u043E\u0436\u0435\u0442 \u0447\u0438\u0442\u0430\u0442\u044C", "\u041D\u0435\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u0430"];
   function AccessPanel(props) {
     var id = React14.useId ? React14.useId() : "kms-ap";
     var phone = props.layout === "phone";
     var inline = props.layout === "inline";
     var dialog = !phone && !inline;
+    var addState = React14.useState("");
+    var levels = props.levels || ACCESS_LEVELS;
+    function levelControl(label, level, index, options) {
+      if (props.onLevelChange)
+        return /* @__PURE__ */ h(
+          "select",
+          {
+            className: "kms-access__level kms-access__select",
+            "aria-label": label,
+            value: level,
+            onChange: function(event) {
+              props.onLevelChange(index, event.target.value);
+            }
+          },
+          (options.indexOf(level) < 0 ? [level].concat(options) : options).map(function(o) {
+            return /* @__PURE__ */ h("option", { key: o, value: o }, o);
+          })
+        );
+      return /* @__PURE__ */ h(
+        "button",
+        {
+          type: "button",
+          className: "kms-access__level",
+          "aria-haspopup": "listbox",
+          "aria-label": label + ": " + level
+        },
+        level,
+        /* @__PURE__ */ h(Icon, { name: "chevronDown", size: 14, strokeWidth: 1.8 })
+      );
+    }
     return /* @__PURE__ */ h(
       "div",
       {
@@ -2375,14 +2406,15 @@
         ),
         style: props.style
       },
-      !dialog ? null : /* @__PURE__ */ h("div", { className: "kms-access__head" }, /* @__PURE__ */ h("h2", { id, className: "kms-access__title" }, props.title || "\u0414\u043E\u0441\u0442\u0443\u043F \u043A \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435"), /* @__PURE__ */ h(
+      !dialog ? null : /* @__PURE__ */ h("div", { className: "kms-access__head" }, /* @__PURE__ */ h("h2", { id, ref: props.headingRef, tabIndex: props.headingRef ? -1 : void 0, className: "kms-access__title" }, props.title || "\u0414\u043E\u0441\u0442\u0443\u043F \u043A \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435"), /* @__PURE__ */ h(
         Button,
         {
           variant: "ghost",
           icon: "close",
           iconOnly: true,
           ariaLabel: props.closeHref ? "\u0417\u0430\u043A\u0440\u044B\u0442\u044C \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0434\u043E\u0441\u0442\u0443\u043F\u0430" : "\u0417\u0430\u043A\u0440\u044B\u0442\u044C",
-          href: props.closeHref
+          href: props.closeHref,
+          onClick: props.onClose
         }
       )),
       props.inherited ? /* @__PURE__ */ h("p", { className: "kms-access__note" }, props.inherited) : null,
@@ -2391,9 +2423,34 @@
         {
           id: id + "-add",
           className: "kms-access__input",
-          placeholder: props.addPlaceholder || "\u0418\u043C\u044F \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u0430 \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0430"
+          placeholder: props.addPlaceholder || "\u0418\u043C\u044F \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u0430 \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0430",
+          list: props.addOptions ? id + "-options" : void 0,
+          value: props.onAdd ? addState[0] : void 0,
+          onChange: props.onAdd ? function(event) {
+            addState[1](event.target.value);
+          } : void 0,
+          onKeyDown: props.onAdd ? function(event) {
+            if (event.key === "Enter" && addState[0].trim()) {
+              event.preventDefault();
+              props.onAdd(addState[0].trim());
+              addState[1]("");
+            }
+          } : void 0
         }
-      ), /* @__PURE__ */ h(Button, { size: "sm" }, "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C")),
+      ), props.addOptions ? /* @__PURE__ */ h("datalist", { id: id + "-options" }, props.addOptions.map(function(o) {
+        return /* @__PURE__ */ h("option", { key: o, value: o });
+      })) : null, /* @__PURE__ */ h(
+        Button,
+        {
+          size: "sm",
+          onClick: props.onAdd ? function() {
+            if (!addState[0].trim()) return;
+            props.onAdd(addState[0].trim());
+            addState[1]("");
+          } : void 0
+        },
+        "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C"
+      )),
       /* @__PURE__ */ h("ul", { className: "kms-access__list", "aria-label": "\u0423\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u0438 \u0441 \u0434\u043E\u0441\u0442\u0443\u043F\u043E\u043C" }, (props.members || []).map(function(m, i) {
         return /* @__PURE__ */ h("li", { key: i, className: "kms-access__row" }, /* @__PURE__ */ h(
           Avatar,
@@ -2402,28 +2459,13 @@
             size: 28,
             tone: m.you ? "amber" : "navy"
           }
-        ), /* @__PURE__ */ h("span", { className: "kms-access__who" }, /* @__PURE__ */ h("span", { className: "kms-access__name" }, m.name, m.you ? " (\u0432\u044B)" : ""), m.hint ? /* @__PURE__ */ h("span", { className: "kms-access__hint" }, m.hint) : null), m.fixed || props.readOnly ? /* @__PURE__ */ h("span", { className: "kms-access__level kms-access__level--fixed" }, m.level) : /* @__PURE__ */ h(
-          "button",
-          {
-            type: "button",
-            className: "kms-access__level",
-            "aria-haspopup": "listbox",
-            "aria-label": "\u0414\u043E\u0441\u0442\u0443\u043F \u0434\u043B\u044F " + m.name + ": " + m.level
-          },
-          m.level,
-          /* @__PURE__ */ h(Icon, { name: "chevronDown", size: 14, strokeWidth: 1.8 })
-        ));
+        ), /* @__PURE__ */ h("span", { className: "kms-access__who" }, /* @__PURE__ */ h("span", { className: "kms-access__name" }, m.name, m.you ? " (\u0432\u044B)" : ""), m.hint ? /* @__PURE__ */ h("span", { className: "kms-access__hint" }, m.hint) : null), m.fixed || props.readOnly ? /* @__PURE__ */ h("span", { className: "kms-access__level kms-access__level--fixed" }, m.level) : levelControl("\u0414\u043E\u0441\u0442\u0443\u043F \u0434\u043B\u044F " + m.name, m.level, i, levels));
       })),
-      props.general ? /* @__PURE__ */ h("div", { className: "kms-access__general" }, /* @__PURE__ */ h(Icon, { name: "users", size: 18, strokeWidth: 1.6, color: "var(--navy)" }), /* @__PURE__ */ h("span", { className: "kms-access__who" }, /* @__PURE__ */ h("span", { className: "kms-access__name" }, props.general.label), props.general.hint ? /* @__PURE__ */ h("span", { className: "kms-access__hint" }, props.general.hint) : null), props.readOnly ? /* @__PURE__ */ h("span", { className: "kms-access__level kms-access__level--fixed" }, props.general.level) : /* @__PURE__ */ h(
-        "button",
-        {
-          type: "button",
-          className: "kms-access__level",
-          "aria-haspopup": "listbox",
-          "aria-label": props.general.label + ": " + props.general.level
-        },
+      props.general ? /* @__PURE__ */ h("div", { className: "kms-access__general" }, /* @__PURE__ */ h(Icon, { name: "users", size: 18, strokeWidth: 1.6, color: "var(--navy)" }), /* @__PURE__ */ h("span", { className: "kms-access__who" }, /* @__PURE__ */ h("span", { className: "kms-access__name" }, props.general.label), props.general.hint ? /* @__PURE__ */ h("span", { className: "kms-access__hint" }, props.general.hint) : null), props.readOnly ? /* @__PURE__ */ h("span", { className: "kms-access__level kms-access__level--fixed" }, props.general.level) : levelControl(
+        props.general.label,
         props.general.level,
-        /* @__PURE__ */ h(Icon, { name: "chevronDown", size: 14, strokeWidth: 1.8 })
+        "general",
+        props.generalLevels || levels
       )) : null,
       props.footer ? /* @__PURE__ */ h("p", { className: "kms-access__note", style: { margin: 0 } }, props.footer) : null
     );
@@ -2888,17 +2930,19 @@
           onClick: props.onClose
         }
       )),
-      /* @__PURE__ */ h("div", { className: "kms-peek__actions" }, props.canOpen === false ? null : /* @__PURE__ */ h(Button, { size: "sm", href: props.href || "#" }, props.openLabel || "\u041E\u0442\u043A\u0440\u044B\u0442\u044C"), !props.onClose || props.onDownload ? /* @__PURE__ */ h(Button, { variant: "secondary", size: "sm", icon: "download", onClick: props.onDownload }, "\u0421\u043A\u0430\u0447\u0430\u0442\u044C") : null, phone && props.canEdit === false || props.onClose && !props.menuHref ? null : /* @__PURE__ */ h(
+      /* @__PURE__ */ h("div", { className: "kms-peek__actions" }, props.canOpen === false ? null : /* @__PURE__ */ h(Button, { size: "sm", href: props.href || "#" }, props.openLabel || "\u041E\u0442\u043A\u0440\u044B\u0442\u044C"), !props.onClose || props.onDownload ? /* @__PURE__ */ h(Button, { variant: "secondary", size: "sm", icon: "download", onClick: props.onDownload }, "\u0421\u043A\u0430\u0447\u0430\u0442\u044C") : null, phone && props.canEdit === false || props.onClose && !props.menuHref && !props.onMenu ? null : /* @__PURE__ */ h(
         Button,
         {
           href: props.menuHref,
+          onClick: props.onMenu,
           variant: "ghost",
           icon: "dots",
           iconOnly: true,
           hasPopup: "menu",
+          expanded: props.onMenu ? !!props.menuOpen : void 0,
           ariaLabel: "\u0414\u0435\u0439\u0441\u0442\u0432\u0438\u044F \u0441 \u0444\u0430\u0439\u043B\u043E\u043C"
         }
-      )),
+      ), props.menuContent || null),
       props.text ? /* @__PURE__ */ h(PeekSection, { title: props.text.title || "\u0422\u0435\u043A\u0441\u0442 \u0434\u043B\u044F \u043F\u043E\u0438\u0441\u043A\u0430" }, /* @__PURE__ */ h(
         "div",
         {
@@ -2945,19 +2989,20 @@
           }
         },
         editorState[0] ? "\u0421\u0432\u0435\u0440\u043D\u0443\u0442\u044C \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0434\u043E\u0441\u0442\u0443\u043F\u0430" : "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u0434\u043E\u0441\u0442\u0443\u043F"
-      ), /* @__PURE__ */ h("div", { id: id + "-access", className: "kms-peek__access-editor", hidden: !editorState[0] }, editorState[0] ? h(AccessPanel, Object.assign({}, props.accessEditor, { layout: "inline" })) : null)) : /* @__PURE__ */ h(Fragment2, null, /* @__PURE__ */ h("p", { className: "kms-peek__access" }, h(FileAccess, props.access)), props.access.description ? /* @__PURE__ */ h("p", { className: "kms-peek__desc" }, props.access.description) : null, props.canEdit === false ? null : /* @__PURE__ */ h(
+      ), /* @__PURE__ */ h("div", { id: id + "-access", className: "kms-peek__access-editor", hidden: !editorState[0] }, editorState[0] ? h(AccessPanel, Object.assign({}, props.accessEditor, { layout: "inline" })) : null)) : /* @__PURE__ */ h(Fragment2, null, props.accessOpen && props.accessContent ? null : /* @__PURE__ */ h("p", { className: "kms-peek__access" }, h(FileAccess, props.access)), props.access.description && !(props.accessOpen && props.accessContent) ? /* @__PURE__ */ h("p", { className: "kms-peek__desc" }, props.access.description) : null, props.canEdit === false || props.canChangeAccess === false ? null : /* @__PURE__ */ h(
         Button,
         {
-          variant: "secondary",
+          variant: phone ? "secondary" : props.onAccess ? "text" : "secondary",
           size: "sm",
           href: props.accessHref,
           onClick: props.onAccess,
           icon: "users",
           hasPopup: phone ? "dialog" : void 0,
-          expanded: props.accessHref || props.onAccess ? !!props.accessOpen : void 0
+          expanded: props.accessHref || props.onAccess ? !!props.accessOpen : void 0,
+          controls: props.onAccess ? id + "-access" : void 0
         },
-        "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u0434\u043E\u0441\u0442\u0443\u043F"
-      )), props.accessContent) : null,
+        props.onAccess && props.accessOpen ? "\u0421\u0432\u0435\u0440\u043D\u0443\u0442\u044C \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0434\u043E\u0441\u0442\u0443\u043F\u0430" : "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u0434\u043E\u0441\u0442\u0443\u043F"
+      )), props.accessContent ? /* @__PURE__ */ h("div", { id: id + "-access", className: "kms-peek__access-editor" }, props.accessContent) : null) : null,
       props.children || null
     );
   }
@@ -3441,7 +3486,11 @@
             hideLabel: true,
             value: r.value,
             options: r.options,
-            hint: r.hint
+            hint: r.hint,
+            controlled: !!props.onChange,
+            onChange: props.onChange ? function(event) {
+              props.onChange(d, i, event.target.value);
+            } : void 0
           }
         ) : /* @__PURE__ */ h("span", { className: "kms-import__fixed" }, r.value, r.hint ? /* @__PURE__ */ h("span", { className: "kms-import__meta" }, r.hint) : null)));
       }))));

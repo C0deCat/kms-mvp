@@ -3,7 +3,19 @@ import { z } from 'zod';
 export const fileKind = z.enum(['document', 'image', 'audio']);
 export const fileAccess = z.enum(['read', 'private']);
 export const recognitionRoute = z.enum(['local', 'server']);
-export const relatedPage = z.object({ id: z.string(), title: z.string(), editable: z.boolean() });
+export const relatedPage = z.object({
+  id: z.string(),
+  title: z.string(),
+  editable: z.boolean(),
+  /** The page's place in the tree, for the picker. */
+  path: z.string().optional(),
+  /** Why the page cannot take a file, for a disabled picker row. */
+  reason: z.string().optional(),
+  /** How the file appears on the page, for example «цитата, с. 181». */
+  context: z.string().optional(),
+});
+/** A folder level: editors upload and link in the folder. */
+export const folderLevel = z.enum(['edit', 'read', 'private']);
 const transcriptLine = z.object({ seconds: z.number(), speaker: z.string(), text: z.string() });
 export const libraryItem = z.object({
   id: z.string(),
@@ -21,11 +33,41 @@ export const libraryItem = z.object({
     .optional(),
   pages: z.array(relatedPage),
   pdf: z.string().optional(),
+  /** The kind line of a row, for example «PDF, 384 с.» or «4096 × 3072». */
+  details: z.string().optional(),
+  /** The panel meta: type, pages or dimensions, size, uploader and date. */
+  meta: z.array(z.string()).optional(),
+  /** What the text state means for search. */
+  text: z
+    .object({ label: z.string().optional(), description: z.string().optional() })
+    .optional(),
+  /** The access label from the viewer's side, for example «Вы и Аня». */
+  accessLabel: z.string().optional(),
+  /** Not every member can open the file. */
+  restricted: z.boolean().optional(),
+  /** Where access comes from and, for readers, who may change it. */
+  accessNote: z.string().optional(),
+  /** The viewer may link the file to pages and replace it. */
+  canLink: z.boolean().optional(),
+  /** The file editor: the general level, its hint and the foot naming who loses access. */
+  editor: z
+    .object({
+      inherited: z.string(),
+      others: z.string().optional(),
+      footer: z.string().optional(),
+      candidates: z.array(z.object({ id: z.string(), name: z.string() })),
+    })
+    .optional(),
+  /** A seeded image's own source, for the viewer. */
+  src: z.string().optional(),
   ocr: z
     .object({
       state: z.enum(['queued', 'progress', 'done', 'error']),
       pages: z.number(),
       total: z.number(),
+      password: z.boolean().optional(),
+      /** Milliseconds left at the current pace. */
+      remaining: z.number().optional(),
     })
     .optional(),
   job: z
@@ -58,8 +100,21 @@ export const library = z.object({
       name: z.string(),
       access: fileAccess,
       overrides: z.number(),
+      /** The names of files with their own access, for the folder panel foot. */
+      overrideNames: z.array(z.string()).optional(),
+      /** The viewer may upload into the folder and link its files. */
+      canUpload: z.boolean().optional(),
+      members: z
+        .array(z.object({ id: z.string(), name: z.string(), level: folderLevel }))
+        .optional(),
+      others: z.string().optional(),
+      candidates: z.array(z.object({ id: z.string(), name: z.string() })).optional(),
     }),
   ),
+  /** The viewer may upload outside any folder and create folders. */
+  canUpload: z.boolean().optional(),
+  /** The workspace default for files outside folders. */
+  defaultAccess: fileAccess.optional(),
   pages: z.array(relatedPage),
   /** Speech recognition can use AI. */
   ai: z.boolean(),
@@ -112,8 +167,12 @@ export const fileChange = z.discriminatedUnion('action', [
 export const folderChange = z.object({
   id: z.string(),
   name: z.string().trim().min(1).max(100).optional(),
-  access: fileAccess,
+  access: fileAccess.optional(),
+  /** A member's folder level; null removes it. */
+  member: z.string().optional(),
+  level: folderLevel.nullable().optional(),
 });
+export const uploadChunk = z.object({ received: z.number(), id: z.string().optional() });
 export const helperChange = z.discriminatedUnion('action', [
   z.object({ action: z.literal('issue') }),
   z.object({ action: z.literal('pair'), code: z.string().max(30) }),
@@ -123,11 +182,13 @@ export const helperChange = z.discriminatedUnion('action', [
 export type LibraryItem = z.infer<typeof libraryItem>;
 export type FileKind = z.infer<typeof fileKind>;
 export type FileAccess = z.infer<typeof fileAccess>;
+export type FolderLevel = z.infer<typeof folderLevel>;
 export type RecognitionRoute = z.infer<typeof recognitionRoute>;
 
 const audioExtensions = /\.(mp3|m4a|wav|ogg|flac|aac|opus|webm)$/i;
 const imageExtensions = /\.(png|jpe?g|webp|tiff?)$/i;
 const documentExtensions = /\.(pdf|txt|docx?)$/i;
+const archiveExtensions = /\.(zip|rar|7z|tar|gz)$/i;
 
 export function validateLibraryUpload(file: Pick<File, 'name' | 'size'>, audioOnly = false) {
   const kind = audioExtensions.test(file.name)
@@ -135,6 +196,10 @@ export function validateLibraryUpload(file: Pick<File, 'name' | 'size'>, audioOn
     : imageExtensions.test(file.name)
       ? 'image'
       : documentExtensions.test(file.name) && 'document';
+  if (!kind && archiveExtensions.test(file.name))
+    return {
+      error: 'Архивы не загружаются. Распакуйте его и загрузите файлы по отдельности.',
+    } as const;
   if (!kind || (audioOnly && kind !== 'audio'))
     return { error: 'Этот формат файла не поддерживается.' } as const;
   if (file.size === 0) return { error: 'Файл пуст.' } as const;
@@ -143,7 +208,9 @@ export function validateLibraryUpload(file: Pick<File, 'name' | 'size'>, audioOn
       error:
         kind === 'audio'
           ? 'Аудиофайл должен быть не больше 2 ГБ.'
-          : 'Файл должен быть не больше 50 МБ.',
+          : 'Не загружен: ' +
+            Math.round(file.size / 1024 ** 2) +
+            ' МБ, а можно до 50 МБ. Проверено до загрузки. Уменьшите файл или разделите его на части.',
     } as const;
   return { kind } as const;
 }

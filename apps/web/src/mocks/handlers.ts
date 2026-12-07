@@ -1,5 +1,5 @@
 import { fileChange, folderChange, helperChange, validateLibraryUpload } from '@kms/contracts';
-import { addLibraryFile, canManageFolders, fileProjection, foldersFor, helperFor, helperProjection, libraryProjection, modifyHelper, modifyLibraryFile } from './files';
+import { addLibraryFile, canManageFolders, canUploadTo, fileProjection, foldersFor, helperFor, helperProjection, libraryProjection, modifyHelper, modifyLibraryFile } from './files';
 import { delay, http, HttpResponse } from 'msw';
 import { z } from 'zod';
 import {
@@ -30,8 +30,18 @@ import {
   workspaceHits,
 } from './discovery';
 import { resetDatabase } from './database';
-import { access, failure, hasAi, run, signInRequired } from './run';
+
+const uploadChunkDelay = 250;
+function dataBlob(src: string) {
+  const [head, body] = src.split(',', 2);
+  const type = head.slice(5).split(';')[0];
+  if (head.endsWith(';base64'))
+    return new Blob([Uint8Array.from(atob(body), (char) => char.charCodeAt(0))], { type });
+  return new Blob([decodeURIComponent(body)], { type });
+}
+import { access, failure, hasAi, run, signInRequired, type Flags } from './run';
 import { boardHandlers } from './board-handlers';
+import { importHandlers, visibleWorkspace } from './imports';
 import { settingsHandlers } from './settings-handlers';
 import { boardIcon } from './boards';
 import { referenceEnabled } from './settings';
@@ -80,10 +90,10 @@ const campaignMemberCounts: Record<string, number> = {
   locations: 22,
 };
 
-function summaries(db: Database, account: AccountId) {
+function summaries(db: Database, account: AccountId, flags: Flags) {
   return Object.values(db.workspaces).flatMap((workspace): WorkspaceSummary[] => {
     const membership = workspace.memberships[account];
-    if (!membership || membership.revoked) return [];
+    if (!membership || membership.revoked || !visibleWorkspace(workspace.id, flags)) return [];
     return [
       {
         id: workspace.id,
@@ -138,14 +148,15 @@ function getInvitation(db: Database, token: string, account?: AccountId): Invita
 export const handlers = [
   ...boardHandlers,
   ...settingsHandlers,
+  ...importHandlers,
   http.get('/api/session', ({ request }) =>
     run(request, (_, account) =>
       account ? HttpResponse.json(accounts[account]) : signInRequired(),
     ),
   ),
   http.get('/api/workspaces', ({ request }) =>
-    run(request, (db, account) =>
-      account ? HttpResponse.json(summaries(db, account)) : signInRequired(),
+    run(request, (db, account, flags) =>
+      account ? HttpResponse.json(summaries(db, account, flags)) : signInRequired(),
     ),
   ),
   http.post('/api/workspaces', async ({ request }) => {
@@ -701,11 +712,27 @@ export const handlers = [
       const target = db.workspaces[String(params.id)];
       const membership = access(target, account);
       if (membership instanceof Response) return membership;
-      const file = db.files?.[String(params.fileId)];
-      if (!file || !account || !file.blob || !canReadAttachment(target, file, account, db))
+      const id = String(params.fileId);
+      if (id.startsWith('pdf-')) {
+        const book = id.slice(4);
+        if (!account || !canReadBook(target.id, book, membership.role === 'owner'))
+          return failure(404, { code: 'missing' });
+        return new HttpResponse(bookBytes(book), { headers: { 'Content-Type': 'application/pdf' } });
+      }
+      const file = db.files?.[id];
+      if (!file || !account || !canReadAttachment(target, file, account, db))
         return failure(404, { code: 'missing' });
-      return new HttpResponse(file.blob, {
-        headers: { 'Content-Type': file.blob.type || 'application/octet-stream' },
+      // Seeded files have no upload: their bytes come from the seeded image or a small stand-in.
+      const blob =
+        file.blob ??
+        (file.src?.startsWith('data:')
+          ? dataBlob(file.src)
+          : file.kind === 'audio' && (file.transcriptOnly || file.job?.route === 'local')
+            ? undefined
+            : new Blob(['%PDF-1.4 ' + file.name], { type: 'application/pdf' }));
+      if (!blob) return failure(404, { code: 'missing' });
+      return new HttpResponse(blob, {
+        headers: { 'Content-Type': blob.type || 'application/octet-stream' },
       });
     }),
   ),
@@ -747,11 +774,83 @@ export const handlers = [
       if (!account || !canManageFolders(workspace, account)) return failure(403, { code: 'denied' });
       const folders = foldersFor(db, workspace);
       const folder = folders.find(({ id }) => id === data.data.id);
-      if (folder) folder.access = data.data.access;
-      else if (data.data.name && !folders.some(({ name }) => name.toLowerCase() === data.data.name?.toLowerCase()))
-        folders.push({ ...data.data, name: data.data.name });
-      else return failure(409, { code: 'conflict' });
+      const { name, member, level } = data.data;
+      if (!folder) {
+        if (!name || folders.some((entry) => entry.name.toLowerCase() === name.toLowerCase()))
+          return failure(409, { code: 'conflict' });
+        folders.push({ id: data.data.id, name, access: data.data.access ?? workspace.fileSettings?.access ?? 'read' });
+        return new HttpResponse(null, { status: 204 });
+      }
+      if (membership.role !== 'owner') return failure(403, { code: 'denied' });
+      if (data.data.access) folder.access = data.data.access;
+      if (member !== undefined) {
+        const target = accountId.safeParse(member).data;
+        if (!target || !workspace.memberships[target] || workspace.memberships[target]?.revoked || workspace.memberships[target]?.role === 'owner')
+          return failure(403, { code: 'denied' });
+        if (level) (folder.grants ??= {})[target] = level;
+        else if (folder.grants) delete folder.grants[target];
+      }
       return new HttpResponse(null, { status: 204 });
+    });
+  }),
+  http.get('/api/workspaces/:id/library/uploads/:uploadId', ({ request, params }) =>
+    run(request, (db, account) => {
+      const session = db.uploadSessions?.[String(params.uploadId)];
+      if (!account || !session || session.account !== account || session.workspace !== String(params.id))
+        return failure(404, { code: 'missing' });
+      return HttpResponse.json({ received: session.received });
+    }),
+  ),
+  http.delete('/api/workspaces/:id/library/uploads/:uploadId', ({ request, params }) =>
+    run(request, (db, account) => {
+      const session = db.uploadSessions?.[String(params.uploadId)];
+      if (account && session?.account === account) delete db.uploadSessions![String(params.uploadId)];
+      return new HttpResponse(null, { status: 204 });
+    }),
+  ),
+  http.put('/api/workspaces/:id/library/uploads/:uploadId', async ({ request, params }) => {
+    const form = await request.formData();
+    // A chunk takes a moment, so progress and a lost connection can be seen and tested.
+    await delay(uploadChunkDelay);
+    return run(request, (db, account, flags) => {
+      const workspace = db.workspaces[String(params.id)];
+      const membership = access(workspace, account);
+      if (membership instanceof Response) return membership;
+      if (!account) return signInRequired();
+      const id = String(params.uploadId);
+      if (!/^[a-f0-9-]{36}$/.test(id)) return failure(400, { code: 'invalid' });
+      const offset = Number(new URL(request.url).searchParams.get('offset'));
+      const chunk = form.get('chunk');
+      const name = String(form.get('name') ?? '');
+      const size = Number(form.get('size'));
+      const folder = String(form.get('folder') ?? '');
+      const sessions = (db.uploadSessions ??= {});
+      let session = sessions[id];
+      if (!session) {
+        const check = validateLibraryUpload({ name, size });
+        if (!check.kind || check.kind === 'audio') return failure(400, { code: 'invalid' });
+        if ((folder && !foldersFor(db, workspace).some((entry) => entry.id === folder)) ||
+            !canUploadTo(db, workspace, account, folder || undefined))
+          return failure(403, { code: 'denied' });
+        session = sessions[id] = { workspace: workspace.id, account, name, size, folder, chunks: [], received: 0, offsets: [] };
+      }
+      if (session.account !== account || session.workspace !== workspace.id) return failure(404, { code: 'missing' });
+      if (!(chunk instanceof Blob) || offset !== session.received) return failure(409, { code: 'conflict' });
+      session.chunks.push(chunk);
+      session.offsets.push(offset);
+      session.received += chunk.size;
+      if (session.received < session.size) return HttpResponse.json({ received: session.received });
+      const body = new FormData();
+      body.set('id', id);
+      body.set('folder', session.folder);
+      body.set('file', new File(session.chunks, session.name));
+      const result = addLibraryFile(db, workspace, account, body, {
+        ai: hasAi(db, account, flags, 'speech'), offline: flags.has('helper-offline'),
+        fail: flags.has('recognition-fail'), ocrFail: flags.has('ocr-fail'),
+      });
+      if (typeof result === 'string') return failure(result === 'denied' ? 403 : 400, { code: result });
+      delete sessions[id];
+      return HttpResponse.json({ received: session.received, id: result.id });
     });
   }),
   http.get('/api/workspaces/:id/library/:fileId', ({ request, params }) =>

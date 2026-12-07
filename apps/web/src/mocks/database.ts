@@ -59,6 +59,8 @@ export function resetDatabase() {
         exports: undefined,
         sources: undefined,
         references: undefined,
+        imports: undefined,
+        importedColumns: undefined,
       },
       seed(),
     ),

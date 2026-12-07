@@ -152,7 +152,7 @@ test('S08-B3 linked view retains the plan, filters to the session and projects a
   await expect(firstView.locator('tbody tr')).toHaveCount(2);
   await expect(firstView).not.toContainText('Проводник у ворот');
   await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
-  const member = page;
+  const member = await page.context().newPage();
   await member.goto(session + '?scenario=member');
   const view = member
     .locator('#block-session-npcs')

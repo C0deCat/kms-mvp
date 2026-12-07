@@ -71,6 +71,14 @@ export function FieldMapping(props: FieldMappingProps) {
                             value={r.value}
                             options={r.options}
                             hint={r.hint}
+                            controlled={!!props.onChange}
+                            onChange={
+                              props.onChange
+                                ? function (event) {
+                                    props.onChange!(d, i, event.target.value);
+                                  }
+                                : undefined
+                            }
                           />
                         ) : (
                           <span className={'kms-import__fixed'}>

@@ -35,7 +35,7 @@ export class ApiError extends Error {
 }
 
 type RequestOptions = {
-  method?: 'POST' | 'PUT';
+  method?: 'POST' | 'PUT' | 'DELETE';
   body?: unknown;
   signal?: AbortSignal;
 };

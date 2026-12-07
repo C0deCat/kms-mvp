@@ -105,7 +105,7 @@ test('S10-S3 @firefox expiry moves focus to the replacement code action', async 
   await expect(page.getByRole('button', { name: 'Скопировать' })).toBeVisible();
 });
 
-test('S10-S4 processing is visible and continues after closing its tab', async ({
+test('S10-S4 @firefox processing is visible and continues after closing its tab', async ({
   page,
   context,
 }, info) => {
@@ -270,14 +270,21 @@ test('S10-S4 @firefox recording progress reaches the transfer step and continues
   page,
 }, info) => {
   await openAudioDialog(page);
+  // The job starts after this moment, so its elapsed time never exceeds the offsets below (F-57).
+  const start = await page.evaluate(() => Date.now());
   await startAudio(page);
   await expect(page.getByRole('progressbar')).toBeVisible();
   const recording = page.url();
-  const start = await page.evaluate(() => Date.now());
   await page.clock.setSystemTime(new Date(start + 2400));
-  await expect(page.getByText('Распознаём речь · 25%')).toBeVisible();
-  await page.clock.setSystemTime(new Date(start + 7050));
-  await expect(page.getByText('Сохраняем транскрипт в KMS')).toBeVisible();
+  await expect(page.getByText(/Распознаём речь · (2\d|30)%/)).toBeVisible();
+  // The transfer step lasts from 88 % to 100 % of the job. Step towards it in smaller jumps than
+  // that window, so a slow start of the job cannot skip it.
+  const transfer = page.getByText('Сохраняем транскрипт в KMS');
+  for (let offset = 7100; offset < 9500 && !(await transfer.isVisible()); offset += 300) {
+    await page.clock.setSystemTime(new Date(start + offset));
+    await transfer.waitFor({ timeout: 1500 }).catch(() => undefined);
+  }
+  await expect(transfer).toBeVisible();
   await page.screenshot({ path: info.outputPath('s10-transferring-transcript.png') });
   await openFiles(page);
   await page.goto(recording);

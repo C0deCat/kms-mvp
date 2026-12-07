@@ -193,7 +193,11 @@ export function NoteEditor({
 
   function focusBlock(target: string, at?: number) {
     setFocused(target);
+    const before = window.document.activeElement;
     requestAnimationFrame(() => {
+      // Keep focus the user moved meanwhile, for example a Tab pressed right after a move (F-57).
+      const now = window.document.activeElement;
+      if (now && now !== before && now !== window.document.body) return;
       const text = root.current?.querySelector<HTMLElement>(
         '[data-note-text="' + CSS.escape(target) + '"]',
       );

@@ -11,6 +11,11 @@ import {
   RecordCard,
   Widget,
 } from '@kms/ui';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useRouter } from '@tanstack/react-router';
+import { z } from 'zod';
+import { request } from '../api';
+import { importPath } from '../import/wizard';
 import { address } from '../scenarios';
 import { usePreferences } from './preferences';
 import { homePath } from './switcher';
@@ -24,6 +29,40 @@ export function entryPath(workspace: Workspace, id: string) {
   return workspace.materials.some((entry) => entry.id === id && entry.category === 'boards')
     ? homePath(workspace.id) + '/board/' + encodeURIComponent(id)
     : materialPath(workspace.id, id);
+}
+
+const created = z.object({ id: z.string() });
+
+/** «Новая страница» and «Новая база» create an untitled material and open it. */
+function StartCreate({ workspace }: { workspace: Workspace }) {
+  const router = useRouter();
+  const query = useQueryClient();
+  const create = useMutation({
+    mutationFn: (kind: 'page' | 'database') =>
+      request('/workspaces/' + encodeURIComponent(workspace.id) + '/materials', created, {
+        method: 'POST',
+        body: { kind },
+      }),
+    onSuccess: async ({ id }) => {
+      await query.invalidateQueries({ queryKey: ['workspace'] });
+      router.history.push(address(materialPath(workspace.id, id)));
+    },
+  });
+  return (
+    <>
+      <Button icon="page" disabled={create.isPending} onClick={() => create.mutate('page')}>
+        Новая страница
+      </Button>
+      <Button
+        variant="secondary"
+        icon="database"
+        disabled={create.isPending}
+        onClick={() => create.mutate('database')}
+      >
+        Новая база
+      </Button>
+    </>
+  );
 }
 
 const widgetNames: Record<string, string> = {
@@ -53,7 +92,12 @@ export function HomeWidgets({ workspace, member }: { workspace: Workspace; membe
     setDraft(next);
   }
 
-  if (workspace.template === 'blank' && !workspace.established) {
+  if (
+    workspace.template === 'blank' &&
+    !workspace.established &&
+    !workspace.materials.some((entry) => entry.category === 'pages' || entry.category === 'databases')
+  ) {
+    const owner = workspace.role === 'owner';
     return (
       <section className="workspace-start" aria-labelledby="workspace-start">
         <h2 id="workspace-start">Пространство пока пустое</h2>
@@ -61,17 +105,23 @@ export function HomeWidgets({ workspace, member }: { workspace: Workspace; membe
           Создайте первую страницу или базу, загрузите файлы или перенесите заметки из Notion. Когда
           материалы появятся, их можно будет вывести на главную виджетами.
         </p>
-        {workspace.materials.find((entry) => entry.id === 'files') && (
-          <div>
+        <div className="kms-actions">
+          {owner && <StartCreate workspace={workspace} />}
+          {workspace.materials.some((entry) => entry.id === 'files') && (
             <Button
               variant="secondary"
               href={address(materialPath(workspace.id, 'files'))}
-              icon="files"
+              icon="upload"
             >
-              Открыть файлы
+              Загрузить файлы
             </Button>
-          </div>
-        )}
+          )}
+          {owner && (
+            <Button variant="secondary" icon="download" href={address(importPath(workspace.id))}>
+              Импорт из Notion
+            </Button>
+          )}
+        </div>
       </section>
     );
   }

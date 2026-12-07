@@ -354,9 +354,7 @@ test('S09-B18 the chat starts closed and names its audience', async ({ page }, i
   await expect(chat(page)).toContainText('Этот чат видите только вы.');
 });
 
-test('S09-B4 messages reach another open tab without a reload @firefox', async ({ page, context, browserName }) => {
-  // F-44: a second Firefox tab does not finish starting the mock worker. Chromium carries the evidence.
-  test.fixme(browserName === 'firefox', 'F-44 second Firefox tab startup');
+test('S09-B4 messages reach another open tab without a reload @firefox', async ({ page, context }) => {
   await openBoard(page, 'map', 'owner,team');
   const other = await context.newPage();
   await other.goto(boardUrl('map', 'owner,team'));
@@ -449,8 +447,12 @@ test('S09-B10 the dice pin is a per-member preference in a workspace', async ({ 
   await openBoard(page);
   await chatButton(page).click();
   await chat(page).getByRole('button', { name: 'Меню чата' }).click();
+  const pinned = page.waitForResponse(
+    (r) => r.url().includes('/preferences') && r.request().method() === 'PUT',
+  );
   await chat(page).getByRole('button', { name: 'Закрепить в чатах пространства' }).click();
   await expect(chat(page).getByText('Закреплено')).toBeVisible();
+  await pinned;
   await openBoard(page, 'map', 'owner,team');
   await chatButton(page).click();
   await expect(chat(page).getByText('Закреплено')).toBeVisible();
@@ -460,7 +462,12 @@ test('S09-B10 the dice pin is a per-member preference in a workspace', async ({ 
   await openBoard(page, 'gm');
   await chatButton(page).click();
   await chat(page).getByRole('button', { name: 'Меню чата' }).click();
+  // The pin change is optimistic: wait until the server stores it before reloading the page.
+  const stored = page.waitForResponse(
+    (r) => r.url().includes('/preferences') && r.request().method() === 'PUT',
+  );
   await chat(page).getByRole('button', { name: 'Открепить в чатах пространства' }).click();
+  await stored;
   await page.reload();
   await chatButton(page).click();
   await expect(chat(page).getByRole('textbox', { name: 'Выражение броска' })).toHaveCount(0);

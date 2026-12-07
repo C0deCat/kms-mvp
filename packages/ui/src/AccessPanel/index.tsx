@@ -12,6 +12,40 @@ export function AccessPanel(props: AccessPanelProps) {
   var phone = props.layout === 'phone';
   var inline = props.layout === 'inline';
   var dialog = !phone && !inline;
+  var addState = React.useState('');
+  var levels = props.levels || ACCESS_LEVELS;
+  function levelControl(label: string, level: string, index: number | 'general', options: string[]) {
+    if (props.onLevelChange)
+      return (
+        <select
+          className={'kms-access__level kms-access__select'}
+          aria-label={label}
+          value={level}
+          onChange={function (event) {
+            props.onLevelChange!(index, event.target.value);
+          }}
+        >
+          {(options.indexOf(level) < 0 ? [level].concat(options) : options).map(function (o) {
+            return (
+              <option key={o} value={o}>
+                {o}
+              </option>
+            );
+          })}
+        </select>
+      );
+    return (
+      <button
+        type={'button'}
+        className={'kms-access__level'}
+        aria-haspopup={'listbox'}
+        aria-label={label + ': ' + level}
+      >
+        {level}
+        <Icon name={'chevronDown'} size={14} strokeWidth={1.8} />
+      </button>
+    );
+  }
   return (
     <div
       role={dialog ? 'dialog' : undefined}
@@ -27,7 +61,7 @@ export function AccessPanel(props: AccessPanelProps) {
     >
       {!dialog ? null : (
         <div className={'kms-access__head'}>
-          <h2 id={id} className={'kms-access__title'}>
+          <h2 id={id} ref={props.headingRef} tabIndex={props.headingRef ? -1 : undefined} className={'kms-access__title'}>
             {props.title || 'Доступ к странице'}
           </h2>
           <Button
@@ -36,6 +70,7 @@ export function AccessPanel(props: AccessPanelProps) {
             iconOnly={true}
             ariaLabel={props.closeHref ? 'Закрыть настройки доступа' : 'Закрыть'}
             href={props.closeHref}
+            onClick={props.onClose}
           />
         </div>
       )}
@@ -49,8 +84,48 @@ export function AccessPanel(props: AccessPanelProps) {
             id={id + '-add'}
             className={'kms-access__input'}
             placeholder={props.addPlaceholder || 'Имя участника пространства'}
+            list={props.addOptions ? id + '-options' : undefined}
+            value={props.onAdd ? addState[0] : undefined}
+            onChange={
+              props.onAdd
+                ? function (event) {
+                    addState[1](event.target.value);
+                  }
+                : undefined
+            }
+            onKeyDown={
+              props.onAdd
+                ? function (event) {
+                    if (event.key === 'Enter' && addState[0].trim()) {
+                      event.preventDefault();
+                      props.onAdd!(addState[0].trim());
+                      addState[1]('');
+                    }
+                  }
+                : undefined
+            }
           />
-          <Button size={'sm'}>{'Добавить'}</Button>
+          {props.addOptions ? (
+            <datalist id={id + '-options'}>
+              {props.addOptions.map(function (o) {
+                return <option key={o} value={o} />;
+              })}
+            </datalist>
+          ) : null}
+          <Button
+            size={'sm'}
+            onClick={
+              props.onAdd
+                ? function () {
+                    if (!addState[0].trim()) return;
+                    props.onAdd!(addState[0].trim());
+                    addState[1]('');
+                  }
+                : undefined
+            }
+          >
+            {'Добавить'}
+          </Button>
         </div>
       )}
       <ul className={'kms-access__list'} aria-label={'Участники с доступом'}>
@@ -72,15 +147,7 @@ export function AccessPanel(props: AccessPanelProps) {
               {m.fixed || props.readOnly ? (
                 <span className={'kms-access__level kms-access__level--fixed'}>{m.level}</span>
               ) : (
-                <button
-                  type={'button'}
-                  className={'kms-access__level'}
-                  aria-haspopup={'listbox'}
-                  aria-label={'Доступ для ' + m.name + ': ' + m.level}
-                >
-                  {m.level}
-                  <Icon name={'chevronDown'} size={14} strokeWidth={1.8} />
-                </button>
+                levelControl('Доступ для ' + m.name, m.level, i, levels)
               )}
             </li>
           );
@@ -100,15 +167,12 @@ export function AccessPanel(props: AccessPanelProps) {
               {props.general.level}
             </span>
           ) : (
-            <button
-              type={'button'}
-              className={'kms-access__level'}
-              aria-haspopup={'listbox'}
-              aria-label={props.general.label + ': ' + props.general.level}
-            >
-              {props.general.level}
-              <Icon name={'chevronDown'} size={14} strokeWidth={1.8} />
-            </button>
+            levelControl(
+              props.general.label,
+              props.general.level,
+              'general',
+              props.generalLevels || levels,
+            )
           )}
         </div>
       ) : null}

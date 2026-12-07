@@ -7,3 +7,7 @@ The optional `closeHref` connects the close control to the artboard that opened 
 On a phone ([ADR 0053](../../../../../docs/decisions/0053-phone-layout-scope.md)) pass `layout="phone"` inside a full `BottomSheet` titled like the panel: the sheet gives the title and the close button, so the panel drops its own. A level choice opens a second sheet with a back button.
 
 With `layout="inline"`, embed the editor under an existing section heading. The host supplies the disclosure control.
+
+## Interactive use
+
+Pass `onLevelChange(index, level)` to turn each changeable level into a select. `index` is the member row, or `general` for the last row. `levels` and `generalLevels` set the options; the defaults are «Может редактировать», «Может читать» and «Нет доступа». `onAdd(name)` adds a member from the field, which offers `addOptions` as suggestions; Enter or «Добавить» submits. `onClose` handles the close button, and `headingRef` lets the application focus the title. Without these props the panel stays static, as on the artboards.

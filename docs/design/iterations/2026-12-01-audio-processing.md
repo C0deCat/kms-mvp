@@ -111,3 +111,9 @@ The independent review found that recognition skipped its final transfer state a
 For S10-S4, Firefox checks progress and return after leaving the route. The check that closes the recording tab and opens a replacement tab runs in Chromium. Firefox startup interrupted the same replacement-tab check during review, so that part remains `NOT_VERIFIED` under [F-44](../../plans/open-findings.md). Repeat it in development and production preview in Phase 8.
 
 **Verdict: Accepted with the F-44 deferral.** The recording progress, retry, pairing, and reuse paths passed their browser checks. The prototype status is **Partial** until the Firefox replacement-tab check passes.
+
+## Phase 8 recheck
+
+The Firefox replacement-tab check now runs in both browsers as `S10-S4 @firefox processing is visible and continues after closing its tab`. The cause of F-44 was that Firefox pages opened by the browser rather than by another page start without a controlling mock worker, and the mock library reloads such pages. The prototype now registers a small worker wrapper that claims an uncontrolled page before the mock starts. The check passed 15 of 15 times on the development server and 10 of 10 on the production preview, and in three consecutive full runs with no retries. The [browser matrix](../../prototype/acceptance-matrix.md) records the result.
+
+**Verdict: Accepted.** Audio Processing is Ready. [F-44](../../plans/open-findings.md) is closed.

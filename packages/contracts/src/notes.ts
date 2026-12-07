@@ -115,6 +115,20 @@ export const note = z.object({
   updated: z.number(),
   session: z.number().optional(),
   records: z.array(noteRecord),
+  /** Columns of databases created by an import, by database id (ADR 0070). */
+  schemas: z
+    .record(
+      z.string(),
+      z.array(
+        z.object({
+          id: z.string(),
+          label: z.string(),
+          icon: z.string(),
+          target: z.string().optional(),
+        }),
+      ),
+    )
+    .optional(),
   children: z.array(noteChild),
   backlinks: z.array(z.object({ id: z.string(), title: z.string(), context: z.string() })),
 });

@@ -617,6 +617,18 @@ export interface AccessPanelProps {
   addPlaceholder?: string;
   readOnly?: boolean;
   modal?: boolean;
+  /** Interactive levels: each changeable level becomes a select. `index` is the member row, or 'general'. */
+  onLevelChange?: (index: number | 'general', level: string) => void;
+  /** The levels offered in the selects. Defaults to «Может редактировать», «Может читать», «Нет доступа». */
+  levels?: string[];
+  /** The levels offered for the general row. Defaults to `levels`. */
+  generalLevels?: string[];
+  /** Adds a member by name from the add field. */
+  onAdd?: (name: string) => void;
+  /** Names a member can be added from, offered as suggestions. */
+  addOptions?: string[];
+  onClose?: () => void;
+  headingRef?: React.Ref<HTMLHeadingElement>;
   style?: React.CSSProperties;
 }
 
@@ -847,6 +859,12 @@ export interface FilePeekProps {
   access?: FileAccessProps;
   accessOpen?: boolean;
   accessEditor?: AccessPanelProps;
+  /** False hides «Изменить доступ» for a member who may link but not change access. */
+  canChangeAccess?: boolean;
+  /** Opens the file menu from «…». */
+  onMenu?: () => void;
+  menuOpen?: boolean;
+  menuContent?: React.ReactNode;
   style?: React.CSSProperties;
   children?: React.ReactNode;
 }
@@ -1060,6 +1078,8 @@ export interface FieldMappingProps {
   skipped?: SkippedItem[];
   skippedTitle?: string;
   skippedDescription?: string;
+  /** Called when a property is chosen. Without it, the selects keep their initial values, as on the artboards. */
+  onChange?: (databaseIndex: number, rowIndex: number, value: string) => void;
 }
 
 export interface ImportReportProps {

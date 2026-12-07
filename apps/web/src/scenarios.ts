@@ -27,6 +27,9 @@ export const scenarioFlags = [
   'ai-unreachable',
   'settings-fail',
   'export-fail',
+  'import',
+  'import-fail',
+  'library',
 ] as const;
 
 export type ScenarioFlag = (typeof scenarioFlags)[number];

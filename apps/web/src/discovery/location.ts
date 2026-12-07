@@ -38,3 +38,11 @@ export function safeSearchReturn(value: string | undefined, workspace: string) {
   const url = new URL(value, location.origin);
   return url.pathname === searchPath(workspace) ? url.pathname + url.search : undefined;
 }
+
+/** A library address the PDF viewer may return to: a Files folder with its filter and file. */
+export function safeLibraryReturn(value: string | undefined, workspace: string) {
+  const prefix = '/w/' + encodeURIComponent(workspace) + '/page/';
+  if (!value?.startsWith(prefix)) return undefined;
+  const url = new URL(value, location.origin);
+  return /^[\w-]+$/.test(url.pathname.slice(prefix.length)) ? url.pathname + url.search : undefined;
+}

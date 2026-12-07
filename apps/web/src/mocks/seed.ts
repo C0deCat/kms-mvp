@@ -12,6 +12,7 @@ import type { FileState } from './files';
 import type { NotesState } from './notes';
 import type { BoardsState } from './boards';
 import type { SettingsState } from './settings';
+import type { ImportState } from './imports';
 
 type StoredMaterial = Material & { ownerOnly?: boolean };
 type Membership = {
@@ -47,7 +48,7 @@ type StoredInvite = {
 };
 import type { QueuedUpload } from '../files/uploads';
 
-export type Database = NotesState & FileState & BoardsState & SettingsState & {
+export type Database = NotesState & FileState & BoardsState & SettingsState & ImportState & {
   uploads?: Record<string, QueuedUpload>;
   workspaces: Record<string, StoredWorkspace>;
   invites: Record<string, StoredInvite>;

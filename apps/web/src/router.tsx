@@ -107,6 +107,17 @@ const recording = createRoute({
   },
 });
 
+const importRoute = createRoute({
+  getParentRoute: () => root,
+  path: '/w/$workspaceId/import',
+  validateSearch: (raw) => ({ job: typeof raw.job === 'string' ? raw.job : undefined }),
+  component: () => {
+    const { workspaceId } = importRoute.useParams();
+    const { job } = importRoute.useSearch() as { job?: string };
+    return <WorkspaceScreen id={workspaceId} view={{ kind: 'import', job }} />;
+  },
+});
+
 export const router = createRouter({
-  routeTree: root.addChildren([index, google, invite, workspace, material, board, search, pdf, recording]),
+  routeTree: root.addChildren([index, google, invite, workspace, material, board, search, pdf, recording, importRoute]),
 });

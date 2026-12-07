@@ -6,6 +6,7 @@ import './styles.css';
 import './discovery/styles.css';
 import { selectInitialAccount } from './api';
 import { translationsReady } from './i18n';
+import { claimUncontrolledPage, mockWorkerUrl } from './mocks/claim';
 import { router } from './router';
 import { SessionProvider } from './session';
 
@@ -17,9 +18,14 @@ const query = new QueryClient({
 async function start() {
   selectInitialAccount();
   await Promise.all([
-    import('./mocks/browser').then(({ worker }) =>
-      worker.start({ onUnhandledRequest: 'bypass', quiet: true }),
-    ),
+    import('./mocks/browser').then(async ({ worker }) => {
+      await claimUncontrolledPage();
+      return worker.start({
+        onUnhandledRequest: 'bypass',
+        quiet: true,
+        serviceWorker: { url: mockWorkerUrl },
+      });
+    }),
     translationsReady,
   ]);
   mount.render(

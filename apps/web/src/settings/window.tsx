@@ -104,8 +104,41 @@ export function SettingsDialog({
         first?.focus();
       }
     }
+    // A browser may Tab to an element the list above misses, such as a scrollable region in
+    // Firefox. Focus that lands outside the window returns to it (F-57).
+    let backwards = false;
+    let tabbed = 0;
+    function direction(event: KeyboardEvent) {
+      if (event.key !== 'Tab') return;
+      backwards = event.shiftKey;
+      tabbed = performance.now();
+    }
+    function guard(event: FocusEvent) {
+      const root = dialog.current?.querySelector<HTMLElement>('[role="dialog"]');
+      const target = event.target as Node | null;
+      if (
+        !root ||
+        !target ||
+        root.contains(target) ||
+        performance.now() - tabbed > 500 ||
+        document.querySelector('.settings-nested')
+      )
+        return;
+      const focusable = [
+        ...root.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]',
+        ),
+      ].filter((element) => element.getClientRects().length > 0);
+      (backwards ? focusable[focusable.length - 1] : focusable[0])?.focus();
+    }
     document.addEventListener('keydown', trap);
-    return () => document.removeEventListener('keydown', trap);
+    document.addEventListener('keydown', direction, true);
+    document.addEventListener('focusin', guard);
+    return () => {
+      document.removeEventListener('keydown', trap);
+      document.removeEventListener('keydown', direction, true);
+      document.removeEventListener('focusin', guard);
+    };
   }, []);
   const sections = [
     {

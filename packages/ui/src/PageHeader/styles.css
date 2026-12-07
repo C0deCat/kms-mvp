@@ -158,3 +158,4 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-access__check { display: flex; align-items: center; gap: var(--space-10); min-height: 32px; font-size: 14.5px; cursor: pointer; }
 .kms-access__check input { width: 16px; height: 16px; margin: 0; accent-color: var(--navy); }
 .kms-access__sub { margin: 0 0 0 var(--space-24); padding: 0; list-style: none; }
+.kms-access__select { appearance: auto; cursor: pointer; }

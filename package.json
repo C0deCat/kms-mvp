@@ -24,7 +24,8 @@
     "typecheck": "npm run ui:typecheck && tsc -p tsconfig.prototype.json",
     "test:e2e": "npm run ui:build && playwright test -c tests/e2e/playwright.config.ts",
     "e2e:matrix": "node scripts/e2e-matrix.mjs",
-    "test:unit": "vitest run packages/ui/test packages/contracts/test"
+    "test:unit": "vitest run packages/ui/test packages/contracts/test apps/web/test",
+    "fixtures:notion": "node scripts/build-notion-fixtures.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

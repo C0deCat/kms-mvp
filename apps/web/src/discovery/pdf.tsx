@@ -12,7 +12,7 @@ import { ApiError, request } from '../api';
 import { address } from '../scenarios';
 import { materialPath } from '../workspace/home';
 import { homePath } from '../workspace/switcher';
-import { pdfPath, safeSearchReturn } from './location';
+import { safeLibraryReturn, pdfPath, safeSearchReturn } from './location';
 import { forgetSearch } from './search-run';
 import { PdfContents } from './pdf-contents';
 import { formatPdfRegion, parsePdfRegion, PdfRegionPreview } from './pdf-region';
@@ -95,7 +95,8 @@ export function PdfScreen({
   }, [attempt, loseAccess, path]);
 
   const router = useRouter();
-  const library = address(materialPath(workspace.id, 'files'));
+  const library =
+    safeLibraryReturn(from, workspace.id) ?? address(materialPath(workspace.id, 'files'));
   const query = previous && new URL(previous, location.origin).searchParams.get('q');
   const back = (
     <div>

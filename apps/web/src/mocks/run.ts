@@ -3,10 +3,12 @@ import { accountId, type AccountId, type ApiFailure } from '@kms/contracts';
 import { parseScenario } from '../scenarios';
 import { coastMap } from './coast-map';
 import { transaction } from './database';
-import { helperFor } from './files';
+import { addLibrary, helperFor } from './files';
 import { personalNote } from './notes';
+import { bookPolicy } from './discovery';
 import { aiAvailable } from './settings';
 import type { Database, StoredWorkspace } from './seed';
+import { addImportWorkspace } from './imports';
 
 export type Flags = ReturnType<typeof parseScenario>;
 
@@ -71,6 +73,9 @@ export function run(
   return transaction((db) => {
     const campaign = db.workspaces.campaign;
     if (flags.has('team')) addTeam(db);
+    if (flags.has('import')) addImportWorkspace(db);
+    bookPolicy.library = flags.has('library');
+    if (bookPolicy.library) addLibrary(db);
     if (account === 'boris' && flags.has('revoked'))
       campaign.memberships.boris = { role: 'member', revoked: true };
     else if (account === 'boris' && flags.has('member') && !campaign.memberships.boris) {

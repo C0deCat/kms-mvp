@@ -254,7 +254,7 @@ test('S03-S10 duplicate, convert, copy and direct block links preserve the audie
   await expect(member.getByText('Тайный ход под архивом.')).toHaveCount(0);
 });
 
-test('S03-S11 attachment size failure offers retry and file-level access persists', async ({
+test('S03-S11 S05-B23 attachment size failure offers retry and file-level access persists', async ({
   page,
   context,
 }, info) => {

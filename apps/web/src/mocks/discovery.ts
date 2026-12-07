@@ -21,6 +21,17 @@ export const demoBooks = {
       { title: 'Указатель', page: 380, level: 1 },
     ],
   },
+  dmg: {
+    title: 'DMG 2024.pdf',
+    pages: 320,
+    toc: [
+      { title: 'Введение', page: 1, level: 1 },
+      { title: 'Создание приключений', page: 24, level: 1 },
+      { title: 'Ловушки', page: 120, level: 1 },
+      { title: 'Сокровища', page: 200, level: 1 },
+      { title: 'Указатель', page: 316, level: 1 },
+    ],
+  },
   chronicle: {
     title: 'Хроники Вейрмута · книга мастера.pdf',
     pages: 212,
@@ -45,9 +56,22 @@ export const demoBooks = {
 };
 
 export type BookId = keyof typeof demoBooks;
+/**
+ * The `library` scenario seeds the Files boards: every member reads PHB 2024.pdf, DMG 2024.pdf is
+ * the owner's, and the chronicle book is not in the library. `run()` sets this per request.
+ */
+export const bookPolicy = { library: false };
 export function canReadBook(workspace: string, book: string, owner: boolean): book is BookId {
-  return workspace === 'campaign' && (book === 'chronicle' || (book === 'rest' && owner));
+  if (workspace !== 'campaign') return false;
+  if (bookPolicy.library) return book === 'rest' || (book === 'dmg' && owner);
+  return book === 'chronicle' || (book === 'rest' && owner);
 }
+/** The library facts of a seeded book: size, upload date and whether it has its own access. */
+export const bookFiles: Partial<Record<BookId, { size: number; updated: number; access?: 'private' }>> = {
+  rest: { size: 46 * 1024 ** 2, updated: Date.parse('2026-11-12T12:00:00Z') },
+  dmg: { size: 41 * 1024 ** 2, updated: Date.parse('2026-11-12T12:00:00Z'), access: 'private' },
+  chronicle: { size: 41 * 1024 ** 2, updated: 0 },
+};
 
 const defaultComments = [
   {

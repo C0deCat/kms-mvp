@@ -122,11 +122,14 @@ export function BoardChat({
         messages={messages}
         dice={board.module ? {} : undefined}
         readOnly={!board.canEdit && !board.audience.length}
-        emptyTitle="Сообщений пока нет"
+        // While the history loads, the panel does not claim that the chat is empty (F-57).
+        emptyTitle={chat.isPending ? 'Загружаем сообщения…' : 'Сообщений пока нет'}
         emptyDescription={
-          board.private
-            ? 'Здесь будут ваши заметки и броски во время игры. Этот чат видите только вы.'
-            : undefined
+          chat.isPending
+            ? 'История чата появится через мгновение.'
+            : board.private
+              ? 'Здесь будут ваши заметки и броски во время игры. Этот чат видите только вы.'
+              : undefined
         }
         pinned={board.module ? pin.pinned : undefined}
         onPinChange={board.module ? (next) => void pin.change(next) : undefined}

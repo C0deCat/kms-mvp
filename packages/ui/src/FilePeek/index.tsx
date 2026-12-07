@@ -61,16 +61,20 @@ export function FilePeek(props: FilePeekProps) {
           {'Скачать'}
         </Button>
       ) : null}
-      {(phone && props.canEdit === false) || (props.onClose && !props.menuHref) ? null : (
+      {(phone && props.canEdit === false) ||
+      (props.onClose && !props.menuHref && !props.onMenu) ? null : (
         <Button
           href={props.menuHref}
+          onClick={props.onMenu}
           variant={'ghost'}
           icon={'dots'}
           iconOnly={true}
           hasPopup={'menu'}
+          expanded={props.onMenu ? !!props.menuOpen : undefined}
           ariaLabel={'Действия с файлом'}
         />
       )}
+      {props.menuContent || null}
     </div>,
     props.text ? (
       <PeekSection title={props.text.title || 'Текст для поиска'}>
@@ -176,26 +180,33 @@ export function FilePeek(props: FilePeekProps) {
           </Fragment>
         ) : (
           <Fragment>
-            <p className={'kms-peek__access'}>{h(FileAccess, props.access)}</p>
-            {props.access.description ? (
+            {props.accessOpen && props.accessContent ? null : (
+              <p className={'kms-peek__access'}>{h(FileAccess, props.access)}</p>
+            )}
+            {props.access.description && !(props.accessOpen && props.accessContent) ? (
               <p className={'kms-peek__desc'}>{props.access.description}</p>
             ) : null}
-            {props.canEdit === false ? null : (
+            {props.canEdit === false || props.canChangeAccess === false ? null : (
               <Button
-                variant={'secondary'}
+                variant={phone ? 'secondary' : props.onAccess ? 'text' : 'secondary'}
                 size={'sm'}
                 href={props.accessHref}
                 onClick={props.onAccess}
                 icon={'users'}
                 hasPopup={phone ? 'dialog' : undefined}
                 expanded={props.accessHref || props.onAccess ? !!props.accessOpen : undefined}
+                controls={props.onAccess ? id + '-access' : undefined}
               >
-                {'Изменить доступ'}
+                {props.onAccess && props.accessOpen ? 'Свернуть настройки доступа' : 'Изменить доступ'}
               </Button>
             )}
           </Fragment>
         )}
-        {props.accessContent}
+        {props.accessContent ? (
+          <div id={id + '-access'} className={'kms-peek__access-editor'}>
+            {props.accessContent}
+          </div>
+        ) : null}
       </PeekSection>
     ) : null,
     props.children || null,

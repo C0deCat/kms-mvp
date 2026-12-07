@@ -67,6 +67,15 @@ export function personalNote(workspace: StoredWorkspace) {
   });
 }
 
+/** The columns of databases an import or the start panel created, keyed by database id. */
+function importedSchemas(db: Database, workspace: string) {
+  const prefix = workspace + '/';
+  const entries = Object.entries(db.importedColumns ?? {}).flatMap(([key, columns]) =>
+    key.startsWith(prefix) ? [[key.slice(prefix.length), columns] as const] : [],
+  );
+  return entries.length ? Object.fromEntries(entries) : undefined;
+}
+
 export function readNote(db: Database, workspace: StoredWorkspace, id: string): StoredNote {
   db.notes ??= {};
   const key = workspace.id + '/' + id;
@@ -252,7 +261,7 @@ export function canReadAttachment(
   return (
     !!file &&
     file.workspace === workspace.id &&
-    ((file.grants?.[viewer] ?? effectiveFileAccess(db, workspace, file)) === 'read' || file.owner === viewer || isWorkspaceOwner(workspace, viewer))
+    ((file.grants?.[viewer] ?? effectiveFileAccess(db, workspace, file, viewer)) === 'read' || file.owner === viewer || isWorkspaceOwner(workspace, viewer))
   );
 }
 
@@ -615,6 +624,7 @@ export function noteProjection(
     updated: visibleDate(visible),
     session: note.session,
     records: projectedRecords(db, workspace, viewer),
+    schemas: importedSchemas(db, workspace.id),
     children: materials.flatMap((entry) => {
       const child = readNote(db, workspace, entry.id);
       return child.parent === id

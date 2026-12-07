@@ -143,6 +143,14 @@ export function PdfSurface({
   const [draft, setDraft] = useState<RegionDraft>();
   const drag = useRef<{ id: number; anchor: Point }>(undefined);
   const [focusedMark, setFocusedMark] = useState(false);
+  const [draftScope, setDraftScope] = useState({ mode, selection });
+
+  // Discard the draft in the same render that clears the selection or changes mode, so a key
+  // pressed before effects flush never confirms a stale draft (F-57).
+  if (draftScope.mode !== mode || draftScope.selection !== selection) {
+    setDraftScope({ mode, selection });
+    if (!(mode === 'region' && selection)) setDraft(undefined);
+  }
 
   useEffect(() => {
     if (mode === 'region' && selection) return;

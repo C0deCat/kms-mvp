@@ -120,3 +120,9 @@ The approved desktop artboard sources are from `1acf69a`. The reviewed implement
 S08-B5 passes in Chromium and Firefox. «Открыть экран мастера» and the template link open or create the session's board, and «К плану» returns to the plan's scroll position. The GM link sits in a «Только Вика» restricted block, following the accepted S08-B4 recording link. This is recorded as an intended difference in the plan's Decision Log. The page dice block and its insert option pass under S09-B6 and S09-B20.
 
 **Verdict: Accepted.** Session Plan is Ready. The Firefox second-tab startup check remains under F-44.
+
+## Phase 8 recheck
+
+S08-B3 now opens the member's view in a new browser tab rather than a popup, which is the second-tab startup that F-44 broke in Firefox. It passes in both browsers after the fix described in the [audio recheck](2026-12-01-audio-processing.md#phase-8-recheck).
+
+**Verdict: Accepted.** The F-44 note above is closed.

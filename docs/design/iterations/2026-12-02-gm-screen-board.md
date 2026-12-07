@@ -145,3 +145,9 @@ A general-purpose subagent reviewed the captures, a live probe, the code and the
 | S09-B12 to S09-B20 | PASS | Tools, read-only view for readers, the split peek, sharing «Карта региона», the chat toggle and audience, `/roll`, the board without the module, and the page dice block. |
 
 **Verdict: Accepted** for screen 9 in Chromium, and in Firefox for every `@firefox` case except S09-B4 (F-44). Test stability is tracked in F-57.
+
+## Phase 8 recheck
+
+S09-B4 runs in Firefox again after the F-44 fix described in the [audio recheck](2026-12-01-audio-processing.md#phase-8-recheck). Its second tab now opens like a new browser tab, and the message reaches it without a reload. Three consecutive full runs with no retries passed, which closes F-57 for the board tests.
+
+**Verdict: Accepted** for screen 9 in Chromium and Firefox, with no deferral.

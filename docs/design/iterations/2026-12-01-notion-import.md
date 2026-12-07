@@ -47,3 +47,31 @@ Independent review: no blocking findings. Fixed minor findings: the file picker 
 Dialogue acceptance on the rebuilt artboards: PASS 4.3.1, 4.3.6, 4.4.1, 4.4.3, 4.5.2, 4.7.2 and 4.8.3. The earlier specified behavior still applies. Also SPECIFIED: the file input takes focus on «Выбрать другой ZIP-файл», and the import cannot start twice.
 
 Verdict: **Accepted** on [screen-02](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#page-screen-02). The [shared control-border pass](2026-12-01-kms-catalog-design-system.md#shared-control-borders-and-sidebar) later closed F-17.
+
+## Prototype acceptance
+
+The approved desktop artboard sources are the six `DS-Import-*` boards and `DS-Home-Blank` at `2af2b61`. The reviewed implementation is the Phase 8 part B commit that adds this section. The criteria are part B of the [Phase 8 acceptance record](../../plans/active/2026-12-02-prototype.md#phase-8-acceptance) ([ADR 0070](../../decisions/0070-phase-8-import-files-one-record.md)). The 1440 px captures and the board renders are in `test-results/phase-8-import/`.
+
+The wizard reads a real ZIP archive in the mock server. `npm run fixtures:notion` builds `Вейрмут.zip` as Notion's «Markdown & CSV» export of the boards' campaign, with 12 pages, the databases NPC (48), Сессии (14) and Фракции (6), and 6 files. It also builds an archive with every property type, a damaged archive and a ZIP of photos. The `import` scenario flag opens the empty «Пепел Вейрмута» in place of the full campaign, and `import-fail` stops the import after eight pages.
+
+The comparison pairs `DS-Home-Blank` with `s02-home-blank.png`, `DS-Import-Archive` with `s02-archive.png`, `DS-Import-Reading` with `s02-reading.png`, `DS-Import-Error` with `s02-error.png`, `DS-Import-Mapping` with `s02-mapping.png`, `DS-Import-Progress` with `s02-progress.png`, and `DS-Import-Report` with `s02-report.png`. Components, copy, order and spacing match. The comparison found the wizard 30 px further left than the boards and the start panel's padding 4 px smaller. Both now follow the boards. Three differences are intended and recorded in the plan's Decision Log: the sidebar lists every imported page in tree order where the report board shows a shortened sidebar, the progress bar measures all steps rather than pages alone, and the mapping's first choice holds focus when the step opens.
+
+| Registry item | Status | Observation |
+| --- | --- | --- |
+| S02-B6 | PASS | The blank home shows «Новая страница», «Новая база», «Загрузить файлы» and «Импорт из Notion». The wizard opens with its breadcrumb, line and stepper, with the current workspace first and selected. |
+| S02-B1 | PASS | Tab goes from the destination to the picker and «Проверить архив», which is enabled only for a ZIP and says so in a hint. Chromium and Firefox. |
+| S02-B2 | PASS | Reading can be cancelled with no write, and focus returns to «Проверить архив». Back keeps the mapping for the same archive and destination, and a new destination reads the archive again. |
+| S02-B3 | PASS | A damaged archive and a ZIP that is not a Notion export show the warning, keep the destination, mark the file «не прочитан» and focus the picker. |
+| S02-B7 | PASS | The summary, the three databases with their fields and alternatives, the fixed title and the skipped items show before any write. Mapping «Фракция» to text imports it as text. |
+| S02-B4 | PASS | A double click starts one import. Progress updates in place, and the report heading takes focus at the end. Chromium and Firefox. |
+| S02-B8 | PASS | An import stopped at «Правила» keeps its eight pages, names where it stopped and offers no resume. |
+| S02-B9 | PASS | The report gives the counts, the three checks with working links, and the skipped items. |
+| S02-B5 | PASS | «Северная переправа» sits under «Мир Вейрмута» with its attachment and link, and NPC opens Мара Вест's faction «Орден Пепла» in «Фракции». |
+| S02-B10 | PASS | Every supported property type imports into its column, and status, formula, button, gallery and calendar are reported as skipped. |
+| P8B-1 | PASS | The paired captures above. |
+| P8B-2 | PASS | The parser's unit tests in `apps/web/test/notion.test.ts` check the counts, nesting, links, attachments, types, errors, CSV quoting and Russian plurals. |
+| P8B-3 | PASS | Axe reports no serious or critical violations on the blank home and every wizard step. |
+
+Dialogue acceptance against GOST R ISO 9241-110-2016, on the running prototype: 4.3.1 PASS (the mapping and report show what will be and was created), 4.3.6 PASS (every type maps), 4.4.1 PASS (the start panel offers the import), 4.4.3 PASS (reading, progress and completion are announced), 4.5.2 PASS (the summary names archive and destination), 4.5.5 PASS (counts agree in number), 4.7.2 PASS (Back and cancellation keep valid input), 4.7.3 PASS (a stopped import keeps its work and says where it stopped), 4.7.6 PASS (keyboard path and focus), 4.8.1 and 4.8.3 PASS (an unreadable archive is caught before any write and the fix is named). No regressions against the accepted artboards.
+
+**Verdict: Accepted** for screen 2 in Chromium, and in Firefox for its `@firefox` cases. Notion Import is Ready.

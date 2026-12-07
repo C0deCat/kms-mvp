@@ -86,3 +86,38 @@ The Phase 6 review covers owner and member file lists, folder and file access, u
 The independent review found a clipped table beside the peek, an out-of-panel page picker, and inconsistent access labels for the PDF fixtures. The follow-up widened the content layout, moved the picker into the panel, and represented the fixture access as explicit overrides. Compare the 1440 px `s05-file-peek.png` and `s05-ocr-progress.png` captures with the corresponding local artboards. The [browser matrix](../../prototype/acceptance-matrix.md) records S05-S1 through S05-S6 and the related PDF and Session paths.
 
 **Verdict: Accepted for the tested registry paths.** The prototype status is **Partial**. The approved «Открыть» action for uploaded documents and images is still missing from the side panel (GOST 4.3.2 and 4.5.7). [F-54](../../plans/open-findings.md) assigns the direct-open and return checks to Phase 8. On 2026-12-06, the [collect-requirements Files pilot](../../plans/pilots/2026-12-06-files-replay.md#cr-6-review) reviewed this build against a full record derived from the boards. It found further differences from the approved boards, which [F-55](../../plans/open-findings.md) tracks for triage before the Phase 8 end-to-end acceptance.
+
+## Phase 8 prototype acceptance
+
+The approved desktop artboard sources are the six `DS-Files*` boards at `2af2b61`. The reviewed implementation is the Phase 8 part C commit that adds this section. The criteria are part C of the [Phase 8 acceptance record](../../plans/active/2026-12-02-prototype.md#phase-8-acceptance) ([ADR 0070](../../decisions/0070-phase-8-import-files-one-record.md)), which replaces the Phase 6 slice above. The 1440 px captures and the board renders are in `test-results/phase-8-files/`.
+
+The `library` scenario flag seeds the nine board files, the members Борис, Аня and Олег, and Аня as an editor of «Карты». The plan's Decision Log records where the seed differs from the boards: Олег in place of Дима, the campaign pages in place of the boards' page names, and the 184,1 МБ total that the rows add up to. Uploads go in 256 KB chunks to an upload session in the mock server, so a lost connection resumes from the byte the server holds.
+
+The comparison pairs `DS-Files` with `s05-files.png`, `DS-Files-Upload` with `s05-dropzone.png` and `s05-upload-queue.png`, `DS-Files-Peek` with `s05-file-peek.png` and `s05-file-access.png`, `DS-Files-Access` with `s05-folder-access.png` and `s05-picker.png`, `DS-Files-Player` with `s05-reader.png`, and `DS-Files-States` with `s05-ocr-error.png`, `s05-ocr-partial.png`, `s05-upload-paused.png`, `s05-empty.png`, `s05-empty-folder.png` and `s05-filter-empty.png`. Components, copy, order and states match. The comparison found three differences, now fixed: the folder access panel pushed the table down instead of floating over it, the rejection announcement was also printed under the table, and the upload queue sat 32 px right of the content edge. The intended differences are in the Decision Log: a new row's access label uses the board's words, the file table has no folder rows, scans and uploaded documents open in the in-app viewer, the folder panel adds a member as an editor and the file editor as a reader, and an empty filter is reached through its URL because the Catalog disables a chip with no files.
+
+| Registry item | Status | Observation |
+| --- | --- | --- |
+| S05-S1 | PASS | Type and size are checked before any request. Accepted files upload in the background while Вика moves to a page and back; the queue summary is one polite status. Chromium and Firefox, by drop and by «Загрузить». |
+| S05-S2 | PASS | OCR runs with no AI connection, shows «Распознаётся · N%» in row and panel, keeps progress across navigation and ends «Текст распознан». Search finds only recognized pages. Chromium and Firefox. |
+| S05-S3 | PASS | Борис sees «Все файлы 3», «Правила 2» and «Карты 1», no «Аудиозаписи», and no rows, counts, chips, search results or direct-link content for the other files. |
+| S05-S4 | PASS | The name opens the panel with focus on its heading. Esc and «Закрыть панель файла» return focus to the row. ↑ and ↓ move between rows. Chromium and Firefox. |
+| S05-S5 | PASS | The picker filters, links by Enter and by pointer, announces the link, and leaves access unchanged. Chromium and Firefox. |
+| S05-S6 | PASS | File and folder access change at once with «Доступ изменён». A folder change keeps the file with its own setting and names it. «Вернуть доступ папки» restores the folder label. |
+| S05-B1 to S05-B4 | PASS | Header, summary, columns, sidebar group, breadcrumb, text states and type filters match the boards, including «В папке «Правила» нет аудио» and «Сбросить фильтр». |
+| S05-B5, S05-B24, S05-B25 | PASS | The empty library and an empty folder take uploads with their access. «Новая папка» names a folder inline, and root uploads land outside any folder with the workspace default. |
+| S05-B6, S05-B26 | PASS | Борис gets no upload, link or access controls, and the mock denies his direct requests. Аня uploads and links in «Карты» but has no access controls. |
+| S05-B7 to S05-B10 | PASS | The drop area names its folder, limits and access. The queue lists progress, completion and each rejection with «Убрать». A lost connection pauses at N% and resumes from it; «Отменить» leaves no row. Audio opens the route choice with no upload request. |
+| S05-B11 | PASS | The password-protected scan offers only «Заменить файл»; the replacement keeps links and access and restarts OCR. |
+| S05-B12, S05-B15, S05-B16 | PASS | The panel header, actions and section order match. «Скачать» downloads the original under its name for every member who can open it. The «…» menu closes on Esc and offers «Вернуть доступ папки» only to the owner. |
+| S05-B13, S05-B14 | PASS | «Открыть» opens a PDF in the viewer, an image in the in-app viewer, and a recording in its transcript or the route choice. «К файлам» and Back restore folder, filter and file from the URL. Chromium and Firefox. Closes F-54. |
+| S05-B17 | PASS | A linked page opens from the panel and from a chip, and Back restores the library. |
+| S05-B18, S05-B28 | PASS | The access editor expands and collapses in the panel, and Esc returns focus to its disclosure. |
+| S05-B19, S05-B20 | PASS | The non-modal folder panel and the picker's paths, reasons and foot match `DS-Files-Access`. |
+| S05-B21 | PASS | Axe reports no serious or critical violations in any Files state. |
+| S05-B22 | PASS | The paired captures above. |
+| S05-B23, S06-B1 | PASS | Editor attachments keep their 50 MB rule and access, and the PDF viewer opens from the new library and from a direct link. |
+| S05-B27 | PASS | Counts agree at 1, 2 and 5 files in the summary, footer, chips, folder panel and queue. |
+
+Dialogue acceptance against GOST R ISO 9241-110-2016, on the running prototype: 4.3.2 PASS (each file opens in the viewer that fits it), 4.3.4 PASS (the three roles see only their controls), 4.4.1 PASS (empty states offer the upload), 4.4.3 PASS (upload, OCR and access changes are announced), 4.4.4 and 4.4.6 PASS (the drop area and queue say where files go and with which access), 4.5.4 PASS (breadcrumb and sidebar mark the folder), 4.5.5 PASS (counts agree in number), 4.5.7 PASS (the floating panels leave the table in place), 4.7.2 and 4.7.3 PASS (return keeps folder, filter and file; an interrupted upload resumes), 4.7.6 PASS (keyboard paths and focus return), 4.8.1 and 4.8.3 PASS (rejections are caught before upload and name the fix). No regressions against the accepted artboards.
+
+**Verdict: Accepted** for screen 5 in Chromium, and in Firefox for its `@firefox` cases. F-54 and F-55 are closed. Files is Ready.
