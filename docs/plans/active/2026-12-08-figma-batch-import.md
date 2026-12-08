@@ -11,6 +11,7 @@ Import the exported boards and components into Figma by folder, laid out as on t
 | FI-3 | A repeated import replaces frames and titles and creates no duplicates, and reuses sections by name. | Approved plan, 2026-12-08 | The user's run in Figma |
 | FI-4 | A failing file is listed in the report and does not stop the batch. | Approved plan, 2026-12-08 | `tests/design/figma-plugin.spec.js` |
 | FI-5 | The single-file import keeps working. | Approved plan, 2026-12-08 | `tests/design/figma-plugin.spec.js` |
+| FI-6 | A popup raised with `z-index` is drawn above later content and is not cut by an overflow that does not clip it in the browser. | User's run in Figma, 2026-12-08 | `tests/design/figma-plugin.spec.js`, then the user's re-import |
 
 Constraints: local commits only. The plugin reaches only Google Fonts.
 
@@ -29,6 +30,7 @@ Branch `main`. Latest verified commit `3391ea1`: the plugin builds, all 644 desi
 ## Decision Log
 
 - 2026-12-08. [ADR 0073](../../decisions/0073-own-batch-import-plugin.md): our own batch plugin replaces html.to.design.
+- 2026-12-08. Defect from the user's run, added as FI-6: the account menu was cut and the workspace menu covered. The plugin now moves raised `absolute` and `fixed` layers up the tree; `sticky` cells stay.
 
 ## Next Step
 

@@ -2529,6 +2529,47 @@
       return positioned ? 0.5 : 0;
     }
 
+    /** (KMS) What hoistLayers needs to know about a box. */
+    function layerFacts(el, cs, transformed) {
+      const positioned = cs.position !== 'static';
+      const z = parseInt(cs.zIndex, 10);
+      return {
+        position: cs.position,
+        raised: (cs.position === 'absolute' || cs.position === 'fixed') && z > 0,
+        // Nothing inside such a box can paint above what covers the box itself.
+        holds: transformed || parseFloat(cs.opacity) < 1 || (positioned && !isNaN(z))
+      };
+    }
+
+    /** (KMS) Layers are only ordered among siblings, and a clipping frame cuts everything
+     *  inside it. CSS does neither to a raised popup, so move each one up the tree to the
+     *  nearest box that still holds it: a stacking context, or an overflow that does clip it
+     *  (one at or above its containing block). Coordinates are page-absolute, so they stay. */
+    function hoistLayers(root) {
+      const moves = [];
+      (function walk(node, ancestors) {
+        const own = node.layer;
+        if (own && own.raised) {
+          let contained = false, to = 0;
+          for (let i = ancestors.length - 1; i > 0; i--) {
+            const a = ancestors[i], facts = a.layer || {};
+            if (own.position === 'absolute' && facts.position && facts.position !== 'static') contained = true;
+            if (facts.holds || (a.clip && contained)) { to = i; break; }
+          }
+          const parent = ancestors[ancestors.length - 1];
+          if (ancestors[to] !== parent) moves.push({ node: node, from: parent, to: ancestors[to] });
+        }
+        const trail = ancestors.concat(node);
+        (node.children || []).forEach(function (child) { walk(child, trail); });
+      })(root, []);
+      moves.forEach(function (m) {
+        m.from.children.splice(m.from.children.indexOf(m.node), 1);
+        m.to.children.push(m.node);
+      });
+      moves.forEach(function (m) { m.to.children.sort(function (a, b) { return (a.z || 0) - (b.z || 0); }); });
+      return root;
+    }
+
     function finalize(node) {
       const look = node.fills.length || node.stroke || node.effects.length;
       if (!look && !node.children.length) return null;
@@ -2538,6 +2579,7 @@
         if (node.opacity !== undefined) only.opacity = node.opacity * (only.opacity === undefined ? 1 : only.opacity);
         if (node.blend) only.blend = node.blend;
         only.z = node.z;
+        only.layer = node.layer;
         return only;
       }
       return node;
@@ -2587,6 +2629,7 @@
         if (cs.mixBlendMode && cs.mixBlendMode !== 'normal') node.blend = cs.mixBlendMode.toUpperCase().replace(/-/g, '_');
         node.clip = !isBody && (cs.overflowX !== 'visible' || cs.overflowY !== 'visible' || /^(INPUT|SELECT|TEXTAREA)$/.test(tag));
         if (tf) node.transform = tf;
+        node.layer = layerFacts(el, cs, !!tf);
 
         if (tag === 'SVG') {
           if (box.w < 0.5 || box.h < 0.5) return null;
@@ -2902,7 +2945,7 @@
       if (!bodyNode) {
         throw new Error('The page came out empty. Try again, or paste the full page code with its styles included.');
       }
-      return { type: 'frame', name: 'Page', x: 0, y: 0, w: w, h: h, fills: fills, effects: [], clip: true, children: [bodyNode] };
+      return hoistLayers({ type: 'frame', name: 'Page', x: 0, y: 0, w: w, h: h, fills: fills, effects: [], clip: true, children: [bodyNode] });
     }
 
     convertBtn.addEventListener('click', async function () {

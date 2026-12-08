@@ -64,3 +64,30 @@ test('FI-5 the single-file import still sends one page', async ({ page }) => {
   await page.locator('#convert').click();
   await expect.poll(async () => (await sent(page, 'convert')).length).toBe(1);
 });
+
+test('FI-6 a raised popup leaves clipping and later siblings, but not an overflow that clips it', async ({ page }) => {
+  await openPlugin(page);
+  const box = (extra) => `width:100px;height:100px;background:#eee;${extra}`;
+  const html = `<body style="margin:0">
+    <div id="header" style="position:relative"><div id="popup" style="position:absolute;z-index:3;top:50px;${box('')}"></div></div>
+    <div id="card" style="${box('')}"></div>
+    <div style="overflow:hidden;width:40px;height:40px">
+      <div id="fixed" style="position:fixed;z-index:2;left:0;top:300px;${box('')}"></div>
+    </div>
+    <div id="scroller" style="position:relative;overflow:hidden;width:40px;height:40px">
+      <div id="clipped" style="position:absolute;z-index:2;${box('')}"></div>
+    </div></body>`;
+  const where = await page.evaluate(async (source) => {
+    // eslint-disable-next-line no-undef
+    const tree = await captureHtmlTree(source, { width: 800, height: 600, runScripts: false });
+    const parents = {};
+    (function walk(n) {
+      for (const c of n.children || []) { parents[c.name] = n.name; walk(c); }
+    })(tree);
+    return { parents, last: tree.children.at(-1).name };
+  }, html);
+  expect(where.parents['div#popup']).toBe('Page');
+  expect(where.parents['div#fixed']).toBe('Page');
+  expect(where.parents['div#clipped']).toBe('div#scroller');
+  expect(where.last).toBe('div#popup');
+});
