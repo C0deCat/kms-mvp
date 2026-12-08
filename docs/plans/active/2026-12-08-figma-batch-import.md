@@ -16,15 +16,15 @@ Constraints: local commits only. The plugin reaches only Google Fonts.
 
 ## Progress
 
-- [ ] Copy the plugin into `tools/figma-import/`.
-- [ ] Write `canvas-manifest.json` in the export.
-- [ ] Add the folder import to the plugin.
-- [ ] Tests, checks and documents.
+- [x] Copy the plugin into `tools/figma-import/`.
+- [x] Write `canvas-manifest.json` in the export.
+- [x] Add the folder import to the plugin.
+- [x] Tests, checks and documents.
 - [ ] The user's run in Figma.
 
 ## Current State
 
-Branch `main`. Latest verified commit `d623387`.
+Branch `main`. Latest verified commit `3391ea1`: the plugin builds, all 644 design tests and `design:check` pass, and the export of 610 files is in `design/.figma/`. Nothing has run inside Figma yet.
 
 ## Decision Log
 
@@ -32,4 +32,4 @@ Branch `main`. Latest verified commit `d623387`.
 
 ## Next Step
 
-Build the plugin and the manifest.
+The user loads the plugin in the Figma desktop app and imports `1 · Workspace Home` twice, to check placement (FI-1) and replacement (FI-3). The other screens follow.
