@@ -14,7 +14,7 @@
 //   shots [--page <id>] [--board <id>] [--component <Name>] [--only canvas|system]
 //                                 screenshots into design/.shots/
 //   figma-html [--page <id>] [--board <id>] [--component <Name>] [--zip]
-//                                 static HTML per board and component for html.to.design into
+//                                 static HTML per board and component, with canvas-manifest.json, into
 //                                 design/.figma/; --zip adds one zip per Figma page
 import fs from 'node:fs';
 import path from 'node:path';
@@ -447,7 +447,7 @@ async function shots(args) {
 async function figmaHtml(args) {
   const { startServer } = await import('./server.js');
   const { withBrowser } = await import('./lib/browser.js');
-  const { figmaTargets, exportFigmaHtml, zipFolders, FIGMA_DIR } = await import('./lib/figma-html.js');
+  const { figmaTargets, exportFigmaHtml, writeFigmaManifest, zipFolders, FIGMA_DIR } = await import('./lib/figma-html.js');
   const list = figmaTargets({ page: args.page, board: args.board, component: args.component });
   if (!list.length) { console.error('Nothing matches.'); return 1; }
   const server = await startServer({ live: false });
@@ -457,8 +457,7 @@ async function figmaHtml(args) {
   } finally {
     await server.close();
   }
-  fs.mkdirSync(FIGMA_DIR, { recursive: true });
-  fs.writeFileSync(path.join(FIGMA_DIR, 'manifest.json'), JSON.stringify(entries, null, 2) + '\n');
+  writeFigmaManifest(entries);
   const withErrors = entries.filter((e) => e.errors);
   for (const e of withErrors) console.log(`issues ${e.file} (${e.errors} runtime errors)`);
   if (args.zip) for (const z of zipFolders(entries)) console.log(`zip    ${toPosix(path.relative(REPO, z))}`);

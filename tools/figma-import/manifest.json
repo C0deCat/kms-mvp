@@ -1,0 +1,13 @@
+{
+  "name": "KMS Batch Import",
+  "id": "kms-figma-batch-import",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["https://fonts.googleapis.com", "https://fonts.gstatic.com"],
+    "reasoning": "The exported boards are self-contained and load only their Google Fonts."
+  },
+  "documentAccess": "dynamic-page"
+}

@@ -31,7 +31,7 @@ Record requirements in the [product documentation](../product/overview.md), the 
 
 The [KMS MVP Figma file](https://www.figma.com/design/CCM0wNoo80ouWf3q28pivL) holds the first comparison of directions A, B, and C and the direction C refinement on its page `Архив`. It is read-only reference material. New design work does not continue there.
 
-The same file also mirrors the current desktop boards on the page `Desktop` (one section per screen) and the KMS Catalog components on the page `KMS Catalog`. The phone boards are in the file [KMS MVP Mobile](https://www.figma.com/design/SUi4A4kPRz6saQvjNDPKGi), page `Phone`. The mirror is imported from static HTML with the html.to.design plugin at milestones, and the local boards stay the source of truth ([ADR 0072](../decisions/0072-figma-html-mirror.md)).
+The same file also mirrors the current desktop boards on the page `Desktop` (one section per screen) and the KMS Catalog components on the page `KMS Catalog`. The phone boards are in the file [KMS MVP Mobile](https://www.figma.com/design/SUi4A4kPRz6saQvjNDPKGi), page `Phone`. The mirror is imported at milestones from static HTML with the [batch import plugin](../../tools/figma-import/README.md), and the local boards stay the source of truth ([ADR 0072](../decisions/0072-figma-html-mirror.md), [ADR 0073](../decisions/0073-own-batch-import-plugin.md)).
 
 ## Workflow
 

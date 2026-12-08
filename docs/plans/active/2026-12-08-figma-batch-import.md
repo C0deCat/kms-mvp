@@ -1,0 +1,35 @@
+# Figma Batch Import
+
+## Task and Acceptance
+
+Import the exported boards and components into Figma by folder, laid out as on the local canvases, with our copy of Open HTML to Figma ([ADR 0073](../../decisions/0073-own-batch-import-plugin.md)). The user approved this record with the plan in chat on 2026-12-08.
+
+| ID | Criterion | Source | Verification |
+| --- | --- | --- | --- |
+| FI-1 | Picking `design/.figma/` and starting once imports every selected screen at the sizes in the manifest. | User, 2026-12-08, [ADR 0073](../../decisions/0073-own-batch-import-plugin.md) | `tests/design/figma-plugin.spec.js`, then the user's run in Figma |
+| FI-2 | The positions of boards within a screen match `canvas.json`, and sections do not overlap. | User, 2026-12-08 | `tests/design/figma-manifest.spec.js` |
+| FI-3 | A repeated import replaces frames and titles and creates no duplicates, and reuses sections by name. | Approved plan, 2026-12-08 | The user's run in Figma |
+| FI-4 | A failing file is listed in the report and does not stop the batch. | Approved plan, 2026-12-08 | `tests/design/figma-plugin.spec.js` |
+| FI-5 | The single-file import keeps working. | Approved plan, 2026-12-08 | `tests/design/figma-plugin.spec.js` |
+
+Constraints: local commits only. The plugin reaches only Google Fonts.
+
+## Progress
+
+- [ ] Copy the plugin into `tools/figma-import/`.
+- [ ] Write `canvas-manifest.json` in the export.
+- [ ] Add the folder import to the plugin.
+- [ ] Tests, checks and documents.
+- [ ] The user's run in Figma.
+
+## Current State
+
+Branch `main`. Latest verified commit `d623387`.
+
+## Decision Log
+
+- 2026-12-08. [ADR 0073](../../decisions/0073-own-batch-import-plugin.md): our own batch plugin replaces html.to.design.
+
+## Next Step
+
+Build the plugin and the manifest.

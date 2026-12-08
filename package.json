@@ -15,6 +15,7 @@
     "design:import": "node tools/design/cli.js import",
     "design:shots": "node tools/design/cli.js shots",
     "design:figma": "node tools/design/cli.js figma-html",
+    "figma:build": "tsc -p tools/figma-import",
     "test:design": "playwright test -c tests/design/playwright.config.js",
     "ui:build": "npm run build -w @kms/ui",
     "ui:typecheck": "npm run typecheck -w @kms/ui",
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@figma/plugin-typings": "^1.143.0",
     "@playwright/test": "^1.65.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",

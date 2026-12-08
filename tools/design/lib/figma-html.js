@@ -1,12 +1,13 @@
 // Writes boards and component previews as self-contained static HTML, one file
-// per frame, for importing into Figma with the html.to.design plugin.
+// per frame, for importing into Figma with the plugin in tools/figma-import (ADR 0073).
 // Scripts are removed, local stylesheets and images are inlined, and the Google
 // Fonts stylesheet stays a link, because the plugin loads fonts in the browser.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { REPO, toPosix } from './paths.js';
-import { canvasIndex } from './canvas.js';
+import { canvasIndex, readCanvasOf } from './canvas.js';
+import { buildManifest, figmaPath } from './figma-manifest.js';
 import { components } from './ds.js';
 
 export const FIGMA_DIR = path.join(REPO, 'design/.figma');
@@ -30,7 +31,7 @@ export function figmaTargets({ page, board, component } = {}) {
       list.push({
         kind: 'artboard', id: b.id, side: b.canvas === 'phone' ? 'phone' : 'desktop',
         folder: folderName(pageNames.get(b.page) || b.page), url: `/canvas/${b.file}`,
-        width: b.w || 1440, height: b.h || 900,
+        width: b.w || 1440, height: b.h || 900, page: b.page, x: b.x || 0, y: b.y || 0,
       });
     }
   }
@@ -126,9 +127,9 @@ export async function exportFigmaHtml(context, baseUrl, list, { outDir = FIGMA_D
     }));
     const frame = { width: t.width, height: Math.max(t.height, size.height) };
     // The stylesheet is restored in the file; the route above only keeps the render offline-safe.
-    // Viewport units would follow the plugin's viewport, so fix them to the frame height.
+    // Viewport units would follow the plugin's viewport, so fix them to the height the board rendered at.
     const html = (await page.evaluate(serializeInPage, { ...frame, title: t.id }))
-      .replace(/(\d*\.?\d+)(?:d|s|l)?vh\b/g, (_, n) => `${Math.round(frame.height * Number(n) / 100 * 100) / 100}px`);
+      .replace(/(\d*\.?\d+)(?:d|s|l)?vh\b/g, (_, n) => `${Math.round(t.height * Number(n) / 100 * 100) / 100}px`);
     const file = path.join(outDir, t.side, t.folder, `${t.id}.html`);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, html);
@@ -139,6 +140,28 @@ export async function exportFigmaHtml(context, baseUrl, list, { outDir = FIGMA_D
     await page.close();
   }
   return entries;
+}
+
+// Writes canvas-manifest.json for everything now in the output folder, so a
+// partial export keeps the positions and sizes of earlier runs.
+export function writeFigmaManifest(entries, { outDir = FIGMA_DIR } = {}) {
+  const file = path.join(outDir, 'canvas-manifest.json');
+  const sizes = new Map();
+  if (fs.existsSync(file)) {
+    for (const group of Object.values(JSON.parse(fs.readFileSync(file, 'utf8')).groups)) {
+      for (const b of group.sections.flatMap((s) => s.boards)) sizes.set(b.file, { width: b.w, height: b.h });
+    }
+  }
+  for (const e of entries) sizes.set(figmaPath(e), e);
+  const manifest = buildManifest({
+    targets: figmaTargets(),
+    canvases: { desktop: readCanvasOf('canvas'), phone: readCanvasOf('phone') },
+    sizes,
+    exists: (f) => fs.existsSync(path.join(outDir, f)),
+  });
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(manifest, null, 2) + '\n');
+  return manifest;
 }
 
 // One zip per folder: design/.figma/zips/<side> - <folder>.zip

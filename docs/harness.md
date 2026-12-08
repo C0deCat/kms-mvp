@@ -24,7 +24,8 @@ The structure of the project's context harness: where each kind of knowledge liv
 | `packages/ui/*` | TypeScript, styles, tests, and build scripts for the [KMS Catalog](design-system/kms-catalog.md). | TypeScript, lint, Vitest, and the workbench check of generated files. |
 | `scripts/*` | The harness validator and Playwright acceptance matrix generator. | Validate the staged snapshot and match test names to registry IDs. |
 | `tools/design/*` | The design workbench: local DC runtime, server, viewer, and CLI, see [ADR 0034](decisions/0034-local-design-workbench.md). | `npm run design:check` on every commit when Node is installed. |
-| `tests/design/*` | Playwright render tests for every artboard and component preview. | `npm run test:design`. |
+| `tools/figma-import/*` | The Figma plugin that imports the exported boards by folder, see [ADR 0073](decisions/0073-own-batch-import-plugin.md). | `npm run figma:build` compiles `code.ts`. `npm run test:design` covers the plugin window. |
+| `tests/design/*` | Playwright render tests for every artboard and component preview, and tests of the Figma export and plugin window. | `npm run test:design`. |
 | `tests/e2e/*` | Desktop prototype behavior, accessibility, and interaction tests. | `npm run test:e2e`. |
 | `.agents/skills/*` | Project skills, the single source for every runtime. | Each skill has a Claude wrapper with the same name and description. |
 | `.claude/skills/*` | Thin Claude Code wrappers for project skills. | No orphan wrappers. |

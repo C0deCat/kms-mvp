@@ -78,6 +78,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0070](0070-phase-8-import-files-one-record.md) | Phase 8 as one record, a real Notion archive, and the open Files behavior | Accepted |
 | [0071](0071-inline-slash-query-and-board-pointer.md) | Type the slash query in the block and handle board pointer drags | Accepted |
 | [0072](0072-figma-html-mirror.md) | Hold an HTML-imported mirror of the canvases in Figma | Accepted |
+| [0073](0073-own-batch-import-plugin.md) | Import the Figma mirror with our own batch plugin | Accepted |
 
 ## Writing an ADR
 
