@@ -13,6 +13,9 @@
 //                                 compare files read from Claude Design with the repo
 //   shots [--page <id>] [--board <id>] [--component <Name>] [--only canvas|system]
 //                                 screenshots into design/.shots/
+//   figma-html [--page <id>] [--board <id>] [--component <Name>] [--zip]
+//                                 static HTML per board and component for html.to.design into
+//                                 design/.figma/; --zip adds one zip per Figma page
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -439,13 +442,37 @@ async function shots(args) {
   return failed ? 1 : 0;
 }
 
+// ---- figma-html ----------------------------------------------------------
+
+async function figmaHtml(args) {
+  const { startServer } = await import('./server.js');
+  const { withBrowser } = await import('./lib/browser.js');
+  const { figmaTargets, exportFigmaHtml, zipFolders, FIGMA_DIR } = await import('./lib/figma-html.js');
+  const list = figmaTargets({ page: args.page, board: args.board, component: args.component });
+  if (!list.length) { console.error('Nothing matches.'); return 1; }
+  const server = await startServer({ live: false });
+  let entries;
+  try {
+    entries = await withBrowser((context) => exportFigmaHtml(context, server.url, list));
+  } finally {
+    await server.close();
+  }
+  fs.mkdirSync(FIGMA_DIR, { recursive: true });
+  fs.writeFileSync(path.join(FIGMA_DIR, 'manifest.json'), JSON.stringify(entries, null, 2) + '\n');
+  const withErrors = entries.filter((e) => e.errors);
+  for (const e of withErrors) console.log(`issues ${e.file} (${e.errors} runtime errors)`);
+  if (args.zip) for (const z of zipFolders(entries)) console.log(`zip    ${toPosix(path.relative(REPO, z))}`);
+  console.log(`${entries.length} files in ${toPosix(path.relative(REPO, FIGMA_DIR))}, ${withErrors.length} with issues`);
+  return withErrors.length ? 1 : 0;
+}
+
 // ---- main ----------------------------------------------------------------
 
 const args = parseArgs(process.argv.slice(2));
-const commands = { check, build, 'install-ds': installDs, export: exportFiles, import: importFiles, shots };
+const commands = { check, build, 'install-ds': installDs, export: exportFiles, import: importFiles, shots, 'figma-html': figmaHtml };
 const cmd = commands[args._[0]];
 if (!cmd) {
-  console.error('Commands: check | build | install-ds | export | import | shots. See the header of tools/design/cli.js.');
+  console.error('Commands: check | build | install-ds | export | import | shots | figma-html. See the header of tools/design/cli.js.');
   process.exit(2);
 }
 Promise.resolve(cmd(args)).then((code) => process.exit(code || 0), (err) => {

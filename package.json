@@ -14,6 +14,7 @@
     "design:export": "node tools/design/cli.js export",
     "design:import": "node tools/design/cli.js import",
     "design:shots": "node tools/design/cli.js shots",
+    "design:figma": "node tools/design/cli.js figma-html",
     "test:design": "playwright test -c tests/design/playwright.config.js",
     "ui:build": "npm run build -w @kms/ui",
     "ui:typecheck": "npm run typecheck -w @kms/ui",
