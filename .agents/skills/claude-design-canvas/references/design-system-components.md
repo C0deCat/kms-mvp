@@ -65,7 +65,7 @@ in its place, or take the tag out if it names none. A
 save of the system between your read and the copy leaves the record one version
 behind until the next update. An open canvas takes the new files in at
 once, except a file over 2 MB (a large script) and a types file (`.d.ts`), which show
-after a reload.
+after a reload: ask for one only then.
 
 - Icons, logos and images the system keeps by id are not copied: use its icon
   component, and upload a logo the design needs as an asset.
