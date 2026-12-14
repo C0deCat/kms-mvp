@@ -77,7 +77,7 @@ Run with `npm run test:unit`.
 | --- | --- | --- |
 | Independent vector updates, format changes, fallback and merged ranking replay in `test_bilingual.py` | IDX-3, RET-3 | Fake model |
 | [Topic folds](tuning-3.md) | TUNE-3 | Real model |
-| Third set, rank diagnostics and checks | EV-5, EV-6 | Real model and text-only controls |
+| [Third set, rank diagnostics and checks](evaluation-3.md) | EV-5, EV-6 | Real model and text-only controls |
 | Five new situation descriptions, run 1 (`queries.json`) | EV-1, PW4-04d | Real model |
 | Five new situation descriptions, run 2 (`queries-2.json`, [report](evaluation-2.md)) | EV-3, PW4-04d | Real model |
 | Run 2 checks and the run 1 set shown as seen | EV-4 | Real model, then no model |

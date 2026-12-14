@@ -115,7 +115,7 @@ Agreed on 2026-12-14 for the same GM search flow, from bc5be7d. Keep the public 
 - [x] Evaluation 3 protocol and author review of E11–E15.
 - [x] Compare bilingual indexing. [TUNE-3](../../reports/pw4/tuning-3.md) selects C.
 - [x] IDX-3, RET-3 and REG-3. Rebuild then zero embeds on repeat, 33 pytest, 22 service and 347 prototype browser tests passed. Typecheck, lint and corpus checks passed.
-- [ ] Run EV-5 and EV-6 once if eligible.
+- [x] Run EV-5 and EV-6 once on frozen C. All five targets ranked first and all controls passed.
 
 
 - [x] Survey, model smoke run, requirements, ADRs 0074 to 0077.
@@ -127,25 +127,28 @@ Agreed on 2026-12-14 for the same GM search flow, from bc5be7d. Keep the public 
 - [x] Tuning, then the evaluation run. EV-1 failed: 1 of 5 targets in the top three.
 - [x] Guide, journal, test map and [report materials](../../reports/pw4/README.md).
 - [x] Follow-up after run 1 (user, 2026-12-14): new corpus passages, the second evaluation set reviewed by the user and committed, the extended tuning set, the gate-and-band cut-off (ADR 0078), regression, and one second run. EV-3 failed: 2 of 5.
-- [ ] The author's review: both runs, the error analyses, the journal's manual-changes section and the conclusions.
+- [ ] The author's review: all three runs, the error analyses, the journal's manual-changes section and the conclusions.
 
 ## Current State
 
-Branch `main`. Latest verified commit `4df3ae3`, the independent tuning data. E11–E15 were frozen in `a7f4b2a`. The following historical checks describe `9e59d26`, the ADR 0078 rule. The service, the corpus package and the client service mode run from the [search service guide](../../development/search-service.md). Checks on the earlier implementation:
+Branch `main`. Latest verified commit `5647883`, variant C. Tuning data was committed in `4df3ae3`. E11–E15 were frozen in `a7f4b2a`. The following historical checks describe `9e59d26`, the ADR 0078 rule. The service, the corpus package and the client service mode run from the [search service guide](../../development/search-service.md). Checks on the earlier implementation:
 
 - pytest: 23 passed.
 - Vitest: 12 passed. Typecheck and lint are clean.
 - Service e2e: 22 passed in Chromium and Firefox.
 - Prototype e2e: 346 passed. The one Firefox page crash passed on its rerun.
 
-Both evaluation runs failed their bar:
+Round 3 passed IDX-3, RET-3, TUNE-3, EV-5, EV-6 and REG-3. The [test map](../../reports/pw4/test-map.md) covers the checks. All 33 pytest, 12 Vitest, 22 service and 347 prototype tests passed, as did typecheck, lint, corpus and harness checks.
+
+The three runs used different sets:
 
 | Run | Rule | Set | Bar result | Other checks |
 | --- | --- | --- | --- | --- |
 | [Run 1](../../reports/pw4/evaluation.md) | ADR 0076 | E1 to E5 | EV-1: 1 of 5 | — |
 | [Run 2](../../reports/pw4/evaluation-2.md) | ADR 0078 | E6 to E10 | EV-3: 2 of 5 | EV-4 passes except Russian → English |
+| [Run 3](../../reports/pw4/evaluation-3.md) | ADR 0079 | E11 to E15 | EV-5: 5 of 5, including 3 of 3 Russian → English | EV-6 passes |
 
-Finding F-61 tracks both.
+F-61 closed after run 3. The first two failed reports are unchanged.
 
 ## Decision Log
 
@@ -188,4 +191,4 @@ Finding F-61 tracks both.
 
 ## Next Step
 
-Run the third set once with the frozen variant C and record EV-5 and EV-6.
+The author reviews the three reports and error analyses, fills the manual-changes section of the journal and writes the conclusions.

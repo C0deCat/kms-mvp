@@ -159,6 +159,12 @@ Described in full under [Diagnostic Cycles](#diagnostic-cycles).
 - **Evidence:** [TUNE-3](tuning-3.md) selected C. A scratch replay of already seen cases checked the report generator after selection. It did not affect tuning.
 - **Regression:** the member account can find a similar passage in a readable book. The test now checks the precise allowed source and the absence of restricted links.
 
+### J-16. Third evaluation
+
+- **Tool:** Codex ran `npm run search:eval -- --set queries-3.json` once after freezing C in `5647883`.
+- **Evidence:** [Run 3](evaluation-3.md) found all five targets first. All EV-6 checks passed. E11 and E15 also returned other material.
+- **Disposition:** the configuration stayed frozen. The author reviews the evidence and writes the conclusions.
+
 ## Diagnostic Cycles
 
 Recorded as they happen: reproduction, prompt, proposal, actual fix, and the result of the recheck. [J-8](#j-8-service-e2e-failures) lists smaller test-harness fixes in the same form.
