@@ -269,6 +269,48 @@
    "source": "Хроники Вейрмута · книга мастера.pdf"
   },
   {
+   "id": "campaign/pdf/chronicle/151",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Бюро пропусков",
+   "text": "Бюро пропусков. За дубликатом утерянного пропуска в город нужно обратиться к писарю в ратуше и предъявить печать поручителя.",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "pdf",
+    "book": "chronicle",
+    "page": 151,
+    "anchor": "Бюро пропусков"
+   },
+   "source": "Хроники Вейрмута · книга мастера.pdf"
+  },
+  {
+   "id": "campaign/pdf/chronicle/152",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Конюшни у ворот",
+   "text": "Конюшни у ворот. Конюх Мирон берёт по три медяка за стойло до утра. В цену входят сено и вода для лошади.",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "pdf",
+    "book": "chronicle",
+    "page": 152,
+    "anchor": "Конюшни у ворот"
+   },
+   "source": "Хроники Вейрмута · книга мастера.pdf"
+  },
+  {
    "id": "campaign/pdf/chronicle/42",
    "workspace": "campaign",
    "type": "pdf",
@@ -756,6 +798,63 @@
    "source": "Правила / PHB 2024.pdf"
   },
   {
+   "id": "campaign/pdf/rest/231",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Concentration",
+   "text": "Concentration. Taking damage while concentrating on a spell requires a Constitution saving throw. On a failure the spell ends.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 231,
+    "anchor": "Concentration"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/rest/232",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Death Saving Throws",
+   "text": "Death Saving Throws. An unconscious character at zero hit points makes a death saving throw at the start of each turn. Three successes stabilize the character and three failures mean death.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 232,
+    "anchor": "Death Saving Throws"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/rest/233",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Difficult Terrain",
+   "text": "Difficult Terrain. Each foot of travel through marshes or deep mud costs two feet of movement, even for carts and wagons.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 233,
+    "anchor": "Difficult Terrain"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
    "id": "campaign/record/encounters",
    "workspace": "campaign",
    "type": "databases",
@@ -1128,6 +1227,66 @@
     "book": "rest",
     "page": 230,
     "anchor": "Underwater Combat"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "one-shots/pdf/rest/231",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Concentration",
+   "text": "Concentration. Taking damage while concentrating on a spell requires a Constitution saving throw. On a failure the spell ends.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 231,
+    "anchor": "Concentration"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "one-shots/pdf/rest/232",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Death Saving Throws",
+   "text": "Death Saving Throws. An unconscious character at zero hit points makes a death saving throw at the start of each turn. Three successes stabilize the character and three failures mean death.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 232,
+    "anchor": "Death Saving Throws"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "one-shots/pdf/rest/233",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Difficult Terrain",
+   "text": "Difficult Terrain. Each foot of travel through marshes or deep mud costs two feet of movement, even for carts and wagons.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 233,
+    "anchor": "Difficult Terrain"
    },
    "source": "Правила / PHB 2024.pdf"
   }

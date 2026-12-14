@@ -33,7 +33,10 @@
         { "page": 210, "heading": "Hiding", "tags": ["rules"], "lines": ["To hide, a creature must be out of sight and succeed on a Stealth check;", "it is found when it attacks, makes noise or steps into the open."] },
         { "page": 215, "heading": "Food and Water", "tags": ["rules", "travel"], "lines": ["A character needs one pound of food and a gallon of water each day;", "going without them for too long leads to exhaustion."] },
         { "page": 216, "heading": "Extreme Cold", "tags": ["rules", "travel"], "lines": ["Without warm clothing, a creature in freezing weather must make", "a Constitution save each hour or gain a level of exhaustion."] },
-        { "page": 230, "heading": "Underwater Combat", "tags": ["rules"], "lines": ["Fighting underwater imposes disadvantage on most weapon attacks", "unless the attacker has a swimming speed."] }
+        { "page": 230, "heading": "Underwater Combat", "tags": ["rules"], "lines": ["Fighting underwater imposes disadvantage on most weapon attacks", "unless the attacker has a swimming speed."] },
+        {"page": 231, "heading": "Concentration", "lines": ["Taking damage while concentrating on a spell requires", "a Constitution saving throw. On a failure the spell ends."]},
+        {"page": 232, "heading": "Death Saving Throws", "lines": ["An unconscious character at zero hit points makes a death", "saving throw at the start of each turn. Three successes", "stabilize the character and three failures mean death."]},
+        {"page": 233, "heading": "Difficult Terrain", "lines": ["Each foot of travel through marshes or deep mud costs", "two feet of movement, even for carts and wagons."]}
       ]
     },
     "dmg": {
@@ -107,7 +110,9 @@
         { "page": 90, "heading": "Гильдия фонарщиков", "tags": ["travel"], "lines": ["Фонарщики гасят фонари Нижнего города к полуночи", "и берут с трактиров плату за свет у дверей."] },
         { "page": 106, "heading": "Туман над гаванью", "tags": ["travel"], "lines": ["Каждую третью ночь с моря приходит туман, и маяк гаснет.", "В тумане корабли садятся на мель у Северной переправы."] },
         { "page": 130, "heading": "Буря на перевале", "tags": ["travel"], "lines": ["Зимой перевал за городом заносит снегом.", "Караваны пережидают ветер в старом форте у подножия."] },
-        { "page": 150, "heading": "Ночная переправа", "tags": ["travel"], "lines": ["После заката паромщик на реке берёт двойную плату", "и не перевозит тех, кто не сдал оружие."] }
+        { "page": 150, "heading": "Ночная переправа", "tags": ["travel"], "lines": ["После заката паромщик на реке берёт двойную плату", "и не перевозит тех, кто не сдал оружие."] },
+        {"page": 151, "heading": "Бюро пропусков", "lines": ["За дубликатом утерянного пропуска в город нужно обратиться", "к писарю в ратуше и предъявить печать поручителя."]},
+        {"page": 152, "heading": "Конюшни у ворот", "lines": ["Конюх Мирон берёт по три медяка за стойло до утра.", "В цену входят сено и вода для лошади."]}
       ]
     }
   },

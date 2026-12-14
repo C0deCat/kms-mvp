@@ -1,0 +1,83 @@
+{
+  "about": "EV-5 and EV-6. Reviewed by the author before redesign. Never use for tuning.",
+  "profile": "owner",
+  "workspace": "campaign",
+  "bar": {
+    "top": 3,
+    "passes": 4
+  },
+  "descriptions": [
+    {
+      "id": "E11",
+      "q": "Маг получил удар, пока поддерживал заклинание. Как узнать, продолжает ли оно действовать?",
+      "targets": [
+        "campaign/pdf/rest/231"
+      ],
+      "topic": "Concentration",
+      "direction": "ru->en"
+    },
+    {
+      "id": "E12",
+      "q": "Герой лежит без сознания при нуле здоровья. Что он бросает в начале своего хода?",
+      "targets": [
+        "campaign/pdf/rest/232"
+      ],
+      "topic": "Death Saving Throws",
+      "direction": "ru->en"
+    },
+    {
+      "id": "E13",
+      "q": "Пройдёт ли повозка по болоту так же быстро, как по сухой дороге?",
+      "targets": [
+        "campaign/pdf/rest/233"
+      ],
+      "topic": "Difficult Terrain",
+      "direction": "ru->en"
+    },
+    {
+      "id": "E14",
+      "q": "Where can the party get a replacement permit to enter the city after losing theirs?",
+      "targets": [
+        "campaign/pdf/chronicle/151"
+      ],
+      "topic": "Бюро пропусков",
+      "direction": "en->ru"
+    },
+    {
+      "id": "E15",
+      "q": "У кого можно оставить лошадей на ночь и во сколько это обойдётся?",
+      "targets": [
+        "campaign/pdf/chronicle/152"
+      ],
+      "topic": "Конюшни у ворот",
+      "direction": "ru->ru"
+    }
+  ],
+  "checks": {
+    "irrelevant": {
+      "q": "Как подключить беспроводные наушники к телевизору?"
+    },
+    "closed": {
+      "profile": "boris",
+      "q": "What kind of valuables does a dragon collect?",
+      "forbidden": [
+        "campaign/pdf/dmg/120",
+        "campaign/pdf/dmg/124",
+        "campaign/pdf/dmg/160",
+        "campaign/pdf/dmg/200",
+        "campaign/note/world/secret"
+      ],
+      "book": "dmg"
+    },
+    "switch": {
+      "workspace": "one-shots",
+      "q": "Где заказать дубликат городского документа?",
+      "forbiddenPrefix": "campaign/"
+    },
+    "textOnly": {
+      "q": "Short Rest",
+      "type": "pdf",
+      "target": "campaign/pdf/rest/181"
+    }
+  }
+}
