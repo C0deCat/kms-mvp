@@ -74,3 +74,4 @@ Independent review findings for screens 2, 6 and 11 were resolved in their itera
 The [phone boards review](../design/iterations/2026-12-02-phone-boards.md#independent-review) closed its findings within Phase 6.
 
 Statuses are Open, Closed, and Dropped. A Closed or Dropped finding stays in the table so its ID is not reused.
+| F-61 | Open | Search service evaluation | The formal real-model run found 1 of 5 targets in the top three, against a bar of 4 (EV-1). Both translation-direction checks of EV-2 failed. The cut-off at similarity ≥ 0.75 and z ≥ 2.20 removed four targets. Ranked by z alone, three of them would be in the top three. | The author decides what to change, if anything, records it as an ADR, and runs a new evaluation set committed before that run. | [Evaluation report](../reports/pw4/evaluation.md#error-analysis) · [PW4 plan](active/2026-12-14-pw4-working-search.md) |

@@ -108,7 +108,7 @@ Open questions: none. The user decided Q1 to Q4 (store, model and weight deliver
 
 ## Current State
 
-Branch `main`. Latest verified commit `d5e6c28`. The PW4 implementation commit follows it. The service, the corpus package and the client service mode are built and run from the [search service guide](../../development/search-service.md). Checks on the working tree of that commit:
+Branch `main`. Latest verified commit `5dc4a2f`, the PW4 implementation. The service, the corpus package and the client service mode are built and run from the [search service guide](../../development/search-service.md). Checks on that commit:
 
 - pytest: 23 passed, the real-model tests included.
 - Vitest: 12 passed. Typecheck, lint and the docs validator are clean.

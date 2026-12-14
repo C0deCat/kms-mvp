@@ -25,7 +25,7 @@ Run `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run test:e2e`
 
 Start the app with the same commands as Phase 2. Open `/w/campaign/search?ws=campaign&q=короткий+отдых&scenario=owner` and follow the “Short Rest” result to the PDF passage. The reader can also be opened directly at `/w/campaign/pdf/rest?page=181&scenario=owner`. The file library has a second fixture with 212 pages and a three-level contents tree.
 
-Use the scenario panel to try `no-ai`, `ai-failure`, `reference-down`, `reference-unconfigured`, `comment-fail`, and `pdf-denied`. The query “медленный ответ” exercises cancellation with earlier results still on screen. Add `lang=en` to check the English search copy. PDF content and reference lookup use mock fixtures. Saving an AI key in the prototype stores a connection flag for the test account.
+Use the scenario panel to try `no-ai`, `ai-failure`, `reference-down`, `reference-unconfigured`, `comment-fail`, and `pdf-denied`. The query “медленный ответ” exercises cancellation with earlier results still on screen. Add `lang=en` to check the English search copy. PDF content and reference lookup use mock fixtures. Saving an AI key in the prototype stores a connection flag for the test account. `npm run web:service` runs the same screens against the real search service and model instead of the search mocks, as described in the [search service guide](../development/search-service.md) ([ADR 0074](../decisions/0074-search-service-mode.md)).
 
 The English layout walkthrough records a trace and a screenshot with the Playwright evidence.
 
