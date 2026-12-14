@@ -1,34 +1,338 @@
 {
-  "about": "Tuning set for the semantic cut-off (ADR 0076, extended for ADR 0078 after run 1). Shares no query or target with queries.json, queries-2.json or the assignment's examples.",
+  "about": "ADR 0079. Topic folds, disjoint from all three evaluation sets. No evaluation examples used for selection.",
   "profile": "owner",
   "workspace": "campaign",
   "queries": [
-    { "q": "сколько нужно спать, чтобы полностью восстановиться", "relevant": ["campaign/pdf/rest/192"] },
-    { "q": "what do adventurers need to eat and drink every day", "relevant": ["campaign/pdf/rest/215"] },
-    { "q": "бой в воде, оружие бьёт хуже", "relevant": ["campaign/pdf/rest/230"] },
-    { "q": "a trap with a needle hidden in a lock", "relevant": ["campaign/pdf/dmg/124"] },
-    { "q": "что обычно лежит в логове дракона", "relevant": ["campaign/pdf/dmg/200"] },
-    { "q": "where do they sell salt and fish in town", "relevant": ["campaign/pdf/chronicle/42"] },
-    { "q": "fog comes in from the sea and ships run aground", "relevant": ["campaign/pdf/chronicle/106"] },
-    { "q": "secret passage beneath the archive", "relevant": ["campaign/note/world/secret"] },
-    { "q": "смена караула мешает отдыхать у ворот", "relevant": ["campaign/record/locations"] },
-    { "q": "how can a rogue stay unseen behind the crates", "relevant": ["campaign/pdf/rest/210"] },
-    { "q": "Как спрятаться от стражи в тёмном переулке?", "relevant": ["campaign/pdf/rest/210"] },
-    { "q": "погоня по крышам: когда беглец уходит от преследователей", "relevant": ["campaign/pdf/dmg/160"] },
-    { "q": "who turns off the street lamps at midnight", "relevant": ["campaign/pdf/chronicle/90"] },
-    { "q": "кто зажигает фонари у трактиров и сколько за это берёт", "relevant": ["campaign/pdf/chronicle/90"] },
-    { "q": "the caravan waits out a snowstorm before crossing the mountains", "relevant": ["campaign/pdf/chronicle/130"] },
-    { "q": "can the party stop by the roadside and keep watch", "relevant": ["campaign/pdf/rest/182"] },
-    { "q": "где в Нижнем городе купить карту старых штолен", "relevant": ["campaign/note/lower-city"] },
-    { "q": "курс биткоина на завтра", "relevant": [] },
-    { "q": "how to configure a wifi router", "relevant": [] },
-    { "q": "рецепт борща со сметаной", "relevant": [] },
-    { "q": "best laptop for programming", "relevant": [] },
-    { "q": "правила дорожного движения для велосипедистов", "relevant": [] },
-    { "q": "how to win with chess openings", "relevant": [] },
-    { "q": "правила игры в покер", "relevant": [] },
-    { "q": "recipe for sourdough bread", "relevant": [] },
-    { "q": "как оформить загранпаспорт", "relevant": [] },
-    { "q": "best hiking boots for winter", "relevant": [] }
+    {
+      "q": "сколько нужно спать, чтобы полностью восстановиться",
+      "relevant": [
+        "campaign/pdf/rest/192"
+      ],
+      "topic": "sleep"
+    },
+    {
+      "q": "what do adventurers need to eat and drink every day",
+      "relevant": [
+        "campaign/pdf/rest/215"
+      ],
+      "topic": "provisions"
+    },
+    {
+      "q": "бой в воде, оружие бьёт хуже",
+      "relevant": [
+        "campaign/pdf/rest/230"
+      ],
+      "topic": "underwater"
+    },
+    {
+      "q": "a trap with a needle hidden in a lock",
+      "relevant": [
+        "campaign/pdf/dmg/124"
+      ],
+      "topic": "lock"
+    },
+    {
+      "q": "что обычно лежит в логове дракона",
+      "relevant": [
+        "campaign/pdf/dmg/200"
+      ],
+      "topic": "hoard"
+    },
+    {
+      "q": "where do they sell salt and fish in town",
+      "relevant": [
+        "campaign/pdf/chronicle/42"
+      ],
+      "topic": "market"
+    },
+    {
+      "q": "fog comes in from the sea and ships run aground",
+      "relevant": [
+        "campaign/pdf/chronicle/106"
+      ],
+      "topic": "fog"
+    },
+    {
+      "q": "secret passage beneath the archive",
+      "relevant": [
+        "campaign/note/world/secret"
+      ],
+      "topic": "tunnel"
+    },
+    {
+      "q": "смена караула мешает отдыхать у ворот",
+      "relevant": [
+        "campaign/record/locations"
+      ],
+      "topic": "watch"
+    },
+    {
+      "q": "how can a rogue stay unseen behind the crates",
+      "relevant": [
+        "campaign/pdf/rest/210"
+      ],
+      "topic": "hiding"
+    },
+    {
+      "q": "Как спрятаться от стражи в тёмном переулке?",
+      "relevant": [
+        "campaign/pdf/rest/210"
+      ],
+      "topic": "hiding"
+    },
+    {
+      "q": "погоня по крышам: когда беглец уходит от преследователей",
+      "relevant": [
+        "campaign/pdf/dmg/160"
+      ],
+      "topic": "chase"
+    },
+    {
+      "q": "who turns off the street lamps at midnight",
+      "relevant": [
+        "campaign/pdf/chronicle/90"
+      ],
+      "topic": "lamps"
+    },
+    {
+      "q": "кто зажигает фонари у трактиров и сколько за это берёт",
+      "relevant": [
+        "campaign/pdf/chronicle/90"
+      ],
+      "topic": "lamps"
+    },
+    {
+      "q": "the caravan waits out a snowstorm before crossing the mountains",
+      "relevant": [
+        "campaign/pdf/chronicle/130"
+      ],
+      "topic": "pass"
+    },
+    {
+      "q": "can the party stop by the roadside and keep watch",
+      "relevant": [
+        "campaign/pdf/rest/182"
+      ],
+      "topic": "roadside"
+    },
+    {
+      "q": "где в Нижнем городе купить карту старых штолен",
+      "relevant": [
+        "campaign/note/lower-city"
+      ],
+      "topic": "maps"
+    },
+    {
+      "q": "курс биткоина на завтра",
+      "relevant": [],
+      "topic": "finance"
+    },
+    {
+      "q": "how to configure a wifi router",
+      "relevant": [],
+      "topic": "network"
+    },
+    {
+      "q": "рецепт борща со сметаной",
+      "relevant": [],
+      "topic": "cooking"
+    },
+    {
+      "q": "best laptop for programming",
+      "relevant": [],
+      "topic": "computers"
+    },
+    {
+      "q": "правила дорожного движения для велосипедистов",
+      "relevant": [],
+      "topic": "traffic"
+    },
+    {
+      "q": "how to win with chess openings",
+      "relevant": [],
+      "topic": "chess"
+    },
+    {
+      "q": "правила игры в покер",
+      "relevant": [],
+      "topic": "poker"
+    },
+    {
+      "q": "recipe for sourdough bread",
+      "relevant": [],
+      "topic": "cooking"
+    },
+    {
+      "q": "как оформить загранпаспорт",
+      "relevant": [],
+      "topic": "documents"
+    },
+    {
+      "q": "best hiking boots for winter",
+      "relevant": [],
+      "topic": "shopping"
+    },
+    {
+      "q": "Что грозит путнику без тёплой одежды на морозе?",
+      "relevant": [
+        "campaign/pdf/rest/216"
+      ],
+      "topic": "cold"
+    },
+    {
+      "q": "How often must I roll to avoid freezing in a blizzard without a coat?",
+      "relevant": [
+        "campaign/pdf/rest/216"
+      ],
+      "topic": "cold"
+    },
+    {
+      "q": "Если запасы кончатся, от чего начнёт страдать группа?",
+      "relevant": [
+        "campaign/pdf/rest/215"
+      ],
+      "topic": "provisions"
+    },
+    {
+      "q": "Ныряльщик не умеет плавать. Что изменится в сражении под поверхностью озера?",
+      "relevant": [
+        "campaign/pdf/rest/230"
+      ],
+      "topic": "underwater"
+    },
+    {
+      "q": "Вор взламывает замок и уколол палец. Чем опасна эта ловушка?",
+      "relevant": [
+        "campaign/pdf/dmg/124"
+      ],
+      "topic": "lock"
+    },
+    {
+      "q": "Какие ценности кроме монет можно найти у дракона?",
+      "relevant": [
+        "campaign/pdf/dmg/200"
+      ],
+      "topic": "hoard"
+    },
+    {
+      "q": "Can the fugitive break line of sight to shake off a pursuer?",
+      "relevant": [
+        "campaign/pdf/dmg/160"
+      ],
+      "topic": "chase"
+    },
+    {
+      "q": "Отряд разбил лагерь возле тракта. Что случится, если подойдут звери?",
+      "relevant": [
+        "campaign/pdf/rest/182"
+      ],
+      "topic": "roadside"
+    },
+    {
+      "q": "После какой продолжительности сна вернутся все очки здоровья?",
+      "relevant": [
+        "campaign/pdf/rest/192"
+      ],
+      "topic": "sleep"
+    },
+    {
+      "q": "Which vendors know about corrupt guards?",
+      "relevant": [
+        "campaign/pdf/chronicle/42"
+      ],
+      "topic": "market"
+    },
+    {
+      "q": "Why do boats get stranded when the beacon goes dark?",
+      "relevant": [
+        "campaign/pdf/chronicle/106"
+      ],
+      "topic": "fog"
+    },
+    {
+      "q": "Where do merchants shelter when the mountain route is snowed in?",
+      "relevant": [
+        "campaign/pdf/chronicle/130"
+      ],
+      "topic": "pass"
+    },
+    {
+      "q": "Which tavern has plans of the old mine workings?",
+      "relevant": [
+        "campaign/note/lower-city"
+      ],
+      "topic": "maps"
+    },
+    {
+      "q": "Why does the party have to get up when a new guard takes over?",
+      "relevant": [
+        "campaign/record/locations"
+      ],
+      "topic": "watch"
+    },
+    {
+      "q": "Who charges the innkeepers for street lighting?",
+      "relevant": [
+        "campaign/pdf/chronicle/90"
+      ],
+      "topic": "lamps"
+    },
+    {
+      "q": "Что выдаст спрятавшегося вора, даже если его никто не видит?",
+      "relevant": [
+        "campaign/pdf/rest/210"
+      ],
+      "topic": "hiding"
+    },
+    {
+      "q": "как рассчитать проценты по ипотеке",
+      "relevant": [],
+      "topic": "finance"
+    },
+    {
+      "q": "reset a forgotten email password",
+      "relevant": [],
+      "topic": "network"
+    },
+    {
+      "q": "how long should potatoes boil",
+      "relevant": [],
+      "topic": "cooking"
+    },
+    {
+      "q": "Как настроить струны на гитаре?",
+      "relevant": [],
+      "topic": "music"
+    },
+    {
+      "q": "где отследить посылку по номеру",
+      "relevant": [],
+      "topic": "delivery"
+    },
+    {
+      "q": "train ticket cancellation fees",
+      "relevant": [],
+      "topic": "transport"
+    },
+    {
+      "q": "сколько игроков в волейбольной команде",
+      "relevant": [],
+      "topic": "sports"
+    },
+    {
+      "q": "when to prune apple trees",
+      "relevant": [],
+      "topic": "gardening"
+    },
+    {
+      "q": "как выбрать размер зимних ботинок",
+      "relevant": [],
+      "topic": "shopping"
+    },
+    {
+      "q": "can a chess knight move diagonally",
+      "relevant": [],
+      "topic": "chess"
+    }
   ]
 }
