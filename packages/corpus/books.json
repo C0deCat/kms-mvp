@@ -23,11 +23,16 @@
         { "page": 181, "heading": "Short Rest", "tags": ["rules"], "lines": ["During a short rest, adventurers can bind their wounds", "and check their equipment before continuing."] },
         { "page": 182, "heading": "Resting on the Road", "tags": ["rules", "travel"], "lines": ["A party that stops beside the road keeps one member on watch;", "the stop ends early if travellers or beasts come close."] },
         { "page": 192, "heading": "Long Rest", "tags": ["rules"], "lines": ["A long rest is at least eight hours of sleep and light activity.", "When it ends, characters regain all lost hit points.", "An hour of fighting or walking interrupts it."] },
+        { "page": 196, "heading": "Exhaustion", "tags": ["rules"], "lines": ["Each level of exhaustion makes every d20 test harder by 2", "and slows the creature; at six levels it dies.", "Finishing a long rest removes one level."] },
         { "page": 201, "heading": "Falling", "tags": ["rules"], "lines": ["At the end of a fall a creature takes 1d6 bludgeoning damage", "for every 10 feet it fell, to a maximum of 20d6,", "and it lands prone unless it avoids all of that damage."] },
         { "page": 202, "heading": "Suffocating", "tags": ["rules"], "lines": ["A creature can hold its breath for 1 + its Constitution modifier", "minutes, but never less than 30 seconds. When it runs out of breath,", "it drops to 0 hit points at the end of its next turn."] },
+        { "page": 203, "heading": "Climbing and Swimming", "tags": ["rules"], "lines": ["While climbing or swimming, each foot of movement costs an extra foot", "unless the creature has a climbing or swimming speed.", "A slick wall or rough water may call for a Strength (Athletics) check."] },
+        { "page": 204, "heading": "Jumping", "tags": ["rules"], "lines": ["With a 10-foot run-up, a long jump covers feet up to the Strength score;", "from a standstill it covers half that distance.", "A high jump reaches 3 feet plus the Strength modifier."] },
         { "page": 205, "heading": "Travel Pace", "tags": ["rules", "travel"], "lines": ["A group moving at a fast pace covers more ground each day", "but is less likely to notice threats along the way.", "Marching more than eight hours a day risks exhaustion."] },
         { "page": 208, "heading": "Vision and Light", "tags": ["rules"], "lines": ["In dim light creatures have disadvantage on checks that rely on sight.", "Darkness blinds a creature unless it has darkvision or a light source."] },
+        { "page": 210, "heading": "Hiding", "tags": ["rules"], "lines": ["To hide, a creature must be out of sight and succeed on a Stealth check;", "it is found when it attacks, makes noise or steps into the open."] },
         { "page": 215, "heading": "Food and Water", "tags": ["rules", "travel"], "lines": ["A character needs one pound of food and a gallon of water each day;", "going without them for too long leads to exhaustion."] },
+        { "page": 216, "heading": "Extreme Cold", "tags": ["rules", "travel"], "lines": ["Without warm clothing, a creature in freezing weather must make", "a Constitution save each hour or gain a level of exhaustion."] },
         { "page": 230, "heading": "Underwater Combat", "tags": ["rules"], "lines": ["Fighting underwater imposes disadvantage on most weapon attacks", "unless the attacker has a swimming speed."] }
       ]
     },
@@ -46,6 +51,7 @@
       "passages": [
         { "page": 120, "heading": "Collapsing Roof", "tags": ["rules"], "lines": ["A tripwire knocks out the ceiling supports of the corridor.", "Everyone beneath takes 4d10 bludgeoning damage and is buried."] },
         { "page": 124, "heading": "Poison Needle", "tags": ["rules"], "lines": ["A needle hidden in a lock pricks the hand that picks it,", "dealing poison damage unless the trap is found and disarmed."] },
+        { "page": 160, "heading": "Running a Chase", "tags": ["rules"], "lines": ["A chase ends when the quarry gets out of sight or is caught.", "Anyone may dash each round, but too many dashes tire the runner."] },
         { "page": 200, "heading": "Treasure Hoards", "lines": ["A dragon's hoard mixes coins, gems and art objects", "with one or two magic items rolled on the treasure tables."] }
       ]
     },
@@ -96,8 +102,12 @@
       "source": "Хроники Вейрмута · книга мастера.pdf",
       "passages": [
         { "page": 42, "heading": "Соляной рынок", "tags": ["travel"], "lines": ["На рынке у Соляных ворот торгуют рыбой, солью и слухами.", "Торговцы знают, кто из стражи берёт взятки."] },
+        { "page": 58, "heading": "Отравленный колодец", "lines": ["Вода в колодце у старой мельницы горчит: в неё бросили ядовитые травы.", "Кто её выпил, слабеет до утра, пока не примет противоядие."] },
         { "page": 76, "heading": "Ловушки опор", "lines": ["Старые опоры штольни под архивом подпилены контрабандистами.", "Если отряд заденет растяжку, свод обрушится на всех внутри."] },
-        { "page": 106, "heading": "Туман над гаванью", "tags": ["travel"], "lines": ["Каждую третью ночь с моря приходит туман, и маяк гаснет.", "В тумане корабли садятся на мель у Северной переправы."] }
+        { "page": 90, "heading": "Гильдия фонарщиков", "tags": ["travel"], "lines": ["Фонарщики гасят фонари Нижнего города к полуночи", "и берут с трактиров плату за свет у дверей."] },
+        { "page": 106, "heading": "Туман над гаванью", "tags": ["travel"], "lines": ["Каждую третью ночь с моря приходит туман, и маяк гаснет.", "В тумане корабли садятся на мель у Северной переправы."] },
+        { "page": 130, "heading": "Буря на перевале", "tags": ["travel"], "lines": ["Зимой перевал за городом заносит снегом.", "Караваны пережидают ветер в старом форте у подножия."] },
+        { "page": 150, "heading": "Ночная переправа", "tags": ["travel"], "lines": ["После заката паромщик на реке берёт двойную плату", "и не перевозит тех, кто не сдал оружие."] }
       ]
     }
   },

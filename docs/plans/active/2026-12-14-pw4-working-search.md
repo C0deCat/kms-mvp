@@ -63,6 +63,9 @@ Builds on `43f4bc6`. No change was found between the baseline and `HEAD`.
 | REG-1 | The prototype suite, type checks, lint, unit tests and the docs validator pass. ADR 0056 criteria and the existing S07 and S06 tests stay unchanged, including the old `MVP-3` test, which is not evidence of the model. | [ADR 0056](../../decisions/0056-prototype-as-application-base.md), assignment | `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run test:e2e`, `python scripts/check-docs.py` |
 | EV-1 | Before the run, the queries and target IDs are committed in `services/search/eval/queries.json` and kept out of tuning. For at least 4 of 5 new descriptions on several topics, the target is in the top three. | Assignment, user 2026-12-14, [ADR 0076](../../decisions/0076-embedding-model-and-evaluation.md) | `kms-search eval` writes the [evaluation report](../../reports/pw4/evaluation.md) |
 | EV-2 | The same run checks an irrelevant query, both translation directions, the embedder switched off, a closed source and a workspace switch. It compares the five descriptions with and without the model and records positions, excerpts, links and an error analysis. | Assignment | The [evaluation report](../../reports/pw4/evaluation.md) |
+| TUNE-2 | After run 1, the cut-off is redesigned on `services/search/eval/tuning.json` only, extended with new relevant and irrelevant queries and committed before tuning. Neither E1 to E5 nor the second set is used to tune. | User 2026-12-14 (option 2 after run 1), [ADR 0078](../../decisions/0078-semantic-cut-off-gate-and-band.md) | `kms-search tune` output in ADR 0078. Commit order in `git log` |
+| EV-3 | A second set of 5 new descriptions with targets on new passages, at least two Russian → English and one English → Russian, is drafted by the agent, reviewed by the user, and committed in `services/search/eval/queries-2.json` before the redesign. For at least 4 of 5, a target is in the top three. | User 2026-12-14 | `kms-search eval --set eval/queries-2.json` writes the second evaluation report `docs/reports/pw4/evaluation-2.md` |
+| EV-4 | The second run repeats the EV-2 checks with new check queries: irrelevant query, both translation directions, model off, closed source, workspace switch, and the comparison with and without the model. It reports E1 to E5 only as a seen set, not as evidence. | Assignment, user 2026-12-14 | The second evaluation report `docs/reports/pw4/evaluation-2.md` |
 | DOC-1 | The [search service guide](../../development/search-service.md) runs the project from clean. It covers dependencies, model setup, data load, index build, start-up, profile choice, the three scenarios and the limits of the imitation. | Assignment | The author follows it on a clean checkout |
 | DOC-2 | The [LLM journal](../../reports/pw4/llm-journal.md) records the significant LLM calls. Each entry has the tool and model, the mode, the prompt, the result, whether it was accepted, changed or rejected, the reason and the check. Agent changes are kept apart from the author's manual ones. | Assignment | Inspection |
 | DOC-3 | At least one diagnostic cycle with the LLM is recorded: reproduction, prompt, proposal, actual fix and recheck. If no defect turns up, an LLM review of a key area with an assessment of its advice. Nothing is invented. | Assignment | Inspection of the journal |
@@ -104,7 +107,8 @@ Open questions: none. The user decided Q1 to Q4 (store, model and weight deliver
 - [x] pytest, Vitest and service e2e in Chromium and Firefox. Prototype regression.
 - [x] Tuning, then the evaluation run. EV-1 failed: 1 of 5 targets in the top three.
 - [x] Guide, journal, test map and [report materials](../../reports/pw4/README.md).
-- [ ] The author's review: EV-1, the error analysis, the journal's manual-changes section and the conclusions.
+- [ ] Follow-up after run 1 (user, 2026-12-14): new corpus passages, the second evaluation set reviewed by the user and committed, the extended tuning set, the gate-and-band cut-off (ADR 0078), regression, and one second run.
+- [ ] The author's review: both runs, the error analyses, the journal's manual-changes section and the conclusions.
 
 ## Current State
 
@@ -143,9 +147,10 @@ The formal evaluation run is in the [evaluation report](../../reports/pw4/evalua
   - Ranked by z with no cut-off, the targets of E1, E2, E4 and E5 would be in the top three. E3 would be fifth.
   - The cut-off removed E1 (similarity 0.749) and E2 and E4 (z 1.68 and 1.87).
   - The result stands. What to change, if anything, is the author's decision, and any change needs a new evaluation set.
+- 2026-12-14. After run 1 the user chose to redesign the cut-off and evaluate again cleanly. The agent drafts a second set of 5 descriptions on new passages, the user reviews it, and it is committed before any redesign. The tuning set is extended and committed before tuning. The new rule is a gate on the best z-score and a band below it, with no absolute similarity floor (ADR 0078). Run 1 stays in the record as failed.
 - 2026-12-14. Smoke run before agreement: relevant pairs scored 0.78 to 0.81 and unrelated ones 0.72 to 0.75. The cut-off therefore needs calibration and is not a fixed constant (ADR 0076).
 
 
 ## Next Step
 
-The author reviews the EV-1 failure and the factual [error analysis](../../reports/pw4/evaluation.md#error-analysis), fills the journal's manual-changes section, and writes the conclusions. A change to the cut-off or the corpus after this run needs a new ADR and a new evaluation set committed before its run.
+Add the new corpus passages, then draft the second evaluation set for the user's review.

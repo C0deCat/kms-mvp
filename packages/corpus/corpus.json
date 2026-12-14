@@ -223,6 +223,52 @@
    "source": "Хроники Вейрмута · книга мастера.pdf"
   },
   {
+   "id": "campaign/pdf/chronicle/130",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Буря на перевале",
+   "text": "Буря на перевале. Зимой перевал за городом заносит снегом. Караваны пережидают ветер в старом форте у подножия.",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [
+    "travel"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "chronicle",
+    "page": 130,
+    "anchor": "Буря на перевале"
+   },
+   "source": "Хроники Вейрмута · книга мастера.pdf"
+  },
+  {
+   "id": "campaign/pdf/chronicle/150",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Ночная переправа",
+   "text": "Ночная переправа. После заката паромщик на реке берёт двойную плату и не перевозит тех, кто не сдал оружие.",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [
+    "travel"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "chronicle",
+    "page": 150,
+    "anchor": "Ночная переправа"
+   },
+   "source": "Хроники Вейрмута · книга мастера.pdf"
+  },
+  {
    "id": "campaign/pdf/chronicle/42",
    "workspace": "campaign",
    "type": "pdf",
@@ -246,6 +292,27 @@
    "source": "Хроники Вейрмута · книга мастера.pdf"
   },
   {
+   "id": "campaign/pdf/chronicle/58",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Отравленный колодец",
+   "text": "Отравленный колодец. Вода в колодце у старой мельницы горчит: в неё бросили ядовитые травы. Кто её выпил, слабеет до утра, пока не примет противоядие.",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "pdf",
+    "book": "chronicle",
+    "page": 58,
+    "anchor": "Отравленный колодец"
+   },
+   "source": "Хроники Вейрмута · книга мастера.pdf"
+  },
+  {
    "id": "campaign/pdf/chronicle/76",
    "workspace": "campaign",
    "type": "pdf",
@@ -263,6 +330,29 @@
     "book": "chronicle",
     "page": 76,
     "anchor": "Ловушки опор"
+   },
+   "source": "Хроники Вейрмута · книга мастера.pdf"
+  },
+  {
+   "id": "campaign/pdf/chronicle/90",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Гильдия фонарщиков",
+   "text": "Гильдия фонарщиков. Фонарщики гасят фонари Нижнего города к полуночи и берут с трактиров плату за свет у дверей.",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [
+    "travel"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "chronicle",
+    "page": 90,
+    "anchor": "Гильдия фонарщиков"
    },
    "source": "Хроники Вейрмута · книга мастера.pdf"
   },
@@ -305,6 +395,27 @@
     "book": "dmg",
     "page": 124,
     "anchor": "Poison Needle"
+   },
+   "source": "Правила / DMG 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/dmg/160",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Running a Chase",
+   "text": "Running a Chase. A chase ends when the quarry gets out of sight or is caught. Anyone may dash each round, but too many dashes tire the runner.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "dmg",
+    "page": 160,
+    "anchor": "Running a Chase"
    },
    "source": "Правила / DMG 2024.pdf"
   },
@@ -411,6 +522,27 @@
    "source": "Правила / PHB 2024.pdf"
   },
   {
+   "id": "campaign/pdf/rest/196",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Exhaustion",
+   "text": "Exhaustion. Each level of exhaustion makes every d20 test harder by 2 and slows the creature; at six levels it dies. Finishing a long rest removes one level.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 196,
+    "anchor": "Exhaustion"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
    "id": "campaign/pdf/rest/201",
    "workspace": "campaign",
    "type": "pdf",
@@ -449,6 +581,48 @@
     "book": "rest",
     "page": 202,
     "anchor": "Suffocating"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/rest/203",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Climbing and Swimming",
+   "text": "Climbing and Swimming. While climbing or swimming, each foot of movement costs an extra foot unless the creature has a climbing or swimming speed. A slick wall or rough water may call for a Strength (Athletics) check.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 203,
+    "anchor": "Climbing and Swimming"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/rest/204",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Jumping",
+   "text": "Jumping. With a 10-foot run-up, a long jump covers feet up to the Strength score; from a standstill it covers half that distance. A high jump reaches 3 feet plus the Strength modifier.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 204,
+    "anchor": "Jumping"
    },
    "source": "Правила / PHB 2024.pdf"
   },
@@ -496,6 +670,27 @@
    "source": "Правила / PHB 2024.pdf"
   },
   {
+   "id": "campaign/pdf/rest/210",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Hiding",
+   "text": "Hiding. To hide, a creature must be out of sight and succeed on a Stealth check; it is found when it attacks, makes noise or steps into the open.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 210,
+    "anchor": "Hiding"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
    "id": "campaign/pdf/rest/215",
    "workspace": "campaign",
    "type": "pdf",
@@ -514,6 +709,28 @@
     "book": "rest",
     "page": 215,
     "anchor": "Food and Water"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/rest/216",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Extreme Cold",
+   "text": "Extreme Cold. Without warm clothing, a creature in freezing weather must make a Constitution save each hour or gain a level of exhaustion.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules",
+    "travel"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 216,
+    "anchor": "Extreme Cold"
    },
    "source": "Правила / PHB 2024.pdf"
   },
@@ -670,6 +887,28 @@
    "source": "Правила / PHB 2024.pdf"
   },
   {
+   "id": "one-shots/pdf/rest/196",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Exhaustion",
+   "text": "Exhaustion. Each level of exhaustion makes every d20 test harder by 2 and slows the creature; at six levels it dies. Finishing a long rest removes one level.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 196,
+    "anchor": "Exhaustion"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
    "id": "one-shots/pdf/rest/201",
    "workspace": "one-shots",
    "type": "pdf",
@@ -710,6 +949,50 @@
     "book": "rest",
     "page": 202,
     "anchor": "Suffocating"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "one-shots/pdf/rest/203",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Climbing and Swimming",
+   "text": "Climbing and Swimming. While climbing or swimming, each foot of movement costs an extra foot unless the creature has a climbing or swimming speed. A slick wall or rough water may call for a Strength (Athletics) check.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 203,
+    "anchor": "Climbing and Swimming"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "one-shots/pdf/rest/204",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Jumping",
+   "text": "Jumping. With a 10-foot run-up, a long jump covers feet up to the Strength score; from a standstill it covers half that distance. A high jump reaches 3 feet plus the Strength modifier.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 204,
+    "anchor": "Jumping"
    },
    "source": "Правила / PHB 2024.pdf"
   },
@@ -759,6 +1042,28 @@
    "source": "Правила / PHB 2024.pdf"
   },
   {
+   "id": "one-shots/pdf/rest/210",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Hiding",
+   "text": "Hiding. To hide, a creature must be out of sight and succeed on a Stealth check; it is found when it attacks, makes noise or steps into the open.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 210,
+    "anchor": "Hiding"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
    "id": "one-shots/pdf/rest/215",
    "workspace": "one-shots",
    "type": "pdf",
@@ -778,6 +1083,29 @@
     "book": "rest",
     "page": 215,
     "anchor": "Food and Water"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "one-shots/pdf/rest/216",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Extreme Cold",
+   "text": "Extreme Cold. Without warm clothing, a creature in freezing weather must make a Constitution save each hour or gain a level of exhaustion.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [
+    "rules",
+    "travel"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 216,
+    "anchor": "Extreme Cold"
    },
    "source": "Правила / PHB 2024.pdf"
   },
