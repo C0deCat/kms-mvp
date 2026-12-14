@@ -31,7 +31,7 @@ The old prototype test `MVP-3` runs on MSW with mock search. It is part of the R
 
 ## pytest
 
-`services/search/tests`, run with `npm run test:search` on the database `kms_test`. The real-model tests are skipped when the embedder on port 8011 is down. The last recorded run had the embedder up, so they ran.
+`services/search/tests`, run with `npm run test:search` on the database `kms_test`. With the fake embedder, the tests hold the cut-off at one fixed rule (z ≥ 2.2, no similarity floor). The real-model tests use the tuned rule of ADR 0078. The real-model tests are skipped when the embedder on port 8011 is down. The last recorded run had the embedder up, so they ran.
 
 | Test | IDs | Model |
 | --- | --- | --- |
@@ -71,11 +71,13 @@ Run with `npm run test:unit`.
 
 ## Evaluation Run
 
-`npm run search:eval` against the real embedder on port 8011 and the database `kms`. It writes the [evaluation report](evaluation.md).
+`npm run search:eval` against the real embedder on port 8011 and the database `kms`. Run 1 wrote the [evaluation report](evaluation.md). Run 2, with `-- --set queries-2.json`, wrote the [run 2 report](evaluation-2.md).
 
 | Check | IDs | Model |
 | --- | --- | --- |
-| Five new situation descriptions | EV-1, PW4-04d | Real model |
+| Five new situation descriptions, run 1 (`queries.json`) | EV-1, PW4-04d | Real model |
+| Five new situation descriptions, run 2 (`queries-2.json`, [report](evaluation-2.md)) | EV-3, PW4-04d | Real model |
+| Run 2 checks and the run 1 set shown as seen | EV-4 | Real model, then no model |
 | With and without the model | EV-2 | Real model, then no model |
 | Irrelevant query, both translation directions | EV-2, PW4-05b, PW4-05c | Real model |
 | Model stopped and not configured | EV-2, PW4-08a | Unreachable embedder address, then an empty one |

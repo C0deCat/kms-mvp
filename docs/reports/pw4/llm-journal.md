@@ -110,6 +110,48 @@ Described in full under [Diagnostic Cycles](#diagnostic-cycles).
 - **Verdict:** changed. The agreed assumption 5 now applies to service mode only, and the prototype tests stay unchanged.
 - **Check:** `phase-4-continuation.spec.ts` passed (18 tests), `npm run corpus:check` is current, and the full rerun passed: prototype 347, service 22.
 
+### J-11. Second Run: Protocol and New Passages
+
+- **Tool and model:** the same session. Plan mode, then agent mode.
+- **Prompt:** the author chose option 2 after run 1: change the rule and evaluate again cleanly.
+- **Result:**
+  - Plan rows TUNE-2, EV-3 and EV-4. ADR 0078 started as Proposed.
+  - Ten new corpus passages:
+    - five as targets for set 2;
+    - four reserved for the tuning set;
+    - one near-topic distractor («Extreme Cold»).
+- **Verdict:** accepted. The author approved the plan.
+- **Check:** pytest `test_corpus.py` and Vitest `books.test.ts` passed. `corpus:check` is current with 53 fragments.
+
+### J-12. Set 2 Drafted by the Agent, Reviewed by the Author
+
+- **Tool and model:** the same session.
+- **Prompt:** the plan's step: draft 5 descriptions on the new passages, with no model run on them, for the author's review.
+- **Result:** E6 to E10 and new check queries. The author approved them unchanged. They were committed in `b991d26` before any tuning.
+- **Verdict:** accepted unchanged by the author.
+- **Check:** `git log` order: `b991d26` (set 2), then `a1c3390` (tuning set), then `9e59d26` (rule).
+
+### J-13. Second Tuning and a Change to the Approved Design
+
+- **Tool and model:** the same session.
+- **Prompt:** the approved plan: a gate and a band on the z-score, with no similarity floor.
+- **Result:**
+  - On the extended tuning set, the planned rule scored lower than the run 1 rule by the agreed objective (12 against 13). A combined family with the 0.75 floor scored 14.
+  - The agent then started a scoring run that added E1 to E5 to the tuning data. That breaks TUNE-2. The session's permission check stopped the call before it ran.
+  - The agent asked the author instead. The options were: follow the tuning set, add E1 to E5 to the tuning data, or keep the planned rule.
+- **Verdict:** changed. The author chose to follow the tuning set: similarity ≥ 0.75, gate 2.25, z floor 1.40, band 0.10. E1 to E5 were not used to tune. ADR 0078 records the comparison.
+- **Check:** the `kms-search tune` output in ADR 0078. pytest, Vitest and the service e2e suite passed. The prototype e2e suite passed after a rerun of one Firefox page crash.
+
+### J-14. Second Evaluation Run
+
+- **Tool and model:** the same session. The agent ran `kms-search eval --set queries-2.json` once.
+- **Prompt:** EV-3 and EV-4.
+- **Result:**
+  - **EV-3 fails:** 2 of 5 in the top 3 (E9, E10). All three Russian → English descriptions failed.
+  - **EV-4:** every check passed except Russian → English.
+- **Verdict:** the result stands as recorded. The rule was not changed after the run. The factual analysis is in the [run 2 report](evaluation-2.md#error-analysis). Conclusions are the author's.
+- **Check:** `docs/reports/pw4/evaluation-2.md`, written by the command.
+
 ## Diagnostic Cycles
 
 Recorded as they happen: reproduction, prompt, proposal, actual fix, and the result of the recheck. [J-8](#j-8-service-e2e-failures) lists smaller test-harness fixes in the same form.

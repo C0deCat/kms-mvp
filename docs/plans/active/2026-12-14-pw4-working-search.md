@@ -64,8 +64,8 @@ Builds on `43f4bc6`. No change was found between the baseline and `HEAD`.
 | EV-1 | Before the run, the queries and target IDs are committed in `services/search/eval/queries.json` and kept out of tuning. For at least 4 of 5 new descriptions on several topics, the target is in the top three. | Assignment, user 2026-12-14, [ADR 0076](../../decisions/0076-embedding-model-and-evaluation.md) | `kms-search eval` writes the [evaluation report](../../reports/pw4/evaluation.md) |
 | EV-2 | The same run checks an irrelevant query, both translation directions, the embedder switched off, a closed source and a workspace switch. It compares the five descriptions with and without the model and records positions, excerpts, links and an error analysis. | Assignment | The [evaluation report](../../reports/pw4/evaluation.md) |
 | TUNE-2 | After run 1, the cut-off is redesigned on `services/search/eval/tuning.json` only, extended with new relevant and irrelevant queries and committed before tuning. Neither E1 to E5 nor the second set is used to tune. | User 2026-12-14 (option 2 after run 1), [ADR 0078](../../decisions/0078-semantic-cut-off-gate-and-band.md) | `kms-search tune` output in ADR 0078. Commit order in `git log` |
-| EV-3 | A second set of 5 new descriptions with targets on new passages, at least two Russian → English and one English → Russian, is drafted by the agent, reviewed by the user, and committed in `services/search/eval/queries-2.json` before the redesign. For at least 4 of 5, a target is in the top three. | User 2026-12-14 | `kms-search eval --set eval/queries-2.json` writes the second evaluation report `docs/reports/pw4/evaluation-2.md` |
-| EV-4 | The second run repeats the EV-2 checks with new check queries: irrelevant query, both translation directions, model off, closed source, workspace switch, and the comparison with and without the model. It reports E1 to E5 only as a seen set, not as evidence. | Assignment, user 2026-12-14 | The second evaluation report `docs/reports/pw4/evaluation-2.md` |
+| EV-3 | A second set of 5 new descriptions with targets on new passages, at least two Russian → English and one English → Russian, is drafted by the agent, reviewed by the user, and committed in `services/search/eval/queries-2.json` before the redesign. For at least 4 of 5, a target is in the top three. | User 2026-12-14 | `kms-search eval --set eval/queries-2.json` writes the [second evaluation report](../../reports/pw4/evaluation-2.md) |
+| EV-4 | The second run repeats the EV-2 checks with new check queries: irrelevant query, both translation directions, model off, closed source, workspace switch, and the comparison with and without the model. It reports E1 to E5 only as a seen set, not as evidence. | Assignment, user 2026-12-14 | The [second evaluation report](../../reports/pw4/evaluation-2.md) |
 | DOC-1 | The [search service guide](../../development/search-service.md) runs the project from clean. It covers dependencies, model setup, data load, index build, start-up, profile choice, the three scenarios and the limits of the imitation. | Assignment | The author follows it on a clean checkout |
 | DOC-2 | The [LLM journal](../../reports/pw4/llm-journal.md) records the significant LLM calls. Each entry has the tool and model, the mode, the prompt, the result, whether it was accepted, changed or rejected, the reason and the check. Agent changes are kept apart from the author's manual ones. | Assignment | Inspection |
 | DOC-3 | At least one diagnostic cycle with the LLM is recorded: reproduction, prompt, proposal, actual fix and recheck. If no defect turns up, an LLM review of a key area with an assessment of its advice. Nothing is invented. | Assignment | Inspection of the journal |
@@ -107,22 +107,26 @@ Open questions: none. The user decided Q1 to Q4 (store, model and weight deliver
 - [x] pytest, Vitest and service e2e in Chromium and Firefox. Prototype regression.
 - [x] Tuning, then the evaluation run. EV-1 failed: 1 of 5 targets in the top three.
 - [x] Guide, journal, test map and [report materials](../../reports/pw4/README.md).
-- [ ] Follow-up after run 1 (user, 2026-12-14): new corpus passages, the second evaluation set reviewed by the user and committed, the extended tuning set, the gate-and-band cut-off (ADR 0078), regression, and one second run.
+- [x] Follow-up after run 1 (user, 2026-12-14): new corpus passages, the second evaluation set reviewed by the user and committed, the extended tuning set, the gate-and-band cut-off (ADR 0078), regression, and one second run. EV-3 failed: 2 of 5.
 - [ ] The author's review: both runs, the error analyses, the journal's manual-changes section and the conclusions.
 
 ## Current State
 
-Branch `main`. Latest verified commit `5dc4a2f`, the PW4 implementation. The service, the corpus package and the client service mode are built and run from the [search service guide](../../development/search-service.md). Checks on that commit:
+Branch `main`. Latest verified commit `9e59d26`, the ADR 0078 rule. The service, the corpus package and the client service mode run from the [search service guide](../../development/search-service.md). Checks on that commit:
 
-- pytest: 23 passed, the real-model tests included.
-- Vitest: 12 passed. Typecheck, lint and the docs validator are clean.
+- pytest: 23 passed.
+- Vitest: 12 passed. Typecheck and lint are clean.
 - Service e2e: 22 passed in Chromium and Firefox.
-- Prototype e2e: 347 passed in Chromium and Firefox, after the fix in the Decision Log's regression entry.
+- Prototype e2e: 346 passed. The one Firefox page crash passed on its rerun.
 
-The formal evaluation run is in the [evaluation report](../../reports/pw4/evaluation.md).
-- **EV-1 fails:** 1 of 5 targets in the top three, with the cut-off at similarity ≥ 0.75 and z ≥ 2.20.
-- **EV-2:** the checks pass except both translation directions.
-- The thresholds were not changed after the run.
+Both evaluation runs failed their bar:
+
+| Run | Rule | Set | Bar result | Other checks |
+| --- | --- | --- | --- | --- |
+| [Run 1](../../reports/pw4/evaluation.md) | ADR 0076 | E1 to E5 | EV-1: 1 of 5 | — |
+| [Run 2](../../reports/pw4/evaluation-2.md) | ADR 0078 | E6 to E10 | EV-3: 2 of 5 | EV-4 passes except Russian → English |
+
+Finding F-61 tracks both.
 
 ## Decision Log
 
@@ -155,9 +159,10 @@ The formal evaluation run is in the [evaluation report](../../reports/pw4/evalua
 - 2026-12-14. Regression on the new rule:
   - pytest 23 passed, Vitest 12, typecheck and lint clean, service e2e 22 passed.
   - Prototype e2e: 346 passed and 1 failed. S13-S1 in Firefox crashed inside the axe check while an evaluation dry run loaded the machine. Rerun alone with `--repeat-each=2`, screen 13 in Firefox passed 14 of 14.
+- 2026-12-14. Run 2 on set 2 (`b991d26`) with the rule of `9e59d26`. EV-3 fails, 2 of 5: E9 (en→ru) and E10 (ru→ru) pass, and the three ru→en descriptions fail. Ranked by z with no cut-off, four targets would be in the top three. The result stands.
 - 2026-12-14. Smoke run before agreement: relevant pairs scored 0.78 to 0.81 and unrelated ones 0.72 to 0.75. The cut-off therefore needs calibration and is not a fixed constant (ADR 0076).
 
 
 ## Next Step
 
-Add the new corpus passages, then draft the second evaluation set for the user's review.
+The author reviews both runs, the factual error analyses and the journal, fills the journal's manual-changes section, and writes the conclusions. Any further change to the search needs an ADR and a new evaluation set committed before its run.
