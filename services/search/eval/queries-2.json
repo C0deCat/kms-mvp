@@ -1,0 +1,19 @@
+{
+  "about": "PW4 second evaluation set (EV-3, EV-4). Drafted by the agent after run 1, reviewed and approved by the user, and committed before the cut-off redesign and before the run; never used to tune.",
+  "profile": "owner",
+  "workspace": "campaign",
+  "bar": { "top": 3, "passes": 4 },
+  "descriptions": [
+    { "id": "E6", "q": "Герои третьи сутки почти не спят и валятся с ног — чем это им грозит?", "targets": ["campaign/pdf/rest/196"], "topic": "exhaustion", "direction": "ru->en" },
+    { "id": "E7", "q": "Воин в тяжёлых доспехах лезет по мокрой скале — насколько это его замедлит?", "targets": ["campaign/pdf/rest/203"], "topic": "climbing", "direction": "ru->en" },
+    { "id": "E8", "q": "Как далеко персонаж может перепрыгнуть через расщелину с разбега?", "targets": ["campaign/pdf/rest/204"], "topic": "jumping", "direction": "ru->en" },
+    { "id": "E9", "q": "Someone tainted the village water and everyone who drank it feels weak", "targets": ["campaign/pdf/chronicle/58"], "topic": "poisoned well", "direction": "en->ru" },
+    { "id": "E10", "q": "Кто перевезёт отряд через реку после заката и сколько это стоит?", "targets": ["campaign/pdf/chronicle/150"], "topic": "night ferry", "direction": "ru->ru" }
+  ],
+  "checks": {
+    "irrelevant": { "q": "Какой тариф мобильной связи выбрать?" },
+    "closed": { "profile": "boris", "q": "A hidden lever drops the floor and the heroes fall into a pit", "forbidden": ["campaign/pdf/dmg/120", "campaign/pdf/dmg/124", "campaign/pdf/dmg/160", "campaign/pdf/dmg/200", "campaign/note/world/secret"], "book": "dmg" },
+    "switch": { "workspace": "one-shots", "q": "Как переплыть бурную реку?", "forbiddenPrefix": "campaign/" },
+    "textOnly": { "q": "short rest", "type": "pdf", "target": "campaign/pdf/rest/181" }
+  }
+}
