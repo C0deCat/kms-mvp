@@ -1,0 +1,114 @@
+{
+  "filler": [
+    "The Wayfarer's Notes",
+    "Read the section before continuing your journey.",
+    "Keep your place with the table of contents."
+  ],
+  "books": {
+    "rest": {
+      "title": "PHB 2024.pdf",
+      "pages": 384,
+      "toc": [
+        { "title": "Введение", "page": 1, "level": 1 },
+        { "title": "Правила отдыха", "page": 180, "level": 1 },
+        { "title": "Короткий отдых", "page": 181, "level": 2 },
+        { "title": "Отдых в дороге", "page": 182, "level": 3 },
+        { "title": "Длительный отдых", "page": 192, "level": 2 },
+        { "title": "Указатель", "page": 380, "level": 1 }
+      ],
+      "lang": "en",
+      "source": "Правила / PHB 2024.pdf",
+      "passages": [
+        { "page": 12, "heading": "The Rest of This Book", "lines": ["The rest of this book explains how to build a character", "and how adventurers explore, fight and grow in power."] },
+        { "page": 181, "heading": "Short Rest", "tags": ["rules"], "lines": ["During a short rest, adventurers can bind their wounds", "and check their equipment before continuing."] },
+        { "page": 182, "heading": "Resting on the Road", "tags": ["rules", "travel"], "lines": ["A party that stops beside the road keeps one member on watch;", "the stop ends early if travellers or beasts come close."] },
+        { "page": 192, "heading": "Long Rest", "tags": ["rules"], "lines": ["A long rest is at least eight hours of sleep and light activity.", "When it ends, characters regain all lost hit points.", "An hour of fighting or walking interrupts it."] },
+        { "page": 201, "heading": "Falling", "tags": ["rules"], "lines": ["At the end of a fall a creature takes 1d6 bludgeoning damage", "for every 10 feet it fell, to a maximum of 20d6,", "and it lands prone unless it avoids all of that damage."] },
+        { "page": 202, "heading": "Suffocating", "tags": ["rules"], "lines": ["A creature can hold its breath for 1 + its Constitution modifier", "minutes, but never less than 30 seconds. When it runs out of breath,", "it drops to 0 hit points at the end of its next turn."] },
+        { "page": 205, "heading": "Travel Pace", "tags": ["rules", "travel"], "lines": ["A group moving at a fast pace covers more ground each day", "but is less likely to notice threats along the way.", "Marching more than eight hours a day risks exhaustion."] },
+        { "page": 208, "heading": "Vision and Light", "tags": ["rules"], "lines": ["In dim light creatures have disadvantage on checks that rely on sight.", "Darkness blinds a creature unless it has darkvision or a light source."] },
+        { "page": 215, "heading": "Food and Water", "tags": ["rules", "travel"], "lines": ["A character needs one pound of food and a gallon of water each day;", "going without them for too long leads to exhaustion."] },
+        { "page": 230, "heading": "Underwater Combat", "tags": ["rules"], "lines": ["Fighting underwater imposes disadvantage on most weapon attacks", "unless the attacker has a swimming speed."] }
+      ]
+    },
+    "dmg": {
+      "title": "DMG 2024.pdf",
+      "pages": 320,
+      "toc": [
+        { "title": "Введение", "page": 1, "level": 1 },
+        { "title": "Создание приключений", "page": 24, "level": 1 },
+        { "title": "Ловушки", "page": 120, "level": 1 },
+        { "title": "Сокровища", "page": 200, "level": 1 },
+        { "title": "Указатель", "page": 316, "level": 1 }
+      ],
+      "lang": "en",
+      "source": "Правила / DMG 2024.pdf",
+      "passages": [
+        { "page": 120, "heading": "Collapsing Roof", "tags": ["rules"], "lines": ["A tripwire knocks out the ceiling supports of the corridor.", "Everyone beneath takes 4d10 bludgeoning damage and is buried."] },
+        { "page": 124, "heading": "Poison Needle", "tags": ["rules"], "lines": ["A needle hidden in a lock pricks the hand that picks it,", "dealing poison damage unless the trap is found and disarmed."] },
+        { "page": 200, "heading": "Treasure Hoards", "lines": ["A dragon's hoard mixes coins, gems and art objects", "with one or two magic items rolled on the treasure tables."] }
+      ]
+    },
+    "chronicle": {
+      "title": "Хроники Вейрмута · книга мастера.pdf",
+      "pages": 212,
+      "toc": [
+        { "title": "Введение", "page": 1, "level": 1 },
+        { "title": "Глава 1", "page": 8, "level": 1 },
+        { "title": "Сцены главы 1", "page": 10, "level": 2 },
+        { "title": "Заметки мастера 1", "page": 12, "level": 3 },
+        { "title": "Глава 2", "page": 24, "level": 1 },
+        { "title": "Сцены главы 2", "page": 26, "level": 2 },
+        { "title": "Заметки мастера 2", "page": 28, "level": 3 },
+        { "title": "Глава 3", "page": 40, "level": 1 },
+        { "title": "Сцены главы 3", "page": 42, "level": 2 },
+        { "title": "Заметки мастера 3", "page": 44, "level": 3 },
+        { "title": "Глава 4", "page": 56, "level": 1 },
+        { "title": "Сцены главы 4", "page": 58, "level": 2 },
+        { "title": "Заметки мастера 4", "page": 60, "level": 3 },
+        { "title": "Глава 5", "page": 72, "level": 1 },
+        { "title": "Сцены главы 5", "page": 74, "level": 2 },
+        { "title": "Ловушки опор", "page": 76, "level": 3 },
+        { "title": "Глава 6", "page": 88, "level": 1 },
+        { "title": "Сцены главы 6", "page": 90, "level": 2 },
+        { "title": "Заметки мастера 6", "page": 92, "level": 3 },
+        { "title": "Глава 7", "page": 104, "level": 1 },
+        { "title": "Сцены главы 7", "page": 106, "level": 2 },
+        { "title": "Заметки мастера 7", "page": 108, "level": 3 },
+        { "title": "Глава 8", "page": 120, "level": 1 },
+        { "title": "Сцены главы 8", "page": 122, "level": 2 },
+        { "title": "Заметки мастера 8", "page": 124, "level": 3 },
+        { "title": "Глава 9", "page": 136, "level": 1 },
+        { "title": "Сцены главы 9", "page": 138, "level": 2 },
+        { "title": "Заметки мастера 9", "page": 140, "level": 3 },
+        { "title": "Глава 10", "page": 152, "level": 1 },
+        { "title": "Сцены главы 10", "page": 154, "level": 2 },
+        { "title": "Заметки мастера 10", "page": 156, "level": 3 },
+        { "title": "Глава 11", "page": 168, "level": 1 },
+        { "title": "Сцены главы 11", "page": 170, "level": 2 },
+        { "title": "Заметки мастера 11", "page": 172, "level": 3 },
+        { "title": "Глава 12", "page": 184, "level": 1 },
+        { "title": "Сцены главы 12", "page": 186, "level": 2 },
+        { "title": "Заметки мастера 12", "page": 188, "level": 3 },
+        { "title": "Указатель", "page": 210, "level": 1 }
+      ],
+      "lang": "ru",
+      "source": "Хроники Вейрмута · книга мастера.pdf",
+      "passages": [
+        { "page": 42, "heading": "Соляной рынок", "tags": ["travel"], "lines": ["На рынке у Соляных ворот торгуют рыбой, солью и слухами.", "Торговцы знают, кто из стражи берёт взятки."] },
+        { "page": 76, "heading": "Ловушки опор", "lines": ["Старые опоры штольни под архивом подпилены контрабандистами.", "Если отряд заденет растяжку, свод обрушится на всех внутри."] },
+        { "page": 106, "heading": "Туман над гаванью", "tags": ["travel"], "lines": ["Каждую третью ночь с моря приходит туман, и маяк гаснет.", "В тумане корабли садятся на мель у Северной переправы."] }
+      ]
+    }
+  },
+  "libraries": {
+    "campaign": {
+      "rest": "owner",
+      "dmg": "owner",
+      "chronicle": "members"
+    },
+    "one-shots": {
+      "rest": "members"
+    }
+  }
+}

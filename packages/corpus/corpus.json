@@ -1,0 +1,807 @@
+{
+ "version": 1,
+ "fragments": [
+  {
+   "id": "campaign/audio/audio",
+   "workspace": "campaign",
+   "type": "audio",
+   "title": "Сессия 14 · аудиозапись",
+   "text": "Короткий отдых у Соляных ворот.",
+   "lang": "ru",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "travel"
+   ],
+   "origin": {
+    "kind": "audio",
+    "material": "audio",
+    "anchor": "Короткий отдых у Соляных ворот."
+   },
+   "label": "Расшифровка · 00:24:12"
+  },
+  {
+   "id": "campaign/note/chronicle",
+   "workspace": "campaign",
+   "type": "pages",
+   "title": "Хроника кампании",
+   "text": "Отряд добрался до Соляных ворот к закату.",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "note",
+    "material": "chronicle",
+    "anchor": "Отряд добрался до Соляных ворот к закату."
+   }
+  },
+  {
+   "id": "campaign/note/guilds",
+   "workspace": "campaign",
+   "type": "pages",
+   "title": "Гильдии и ордена",
+   "text": "",
+   "lang": "ru",
+   "readers": [
+    "owner"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "note",
+    "material": "guilds",
+    "anchor": "Гильдии и ордена"
+   }
+  },
+  {
+   "id": "campaign/note/house-rules",
+   "workspace": "campaign",
+   "type": "pages",
+   "title": "Отдых в пути",
+   "text": "Короткий отдых в пути длится полчаса, если отряд остаётся на дороге.",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "note",
+    "material": "house-rules",
+    "anchor": "Короткий отдых в пути длится полчаса, если отряд остаётся на дороге."
+   },
+   "source": "Правила / Домашние правила",
+   "houseRule": true,
+   "replaces": {
+    "fragment": "campaign/pdf/rest/181",
+    "book": "rest",
+    "page": 181,
+    "mark": "Short Rest",
+    "label": "PHB 2024 с. 181 · Short Rest"
+   }
+  },
+  {
+   "id": "campaign/note/lower-city",
+   "workspace": "campaign",
+   "type": "pages",
+   "title": "Нижний город",
+   "text": "Нижний город тянется вдоль гавани под Соляными воротами. Ночью улицы обходит стража, а в трактире «Сухой якорь» продают карты старых штолен.",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "note",
+    "material": "lower-city",
+    "anchor": "Нижний город тянется вдоль гавани под Соляными воротами. Ночью улицы обходит стража, а в трактире «Сухой якорь» продают карты старых штолен."
+   }
+  },
+  {
+   "id": "campaign/note/players",
+   "workspace": "campaign",
+   "type": "pages",
+   "title": "Персонажи игроков",
+   "text": "",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "note",
+    "material": "players",
+    "anchor": "Персонажи игроков"
+   }
+  },
+  {
+   "id": "campaign/note/rules",
+   "workspace": "campaign",
+   "type": "pages",
+   "title": "Правила",
+   "text": "",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "note",
+    "material": "rules",
+    "anchor": "Правила"
+   }
+  },
+  {
+   "id": "campaign/note/session-14",
+   "workspace": "campaign",
+   "type": "pages",
+   "title": "Сессия 14 · Затопленный архив",
+   "text": "Сцены Спуск в затопленный архив. НПС События Сюжетные зацепки",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "note",
+    "material": "session-14",
+    "anchor": "Сцены"
+   }
+  },
+  {
+   "id": "campaign/note/world",
+   "workspace": "campaign",
+   "type": "pages",
+   "title": "Мир Вейрмута",
+   "text": "Вейрмут стоит у моря. Соляные ворота ведут в Нижний город.",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "note",
+    "material": "world",
+    "anchor": "Вейрмут стоит у моря."
+   }
+  },
+  {
+   "id": "campaign/note/world/secret",
+   "workspace": "campaign",
+   "type": "pages",
+   "title": "Мир Вейрмута",
+   "text": "Тайный ход под архивом.",
+   "lang": "ru",
+   "readers": [
+    "owner"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "note",
+    "material": "world",
+    "anchor": "Тайный ход под архивом."
+   }
+  },
+  {
+   "id": "campaign/pdf/chronicle/106",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Туман над гаванью",
+   "text": "Туман над гаванью. Каждую третью ночь с моря приходит туман, и маяк гаснет. В тумане корабли садятся на мель у Северной переправы.",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [
+    "travel"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "chronicle",
+    "page": 106,
+    "anchor": "Туман над гаванью"
+   },
+   "source": "Хроники Вейрмута · книга мастера.pdf"
+  },
+  {
+   "id": "campaign/pdf/chronicle/42",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Соляной рынок",
+   "text": "Соляной рынок. На рынке у Соляных ворот торгуют рыбой, солью и слухами. Торговцы знают, кто из стражи берёт взятки.",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [
+    "travel"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "chronicle",
+    "page": 42,
+    "anchor": "Соляной рынок"
+   },
+   "source": "Хроники Вейрмута · книга мастера.pdf"
+  },
+  {
+   "id": "campaign/pdf/chronicle/76",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Ловушки опор",
+   "text": "Ловушки опор. Старые опоры штольни под архивом подпилены контрабандистами. Если отряд заденет растяжку, свод обрушится на всех внутри.",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "pdf",
+    "book": "chronicle",
+    "page": 76,
+    "anchor": "Ловушки опор"
+   },
+   "source": "Хроники Вейрмута · книга мастера.pdf"
+  },
+  {
+   "id": "campaign/pdf/dmg/120",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Collapsing Roof",
+   "text": "Collapsing Roof. A tripwire knocks out the ceiling supports of the corridor. Everyone beneath takes 4d10 bludgeoning damage and is buried.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "dmg",
+    "page": 120,
+    "anchor": "Collapsing Roof"
+   },
+   "source": "Правила / DMG 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/dmg/124",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Poison Needle",
+   "text": "Poison Needle. A needle hidden in a lock pricks the hand that picks it, dealing poison damage unless the trap is found and disarmed.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "dmg",
+    "page": 124,
+    "anchor": "Poison Needle"
+   },
+   "source": "Правила / DMG 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/dmg/200",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Treasure Hoards",
+   "text": "Treasure Hoards. A dragon's hoard mixes coins, gems and art objects with one or two magic items rolled on the treasure tables.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "pdf",
+    "book": "dmg",
+    "page": 200,
+    "anchor": "Treasure Hoards"
+   },
+   "source": "Правила / DMG 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/rest/12",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "The Rest of This Book",
+   "text": "The Rest of This Book. The rest of this book explains how to build a character and how adventurers explore, fight and grow in power.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 12,
+    "anchor": "The Rest of This Book"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/rest/181",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Short Rest",
+   "text": "Short Rest. During a short rest, adventurers can bind their wounds and check their equipment before continuing.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 181,
+    "anchor": "Short Rest"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/rest/182",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Resting on the Road",
+   "text": "Resting on the Road. A party that stops beside the road keeps one member on watch; the stop ends early if travellers or beasts come close.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules",
+    "travel"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 182,
+    "anchor": "Resting on the Road"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/rest/192",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Long Rest",
+   "text": "Long Rest. A long rest is at least eight hours of sleep and light activity. When it ends, characters regain all lost hit points. An hour of fighting or walking interrupts it.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 192,
+    "anchor": "Long Rest"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/rest/201",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Falling",
+   "text": "Falling. At the end of a fall a creature takes 1d6 bludgeoning damage for every 10 feet it fell, to a maximum of 20d6, and it lands prone unless it avoids all of that damage.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 201,
+    "anchor": "Falling"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/rest/202",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Suffocating",
+   "text": "Suffocating. A creature can hold its breath for 1 + its Constitution modifier minutes, but never less than 30 seconds. When it runs out of breath, it drops to 0 hit points at the end of its next turn.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 202,
+    "anchor": "Suffocating"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/rest/205",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Travel Pace",
+   "text": "Travel Pace. A group moving at a fast pace covers more ground each day but is less likely to notice threats along the way. Marching more than eight hours a day risks exhaustion.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules",
+    "travel"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 205,
+    "anchor": "Travel Pace"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/rest/208",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Vision and Light",
+   "text": "Vision and Light. In dim light creatures have disadvantage on checks that rely on sight. Darkness blinds a creature unless it has darkvision or a light source.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 208,
+    "anchor": "Vision and Light"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/rest/215",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Food and Water",
+   "text": "Food and Water. A character needs one pound of food and a gallon of water each day; going without them for too long leads to exhaustion.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules",
+    "travel"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 215,
+    "anchor": "Food and Water"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "campaign/pdf/rest/230",
+   "workspace": "campaign",
+   "type": "pdf",
+   "title": "Underwater Combat",
+   "text": "Underwater Combat. Fighting underwater imposes disadvantage on most weapon attacks unless the attacker has a swimming speed.",
+   "lang": "en",
+   "readers": [
+    "owner"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 230,
+    "anchor": "Underwater Combat"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "campaign/record/encounters",
+   "workspace": "campaign",
+   "type": "databases",
+   "title": "Стоянки на дороге",
+   "text": "Короткий отдых разрешён в укрытии.",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [
+    "travel"
+   ],
+   "origin": {
+    "kind": "record",
+    "material": "encounters",
+    "anchor": "Короткий отдых разрешён в укрытии."
+   },
+   "label": "Запись базы"
+  },
+  {
+   "id": "campaign/record/locations",
+   "workspace": "campaign",
+   "type": "databases",
+   "title": "Соляные ворота",
+   "text": "Короткий отдых у ворот прерывается при смене караула.",
+   "lang": "ru",
+   "readers": [
+    "owner",
+    "boris",
+    "anya"
+   ],
+   "tags": [
+    "travel"
+   ],
+   "origin": {
+    "kind": "record",
+    "material": "locations",
+    "anchor": "Короткий отдых у ворот прерывается при смене караула."
+   },
+   "label": "Запись базы"
+  },
+  {
+   "id": "one-shots/pdf/rest/12",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "The Rest of This Book",
+   "text": "The Rest of This Book. The rest of this book explains how to build a character and how adventurers explore, fight and grow in power.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 12,
+    "anchor": "The Rest of This Book"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "one-shots/pdf/rest/181",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Short Rest",
+   "text": "Short Rest. During a short rest, adventurers can bind their wounds and check their equipment before continuing.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 181,
+    "anchor": "Short Rest"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "one-shots/pdf/rest/182",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Resting on the Road",
+   "text": "Resting on the Road. A party that stops beside the road keeps one member on watch; the stop ends early if travellers or beasts come close.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [
+    "rules",
+    "travel"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 182,
+    "anchor": "Resting on the Road"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "one-shots/pdf/rest/192",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Long Rest",
+   "text": "Long Rest. A long rest is at least eight hours of sleep and light activity. When it ends, characters regain all lost hit points. An hour of fighting or walking interrupts it.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 192,
+    "anchor": "Long Rest"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "one-shots/pdf/rest/201",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Falling",
+   "text": "Falling. At the end of a fall a creature takes 1d6 bludgeoning damage for every 10 feet it fell, to a maximum of 20d6, and it lands prone unless it avoids all of that damage.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 201,
+    "anchor": "Falling"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "one-shots/pdf/rest/202",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Suffocating",
+   "text": "Suffocating. A creature can hold its breath for 1 + its Constitution modifier minutes, but never less than 30 seconds. When it runs out of breath, it drops to 0 hit points at the end of its next turn.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 202,
+    "anchor": "Suffocating"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "one-shots/pdf/rest/205",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Travel Pace",
+   "text": "Travel Pace. A group moving at a fast pace covers more ground each day but is less likely to notice threats along the way. Marching more than eight hours a day risks exhaustion.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [
+    "rules",
+    "travel"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 205,
+    "anchor": "Travel Pace"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "one-shots/pdf/rest/208",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Vision and Light",
+   "text": "Vision and Light. In dim light creatures have disadvantage on checks that rely on sight. Darkness blinds a creature unless it has darkvision or a light source.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 208,
+    "anchor": "Vision and Light"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "one-shots/pdf/rest/215",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Food and Water",
+   "text": "Food and Water. A character needs one pound of food and a gallon of water each day; going without them for too long leads to exhaustion.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [
+    "rules",
+    "travel"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 215,
+    "anchor": "Food and Water"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  },
+  {
+   "id": "one-shots/pdf/rest/230",
+   "workspace": "one-shots",
+   "type": "pdf",
+   "title": "Underwater Combat",
+   "text": "Underwater Combat. Fighting underwater imposes disadvantage on most weapon attacks unless the attacker has a swimming speed.",
+   "lang": "en",
+   "readers": [
+    "owner",
+    "anya"
+   ],
+   "tags": [
+    "rules"
+   ],
+   "origin": {
+    "kind": "pdf",
+    "book": "rest",
+    "page": 230,
+    "anchor": "Underwater Combat"
+   },
+   "source": "Правила / PHB 2024.pdf"
+  }
+ ]
+}

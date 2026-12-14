@@ -1,0 +1,11 @@
+{
+  "name": "@kms/corpus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The PW4 demo corpus: PDF page text shared by the prototype and the search service, and the exported fragments.",
+  "exports": {
+    "./books.json": "./books.json",
+    "./pdf": "./src/pdf.ts"
+  }
+}

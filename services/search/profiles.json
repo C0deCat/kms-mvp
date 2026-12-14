@@ -1,0 +1,7 @@
+{
+  "profiles": {
+    "owner": { "name": "Вика", "workspaces": { "campaign": "owner", "one-shots": "owner" } },
+    "boris": { "name": "Борис Ким", "workspaces": { "campaign": "member" } },
+    "anya": { "name": "Аня", "workspaces": { "campaign": "member", "one-shots": "member" } }
+  }
+}

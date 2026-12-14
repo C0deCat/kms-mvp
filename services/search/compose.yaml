@@ -1,0 +1,20 @@
+# PostgreSQL 17 with pgvector for the PW4 search service (ADR 0075). Local demo credentials only.
+name: kms-search
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: kms
+      POSTGRES_PASSWORD: kms
+      POSTGRES_DB: kms
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - kms-search-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kms -d kms"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  kms-search-db:

@@ -1,4 +1,5 @@
 import type { AccountId, FragmentComment, SearchHit } from '@kms/contracts';
+import { bookBytes as buildBook, books } from '@kms/corpus/pdf';
 import { accounts, type Database, type StoredWorkspace } from './seed';
 
 import { ocrLanguage, ocrProjection, ocrText } from './files';
@@ -8,51 +9,16 @@ export const restPassage =
   'Short Rest. During a short rest, adventurers can bind their wounds and check their equipment before continuing.';
 const restRule = 'Короткий отдых в пути длится полчаса, если отряд остаётся на дороге.';
 const words = { ru: 'короткий отдых', en: 'short rest' };
+/** Title, page count and contents of the demo PDFs come from the shared corpus data (PW4-02). */
+const bookMeta = (id: 'rest' | 'dmg' | 'chronicle') => ({
+  title: books[id].title,
+  pages: books[id].pages,
+  toc: books[id].toc,
+});
 export const demoBooks = {
-  rest: {
-    title: 'PHB 2024.pdf',
-    pages: 384,
-    toc: [
-      { title: 'Введение', page: 1, level: 1 },
-      { title: 'Правила отдыха', page: 180, level: 1 },
-      { title: 'Короткий отдых', page: 181, level: 2 },
-      { title: 'Отдых в дороге', page: 182, level: 3 },
-      { title: 'Длительный отдых', page: 192, level: 2 },
-      { title: 'Указатель', page: 380, level: 1 },
-    ],
-  },
-  dmg: {
-    title: 'DMG 2024.pdf',
-    pages: 320,
-    toc: [
-      { title: 'Введение', page: 1, level: 1 },
-      { title: 'Создание приключений', page: 24, level: 1 },
-      { title: 'Ловушки', page: 120, level: 1 },
-      { title: 'Сокровища', page: 200, level: 1 },
-      { title: 'Указатель', page: 316, level: 1 },
-    ],
-  },
-  chronicle: {
-    title: 'Хроники Вейрмута · книга мастера.pdf',
-    pages: 212,
-    toc: [
-      { title: 'Введение', page: 1, level: 1 },
-      ...Array.from({ length: 12 }, (_, index) => [
-        { title: 'Глава ' + (index + 1), page: 8 + index * 16, level: 1 },
-        {
-          title: 'Сцены главы ' + (index + 1),
-          page: 10 + index * 16,
-          level: 2,
-        },
-        {
-          title: index === 4 ? 'Ловушки опор' : 'Заметки мастера ' + (index + 1),
-          page: 12 + index * 16,
-          level: 3,
-        },
-      ]).flat(),
-      { title: 'Указатель', page: 210, level: 1 },
-    ],
-  },
+  rest: bookMeta('rest'),
+  dmg: bookMeta('dmg'),
+  chronicle: bookMeta('chronicle'),
 };
 
 export type BookId = keyof typeof demoBooks;
@@ -311,64 +277,7 @@ export function externalHits(query: string, ai: boolean) {
   return hits.flatMap((hit) => match(hit, query, ai));
 }
 
-/** Build an original fixture with a text layer so PDF.js can extract the matching passage. */
+/** Build an original fixture with a text layer from the shared corpus data (PW4-02). */
 export function bookBytes(book: BookId) {
-  const { pages } = demoBooks[book];
-  const objects = [
-    '<< /Type /Catalog /Pages 2 0 R >>',
-    '<< /Type /Pages /Count ' +
-      pages +
-      ' /Kids [' +
-      Array.from({ length: pages }, (_, i) => 4 + i * 2 + ' 0 R').join(' ') +
-      '] >>',
-    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
-  ];
-  for (let page = 1; page <= pages; page++) {
-    const passage =
-      book === 'rest' && page === 181
-        ? [
-            'Short Rest',
-            'During a short rest, adventurers can bind their wounds',
-            'and check their equipment before continuing.',
-          ]
-        : [
-            "The Wayfarer's Notes",
-            'Read the section before continuing your journey.',
-            'Keep your place with the table of contents.',
-          ];
-    const contents =
-      'BT /F1 25 Tf 60 750 Td (' +
-      passage[0] +
-      ') Tj 0 -42 Td /F1 14 Tf (' +
-      passage[1] +
-      ') Tj 0 -22 Td (' +
-      passage[2] +
-      ') Tj ET BT /F1 11 Tf 295 42 Td (' +
-      page +
-      ') Tj ET';
-    objects.push(
-      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents ' +
-        (3 + page * 2) +
-        ' 0 R >>',
-      '<< /Length ' + contents.length + ' >>\nstream\n' + contents + '\nendstream',
-    );
-  }
-  let file = '%PDF-1.4\n';
-  const offsets = objects.map((body, index) => {
-    const offset = file.length;
-    file += index + 1 + ' 0 obj\n' + body + '\nendobj\n';
-    return offset;
-  });
-  const index = file.length;
-  file +=
-    'xref\n0 ' +
-    (objects.length + 1) +
-    '\n0000000000 65535 f \n' +
-    offsets.map((offset) => String(offset).padStart(10, '0') + ' 00000 n \n').join('') +
-    'trailer\n<< /Size ' +
-    (objects.length + 1) +
-    ' /Root 1 0 R >>\nstartxref\n' +
-    index +
-    '\n%%EOF\n';
-  return new TextEncoder().encode(file);
+  return buildBook(book, demoBooks[book].pages);
 }

@@ -1,6 +1,7 @@
 import { accountId, apiError, type AccountId, type ApiFailure } from '@kms/contracts';
 import type { z } from 'zod';
 import { parseScenario, scenarioAccount } from './scenarios';
+import { serviceMode, servicePath } from './service';
 
 const storage = 'kms-demo-account';
 export const draftKey = (workspaceId: string) =>
@@ -40,7 +41,39 @@ type RequestOptions = {
   signal?: AbortSignal;
 };
 
+/** The profile the search service has signed in, so a changed account signs in again (ADR 0077). */
+let serviceProfile: string | undefined;
+
+async function signInToService(account?: AccountId) {
+  serviceProfile = undefined;
+  if (!account) return;
+  const response = await fetch('/api/search-session', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ profile: account }),
+  });
+  if (response.ok) serviceProfile = account;
+}
+
 async function send(url: string, options: RequestOptions = {}) {
+  if (!serviceMode || !servicePath(url)) return sendLocal(url, options);
+  const account = getAccount();
+  if (serviceProfile !== account) await signInToService(account);
+  const response = await sendLocal(url, options);
+  if (response.status !== 401) return response;
+  // The service restarted or the session expired: sign in once more and repeat the request.
+  await signInToService(account);
+  return sendLocal(url, options);
+}
+
+/** Read an error body; a non-JSON answer, such as the proxy's when the service is down, is offline. */
+async function failureOf(response: Response) {
+  const payload: unknown = await response.json().catch(() => undefined);
+  const parsed = apiError.safeParse(payload);
+  return new ApiError(parsed.success ? parsed.data : { code: 'offline' });
+}
+
+async function sendLocal(url: string, options: RequestOptions = {}) {
   const headers = new Headers();
   const account = getAccount();
   if (account) {
@@ -72,14 +105,14 @@ export async function request<T>(
   options?: RequestOptions,
 ): Promise<T> {
   const response = await send(url, options);
+  if (!response.ok) throw await failureOf(response);
   const payload = response.status === 204 ? undefined : await response.json();
-  if (!response.ok) throw new ApiError(apiError.parse(payload));
   return result.parse(payload);
 }
 
 export async function requestPdf(url: string, signal: AbortSignal) {
   const response = await send(url, { signal });
-  if (!response.ok) throw new ApiError(apiError.parse(await response.json()));
+  if (!response.ok) throw await failureOf(response);
   return new Uint8Array(await response.arrayBuffer());
 }
 

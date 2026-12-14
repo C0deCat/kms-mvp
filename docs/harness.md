@@ -20,6 +20,7 @@ The structure of the project's context harness: where each kind of knowledge liv
 | `eslint.config.mjs` | Lint rules for the catalog, prototype, and browser tests. | `npm run lint`. |
 | `tsconfig.prototype.json` | TypeScript configuration for the prototype, contracts, and browser tests. | `npm run typecheck`. |
 | `apps/web/*` | The desktop prototype, its routes, and its browser mock service. | Vite build, type checking, and Playwright. |
+| `packages/corpus/*` | The PW4 search corpus: the PDF books, the shared PDF generator and the fragments exported from the prototype seed, see [ADR 0075](decisions/0075-search-service-stack.md). | `npm run corpus:check`, pytest `test_corpus.py`, and Vitest `apps/web/test/books.test.ts`. |
 | `packages/contracts/*` | Mock API schemas and their inferred types. | Type checking and Vitest. |
 | `packages/ui/*` | TypeScript, styles, tests, and build scripts for the [KMS Catalog](design-system/kms-catalog.md). | TypeScript, lint, Vitest, and the workbench check of generated files. |
 | `services/search/*` | The PW4 search service: FastAPI API, embedder, indexer, evaluation sets and tests, see [ADR 0075](decisions/0075-search-service-stack.md). | pytest in `services/search/tests`. |

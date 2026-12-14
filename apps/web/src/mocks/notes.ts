@@ -3,6 +3,13 @@ import { canOpenBoard } from './boards';
 import { canReadBook } from './discovery';
 import { effectiveFileAccess, type StoredFile } from './files';
 import { accounts, type Database, type StoredWorkspace } from './seed';
+import { serviceMode } from '../service';
+
+/**
+ * Seed text that only the PW4 search corpus and service mode use. The prototype keeps «Нижний город»
+ * empty, because S03-S12 opens it as the empty note. The corpus builder switches this on.
+ */
+export const serviceSeed = { text: serviceMode };
 
 type StoredNote = {
   owner: AccountId;
@@ -110,7 +117,17 @@ export function readNote(db: Database, workspace: StoredWorkspace, id: string): 
           target: 'lower-city',
         },
       ];
-    if (id === 'lower-city') initial.parent = 'world';
+    if (id === 'lower-city') {
+      initial.parent = 'world';
+      // PW4 scenario 1 opens this note from search and checks its text against the result card.
+      if (serviceSeed.text)
+        initial.blocks.push(
+          block(
+            'about',
+            'Нижний город тянется вдоль гавани под Соляными воротами. Ночью улицы обходит стража, а в трактире «Сухой якорь» продают карты старых штолен.',
+          ),
+        );
+    }
     if (id === 'guilds') Object.assign(initial, { parent: 'world', access: 'private' });
     if (id === 'house-rules') {
       initial.parent = 'rules';

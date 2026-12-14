@@ -3,7 +3,11 @@ import { createRequire } from 'node:module';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig({
+/** `--mode service` (apps/web/.env.service) sends the search routes to the search service (ADR 0074). */
+const serviceRoutes =
+  '^/api/(search-session|workspaces/[^/]+/(search|search-access|references|pdf/[^/?]+(/content|/comments)?)([?].*)?$)';
+
+export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     {
@@ -19,4 +23,8 @@ export default defineConfig({
       },
     },
   ],
-});
+  server:
+    mode === 'service'
+      ? { proxy: { [serviceRoutes]: { target: process.env.KMS_SEARCH_URL ?? 'http://127.0.0.1:8010' } } }
+      : undefined,
+}));

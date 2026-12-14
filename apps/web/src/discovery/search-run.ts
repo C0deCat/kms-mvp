@@ -228,7 +228,7 @@ export function useSearchRun(workspace: string, q: string, restored?: SearchResu
           local: {
             ...results.local,
             results: results.local.results
-              .filter((hit) => hit.uploadedFile ? allowedFiles.includes(hit.id) : hit.type !== 'pdf' || allowedPdfs.includes(hit.id))
+              .filter((hit) => hit.uploadedFile ? allowedFiles.includes(hit.id) : hit.type !== 'pdf' || allowedPdfs.includes(hit.book ?? hit.id))
               .map((hit) =>
                 hit.replacement?.kind === 'pdf' && !allowedPdfs.includes(hit.replacement.target)
                   ? { ...hit, replaces: undefined, replacement: undefined }

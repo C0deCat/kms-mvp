@@ -1,0 +1,75 @@
+{
+ "results": [
+  {
+   "id": "campaign/note/house-rules",
+   "type": "pages",
+   "title": "Отдых в пути",
+   "excerpt": "Короткий отдых в пути длится полчаса, если отряд остаётся на дороге.",
+   "match": "exact",
+   "lang": "ru",
+   "tags": [
+    "rules"
+   ],
+   "tag": "rules",
+   "mark": "Короткий отдых",
+   "score": 0.4761,
+   "source": "Правила / Домашние правила",
+   "material": "house-rules",
+   "houseRule": true,
+   "replaces": "PHB 2024 с. 181 · Short Rest",
+   "replacement": {
+    "target": "rest",
+    "page": 181,
+    "mark": "Short Rest",
+    "kind": "pdf"
+   }
+  },
+  {
+   "id": "campaign/audio/audio",
+   "type": "audio",
+   "title": "Сессия 14 · аудиозапись",
+   "excerpt": "Короткий отдых у Соляных ворот.",
+   "match": "exact",
+   "lang": "ru",
+   "tags": [
+    "travel"
+   ],
+   "tag": "travel",
+   "mark": "Короткий отдых",
+   "score": 0.5016,
+   "material": "audio"
+  },
+  {
+   "id": "campaign/record/encounters",
+   "type": "databases",
+   "title": "Стоянки на дороге",
+   "excerpt": "Короткий отдых разрешён в укрытии.",
+   "match": "exact",
+   "lang": "ru",
+   "tags": [
+    "travel"
+   ],
+   "tag": "travel",
+   "mark": "Короткий отдых",
+   "score": 0.5016,
+   "material": "encounters"
+  },
+  {
+   "id": "campaign/record/locations",
+   "type": "databases",
+   "title": "Соляные ворота",
+   "excerpt": "Короткий отдых у ворот прерывается при смене караула.",
+   "match": "exact",
+   "lang": "ru",
+   "tags": [
+    "travel"
+   ],
+   "tag": "travel",
+   "mark": "Короткий отдых",
+   "score": 0.4491,
+   "material": "locations"
+  }
+ ],
+ "ai": "available",
+ "references": false
+}

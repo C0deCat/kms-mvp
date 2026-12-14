@@ -98,23 +98,54 @@ Open questions: none. The user decided Q1 to Q4 (store, model and weight deliver
 
 - [x] Survey, model smoke run, requirements, ADRs 0074 to 0077.
 - [x] Agreement of this record (user, 2026-12-14).
-- [ ] Corpus package and shared PDF data.
-- [ ] Service: schema, indexer, embedder, search, access, PDF and sign-in.
-- [ ] Client service mode: handler split, proxy, session, AI notice.
-- [ ] pytest, Vitest and service e2e in Chromium and Firefox. Prototype regression.
-- [ ] Tuning, then the evaluation run.
-- [ ] Guide, journal, test map and [report materials](../../reports/pw4/README.md).
+- [x] Corpus package and shared PDF data.
+- [x] Service: schema, indexer, embedder, search, access, PDF and sign-in.
+- [x] Client service mode: handler split, proxy, session, AI notice.
+- [x] pytest, Vitest and service e2e in Chromium and Firefox. Prototype regression.
+- [x] Tuning, then the evaluation run. EV-1 failed: 1 of 5 targets in the top three.
+- [x] Guide, journal, test map and [report materials](../../reports/pw4/README.md).
+- [ ] The author's review: EV-1, the error analysis, the journal's manual-changes section and the conclusions.
 
 ## Current State
 
-Branch `main`. Latest verified commit `43f4bc6`, the baseline. A Python environment is scaffolded in `services/search/`, and `intfloat/multilingual-e5-base` at revision `d128750597153bb5987e10b1c3493a34e5a4502a` loads on CPU in 2.8 s with 768-dimension vectors. The pgvector image `pgvector/pgvector:pg17` is pulled.
+Branch `main`. Latest verified commit `d5e6c28`. The PW4 implementation commit follows it. The service, the corpus package and the client service mode are built and run from the [search service guide](../../development/search-service.md). Checks on the working tree of that commit:
+
+- pytest: 23 passed, the real-model tests included.
+- Vitest: 12 passed. Typecheck, lint and the docs validator are clean.
+- Service e2e: 22 passed in Chromium and Firefox.
+- Prototype e2e: 347 passed in Chromium and Firefox, after the fix in the Decision Log's regression entry.
+
+The formal evaluation run is in the [evaluation report](../../reports/pw4/evaluation.md).
+- **EV-1 fails:** 1 of 5 targets in the top three, with the cut-off at similarity ≥ 0.75 and z ≥ 2.20.
+- **EV-2:** the checks pass except both translation directions.
+- The thresholds were not changed after the run.
 
 ## Decision Log
 
 - 2026-12-14. User: PostgreSQL with pgvector in Docker, `multilingual-e5-base` with weights downloaded once from Hugging Face into a gitignored cache, a demo sign-in cookie for server-defined profiles, and an evaluation bar of 4 of 5 in the top three. Recorded in ADRs 0075 to 0077.
 - 2026-12-14. The user agreed the record and its five assumptions: a separate service mode; only search, PDF originals and references move to the service; `references: false`; recovery copy in the AI notice; seed text for «Нижний город» and new PDF passages. ADR 0074 is accepted.
+- 2026-12-14. Tuning, recorded in ADR 0076. Margin over the median could not separate the tuning set: «правила дорожного движения…» scored 0.826 against the title-only note «Правила». Title-only fragments are now left to text search, and the second floor is a z-score.
+  - With zero kept noise required, the best cut-off gave 6 of 9 tuning targets in the top three. The objective now weighs hits and noise equally: 8 of 9 targets, one near-topic result kept («Стоянки на дороге» for a road-rules query).
+  - Chosen: similarity ≥ 0.73 and z ≥ 2.00. The evaluation set was not run before this choice.
+- 2026-12-14. Diagnostic cycle (LLM journal J-4).
+  - In service mode, scenario 3's example query returned nothing.
+  - Its English target Short Rest scored 0.775 and sat fourth, behind Russian notes.
+  - On the tuning set, fragments in the query's language averaged 0.02 to 0.07 higher. Centring similarities per language before the z-score fixed the ranking: 9 of 9 tuning targets ranked first.
+  - Re-tuned on the tuning set only: similarity ≥ 0.75 and z ≥ 2.20, 8 of 9 targets, no noise. The example query was used only as the check: Short Rest is then the only result, at z 2.57.
+  - Caveat: a pytest check had earlier shown E1 of the evaluation set missing. The same bias explains it, and this fix was not tuned on E1.
+- 2026-12-14. Service e2e harness (LLM journal J-8):
+  - Tests stop and restart the real API and embedder processes instead of mocking routes.
+  - A test-only switch `KMS_TEST_SLOW_QUERY` makes the API answer one query 6 s late, for S07-S1 and S07-S3.
+  - The servers start from the venv's Python, so a stop does not orphan them.
+  - Each test first starts any server that a previous worker took down with it.
+- 2026-12-14. Prototype regression (J-10). The body text added to «Нижний город» under assumption 5 broke three S03-S12 tests in both browsers: they open that note as the empty note. The text is now added only in service mode and in the corpus build. The prototype keeps the note empty, and its tests stay unchanged.
+- 2026-12-14. Formal evaluation run (J-9). EV-1 fails, 1 of 5:
+  - Ranked by z with no cut-off, the targets of E1, E2, E4 and E5 would be in the top three. E3 would be fifth.
+  - The cut-off removed E1 (similarity 0.749) and E2 and E4 (z 1.68 and 1.87).
+  - The result stands. What to change, if anything, is the author's decision, and any change needs a new evaluation set.
 - 2026-12-14. Smoke run before agreement: relevant pairs scored 0.78 to 0.81 and unrelated ones 0.72 to 0.75. The cut-off therefore needs calibration and is not a fixed constant (ADR 0076).
+
 
 ## Next Step
 
-Agree this record with the user. Then commit it, and build the corpus package.
+The author reviews the EV-1 failure and the factual [error analysis](../../reports/pw4/evaluation.md#error-analysis), fills the journal's manual-changes section, and writes the conclusions. A change to the cut-off or the corpus after this run needs a new ADR and a new evaluation set committed before its run.

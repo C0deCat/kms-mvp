@@ -9,6 +9,7 @@ import { copy } from './copy';
 import { pdfPath, resultsAnchor, searchAddress, type SearchState } from './location';
 import { useOpenSettings, useSettingsSection } from '../settings/location';
 import { forgetSearch, rememberSearch, takeSearch, useSearchRun } from './search-run';
+import { serviceMode } from '../service';
 
 const types = [undefined, ...resultType.options];
 const icons = ['', 'page', 'database', 'pdf', 'audio', 'board', 'externalLink'];
@@ -62,7 +63,8 @@ export function WorkspaceSearch({
   }, [settings, noticeKey]);
   const local = results?.local.results ?? [];
   const references = results?.references ?? [];
-  const tagged = (hits: SearchHit[]) => hits.filter((hit) => !state.tag || hit.tag === state.tag);
+  const tagged = (hits: SearchHit[]) =>
+    hits.filter((hit) => !state.tag || (hit.tags ? hit.tags.includes(state.tag) : hit.tag === state.tag));
   const all = tagged([...local, ...references]);
   const orderedLocal = tagged(local).sort((a, b) => {
     const priority = Number(!!b.houseRule) - Number(!!a.houseRule);
@@ -98,12 +100,12 @@ export function WorkspaceSearch({
       ? address(recordingPath(workspace.id, hit.id))
       : address(materialPath(workspace.id, 'files'), { file: hit.id });
     if (hit.type === 'pdf')
-      return address(pdfPath(workspace.id, hit.id), {
+      return address(pdfPath(workspace.id, hit.book ?? hit.id), {
         page: String(hit.page ?? 1),
         from: returnUrl,
         ...(hit.mark ? { mark: hit.mark } : {}),
       });
-    return address(materialPath(workspace.id, hit.id), { from: returnUrl }) + '#material-passage';
+    return address(materialPath(workspace.id, hit.material ?? hit.id), { from: returnUrl }) + '#material-passage';
   }
 
   function openResult(event: MouseEvent<HTMLLIElement>, key: string) {
@@ -209,7 +211,16 @@ export function WorkspaceSearch({
           </Button>
         )}
       </div>
-      {editor && ai && ai !== 'available' && (
+      {serviceMode && ai && ai !== 'available' && (
+        // The service names why the model is off; the notice gives the real recovery step (PW4-08).
+        <Notice tone="warning" title={text.ai}>
+          <p>{text.recovery[results?.local.aiReason ?? 'not-configured']}</p>
+          <Button variant="text" onClick={run.rerun}>
+            {text.retry}
+          </Button>
+        </Notice>
+      )}
+      {!serviceMode && editor && ai && ai !== 'available' && (
         <Notice tone="warning" title={text.ai}>
           <Button variant="text" hasPopup="dialog" onClick={() => openSettings('ai')}>
             {text.connect}

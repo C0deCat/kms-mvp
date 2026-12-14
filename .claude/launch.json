@@ -19,6 +19,19 @@
         "8793"
       ],
       "port": 8793
+    },
+    {
+      "name": "web-service",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "apps/web",
+        "--port",
+        "8794",
+        "--mode",
+        "service"
+      ],
+      "port": 8794
     }
   ]
 }

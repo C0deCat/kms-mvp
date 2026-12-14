@@ -6,6 +6,8 @@ const baseURL = 'http://127.0.0.1:' + port;
 
 export default defineConfig({
   testDir: '.',
+  // Service-mode tests have their own config and servers (ADR 0074).
+  testIgnore: 'service/**',
   workers: 2,
   outputDir: '../../test-results/e2e',
   reporter: [

@@ -23,11 +23,22 @@
     "test:ui": "vitest run packages/ui/test",
     "web": "npm run dev -w @kms/web --",
     "web:build": "npm run ui:build && npm run build -w @kms/web",
+    "web:service": "npm run dev -w @kms/web -- --mode service",
+    "search:db": "docker compose -f services/search/compose.yaml up -d --wait",
+    "search:fetch-model": "uv run --project services/search kms-search fetch-model",
+    "search:model": "uv run --project services/search kms-search embedder",
+    "search:index": "uv run --project services/search kms-search index",
+    "search:serve": "uv run --project services/search kms-search serve --demo-signin",
+    "search:eval": "uv run --project services/search kms-search eval",
+    "test:search": "uv run --project services/search pytest services/search/tests",
+    "test:service": "npm run ui:build && playwright test -c tests/e2e/service/playwright.config.ts",
     "typecheck": "npm run ui:typecheck && tsc -p tsconfig.prototype.json",
     "test:e2e": "npm run ui:build && playwright test -c tests/e2e/playwright.config.ts",
     "e2e:matrix": "node scripts/e2e-matrix.mjs",
     "test:unit": "vitest run packages/ui/test packages/contracts/test apps/web/test",
-    "fixtures:notion": "node scripts/build-notion-fixtures.mjs"
+    "fixtures:notion": "node scripts/build-notion-fixtures.mjs",
+    "corpus:build": "esbuild packages/corpus/build.ts --bundle --platform=node --format=esm --outfile=test-results/corpus-build.mjs --log-level=warning && node test-results/corpus-build.mjs",
+    "corpus:check": "esbuild packages/corpus/build.ts --bundle --platform=node --format=esm --outfile=test-results/corpus-build.mjs --log-level=warning && node test-results/corpus-build.mjs --check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -53,7 +64,8 @@
   "workspaces": [
     "apps/web",
     "packages/ui",
-    "packages/contracts"
+    "packages/contracts",
+    "packages/corpus"
   ],
   "msw": {
     "workerDirectory": [

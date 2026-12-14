@@ -9,6 +9,7 @@
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",
     "@kms/contracts": "*",
+    "@kms/corpus": "*",
     "@kms/ui": "*",
     "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-router": "^1.170.46",

@@ -23,10 +23,13 @@ US-12 needs search by a described situation, and S07-S8 needs it across Russian 
   - `available` otherwise
 
   Text search always answers.
-- **Cut-off.** A semantic candidate is kept only when its similarity clears an absolute floor and its margin over the median similarity of the workspace's readable fragments clears a second floor.
-  - Both floors are tuned only on `services/search/eval/tuning.json`.
-  - That file shares no query with the evaluation set or the assignment's examples.
-  - The values are recorded in this service's settings and in the evaluation report.
+- **Cut-off.** A semantic candidate is kept only when its similarity clears an absolute floor and its z-score clears a second floor.
+  - The z-score is taken among the passages of the workspace that the caller can read, after centring each similarity on the mean of its fragment's language.
+  - Centring is needed because e5 scores a passage in the query's own language 0.02 to 0.07 higher across the board. A language group with fewer than three passages uses the overall mean.
+  - Kept candidates rank by that z-score. Fragments with no text, such as an empty page, are left to title search.
+  - `kms-search tune` sets both floors by grid search on `services/search/eval/tuning.json` only. That file shares no query with the evaluation set or the assignment's examples.
+  - The objective is the number of targets in the top three minus the number of results kept for irrelevant queries.
+  - The values on 2026-12-14 were similarity ≥ 0.75 and z ≥ 2.20. The tuning set then gave 8 of 9 targets in the top three and no result kept across five irrelevant queries. They live in `kms_search/config.py`, and the evaluation report repeats them.
 - **Evaluation.**
   - Five new situation descriptions on several topics, with their target fragment IDs, are committed in `services/search/eval/queries.json` before the run.
   - The bar is a target in the top three for at least 4 of 5.
@@ -41,5 +44,5 @@ US-12 needs search by a described situation, and S07-S8 needs it across Russian 
 ## Consequences
 
 - The first set-up downloads about 1.1 GB of weights and a CPU build of PyTorch.
-- e5 similarities fall in a narrow band, about 0.72 to 0.82 in the smoke run, so the margin rule matters more than the absolute floor.
+- e5 similarities fall in a narrow band, about 0.72 to 0.89 here, so the z-score rule does most of the work and the absolute floor only guards degenerate cases.
 - Changing the model or revision makes the index stale until `kms-search index --rebuild`.

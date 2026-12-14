@@ -23,6 +23,12 @@ export const searchHit = z.object({
   mark: z.string().optional(),
   lang: z.enum(['en', 'ru']).optional(),
   tag: z.string().optional(),
+  /** Service mode (ADR 0074): every tag of the fragment, the PDF book and the page or record it opens. */
+  tags: z.array(z.string()).optional(),
+  book: z.string().optional(),
+  material: z.string().optional(),
+  /** Cosine similarity to the query, when the model ranked the fragment. */
+  score: z.number().optional(),
   page: z.number().optional(),
   replacedBy: z.string().optional(),
   replaces: z.string().optional(),
@@ -43,6 +49,8 @@ export const searchResponse = z.object({
   results: z.array(searchHit),
   suggested: z.string().optional(),
   ai: z.enum(['available', 'missing', 'failed']),
+  /** Why semantic search is off, so the notice can name the recovery step (PW4-08). */
+  aiReason: z.enum(['not-configured', 'unreachable', 'timeout', 'error', 'index-stale']).optional(),
   references: z.boolean(),
 });
 export const referenceResults = z.array(searchHit);

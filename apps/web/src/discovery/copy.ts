@@ -52,6 +52,17 @@ export const copy = {
     meaning: 'Проверьте написание или опишите ситуацию своими словами.',
     ai: 'Поиск по смыслу и на другом языке недоступен',
     connect: 'Подключить ключ',
+    recovery: {
+      'not-configured':
+        'Модель поиска не настроена. Текстовый поиск работает. Укажите KMS_EMBEDDER_URL и перезапустите сервис поиска.',
+      unreachable:
+        'Модель поиска не отвечает. Текстовый поиск работает. Запустите её командой npm run search:model и повторите поиск.',
+      timeout:
+        'Модель поиска не ответила вовремя. Текстовый поиск работает. Повторите поиск через несколько секунд.',
+      error: 'Модель поиска вернула ошибку. Текстовый поиск работает. Перезапустите её командой npm run search:model.',
+      'index-stale':
+        'Индекс построен другой моделью. Текстовый поиск работает. Пересоберите его командой npm run search:index -- --rebuild.',
+    },
     down: 'Справочник 5etools не отвечает',
     retry: 'Повторить',
     retrying: 'Повторяем…',
@@ -120,6 +131,16 @@ export const copy = {
     meaning: 'Check the spelling or describe the situation in your own words.',
     ai: 'Search by meaning and across languages is unavailable',
     connect: 'Connect a key',
+    recovery: {
+      'not-configured':
+        'The search model is not configured. Text search still works. Set KMS_EMBEDDER_URL and restart the search service.',
+      unreachable:
+        'The search model is not responding. Text search still works. Start it with npm run search:model and search again.',
+      timeout: 'The search model did not answer in time. Text search still works. Search again in a few seconds.',
+      error: 'The search model returned an error. Text search still works. Restart it with npm run search:model.',
+      'index-stale':
+        'The index was built with another model. Text search still works. Rebuild it with npm run search:index -- --rebuild.',
+    },
     down: 'Reference service 5etools is not responding',
     retry: 'Retry',
     retrying: 'Retrying…',
