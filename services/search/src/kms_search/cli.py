@@ -19,7 +19,8 @@ def main(argv: list[str] | None = None) -> None:
     serve.add_argument("--port", type=int, default=8010)
     serve.add_argument("--demo-signin", action="store_true", help="allow the local demo sign-in (ADR 0077)")
     commands.add_parser("tune", help="report the semantic cut-off on eval/tuning.json")
-    evaluate = commands.add_parser("eval", help="run eval/queries.json and write the evaluation report")
+    evaluate = commands.add_parser("eval", help="run an evaluation set and write its report")
+    evaluate.add_argument("--set", dest="query_set", default="queries.json", help="file in services/search/eval")
     evaluate.add_argument("--out", default=None)
     args = parser.parse_args(argv)
 
@@ -65,7 +66,7 @@ def main(argv: list[str] | None = None) -> None:
     elif args.command == "eval":
         from .evaluate import evaluate
 
-        evaluate(args.out)
+        evaluate(args.out, args.query_set)
 
 
 if __name__ == "__main__":

@@ -83,7 +83,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0075](0075-search-service-stack.md) | Build the search service on FastAPI and PostgreSQL with pgvector | Accepted |
 | [0076](0076-embedding-model-and-evaluation.md) | Use multilingual-e5-base in a local embedder and evaluate it before release | Accepted |
 | [0077](0077-search-service-demo-profiles.md) | Identify search service callers by a demo sign-in cookie | Accepted |
-| [0078](0078-semantic-cut-off-gate-and-band.md) | Keep semantic results by a gate and a band on the z-score | Proposed |
+| [0078](0078-semantic-cut-off-gate-and-band.md) | Keep semantic results by a gate, a band and a similarity floor | Accepted |
 
 ## Writing an ADR
 

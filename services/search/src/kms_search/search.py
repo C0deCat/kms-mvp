@@ -46,6 +46,18 @@ ORDER BY embedding <=> %(vector)s, id
 """
 
 
+def keep(candidates: list[dict], gate: float, floor: float, band: float, minimum: float) -> set[str]:
+    """ADR 0078: nothing unless the best z clears the gate; then every candidate within the band below it
+    that also clears the z floor and the similarity floor."""
+    if not candidates:
+        return set()
+    top = max(c["z"] for c in candidates)
+    if top < gate:
+        return set()
+    bar = max(floor, top - band)
+    return {c["id"] for c in candidates if c["z"] >= bar and c["similarity"] >= minimum}
+
+
 def query_language(text: str) -> str:
     cyrillic = len(re.findall(r"[а-яё]", text.lower()))
     latin = len(re.findall(r"[a-z]", text.lower()))
@@ -147,9 +159,10 @@ def search(
             for row, offset in zip(rows, centred):
                 similarity = float(row[-1])
                 z = offset / spread if spread else 0.0
-                fragment = _row(row) | {"similarity": similarity, "z": z}
-                fragment["kept"] = similarity >= config.semantic_min and z >= config.semantic_z
-                candidates.append(fragment)
+                candidates.append(_row(row) | {"similarity": similarity, "z": z})
+            kept = keep(candidates, config.semantic_gate, config.semantic_z, config.semantic_band, config.semantic_min)
+            for fragment in candidates:
+                fragment["kept"] = fragment["id"] in kept
     except EmbedderError as error:
         ai = "missing" if error.reason == "not-configured" else "failed"
         reason = error.reason

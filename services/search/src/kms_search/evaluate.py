@@ -4,15 +4,16 @@ from __future__ import annotations
 
 import datetime as dt
 import os
+import subprocess
 import time
 from pathlib import Path
 from urllib.parse import quote
 
-from .config import ROOT, SERVICE, settings
+from .config import ROOT, SEMANTIC_LIMIT, SERVICE, settings
 from .corpus import Books, Profiles, load_json
 from .db import connect, meta
 from .embedder import Embedder
-from .search import search
+from .search import keep, search
 
 
 def _context():
@@ -20,51 +21,69 @@ def _context():
     return connect(), Books(config.books), Profiles(config.profiles)
 
 
+def _steps(start: float, stop: float, step: float) -> list[float]:
+    return [round(start + i * step, 2) for i in range(int(round((stop - start) / step)) + 1)]
+
+
 def tune() -> None:
-    """Grid-search both floors for the most hits in the top three minus results kept for irrelevant queries,
-    then the fewest extra results kept for relevant ones."""
+    """Grid-search the gate, z floor, band and similarity floor of ADR 0078 for the most targets in the top three minus results
+    kept for irrelevant queries, then the fewest extra results kept for relevant ones."""
     connection, books, profiles = _context()
     data = load_json(SERVICE / "eval/tuning.json")
     runs = []
     for item in data["queries"]:
         outcome = search(connection, books, profiles, data["profile"], data["workspace"], item["q"])
-        runs.append((item, outcome.semantic))
-    best = None
-    for min_step in range(140, 181):  # 0.700 .. 0.900
-        minimum = min_step / 200
-        for z_step in range(20, 71):  # 1.00 .. 3.50
-            margin = z_step / 20
-            noise = hits = extra = 0
-            for item, candidates in runs:
-                kept = [c["id"] for c in sorted(candidates, key=lambda c: -c["z"]) if c["similarity"] >= minimum and c["z"] >= margin]
-                if not item["relevant"]:
-                    noise += len(kept)
-                else:
-                    hits += sum(1 for target in item["relevant"] if target in kept[:3])
-                    extra += sum(1 for c in kept if c not in item["relevant"])
-            key = (hits - noise, -extra)
-            if best is None or key > best[0]:
-                best = (key, [(minimum, margin)])
-            elif key == best[0]:
-                best[1].append((minimum, margin))
-    cells = best[1]
+        ranked = sorted(outcome.semantic, key=lambda c: -c["z"])
+        runs.append((item, ranked))
+
+    def score(gate: float, floor: float, band: float, minimum: float) -> tuple[int, int, int, int]:
+        noise = hits = extra = 0
+        for item, ranked in runs:
+            kept_ids = keep(ranked, gate, floor, band, minimum)
+            kept = [c["id"] for c in ranked if c["id"] in kept_ids][:SEMANTIC_LIMIT]
+            if not item["relevant"]:
+                noise += len(kept)
+            else:
+                hits += sum(1 for target in item["relevant"] if target in kept[:3])
+                extra += sum(1 for c in kept if c not in item["relevant"])
+        return hits - noise, -extra, hits, noise
+
+    best, cells = None, []
+    # A similarity floor of 0 means none: the search covers the rule with and without it.
+    for minimum in [0.0, *_steps(0.70, 0.80, 0.01)]:
+        for gate in _steps(1.0, 4.0, 0.05):
+            for floor in _steps(0.5, 3.0, 0.1):
+                if floor > gate:
+                    continue
+                for band in [*_steps(0.0, 1.0, 0.1), 1.5, 2.0, 3.0, 10.0]:
+                    key = score(gate, floor, band, minimum)[:2]
+                    if best is None or key > best:
+                        best, cells = key, [(minimum, gate, floor, band)]
+                    elif key == best:
+                        cells.append((minimum, gate, floor, band))
+    # The middle of the best region is the least sensitive choice: median similarity floor, gate, z floor, band.
+    def middle(values):
+        values = sorted(set(values))
+        return values[len(values) // 2]
+
+    minimum = middle(c[0] for c in cells)
+    gate = middle(c[1] for c in cells if c[0] == minimum)
+    floor = middle(c[2] for c in cells if c[:2] == (minimum, gate))
+    band = middle(c[3] for c in cells if c[:3] == (minimum, gate, floor))
+    _, _, hits, noise = score(gate, floor, band, minimum)
     relevant = sum(len(item["relevant"]) for item, _ in runs)
-    # The middle of the best region is the least sensitive choice.
-    mins = sorted({c[0] for c in cells})
-    minimum = mins[len(mins) // 2]
-    margins = sorted(c[1] for c in cells if c[0] == minimum)
-    margin = margins[len(margins) // 2]
-    noise = hits = 0
-    for item, candidates in runs:
-        kept = [c["id"] for c in sorted(candidates, key=lambda c: -c["z"]) if c["similarity"] >= minimum and c["z"] >= margin]
-        noise += 0 if item["relevant"] else len(kept)
-        hits += sum(1 for target in item["relevant"] if target in kept[:3])
-    print(f"best region: {len(cells)} cells; at the choice noise={noise} hits@3={hits}/{relevant}")
-    print(f"suggested SEMANTIC_MIN={minimum:.3f} SEMANTIC_Z={margin:.2f}")
-    for item, candidates in runs:
-        top = sorted(candidates, key=lambda c: -c["z"])[:3]
+    irrelevant = sum(1 for item, _ in runs if not item["relevant"])
+    print(
+        f"best region: {len(cells)} cells; similarity floors {sorted({c[0] for c in cells})}, "
+        f"gates {min(c[1] for c in cells):.2f}..{max(c[1] for c in cells):.2f}"
+    )
+    print(f"at the choice: hits@3={hits}/{relevant}, results kept for {irrelevant} irrelevant queries={noise}")
+    print(f"suggested SEMANTIC_MIN={minimum:.2f} SEMANTIC_GATE={gate:.2f} SEMANTIC_Z={floor:.2f} SEMANTIC_BAND={band:.2f}")
+    for item, ranked in runs:
+        kept_ids = keep(ranked, gate, floor, band, minimum)
+        top = ranked[:3]
         print(
-            f"- {item['q'][:48]:48} relevant={item['relevant'] or '-'} top: "
+            f"- {item['q'][:52]:52} relevant={item['relevant'] or '-'} kept={len(kept_ids)} top: "
             + ", ".join(f"{c['id'].split('/', 1)[1]} {c['similarity']:.3f}/z{c['z']:.2f}" for c in top)
         )
 
@@ -84,10 +103,36 @@ def _row(position: int, hit: dict, workspace: str) -> str:
     return f"| {position} | `{hit['id']}` | {hit['match']} | {score} | {excerpt} | `{_link(hit, workspace)}` |"
 
 
-def evaluate(out: str | None = None) -> None:
+# Each evaluation set with its acceptance rows, report title and default report.
+RUNS = {
+    "queries.json": ("EV-1", "EV-2", "PW4 Search Evaluation", "evaluation.md"),
+    "queries-2.json": ("EV-3", "EV-4", "PW4 Search Evaluation, Run 2", "evaluation-2.md"),
+}
+LANGUAGES = {"ru": "Russian", "en": "English"}
+
+
+def _targets(item: dict) -> list[str]:
+    return item.get("targets") or [item["target"]]
+
+
+def _position(ids: list[str], targets: list[str]) -> int | None:
+    found = [ids.index(target) + 1 for target in targets if target in ids]
+    return min(found) if found else None
+
+
+def _committed(path: Path) -> str:
+    result = subprocess.run(
+        ["git", "log", "-1", "--format=%h", "--", str(path)], cwd=ROOT, capture_output=True, text=True, check=False
+    )
+    return result.stdout.strip() or "uncommitted"
+
+
+def evaluate(out: str | None = None, query_set: str = "queries.json") -> None:
     connection, books, profiles = _context()
     config = settings()
-    data = load_json(SERVICE / "eval/queries.json")
+    path = SERVICE / "eval" / query_set
+    data = load_json(path)
+    ev_main, ev_checks, title, default_out = RUNS.get(query_set, ("EV-?", "EV-?", "PW4 Search Evaluation", f"evaluation-{path.stem}.md"))
     workspace, profile = data["workspace"], data["profile"]
     live = Embedder()
     identity = live.health()
@@ -95,23 +140,23 @@ def evaluate(out: str | None = None) -> None:
     off = Embedder(url="")
     down = Embedder(url="http://127.0.0.1:9")
     lines = [
-        "# PW4 Search Evaluation",
+        f"# {title}",
         "",
-        "The separate run with the real model (EV-1 and EV-2 of the [plan](../../plans/active/2026-12-14-pw4-working-search.md)).",
-        "`uv run kms-search eval` wrote this file. Do not edit the results by hand.",
+        f"The separate run with the real model ({ev_main} and {ev_checks} of the [plan](../../plans/active/2026-12-14-pw4-working-search.md)).",
+        f"`uv run kms-search eval --set {query_set}` wrote this file. Do not edit the results by hand.",
         "",
         "## Run",
         "",
         f"- Date: {dt.datetime.now().strftime('%Y-%m-%d %H:%M')} local time.",
         f"- Model: `{identity['model']}`, revision `{identity['revision']}`, {identity['dim']} dimensions, CPU.",
         f"- Index: built with `{built.get('model')}` revision `{built.get('revision', '')[:12]}`.",
-        f"- Cut-off: similarity ≥ {config.semantic_min:.3f} and z-score among the workspace's readable passages ≥ {config.semantic_z:.2f}, tuned on `eval/tuning.json` only.",
-        f"- Query set: `services/search/eval/queries.json`, committed in `d5e6c28` before tuning and before this run.",
+        f"- Cut-off (ADR 0078): semantic results only when the best z-score among the workspace's readable passages is ≥ {config.semantic_gate:.2f}; then every candidate with z ≥ max({config.semantic_z:.2f}, best − {config.semantic_band:.2f}) and similarity ≥ {config.semantic_min:.2f}. Tuned on `eval/tuning.json` only.",
+        f"- Query set: `services/search/eval/{query_set}`, last committed in `{_committed(path)}`, before tuning and before this run.",
         f"- Profile `{profile}`, workspace `{workspace}`. No keys or secrets are involved: the model runs locally.",
         "",
-        "## EV-1. Five New Situation Descriptions",
+        f"## {ev_main}. Five New Situation Descriptions",
         "",
-        f"Bar: the target in the top {data['bar']['top']} for at least {data['bar']['passes']} of {len(data['descriptions'])}.",
+        f"Bar: a target in the top {data['bar']['top']} for at least {data['bar']['passes']} of {len(data['descriptions'])}.",
         "",
     ]
     passes = 0
@@ -122,26 +167,27 @@ def evaluate(out: str | None = None) -> None:
         outcome = search(connection, books, profiles, profile, workspace, item["q"], embedder=live)
         elapsed = (time.perf_counter() - started) * 1000
         ids = [hit["id"] for hit in outcome.results]
-        position = ids.index(item["target"]) + 1 if item["target"] in ids else None
+        targets = _targets(item)
+        position = _position(ids, targets)
         passed = position is not None and position <= data["bar"]["top"]
         passes += passed
         plain = search(connection, books, profiles, profile, workspace, item["q"], embedder=off)
         plain_ids = [hit["id"] for hit in plain.results]
-        plain_position = plain_ids.index(item["target"]) + 1 if item["target"] in plain_ids else None
-        target_score = next((c for c in outcome.semantic if c["id"] == item["target"]), None)
+        plain_position = _position(plain_ids, targets)
+        target_score = max((c for c in outcome.semantic if c["id"] in targets), key=lambda c: c["z"], default=None)
         summary.append(
-            f"| {item['id']} | {item['topic']} | {item['direction']} | `{item['target']}` | "
+            f"| {item['id']} | {item['topic']} | {item['direction']} | {', '.join(f'`{t}`' for t in targets)} | "
             f"{position or 'not shown'} | {'pass' if passed else 'FAIL'} | "
             f"{target_score['similarity']:.3f} / z {target_score['z']:.2f} | {len(ids)} | {elapsed:.0f} ms |"
             if target_score
-            else f"| {item['id']} | {item['topic']} | {item['direction']} | `{item['target']}` | {position or 'not shown'} | "
+            else f"| {item['id']} | {item['topic']} | {item['direction']} | {', '.join(f'`{t}`' for t in targets)} | {position or 'not shown'} | "
             f"{'pass' if passed else 'FAIL'} | – | {len(ids)} | {elapsed:.0f} ms |"
         )
         comparisons.append(
             f"| {item['id']} | {position or 'not shown'} ({len(ids)} results, ai={outcome.ai}) | "
             f"{plain_position or 'not shown'} ({len(plain_ids)} results, ai={plain.ai}) |"
         )
-        detail = [f"### {item['id']}. {item['q']}", "", f"Target `{item['target']}`, position {position or 'not shown'}.", ""]
+        detail = [f"### {item['id']}. {item['q']}", "", f"Target {', '.join(f'`{t}`' for t in targets)}, position {position or 'not shown'}.", ""]
         detail += ["| # | Fragment | Match | Similarity | Excerpt | Link |", "| --- | --- | --- | --- | --- | --- |"]
         detail += [_row(i + 1, hit, workspace) for i, hit in enumerate(outcome.results[:5])] or ["| – | no results | | | | |"]
         nearest = ", ".join(
@@ -155,13 +201,13 @@ def evaluate(out: str | None = None) -> None:
         *summary,
         "",
         f"**Result: {passes} of {len(data['descriptions'])} in the top {data['bar']['top']}. "
-        f"EV-1 {'passes' if passes >= data['bar']['passes'] else 'FAILS'}.**",
+        f"{ev_main} {'passes' if passes >= data['bar']['passes'] else 'FAILS'}.**",
         "",
     ]
     for item in data["descriptions"]:
         lines += item.pop("detail")
     lines += [
-        "## EV-2. With and Without the Model",
+        f"## {ev_checks}. With and Without the Model",
         "",
         "The same descriptions with no embedder configured (`ai=missing`): text search only.",
         "",
@@ -169,7 +215,7 @@ def evaluate(out: str | None = None) -> None:
         "| --- | --- | --- |",
         *comparisons,
         "",
-        "## EV-2. Checks",
+        f"## {ev_checks}. Checks",
         "",
     ]
     checks = data["checks"]
@@ -181,13 +227,18 @@ def evaluate(out: str | None = None) -> None:
         + (f"Nearest fragment `{best['id']}` at {best['similarity']:.3f} / z {best['z']:.2f}, below the cut-off." if best and not best["kept"] else f"Nearest `{best['id'] if best else '-'}` was kept.")
         + (" PASS." if not irrelevant.results else " FAIL."),
     ]
-    by_id = {d["id"]: d for d in data["descriptions"]}
-    for label, ids in (("Russian → English", ["E1", "E2", "E4"]), ("English → Russian", ["E3"])):
+    # Translation directions come from each description's `direction`; same-language ones are not counted here.
+    directions: dict[str, list[dict]] = {}
+    for item in data["descriptions"]:
+        source, target_lang = item["direction"].split("->")
+        if source != target_lang:
+            directions.setdefault(f"{LANGUAGES[source]} → {LANGUAGES[target_lang]}", []).append(item)
+    for label, items in directions.items():
         found = []
-        for key in ids:
-            outcome = search(connection, books, profiles, profile, workspace, by_id[key]["q"], embedder=live)
-            hit = next((h for h in outcome.results if h["id"] == by_id[key]["target"]), None)
-            found.append(f"{key}: {hit['match'] if hit else 'not shown'}")
+        for item in items:
+            outcome = search(connection, books, profiles, profile, workspace, item["q"], embedder=live)
+            hit = next((h for h in outcome.results if h["id"] in _targets(item)), None)
+            found.append(f"{item['id']}: {hit['match'] if hit else 'not shown'}")
         ok = all("crossLanguage" in entry for entry in found)
         lines.append(f"- **{label}**: {', '.join(found)}. {'PASS' if ok else 'FAIL'}.")
 
@@ -243,6 +294,27 @@ def evaluate(out: str | None = None) -> None:
         f"({', '.join(f'`{i}`' for i in ids[:3]) or 'none'}), from the other workspace: {len(wrong)}, house rules: {len(rules)}. "
         f"{'PASS' if not wrong and not rules else 'FAIL'}. The browser side, where a late answer must not appear, is the service e2e test `S07-S1`."
     )
+    if query_set != "queries.json":
+        # Run 1's set is known since its run: shown for information only, never counted.
+        seen = load_json(SERVICE / "eval/queries.json")
+        lines += [
+            "",
+            "## Run 1 Set, Seen (Not Evidence)",
+            "",
+            "E1 to E5 were evaluated in run 1, so their results were known before this rule was chosen. "
+            "They are listed for comparison with the [run 1 report](evaluation.md) only and do not count toward any acceptance row.",
+            "",
+            "| ID | Target | Position with this rule | Results |",
+            "| --- | --- | --- | --- |",
+        ]
+        for item in seen["descriptions"]:
+            outcome = search(connection, books, profiles, seen["profile"], seen["workspace"], item["q"], embedder=live)
+            ids = [hit["id"] for hit in outcome.results]
+            position = _position(ids, _targets(item))
+            lines.append(
+                f"| {item['id']} | {', '.join(f'`{t}`' for t in _targets(item))} | "
+                f"{position or 'not shown'} | {len(ids)} |"
+            )
     lines += [
         "",
         "## Error Analysis",
@@ -252,10 +324,10 @@ def evaluate(out: str | None = None) -> None:
         "<!-- analysis -->",
         "",
     ]
-    target = Path(out) if out else ROOT / "docs/reports/pw4/evaluation.md"
+    target = Path(out) if out else ROOT / "docs/reports/pw4" / default_out
     previous = target.read_text(encoding="utf-8") if target.exists() else ""
     analysis = previous.split("<!-- analysis -->", 1)[1].strip() if "<!-- analysis -->" in previous else ""
     if analysis:
         lines[-1:] = [analysis, ""]
     target.write_text("\n".join(lines), encoding="utf-8")
-    print(f"EV-1: {passes}/{len(data['descriptions'])} in top {data['bar']['top']}; report: {target}")
+    print(f"{ev_main}: {passes}/{len(data['descriptions'])} in top {data['bar']['top']}; report: {target}")

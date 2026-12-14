@@ -23,7 +23,7 @@ US-12 needs search by a described situation, and S07-S8 needs it across Russian 
   - `available` otherwise
 
   Text search always answers.
-- **Cut-off.** A semantic candidate is kept only when its similarity clears an absolute floor and its z-score clears a second floor.
+- **Cut-off.** A semantic candidate is kept only when its similarity clears an absolute floor and its z-score clears a second floor. [ADR 0078](0078-semantic-cut-off-gate-and-band.md) replaces this rule after run 1 with a gate, a band and the similarity floor.
   - The z-score is taken among the passages of the workspace that the caller can read, after centring each similarity on the mean of its fragment's language.
   - Centring is needed because e5 scores a passage in the query's own language 0.02 to 0.07 higher across the board. A language group with fewer than three passages uses the overall mean.
   - Kept candidates rank by that z-score. Fragments with no text, such as an empty page, are left to title search.

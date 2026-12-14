@@ -13,11 +13,13 @@ MODEL_ID = "intfloat/multilingual-e5-base"
 MODEL_REVISION = "d128750597153bb5987e10b1c3493a34e5a4502a"
 MODEL_DIM = 768
 
-# Semantic cut-off (ADR 0076): tuned only on eval/tuning.json with `kms-search tune` on 2026-12-14:
-# z is taken after centring each similarity on its language mean; 8 of 9 relevant targets in the top three
-# and no result kept across five irrelevant queries.
+# Semantic cut-off (ADR 0078): a gate on the query's best z-score, a band below it and a similarity floor, on z
+# taken after centring each similarity on its language mean (ADR 0076). Tuned only on eval/tuning.json with
+# `kms-search tune` on 2026-12-14: 16 of 17 targets in the top three, 2 results kept across 10 irrelevant queries.
 SEMANTIC_MIN = 0.75
-SEMANTIC_Z = 2.2
+SEMANTIC_GATE = 2.25
+SEMANTIC_Z = 1.4
+SEMANTIC_BAND = 0.1
 SEMANTIC_LIMIT = 8
 
 
@@ -31,7 +33,9 @@ class Settings:
     profiles: Path
     demo_signin: bool
     semantic_min: float
+    semantic_gate: float
     semantic_z: float
+    semantic_band: float
     models: Path
 
 
@@ -47,6 +51,8 @@ def settings() -> Settings:
         profiles=Path(env("KMS_PROFILES", str(SERVICE / "profiles.json"))),
         demo_signin=env("KMS_DEMO_SIGNIN", "0") == "1",
         semantic_min=float(env("KMS_SEMANTIC_MIN", str(SEMANTIC_MIN))),
+        semantic_gate=float(env("KMS_SEMANTIC_GATE", str(SEMANTIC_GATE))),
         semantic_z=float(env("KMS_SEMANTIC_Z", str(SEMANTIC_Z))),
+        semantic_band=float(env("KMS_SEMANTIC_BAND", str(SEMANTIC_BAND))),
         models=Path(env("KMS_MODELS", str(SERVICE / ".models"))),
     )

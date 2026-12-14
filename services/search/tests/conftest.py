@@ -57,8 +57,11 @@ def _ensure_database():
 
 @pytest.fixture(autouse=True)
 def fake_scale(monkeypatch):
-    """The absolute floor is calibrated for e5 similarities; the fake's scale is lower, so only the z rule applies."""
+    """The tuned cut-off fits e5 scores. The fake embedder keeps one fixed rule: every candidate with z ≥ 2.2."""
     monkeypatch.setenv("KMS_SEMANTIC_MIN", "0")
+    monkeypatch.setenv("KMS_SEMANTIC_GATE", "2.2")
+    monkeypatch.setenv("KMS_SEMANTIC_Z", "2.2")
+    monkeypatch.setenv("KMS_SEMANTIC_BAND", "10")
 
 
 @pytest.fixture
@@ -102,7 +105,8 @@ def indexed(connection, corpus, fake, books, profiles):
 @pytest.fixture
 def real(connection, corpus, books, profiles, monkeypatch):
     """The real embedder process, when it runs; these tests are skipped otherwise."""
-    monkeypatch.delenv("KMS_SEMANTIC_MIN")
+    for name in ("KMS_SEMANTIC_MIN", "KMS_SEMANTIC_GATE", "KMS_SEMANTIC_Z", "KMS_SEMANTIC_BAND"):
+        monkeypatch.delenv(name)
     embedder = Embedder()
     try:
         embedder.health()

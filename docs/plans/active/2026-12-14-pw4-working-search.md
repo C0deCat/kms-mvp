@@ -148,6 +148,13 @@ The formal evaluation run is in the [evaluation report](../../reports/pw4/evalua
   - The cut-off removed E1 (similarity 0.749) and E2 and E4 (z 1.68 and 1.87).
   - The result stands. What to change, if anything, is the author's decision, and any change needs a new evaluation set.
 - 2026-12-14. After run 1 the user chose to redesign the cut-off and evaluate again cleanly. The agent drafts a second set of 5 descriptions on new passages, the user reviews it, and it is committed before any redesign. The tuning set is extended and committed before tuning. The new rule is a gate on the best z-score and a band below it, with no absolute similarity floor (ADR 0078). Run 1 stays in the record as failed.
+- 2026-12-14. Second tuning (ADR 0078), on the extended tuning set only (17 relevant, 10 irrelevant):
+  - The planned gate and band without a similarity floor scored 13 targets in the top three with 1 noise result (objective 12). The run 1 rule scored 16 and 3 (13), and the gate and band with the 0.75 floor scored 16 and 2 (14).
+  - The user chose to follow the tuning set: similarity ≥ 0.75, gate 2.25, z floor 1.40, band 0.10.
+  - Proposed and not done: adding E1 to E5 to the tuning data, which TUNE-2 forbids.
+- 2026-12-14. Regression on the new rule:
+  - pytest 23 passed, Vitest 12, typecheck and lint clean, service e2e 22 passed.
+  - Prototype e2e: 346 passed and 1 failed. S13-S1 in Firefox crashed inside the axe check while an evaluation dry run loaded the machine. Rerun alone with `--repeat-each=2`, screen 13 in Firefox passed 14 of 14.
 - 2026-12-14. Smoke run before agreement: relevant pairs scored 0.78 to 0.81 and unrelated ones 0.72 to 0.75. The cut-off therefore needs calibration and is not a fixed constant (ADR 0076).
 
 

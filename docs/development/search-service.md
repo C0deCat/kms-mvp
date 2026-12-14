@@ -66,7 +66,7 @@ Run these from the repository root.
    npm run search:model
    ```
 
-7. Build the index. The first run embeds all 38 fragments. Later runs embed only fragments whose text changed and delete removed ones. If the model or its revision changes, the indexer stops and asks for `--rebuild`, which re-embeds everything.
+7. Build the index. The first run embeds all 53 fragments. Later runs embed only fragments whose text changed and delete removed ones. If the model or its revision changes, the indexer stops and asks for `--rebuild`, which re-embeds everything.
 
    ```powershell
    npm run search:index
@@ -118,7 +118,7 @@ To see it, stop the embedder terminal, search, start it again with `npm run sear
 | --- | --- |
 | `npm run test:search` | pytest in `services/search/tests`, on database `kms_test`. Most tests use a fake bag-of-words embedder. The tests marked as real-model tests are skipped unless the embedder is up on port 8011. |
 | `npm run test:service` | Playwright in service mode, Chromium and Firefox, on database `kms_e2e`. It starts its own embedder (port 8021) and API (port 8020) and stops them at the end. The tests stop and restart the embedder and the API themselves. |
-| `npm run search:eval` | The separate real-model run. It writes [the evaluation report](../reports/pw4/evaluation.md). It needs the embedder on port 8011 and the index built. |
+| `npm run search:eval` | The separate real-model run. Without options it runs set 1 and writes [the run 1 report](../reports/pw4/evaluation.md). `npm run search:eval -- --set queries-2.json` runs set 2 and writes `docs/reports/pw4/evaluation-2.md`. It needs the embedder on port 8011 and the index built. |
 | `npm run test:e2e`, `npm run test:unit`, `npm run typecheck`, `npm run lint` | The prototype regression and the unit tests, unchanged. |
 
 The [test map](../reports/pw4/test-map.md) lists which tests used the real model.
@@ -133,7 +133,7 @@ The API, indexer and evaluation read these environment variables. The defaults f
 | `KMS_EMBEDDER_URL` | `http://127.0.0.1:8011` | Embedder. Empty means no model (`ai=missing`). |
 | `KMS_EMBEDDER_TIMEOUT` | `3` | Seconds before a query embedding counts as failed. |
 | `KMS_DEMO_SIGNIN` | `0` | `1` allows the demo sign-in. `serve --demo-signin` sets it. |
-| `KMS_SEMANTIC_MIN`, `KMS_SEMANTIC_Z` | `0.75`, `2.2` | Cut-off for semantic results, tuned on `services/search/eval/tuning.json`. |
+| `KMS_SEMANTIC_MIN`, `KMS_SEMANTIC_GATE`, `KMS_SEMANTIC_Z`, `KMS_SEMANTIC_BAND` | `0.75`, `2.25`, `1.4`, `0.1` | Cut-off for semantic results ([ADR 0078](../decisions/0078-semantic-cut-off-gate-and-band.md)): similarity floor, gate on the best z-score, z floor and band. Tuned on `services/search/eval/tuning.json`. |
 | `KMS_CORPUS`, `KMS_BOOKS`, `KMS_PROFILES`, `KMS_MODELS` | repository paths | Corpus, PDF books, profiles and the model cache. |
 
 ## Limits of the Demonstration
