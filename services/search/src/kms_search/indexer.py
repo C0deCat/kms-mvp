@@ -7,7 +7,8 @@ import json
 import numpy as np
 import psycopg
 
-from .corpus import content_hash, embedding_text
+from .config import INDEX_FORMAT
+from .corpus import content_hash, digest, embedding_text
 from .db import meta
 from .embedder import Embedder
 
@@ -54,9 +55,16 @@ def seed_comments(connection: psycopg.Connection, books, profiles) -> None:
 
 def index(connection: psycopg.Connection, fragments: list[dict], embedder: Embedder, rebuild: bool = False) -> dict:
     """Returns counts of what changed, so a repeated load can show it created no copies."""
-    identity = embedder.health()
+    with connection.transaction():
+        return _build(connection, fragments, embedder, rebuild)
+
+
+def _build(connection, fragments, embedder, rebuild):
+    identity = dict(embedder.health(), format=INDEX_FORMAT)
     current = meta(connection)
     model_changed = current.get("model") != identity["model"] or current.get("revision") != identity["revision"]
+    if current and current.get("format") != INDEX_FORMAT and not rebuild:
+        raise SystemExit("Index format changed. Run: kms-search index --rebuild")
     if model_changed and current and not rebuild:
         raise SystemExit(
             f"The index was built with {current.get('model')}@{current.get('revision', '')[:7]}, "
@@ -64,7 +72,9 @@ def index(connection: psycopg.Connection, fragments: list[dict], embedder: Embed
         )
     ids = [fragment["id"] for fragment in fragments]
     removed = connection.execute("DELETE FROM fragments WHERE NOT (id = ANY(%s)) RETURNING id", (ids,)).fetchall()
-    existing = dict(connection.execute("SELECT id, embedded_hash FROM fragments").fetchall())
+    existing = {row[0]: row[1:] for row in connection.execute(
+        "SELECT id, embedded_hash, translated_hash FROM fragments"
+    )}
     upserted = 0
     for fragment in fragments:
         extra = {key: fragment[key] for key in ("source", "label", "houseRule", "replaces") if key in fragment}
@@ -90,23 +100,35 @@ def index(connection: psycopg.Connection, fragments: list[dict], embedder: Embed
             ),
         )
         upserted += 1
-    stale = [
-        fragment
-        for fragment in fragments
-        if rebuild or model_changed or existing.get(fragment["id"]) != content_hash(fragment)
-    ]
-    for start in range(0, len(stale), 32):
-        batch = stale[start : start + 32]
-        result = embedder.embed([embedding_text(item) for item in batch], "passage", timeout=300)
-        for fragment, vector in zip(batch, result["vectors"]):
+    changed = set()
+    jobs = []
+    for fragment in fragments:
+        key = fragment["id"]
+        original, translated = existing.get(key, (None, None))
+        text = embedding_text(fragment)
+        if rebuild or original != digest(text):
+            jobs.append((key, text, False))
+        translation = fragment.get("translation")
+        if translation and (rebuild or translated != digest(translation)):
+            jobs.append((key, translation, True))
+        elif not translation and translated:
+            connection.execute("UPDATE fragments SET translated_embedding=NULL, translated_hash=NULL WHERE id=%s", (key,))
+    for start in range(0, len(jobs), 32):
+        batch = jobs[start : start + 32]
+        result = embedder.embed([text for _, text, _ in batch], "passage", timeout=300)
+        if any(result[k] != identity[k] for k in ("model", "revision", "dim")):
+            raise ValueError("Embedder changed during indexing")
+        for (key, text, translated), vector in zip(batch, result["vectors"], strict=True):
+            changed.add(key)
             connection.execute(
-                "UPDATE fragments SET embedding = %s, embedded_hash = %s WHERE id = %s",
-                (np.array(vector, dtype=np.float32), content_hash(fragment), fragment["id"]),
+                "UPDATE fragments SET translated_embedding=%s, translated_hash=%s WHERE id=%s" if translated else
+                "UPDATE fragments SET embedding=%s, embedded_hash=%s WHERE id=%s",
+                (np.array(vector, dtype=np.float32), digest(text), key),
             )
-    for key in ("model", "revision", "dim"):
+    for key in ("model", "revision", "dim", "format"):
         connection.execute(
             "INSERT INTO index_meta (key, value) VALUES (%s, %s) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value",
             (key, str(identity[key])),
         )
     total = connection.execute("SELECT count(*) FROM fragments").fetchone()[0]
-    return {"fragments": total, "upserted": upserted, "embedded": len(stale), "removed": len(removed)}
+    return {"fragments": total, "upserted": upserted, "embedded": len(changed), "removed": len(removed)}

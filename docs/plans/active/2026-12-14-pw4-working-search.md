@@ -113,7 +113,8 @@ Agreed on 2026-12-14 for the same GM search flow, from bc5be7d. Keep the public 
 ## Progress
 
 - [x] Evaluation 3 protocol and author review of E11–E15.
-- [ ] Compare bilingual indexing and freeze only on TUNE-3 success.
+- [x] Compare bilingual indexing. [TUNE-3](../../reports/pw4/tuning-3.md) selects C.
+- [x] IDX-3, RET-3 and REG-3. Rebuild then zero embeds on repeat, 33 pytest, 22 service and 347 prototype browser tests passed. Typecheck, lint and corpus checks passed.
 - [ ] Run EV-5 and EV-6 once if eligible.
 
 
@@ -130,7 +131,7 @@ Agreed on 2026-12-14 for the same GM search flow, from bc5be7d. Keep the public 
 
 ## Current State
 
-Branch `main`. Latest verified commit `9e59d26`, the ADR 0078 rule. The service, the corpus package and the client service mode run from the [search service guide](../../development/search-service.md). Checks on that commit:
+Branch `main`. Latest verified commit `4df3ae3`, the independent tuning data. E11–E15 were frozen in `a7f4b2a`. The following historical checks describe `9e59d26`, the ADR 0078 rule. The service, the corpus package and the client service mode run from the [search service guide](../../development/search-service.md). Checks on the earlier implementation:
 
 - pytest: 23 passed.
 - Vitest: 12 passed. Typecheck and lint are clean.
@@ -147,6 +148,8 @@ Both evaluation runs failed their bar:
 Finding F-61 tracks both.
 
 ## Decision Log
+
+- 2026-12-14. TUNE-3 selected C. The member test for PW4-07a assumed that a query about a tripwire would find nothing. The member can read the chronicle on page 76 describing the same event. Verify that this is the only result, with no restricted link, and keep the direct denial check.
 
 - 2026-12-14. User approved ADR 0079 and E11–E15 as drafted. Keep E1–E10 out of tuning.
 
@@ -185,4 +188,4 @@ Finding F-61 tracks both.
 
 ## Next Step
 
-Commit the reviewed third set before redesign, then compare variants under ADR 0079.
+Run the third set once with the frozen variant C and record EV-5 and EV-6.

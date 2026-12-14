@@ -60,7 +60,7 @@ def main(argv: list[str] | None = None) -> None:
             os.environ["KMS_DEMO_SIGNIN"] = "1"
         uvicorn.run(create_app(), host="127.0.0.1", port=args.port, log_level="warning")
     elif args.command == "tune":
-        from .evaluate import tune
+        from .tuning import tune
 
         tune()
     elif args.command == "eval":

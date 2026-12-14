@@ -13,6 +13,8 @@ Keep the pinned offline E5 model. Compare [ADR 0078](0078-semantic-cut-off-gate-
 
 Commit the author-reviewed third set before redesign. Tune on separate data only, with at least 30 relevant and 20 irrelevant queries. Hold out whole topics across folds. Score merged top-three hits minus irrelevant results, breaking ties by fewer irrelevant results, higher mean reciprocal rank and lower complexity. Require better cross-language Hit@3 without higher irrelevant-query false positive rate than A. Otherwise retain A and leave set three unused.
 
+The [five-fold comparison](../reports/pw4/tuning-3.md) selected C. Use query-language cosine with a global z-score over readable passages, gate 2.4, z floor 1.4, band 1.0 and cosine floor 0.79. This replaces the production settings and language centring in ADRs 0078 and 0076. A remains the fixed comparator.
+
 ## Consequences
 
 Rebuild the versioned index and store separate vectors and hashes. Commit the winning configuration before one formal run. Preserve previous reports and reserve conclusions for the author.

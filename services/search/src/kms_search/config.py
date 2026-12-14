@@ -12,14 +12,14 @@ ROOT = SERVICE.parents[1]
 MODEL_ID = "intfloat/multilingual-e5-base"
 MODEL_REVISION = "d128750597153bb5987e10b1c3493a34e5a4502a"
 MODEL_DIM = 768
+INDEX_FORMAT = "2"
+VARIANT = "C"
 
-# Semantic cut-off (ADR 0078): a gate on the query's best z-score, a band below it and a similarity floor, on z
-# taken after centring each similarity on its language mean (ADR 0076). Tuned only on eval/tuning.json with
-# `kms-search tune` on 2026-12-14: 16 of 17 targets in the top three, 2 results kept across 10 irrelevant queries.
-SEMANTIC_MIN = 0.75
-SEMANTIC_GATE = 2.25
+# ADR 0079. Global z on query-language vectors, with the ADR 0078 gate and band.
+SEMANTIC_MIN = 0.79
+SEMANTIC_GATE = 2.4
 SEMANTIC_Z = 1.4
-SEMANTIC_BAND = 0.1
+SEMANTIC_BAND = 1.0
 SEMANTIC_LIMIT = 8
 
 

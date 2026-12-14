@@ -85,8 +85,10 @@ def test_merge_dedup_labels(indexed, books, profiles, fake):
     outcome = run(indexed, books, profiles, "ceiling supports", fake)
     assert len(ids(outcome)) == len(set(ids(outcome)))
     assert next(h for h in outcome.results if h["id"] == "campaign/pdf/dmg/120")["match"] == "exact"
-    # Mostly Cyrillic, so the query counts as Russian; the shared words carry the fake similarity.
-    cross = run(indexed, books, profiles, "ловушка обрушивает потолок коридора tripwire supports", fake)
+    # Baseline matches English tokens. Bilingual search compares the Russian translation.
+    cross = run(indexed, books, profiles, "ловушка обрушивает потолок коридора tripwire supports", fake, variant="A")
+    assert next(h for h in cross.results if h["id"] == "campaign/pdf/dmg/120")["match"] == "crossLanguage"
+    cross = run(indexed, books, profiles, "растяжка сбивает опоры потолка коридора", fake)
     hit = next(h for h in cross.results if h["id"] == "campaign/pdf/dmg/120")
     assert hit["match"] == "crossLanguage"
 

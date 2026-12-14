@@ -152,6 +152,13 @@ Described in full under [Diagnostic Cycles](#diagnostic-cycles).
 - **Verdict:** the result stands as recorded. The rule was not changed after the run. The factual analysis is in the [run 2 report](evaluation-2.md#error-analysis). Conclusions are the author's.
 - **Check:** `docs/reports/pw4/evaluation-2.md`, written by the command.
 
+### J-15. Bilingual search
+
+- **Request:** investigate the failed runs and compare local bilingual indexing with the existing E5 baseline.
+- **Protocol:** the author approved five new descriptions before implementation. Codex prepared offline translations of all nonempty passages, separated the hashes and vectors, and compared four configurations using final merged positions.
+- **Evidence:** [TUNE-3](tuning-3.md) selected C. A scratch replay of already seen cases checked the report generator after selection. It did not affect tuning.
+- **Regression:** the member account can find a similar passage in a readable book. The test now checks the precise allowed source and the absence of restricted links.
+
 ## Diagnostic Cycles
 
 Recorded as they happen: reproduction, prompt, proposal, actual fix, and the result of the recheck. [J-8](#j-8-service-e2e-failures) lists smaller test-harness fixes in the same form.

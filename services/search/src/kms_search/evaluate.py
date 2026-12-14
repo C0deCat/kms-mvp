@@ -1,4 +1,4 @@
-"""Cut-off tuning on eval/tuning.json and the separate evaluation run on eval/queries.json (ADR 0076)."""
+"""Separate real-model evaluations. Keep historical reports immutable."""
 
 from __future__ import annotations
 
@@ -9,83 +9,16 @@ import time
 from pathlib import Path
 from urllib.parse import quote
 
-from .config import ROOT, SEMANTIC_LIMIT, SERVICE, settings
+from .config import INDEX_FORMAT, ROOT, SERVICE, VARIANT, settings
 from .corpus import Books, Profiles, load_json
 from .db import connect, meta
 from .embedder import Embedder
-from .search import keep, search
+from .search import search
 
 
 def _context():
     config = settings()
     return connect(), Books(config.books), Profiles(config.profiles)
-
-
-def _steps(start: float, stop: float, step: float) -> list[float]:
-    return [round(start + i * step, 2) for i in range(int(round((stop - start) / step)) + 1)]
-
-
-def tune() -> None:
-    """Grid-search the gate, z floor, band and similarity floor of ADR 0078 for the most targets in the top three minus results
-    kept for irrelevant queries, then the fewest extra results kept for relevant ones."""
-    connection, books, profiles = _context()
-    data = load_json(SERVICE / "eval/tuning.json")
-    runs = []
-    for item in data["queries"]:
-        outcome = search(connection, books, profiles, data["profile"], data["workspace"], item["q"])
-        ranked = sorted(outcome.semantic, key=lambda c: -c["z"])
-        runs.append((item, ranked))
-
-    def score(gate: float, floor: float, band: float, minimum: float) -> tuple[int, int, int, int]:
-        noise = hits = extra = 0
-        for item, ranked in runs:
-            kept_ids = keep(ranked, gate, floor, band, minimum)
-            kept = [c["id"] for c in ranked if c["id"] in kept_ids][:SEMANTIC_LIMIT]
-            if not item["relevant"]:
-                noise += len(kept)
-            else:
-                hits += sum(1 for target in item["relevant"] if target in kept[:3])
-                extra += sum(1 for c in kept if c not in item["relevant"])
-        return hits - noise, -extra, hits, noise
-
-    best, cells = None, []
-    # A similarity floor of 0 means none: the search covers the rule with and without it.
-    for minimum in [0.0, *_steps(0.70, 0.80, 0.01)]:
-        for gate in _steps(1.0, 4.0, 0.05):
-            for floor in _steps(0.5, 3.0, 0.1):
-                if floor > gate:
-                    continue
-                for band in [*_steps(0.0, 1.0, 0.1), 1.5, 2.0, 3.0, 10.0]:
-                    key = score(gate, floor, band, minimum)[:2]
-                    if best is None or key > best:
-                        best, cells = key, [(minimum, gate, floor, band)]
-                    elif key == best:
-                        cells.append((minimum, gate, floor, band))
-    # The middle of the best region is the least sensitive choice: median similarity floor, gate, z floor, band.
-    def middle(values):
-        values = sorted(set(values))
-        return values[len(values) // 2]
-
-    minimum = middle(c[0] for c in cells)
-    gate = middle(c[1] for c in cells if c[0] == minimum)
-    floor = middle(c[2] for c in cells if c[:2] == (minimum, gate))
-    band = middle(c[3] for c in cells if c[:3] == (minimum, gate, floor))
-    _, _, hits, noise = score(gate, floor, band, minimum)
-    relevant = sum(len(item["relevant"]) for item, _ in runs)
-    irrelevant = sum(1 for item, _ in runs if not item["relevant"])
-    print(
-        f"best region: {len(cells)} cells; similarity floors {sorted({c[0] for c in cells})}, "
-        f"gates {min(c[1] for c in cells):.2f}..{max(c[1] for c in cells):.2f}"
-    )
-    print(f"at the choice: hits@3={hits}/{relevant}, results kept for {irrelevant} irrelevant queries={noise}")
-    print(f"suggested SEMANTIC_MIN={minimum:.2f} SEMANTIC_GATE={gate:.2f} SEMANTIC_Z={floor:.2f} SEMANTIC_BAND={band:.2f}")
-    for item, ranked in runs:
-        kept_ids = keep(ranked, gate, floor, band, minimum)
-        top = ranked[:3]
-        print(
-            f"- {item['q'][:52]:52} relevant={item['relevant'] or '-'} kept={len(kept_ids)} top: "
-            + ", ".join(f"{c['id'].split('/', 1)[1]} {c['similarity']:.3f}/z{c['z']:.2f}" for c in top)
-        )
 
 
 def _link(hit: dict, workspace: str) -> str:
@@ -105,6 +38,7 @@ def _row(position: int, hit: dict, workspace: str) -> str:
 
 # Each evaluation set with its acceptance rows, report title and default report.
 RUNS = {
+    "queries-3.json": ("EV-5", "EV-6", "PW4 Search Evaluation, Run 3", "evaluation-3.md"),
     "queries.json": ("EV-1", "EV-2", "PW4 Search Evaluation", "evaluation.md"),
     "queries-2.json": ("EV-3", "EV-4", "PW4 Search Evaluation, Run 2", "evaluation-2.md"),
 }
@@ -127,16 +61,47 @@ def _committed(path: Path) -> str:
     return result.stdout.strip() or "uncommitted"
 
 
+def diagnosis(outcome, target, config):
+    raw = [c["id"] for c in outcome.semantic]
+    ranked = sorted(outcome.semantic, key=lambda c: -c["z"])
+    ids = [h["id"] for h in outcome.results]
+    if target not in raw:
+        return "No semantic candidate"
+    rank = [c["id"] for c in ranked].index(target) + 1
+    candidate = ranked[rank - 1]
+    top = ranked[0]["z"]
+    reasons = []
+    if target in ids:
+        reasons.append("returned" if ids.index(target) < 3 else "outside merged top three")
+    else:
+        if top < config.semantic_gate:
+            reasons.append("query gate")
+        if candidate["z"] < config.semantic_z:
+            reasons.append("z floor")
+        if candidate["z"] < top - config.semantic_band:
+            reasons.append("band")
+        if candidate["similarity"] < config.semantic_min:
+            reasons.append("similarity floor")
+    return (f"Raw cosine rank {raw.index(target) + 1}, pre-cutoff rank {rank}, "
+            f"final position {_position(ids, [target]) or 'not shown'}. "
+            f"Decision: {', '.join(reasons) or 'result limit'}.")
+
+
 def evaluate(out: str | None = None, query_set: str = "queries.json") -> None:
     connection, books, profiles = _context()
     config = settings()
     path = SERVICE / "eval" / query_set
     data = load_json(path)
     ev_main, ev_checks, title, default_out = RUNS.get(query_set, ("EV-?", "EV-?", "PW4 Search Evaluation", f"evaluation-{path.stem}.md"))
+    target_path = Path(out) if out else ROOT / "docs/reports/pw4" / default_out
+    if target_path.exists():
+        raise SystemExit(f"Report exists: {target_path}. Use a fresh --out path for diagnostics.")
     workspace, profile = data["workspace"], data["profile"]
     live = Embedder()
     identity = live.health()
     built = meta(connection)
+    if built.get("format") != INDEX_FORMAT or any(built.get(k) != identity[k] for k in ("model", "revision")):
+        raise SystemExit("Stale index. Run kms-search index --rebuild before evaluation.")
     off = Embedder(url="")
     down = Embedder(url="http://127.0.0.1:9")
     lines = [
@@ -150,8 +115,10 @@ def evaluate(out: str | None = None, query_set: str = "queries.json") -> None:
         f"- Date: {dt.datetime.now().strftime('%Y-%m-%d %H:%M')} local time.",
         f"- Model: `{identity['model']}`, revision `{identity['revision']}`, {identity['dim']} dimensions, CPU.",
         f"- Index: built with `{built.get('model')}` revision `{built.get('revision', '')[:12]}`.",
-        f"- Cut-off (ADR 0078): semantic results only when the best z-score among the workspace's readable passages is ≥ {config.semantic_gate:.2f}; then every candidate with z ≥ max({config.semantic_z:.2f}, best − {config.semantic_band:.2f}) and similarity ≥ {config.semantic_min:.2f}. Tuned on `eval/tuning.json` only.",
-        f"- Query set: `services/search/eval/{query_set}`, last committed in `{_committed(path)}`, before tuning and before this run.",
+        f"- Index format {built.get('format')}, variant {VARIANT}, query-language cosine and global z. "
+        f"Configuration commit `{_committed(Path(__file__).with_name('config.py'))}`.",
+        f"- Cut-off (ADR 0079): semantic results only when the best z-score among the workspace's readable passages is ≥ {config.semantic_gate:.2f}; then every candidate with z ≥ max({config.semantic_z:.2f}, best − {config.semantic_band:.2f}) and similarity ≥ {config.semantic_min:.2f}. Tuned on `eval/tuning.json` only.",
+        f"- Query set: `services/search/eval/{query_set}`, last committed in `{_committed(path)}`.",
         f"- Profile `{profile}`, workspace `{workspace}`. No keys or secrets are involved: the model runs locally.",
         "",
         f"## {ev_main}. Five New Situation Descriptions",
@@ -159,7 +126,11 @@ def evaluate(out: str | None = None, query_set: str = "queries.json") -> None:
         f"Bar: a target in the top {data['bar']['top']} for at least {data['bar']['passes']} of {len(data['descriptions'])}.",
         "",
     ]
-    passes = 0
+    third = query_set == "queries-3.json"
+    if third:
+        lines += ["At least two Russian to English targets must also be in the top three.", ""]
+    passes = russian_hits = 0
+    observed = {}
     summary = []
     comparisons = []
     for item in data["descriptions"]:
@@ -171,6 +142,8 @@ def evaluate(out: str | None = None, query_set: str = "queries.json") -> None:
         position = _position(ids, targets)
         passed = position is not None and position <= data["bar"]["top"]
         passes += passed
+        russian_hits += passed and item["direction"] == "ru->en"
+        observed[item["id"]] = outcome
         plain = search(connection, books, profiles, profile, workspace, item["q"], embedder=off)
         plain_ids = [hit["id"] for hit in plain.results]
         plain_position = _position(plain_ids, targets)
@@ -188,6 +161,8 @@ def evaluate(out: str | None = None, query_set: str = "queries.json") -> None:
             f"{plain_position or 'not shown'} ({len(plain_ids)} results, ai={plain.ai}) |"
         )
         detail = [f"### {item['id']}. {item['q']}", "", f"Target {', '.join(f'`{t}`' for t in targets)}, position {position or 'not shown'}.", ""]
+        for target in targets:
+            detail += [f"`{target}` " + diagnosis(outcome, target, config), ""]
         detail += ["| # | Fragment | Match | Similarity | Excerpt | Link |", "| --- | --- | --- | --- | --- | --- |"]
         detail += [_row(i + 1, hit, workspace) for i, hit in enumerate(outcome.results[:5])] or ["| – | no results | | | | |"]
         nearest = ", ".join(
@@ -201,7 +176,8 @@ def evaluate(out: str | None = None, query_set: str = "queries.json") -> None:
         *summary,
         "",
         f"**Result: {passes} of {len(data['descriptions'])} in the top {data['bar']['top']}. "
-        f"{ev_main} {'passes' if passes >= data['bar']['passes'] else 'FAILS'}.**",
+        f"Russian to English hits: {russian_hits}. "
+        f"{ev_main} {'passes' if passes >= data['bar']['passes'] and (not third or russian_hits >= 2) else 'FAILS'}.**",
         "",
     ]
     for item in data["descriptions"]:
@@ -225,7 +201,7 @@ def evaluate(out: str | None = None, query_set: str = "queries.json") -> None:
     lines += [
         f"- **Irrelevant query** «{checks['irrelevant']['q']}»: {len(irrelevant.results)} results, ai={irrelevant.ai}. "
         + (f"Nearest fragment `{best['id']}` at {best['similarity']:.3f} / z {best['z']:.2f}, below the cut-off." if best and not best["kept"] else f"Nearest `{best['id'] if best else '-'}` was kept.")
-        + (" PASS." if not irrelevant.results else " FAIL."),
+        + (" PASS." if irrelevant.ai == "available" and not irrelevant.results else " FAIL."),
     ]
     # Translation directions come from each description's `direction`; same-language ones are not counted here.
     directions: dict[str, list[dict]] = {}
@@ -236,7 +212,7 @@ def evaluate(out: str | None = None, query_set: str = "queries.json") -> None:
     for label, items in directions.items():
         found = []
         for item in items:
-            outcome = search(connection, books, profiles, profile, workspace, item["q"], embedder=live)
+            outcome = observed[item["id"]]
             hit = next((h for h in outcome.results if h["id"] in _targets(item)), None)
             found.append(f"{item['id']}: {hit['match'] if hit else 'not shown'}")
         ok = all("crossLanguage" in entry for entry in found)
@@ -265,7 +241,13 @@ def evaluate(out: str | None = None, query_set: str = "queries.json") -> None:
     closed = checks["closed"]
     outcome = search(connection, books, profiles, closed["profile"], workspace, closed["q"], embedder=live)
     ids = [hit["id"] for hit in outcome.results]
-    leaked = [i for i in ids if i in closed["forbidden"]]
+    restricted = set(closed["forbidden"]) | {
+        row[0] for row in connection.execute(
+            "SELECT id FROM fragments WHERE workspace=%s AND NOT (%s = ANY(readers))",
+            (workspace, closed["profile"]),
+        )
+    }
+    leaked = [i for i in ids if i in restricted]
     owner_view = search(connection, books, profiles, profile, workspace, closed["q"], embedder=live)
     from fastapi.testclient import TestClient
 
@@ -294,7 +276,7 @@ def evaluate(out: str | None = None, query_set: str = "queries.json") -> None:
         f"({', '.join(f'`{i}`' for i in ids[:3]) or 'none'}), from the other workspace: {len(wrong)}, house rules: {len(rules)}. "
         f"{'PASS' if not wrong and not rules else 'FAIL'}. The browser side, where a late answer must not appear, is the service e2e test `S07-S1`."
     )
-    if query_set != "queries.json":
+    if query_set == "queries-2.json":
         # Run 1's set is known since its run: shown for information only, never counted.
         seen = load_json(SERVICE / "eval/queries.json")
         lines += [
@@ -324,10 +306,6 @@ def evaluate(out: str | None = None, query_set: str = "queries.json") -> None:
         "<!-- analysis -->",
         "",
     ]
-    target = Path(out) if out else ROOT / "docs/reports/pw4" / default_out
-    previous = target.read_text(encoding="utf-8") if target.exists() else ""
-    analysis = previous.split("<!-- analysis -->", 1)[1].strip() if "<!-- analysis -->" in previous else ""
-    if analysis:
-        lines[-1:] = [analysis, ""]
-    target.write_text("\n".join(lines), encoding="utf-8")
-    print(f"{ev_main}: {passes}/{len(data['descriptions'])} in top {data['bar']['top']}; report: {target}")
+    with target_path.open("x", encoding="utf-8") as report:
+        report.write("\n".join(lines))
+    print(f"{ev_main}: {passes}/{len(data['descriptions'])} in top {data['bar']['top']}; report: {target_path}")

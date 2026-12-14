@@ -17,8 +17,11 @@ def fragments(path: Path) -> list[dict]:
 
 
 def content_hash(fragment: dict) -> str:
-    """What the embedding depends on: title and text."""
-    return hashlib.sha256((fragment["title"] + "\n" + fragment["text"]).encode("utf-8")).hexdigest()
+    return digest(json.dumps([embedding_text(fragment), fragment.get("translation")], ensure_ascii=False))
+
+
+def digest(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def embedding_text(fragment: dict) -> str:

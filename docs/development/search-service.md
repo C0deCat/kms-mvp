@@ -1,6 +1,6 @@
 # Search Service
 
-How to run the workspace search service and the web client in service mode ([ADR 0074](../decisions/0074-search-service-mode.md)). The stack is described in [ADR 0075](../decisions/0075-search-service-stack.md), the model and cut-off in [ADR 0076](../decisions/0076-embedding-model-and-evaluation.md), and the demo profiles in [ADR 0077](../decisions/0077-search-service-demo-profiles.md).
+How to run the workspace search service and the web client in service mode ([ADR 0074](../decisions/0074-search-service-mode.md)). The stack is described in [ADR 0075](../decisions/0075-search-service-stack.md), the bilingual index and cut-off in [ADR 0079](../decisions/0079-bilingual-search.md), the model in [ADR 0076](../decisions/0076-embedding-model-and-evaluation.md), and the demo profiles in [ADR 0077](../decisions/0077-search-service-demo-profiles.md).
 
 ## What Runs Where
 
@@ -66,7 +66,7 @@ Run these from the repository root.
    npm run search:model
    ```
 
-7. Build the index. The first run embeds all 53 fragments. Later runs embed only fragments whose text changed and delete removed ones. If the model or its revision changes, the indexer stops and asks for `--rebuild`, which re-embeds everything.
+7. Build the index. For an existing format 1 index, upgrade once with `npm run search:index -- --rebuild`. Format 2 stores original and translated vectors separately for 61 fragments, excluding empty passages from semantic search. Update the offline translations in `packages/corpus/translations.json` when editing source text, then run `npm run corpus:build`. Subsequent indexing embeds only changed representations and deletes removed fragments. Model and format changes require a rebuild.
 
    ```powershell
    npm run search:index
@@ -118,7 +118,8 @@ To see it, stop the embedder terminal, search, start it again with `npm run sear
 | --- | --- |
 | `npm run test:search` | pytest in `services/search/tests`, on database `kms_test`. Most tests use a fake bag-of-words embedder. The tests marked as real-model tests are skipped unless the embedder is up on port 8011. |
 | `npm run test:service` | Playwright in service mode, Chromium and Firefox, on database `kms_e2e`. It starts its own embedder (port 8021) and API (port 8020) and stops them at the end. The tests stop and restart the embedder and the API themselves. |
-| `npm run search:eval` | The separate real-model run. Without options it runs set 1 and writes [the run 1 report](../reports/pw4/evaluation.md). `npm run search:eval -- --set queries-2.json` runs set 2 and writes `docs/reports/pw4/evaluation-2.md`. It needs the embedder on port 8011 and the index built. |
+| `uv run --project services/search kms-search tune` | Compare the four variants on the tuning set with the real model. See [TUNE-3](../reports/pw4/tuning-3.md). |
+| `npm run search:eval -- --set queries-3.json` | Formal third run with the real model on port 8011 after the configuration freeze. Existing reports are protected. Use a new `--out` path only for diagnostics on previously seen sets. |
 | `npm run test:e2e`, `npm run test:unit`, `npm run typecheck`, `npm run lint` | The prototype regression and the unit tests, unchanged. |
 
 The [test map](../reports/pw4/test-map.md) lists which tests used the real model.
@@ -133,7 +134,7 @@ The API, indexer and evaluation read these environment variables. The defaults f
 | `KMS_EMBEDDER_URL` | `http://127.0.0.1:8011` | Embedder. Empty means no model (`ai=missing`). |
 | `KMS_EMBEDDER_TIMEOUT` | `3` | Seconds before a query embedding counts as failed. |
 | `KMS_DEMO_SIGNIN` | `0` | `1` allows the demo sign-in. `serve --demo-signin` sets it. |
-| `KMS_SEMANTIC_MIN`, `KMS_SEMANTIC_GATE`, `KMS_SEMANTIC_Z`, `KMS_SEMANTIC_BAND` | `0.75`, `2.25`, `1.4`, `0.1` | Cut-off for semantic results ([ADR 0078](../decisions/0078-semantic-cut-off-gate-and-band.md)): similarity floor, gate on the best z-score, z floor and band. Tuned on `services/search/eval/tuning.json`. |
+| `KMS_SEMANTIC_MIN`, `KMS_SEMANTIC_GATE`, `KMS_SEMANTIC_Z`, `KMS_SEMANTIC_BAND` | `0.79`, `2.4`, `1.4`, `1.0` | Cut-off for semantic results ([ADR 0079](../decisions/0079-bilingual-search.md)): similarity floor, gate on the best z-score, z floor and band. Tuned on `services/search/eval/tuning.json`. |
 | `KMS_CORPUS`, `KMS_BOOKS`, `KMS_PROFILES`, `KMS_MODELS` | repository paths | Corpus, PDF books, profiles and the model cache. |
 
 ## Limits of the Demonstration
@@ -142,4 +143,4 @@ The API, indexer and evaluation read these environment variables. The defaults f
 - The data is the training corpus only: the prototype seed and generated PDF books with a few passages each. The other pages are filler.
 - Notes, records and audio still open from MSW in the browser. The service controls their search results, and it controls PDF originals completely.
 - References are not connected (`references: false`), so the owner sees «Справочники не подключены».
-- The index has no vector index. A linear scan over 38 fragments is enough.
+- The index has no vector index. A linear scan covers the readable passages in the current workspace.

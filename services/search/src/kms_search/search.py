@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import psycopg
 
-from .config import SEMANTIC_LIMIT, settings
+from .config import INDEX_FORMAT, SEMANTIC_LIMIT, VARIANT, settings
 from .corpus import Books, Profiles
 from .db import meta
 from .embedder import Embedder, EmbedderError
@@ -39,10 +39,11 @@ LIMIT 25
 # Every readable passage of the workspace with its similarity: their spread is the base of the z-score.
 # Title-only fragments (an empty page) carry no passage to compare and are left to text search.
 VECTOR_SQL = f"""
-SELECT {COLUMNS}, 1 - (embedding <=> %(vector)s) AS similarity
+SELECT {COLUMNS}, 1 - ((CASE WHEN %(bilingual)s AND lang <> %(language)s
+    THEN coalesce(translated_embedding, embedding) ELSE embedding END) <=> %(vector)s) AS similarity
 FROM fragments
 WHERE workspace = %(workspace)s AND %(profile)s = ANY(readers) AND embedding IS NOT NULL AND body <> ''
-ORDER BY embedding <=> %(vector)s, id
+ORDER BY similarity DESC, id
 """
 
 
@@ -70,6 +71,8 @@ class Outcome:
     ai: str
     ai_reason: str | None = None
     semantic: list[dict] = field(default_factory=list)  # every candidate with its score, for the evaluation
+
+    exact: dict = field(default_factory=dict)
 
     def response(self) -> dict:
         body = {"results": self.results, "ai": self.ai, "references": False}
@@ -121,9 +124,12 @@ def search(
     type: str | None = None,
     tag: str | None = None,
     embedder: Embedder | None = None,
+    variant: str = VARIANT,
 ) -> Outcome:
     embedder = embedder or Embedder()
     config = settings()
+    language = query_language(q)
+    bilingual = variant in ("C", "D")
     role = profiles.role(profile, workspace)
     term = q.strip().lower()
     if not term:
@@ -140,19 +146,22 @@ def search(
     try:
         result = embedder.embed([q.strip()], "query")
         built = meta(connection)
-        if (built.get("model"), built.get("revision")) != (result["model"], result["revision"]):
+        if built.get("format") != INDEX_FORMAT or (built.get("model"), built.get("revision")) != (result["model"], result["revision"]):
             ai, reason = "failed", "index-stale"
         else:
             vector = np.array(result["vectors"][0], dtype=np.float32)
-            rows = connection.execute(VECTOR_SQL, {**scope, "vector": vector}).fetchall()
-            # e5 scores a passage in the query's own language higher across the board (ADR 0076):
-            # centre each similarity on the mean of its language before standardising.
+            rows = connection.execute(VECTOR_SQL, {
+                "workspace": workspace, "profile": profile, "vector": vector,
+                "language": language, "bilingual": bilingual,
+            }).fetchall()
+            # A/B correct the original language bias. C/D compare query-language
+            # representations, so their global z preserves cosine order.
             groups: dict[str, list[float]] = {}
             for row in rows:
                 groups.setdefault(row[4], []).append(float(row[-1]))
             overall = statistics.fmean(float(row[-1]) for row in rows) if rows else 0.0
             centre = {
-                lang: statistics.fmean(values) if len(values) >= 3 else overall for lang, values in groups.items()
+                lang: statistics.fmean(values) if not bilingual and len(values) >= 3 else overall for lang, values in groups.items()
             }
             centred = [float(row[-1]) - centre[row[4]] for row in rows]
             spread = statistics.pstdev(centred) if len(centred) > 1 else 0.0
@@ -160,32 +169,15 @@ def search(
                 similarity = float(row[-1])
                 z = offset / spread if spread else 0.0
                 candidates.append(_row(row) | {"similarity": similarity, "z": z})
-            kept = keep(candidates, config.semantic_gate, config.semantic_z, config.semantic_band, config.semantic_min)
+            kept = select(candidates, variant, config.semantic_gate, config.semantic_z, config.semantic_band, config.semantic_min)
             for fragment in candidates:
                 fragment["kept"] = fragment["id"] in kept
     except EmbedderError as error:
         ai = "missing" if error.reason == "not-configured" else "failed"
         reason = error.reason
 
-    language = query_language(q)
-    semantic = sorted(
-        (
-            item
-            for item in candidates
-            if item["kept"] and (not type or item["type"] == type) and (not tag or tag in item["tags"])
-        ),
-        key=lambda item: -item["z"],
-    )[:SEMANTIC_LIMIT]
     scores = {item["id"]: item["similarity"] for item in candidates}
-
-    merged: list[tuple[dict, str]] = [(fragment, "exact") for fragment in exact.values()]
-    for item in semantic:
-        if item["id"] in exact:
-            continue  # one fragment, once; the exact match keeps its label
-        merged.append((item | {"mark": item["origin"].get("anchor")}, "crossLanguage" if item["lang"] != language else "semantic"))
-    # The linked house rule ranks first (MVP-11); the rest keep exact-then-semantic order.
-    merged.sort(key=lambda pair: not pair[0]["extra"].get("houseRule"))
-
+    merged = merge(exact, candidates, language, variant, type, tag)
     rules = {
         row[1]["replaces"]["fragment"]: row[0]
         for row in connection.execute(
@@ -236,4 +228,33 @@ def search(
                     "kind": "pdf",
                 }
         hits.append(hit)
-    return Outcome(hits, ai, reason, candidates)
+    return Outcome(hits, ai, reason, candidates, exact)
+
+
+def select(candidates, variant, gate, floor, band, minimum):
+    if variant in ("B", "D"):
+        if not candidates or max(c["z"] for c in candidates) < gate:
+            return set()
+        return {c["id"] for c in candidates}
+    return keep(candidates, gate, floor, band, minimum)
+
+
+def merge(exact, candidates, language, variant, type=None, tag=None):
+    """Shared by the API and the tuning replay, including exact precedence and house rules."""
+    semantic = sorted(
+        (
+            item
+            for item in candidates
+            if item["kept"] and (not type or item["type"] == type) and (not tag or tag in item["tags"])
+        ),
+        key=lambda item: -item["z"],
+    )[:3 if variant in ("B", "D") else SEMANTIC_LIMIT]
+
+    merged: list[tuple[dict, str]] = [(fragment, "exact") for fragment in exact.values()]
+    for item in semantic:
+        if item["id"] in exact:
+            continue  # one fragment, once; the exact match keeps its label
+        merged.append((item | {"mark": item["origin"].get("anchor")}, "crossLanguage" if item["lang"] != language else "semantic"))
+    # The linked house rule ranks first (MVP-11); the rest keep exact-then-semantic order.
+    merged.sort(key=lambda pair: not pair[0]["extra"].get("houseRule"))
+    return merged

@@ -32,6 +32,8 @@ CREATE TABLE IF NOT EXISTS fragments (
   embedding vector({MODEL_DIM}),
   embedded_hash text
 );
+ALTER TABLE fragments ADD COLUMN IF NOT EXISTS translated_embedding vector({MODEL_DIM});
+ALTER TABLE fragments ADD COLUMN IF NOT EXISTS translated_hash text;
 CREATE INDEX IF NOT EXISTS fragments_scope ON fragments (workspace);
 CREATE INDEX IF NOT EXISTS fragments_tsv ON fragments USING gin (tsv);
 CREATE INDEX IF NOT EXISTS fragments_trgm ON fragments USING gin (search_text gin_trgm_ops);

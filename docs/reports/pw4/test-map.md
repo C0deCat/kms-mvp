@@ -31,7 +31,7 @@ The old prototype test `MVP-3` runs on MSW with mock search. It is part of the R
 
 ## pytest
 
-`services/search/tests`, run with `npm run test:search` on the database `kms_test`. With the fake embedder, the tests hold the cut-off at one fixed rule (z ≥ 2.2, no similarity floor). The real-model tests use the tuned rule of ADR 0078. The real-model tests are skipped when the embedder on port 8011 is down. The last recorded run had the embedder up, so they ran.
+`services/search/tests`, run with `npm run test:search` on the database `kms_test`. With the fake embedder, the tests hold the cut-off at one fixed rule (z ≥ 2.2, no similarity floor). The real-model tests use the tuned rule of ADR 0079. The real-model tests are skipped when the embedder on port 8011 is down. The last recorded run had the embedder up, so they ran.
 
 | Test | IDs | Model |
 | --- | --- | --- |
@@ -75,6 +75,9 @@ Run with `npm run test:unit`.
 
 | Check | IDs | Model |
 | --- | --- | --- |
+| Independent vector updates, format changes, fallback and merged ranking replay in `test_bilingual.py` | IDX-3, RET-3 | Fake model |
+| [Topic folds](tuning-3.md) | TUNE-3 | Real model |
+| Third set, rank diagnostics and checks | EV-5, EV-6 | Real model and text-only controls |
 | Five new situation descriptions, run 1 (`queries.json`) | EV-1, PW4-04d | Real model |
 | Five new situation descriptions, run 2 (`queries-2.json`, [report](evaluation-2.md)) | EV-3, PW4-04d | Real model |
 | Run 2 checks and the run 1 set shown as seen | EV-4 | Real model, then no model |

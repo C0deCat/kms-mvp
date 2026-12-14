@@ -19,7 +19,8 @@
     "material": "audio",
     "anchor": "Короткий отдых у Соляных ворот."
    },
-   "label": "Расшифровка · 00:24:12"
+   "label": "Расшифровка · 00:24:12",
+   "translation": "Session 14, audio recording. Short rest at the Salt Gate."
   },
   {
    "id": "campaign/note/chronicle",
@@ -38,7 +39,8 @@
     "kind": "note",
     "material": "chronicle",
     "anchor": "Отряд добрался до Соляных ворот к закату."
-   }
+   },
+   "translation": "Campaign chronicle. The party reached the Salt Gate by sunset."
   },
   {
    "id": "campaign/note/guilds",
@@ -85,7 +87,8 @@
     "page": 181,
     "mark": "Short Rest",
     "label": "PHB 2024 с. 181 · Short Rest"
-   }
+   },
+   "translation": "Rest on the road. A short rest during travel takes half an hour if the party stays on the road."
   },
   {
    "id": "campaign/note/lower-city",
@@ -104,7 +107,8 @@
     "kind": "note",
     "material": "lower-city",
     "anchor": "Нижний город тянется вдоль гавани под Соляными воротами. Ночью улицы обходит стража, а в трактире «Сухой якорь» продают карты старых штолен."
-   }
+   },
+   "translation": "Lower City. The Lower City stretches along the harbor below the Salt Gate. Guards patrol at night. The Dry Anchor tavern sells maps of old mine tunnels."
   },
   {
    "id": "campaign/note/players",
@@ -161,7 +165,8 @@
     "kind": "note",
     "material": "session-14",
     "anchor": "Сцены"
-   }
+   },
+   "translation": "Session 14, flooded archive. Scenes. Descent into the flooded archive. NPCs. Events. Plot hooks."
   },
   {
    "id": "campaign/note/world",
@@ -180,7 +185,8 @@
     "kind": "note",
     "material": "world",
     "anchor": "Вейрмут стоит у моря."
-   }
+   },
+   "translation": "The world of Weyrmouth. Weyrmouth stands by the sea. The Salt Gate leads into the Lower City."
   },
   {
    "id": "campaign/note/world/secret",
@@ -197,7 +203,8 @@
     "kind": "note",
     "material": "world",
     "anchor": "Тайный ход под архивом."
-   }
+   },
+   "translation": "The world of Weyrmouth. Secret passage beneath the archive."
   },
   {
    "id": "campaign/pdf/chronicle/106",
@@ -220,7 +227,8 @@
     "page": 106,
     "anchor": "Туман над гаванью"
    },
-   "source": "Хроники Вейрмута · книга мастера.pdf"
+   "source": "Хроники Вейрмута · книга мастера.pdf",
+   "translation": "Harbor fog. Every third night fog rolls in from the sea and the lighthouse goes out. Ships run aground by the Northern Crossing in the fog."
   },
   {
    "id": "campaign/pdf/chronicle/130",
@@ -243,7 +251,8 @@
     "page": 130,
     "anchor": "Буря на перевале"
    },
-   "source": "Хроники Вейрмута · книга мастера.pdf"
+   "source": "Хроники Вейрмута · книга мастера.pdf",
+   "translation": "Storm at the pass. Snow blocks the pass outside town in winter. Caravans wait out the wind in the old fort at the foot of the mountain."
   },
   {
    "id": "campaign/pdf/chronicle/150",
@@ -266,7 +275,8 @@
     "page": 150,
     "anchor": "Ночная переправа"
    },
-   "source": "Хроники Вейрмута · книга мастера.pdf"
+   "source": "Хроники Вейрмута · книга мастера.pdf",
+   "translation": "Night ferry. After sunset the ferryman charges double and refuses to carry anyone who has not surrendered their weapons."
   },
   {
    "id": "campaign/pdf/chronicle/151",
@@ -287,7 +297,8 @@
     "page": 151,
     "anchor": "Бюро пропусков"
    },
-   "source": "Хроники Вейрмута · книга мастера.pdf"
+   "source": "Хроники Вейрмута · книга мастера.pdf",
+   "translation": "Permit office. To obtain a duplicate of a lost city pass, present the guarantor's seal to the clerk at town hall."
   },
   {
    "id": "campaign/pdf/chronicle/152",
@@ -308,7 +319,8 @@
     "page": 152,
     "anchor": "Конюшни у ворот"
    },
-   "source": "Хроники Вейрмута · книга мастера.pdf"
+   "source": "Хроники Вейрмута · книга мастера.pdf",
+   "translation": "Gate stables. Miron the stable keeper charges three coppers per stall until morning, including hay and water for the horse."
   },
   {
    "id": "campaign/pdf/chronicle/42",
@@ -331,7 +343,8 @@
     "page": 42,
     "anchor": "Соляной рынок"
    },
-   "source": "Хроники Вейрмута · книга мастера.pdf"
+   "source": "Хроники Вейрмута · книга мастера.pdf",
+   "translation": "Salt market. Vendors at the Salt Gate market trade fish, salt and rumors. They know which guards take bribes."
   },
   {
    "id": "campaign/pdf/chronicle/58",
@@ -352,7 +365,8 @@
     "page": 58,
     "anchor": "Отравленный колодец"
    },
-   "source": "Хроники Вейрмута · книга мастера.pdf"
+   "source": "Хроники Вейрмута · книга мастера.pdf",
+   "translation": "Poisoned well. Poisonous herbs thrown into the well by the old mill make the water bitter. Anyone who drinks it is weak until morning unless given an antidote."
   },
   {
    "id": "campaign/pdf/chronicle/76",
@@ -373,7 +387,8 @@
     "page": 76,
     "anchor": "Ловушки опор"
    },
-   "source": "Хроники Вейрмута · книга мастера.pdf"
+   "source": "Хроники Вейрмута · книга мастера.pdf",
+   "translation": "Trapped supports. Smugglers sawed partway through the old supports in the tunnel under the archive. A tripwire brings the roof down on everyone inside."
   },
   {
    "id": "campaign/pdf/chronicle/90",
@@ -396,7 +411,8 @@
     "page": 90,
     "anchor": "Гильдия фонарщиков"
    },
-   "source": "Хроники Вейрмута · книга мастера.pdf"
+   "source": "Хроники Вейрмута · книга мастера.pdf",
+   "translation": "Lamplighters' guild. Lamplighters extinguish the Lower City lamps by midnight and charge taverns for light by their doors."
   },
   {
    "id": "campaign/pdf/dmg/120",
@@ -417,7 +433,8 @@
     "page": 120,
     "anchor": "Collapsing Roof"
    },
-   "source": "Правила / DMG 2024.pdf"
+   "source": "Правила / DMG 2024.pdf",
+   "translation": "Обрушение крыши. Растяжка сбивает опоры потолка коридора. Все под ним получают 4d10 дробящего урона и оказываются под завалом."
   },
   {
    "id": "campaign/pdf/dmg/124",
@@ -438,7 +455,8 @@
     "page": 124,
     "anchor": "Poison Needle"
    },
-   "source": "Правила / DMG 2024.pdf"
+   "source": "Правила / DMG 2024.pdf",
+   "translation": "Ядовитая игла. Скрытая в замке игла колет руку взломщика и наносит урон ядом, если ловушку не обнаружить и не обезвредить."
   },
   {
    "id": "campaign/pdf/dmg/160",
@@ -459,7 +477,8 @@
     "page": 160,
     "anchor": "Running a Chase"
    },
-   "source": "Правила / DMG 2024.pdf"
+   "source": "Правила / DMG 2024.pdf",
+   "translation": "Погоня. Погоня заканчивается, когда беглец скрывается из виду или пойман. Можно делать рывок каждый раунд, но слишком много рывков утомляют бегуна."
   },
   {
    "id": "campaign/pdf/dmg/200",
@@ -478,7 +497,8 @@
     "page": 200,
     "anchor": "Treasure Hoards"
    },
-   "source": "Правила / DMG 2024.pdf"
+   "source": "Правила / DMG 2024.pdf",
+   "translation": "Сокровища. В кладе дракона есть монеты, самоцветы, предметы искусства и один или два магических предмета, определяемых броском по таблицам сокровищ."
   },
   {
    "id": "campaign/pdf/rest/12",
@@ -497,7 +517,8 @@
     "page": 12,
     "anchor": "The Rest of This Book"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Остальная часть книги. Далее описано создание персонажа, исследования, бои и развитие искателей приключений."
   },
   {
    "id": "campaign/pdf/rest/181",
@@ -518,7 +539,8 @@
     "page": 181,
     "anchor": "Short Rest"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Короткий отдых. Во время короткого отдыха искатели приключений могут перевязать раны и проверить снаряжение перед продолжением пути."
   },
   {
    "id": "campaign/pdf/rest/182",
@@ -540,7 +562,8 @@
     "page": 182,
     "anchor": "Resting on the Road"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Отдых у дороги. Один из членов группы остаётся на страже, пока остальные отдыхают на обочине. При приближении путников или зверей привал заканчивается досрочно."
   },
   {
    "id": "campaign/pdf/rest/192",
@@ -561,7 +584,8 @@
     "page": 192,
     "anchor": "Long Rest"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Длительный отдых. Не менее восьми часов сна и лёгкой активности восстанавливают все потерянные очки здоровья. Час боя или ходьбы прерывает отдых."
   },
   {
    "id": "campaign/pdf/rest/196",
@@ -582,7 +606,8 @@
     "page": 196,
     "anchor": "Exhaustion"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Истощение. Каждый уровень истощения усложняет все проверки d20 на 2 и замедляет существо. На шестом уровне оно умирает. Длительный отдых снимает один уровень."
   },
   {
    "id": "campaign/pdf/rest/201",
@@ -603,7 +628,8 @@
     "page": 201,
     "anchor": "Falling"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Падение. За каждые 10 футов падения существо получает 1d6 дробящего урона, максимум 20d6. Если урона не удалось полностью избежать, оно падает ничком."
   },
   {
    "id": "campaign/pdf/rest/202",
@@ -624,7 +650,8 @@
     "page": 202,
     "anchor": "Suffocating"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Удушье. Существо может задержать дыхание на число минут, равное 1 плюс модификатор Телосложения, минимум на 30 секунд. Когда воздух кончается, в конце следующего хода здоровье падает до нуля."
   },
   {
    "id": "campaign/pdf/rest/203",
@@ -645,7 +672,8 @@
     "page": 203,
     "anchor": "Climbing and Swimming"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Лазание и плавание. Каждый фут перемещения стоит на фут больше, если нет соответствующей скорости лазания или плавания. Скользкая стена или бурная вода могут потребовать проверки Силы (Атлетика)."
   },
   {
    "id": "campaign/pdf/rest/204",
@@ -666,7 +694,8 @@
     "page": 204,
     "anchor": "Jumping"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Прыжки. С разбега в 10 футов длина прыжка в футах равна значению Силы, с места вдвое меньше. Высота прыжка равна 3 футам плюс модификатор Силы."
   },
   {
    "id": "campaign/pdf/rest/205",
@@ -688,7 +717,8 @@
     "page": 205,
     "anchor": "Travel Pace"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Темп путешествия. При быстром движении группа за день проходит больше, но хуже замечает опасности. Марш дольше восьми часов в день грозит истощением."
   },
   {
    "id": "campaign/pdf/rest/208",
@@ -709,7 +739,8 @@
     "page": 208,
     "anchor": "Vision and Light"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Зрение и свет. Тусклый свет даёт помеху проверкам зрения. В темноте существо слепнет без тёмного зрения или источника света."
   },
   {
    "id": "campaign/pdf/rest/210",
@@ -730,7 +761,8 @@
     "page": 210,
     "anchor": "Hiding"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Укрытие. Чтобы спрятаться, нужно уйти из поля зрения и пройти проверку Скрытности. Атака, шум или выход на открытое место обнаруживают существо."
   },
   {
    "id": "campaign/pdf/rest/215",
@@ -752,7 +784,8 @@
     "page": 215,
     "anchor": "Food and Water"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Еда и вода. Персонажу нужен фунт пищи и галлон воды каждый день. Долгое отсутствие еды или воды ведёт к истощению."
   },
   {
    "id": "campaign/pdf/rest/216",
@@ -774,7 +807,8 @@
     "page": 216,
     "anchor": "Extreme Cold"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Сильный холод. На морозе без тёплой одежды существо каждый час проходит спасбросок Телосложения или получает уровень истощения."
   },
   {
    "id": "campaign/pdf/rest/230",
@@ -795,7 +829,8 @@
     "page": 230,
     "anchor": "Underwater Combat"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Бой под водой. Большинство атак оружием под водой совершается с помехой, если у нападающего нет скорости плавания."
   },
   {
    "id": "campaign/pdf/rest/231",
@@ -814,7 +849,8 @@
     "page": 231,
     "anchor": "Concentration"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Концентрация. Получив урон при концентрации на заклинании, необходимо совершить спасбросок Телосложения. При провале заклинание заканчивается."
   },
   {
    "id": "campaign/pdf/rest/232",
@@ -833,7 +869,8 @@
     "page": 232,
     "anchor": "Death Saving Throws"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Спасброски от смерти. Персонаж без сознания с нулём очков здоровья в начале каждого хода совершает спасбросок от смерти. Три успеха стабилизируют его, три провала означают смерть."
   },
   {
    "id": "campaign/pdf/rest/233",
@@ -852,7 +889,8 @@
     "page": 233,
     "anchor": "Difficult Terrain"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Труднопроходимая местность. Каждый фут пути через болото или глубокую грязь требует двух футов движения даже для телег и повозок."
   },
   {
    "id": "campaign/record/encounters",
@@ -874,7 +912,8 @@
     "material": "encounters",
     "anchor": "Короткий отдых разрешён в укрытии."
    },
-   "label": "Запись базы"
+   "label": "Запись базы",
+   "translation": "Roadside camps. Short rests are allowed under cover."
   },
   {
    "id": "campaign/record/locations",
@@ -896,7 +935,8 @@
     "material": "locations",
     "anchor": "Короткий отдых у ворот прерывается при смене караула."
    },
-   "label": "Запись базы"
+   "label": "Запись базы",
+   "translation": "Salt Gate. A change of guard interrupts a short rest at the gate."
   },
   {
    "id": "one-shots/pdf/rest/12",
@@ -916,7 +956,8 @@
     "page": 12,
     "anchor": "The Rest of This Book"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Остальная часть книги. Далее описано создание персонажа, исследования, бои и развитие искателей приключений."
   },
   {
    "id": "one-shots/pdf/rest/181",
@@ -938,7 +979,8 @@
     "page": 181,
     "anchor": "Short Rest"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Короткий отдых. Во время короткого отдыха искатели приключений могут перевязать раны и проверить снаряжение перед продолжением пути."
   },
   {
    "id": "one-shots/pdf/rest/182",
@@ -961,7 +1003,8 @@
     "page": 182,
     "anchor": "Resting on the Road"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Отдых у дороги. Один из членов группы остаётся на страже, пока остальные отдыхают на обочине. При приближении путников или зверей привал заканчивается досрочно."
   },
   {
    "id": "one-shots/pdf/rest/192",
@@ -983,7 +1026,8 @@
     "page": 192,
     "anchor": "Long Rest"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Длительный отдых. Не менее восьми часов сна и лёгкой активности восстанавливают все потерянные очки здоровья. Час боя или ходьбы прерывает отдых."
   },
   {
    "id": "one-shots/pdf/rest/196",
@@ -1005,7 +1049,8 @@
     "page": 196,
     "anchor": "Exhaustion"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Истощение. Каждый уровень истощения усложняет все проверки d20 на 2 и замедляет существо. На шестом уровне оно умирает. Длительный отдых снимает один уровень."
   },
   {
    "id": "one-shots/pdf/rest/201",
@@ -1027,7 +1072,8 @@
     "page": 201,
     "anchor": "Falling"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Падение. За каждые 10 футов падения существо получает 1d6 дробящего урона, максимум 20d6. Если урона не удалось полностью избежать, оно падает ничком."
   },
   {
    "id": "one-shots/pdf/rest/202",
@@ -1049,7 +1095,8 @@
     "page": 202,
     "anchor": "Suffocating"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Удушье. Существо может задержать дыхание на число минут, равное 1 плюс модификатор Телосложения, минимум на 30 секунд. Когда воздух кончается, в конце следующего хода здоровье падает до нуля."
   },
   {
    "id": "one-shots/pdf/rest/203",
@@ -1071,7 +1118,8 @@
     "page": 203,
     "anchor": "Climbing and Swimming"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Лазание и плавание. Каждый фут перемещения стоит на фут больше, если нет соответствующей скорости лазания или плавания. Скользкая стена или бурная вода могут потребовать проверки Силы (Атлетика)."
   },
   {
    "id": "one-shots/pdf/rest/204",
@@ -1093,7 +1141,8 @@
     "page": 204,
     "anchor": "Jumping"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Прыжки. С разбега в 10 футов длина прыжка в футах равна значению Силы, с места вдвое меньше. Высота прыжка равна 3 футам плюс модификатор Силы."
   },
   {
    "id": "one-shots/pdf/rest/205",
@@ -1116,7 +1165,8 @@
     "page": 205,
     "anchor": "Travel Pace"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Темп путешествия. При быстром движении группа за день проходит больше, но хуже замечает опасности. Марш дольше восьми часов в день грозит истощением."
   },
   {
    "id": "one-shots/pdf/rest/208",
@@ -1138,7 +1188,8 @@
     "page": 208,
     "anchor": "Vision and Light"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Зрение и свет. Тусклый свет даёт помеху проверкам зрения. В темноте существо слепнет без тёмного зрения или источника света."
   },
   {
    "id": "one-shots/pdf/rest/210",
@@ -1160,7 +1211,8 @@
     "page": 210,
     "anchor": "Hiding"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Укрытие. Чтобы спрятаться, нужно уйти из поля зрения и пройти проверку Скрытности. Атака, шум или выход на открытое место обнаруживают существо."
   },
   {
    "id": "one-shots/pdf/rest/215",
@@ -1183,7 +1235,8 @@
     "page": 215,
     "anchor": "Food and Water"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Еда и вода. Персонажу нужен фунт пищи и галлон воды каждый день. Долгое отсутствие еды или воды ведёт к истощению."
   },
   {
    "id": "one-shots/pdf/rest/216",
@@ -1206,7 +1259,8 @@
     "page": 216,
     "anchor": "Extreme Cold"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Сильный холод. На морозе без тёплой одежды существо каждый час проходит спасбросок Телосложения или получает уровень истощения."
   },
   {
    "id": "one-shots/pdf/rest/230",
@@ -1228,7 +1282,8 @@
     "page": 230,
     "anchor": "Underwater Combat"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Бой под водой. Большинство атак оружием под водой совершается с помехой, если у нападающего нет скорости плавания."
   },
   {
    "id": "one-shots/pdf/rest/231",
@@ -1248,7 +1303,8 @@
     "page": 231,
     "anchor": "Concentration"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Концентрация. Получив урон при концентрации на заклинании, необходимо совершить спасбросок Телосложения. При провале заклинание заканчивается."
   },
   {
    "id": "one-shots/pdf/rest/232",
@@ -1268,7 +1324,8 @@
     "page": 232,
     "anchor": "Death Saving Throws"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Спасброски от смерти. Персонаж без сознания с нулём очков здоровья в начале каждого хода совершает спасбросок от смерти. Три успеха стабилизируют его, три провала означают смерть."
   },
   {
    "id": "one-shots/pdf/rest/233",
@@ -1288,7 +1345,8 @@
     "page": 233,
     "anchor": "Difficult Terrain"
    },
-   "source": "Правила / PHB 2024.pdf"
+   "source": "Правила / PHB 2024.pdf",
+   "translation": "Труднопроходимая местность. Каждый фут пути через болото или глубокую грязь требует двух футов движения даже для телег и повозок."
   }
  ]
 }

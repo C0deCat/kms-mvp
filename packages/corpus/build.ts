@@ -16,6 +16,7 @@ export type Fragment = {
   type: 'pages' | 'databases' | 'pdf' | 'audio';
   title: string;
   text: string;
+  translation?: string;
   lang: 'ru' | 'en';
   readers: string[];
   tags: string[];
@@ -131,6 +132,14 @@ for (const workspace of Object.keys(libraries)) {
         source: data.source,
       });
   }
+}
+
+// PDF pages are shared between libraries. Notes and records belong to the campaign seed.
+const translations: Record<string, string> = JSON.parse(readFileSync(root + 'packages/corpus/translations.json', 'utf8'));
+for (const fragment of fragments) {
+  if (!fragment.text || (fragment.type !== 'pdf' && fragment.workspace !== 'campaign')) continue;
+  const translation = translations[fragment.id.slice(fragment.workspace.length + 1)];
+  if (translation) fragment.translation = translation;
 }
 
 fragments.sort((a, b) => a.id.localeCompare(b.id));

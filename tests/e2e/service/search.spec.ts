@@ -166,7 +166,12 @@ test('PW4-07 S07-S11 a member sees no closed material and cannot open the closed
   await page.goto(search('Тайный ход под архивом', 'member'));
   await expect(page.getByText('Ничего не найдено')).toBeVisible();
   await page.goto(search('A tripwire brings the corridor ceiling down', 'member'));
-  await expect(page.getByText('Ничего не найдено')).toBeVisible();
+  // The public chronicle describes a similar trap. Only that source is readable.
+  const trap = article(page, 'Ловушки опор');
+  await expect(trap).toBeVisible();
+  await expect(page.getByRole('article')).toHaveCount(1);
+  await expect(trap.getByRole('link', { name: 'Открыть в источнике' })).toHaveAttribute('href', /pdf\/chronicle\?.*page=76&/);
+  await expect(page.locator('a[href*="/pdf/dmg"]')).toHaveCount(0);
   await expect(page.getByText(/Collapsing Roof|DMG/)).toHaveCount(0);
   await page.goto(search('короткий отдых', 'member'));
   await expect(article(page, 'Отдых в пути')).toBeVisible();
