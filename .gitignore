@@ -5,3 +5,7 @@ design/.shots/
 design/.figma/
 /packages/ui/dist/
 /apps/web/dist/
+/services/search/.venv/
+/services/search/.models/
+__pycache__/
+.pytest_cache/

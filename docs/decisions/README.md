@@ -79,6 +79,10 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0071](0071-inline-slash-query-and-board-pointer.md) | Type the slash query in the block and handle board pointer drags | Accepted |
 | [0072](0072-figma-html-mirror.md) | Hold an HTML-imported mirror of the canvases in Figma | Accepted |
 | [0073](0073-own-batch-import-plugin.md) | Import the Figma mirror with our own batch plugin | Accepted |
+| [0074](0074-search-service-mode.md) | Run search against a real service in a separate mode | Accepted |
+| [0075](0075-search-service-stack.md) | Build the search service on FastAPI and PostgreSQL with pgvector | Accepted |
+| [0076](0076-embedding-model-and-evaluation.md) | Use multilingual-e5-base in a local embedder and evaluate it before release | Accepted |
+| [0077](0077-search-service-demo-profiles.md) | Identify search service callers by a demo sign-in cookie | Accepted |
 
 ## Writing an ADR
 
