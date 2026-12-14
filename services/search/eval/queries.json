@@ -1,0 +1,19 @@
+{
+  "about": "PW4 evaluation set (EV-1, EV-2). Written and committed before tuning and before the run; never used to tune the cut-off.",
+  "profile": "owner",
+  "workspace": "campaign",
+  "bar": { "top": 3, "passes": 4 },
+  "descriptions": [
+    { "id": "E1", "q": "Персонаж сорвался с утёса высотой тридцать футов — что с ним будет?", "target": "campaign/pdf/rest/201", "topic": "falling", "direction": "ru->en" },
+    { "id": "E2", "q": "Сколько герой продержится под водой, не вдыхая?", "target": "campaign/pdf/rest/202", "topic": "suffocation", "direction": "ru->en" },
+    { "id": "E3", "q": "What happens if the old mine tunnel caves in on the heroes?", "target": "campaign/pdf/chronicle/76", "topic": "collapse trap", "direction": "en->ru" },
+    { "id": "E4", "q": "Отряд торопится и идёт по тракту без остановок с рассвета до ночи", "target": "campaign/pdf/rest/205", "topic": "travel pace", "direction": "ru->en" },
+    { "id": "E5", "q": "Where is it too dark for the characters to see anything?", "target": "campaign/pdf/rest/208", "topic": "vision", "direction": "en->en" }
+  ],
+  "checks": {
+    "irrelevant": { "q": "Как испечь яблочный пирог без духовки?" },
+    "closed": { "profile": "boris", "q": "A tripwire brings the corridor ceiling down on everyone", "forbidden": ["campaign/pdf/dmg/120", "campaign/pdf/dmg/124", "campaign/pdf/dmg/200", "campaign/note/world/secret"], "book": "dmg" },
+    "switch": { "workspace": "one-shots", "q": "Где отряду коротко передохнуть у дороги?", "forbiddenPrefix": "campaign/" },
+    "textOnly": { "q": "short rest", "type": "pdf", "target": "campaign/pdf/rest/181" }
+  }
+}

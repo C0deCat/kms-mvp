@@ -1,0 +1,21 @@
+{
+  "about": "Tuning set for the semantic cut-off (ADR 0076). Shares no query with queries.json or the assignment's examples.",
+  "profile": "owner",
+  "workspace": "campaign",
+  "queries": [
+    { "q": "сколько нужно спать, чтобы полностью восстановиться", "relevant": ["campaign/pdf/rest/192"] },
+    { "q": "what do adventurers need to eat and drink every day", "relevant": ["campaign/pdf/rest/215"] },
+    { "q": "бой в воде, оружие бьёт хуже", "relevant": ["campaign/pdf/rest/230"] },
+    { "q": "a trap with a needle hidden in a lock", "relevant": ["campaign/pdf/dmg/124"] },
+    { "q": "что обычно лежит в логове дракона", "relevant": ["campaign/pdf/dmg/200"] },
+    { "q": "where do they sell salt and fish in town", "relevant": ["campaign/pdf/chronicle/42"] },
+    { "q": "fog comes in from the sea and ships run aground", "relevant": ["campaign/pdf/chronicle/106"] },
+    { "q": "secret passage beneath the archive", "relevant": ["campaign/note/world/secret"] },
+    { "q": "смена караула мешает отдыхать у ворот", "relevant": ["campaign/record/locations"] },
+    { "q": "курс биткоина на завтра", "relevant": [] },
+    { "q": "how to configure a wifi router", "relevant": [] },
+    { "q": "рецепт борща со сметаной", "relevant": [] },
+    { "q": "best laptop for programming", "relevant": [] },
+    { "q": "правила дорожного движения для велосипедистов", "relevant": [] }
+  ]
+}

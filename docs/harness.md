@@ -22,6 +22,7 @@ The structure of the project's context harness: where each kind of knowledge liv
 | `apps/web/*` | The desktop prototype, its routes, and its browser mock service. | Vite build, type checking, and Playwright. |
 | `packages/contracts/*` | Mock API schemas and their inferred types. | Type checking and Vitest. |
 | `packages/ui/*` | TypeScript, styles, tests, and build scripts for the [KMS Catalog](design-system/kms-catalog.md). | TypeScript, lint, Vitest, and the workbench check of generated files. |
+| `services/search/*` | The PW4 search service: FastAPI API, embedder, indexer, evaluation sets and tests, see [ADR 0075](decisions/0075-search-service-stack.md). | pytest in `services/search/tests`. |
 | `scripts/*` | The harness validator and Playwright acceptance matrix generator. | Validate the staged snapshot and match test names to registry IDs. |
 | `tools/design/*` | The design workbench: local DC runtime, server, viewer, and CLI, see [ADR 0034](decisions/0034-local-design-workbench.md). | `npm run design:check` on every commit when Node is installed. |
 | `tools/figma-import/*` | The Figma plugin that imports the exported boards by folder, see [ADR 0073](decisions/0073-own-batch-import-plugin.md). | `npm run figma:build` compiles `code.ts`. `npm run test:design` covers the plugin window. |
