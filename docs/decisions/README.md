@@ -84,6 +84,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0076](0076-embedding-model-and-evaluation.md) | Use multilingual-e5-base in a local embedder and evaluate it before release | Accepted |
 | [0077](0077-search-service-demo-profiles.md) | Identify search service callers by a demo sign-in cookie | Accepted |
 | [0078](0078-semantic-cut-off-gate-and-band.md) | Keep semantic results by a gate, a band and a similarity floor | Accepted |
+| [0079](0079-bilingual-search.md) | Evaluate Bilingual Passage Indexing on Unseen Topics | Accepted |
 
 ## Writing an ADR
 

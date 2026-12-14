@@ -97,7 +97,25 @@ Recommendations (not acceptance criteria): none yet.
 
 Open questions: none. The user decided Q1 to Q4 (store, model and weight delivery, identity, evaluation bar) on 2026-12-14.
 
+### Evaluation 3 acceptance
+
+Agreed on 2026-12-14 for the same GM search flow, from bc5be7d. Keep the public API, UI and CPU model unchanged.
+
+| ID | Criterion | Source | Verification |
+| --- | --- | --- | --- |
+| IDX-3 | Rebuild on format change. Update each representation independently and delete both with the fragment. | ADR 0079 | Index tests and repeat build |
+| RET-3 | Match in query language with original fallback. Preserve permissions, links, original excerpts, labels, house priority and deduplication. | ADR 0079 | pytest and service browser tests |
+| TUNE-3 | Compare A–D on topic folds with merged Hit@1, Hit@3, reciprocal rank, direction, noise and latency. Improve cross-language Hit@3 without raising false positives. | [ADR 0079](../../decisions/0079-bilingual-search.md) | Tuning report and commit order |
+| EV-5 | At least four of five in the returned top three including two Russian to English. | User 2026-12-14 | One new run after freeze with raw and pre-cutoff ranks, positions, rejection reasons and configuration |
+| EV-6 | Both directions, irrelevant, model off and recovery, closed source and workspace switch pass. | User 2026-12-14 | Third report |
+| REG-3 | Existing suites pass. | User 2026-12-14 | pytest, Vitest, typecheck, lint, service and prototype e2e |
+
 ## Progress
+
+- [x] Evaluation 3 protocol and author review of E11–E15.
+- [ ] Compare bilingual indexing and freeze only on TUNE-3 success.
+- [ ] Run EV-5 and EV-6 once if eligible.
+
 
 - [x] Survey, model smoke run, requirements, ADRs 0074 to 0077.
 - [x] Agreement of this record (user, 2026-12-14).
@@ -129,6 +147,8 @@ Both evaluation runs failed their bar:
 Finding F-61 tracks both.
 
 ## Decision Log
+
+- 2026-12-14. User approved ADR 0079 and E11–E15 as drafted. Keep E1–E10 out of tuning.
 
 - 2026-12-14. User: PostgreSQL with pgvector in Docker, `multilingual-e5-base` with weights downloaded once from Hugging Face into a gitignored cache, a demo sign-in cookie for server-defined profiles, and an evaluation bar of 4 of 5 in the top three. Recorded in ADRs 0075 to 0077.
 - 2026-12-14. The user agreed the record and its five assumptions: a separate service mode; only search, PDF originals and references move to the service; `references: false`; recovery copy in the AI notice; seed text for «Нижний город» and new PDF passages. ADR 0074 is accepted.
@@ -165,4 +185,4 @@ Finding F-61 tracks both.
 
 ## Next Step
 
-The author reviews both runs, the factual error analyses and the journal, fills the journal's manual-changes section, and writes the conclusions. Any further change to the search needs an ADR and a new evaluation set committed before its run.
+Commit the reviewed third set before redesign, then compare variants under ADR 0079.
