@@ -38,6 +38,48 @@ The GM edits NPC disposition and tags in the desktop table. Compare the user scr
 | PICK-2 | Search filters and Enter selects or creates. Single selection persists and closes. Multiple changes persist individually and keep the list open. Escape restores focus. | ADR 0081, CELL-2, GOST 4.6.1, 4.7.6, 4.8.9 | S04-B2 C-04-02 keyboard and pointer cases, reload and reuse. |
 | PICK-3 | A color menu and drag or keyboard ordering update the same property across rows after reload. Restricted sources and read-only controls stay hidden. | ADR 0081, CELL-3, GOST 4.3.4, 4.8.1, 4.9.1 | S04-B4 and S04-B2 in Chromium and Firefox. Check color, order, accounts and property isolation. |
 
+### Agreed desktop acceptance · seven mock scenarios
+
+Baseline `e5c39cb` on main. A GM configures records, a participant cites a PDF passage and members personalize their homes. [ADR 0082](../../decisions/0082-desktop-mock-scenarios.md) limits this slice to the desktop prototype with mock services. Phone layouts, production services, imports and other C cases stay outside this slice.
+
+| ID | Criterion | Source | Verification |
+| --- | --- | --- | --- |
+| PROP-1 | The GM creates named fields for all 13 US-04 types. The database retains each type after reload. | US-04, ADR 0004, S04-B3 | C-04-03 parameterized creation in an NPC database. |
+| PROP-2 | Editable fields retain valid values, including library files and member references. | US-04, ADR 0081 | C-04-03 compare table and reopened record values. |
+| PROP-3 | Invalid input explains the correction and leaves the saved value intact. | US-04, GOST 4.8.8 | C-04-03 submit malformed numbers, dates, URLs and invalid references. |
+| PROP-4 | Creation time stays fixed and last edit time advances on save. Both are read-only. | US-04 | C-04-03 compare timestamps before and after editing and reopening. |
+| PROP-5 | Readers cannot change schema or data. | S04-B4, S04-B8 | C-04-03 verify absent controls and denied mock writes. |
+| REL-1 | The GM chooses the same or another database. Links default to one way. | US-05, Record Databases | C-05-01 check both targets after reload. |
+| REL-2 | Chips show the chosen visible properties and open the linked record. | US-05, S04-B1 | C-05-01 follow the chip and return to the original view. |
+| REL-3 | Enabling a reverse property mirrors the link. Unlinking clears it at both ends. | US-05 | C-05-01 inspect both records after each change and reload. |
+| ROLL-1 | The GM selects a relation, a target property and an aggregation. | US-05 | C-05-02 reopen the configuration and compare results to known values. |
+| ROLL-2 | A value edit or unlink recalculates the result. | US-05 | C-05-02 change one target then remove the last link. |
+| REL-4 | Restricted targets supply no choices, chip details or aggregate contributions. | MVP-6, S04-B4 | C-05-01 and C-05-02 compare GM and player responses and rendered values. |
+| CITE-1 | A quote with no role adds its page to the matching PDF passage in search without promoting it as a house rule. | US-56, S03-S9 | C-56-01 paste a fresh quote, reload and compare with a Replaces control. |
+| CITE-2 | The backlink opens the citing page at the quote. The quote opens the exact PDF passage. | PDF Fragments, S07-S4 | C-56-01 distinguish two passages on the same page and check Back. |
+| CITE-3 | A restricted citation leaves no title, identifier, placeholder or count for the player. | S03-S6, S07-S11 | C-56-01 restrict the page and compare both accounts with an accessible control. |
+| HOME-1 | Reset explains the loss and focuses Cancel. Cancel or Escape preserves the draft and returns focus. | ADR 0016, ADR 0020, DS-Reset | C-57-01 cancel with pointer and keyboard after reordering. |
+| HOME-2 | Confirmation restores the current workspace default including widths for this member only. | US-57, DS-Reset | C-57-01 compare with a published layout and a second account. |
+| HOME-3 | Only authorized editors can publish the current layout from edit mode. | ADR 0016, DS-Edit | C-57-02 verify editor success and denied player write. |
+| HOME-4 | A new member inherits the published layout. An existing personal layout survives publication. | US-57 | C-57-02 compare new and returning accounts after reload. |
+| HOME-5 | Each widget offers half and full width in its actions menu and keeps its content during editing. | ADR 0020, DS-Edit | C-57-03 switch both ways by keyboard and pointer and measure widths. |
+| HOME-6 | Done saves the chosen width for only that member and workspace. | US-57 | C-57-03 reload, switch workspace and compare another member. |
+| REG-1 | Existing date and choice editors retain their saved values and keyboard behavior. | CELL-1, CELL-2, PICK-1 through PICK-3 | Rerun C-04-01 and C-04-02. |
+| REG-2 | Search retains query, filters, scroll and focus on return. | S07-S4 | Rerun S07-S4 with citation navigation. |
+| REG-3 | Switching workspaces restores the correct home. | S01-B1 | Rerun S01-B1 with different layouts. |
+
+Use the existing campaign fixtures with additional distinct fields, two PDF passages and a fresh member to isolate new assertions. Run Playwright with traces in Chromium and Firefox. Keep registry IDs in titles and case IDs in test metadata. Check role boundaries in mock responses as well as the UI. Review paired baseline and changed captures with matching roles and data. Run typecheck, lint, unit and applicable catalog checks.
+
+Dialogue review coverage from the ISO 9241 checklist follows. Compare the same data before and after each action and retain keyboard traces.
+
+- PROP-1 through PROP-5 and REG-1 cover 4.3.1–5, 4.3.7, 4.4.1–6, 4.5.1–2, 4.5.4–9, 4.7.1–2, 4.7.6, 4.8.1–4, 4.8.8–9 and 4.9.4. Inspect field labels, formats, defaults, focus, saved feedback and correction without losing input.
+- REL-1 through REL-4 and ROLL-1 through ROLL-2 cover 4.6.1–7, 4.7.4 and 4.7.8. Check that labels and examples explain direction and computation, that changes can be explored and reversed, and that source records remain reachable.
+- CITE-1 through CITE-3 and REG-2 cover 4.3.6, 4.5.3 and 4.7.3. Compare the source excerpt and test the existing slow search notice and return path.
+- HOME-1 through HOME-6 and REG-3 cover 4.7.7, 4.8.10, 4.9.1–2 and 4.9.6–10. Compare keyboard and pointer use, warning text and persistence at both widths.
+- Excluded are 4.7.5 (no bulk operation), 4.8.5–7 (no automatic corrections, deferred repairs or diagnostic reports) and 4.9.3 and 4.9.5 (no adjustable help levels or paced animation).
+
+The user approved the criteria and [ADR 0083](../../decisions/0083-rollups-and-home-reset.md). Verify each applicable aggregation against known values and reload immediately after confirming reset.
+
 ### Remaining scope and dependencies
 
 Start with F-52, F-47 and F-48. Group typed properties with relations and rollups. Reuse typed data for import and export. Connect PDF loading before OCR and transcription before summaries. Check mobile flows against the working features. Confirm the portable format before C-52-01 and the target environments before provider and device checks.
@@ -75,6 +117,8 @@ Each line below is a proposed objective from the supplied `kms-mvp-user-story-co
 
 ## Progress
 
+- 2026-12-19. Drafted acceptance for seven desktop cases against `e5c39cb`. The prototype changes only the draft on reset. DS-Reset warns that the action cannot be undone. The user confirmed immediate persistence and all ten aggregation modes.
+
 - 2026-12-19. Matched the handoff to HEAD. Located the library write and missing note projection for F-52. The first test run reproduced the absent source in Chromium (expected 1, received 0).
 
 - 2026-12-19. FILE-1, FILE-2 and FILE-3 passed. The C-07-01 test in [screen 3](../../../tests/e2e/screen-03.spec.ts) attaches a fresh file, links it from the library, repeats the write through the API, checks the destination as a player and restricts it. The player response loses the ID and title, the backlink text and count return to baseline and the owner retains one link. The focused Playwright run with traces (`C-07-01|F-49|S05-S5|S03-S6`) passed all 11 runs across Chromium and Firefox. F-52 is closed. The regression already covers the B objective.
@@ -89,6 +133,10 @@ Branch `main`. Latest verified commit `d6796a9`. Three cases are ready for B and
 
 ## Decision Log
 
+- 2026-12-19. The user approved type-specific rollups and immediate reset persistence in ADR 0083.
+
+- 2026-12-19. The user selected seven desktop cases for mock-based Playwright checks in [ADR 0082](../../decisions/0082-desktop-mock-scenarios.md).
+
 - 2026-12-19. The user prioritizes feature prerequisites over the existing test backlog. See [ADR 0080](../../decisions/0080-feature-prerequisites.md). The user confirmed F-52 first, followed by F-47 and F-48.
 
 - 2026-12-19. The user confirmed the F-47 and F-48 criteria in ADR 0065 for this slice.
@@ -97,4 +145,4 @@ Branch `main`. Latest verified commit `d6796a9`. Three cases are ready for B and
 
 ## Next Step
 
-Collect acceptance for C-04-03. Cover property creation, storage, validation and automatic timestamps. Coordinate relation and rollup configuration with C-05-01 and C-05-02.
+Start with C-04-03, then C-05-01 and C-05-02, C-56-01 and the three home cases.

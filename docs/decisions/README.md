@@ -87,6 +87,8 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0079](0079-bilingual-search.md) | Evaluate Bilingual Passage Indexing on Unseen Topics | Accepted |
 | [0080](0080-feature-prerequisites.md) | Prioritize MVP feature prerequisites | Accepted |
 | [0081](0081-shared-choice-picker.md) | Share a configurable choice picker across database properties | Accepted |
+| [0082](0082-desktop-mock-scenarios.md) | Prioritize seven desktop scenarios with mock services | Accepted |
+| [0083](0083-rollups-and-home-reset.md) | Offer type-specific rollups and save a confirmed home reset immediately | Accepted |
 
 ## Writing an ADR
 
