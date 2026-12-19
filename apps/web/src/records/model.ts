@@ -1,5 +1,5 @@
 import type { Note, RecordFilter } from '@kms/contracts';
-import type { DataTableCell } from '@kms/ui';
+import type { ChoiceOption, ChoiceTone, DataTableCell } from '@kms/ui';
 
 export type RecordRow = Note['records'][number];
 export const recordStorageKey = (workspace: string, source: string, member?: string) =>
@@ -95,6 +95,28 @@ export function matches(
     : group.conditions.some(evaluate);
 }
 
+export function choiceValues(row: RecordRow, key: string) {
+  const value = recordValue(row, key);
+  return [...new Set((key === 'tags' ? value.split(',') : [value]).map(v => v.trim()).filter(Boolean))];
+}
+
+function styledChoice(row: RecordRow, key: string, label: string): ChoiceOption {
+  const style = row.choiceLayout?.[key]?.find(o => o.label === label);
+  if (style) return style;
+  const tones: ChoiceTone[] = ['sand', 'info', 'success', 'amber', 'danger'];
+  const hash = Array.from(label).reduce((n, c) => (Math.imul(n, 33) ^ c.charCodeAt(0)) >>> 0, 5381);
+  const tone = label === 'Союзник' ? 'success' : label === 'Враждебное' ? 'danger'
+    : label === 'Нейтральное' ? 'neutral' : tones[hash % tones.length];
+  return { label, tone };
+}
+
+export function propertyChoices(row: RecordRow, key: string, records: RecordRow[]) {
+  const labels = new Set(records.filter(r => r.database === row.database).flatMap(r =>
+    [...(r.choices?.[key] ?? []), ...choiceValues(r, key)]));
+  const ordered = (row.choiceLayout?.[key] ?? []).filter(o => labels.delete(o.label));
+  return [...ordered, ...Array.from(labels, label => styledChoice(row, key, label))];
+}
+
 export function cellFor(
   row: RecordRow,
   column: Column,
@@ -103,6 +125,8 @@ export function cellFor(
 ): DataTableCell {
   const text = recordValue(row, column.id);
   if (!text) return null;
+  if (row.database === 'npc' && ['disposition', 'tags'].includes(column.id))
+    return { kind: 'select', text, choices: choiceValues(row, column.id).map(label => styledChoice(row, column.id, label)) };
   if (column.id === 'disposition' || column.id === 'status' || column.icon === 'select')
     return {
       kind: 'select',

@@ -155,7 +155,7 @@
 }
 .record-cell-panel::backdrop { background: transparent; }
 .record-cell-panel form { display: grid; gap: 12px; padding: 14px; }
-.record-cell-panel input:is([type=date], [type=text]) {
+.record-cell-panel input[type=date] {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -166,15 +166,5 @@
   background: var(--surface);
   font: inherit;
 }
-.record-cell-options { max-height: 30vh; overflow: auto; }
-.record-cell-options:empty { display: none; }
-.record-cell-options label, .record-cell-add, .record-cell-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 32px;
-}
-.record-cell-options label { cursor: pointer; overflow-wrap: anywhere; }
-.record-cell-options label:hover { background: var(--line-soft); }
-.record-cell-options input { accent-color: var(--navy); flex: none; }
+.record-cell-actions { display:flex; align-items:center; min-height:32px; }
 .record-cell-actions { justify-content: flex-end; gap: 16px; }

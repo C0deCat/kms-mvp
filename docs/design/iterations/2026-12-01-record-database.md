@@ -105,3 +105,23 @@ The record heading is the title field in the side peek and the full record, thro
 Dialogue acceptance against GOST R ISO 9241-110-2016: 4.5.7 and 4.7.6 PASS. No regressions against the accepted artboards.
 
 **Verdict: Accepted.** Record Database is Ready.
+
+## Shared choice picker
+
+**Scenario and baseline.** A GM edits NPC disposition and tags without leaving the [desktop table](https://claude.ai/artifact/5P2RGfyZESU7QEJTtK6Nri#artboard-DS-Database-Table). An editor has one writable row and a reader sees the saved labels. Compare the user captures of prototype `ebd392a` with the [catalog preview](../../../design/system/project/components/ChoicePicker/preview.html) and Chromium and Firefox captures of C-04-02. The [acceptance record](../../plans/active/2026-12-19-feature-prerequisites.md#agreed-choice-picker-revision) was committed as `d6796a9`. The local preview and live desktop cells are the changed surfaces. The static table board supplies context.
+
+### Shaping
+
+The project impeccable critique identified two confirmation steps for one value and a list that gave all labels the same visual weight. The user chose removable colored labels, immediate selection and per-property controls in [ADR 0081](../../decisions/0081-shared-choice-picker.md).
+
+### Independent review
+
+A separate reviewer found a PICK-2 defect. Typing a complete name could select an earlier partial match. Exact matches now lead the filtered list. The revised regression enters «союз» with «Союзник» first and checks that «Союз» is saved. Arrow navigation updates a live region. A second review accepted PICK-1 through PICK-3.
+
+### Specified behavior and dialogue acceptance
+
+- PICK-1 passed (4.3.7, 4.4.1, 4.5.7). The single and multiple captures show removable chips, a search line and selectable values. All controls fit without the former footer.
+- PICK-2 passed (4.6.1, 4.7.6, 4.8.9). S04-B2 C-04-02 verifies filtering, Enter, immediate persistence, replacement and multiple selection. Escape dismisses settings before the list and returns focus to the cell.
+- PICK-3 passed (4.3.4, 4.8.1, 4.9.1). S04-B4 C-04-02 verifies saved color, drag and keyboard order across rows, a restricted option absent for the editor, and read-only values. The owner manages shared styling and order. A row editor can select and create choices but cannot configure the database.
+
+**Verdict.** Accepted for the desktop picker. No open findings in this scope. The phone flow and property type creation are separate.

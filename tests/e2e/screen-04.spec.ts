@@ -417,45 +417,91 @@ test('S04-B2 S04-B4 C-04-02 @firefox reuse single and multiple choices across ro
   annotation: [{ type: 'story', description: 'US-04' }, { type: 'case', description: 'C-04-02' }],
 }, async ({ page, context }, info) => {
   await page.goto(npc + 'owner');
-  const create = async (name: string) => {
-    await editor(page).getByLabel('Новый вариант').fill(name);
-    await editor(page).getByRole('button', { name: 'Добавить' }).click();
+  const input = editor(page).getByRole('textbox');
+  const option = (name: string) => editor(page).getByRole('button', { name, exact: true });
+  const enter = async (name: string) => {
+    await input.fill(name);
+    await input.press('Enter');
   };
   await editCell(page, 'Отношение').click();
-  await create('Посредник');
-  await saveCell(page);
+  await expect(input).toBeFocused();
+  await expect(editor(page).getByRole('radio')).toHaveCount(0);
+  await expect(option('Сохранить')).toHaveCount(0);
+  await editor(page).screenshot({ path: info.outputPath('single.png') });
+  await enter('Союз');
+  await expect(editCell(page, 'Отношение')).toHaveText('Союз');
+  await editCell(page, 'Отношение').click();
+  await option('Союзник').click();
+  await editCell(page, 'Отношение').click();
+  await enter('союз');
+  await expect(editCell(page, 'Отношение')).toHaveText('Союз');
+  await editCell(page, 'Отношение').click();
+  await enter('Посредник');
+  await expect(editor(page)).toHaveCount(0);
   await expect(editCell(page, 'Отношение')).toHaveText('Посредник');
   await editCell(page, 'Отношение').click();
-  await editor(page).getByLabel('Союзник').check();
-  await saveCell(page);
+  await option('Союзник').click();
   await editCell(page, 'Метки').click();
-  await create('Порт');
-  await editor(page).getByLabel('Новый вариант').fill('Совет');
-  await editor(page).getByLabel('Новый вариант').press('Enter');
-  await saveCell(page);
+  await enter('Порт');
+  await expect(option('Убрать «Порт»')).toBeVisible();
+  await enter('Совет');
+  await expect(option('Убрать «Совет»')).toBeVisible();
+  await input.press('Escape');
+  await expect(editCell(page, 'Метки')).toBeFocused();
   await page.reload();
   await editCell(page, 'Отношение', lena).click();
-  await expect(editor(page).getByLabel('Порт')).toHaveCount(0);
-  await editor(page).getByLabel('Посредник').check();
-  await saveCell(page);
+  await expect(option('Порт')).toHaveCount(0);
+  await input.fill('поср');
+  await expect(option('Союзник')).toHaveCount(0);
+  await option('Посредник').click();
   await editCell(page, 'Метки', lena).click();
-  await editor(page).getByLabel('Порт').check();
-  await editor(page).getByLabel('Совет').check();
+  await option('Порт').click();
+  await option('Совет').click();
+  await expect(option('Убрать «Совет»')).toBeVisible();
+  await expect(editor(page).getByRole('checkbox')).toHaveCount(0);
+  await editor(page).screenshot({ path: info.outputPath('multiple.png') });
+  await option('Убрать «Порт»').click();
+  await expect(option('Порт')).toHaveAttribute('aria-pressed', 'false');
+  await option('Порт').click();
+  await expect(option('Убрать «Порт»')).toBeVisible();
+  await option('Настроить «Порт»').click();
+  await editor(page).screenshot({ path: info.outputPath('color.png') });
+  await page.keyboard.press('Escape');
+  await expect(option('Зелёный')).toHaveCount(0);
+  await expect(input).toBeFocused();
+  await option('Настроить «Порт»').click();
+  await option('Зелёный').click();
+  await expect(option('Порт').locator('.kms-select')).toHaveClass(/success/);
+  const order = editor(page).locator('.kms-choice__option');
+  await option('Переместить «Совет»').press('ArrowUp');
+  await expect(order).toHaveText(['Совет', 'Порт']);
+  await option('Переместить «Порт»').dragTo(option('Совет'));
+  await expect(order).toHaveText(['Порт', 'Совет']);
+  await option('Переместить «Порт»').press('ArrowDown');
+  await expect(order).toHaveText(['Совет', 'Порт']);
   await page.screenshot({ path: info.outputPath('choices.png') });
-  await saveCell(page);
   await page.reload();
   await expect(editCell(page, 'Отношение', lena)).toHaveText('Посредник');
   await expect(editCell(page, 'Отношение')).toHaveText('Союзник');
-  for (const title of [ilmar, lena])
-    await expect(editCell(page, 'Метки', title)).toHaveText('Порт, Совет');
+  for (const title of [ilmar, lena]) {
+    const tags = editCell(page, 'Метки', title);
+    await expect(tags.locator('.kms-select')).toHaveCount(2);
+    await expect(tags.locator('.kms-select--success')).toHaveText('Порт');
+  }
+  await editCell(page, 'Метки').click();
+  await expect(order).toHaveText(['Совет', 'Порт']);
   const reader = await context.newPage();
   await reader.goto(npc + 'reader');
   const row = region(reader).getByRole('row').filter({ hasText: lena });
-  await expect(row).toContainText('Порт, Совет');
-  await expect(row).toContainText('Посредник');
+  await expect(row.locator('.kms-choice-values .kms-select')).toHaveText(['Посредник','Совет','Порт']);
   await expect(editCell(reader, 'Метки', lena)).toHaveCount(0);
   await reader.goto(npc + 'member');
   await editCell(reader, 'Отношение', lena).click();
-  await expect(editor(reader).getByLabel('Посредник')).toBeChecked();
+  await expect(editor(reader).getByRole('button', {name:'Посредник',exact:true})).toHaveAttribute('aria-pressed','true');
   await expect(editor(reader)).not.toContainText('Враждебное');
+  await expect(editor(reader).getByRole('button',{name:/Настроить/})).toHaveCount(0);
+  expect(await reader.evaluate(async () => (await fetch('/api/workspaces/campaign/records/npc-lena', {
+    method:'PUT', headers:{'x-kms-demo-account':'boris','Content-Type':'application/json'},
+    body:JSON.stringify({configure:{property:'tags',options:[]}}),
+  })).status)).toBe(403);
 });

@@ -94,6 +94,10 @@ export const noteBlock = z.object({
   expression: z.string().max(40).optional(),
   rolls: z.array(diceRoll).max(5).optional(),
 });
+export const choiceStyle = z.object({
+  label: z.string().min(1).max(1000),
+  tone: z.enum(['neutral', 'info', 'success', 'danger', 'amber', 'sand']).optional(),
+});
 export const noteRecord = z.object({
   id: z.string(),
   title: z.string(),
@@ -103,6 +107,7 @@ export const noteRecord = z.object({
   number: z.string().optional(),
   values: recordValues.optional(),
   choices: z.record(z.string(), z.array(z.string())).optional(),
+  choiceLayout: z.record(z.string(), z.array(choiceStyle)).optional(),
   body: z.string().max(10000).optional(),
 });
 export const note = z.object({

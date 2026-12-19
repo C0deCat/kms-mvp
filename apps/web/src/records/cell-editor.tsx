@@ -1,29 +1,25 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { Button } from '@kms/ui';
-import { recordValue, type Column, type RecordRow } from './model';
-
-function labels(value: string, multiple: boolean) {
-  return (multiple ? value.split(',') : [value]).map((item) => item.trim()).filter(Boolean);
-}
+import { Button, ChoicePicker, type ChoiceOption } from '@kms/ui';
+import { choiceValues, propertyChoices, recordValue, type Column, type RecordRow } from './model';
 
 export function CellEditor({
   row,
   column,
   records,
   save,
+  configure,
   children,
 }: {
   row: RecordRow;
   column: Column;
   records: RecordRow[];
   save: (next: RecordRow, previous: RecordRow) => Promise<void>;
+  configure?: (options: ChoiceOption[]) => Promise<void>;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const [choices, setChoices] = useState<string[]>([]);
-  const [selected, setSelected] = useState<string[]>([]);
   const [draft, setDraft] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -33,16 +29,8 @@ export function CellEditor({
   const label = column.label + ' · ' + row.title;
 
   function begin() {
-    setSelected(labels(value, multiple));
-    setDraft(date ? value : '');
+    if (date) setDraft(value);
     setError('');
-    if (!date) {
-      const options = records.flatMap((record) => [
-        ...(record.choices?.[column.id] ?? []),
-        ...labels(recordValue(record, column.id), multiple),
-      ]);
-      setChoices([...new Set(options)]);
-    }
     setOpen(true);
   }
 
@@ -51,6 +39,7 @@ export function CellEditor({
     const button = trigger.current;
     if (!open || !panel || !button) return;
     panel.showModal();
+    panel.querySelector('input')?.focus();
     function place() {
       if (!panel || !button) return;
       const rect = button.getBoundingClientRect();
@@ -73,30 +62,10 @@ export function CellEditor({
     };
   }, [open]);
 
-  function add() {
-    const text = draft.trim();
-    if (!text) return;
-    const existing = choices.find((item) => item.toLocaleLowerCase() === text.toLocaleLowerCase());
-    const option = existing ?? text;
-    if (!existing) setChoices([...choices, option]);
-    setSelected(multiple ? [...new Set([...selected, option])] : [option]);
-    setDraft('');
-    setError('');
-  }
-
   async function commit() {
-    const typed = draft.trim();
-    const pending =
-      choices.find((item) => item.toLocaleLowerCase() === typed.toLocaleLowerCase()) ?? typed;
-    const final = !typed ? selected : multiple ? [...new Set([...selected, pending])] : [pending];
-    const next = date ? draft : final.join(', ');
-    if (next.length > 1000) {
-      setError('Сократите список до 1000 символов.');
-      return;
-    }
     setBusy(true);
     try {
-      if (value !== next) await save({ ...row, values: { ...row.values, [column.id]: next } }, row);
+      if (value !== draft) await save({ ...row, values: { ...row.values, [column.id]: draft } }, row);
       dialog.current?.close();
     } catch {
       setError('Не удалось сохранить. Повторите попытку.');
@@ -135,15 +104,31 @@ export function CellEditor({
             if (!busy && event.target === event.currentTarget) dialog.current?.close();
           }}
         >
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              if (busy) return;
-              void commit();
-            }}
-          >
-            <strong>{column.label}</strong>
-            {date ? (
+          {!date ? (
+            <ChoicePicker
+              label={column.label}
+              multiple={multiple}
+              value={choiceValues(row, column.id)}
+              options={propertyChoices(row, column.id, records)}
+              validate={(text) =>
+                multiple && text.includes(',') ? 'Введите одну метку без запятой' : undefined
+              }
+              onDismiss={() => dialog.current?.close()}
+              onConfigure={configure}
+              onChange={async (labels) => {
+                const next = labels.join(', ');
+                if (next !== value)
+                  await save({ ...row, values: { ...row.values, [column.id]: next } }, row);
+              }}
+            />
+          ) : (
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (!busy) void commit();
+              }}
+            >
+              <strong>{column.label}</strong>
               <input
                 type="date"
                 aria-label={column.label}
@@ -151,76 +136,22 @@ export function CellEditor({
                 disabled={busy}
                 onChange={(event) => setDraft(event.target.value)}
               />
-            ) : (
-              <>
-                <div className="record-cell-options">
-                  {choices.map((option) => (
-                    <label key={option}>
-                      <input
-                        type={multiple ? 'checkbox' : 'radio'}
-                        name="choice"
-                        disabled={busy}
-                        checked={selected.includes(option)}
-                        onChange={(event) =>
-                          setSelected(
-                            !multiple
-                              ? [option]
-                              : event.target.checked
-                                ? [...selected, option]
-                                : selected.filter((item) => item !== option),
-                          )
-                        }
-                      />
-                      {option}
-                    </label>
-                  ))}
-                </div>
-                <div className="record-cell-add">
-                  <input
-                    type="text"
-                    aria-label="Новый вариант"
-                    placeholder="Новый вариант"
-                    value={draft}
-                    disabled={busy}
-                    maxLength={80}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter' && draft.trim() && !event.nativeEvent.isComposing) {
-                        event.preventDefault();
-                        if (event.currentTarget.reportValidity()) add();
-                      }
-                    }}
-                    pattern={multiple ? '[^,]*' : undefined}
-                    title={multiple ? 'Введите одну метку без запятой' : undefined}
-                    onChange={(event) => setDraft(event.target.value)}
-                  />
-                  <Button
-                    size="sm"
-                    type="button"
-                    disabled={busy || !draft.trim()}
-                    onClick={() => {
-                      if (dialog.current?.querySelector('form')?.reportValidity()) add();
-                    }}
-                  >
-                    Добавить
-                  </Button>
-                </div>
-              </>
-            )}
-            {error && <span role="alert">{error}</span>}
-            <div className="record-cell-actions">
-              <Button
-                size="sm"
-                variant="ghost"
-                disabled={busy}
-                onClick={() => dialog.current?.close()}
-              >
-                Отмена
-              </Button>
-              <Button size="sm" variant="primary" type="submit" disabled={busy}>
-                {busy ? 'Сохранение…' : 'Сохранить'}
-              </Button>
-            </div>
-          </form>
+              {error && <span role="alert">{error}</span>}
+              <div className="record-cell-actions">
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  disabled={busy}
+                  onClick={() => dialog.current?.close()}
+                >
+                  Отмена
+                </Button>
+                <Button size="sm" variant="primary" type="submit" disabled={busy}>
+                  {busy ? 'Сохранение…' : 'Сохранить'}
+                </Button>
+              </div>
+            </form>
+          )}
         </dialog>
       )}
     </>

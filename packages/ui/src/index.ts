@@ -4,6 +4,7 @@ export { Button } from './Button/index';
 export { SplitButton } from './SplitButton/index';
 export { Chip } from './Chip/index';
 export { RelationChip } from './RelationChip/index';
+export { ChoicePicker } from './ChoicePicker/index';
 export { Select } from './Select/index';
 export { Avatar } from './Avatar/index';
 export { Person } from './Person/index';

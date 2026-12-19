@@ -25,6 +25,11 @@ export function renderCell(c: DataTableCell | undefined) {
     case 'relation':
       return <RelationChip href={c.href}>{c.text}</RelationChip>;
     case 'select':
+      if (c.choices) return (
+        <span className="kms-choice-values">
+          {c.choices.map(o => <Select key={o.label} tone={o.tone}>{o.label}</Select>)}
+        </span>
+      );
       return <Select tone={c.tone as SelectProps['tone']}>{c.text}</Select>;
     case 'person':
       return <Person name={c.text} initial={c.initial} size={c.size} />;

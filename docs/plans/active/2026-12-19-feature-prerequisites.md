@@ -81,9 +81,11 @@ Each line below is a proposed objective from the supplied `kms-mvp-user-story-co
 
 - 2026-12-19. Both tests first failed at the missing edit controls. CELL-1 through CELL-3 now pass in [screen 4](../../../tests/e2e/screen-04.spec.ts). C-04-01 saves an NPC meeting as the designated editor and a session date as the owner. Escape restores the previous value and focus. C-04-02 replaces a disposition and reuses it after reload, then reuses two tags. The reader sees saved values, has no cell editor and receives 403 on write. A restricted NPC supplies no choices to the player. Screens 4 and 8 passed all 32 runs with traces in Chromium and Firefox. The catalog preview and screen 4 renders completed and 645 design tests passed. F-47 and F-48 are closed.
 
+- 2026-12-19. [PICK-1 through PICK-3 passed](../../design/iterations/2026-12-01-record-database.md#shared-choice-picker). The browser checks found and fixed initial focus. Independent review caught an ambiguous exact match. Rechecked after both fixes. The C-04-02 regression now covers immediate saves, removal, keyboard search, shared color, pointer and keyboard moves, reload and account boundaries. All 32 screen 4 and 8 runs and 646 design tests passed.
+
 ## Current State
 
-Branch `main`. Latest verified commit `ebd392a`. Three cases are ready for B and 23 remain in C. The desktop prototype keeps confirmed choices with visible source records, scoped by database and property. Tags use the existing string contract with a comma separator. The local DataTable bundle is installed on both canvases. Publication is pending. The note projection checks file access before including a stored library link. The editor opens that file in the library. The external handoff remains the baseline.
+Branch `main`. Latest verified commit `d6796a9`. Three cases are ready for B and 23 remain in C. The desktop prototype keeps confirmed choices with visible source records, scoped by database and property. Tags use the existing string contract with a comma separator. Both local canvases have the 104-component catalog with ChoicePicker. Sync pending. The note projection checks file access before including a stored library link. The editor opens that file in the library. The external handoff remains the baseline.
 
 ## Decision Log
 
@@ -95,4 +97,4 @@ Branch `main`. Latest verified commit `ebd392a`. Three cases are ready for B and
 
 ## Next Step
 
-Implement and verify PICK-1 through PICK-3 before collecting acceptance for C-04-03. Cover property creation, storage, validation and automatic timestamps. Coordinate relation and rollup configuration with C-05-01 and C-05-02.
+Collect acceptance for C-04-03. Cover property creation, storage, validation and automatic timestamps. Coordinate relation and rollup configuration with C-05-01 and C-05-02.

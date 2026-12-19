@@ -37,7 +37,7 @@ Wrap everything in `Kms.Root`. Screens and layout stay your own markup; use the 
 - Navigation: `Sidebar` with `NavItem` and `NavGroup` for the core sections only (Страницы, Базы, Доски, Файлы), and a `SidebarFooter` last; Settings in the footer opens workspace settings, the account button opens `AccountMenu` (Аккаунт, Настройки KMS). The sidebar is always the height of the screen: its header (KMS, Create, collapse) and footer stay visible, and only the navigation between them scrolls. It collapses to a 64px icon rail.
 - Home: `HomeIntro`, then `Widget`s holding `RecordCard`, `CallNumberList`, `DataTable`, `PagePreview` or `PinnedLinks`. Edit mode: `EditBar`, `StatusLine`, `Widget editing`, `AddWidgetPanel`, `ConfirmDialog`.
 - Pages: `PageHeader` (with `Breadcrumbs`, the save state and «Доступ»), then one reading column of about 720px holding `Block`s, `QuoteBlock`, `Attachment`, `ChildPages` and `LinkedView`, closed by `Backlinks`. Pages are edited in place: `Block editable` shows the add button and handle in the gutter, `BlockMenu` opens from the handle, `InsertMenu` from «/», and `RoleMenu` from a quote's role control. Access: `AccessPanel` for a page, `BlockAccessPopover` for one block. A restricted block's label names its audience, «Только Вы, Аня»; members outside it get no trace of the block. On a phone, `MobileBar` replaces the sidebar and `LinkedView layout="cards"` stacks records.
-- Data: `RelationChip`, `Select`, `Person`, `Avatar`, `Chip`, `SplitButton`.
+- Data: `RelationChip`, `Select`, `ChoicePicker`, `Person`, `Avatar`, `Chip`, `SplitButton`.
 
 ## On a Design canvas
 

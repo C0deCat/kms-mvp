@@ -30,6 +30,7 @@ export type NotesState = {
   deletedPages?: Record<string, AccountId[]>;
   records?: Record<string, string>;
   addedRecords?: Record<string, Note['records']>;
+  npcLayouts?: Record<string, NonNullable<Note['records'][number]['choiceLayout']>>;
 };
 
 const restExcerpt =
@@ -491,6 +492,16 @@ export function projectedRecords(
       values: { ...item.values, ...db.recordEdits?.[workspace.id]?.[item.id]?.values },
     }));
   const authorizedIds = new Set(allowed.map((item) => item.id));
+  // Never expose a label or its position solely because the GM customized it.
+  const choiceLayout = Object.fromEntries(
+    Object.entries(db.npcLayouts?.[workspace.id] ?? {}).map(([key, styles]) => {
+      const visible = new Set(allowed.filter(row => row.database === 'npc').flatMap(row => {
+        const value = row.values[key] ?? '';
+        return [...(row.choices?.[key] ?? []), ...(key === 'tags' ? value.split(',') : [value])].map(v => v.trim());
+      }));
+      return [key, styles.filter(style => visible.has(style.label))];
+    }),
+  );
   return allowed.map((item) => {
     const values = { ...item.values };
     if (!owner) {
@@ -510,6 +521,7 @@ export function projectedRecords(
         : undefined;
     return {
       ...item,
+      choiceLayout: item.database === 'npc' ? choiceLayout : undefined,
       canEdit: owner || recordEditor(workspace, item.id) === viewer,
       session,
       body: owner ? item.body : undefined,

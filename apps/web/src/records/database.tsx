@@ -606,7 +606,14 @@ export function RecordDatabase({
             )) return content;
             return (
               <CellEditor key={row.id + ':' + column.id} row={row} column={column}
-                records={sourceRows} save={update}>
+                records={sourceRows} save={update}
+                configure={editable ? async options => {
+                  const result = await request(base + '/records/' + encodeURIComponent(row.id), noteRecord, {
+                    method: 'PUT', body: { configure: { property: column.id, options } },
+                  });
+                  setRecords(previous => previous.map(entry => entry.database === source
+                    ? { ...entry, choiceLayout: result.choiceLayout } : entry));
+                } : undefined}>
                 {content}
               </CellEditor>
             );

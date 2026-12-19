@@ -49,6 +49,7 @@ export function resetDatabase() {
         records: undefined,
         addedRecords: undefined,
         recordEdits: undefined,
+        npcLayouts: undefined,
         boards: undefined,
         chats: undefined,
         dicePins: undefined,

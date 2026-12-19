@@ -10,6 +10,7 @@ import {
   noteSettings,
   noteRecord,
   recordValues,
+  choiceStyle,
   sessionRow,
   type AccountId,
   type Material,
@@ -679,6 +680,10 @@ export const handlers = [
     const input = await request.json();
     const body = noteRecord
       .pick({ title: true, values: true, body: true })
+      .extend({ configure: z.object({
+        property: z.enum(['disposition', 'tags']),
+        options: z.array(choiceStyle),
+      }) })
       .partial()
       .safeParse(input);
     return run(request, (db, account) => {
@@ -695,6 +700,13 @@ export const handlers = [
       )
         return failure(400, { code: 'invalid' });
       const owner = membership.role === 'owner';
+      if (body.data.configure) {
+        if (!owner || record.database !== 'npc') return failure(403, { code: 'denied' });
+        const { property, options } = body.data.configure;
+        const layout = ((db.npcLayouts ??= {})[target.id] ??= {});
+        layout[property] = options;
+        return HttpResponse.json(projectedRecords(db, target, account).find(item => item.id === record.id));
+      }
       const delta = body.data.values ?? {};
       if (
         !owner &&

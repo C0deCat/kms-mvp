@@ -65,8 +65,24 @@ export interface RelationChipProps {
   href?: string | null;
 }
 
+export type ChoiceTone = 'neutral' | 'info' | 'danger' | 'success' | 'amber' | 'sand';
+export interface ChoiceOption { label: string; tone?: ChoiceTone }
+export interface ChoicePickerProps {
+  label: string;
+  options: ChoiceOption[];
+  value: string[];
+  multiple?: boolean;
+  canCreate?: boolean;
+  placeholder?: string;
+  autoFocus?: boolean;
+  validate?: (label: string) => string | undefined;
+  onChange: (value: string[]) => void | Promise<void>;
+  onConfigure?: (options: ChoiceOption[]) => void | Promise<void>;
+  onDismiss?: () => void;
+}
+
 export interface SelectProps {
-  tone?: 'neutral' | 'info' | 'danger' | 'success';
+  tone?: ChoiceTone;
   children: React.ReactNode;
 }
 
@@ -233,6 +249,7 @@ export type DataTableCell =
       href?: string | null;
       icon?: string;
       dateTime?: string;
+      choices?: ChoiceOption[];
       onOpen?: React.MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
       openId?: string;
     };

@@ -1,0 +1,11 @@
+<!-- @dsCard group="Data" height=330 -->
+<style>body {margin:0;background:var(--ground)}</style>
+<div id="root"></div><script>
+const h=React.createElement,K=window.Kms;
+function Demo({multiple}) {
+ const [options,setOptions]=React.useState((multiple?['Порт','Совет','Архив']:['Союзник','Нейтральное','Враждебное']).map((label,i)=>({label,tone:(multiple?['sand','amber','info']:['success','neutral','danger'])[i]})));
+ const [value,setValue]=React.useState(options.slice(0,multiple?2:1).map(o=>o.label));
+ return h('div',{style:{width:312,border:'1px solid var(--line)',borderRadius:10,overflow:'hidden',boxShadow:'var(--shadow-menu)'}},h(K.ChoicePicker,{autoFocus:false,label:multiple?'Метки':'Отношение',multiple,options,value,onConfigure:setOptions,onChange:next=>{setOptions([...options,...next.filter(n=>!options.some(o=>o.label===n)).map(label=>({label,tone:'info'}))]);setValue(next);}}));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root,null,h('div',{style:{display:'flex',gap:24,padding:24,alignItems:'start',flexWrap:'wrap'}},h(Demo),h(Demo,{multiple:true}))));
+</script>
