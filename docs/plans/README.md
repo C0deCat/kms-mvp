@@ -9,6 +9,7 @@ Execution plans for work that spans sessions, in the spirit of versioned plans t
 
 ## Active
 
+- [MVP feature prerequisites](active/2026-12-19-feature-prerequisites.md)
 - [KMS MVP design](active/2026-11-27-kms-mvp-design.md)
 - [Figma batch import](active/2026-12-08-figma-batch-import.md)
 - [PW4 working campaign search](active/2026-12-14-pw4-working-search.md)

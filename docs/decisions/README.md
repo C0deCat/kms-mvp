@@ -85,6 +85,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0077](0077-search-service-demo-profiles.md) | Identify search service callers by a demo sign-in cookie | Accepted |
 | [0078](0078-semantic-cut-off-gate-and-band.md) | Keep semantic results by a gate, a band and a similarity floor | Accepted |
 | [0079](0079-bilingual-search.md) | Evaluate Bilingual Passage Indexing on Unseen Topics | Accepted |
+| [0080](0080-feature-prerequisites.md) | Prioritize MVP feature prerequisites | Accepted |
 
 ## Writing an ADR
 

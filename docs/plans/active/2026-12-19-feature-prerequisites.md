@@ -1,0 +1,68 @@
+# MVP feature prerequisites
+
+## Task and Acceptance
+
+Make the 26 feature-dependent objectives in the user story coverage handoff at `f972dd6` executable. Preserve each original ID. Move a case to B when the named feature works with the required inputs and roles and a repeatable check can exercise it. Record the evidence and remaining test work separately. Existing A and B inventories are outside this milestone.
+
+### Agreed first slice · US-07
+
+The GM links a file from the desktop library to a note. A player opens the same note. Use the existing picker and Backlinks component on [screens 5 and 3](../../design/screens.md). No change to access rules, layout or phone flows.
+
+| ID | Criterion | Source | Verification |
+| --- | --- | --- | --- |
+| FILE-1 | After a library link and reload, the GM and an authorized player see one source with the file name. Opening it reaches that file. Repeating the link adds no duplicate. | [US-07](../../product/user-stories.md#us-07), F-52, S05-S5, GOST 4.4.5 and 4.7.6 | Playwright S05-S5 with a fresh file and a saved page ID, reopen both and follow the link. |
+| FILE-2 | An attachment alone adds no incoming source. Existing note and record sources keep their destinations and counts. | [ADR 0065](../../decisions/0065-page-database-acceptance-follow-up.md), F-49, F-52 | S05-S5 compare the same page before attachment, after attachment and after the library action. Rerun F-49. |
+| FILE-3 | Restricting the file hides its title, ID, context and count contribution from the player. The owner still sees it. Linking grants no access to either object. | ADR 0031, S03-S6, [MVP-6](../../product/mvp-validation.md), GOST 4.3.4 and 4.8.1 | S03-S6 compare owner and player responses and rendered pages with a visible control in the same workspace. |
+
+Run the focused cases with traces in Chromium and Firefox. Keep the registry IDs in test titles and US-07 and C-07-01 in metadata. The feature check covers the existing desktop prototype. Real endpoint enforcement remains C-49-01.
+
+### Remaining scope and dependencies
+
+Start with F-52, F-47 and F-48. Group typed properties with relations and rollups. Reuse typed data for import and export. Connect PDF loading before OCR and transcription before summaries. Check mobile flows against the working features. Confirm the portable format before C-52-01 and the target environments before provider and device checks.
+
+### Case register
+
+Each line below is a proposed objective from the supplied `kms-mvp-user-story-coverage.md`. Agree detailed checks per slice. All cases start in C.
+
+- [ ] `C-02-01` Release · Replace fixture processing with general archive ingestion. Import an independently exported supported Notion archive and reconcile counts, file bytes and relations against its manifest.
+- [ ] `C-04-01` UI · F-47. Implement inline cell editing. An editor saves a date without opening the record and a reader sees the new value without an edit control.
+- [ ] `C-04-02` UI · F-48. Implement reusable options. Create a choice on row A and reuse it on B. Single select replaces a value and multi-select retains both.
+- [ ] `C-04-03` UI · Extend the name-only property form in records/controls.tsx with type selection and typed storage. Parameterize over the property types in US-04 and verify valid values, invalid input and automatic timestamps.
+- [ ] `C-05-01` UI · Expose relation direction and target configuration. Verify a one-way link, then enable the reverse property and check both ends after removal.
+- [ ] `C-05-02` UI · Add configurable rollups beyond the fixed projection in records/model.ts. Change a related value and verify the aggregate recalculates.
+- [ ] `C-07-01` UI · F-52. Project incoming file links in page backlinks. A library link adds one authorized source, an outgoing attachment alone adds none, and a restricted file stays hidden.
+- [ ] `C-08-01` Release · Connect arbitrary uploaded PDF bytes to the viewer. Upload a new two-page PDF without an outline and verify both unique page markers and unavailable contents.
+- [ ] `C-09-01` Release · Connect a real OCR engine and index its output. Use fresh image-only RU and EN PDFs with known names and numbers. Verify text order, page and search hit.
+- [ ] `C-10-01` Integration · Feed saved source versions from mocks/settings.ts into retrieval. Index two editions with different wording and verify only the selected edition supplies the rule after switching.
+- [ ] `C-14-01` Integration · Connect a controlled 5etools endpoint. Compare returned title, book, version and destination with the endpoint fixture and verify recovery after a real timeout.
+- [ ] `C-22-01` Release · S10-B2. Install, detect and pair a real helper on a supported host. Transcribe a known clip locally and verify its unique phrase without a server audio upload.
+- [ ] `C-22-02` Release · Connect server transcription. Submit the same clip and verify a real job identifier and transcript tied to the recording.
+- [ ] `C-24-01` Release · Connect a summary provider. Submit a corrected transcript with a unique fact, verify the provider input includes the correction and the saved draft retains the reviewed edits.
+- [ ] `C-25-01` UI · Build responsive page and table editing. On a touch viewport edit a note, restrict a block and update a card. Reload and check both roles with no horizontal page overflow.
+- [ ] `C-25-02` UI · Adapt file picker, PDF selection and transcript editor. Upload and link a file, copy a fragment reference and save a correction using touch.
+- [ ] `C-25-03` UI · Implement read-only mobile boards with chat. Pan, open a card and roll dice while editing tools remain unavailable.
+- [ ] `C-25-04` UI · Implement phone-specific availability states. Verify local processing explains its limitation, server processing remains accessible and desktop-only import cannot start.
+- [ ] `C-49-01` Release · Enforce authorization on the actual material endpoints and summary pipeline. Verify denied text never reaches a player response or unauthorized model input. Use synthetic markers and a controlled provider.
+- [ ] `C-52-01` UI · Extend the archive projection and download schema beyond page IDs and titles in mocks/settings.ts. Export a nested page with a distinctive paragraph and a typed record. Verify authorized content, hierarchy and fields survive. Confirm the portable format before implementation.
+- [ ] `C-53-01` Release · S12-B9. Connect a controlled provider and server secret storage. Use a synthetic key, check authorized writes, reject unauthorized changes and inspect logs, screenshots and exports for the marker. Check platform-specific installer separately with US-22.
+- [ ] `C-56-01` UI · discovery/search.tsx derives references from replacedBy. Project ordinary page citations separately. Cite a fragment without Replaces and verify the authorized backlink and exact destination in search.
+- [ ] `C-57-01` UI · Add confirmation to reset in workspace/home.tsx. Cancel preserves the draft and confirm restores the workspace default.
+- [ ] `C-57-02` UI · Add authorized publication of the default layout. A new member inherits it and an existing personal layout survives.
+- [ ] `C-57-03` UI · Add widget width settings. Toggle half and full width, save and verify persistence for this member only.
+- [ ] `C-59-01` Release · S09-B11. Connect server chat delivery. Use independent signed-in clients and verify authorized receipt, no delivery to a revoked audience and no private history on reconnect.
+
+## Progress
+
+- 2026-12-19. Matched the handoff to HEAD. Located the library write and missing note projection for F-52. No cases promoted.
+
+## Current State
+
+Branch `main`. Latest verified commit `f972dd6`. The library link action stores the page ID in `file.pages`. The note response scans visible note blocks only. The editor builds material routes for every backlink. E090 checks the picker and file details and ends before reopening the page.
+
+## Decision Log
+
+- 2026-12-19. The user prioritizes feature prerequisites over the existing test backlog. See [ADR 0080](../../decisions/0080-feature-prerequisites.md). The user confirmed F-52 first, followed by F-47 and F-48.
+
+## Next Step
+
+Extend the screen 5 and visibility checks, then add the authorized source projection and file destination. Record the results before moving C-07-01 to B.
