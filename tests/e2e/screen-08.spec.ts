@@ -1,4 +1,4 @@
-import { expect, insertMenu, slash, test } from './fixtures';
+import { caseMeta, expect, insertMenu, slash, test } from './fixtures';
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -168,3 +168,108 @@ test('S08-B3 linked view retains the plan, filters to the session and projects a
   await expect(member.getByRole('button', { name: /Изменить|Новая запись/ })).toHaveCount(0);
   await expect(member.getByText('Новая запись', { exact: true })).toHaveCount(0);
 });
+
+test(
+  'S08-B3 B-06-02 @firefox a row edited out of the linked view filter leaves the plan and stays in the source table',
+  caseMeta('US-06', 'B-06-02'),
+  async ({ page }) => {
+    await page.goto(session + '?scenario=owner');
+    const linkedBlock = page.locator('#block-session-npcs');
+    const view = linkedBlock.getByRole('region', { name: 'НПС', exact: true });
+    await expect(view).toContainText('Мара Вест');
+    await linkedBlock.getByRole('button', { name: 'Изменить фильтр', exact: true }).click();
+    const filters = page.getByRole('region', { name: 'Расширенный фильтр', exact: true });
+    await filters.getByRole('button', { name: 'Добавить условие', exact: true }).click();
+    await filters.getByLabel('Значение', { exact: true }).last().fill('Мара');
+    await filters.getByRole('button', { name: 'Применить', exact: true }).click();
+    await expect(view.locator('tbody tr')).toHaveCount(1);
+    await expect(view.getByRole('link', { name: 'Мара Вест', exact: true })).toBeVisible();
+    await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+
+    // Edit the row in the source table so that it no longer matches.
+    await page.goto('/w/campaign/page/npc?scenario=owner');
+    await page.getByRole('link', { name: 'Открыть «Мара Вест»', exact: true }).click();
+    const title = page.getByRole('textbox', { name: 'Название записи', exact: true });
+    await title.fill('Вест, проводница');
+    await expect(page.getByText('Сохранено', { exact: true }).first()).toBeVisible();
+
+    await page.goto(session + '?scenario=owner');
+    await page.reload();
+    await expect(view.locator('tbody tr')).toHaveCount(0);
+    await expect(view).not.toContainText('Вест, проводница');
+    await page.goto('/w/campaign/page/npc?scenario=owner');
+    await expect(
+      page.getByRole('region', { name: 'НПС', exact: true }).getByRole('link', { name: 'Открыть «Вест, проводница»' }),
+    ).toBeVisible();
+  },
+);
+
+test(
+  'S08-B2 B-16-01 @firefox scenes, events, hooks and two NPC cards keep their order and links after reload, apart from another session',
+  caseMeta('US-16', 'B-16-01'),
+  async ({ page }) => {
+    await page.goto(sessions + '?scenario=owner');
+    await page.getByRole('button', { name: 'Создать из шаблона' }).click();
+    await page.getByRole('button', { name: 'План сессии', exact: true }).click();
+    await expect(page).toHaveURL(/session-[a-f0-9]{8}-/);
+    const plan = page.url();
+    const blocks = page.getByRole('textbox', { name: 'Заметка', exact: true });
+    const after = async (heading: string) => {
+      const field = blocks.filter({ hasText: new RegExp('^' + heading + '$') });
+      await field.click();
+      await field.press('End');
+      await field.press('Enter');
+      await expect(page.locator(':focus')).toHaveText('');
+    };
+    await after('Сцены');
+    await page.keyboard.type('Сцена Б16: засада у моста');
+    await after('События');
+    await page.keyboard.type('Событие Б16: прилив затопил нижний ярус');
+    await after('Сюжетные зацепки');
+    await page.keyboard.type('Зацепка Б16: письмо без подписи');
+    for (const [query, name] of [
+      ['Илмар', 'Илмар Ворс'],
+      ['Мара', 'Мара Вест'],
+    ]) {
+      await after('НПС');
+      await slash(page, 'карточка');
+      await page.keyboard.press('Enter');
+      const picker = page.getByRole('combobox', { name: 'Найти запись' });
+      await picker.fill(query);
+      await page.getByRole('option').filter({ hasText: name }).first().click();
+      await expect(page.locator('.kms-record').getByRole('link', { name, exact: true })).toBeVisible();
+    }
+    await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+    await page.reload();
+
+    const order = [
+      'Сцены',
+      'Сцена Б16: засада у моста',
+      'НПС',
+      'Мара Вест',
+      'Илмар Ворс',
+      'События',
+      'Событие Б16: прилив затопил нижний ярус',
+      'Сюжетные зацепки',
+      'Зацепка Б16: письмо без подписи',
+    ];
+    await expect(page.locator('.kms-record')).toHaveCount(2);
+    await expect(page.getByText('Зацепка Б16: письмо без подписи')).toBeVisible();
+    const texts = await page.locator('.note-block').allInnerTexts();
+    const positions = order.map((text) => texts.findIndex((block) => block.includes(text)));
+    expect(positions.every((position) => position >= 0)).toBe(true);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+
+    const cards = page.locator('.kms-record');
+    await expect(cards.getByRole('link', { name: 'Илмар Ворс', exact: true })).toHaveAttribute('href', /#record-npc-ilmar$/);
+    await expect(cards.getByRole('link', { name: 'Мара Вест', exact: true })).toHaveAttribute('href', /#record-npc-mara$/);
+    await cards.getByRole('link', { name: 'Мара Вест', exact: true }).click();
+    await expect(page).toHaveURL(/#record-npc-mara$/);
+    await expect(page.getByRole('heading', { name: 'Мара Вест' }).first()).toBeVisible();
+
+    await page.goto(session + '?scenario=owner');
+    await expect(page.getByRole('main')).not.toContainText('Б16');
+    await page.goto(plan);
+    await expect(page.getByRole('main')).toContainText('Зацепка Б16: письмо без подписи');
+  },
+);

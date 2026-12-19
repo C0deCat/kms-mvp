@@ -211,3 +211,88 @@ test('S07-S3 PW4-08 cancelling a slow search keeps the previous results', async 
   await expect(article(page, 'Отдых в пути')).toBeVisible();
   await expect(page.getByText(/по запросу «медленный ответ»/)).toHaveCount(0);
 });
+
+const caseMeta = (story: string, id: string) => ({
+  annotation: [
+    { type: 'story', description: story },
+    { type: 'case', description: id },
+  ],
+});
+
+/** The hrefs of the first `count` results' source links. */
+const topSources = (page: Page, count = 3) =>
+  page
+    .locator('.kms-result')
+    .evaluateAll(
+      (items, limit) =>
+        items
+          .slice(0, limit)
+          .map((item) => item.querySelector<HTMLAnchorElement>('a[href*="/pdf/"], a[href*="/page/"]')?.getAttribute('href') ?? ''),
+      count,
+    );
+
+test(
+  'PW4-SC3 B-12-01 a second paraphrase with no title overlap finds the stables passage in the top three, and a distractor does not',
+  caseMeta('US-12', 'B-12-01'),
+  async ({ page }) => {
+    // E15 of the committed evaluation set (services/search/eval/queries-3.json), target chronicle p. 152.
+    const paraphrase = 'У кого можно оставить лошадей на ночь и во сколько это обойдётся?';
+    const target = /\/pdf\/chronicle\?.*page=152(&|$)/;
+    await page.goto(search(paraphrase));
+    await expect(page.locator('.kms-result').first()).toBeVisible();
+    expect((await topSources(page)).some((href) => target.test(href))).toBe(true);
+    // The unrelated distractor of the same set never surfaces the passage.
+    await page.goto(search('Как подключить беспроводные наушники к телевизору?'));
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await page.waitForLoadState('networkidle');
+    expect((await topSources(page)).some((href) => target.test(href))).toBe(false);
+  },
+);
+
+test(
+  'S07-S8 B-27-01 equivalent Russian and English queries under a PDF filter reach the same page both ways, without closed results',
+  caseMeta('US-27', 'B-27-01'),
+  async ({ page }) => {
+    const pairs = [
+      {
+        // ru -> en: Concentration in PHB 2024, p. 231 (E11).
+        queries: [
+          'Маг получил удар, пока поддерживал заклинание. Как узнать, продолжает ли оно действовать?',
+          'A mage was hit while maintaining a spell. How do I know whether it keeps working?',
+        ],
+        book: 'rest',
+        page: '231',
+      },
+      {
+        // en -> ru: the stables in the chronicle, p. 152 (E15).
+        queries: [
+          'У кого можно оставить лошадей на ночь и во сколько это обойдётся?',
+          'Who can keep our horses overnight and how much does it cost?',
+        ],
+        book: 'chronicle',
+        page: '152',
+      },
+    ];
+    for (const pair of pairs) {
+      const target = new RegExp('/pdf/' + pair.book + '\\?.*page=' + pair.page + '(&|$)');
+      for (const query of pair.queries) {
+        await page.goto(search(query, 'owner', 'campaign', '&type=pdf'));
+        await expect(page.locator('.kms-result').first()).toBeVisible();
+        const sources = await topSources(page);
+        expect(sources.every((href) => href.includes('/pdf/'))).toBe(true);
+        const hit = sources.find((href) => target.test(href));
+        expect(hit, query).toBeDefined();
+        await page.locator('.kms-result a[href="' + hit + '"]').first().click();
+        await expect(page.getByRole('spinbutton').first()).toHaveValue(pair.page);
+        await expect(page.locator('mark').first()).toBeFocused();
+      }
+    }
+    // A member gets the readable chronicle for both queries and never the closed DMG.
+    for (const query of pairs[1].queries) {
+      await page.goto(search(query, 'member', 'campaign', '&type=pdf'));
+      await expect(page.locator('.kms-result').first()).toBeVisible();
+      expect((await topSources(page)).some((href) => /\/pdf\/chronicle\?.*page=152(&|$)/.test(href))).toBe(true);
+      await expect(page.locator('a[href*="/pdf/dmg"]')).toHaveCount(0);
+    }
+  },
+);

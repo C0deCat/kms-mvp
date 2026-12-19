@@ -59,10 +59,11 @@ Open questions: none. The user chose all 41 cases and the defect rule on 2026-12
 ## Progress
 
 - 2026-12-20. Mapped all 41 cases to registry items and existing specs. Recorded ADR 0084.
+- 2026-12-20. First batch, US-01 to US-16. B-01-01 to B-11-02, B-13-01 to B-16-01 and B-48-01 pass in Chromium and Firefox, with a `weightedDraw` unit test for the B-48-01 boundaries. No prototype defect found. The note path names only the direct parent, so B-03-01 walks the ancestry link by link. The attachment button downloads the file, so B-02-01 checks the persisted file by its download. B-13-01 checks the 5etools destination by URL with the external site stubbed. B-12-01 and B-27-01 are written in the service suite but not yet run: Docker Desktop, which the service database needs, is not running.
 
 ## Current State
 
-Branch `main`. Latest verified commit `1a671a5`. No B test written yet.
+Branch `main`. Latest verified commit `339caea`. 18 of 41 cases pass in the desktop suite. B-12-01 and B-27-01 await a service run.
 
 ## Decision Log
 
@@ -70,4 +71,4 @@ Branch `main`. Latest verified commit `1a671a5`. No B test written yet.
 
 ## Next Step
 
-Write the cases for US-01 to US-15, then US-16 to US-27, then US-43 to US-59, running each batch in both browsers.
+Write the cases for US-17 to US-27, then US-43 to US-59, running each batch in both browsers. Run the service suite once Docker is available.

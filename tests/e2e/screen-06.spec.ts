@@ -1,4 +1,4 @@
-import { capture, test, expect } from './fixtures';
+import { capture, caseMeta, test, expect } from './fixtures';
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -152,3 +152,34 @@ test('S06-B8 S06-B9 S06-B10 @firefox opens the tree, moves focus, and keeps pinn
   await page.getByRole('button', { name: 'Снять выделение' }).click();
   await expect(page.locator('.kms-pdf__side').getByRole('tree')).toBeVisible();
 });
+
+test(
+  'S06-B2 B-08-01 @firefox the first and last pages open, one beyond the last is rejected and the error clears on correction',
+  caseMeta('US-08', 'B-08-01'),
+  async ({ page }) => {
+    await page.goto(reader);
+    const field = page.getByRole('spinbutton', { name: pageField });
+    const total = Number((await page.locator('.reader-page').innerText()).match(/из (\d+)/)![1]);
+    expect(total).toBeGreaterThan(181);
+    const error = page.getByRole('status').filter({ hasText: 'Введите номер от 1 до ' + total });
+    await field.fill('1');
+    await field.press('Enter');
+    await expect(page).toHaveURL(/[?&]page=1(&|$)/);
+    await expect(page.getByRole('button', { name: 'Предыдущая страница' })).toBeDisabled();
+    await field.fill(String(total));
+    await field.press('Enter');
+    await expect(page).toHaveURL(new RegExp('[?&]page=' + total + '(&|$)'));
+    await expect(page.getByRole('button', { name: 'Следующая страница' })).toBeDisabled();
+    await expect(page.locator('canvas')).toBeVisible();
+    await field.fill(String(total + 1));
+    await field.press('Enter');
+    await expect(error).toBeVisible();
+    await expect(field).toHaveValue(String(total));
+    await expect(page).toHaveURL(new RegExp('[?&]page=' + total + '(&|$)'));
+    await expect(page.locator('canvas')).toBeVisible();
+    await field.fill(String(total - 1));
+    await field.press('Enter');
+    await expect(page).toHaveURL(new RegExp('[?&]page=' + (total - 1) + '(&|$)'));
+    await expect(error).toHaveCount(0);
+  },
+);

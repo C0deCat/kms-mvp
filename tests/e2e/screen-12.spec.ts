@@ -1,7 +1,7 @@
 import { inflateRawSync } from 'node:zlib';
 import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
-import { expect, test } from './fixtures';
+import { caseMeta, expect, test } from './fixtures';
 import { audioFile, finishAudio, openAudioDialog, pairHelper, startAudio, upload } from './phase-6-fixtures';
 
 test.use({ viewport: { width: 1440, height: 900 } });
@@ -497,3 +497,34 @@ test('MVP-14 @firefox a connected AI key transcribes on the server and summarize
   await page.getByRole('button', { name: 'Краткое содержание', exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'Текст рекапа' })).not.toHaveValue('');
 });
+
+test(
+  'S12-B18 B-10-01 @firefox a source version switched to 2014 persists and leaves a second campaign on 2024',
+  caseMeta('US-10', 'B-10-01'),
+  async ({ page }) => {
+    const version = () => settings(page).getByLabel('Player’s Handbook · версия', { exact: true });
+    await openSettings(page, 'module');
+    await expect(version()).toHaveValue('2024');
+    await version().selectOption('2014');
+    await settings(page).getByRole('button', { name: 'Сохранить версии' }).click();
+    await expect(settings(page).getByRole('button', { name: 'Сохранить версии' })).toBeEnabled();
+    await page.reload();
+    await expect(version()).toHaveValue('2014');
+
+    // A second campaign gets its own source list with the default version.
+    await page.goto(home());
+    await page.getByRole('button', { name: /сменить пространство/ }).click();
+    await page.getByRole('menuitem', { name: 'Создать пространство' }).click();
+    await page.getByRole('textbox', { name: 'Название' }).fill('Вторая кампания');
+    await page.getByText('Кампания НРИ', { exact: true }).click();
+    await page.getByRole('button', { name: 'Создать пространство' }).click();
+    await expect(page.getByText('Пространство «Вторая кампания» создано')).toBeVisible();
+    const second = page.url().match(/\/w\/([^/?]+)/)![1];
+    await openSettings(page, 'module', 'owner,team', second);
+    await settings(page).getByRole('button', { name: 'Добавить источник' }).click();
+    await settings(page).getByRole('menu', { name: 'Доступные источники' }).getByRole('menuitem', { name: /Player’s Handbook/ }).click();
+    await expect(version()).toHaveValue('2024');
+    await openSettings(page, 'module');
+    await expect(version()).toHaveValue('2014');
+  },
+);

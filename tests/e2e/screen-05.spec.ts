@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import type { Page, TestInfo } from '@playwright/test';
-import { expect, test } from './fixtures';
+import { caseMeta, expect, test } from './fixtures';
 import { audioFile, documentFile, fileRow, openFiles, upload } from './phase-6-fixtures';
 
 test.use({ viewport: { width: 1440, height: 1000 } });
@@ -780,3 +780,70 @@ test('MVP-4 @firefox recognized Russian and English scans are found, also by a q
   await expect(peek(page).getByRole('heading', { name: english.name })).toBeVisible();
   await expect(peek(page)).toContainText('Текст распознан на всех страницах');
 });
+
+test(
+  'S05-B17 B-07-01 a file linked to two pages lists both after reload and opens each destination',
+  { ...firefox, ...caseMeta('US-07', 'B-07-01') },
+  async ({ page }) => {
+    await page.goto(library('files', 'owner,library', '&file=coast-map'));
+    for (const [query, name] of [
+      ['Правила', 'Правила'],
+      ['Нижний', 'Нижний город'],
+    ]) {
+      await peek(page).getByRole('button', { name: 'Привязать к странице' }).click();
+      const picker = page.getByRole('combobox', { name: 'Привязать к странице' });
+      await picker.fill(query);
+      await page.getByRole('option').filter({ hasText: name }).first().click();
+      await expect(page.getByText('Файл привязан к странице «' + name + '»')).toBeVisible();
+    }
+    await page.reload();
+    const links = peek(page).getByRole('link');
+    for (const [name, path] of [
+      ['Правила', /\/page\/rules\?/],
+      ['Нижний город', /\/page\/lower-city\?/],
+    ] as const) {
+      await expect(peek(page).getByRole('link', { name, exact: true })).toHaveCount(1);
+      await peek(page).getByRole('link', { name, exact: true }).click();
+      await expect(page).toHaveURL(path);
+      await expect(page.getByRole('textbox', { name: 'Название страницы' })).toHaveValue(name);
+      await page.goBack();
+      await expect(peek(page).getByRole('heading', { name: /Карта побережья/ })).toBeVisible();
+    }
+    await expect(links.filter({ hasText: /^(Правила|Нижний город)$/ })).toHaveCount(2);
+  },
+);
+
+test(
+  'S05-S2 S05-B11 B-09-01 a failed recognition explains itself, and a replacement becomes searchable only after recognition',
+  { ...firefox, ...caseMeta('US-09', 'B-09-01') },
+  async ({ page }) => {
+    const term = 'Соляная гавань · третья страница';
+    const search = (scenario: string) =>
+      page.goto('/w/campaign/search?ws=campaign&q=' + encodeURIComponent(term) + '&scenario=' + scenario);
+    await openFiles(page, 'owner,no-ai,ocr-fail');
+    await upload(page);
+    await fileRow(page).click();
+    const state = peek(page).locator('.kms-peek__state');
+    await expect(peek(page)).toContainText('Не распознано', { timeout: 9000 });
+    await expect(peek(page).getByRole('button', { name: 'Заменить файл' })).toBeVisible();
+    await search('owner,no-ai');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByText(documentFile.name, { exact: true })).toHaveCount(0);
+
+    // Without the failure flag, a supported replacement restarts recognition.
+    await openFiles(page, 'owner,no-ai');
+    await fileRow(page).click();
+    await page.getByLabel('Выбрать файл на замену').setInputFiles(documentFile);
+    await expect(page.getByText('Файл заменён. Ссылки и доступ сохранены, текст распознаётся заново.')).toBeVisible();
+    await expect(peek(page)).not.toContainText('Не распознано');
+    await expect(state).not.toContainText('Текст распознан на всех страницах');
+    await search('owner,no-ai');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByText(documentFile.name, { exact: true })).toHaveCount(0);
+    await openFiles(page, 'owner,no-ai');
+    await fileRow(page).click();
+    await expect(state).toContainText('Текст распознан на всех страницах', { timeout: 9000 });
+    await search('owner,no-ai');
+    await expect(page.getByText(documentFile.name, { exact: true }).first()).toBeVisible();
+  },
+);

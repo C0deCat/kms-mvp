@@ -76,3 +76,28 @@ export async function slash(page: Page, query = '') {
   await expect(insertMenu(page)).toBeVisible();
   if (query) await page.keyboard.type(query);
 }
+
+/** Traceability metadata of a coverage handoff case (ADR 0084). */
+export const caseMeta = (story: string, id: string) => ({
+  annotation: [
+    { type: 'story', description: story },
+    { type: 'case', description: id },
+  ],
+});
+
+/** Adds a nested page at the end of the open page with the slash command, and returns its link. */
+export async function addNestedPage(page: Page, name: string) {
+  const blocks = page.getByRole('textbox', { name: 'Заметка', exact: true });
+  const last = blocks.last();
+  await last.click();
+  await last.press('End');
+  await last.press('Enter');
+  await slash(page, 'Вложенная');
+  await page.keyboard.press('Enter');
+  await page.getByLabel('Название вложенной страницы').fill(name);
+  await page.getByRole('button', { name: 'Создать страницу' }).click();
+  const link = page.locator('.note-block').getByRole('link', { name: new RegExp(name) });
+  await expect(link).toBeVisible();
+  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+  return link;
+}

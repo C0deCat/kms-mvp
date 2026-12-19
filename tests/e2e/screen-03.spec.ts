@@ -1,4 +1,5 @@
-import { expect, insertMenu, slash, test } from './fixtures';
+import type { Locator, Page } from '@playwright/test';
+import { addNestedPage, caseMeta, expect, insertMenu, slash, test } from './fixtures';
 
 const world = '/w/campaign/page/world';
 
@@ -527,3 +528,54 @@ test('S05-S5 S03-S6 @firefox C-07-01 only an authorized incoming file adds a bac
   await page.reload();
   await expect(links.getByRole('link', { name })).toHaveCount(1);
 });
+
+/** Opens a nested page link, fills its first block and returns its URL. */
+async function openAndWrite(page: Page, link: Locator, body: string) {
+  await link.click();
+  const field = page.getByRole('textbox', { name: 'Заметка', exact: true }).first();
+  await field.fill(body);
+  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+  return page.url();
+}
+
+test(
+  'S03-S3 B-03-01 @firefox renaming the middle of three nested pages keeps the deepest URL, ancestry, body and sibling',
+  caseMeta('US-03', 'B-03-01'),
+  async ({ page }) => {
+    await page.goto(world + '?scenario=owner');
+    const parent = await openAndWrite(page, await addNestedPage(page, 'Предок Б03'), 'Тело предка Б03');
+    const middleLink = await addNestedPage(page, 'Середина Б03');
+    const siblingLink = await addNestedPage(page, 'Сосед Б03');
+    const sibling = await openAndWrite(page, siblingLink, 'Тело соседа Б03');
+    await page.goto(parent);
+    const middle = await openAndWrite(page, page.locator('.note-block').getByRole('link', { name: /Середина Б03/ }), 'Тело середины Б03');
+    const deepest = await openAndWrite(page, await addNestedPage(page, 'Потомок Б03'), 'Тело потомка Б03');
+
+    await page.goto(middle);
+    const title = page.getByRole('textbox', { name: 'Название страницы' });
+    await title.fill('Середина Б03, переименована');
+    await title.press('Enter');
+    await expect(page.getByRole('status').filter({ hasText: 'Название сохранено' })).toBeAttached();
+
+    await page.goto(deepest);
+    await page.reload();
+    await expect(page.getByRole('textbox', { name: 'Название страницы' })).toHaveValue('Потомок Б03');
+    await expect(page.getByRole('textbox', { name: 'Заметка', exact: true }).first()).toHaveText('Тело потомка Б03');
+    // The path names the direct parent; walk it up to the root.
+    const path = page.getByRole('navigation', { name: 'Путь' });
+    for (const [ancestor, url, body] of [
+      ['Середина Б03, переименована', middle, 'Тело середины Б03'],
+      ['Предок Б03', parent, 'Тело предка Б03'],
+    ]) {
+      await path.getByRole('link', { name: ancestor }).click();
+      await expect(page).toHaveURL(url);
+      await expect(page.getByRole('textbox', { name: 'Название страницы' })).toHaveValue(ancestor);
+      await expect(page.getByRole('textbox', { name: 'Заметка', exact: true }).first()).toHaveText(body);
+    }
+    await expect(path.getByRole('link', { name: 'Мир Вейрмута' })).toBeVisible();
+    await page.goto(sibling);
+    await expect(page.getByRole('textbox', { name: 'Название страницы' })).toHaveValue('Сосед Б03');
+    await expect(page.getByRole('textbox', { name: 'Заметка', exact: true }).first()).toHaveText('Тело соседа Б03');
+    await expect(page.getByRole('navigation', { name: 'Путь' })).toContainText('Предок Б03');
+  },
+);

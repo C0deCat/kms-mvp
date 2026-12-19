@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url';
-import { test, expect } from './fixtures';
+import { caseMeta, test, expect } from './fixtures';
 import type { Page } from '@playwright/test';
 
 test.use({ viewport: { width: 1440, height: 900 } });
@@ -365,3 +365,42 @@ test('MVP-1 @firefox a reviewed Notion import opens its pages, nesting, files an
   await npc.getByRole('row', { name: /Мара Вест/ }).getByRole('link', { name: 'Орден Пепла' }).click();
   await expect(page.getByRole('heading', { name: 'Орден Пепла' }).first()).toBeVisible();
 });
+
+test(
+  'S02-B9 S02-B5 B-02-01 @firefox after a reload the report destinations open the imported page, file and relation by ID',
+  caseMeta('US-02', 'B-02-01'),
+  async ({ page }) => {
+    await runImport(page);
+    await expect(page.getByText(/Перенесено в «Пепел Вейрмута»/)).toBeVisible({ timeout: 20000 });
+    const childLink = page.getByRole('link', { name: 'Мир Вейрмута › Северная переправа' });
+    const recordsLink = page.getByRole('link', { name: 'База «NPC»' });
+    const child = await childLink.getAttribute('href');
+    const records = await recordsLink.getAttribute('href');
+    expect(child).toMatch(/\/page\/[^/?#]+/);
+    expect(records).toMatch(/\/page\/[^/?#]+/);
+    await page.reload();
+
+    // The child page persists under its ID, inside its parent, with its attachment.
+    await page.goto(child!);
+    await expect(page.getByRole('heading', { level: 1, name: 'Северная переправа' })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Путь' })).toContainText('Мир Вейрмута');
+    const childId = new URL(page.url()).pathname.split('/').pop();
+    expect(child).toContain(childId!);
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: 'Карта переправы.png' }).click(),
+    ]);
+    expect(download.suggestedFilename()).toBe('Карта переправы.png');
+
+    // The relation keeps its target record ID.
+    await page.goto(records!);
+    const npc = page.getByRole('table').first();
+    const faction = npc.getByRole('row', { name: /Мара Вест/ }).getByRole('link', { name: 'Орден Пепла' });
+    const target = await faction.getAttribute('href');
+    expect(target).toMatch(/#record-impdb-/);
+    await page.goto(target!);
+    await page.reload();
+    await expect(page).toHaveURL(new RegExp(target!.split('#')[1]));
+    await expect(page.getByRole('heading', { name: 'Орден Пепла' }).first()).toBeVisible();
+  },
+);

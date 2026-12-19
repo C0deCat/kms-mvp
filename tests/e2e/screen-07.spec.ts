@@ -1,4 +1,4 @@
-import { capture, test, expect } from './fixtures';
+import { capture, caseMeta, test, expect } from './fixtures';
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -261,3 +261,123 @@ test('MVP-11 @firefox the house rule ranks first, opens its original for the own
   await expect(page.getByRole('link', { name: 'Отдых в пути', exact: true })).toHaveCount(0);
   await expect(page.getByText(/Заменяет|Домашнее правило/)).toHaveCount(0);
 });
+
+const titles = (page: import('@playwright/test').Page) =>
+  page.getByRole('list', { name: 'Результаты поиска' }).getByRole('article').evaluateAll((items) =>
+    items.map((item) => item.getAttribute('aria-label') ?? item.querySelector('h3')?.textContent ?? ''),
+  );
+
+test(
+  'S07-S6 B-11-01 @firefox a tag and a type together give their intersection, and clearing the tag keeps the type',
+  caseMeta('US-11', 'B-11-01'),
+  async ({ page }) => {
+    await page.goto(search());
+    const list = page.getByRole('list', { name: 'Результаты поиска' });
+    await expect(list.getByRole('article', { name: 'Short Rest', exact: true })).toBeVisible();
+    const tags = page.getByRole('combobox', { name: 'Метки' });
+    const pdf = page.getByRole('button', { name: /^PDF \d+$/ });
+    await tags.selectOption({ label: 'Правила' });
+    await expect(page).toHaveURL(/tag=/);
+    await expect(list.getByRole('article', { name: 'Стоянки на дороге' })).toHaveCount(0);
+    const tagged = await titles(page);
+    await tags.selectOption({ label: 'Метки' });
+    await pdf.click();
+    await expect(pdf).toHaveAttribute('aria-pressed', 'true');
+    await expect(list.getByRole('article', { name: 'Отдых в пути' })).toHaveCount(0);
+    const typed = await titles(page);
+    await tags.selectOption({ label: 'Правила' });
+    await expect(page).toHaveURL(/type=pdf.*tag=|tag=.*type=pdf/);
+    const both = tagged.filter((title) => typed.includes(title));
+    expect(both.length).toBeGreaterThan(0);
+    expect(both.length).toBeLessThan(tagged.length + typed.length);
+    await expect.poll(() => titles(page)).toEqual(both);
+    await tags.selectOption({ label: 'Метки' });
+    await expect(pdf).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).toHaveURL(/type=pdf/);
+    expect(new URL(page.url()).searchParams.has('tag')).toBe(false);
+    await expect.poll(() => titles(page)).toEqual(typed);
+  },
+);
+
+test(
+  'S07-S4 B-11-02 @firefox the search field on the home finds a note, opens it and returns with the query and workspace',
+  caseMeta('US-11', 'B-11-02'),
+  async ({ page }) => {
+    await page.goto('/w/campaign?scenario=owner');
+    const field = page.getByRole('searchbox', { name: 'Поиск в пространстве «Пепел Вейрмута»' });
+    await field.fill('Соляные ворота');
+    await field.press('Enter');
+    await expect(page).toHaveURL(/\/w\/campaign\/search\?.*q=/);
+    const result = page.getByRole('article', { name: 'Мир Вейрмута', exact: true });
+    await result.getByRole('link', { name: 'Открыть в источнике' }).click();
+    await expect(page).toHaveURL(/\/page\/world/);
+    await expect(page.locator('#material-passage')).toContainText('Соляные ворота');
+    await page.getByRole('link', { name: /К результатам/ }).click();
+    await expect(page).toHaveURL(/ws=campaign/);
+    await expect(page.getByRole('searchbox', { name: 'Поиск в пространстве «Пепел Вейрмута»' })).toHaveValue('Соляные ворота');
+    await expect(result.getByRole('link', { name: 'Открыть в источнике' })).toBeFocused();
+  },
+);
+
+test(
+  'S07-S4 S06-B1 B-13-01 @firefox note, PDF and reference results show excerpt, source and destination, and each destination holds the passage',
+  caseMeta('US-13', 'B-13-01'),
+  async ({ page, context }) => {
+    await page.goto(search());
+    const note = page.getByRole('article', { name: 'Отдых в пути', exact: true });
+    const pdf = page.getByRole('article', { name: 'Short Rest', exact: true });
+    const reference = page.getByRole('article', { name: 'Short Rest · Rules Glossary', exact: true });
+    await expect(note).toContainText('Правила / Домашние правила');
+    await expect(note).toContainText('Короткий отдых в пути длится полчаса');
+    await expect(note.getByRole('link', { name: 'Открыть в источнике' })).toHaveAttribute('href', /\/page\/house-rules\?.*#material-passage$/);
+    await expect(pdf).toContainText('PHB 2024.pdf');
+    await expect(pdf).toContainText('PDF · 181');
+    await expect(pdf).toContainText('During a short rest, adventurers can bind their wounds');
+    await expect(pdf.getByRole('link', { name: 'Открыть в источнике' })).toHaveAttribute('href', /\/pdf\/rest\?.*page=181.*mark=short\+rest/);
+    await expect(reference).toContainText('Справочник 5etools');
+    await expect(reference).toContainText('Player’s Handbook 2024');
+    await expect(reference).toContainText('uses a brief stop to recover');
+    const external = reference.getByRole('link', { name: /Открыть в 5etools/ });
+    await expect(external).toHaveAttribute('href', 'https://5e.tools/variantrules.html#short%20rest_xphb');
+
+    await note.getByRole('link', { name: 'Открыть в источнике' }).click();
+    await expect(page.locator('#material-passage')).toBeFocused();
+    await expect(page.locator('#material-passage')).toContainText('Короткий отдых в пути длится полчаса');
+    await page.goBack();
+    await pdf.getByRole('link', { name: 'Открыть в источнике' }).click();
+    await expect(page).toHaveURL(/\/pdf\/rest\?.*page=181/);
+    await expect(page.locator('mark').getByText('Short Rest', { exact: true })).toBeFocused();
+    await page.goBack();
+    // The reference opens in a new tab at its entry; the external site is stubbed.
+    await context.route('https://5e.tools/**', (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<h1>Short Rest</h1>' }),
+    );
+    const [popup] = await Promise.all([context.waitForEvent('page'), external.click()]);
+    await expect(popup).toHaveURL('https://5e.tools/variantrules.html#short%20rest_xphb');
+    await popup.close();
+  },
+);
+
+test(
+  'S07-S5 B-14-01 @firefox a title missing from the reference service shows no references when available and an error during an outage, with local results kept',
+  caseMeta('US-14', 'B-14-01'),
+  async ({ page }) => {
+    const local = ['Мир Вейрмута', 'Соляные ворота'];
+    const references = page.getByRole('button', { name: /^Справочники \d+$/ });
+    const outage = page.getByRole('alert').filter({ hasText: 'Справочник 5etools не отвечает' });
+    await page.goto(search('Соляные ворота'));
+    await expect(page.getByRole('status').filter({ hasText: '2 результата' })).toBeVisible();
+    await expect(references).toHaveText(/Справочники 0/);
+    await expect(references).toBeDisabled();
+    // Reference services answer or time out within 4 s (S07-S3).
+    await page.waitForTimeout(4500);
+    await expect(outage).toHaveCount(0);
+    await expect.poll(() => titles(page)).toEqual(local);
+
+    await page.goto(search('Соляные ворота', 'owner,reference-down'));
+    await expect(outage).toBeVisible({ timeout: 9000 });
+    await expect(outage.getByRole('button', { name: 'Повторить' })).toBeVisible();
+    await expect(references).toBeDisabled();
+    await expect.poll(() => titles(page)).toEqual(local);
+  },
+);

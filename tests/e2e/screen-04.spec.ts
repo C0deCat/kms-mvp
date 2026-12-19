@@ -505,3 +505,179 @@ test('S04-B2 S04-B4 C-04-02 @firefox reuse single and multiple choices across ro
     body:JSON.stringify({configure:{property:'tags',options:[]}}),
   })).status)).toBe(403);
 });
+
+const caseMeta = (story: string, id: string) => ({
+  annotation: [
+    { type: 'story', description: story },
+    { type: 'case', description: id },
+  ],
+});
+
+test(
+  'S04-B9 B-04-01 @firefox a renamed property stays one column after reload and keeps row values',
+  caseMeta('US-04', 'B-04-01'),
+  async ({ page }) => {
+    await page.goto(npc + 'owner');
+    const table = region(page);
+    await page.getByRole('button', { name: 'Добавить свойство', exact: true }).click();
+    await page.getByLabel('Название свойства', { exact: true }).fill('Прозвище');
+    await page.getByLabel('Тип свойства', { exact: true }).selectOption('text');
+    await page
+      .getByRole('region', { name: 'Свойство', exact: true })
+      .getByText('Добавить свойство', { exact: true })
+      .click();
+    await editCell(page, 'Прозвище').click();
+    await editor(page).locator('input').fill('Тихий');
+    await saveCell(page);
+    await editCell(page, 'Прозвище', lena).click();
+    await editor(page).locator('input').fill('Перо');
+    await saveCell(page);
+    await table.getByRole('button', { name: 'Свойство: Прозвище' }).click();
+    await page.getByLabel('Название свойства', { exact: true }).fill('Кличка');
+    await page.getByRole('region', { name: 'Свойство', exact: true }).getByText('Сохранить', { exact: true }).click();
+    await expect(table.getByRole('columnheader', { name: 'Кличка' })).toHaveCount(1);
+    await page.reload();
+    await expect(table.getByRole('columnheader', { name: 'Кличка' })).toHaveCount(1);
+    await expect(table.getByRole('columnheader', { name: 'Прозвище' })).toHaveCount(0);
+    await expect(editCell(page, 'Кличка')).toContainText('Тихий');
+    await expect(editCell(page, 'Кличка', lena)).toContainText('Перо');
+  },
+);
+
+test(
+  'S04-B10 B-05-01 @firefox the faction link of a new NPC opens the faction by ID and survives reopening',
+  caseMeta('US-05', 'B-05-01'),
+  async ({ page }) => {
+    await page.goto(npc + 'owner');
+    await page.getByRole('button', { name: 'Создать из шаблона' }).click();
+    await page.getByRole('button', { name: 'НПС · базовый', exact: true }).click();
+    await page.getByLabel('Название записи', { exact: true }).fill('Ирма Брод');
+    await page.getByLabel('Фракция', { exact: true }).fill('Орден Фонаря');
+    await page.getByRole('button', { name: 'Создать запись', exact: true }).click();
+    const card = peek(page, 'Ирма Брод');
+    const faction = card.getByRole('link', { name: 'Орден Фонаря' });
+    const href = await faction.getAttribute('href');
+    expect(href).toContain('faction-lantern');
+    await faction.click();
+    await expect(page).toHaveURL(/faction-lantern/);
+    await expect(page.getByRole('heading', { name: 'Орден Фонаря' }).first()).toBeVisible();
+    await page.goBack();
+    await page.reload();
+    await open(page, 'Ирма Брод').click();
+    await expect(card.getByRole('link', { name: 'Орден Фонаря' })).toHaveAttribute('href', href!);
+  },
+);
+
+test(
+  'S04-B2 B-06-01 @firefox two views over the same rows keep their own grouping, sort and properties after reload',
+  caseMeta('US-06', 'B-06-01'),
+  async ({ page }) => {
+    await page.goto(npc + 'owner');
+    const table = region(page);
+    const view = async (name: string, group: string, hide?: string, descending = false) => {
+      if (descending) {
+        await page.getByRole('button', { name: 'Сортировка', exact: true }).click();
+        await page.getByRole('button', { name: 'Добавить сортировку' }).click();
+        await page.getByLabel('Порядок').selectOption('desc');
+        await page.getByRole('button', { name: 'Готово', exact: true }).click();
+      }
+      await page.getByRole('button', { name: 'Вид', exact: true }).click();
+      await page.getByLabel('Название представления').fill(name);
+      await page.getByLabel('Группировка').selectOption(group);
+      if (hide)
+        await page
+          .getByRole('region', { name: 'Параметры представления' })
+          .getByRole('checkbox', { name: hide, exact: true })
+          .uncheck();
+      await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
+      await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('aria-current', 'page');
+    };
+    await view('По отношению', 'disposition', 'Локация', true);
+    await page.getByRole('link', { name: 'Сессия 14', exact: true }).click();
+    await view('Плоский список', '');
+    await page.reload();
+    const rows = table.locator('tbody tr').filter({ hasNot: page.locator('.kms-db__group') });
+    await page.getByRole('link', { name: 'По отношению', exact: true }).click();
+    await expect(table.locator('.kms-db__group').first()).toBeVisible();
+    await expect(table.getByRole('columnheader', { name: 'Локация' })).toHaveCount(0);
+    const grouped = await table.getByRole('link', { name: /^Открыть «/ }).allInnerTexts();
+    await page.getByRole('link', { name: 'Плоский список', exact: true }).click();
+    await expect(table.locator('.kms-db__group')).toHaveCount(0);
+    await expect(table.getByRole('columnheader', { name: 'Локация' })).toHaveCount(1);
+    await expect(rows.first()).not.toContainText('Хранитель архива');
+    const flat = await table.getByRole('link', { name: /^Открыть «/ }).allInnerTexts();
+    expect([...flat].sort()).toEqual([...grouped].sort());
+    await page.getByRole('link', { name: 'По отношению', exact: true }).click();
+    await expect(table.getByRole('columnheader', { name: 'Локация' })).toHaveCount(0);
+  },
+);
+
+test(
+  'S04-B3 B-15-01 @firefox a template body change applies only to records created after it',
+  caseMeta('US-15', 'B-15-01'),
+  async ({ page }) => {
+    await page.goto(npc + 'owner');
+    const templates = page.getByRole('button', { name: 'Создать из шаблона' });
+    const create = async (name: string) => {
+      await templates.click();
+      await page.getByRole('button', { name: 'НПС · базовый', exact: true }).click();
+      await page.getByLabel('Название записи', { exact: true }).fill(name);
+      await page.getByRole('button', { name: 'Создать запись', exact: true }).click();
+      await expect(peek(page, name)).toBeVisible();
+      await page.getByRole('button', { name: 'Закрыть боковой просмотр' }).click();
+    };
+    const body = (name: string) => peek(page, name).getByRole('textbox', { name: 'Заметка', exact: true }).first();
+    await templates.click();
+    await page.getByRole('button', { name: 'Изменить шаблон «НПС · базовый»' }).click();
+    await page.getByLabel('История', { exact: true }).fill('Старая история из шаблона');
+    await page.getByRole('button', { name: 'Сохранить шаблон' }).click();
+    await create('Запись А');
+    await templates.click();
+    await page.getByRole('button', { name: 'Изменить шаблон «НПС · базовый»' }).click();
+    await page.getByLabel('История', { exact: true }).fill('Новая история из шаблона');
+    await page.getByRole('button', { name: 'Сохранить шаблон' }).click();
+    await page.reload();
+    await create('Запись Б');
+    await open(page, 'Запись А').click();
+    await expect(body('Запись А')).toContainText('Старая история из шаблона');
+    await page.getByRole('button', { name: 'Закрыть боковой просмотр' }).click();
+    await open(page, 'Запись Б').click();
+    await expect(body('Запись Б')).toContainText('Новая история из шаблона');
+    await body('Запись Б').fill('Правка записи Б');
+    await expect(page.getByText('Сохранено', { exact: true }).first()).toBeVisible();
+    await page.reload();
+    await open(page, 'Запись А').click();
+    await expect(body('Запись А')).toContainText('Старая история из шаблона');
+    await page.getByRole('button', { name: 'Закрыть боковой просмотр' }).click();
+    await open(page, 'Запись Б').click();
+    await expect(body('Запись Б')).toContainText('Правка записи Б');
+  },
+);
+
+test(
+  'S04-B5 B-48-01 @firefox weights 3, 2 and 1 draw the first, second and third card at 0.1, 0.6 and 0.95',
+  caseMeta('US-48', 'B-48-01'),
+  async ({ page }) => {
+    await page.goto('/w/campaign/page/encounters?scenario=reader');
+    const draw = page.getByRole('button', { name: 'Бросить', exact: true });
+    await expect(region(page, 'Случайные встречи').getByText('Зов архива')).toHaveCount(0);
+    for (const [random, result, card] of [
+      [0.1, 'Письмо у моста', ilmar],
+      [0.6, 'Торговцы на рассвете', 'Северная переправа'],
+      [0.95, 'Гильдейский обход', 'Гильдия паромщиков'],
+    ] as const) {
+      // Fix Math.random only for this draw.
+      await page.evaluate((value) => {
+        const original = Math.random;
+        Math.random = () => {
+          Math.random = original;
+          return value;
+        };
+      }, random);
+      await draw.click();
+      await expect(page.getByText('Выпало: ' + result)).toBeVisible();
+      await expect(peek(page, card)).toBeVisible();
+      await page.getByRole('button', { name: 'Закрыть боковой просмотр' }).click();
+    }
+  },
+);
