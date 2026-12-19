@@ -28,6 +28,16 @@ Build on `d355e4c` and the [screen 4](../../design/screens.md) desktop database.
 
 Run screen 4 regression tests with traces, TypeScript, lint, unit and local catalog checks. Preserve existing defaults for other table consumers.
 
+### Agreed choice picker revision
+
+The GM edits NPC disposition and tags in the desktop table. Compare the user screenshots and working prototype at `ebd392a` with the local catalog preview and the same table in both browsers. Keep the date flow, access rules and phone boards unchanged.
+
+| ID | Criterion | Source | Verification |
+| --- | --- | --- | --- |
+| PICK-1 | One configurable picker shows removable colored values in the search line and separate chips in the table. No radio group, checkboxes or add/save footer. | User references, ADR 0081, GOST 4.3.7, 4.4.1, 4.5.7 | Inspect single and multiple renders against the supplied baseline and screen 4. |
+| PICK-2 | Search filters and Enter selects or creates. Single selection persists and closes. Multiple changes persist individually and keep the list open. Escape restores focus. | ADR 0081, CELL-2, GOST 4.6.1, 4.7.6, 4.8.9 | S04-B2 C-04-02 keyboard and pointer cases, reload and reuse. |
+| PICK-3 | A color menu and drag or keyboard ordering update the same property across rows after reload. Restricted sources and read-only controls stay hidden. | ADR 0081, CELL-3, GOST 4.3.4, 4.8.1, 4.9.1 | S04-B4 and S04-B2 in Chromium and Firefox. Check color, order, accounts and property isolation. |
+
 ### Remaining scope and dependencies
 
 Start with F-52, F-47 and F-48. Group typed properties with relations and rollups. Reuse typed data for import and export. Connect PDF loading before OCR and transcription before summaries. Check mobile flows against the working features. Confirm the portable format before C-52-01 and the target environments before provider and device checks.
@@ -73,7 +83,7 @@ Each line below is a proposed objective from the supplied `kms-mvp-user-story-co
 
 ## Current State
 
-Branch `main`. Latest verified commit `da1deb4`. Three cases are ready for B and 23 remain in C. The desktop prototype keeps confirmed choices with visible source records, scoped by database and property. Tags use the existing string contract with a comma separator. The local DataTable bundle is installed on both canvases. Publication is pending. The note projection checks file access before including a stored library link. The editor opens that file in the library. The external handoff remains the baseline.
+Branch `main`. Latest verified commit `ebd392a`. Three cases are ready for B and 23 remain in C. The desktop prototype keeps confirmed choices with visible source records, scoped by database and property. Tags use the existing string contract with a comma separator. The local DataTable bundle is installed on both canvases. Publication is pending. The note projection checks file access before including a stored library link. The editor opens that file in the library. The external handoff remains the baseline.
 
 ## Decision Log
 
@@ -81,6 +91,8 @@ Branch `main`. Latest verified commit `da1deb4`. Three cases are ready for B and
 
 - 2026-12-19. The user confirmed the F-47 and F-48 criteria in ADR 0065 for this slice.
 
+- 2026-12-19. The user confirmed the [shared choice picker](../../decisions/0081-shared-choice-picker.md), including color management and reordering.
+
 ## Next Step
 
-Collect acceptance for C-04-03. Cover property creation, storage, validation and automatic timestamps. Coordinate relation and rollup configuration with C-05-01 and C-05-02.
+Implement and verify PICK-1 through PICK-3 before collecting acceptance for C-04-03. Cover property creation, storage, validation and automatic timestamps. Coordinate relation and rollup configuration with C-05-01 and C-05-02.
