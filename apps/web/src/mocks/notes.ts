@@ -702,7 +702,13 @@ export function noteProjection(
             item.target === id.slice('record:'.length)),
       );
       return link ? [{ id: entry.id, title: entry.title, context: link.text || entry.title }] : [];
-    }),
+    }).concat(
+      Object.entries(db.files ?? {}).flatMap(([fileId, file]) =>
+        file.pages?.includes(id) && canReadAttachment(workspace, file, viewer, db)
+          ? [{ id: 'file:' + fileId, title: file.name, context: 'Файл из библиотеки' }]
+          : [],
+      ),
+    ),
   };
 }
 

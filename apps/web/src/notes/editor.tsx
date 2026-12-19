@@ -1377,7 +1377,17 @@ export function NoteEditor({
           <Button onClick={() => void save.flush()}>Повторить</Button>
         </p>
       )}
-      <Backlinks items={data.backlinks.map((item) => ({ ...item, href: href(item.id) }))} />
+      <Backlinks
+        items={data.backlinks.map((item) =>
+          item.id.startsWith('file:')
+            ? {
+                ...item,
+                icon: 'file',
+                href: address(materialPath(workspace.id, 'files'), { file: item.id.slice(5) }),
+              }
+            : { ...item, href: href(item.id) },
+        )}
+      />
       <Button
         size="sm"
         variant="text"

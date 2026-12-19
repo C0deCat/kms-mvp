@@ -457,3 +457,73 @@ test('MVP-6 @firefox a player edits an authorized card and saves a personal note
   await page.reload();
   await expect(page.getByText('Спросить про маяк', { exact: true })).toBeVisible();
 });
+
+test('S05-S5 S03-S6 @firefox C-07-01 only an authorized incoming file adds a backlink', {
+  annotation: [{ type: 'story', description: 'US-07' }, { type: 'case', description: 'C-07-01' }],
+}, async ({ page, context }) => {
+  const name = 'backlink-control.txt';
+  const ownerUrl = world + '?scenario=owner';
+  const links = page.locator('.kms-backlinks');
+  const player = await context.newPage();
+  const playerLinks = player.locator('.kms-backlinks');
+  await page.goto(ownerUrl);
+  await expect(links).toBeVisible();
+  const original = await links.getByRole('link').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')));
+  await player.goto(world + '?scenario=member');
+  await expect(playerLinks).toBeVisible();
+  const before = await playerLinks.innerText();
+
+  const tail = page.getByRole('textbox', { name: 'Заметка', exact: true }).last();
+  await tail.click();
+  await tail.press('End');
+  await slash(page, 'Ссылка на файл');
+  await page.keyboard.press('Enter');
+  await page.getByRole('checkbox', { name: 'Личный файл: видите только вы' }).uncheck();
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Загрузить файл' }).click();
+  await (await chooser).setFiles({ name, mimeType: 'text/plain', buffer: Buffer.from(name) });
+  await expect(page.getByRole('button', { name })).toBeVisible();
+  await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('button', { name })).toBeVisible();
+  await expect(links.getByRole('link')).toHaveCount(original.length);
+  await expect(links).not.toContainText(name);
+
+  await page.goto('/w/campaign/page/files?scenario=owner');
+  await page.getByRole('table').getByRole('link', { name }).click();
+  await page.getByRole('button', { name: 'Привязать к странице' }).click();
+  const picker = page.getByRole('combobox', { name: 'Привязать к странице' });
+  await picker.fill('Мир Вейрмута');
+  await picker.press('Enter');
+  await expect(page.getByRole('status').filter({ hasText: 'Файл привязан к странице' })).toBeVisible();
+  const id = new URL(page.url()).searchParams.get('file');
+  expect(id).toBeTruthy();
+  const change = (body: object) => page.evaluate(async ({ id, body }) => {
+    const response = await fetch('/api/workspaces/campaign/library/' + id, {
+      method: 'PUT',
+      headers: { 'content-type': 'application/json', 'x-kms-demo-account': 'owner', 'x-kms-demo-scenario': 'owner' },
+      body: JSON.stringify(body),
+    });
+    return response.status;
+  }, { id, body });
+  expect(await change({ action: 'link', page: 'world' })).toBe(200);
+  await page.goto(ownerUrl);
+  await expect(links.getByRole('link', { name })).toHaveCount(1);
+  await expect(links.locator('.kms-chip__count')).toHaveText(String(original.length + 1));
+  expect(await links.getByRole('link').evaluateAll(nodes => nodes.map(n => n.getAttribute('href'))))
+    .toEqual(expect.arrayContaining(original));
+  await player.reload();
+  await expect(playerLinks.getByRole('link', { name })).toHaveCount(1);
+  await playerLinks.getByRole('link', { name }).click();
+  await expect(player.locator('.kms-peek__title')).toHaveText(name);
+  expect(new URL(player.url()).searchParams.get('file')).toBe(id);
+  expect(await change({ action: 'access', access: 'private' })).toBe(200);
+  const response = player.waitForResponse(r => r.url().includes('/api/workspaces/campaign/pages/world'));
+  await player.goto(world + '?scenario=member');
+  const payload = await (await response).text();
+  expect(payload).not.toContain(name);
+  expect(payload).not.toContain(id);
+  await expect(playerLinks).toHaveText(before, { useInnerText: true });
+  await page.reload();
+  await expect(links.getByRole('link', { name })).toHaveCount(1);
+});

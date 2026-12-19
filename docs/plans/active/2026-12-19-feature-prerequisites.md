@@ -30,7 +30,7 @@ Each line below is a proposed objective from the supplied `kms-mvp-user-story-co
 - [ ] `C-04-03` UI · Extend the name-only property form in records/controls.tsx with type selection and typed storage. Parameterize over the property types in US-04 and verify valid values, invalid input and automatic timestamps.
 - [ ] `C-05-01` UI · Expose relation direction and target configuration. Verify a one-way link, then enable the reverse property and check both ends after removal.
 - [ ] `C-05-02` UI · Add configurable rollups beyond the fixed projection in records/model.ts. Change a related value and verify the aggregate recalculates.
-- [ ] `C-07-01` UI · F-52. Project incoming file links in page backlinks. A library link adds one authorized source, an outgoing attachment alone adds none, and a restricted file stays hidden.
+- [x] `C-07-01` B · F-52. The prototype projects incoming file links in page backlinks. A library link adds one authorized source, an outgoing attachment alone adds none, and a restricted file stays hidden.
 - [ ] `C-08-01` Release · Connect arbitrary uploaded PDF bytes to the viewer. Upload a new two-page PDF without an outline and verify both unique page markers and unavailable contents.
 - [ ] `C-09-01` Release · Connect a real OCR engine and index its output. Use fresh image-only RU and EN PDFs with known names and numbers. Verify text order, page and search hit.
 - [ ] `C-10-01` Integration · Feed saved source versions from mocks/settings.ts into retrieval. Index two editions with different wording and verify only the selected edition supplies the rule after switching.
@@ -53,11 +53,13 @@ Each line below is a proposed objective from the supplied `kms-mvp-user-story-co
 
 ## Progress
 
-- 2026-12-19. Matched the handoff to HEAD. Located the library write and missing note projection for F-52. No cases promoted.
+- 2026-12-19. Matched the handoff to HEAD. Located the library write and missing note projection for F-52. The first test run reproduced the absent source in Chromium (expected 1, received 0).
+
+- 2026-12-19. FILE-1, FILE-2 and FILE-3 passed. The C-07-01 test in [screen 3](../../../tests/e2e/screen-03.spec.ts) attaches a fresh file, links it from the library, repeats the write through the API, checks the destination as a player and restricts it. The player response loses the ID and title, the backlink text and count return to baseline and the owner retains one link. The focused Playwright run with traces (`C-07-01|F-49|S05-S5|S03-S6`) passed all 11 runs across Chromium and Firefox. F-52 is closed. The regression already covers the B objective.
 
 ## Current State
 
-Branch `main`. Latest verified commit `f972dd6`. The library link action stores the page ID in `file.pages`. The note response scans visible note blocks only. The editor builds material routes for every backlink. E090 checks the picker and file details and ends before reopening the page.
+Branch `main`. Latest verified commit `7c52d7e`. One case is ready for B and 25 remain in C. The note projection checks file access before including a stored library link. The editor opens that file in the library. The external handoff remains the baseline.
 
 ## Decision Log
 
@@ -65,4 +67,4 @@ Branch `main`. Latest verified commit `f972dd6`. The library link action stores 
 
 ## Next Step
 
-Extend the screen 5 and visibility checks, then add the authorized source projection and file destination. Record the results before moving C-07-01 to B.
+Agree the US-04 criteria for F-47 and F-48. Check how the member-specific record storage passes a saved date to a different reader before implementing inline editing and reusable options.
