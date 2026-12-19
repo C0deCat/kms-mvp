@@ -102,6 +102,7 @@ export const noteRecord = z.object({
   session: z.string().optional(),
   number: z.string().optional(),
   values: recordValues.optional(),
+  choices: z.record(z.string(), z.array(z.string())).optional(),
   body: z.string().max(10000).optional(),
 });
 export const note = z.object({

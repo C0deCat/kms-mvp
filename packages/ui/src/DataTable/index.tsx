@@ -403,7 +403,7 @@ export function DataTable(props: DataTableProps) {
                           j === 0 && 'kms-db__titlecell',
                         )}
                       >
-                        {cell}
+                        {props.renderCell ? props.renderCell(i, j, cell) : cell}
                       </td>
                     );
                   })}

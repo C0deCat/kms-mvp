@@ -37,8 +37,8 @@ Start with F-52, F-47 and F-48. Group typed properties with relations and rollup
 Each line below is a proposed objective from the supplied `kms-mvp-user-story-coverage.md`. Agree detailed checks per slice. All cases start in C.
 
 - [ ] `C-02-01` Release · Replace fixture processing with general archive ingestion. Import an independently exported supported Notion archive and reconcile counts, file bytes and relations against its manifest.
-- [ ] `C-04-01` UI · F-47. Implement inline cell editing. An editor saves a date without opening the record and a reader sees the new value without an edit control.
-- [ ] `C-04-02` UI · F-48. Implement reusable options. Create a choice on row A and reuse it on B. Single select replaces a value and multi-select retains both.
+- [x] `C-04-01` B · F-47. Inline date editing is available. An editor saves a date without opening the record and a reader sees the new value without an edit control.
+- [x] `C-04-02` B · F-48. NPC disposition and tags offer reusable options. Create a choice on row A and reuse it on B. Single select replaces a value and multi-select retains both.
 - [ ] `C-04-03` UI · Extend the name-only property form in records/controls.tsx with type selection and typed storage. Parameterize over the property types in US-04 and verify valid values, invalid input and automatic timestamps.
 - [ ] `C-05-01` UI · Expose relation direction and target configuration. Verify a one-way link, then enable the reverse property and check both ends after removal.
 - [ ] `C-05-02` UI · Add configurable rollups beyond the fixed projection in records/model.ts. Change a related value and verify the aggregate recalculates.
@@ -69,9 +69,11 @@ Each line below is a proposed objective from the supplied `kms-mvp-user-story-co
 
 - 2026-12-19. FILE-1, FILE-2 and FILE-3 passed. The C-07-01 test in [screen 3](../../../tests/e2e/screen-03.spec.ts) attaches a fresh file, links it from the library, repeats the write through the API, checks the destination as a player and restricts it. The player response loses the ID and title, the backlink text and count return to baseline and the owner retains one link. The focused Playwright run with traces (`C-07-01|F-49|S05-S5|S03-S6`) passed all 11 runs across Chromium and Firefox. F-52 is closed. The regression already covers the B objective.
 
+- 2026-12-19. Both tests first failed at the missing edit controls. CELL-1 through CELL-3 now pass in [screen 4](../../../tests/e2e/screen-04.spec.ts). C-04-01 saves an NPC meeting as the designated editor and a session date as the owner. Escape restores the previous value and focus. C-04-02 replaces a disposition and reuses it after reload, then reuses two tags. The reader sees saved values, has no cell editor and receives 403 on write. A restricted NPC supplies no choices to the player. Screens 4 and 8 passed all 32 runs with traces in Chromium and Firefox. The catalog preview and screen 4 renders completed and 645 design tests passed. F-47 and F-48 are closed.
+
 ## Current State
 
-Branch `main`. Latest verified commit `d355e4c`. One case is ready for B and 25 remain in C. The note projection checks file access before including a stored library link. The editor opens that file in the library. The external handoff remains the baseline.
+Branch `main`. Latest verified commit `da1deb4`. Three cases are ready for B and 23 remain in C. The desktop prototype keeps confirmed choices with visible source records, scoped by database and property. Tags use the existing string contract with a comma separator. The local DataTable bundle is installed on both canvases. Publication is pending. The note projection checks file access before including a stored library link. The editor opens that file in the library. The external handoff remains the baseline.
 
 ## Decision Log
 
@@ -81,4 +83,4 @@ Branch `main`. Latest verified commit `d355e4c`. One case is ready for B and 25 
 
 ## Next Step
 
-Implement CELL-1 through CELL-3 and verify access and persistence in both browsers.
+Collect acceptance for C-04-03. Cover property creation, storage, validation and automatic timestamps. Coordinate relation and rollup configuration with C-05-01 and C-05-02.

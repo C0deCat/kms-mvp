@@ -360,3 +360,102 @@ test('MVP-12 a weighted draw opens the card and an empty table explains why noth
     page.getByText('Добавьте строку с положительным весом и связанной карточкой.'),
   ).toBeVisible();
 });
+
+const lena = 'Лена Край';
+const editCell = (page: Page, field: string, row = ilmar) =>
+  region(page).getByRole('button', { name: field + ' · ' + row, exact: true });
+const editor = (page: Page) => page.getByRole('dialog');
+const saveCell = async (page: Page) => {
+  await editor(page).getByRole('button', { name: 'Сохранить' }).click();
+  await expect(editor(page)).toHaveCount(0);
+};
+
+test('S04-B1 S04-B4 C-04-01 @firefox inline date respects row permissions', {
+  annotation: [{ type: 'story', description: 'US-04' }, { type: 'case', description: 'C-04-01' }],
+}, async ({ page, context }) => {
+  await page.goto(npc + 'member');
+  await expect(open(page, lena)).toBeVisible();
+  await expect(editCell(page, 'Встреча')).toHaveCount(0);
+  const cell = editCell(page, 'Встреча', lena);
+  await cell.press('Enter');
+  const date = editor(page).getByLabel('Встреча', { exact: true });
+  await date.fill('2027-02-16');
+  await date.press('Escape');
+  await expect(cell).toBeFocused();
+  await expect(cell.locator('time')).toHaveAttribute('datetime', '2026-11-28');
+  await cell.click();
+  await date.fill('2027-02-16');
+  await saveCell(page);
+  await expect(peek(page, lena)).toHaveCount(0);
+  await page.reload();
+  await expect(cell.locator('time')).toHaveAttribute('datetime', '2027-02-16');
+  const reader = await context.newPage();
+  await reader.goto(npc + 'reader');
+  const row = region(reader).getByRole('row').filter({ hasText: lena });
+  await expect(row.locator('time')).toHaveAttribute('datetime', '2027-02-16');
+  await expect(editCell(reader, 'Встреча', lena)).toHaveCount(0);
+  expect(await reader.evaluate(async () => (await fetch('/api/workspaces/campaign/records/npc-lena', {
+    method: 'PUT', headers: { 'x-kms-demo-account': 'anya', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ values: { meeting: '2028-01-01', tags: 'Запрещено' } }),
+  })).status)).toBe(403);
+});
+
+test('S04-B1 S08-B1 C-04-01 @firefox the session date uses the session write path', {
+  annotation: [{ type: 'story', description: 'US-04' }, { type: 'case', description: 'C-04-01' }],
+}, async ({ page }) => {
+  await page.goto('/w/campaign/page/sessions?scenario=owner');
+  const cell = region(page, 'Сессии').getByRole('button', { name: /^Дата · Сессия 14/ });
+  await cell.click();
+  await editor(page).getByLabel('Дата', { exact: true }).fill('2027-04-10');
+  await saveCell(page);
+  await page.reload();
+  await expect(cell.locator('time')).toHaveAttribute('datetime', '2027-04-10');
+  await expect(page.getByRole('complementary', { name: /Сессия 14/ })).toHaveCount(0);
+});
+
+test('S04-B2 S04-B4 C-04-02 @firefox reuse single and multiple choices across rows', {
+  annotation: [{ type: 'story', description: 'US-04' }, { type: 'case', description: 'C-04-02' }],
+}, async ({ page, context }, info) => {
+  await page.goto(npc + 'owner');
+  const create = async (name: string) => {
+    await editor(page).getByLabel('Новый вариант').fill(name);
+    await editor(page).getByRole('button', { name: 'Добавить' }).click();
+  };
+  await editCell(page, 'Отношение').click();
+  await create('Посредник');
+  await saveCell(page);
+  await expect(editCell(page, 'Отношение')).toHaveText('Посредник');
+  await editCell(page, 'Отношение').click();
+  await editor(page).getByLabel('Союзник').check();
+  await saveCell(page);
+  await editCell(page, 'Метки').click();
+  await create('Порт');
+  await editor(page).getByLabel('Новый вариант').fill('Совет');
+  await editor(page).getByLabel('Новый вариант').press('Enter');
+  await saveCell(page);
+  await page.reload();
+  await editCell(page, 'Отношение', lena).click();
+  await expect(editor(page).getByLabel('Порт')).toHaveCount(0);
+  await editor(page).getByLabel('Посредник').check();
+  await saveCell(page);
+  await editCell(page, 'Метки', lena).click();
+  await editor(page).getByLabel('Порт').check();
+  await editor(page).getByLabel('Совет').check();
+  await page.screenshot({ path: info.outputPath('choices.png') });
+  await saveCell(page);
+  await page.reload();
+  await expect(editCell(page, 'Отношение', lena)).toHaveText('Посредник');
+  await expect(editCell(page, 'Отношение')).toHaveText('Союзник');
+  for (const title of [ilmar, lena])
+    await expect(editCell(page, 'Метки', title)).toHaveText('Порт, Совет');
+  const reader = await context.newPage();
+  await reader.goto(npc + 'reader');
+  const row = region(reader).getByRole('row').filter({ hasText: lena });
+  await expect(row).toContainText('Порт, Совет');
+  await expect(row).toContainText('Посредник');
+  await expect(editCell(reader, 'Метки', lena)).toHaveCount(0);
+  await reader.goto(npc + 'member');
+  await editCell(reader, 'Отношение', lena).click();
+  await expect(editor(reader).getByLabel('Посредник')).toBeChecked();
+  await expect(editor(reader)).not.toContainText('Враждебное');
+});

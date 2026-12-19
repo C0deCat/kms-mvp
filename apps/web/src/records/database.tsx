@@ -26,6 +26,7 @@ import { address } from '../scenarios';
 import { materialPath } from '../workspace/home';
 import { NoteEditor } from '../notes/editor';
 import { saveSessionMetadata } from '../notes/session';
+import { CellEditor } from './cell-editor';
 import { RecordPane } from './peek';
 import { RecordFields } from './record-fields';
 import { Actions, DraftFields, PropertyControls, SortControls, ViewControls } from './controls';
@@ -596,6 +597,20 @@ export function RecordDatabase({
                   }))
               : undefined,
           }))}
+          renderCell={(i, j, content) => {
+            const row = displayed[i];
+            const column = shown[j];
+            if (!(editable || row.canEdit) || !(
+              (source === 'npc' && ['meeting', 'disposition', 'tags'].includes(column.id)) ||
+              (sessionTable && column.id === 'date')
+            )) return content;
+            return (
+              <CellEditor key={row.id + ':' + column.id} row={row} column={column}
+                records={sourceRows} save={update}>
+                {content}
+              </CellEditor>
+            );
+          }}
           rows={displayed.map((row): DataTableCell[] =>
             shown.map((column) =>
               column.id === 'title'

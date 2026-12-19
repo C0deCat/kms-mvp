@@ -1415,7 +1415,7 @@
                   j === 0 && "kms-db__titlecell"
                 )
               },
-              cell
+              props.renderCell ? props.renderCell(i, j, cell) : cell
             );
           }), extend ? /* @__PURE__ */ h("td", null) : null));
         })),

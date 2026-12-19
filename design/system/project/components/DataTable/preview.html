@@ -21,7 +21,11 @@
   };
   ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null,
     h('div', { style: { display: 'grid', gap: 24 } },
-      h(K.DataTable, { columns: columns, rows: rows, database: database }),
+      h(K.DataTable, { columns: columns, rows: rows, database: database,
+        renderCell: function (row, column, content) {
+          return column === 3 ? h('input', { type: 'date', 'aria-label': 'Следующая встреча',
+            defaultValue: rows[row][column].dateTime, style: { width: '100%', minHeight: 28, boxSizing: 'border-box' } }) : content;
+        } }),
       h(K.DataTable, { columns: columns, rows: rows, flush: false }))));
 })();
 </script>

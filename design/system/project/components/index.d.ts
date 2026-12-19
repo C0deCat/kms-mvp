@@ -244,6 +244,7 @@ export interface DataTableProps {
   wrap?: boolean;
   groupLabels?: Record<number, string>;
   rows: DataTableCell[][];
+  renderCell?: (row: number, column: number, content: React.ReactNode) => React.ReactNode;
   count?: number;
   newLabel?: string;
   footer?: boolean;

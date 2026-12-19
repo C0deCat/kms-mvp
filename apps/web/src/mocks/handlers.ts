@@ -78,6 +78,20 @@ function materialProjection(
   };
 }
 
+// Keep confirmed options with their source so projectedRecords filters them with the row.
+function recordChoices(row: z.infer<typeof noteRecord>, values: Record<string, string>) {
+  if (row.database !== 'npc') return undefined;
+  const choices = { ...row.choices };
+  for (const key of ['disposition', 'tags']) {
+    if (values[key] === undefined) continue;
+    const labels = [row.values?.[key] ?? '', values[key]].flatMap(value =>
+      key === 'tags' ? value.split(',') : [value],
+    );
+    choices[key] = [...new Set([...choices[key] ?? [], ...labels.map(label => label.trim()).filter(Boolean)])];
+  }
+  return choices;
+}
+
 function changeSessionValues(entry: Material, values: Record<string, string>) {
   const { date, status, ...other } = values;
   if (date !== undefined) entry.sessionDate = date;
@@ -625,8 +639,9 @@ export const handlers = [
       return HttpResponse.json(
         selected.map((row) => {
           const values = { ...row.values, [input.data.property]: input.data.value };
-          edits[row.id] = { title: row.title, body: row.body, values };
-          return { ...row, values };
+          const choices = recordChoices(row, values);
+          edits[row.id] = { title: row.title, body: row.body, values, choices };
+          return { ...row, values, choices };
         }),
       );
     });
@@ -693,6 +708,7 @@ export const handlers = [
       edits[record.id] = {
         title: body.data.title?.trim() ?? record.title,
         values: { ...previous?.values, ...delta },
+        choices: recordChoices(record, delta),
         body: owner ? (body.data.body ?? previous?.body) : previous?.body,
       };
       return HttpResponse.json(

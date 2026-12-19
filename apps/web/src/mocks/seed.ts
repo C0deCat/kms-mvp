@@ -55,7 +55,7 @@ export type Database = NotesState & FileState & BoardsState & SettingsState & Im
   pages: Record<string, string>;
   createRequests: Record<string, string>;
   failedCreates: AccountId[];
-  recordEdits?: Record<string, Record<string, Pick<Note['records'][number], 'title' | 'values' | 'body'>>>;
+  recordEdits?: Record<string, Record<string, Pick<Note['records'][number], 'title' | 'values' | 'body' | 'choices'>>>;
   pdfComments?: Record<string, (FragmentComment & { account: AccountId })[]>;
   failedPdfComments?: string[];
 };

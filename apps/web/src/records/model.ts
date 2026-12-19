@@ -37,6 +37,7 @@ export function columnsFor(source: string, edit: boolean): Column[] {
         { id: 'owner', label: 'Ответственный', icon: 'user' },
         { id: 'disposition', label: 'Отношение', icon: 'select' },
         { id: 'meeting', label: 'Встреча', icon: 'calendar' },
+        { id: 'tags', label: 'Метки', icon: 'select' },
         ...(edit ? [{ id: 'secret', label: 'Заметки мастера', icon: 'lock' }] : []),
       ];
     case 'sessions':

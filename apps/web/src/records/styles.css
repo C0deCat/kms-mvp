@@ -119,3 +119,62 @@
 .kms-db__column-resize:hover {
   border-inline-end-color: var(--navy);
 }
+
+.record-cell {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+.record-cell:hover { background: var(--line-soft); }
+.record-cell:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.record-cell-panel {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  width: min(304px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-menu);
+  color: var(--ink);
+  background: var(--surface);
+  text-align: start;
+  white-space: normal;
+  font-size: 14px;
+}
+.record-cell-panel::backdrop { background: transparent; }
+.record-cell-panel form { display: grid; gap: 12px; padding: 14px; }
+.record-cell-panel input:is([type=date], [type=text]) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: inherit;
+  background: var(--surface);
+  font: inherit;
+}
+.record-cell-options { max-height: 30vh; overflow: auto; }
+.record-cell-options:empty { display: none; }
+.record-cell-options label, .record-cell-add, .record-cell-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+.record-cell-options label { cursor: pointer; overflow-wrap: anywhere; }
+.record-cell-options label:hover { background: var(--line-soft); }
+.record-cell-options input { accent-color: var(--navy); flex: none; }
+.record-cell-actions { justify-content: flex-end; gap: 16px; }
