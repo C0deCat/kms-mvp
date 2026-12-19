@@ -98,6 +98,41 @@ export const choiceStyle = z.object({
   label: z.string().min(1).max(1000),
   tone: z.enum(['neutral', 'info', 'success', 'danger', 'amber', 'sand']).optional(),
 });
+export const recordProperty = z.object({
+  id: z.string().regex(/^field-[a-z0-9-]{1,60}$/),
+  database: z.string(),
+  label: z.string().trim().min(1).max(100),
+  type: z.enum([
+    'text',
+    'number',
+    'select',
+    'multi',
+    'date',
+    'checkbox',
+    'url',
+    'files',
+    'relation',
+    'rollup',
+    'person',
+    'created',
+    'edited',
+  ]),
+  target: z.string().optional(),
+  reverse: z.boolean().optional(),
+  inverse: z.string().optional(),
+  via: z.string().optional(),
+  field: z.string().optional(),
+  operation: z
+    .enum(['values', 'unique', 'count', 'sum', 'mean', 'min', 'max', 'range', 'earliest', 'latest'])
+    .optional(),
+});
+export type RecordProperty = z.infer<typeof recordProperty>;
+export const fieldResources = z.object({
+  fields: z.array(recordProperty),
+  people: z.array(z.object({ id: z.string(), title: z.string() })),
+  files: z.array(z.object({ id: z.string(), title: z.string() })),
+});
+export type FieldResources = z.infer<typeof fieldResources>;
 export const noteRecord = z.object({
   id: z.string(),
   title: z.string(),
@@ -105,7 +140,8 @@ export const noteRecord = z.object({
   canEdit: z.boolean().optional(),
   session: z.string().optional(),
   number: z.string().optional(),
-  values: recordValues.optional(),
+  // Calculated lists can exceed the input limit of a single editable cell.
+  values: z.record(z.string().regex(/^[a-z][a-z0-9-]{0,79}$/), z.string()).optional(),
   choices: z.record(z.string(), z.array(z.string())).optional(),
   choiceLayout: z.record(z.string(), z.array(choiceStyle)).optional(),
   body: z.string().max(10000).optional(),
@@ -122,6 +158,7 @@ export const note = z.object({
   updated: z.number(),
   session: z.number().optional(),
   records: z.array(noteRecord),
+  resources: fieldResources.optional(),
   /** Columns of databases created by an import, by database id (ADR 0070). */
   schemas: z
     .record(

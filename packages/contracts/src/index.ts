@@ -24,7 +24,15 @@ export const material = z.object({
   sessionStatus: z.string().optional(),
   sessionValues: z.record(z.string(), z.string()).optional(),
 });
+const widgetKind = z.enum(['session', 'recent', 'npc', 'chronicle', 'pins']);
+export const homeLayout = z
+  .object({ order: z.array(widgetKind).max(5), wide: z.array(widgetKind).max(5) })
+  .refine(
+    ({ order, wide }) =>
+      new Set(order).size === order.length && wide.every((k) => order.includes(k)),
+  );
 export const workspace = workspaceSummary.extend({
+  defaultHome: homeLayout.optional(),
   established: z.boolean(),
   banner: z.enum(['welcome', 'created']).nullable(),
   materials: z.array(material),

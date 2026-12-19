@@ -17,7 +17,9 @@ export const searchHit = z.object({
   type: resultType,
   title: z.string(),
   source: z.string().optional(),
-  uploadedFile: z.object({ folder: z.string(), kind: z.enum(['document', 'image', 'audio']) }).optional(),
+  uploadedFile: z
+    .object({ folder: z.string(), kind: z.enum(['document', 'image', 'audio']) })
+    .optional(),
   excerpt: z.string(),
   match: z.enum(['exact', 'semantic', 'crossLanguage']),
   mark: z.string().optional(),
@@ -30,6 +32,9 @@ export const searchHit = z.object({
   /** Cosine similarity to the query, when the model ranked the fragment. */
   score: z.number().optional(),
   page: z.number().optional(),
+  citations: z
+    .array(z.object({ page: z.string(), block: z.string(), title: z.string() }))
+    .optional(),
   replacedBy: z.string().optional(),
   replaces: z.string().optional(),
   replacement: z
@@ -54,7 +59,10 @@ export const searchResponse = z.object({
   references: z.boolean(),
 });
 export const referenceResults = z.array(searchHit);
-export const searchAccess = z.object({ pdfs: z.array(z.string()), files: z.array(z.string()).default([]) });
+export const searchAccess = z.object({
+  pdfs: z.array(z.string()),
+  files: z.array(z.string()).default([]),
+});
 export const pdfDocument = z.object({
   title: z.string(),
   pages: z.number().int().positive(),

@@ -24,6 +24,7 @@ type Membership = {
   revoked?: boolean;
 };
 export type StoredWorkspace = {
+  defaultHome?: import('@kms/contracts').Workspace['defaultHome'];
   id: string;
   name: string;
   template: WorkspaceTemplate;
@@ -48,17 +49,24 @@ type StoredInvite = {
 };
 import type { QueuedUpload } from '../files/uploads';
 
-export type Database = NotesState & FileState & BoardsState & SettingsState & ImportState & {
-  uploads?: Record<string, QueuedUpload>;
-  workspaces: Record<string, StoredWorkspace>;
-  invites: Record<string, StoredInvite>;
-  pages: Record<string, string>;
-  createRequests: Record<string, string>;
-  failedCreates: AccountId[];
-  recordEdits?: Record<string, Record<string, Pick<Note['records'][number], 'title' | 'values' | 'body' | 'choices'>>>;
-  pdfComments?: Record<string, (FragmentComment & { account: AccountId })[]>;
-  failedPdfComments?: string[];
-};
+export type Database = NotesState &
+  FileState &
+  BoardsState &
+  SettingsState &
+  ImportState & {
+    uploads?: Record<string, QueuedUpload>;
+    workspaces: Record<string, StoredWorkspace>;
+    invites: Record<string, StoredInvite>;
+    pages: Record<string, string>;
+    createRequests: Record<string, string>;
+    failedCreates: AccountId[];
+    recordEdits?: Record<
+      string,
+      Record<string, Pick<Note['records'][number], 'title' | 'values' | 'body' | 'choices'>>
+    >;
+    pdfComments?: Record<string, (FragmentComment & { account: AccountId })[]>;
+    failedPdfComments?: string[];
+  };
 
 const fileLibrary: StoredMaterial = {
   id: 'files',
@@ -196,7 +204,10 @@ export function seed(): Database {
         name: 'Заметки по ваншотам',
         template: 'blank',
         established: false,
-        materials: [fileLibrary, { id: 'plot', title: 'Схема сюжета', category: 'boards', icon: 'board' }],
+        materials: [
+          fileLibrary,
+          { id: 'plot', title: 'Схема сюжета', category: 'boards', icon: 'board' },
+        ],
         memberships: { owner: { role: 'owner' } },
       },
       chronicles: {

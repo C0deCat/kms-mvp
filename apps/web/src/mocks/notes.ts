@@ -1,4 +1,14 @@
-import type { AccountId, Note, NoteAccess, NoteBlock, NoteUpdate, PageGrant } from '@kms/contracts';
+import { aggregate, computed, invalid, modes, readable, splitValues } from '../records/properties';
+import type {
+  FieldResources,
+  RecordProperty,
+  AccountId,
+  Note,
+  NoteAccess,
+  NoteBlock,
+  NoteUpdate,
+  PageGrant,
+} from '@kms/contracts';
 import { canOpenBoard } from './boards';
 import { canReadBook } from './discovery';
 import { effectiveFileAccess, type StoredFile } from './files';
@@ -25,6 +35,8 @@ type StoredNote = {
 };
 
 export type NotesState = {
+  fields?: Record<string, RecordProperty[]>;
+  times?: Record<string, { created: string; edited: string }>;
   notes?: Record<string, StoredNote>;
   files?: Record<string, StoredFile>;
   deletedPages?: Record<string, AccountId[]>;
@@ -297,9 +309,15 @@ export function libraryFiles(db: Database, workspace: StoredWorkspace, viewer: A
     .map(([id, file]) => ({ id, title: file.name, kind: file.kind }));
 }
 
-export function canReadFileTarget(db: Database, workspace: StoredWorkspace, id: string, viewer: AccountId) {
-  return id.startsWith('pdf-') ? canReadBook(workspace.id, id.slice(4), isWorkspaceOwner(workspace, viewer)) :
-    canReadAttachment(workspace, db.files?.[id], viewer, db);
+export function canReadFileTarget(
+  db: Database,
+  workspace: StoredWorkspace,
+  id: string,
+  viewer: AccountId,
+) {
+  return id.startsWith('pdf-')
+    ? canReadBook(workspace.id, id.slice(4), isWorkspaceOwner(workspace, viewer))
+    : canReadAttachment(workspace, db.files?.[id], viewer, db);
 }
 
 export function canReadAttachment(
@@ -311,7 +329,9 @@ export function canReadAttachment(
   return (
     !!file &&
     file.workspace === workspace.id &&
-    ((file.grants?.[viewer] ?? effectiveFileAccess(db, workspace, file, viewer)) === 'read' || file.owner === viewer || isWorkspaceOwner(workspace, viewer))
+    ((file.grants?.[viewer] ?? effectiveFileAccess(db, workspace, file, viewer)) === 'read' ||
+      file.owner === viewer ||
+      isWorkspaceOwner(workspace, viewer))
   );
 }
 
@@ -468,6 +488,86 @@ function recordEditor(workspace: StoredWorkspace, id: string) {
   return workspace.id === 'campaign' && id === 'npc-lena' ? ('boris' as const) : undefined;
 }
 
+export function resourcesFor(db: Database, w: StoredWorkspace, user: AccountId): FieldResources {
+  const fields = (db.fields?.[w.id] ?? []).filter(
+    (p) => canOpen(db, w, p.database, user) && (!p.target || canOpen(db, w, p.target, user)),
+  );
+  return {
+    fields: fields.filter((p) => !p.via || fields.some((f) => f.id === p.via)),
+    files: libraryFiles(db, w, user),
+    people: (Object.keys(w.memberships) as AccountId[])
+      .filter((id) => !w.memberships[id]?.revoked)
+      .map((id) => ({ id, title: accounts[id].name })),
+  };
+}
+export function validDefinition(
+  db: Database,
+  w: StoredWorkspace,
+  user: AccountId,
+  p: RecordProperty,
+) {
+  const fields = resourcesFor(db, w, user).fields;
+  const exists = (id?: string) =>
+    w.materials.some(
+      (m) => m.id === id && m.category === 'databases' && canOpen(db, w, m.id, user),
+    );
+  const old = fields.find((f) => f.id === p.id);
+  if (
+    !exists(p.database) ||
+    p.inverse ||
+    (old &&
+      (old.inverse ||
+        old.type !== p.type ||
+        old.database !== p.database ||
+        old.target !== p.target))
+  )
+    return false;
+  if (p.type === 'relation')
+    return (
+      exists(p.target) &&
+      (!p.field ||
+        p.field === 'title' ||
+        fields.some(
+          (f) =>
+            f.database === p.target && f.id === p.field && !['rollup', 'relation'].includes(f.type),
+        ))
+    );
+  if (p.type !== 'rollup') return true;
+  const via = fields.find(
+    (f) => f.database === p.database && f.type === 'relation' && f.id === p.via,
+  );
+  const field = fields.find((f) => f.database === via?.target && f.id === p.field);
+  return (
+    !!via &&
+    (p.field === 'title' || (!!field && !['rollup', 'relation'].includes(field.type))) &&
+    modes(field?.type).includes(p.operation ?? '')
+  );
+}
+export function validDelta(
+  db: Database,
+  w: StoredWorkspace,
+  user: AccountId,
+  source: string,
+  values: Record<string, string> = {},
+) {
+  const keys = Object.keys(values).filter((k) => k.startsWith('field-'));
+  if (!keys.length) return true;
+  const resources = resourcesFor(db, w, user);
+  const rows = projectedRecords(db, w, user);
+  return keys.every((k) => {
+    const p = resources.fields.find((f) => f.database === source && f.id === k);
+    return p && !computed(p) && !invalid(p, values[k], resources, rows);
+  });
+}
+export function touch(db: Database, w: StoredWorkspace, id: string, fresh = false) {
+  const now = new Date().toISOString();
+  const times = (db.times ??= {});
+  const key = w.id + '/' + id;
+  times[key] = {
+    created: fresh ? now : (times[key]?.created ?? '2026-01-01T00:00:00.000Z'),
+    edited: now,
+  };
+}
 export function projectedRecords(
   db: Database,
   workspace: StoredWorkspace,
@@ -495,14 +595,25 @@ export function projectedRecords(
   // Never expose a label or its position solely because the GM customized it.
   const choiceLayout = Object.fromEntries(
     Object.entries(db.npcLayouts?.[workspace.id] ?? {}).map(([key, styles]) => {
-      const visible = new Set(allowed.filter(row => row.database === 'npc').flatMap(row => {
-        const value = row.values[key] ?? '';
-        return [...(row.choices?.[key] ?? []), ...(key === 'tags' ? value.split(',') : [value])].map(v => v.trim());
-      }));
-      return [key, styles.filter(style => visible.has(style.label))];
+      const visible = new Set(
+        allowed
+          .filter(
+            (row) =>
+              row.database ===
+              (db.fields?.[workspace.id]?.find((p) => p.id === key)?.database ?? 'npc'),
+          )
+          .flatMap((row) => {
+            const value = row.values[key] ?? '';
+            return [
+              ...(row.choices?.[key] ?? []),
+              ...(key === 'tags' || key.startsWith('field-') ? value.split(',') : [value]),
+            ].map((v) => v.trim());
+          }),
+      );
+      return [key, styles.filter((style) => visible.has(style.label))];
     }),
   );
-  return allowed.map((item) => {
+  const rows = allowed.map((item) => {
     const values = { ...item.values };
     if (!owner) {
       delete values.secret;
@@ -521,13 +632,59 @@ export function projectedRecords(
         : undefined;
     return {
       ...item,
-      choiceLayout: item.database === 'npc' ? choiceLayout : undefined,
+      choiceLayout:
+        item.database === 'npc' || db.fields?.[workspace.id]?.length ? choiceLayout : undefined,
       canEdit: owner || recordEditor(workspace, item.id) === viewer,
       session,
       body: owner ? item.body : undefined,
       values,
     };
   });
+  if (!db.fields?.[workspace.id]?.length) return rows;
+  const resources = resourcesFor(db, workspace, viewer);
+  const { fields } = resources;
+  // Remove hidden references before traversing links in either direction.
+  for (const row of rows) {
+    for (const k of Object.keys(row.values))
+      if (k.startsWith('field-') && !fields.some((p) => p.id === k)) delete row.values[k];
+    for (const p of fields.filter((f) => f.database === row.database)) {
+      const v = row.values[p.id];
+      if (p.type === 'created' || p.type === 'edited')
+        row.values[p.id] =
+          db.times?.[workspace.id + '/' + row.id]?.[p.type] ?? '2026-01-01T00:00:00.000Z';
+      if (p.type === 'relation' && !p.inverse)
+        row.values[p.id] = splitValues(v)
+          .filter((id) => authorizedIds.has(id))
+          .join(',');
+      if (p.type === 'files' || p.type === 'person') {
+        const options = p.type === 'files' ? resources.files : resources.people;
+        row.values[p.id] = splitValues(v)
+          .filter((id) => options.some((a) => a.id === id))
+          .join(',');
+      }
+    }
+  }
+  for (const p of fields.filter((f) => f.inverse)) {
+    for (const row of rows.filter((r) => r.database === p.database))
+      row.values[p.id] = rows
+        .filter(
+          (r) => r.database === p.target && splitValues(r.values[p.inverse!]).includes(row.id),
+        )
+        .map((r) => r.id)
+        .join(',');
+  }
+  for (const p of fields.filter((f) => f.type === 'rollup')) {
+    const field = fields.find((f) => f.id === p.field);
+    for (const row of rows.filter((r) => r.database === p.database)) {
+      const ids = splitValues(row.values[p.via!]);
+      const linked = rows.filter((r) => ids.includes(r.id));
+      row.values[p.id] = aggregate(
+        p.operation,
+        linked.map((r) => (field ? readable(field, r.values[field.id] ?? '', resources) : r.title)),
+      );
+    }
+  }
+  return rows;
 }
 
 export function visibleBlocks(
@@ -602,8 +759,9 @@ export function noteProjection(
   const note = readNote(db, workspace, id);
   placeChildBlocks(db, workspace, id, note);
   const owner = canManage(note, viewer);
-  const visible = visibleBlocks(db, workspace, note, viewer).filter((item) =>
-    !pdfDenied || item.kind !== 'attachment' || !item.target?.startsWith('pdf-'));
+  const visible = visibleBlocks(db, workspace, note, viewer).filter(
+    (item) => !pdfDenied || item.kind !== 'attachment' || !item.target?.startsWith('pdf-'),
+  );
   const blocks = visible.map((item) => {
     if (item.kind === 'view' && !isWorkspaceOwner(workspace, viewer)) {
       const canReadSession = (session: string) => canOpen(db, workspace, session, viewer);
@@ -624,8 +782,11 @@ export function noteProjection(
         text: workspace.materials.find((entry) => entry.id === item.target)?.title ?? item.text,
       };
     if (item.kind === 'board')
-      return item.target && canOpen(db, workspace, item.target, viewer) ? item : { ...item, target: undefined };
-    if (item.kind === 'dice') return { ...item, rolls: db.diceRolls?.[workspace.id + '/' + id + '/' + item.id] ?? [] };
+      return item.target && canOpen(db, workspace, item.target, viewer)
+        ? item
+        : { ...item, target: undefined };
+    if (item.kind === 'dice')
+      return { ...item, rolls: db.diceRolls?.[workspace.id + '/' + id + '/' + item.id] ?? [] };
     if (item.kind === 'link' && item.target && !canOpen(db, workspace, item.target, viewer)) {
       const deletedFor = db.deletedPages?.[workspace.id + '/' + item.target];
       return {
@@ -648,10 +809,17 @@ export function noteProjection(
         region: undefined,
         unavailable: true,
       };
-    if (item.kind === 'attachment' && item.target && viewerAccess(db, workspace, id, viewer) === 'edit') {
+    if (
+      item.kind === 'attachment' &&
+      item.target &&
+      viewerAccess(db, workspace, id, viewer) === 'edit'
+    ) {
       const target = item.target;
       const fileHiddenFor = (Object.keys(workspace.memberships) as AccountId[])
-        .filter((member) => canOpen(db, workspace, id, member) && !canReadFileTarget(db, workspace, target, member))
+        .filter(
+          (member) =>
+            canOpen(db, workspace, id, member) && !canReadFileTarget(db, workspace, target, member),
+        )
         .map((member) => accounts[member].name);
       item = { ...item, fileHiddenFor };
     }
@@ -693,6 +861,9 @@ export function noteProjection(
     updated: visibleDate(visible),
     session: note.session,
     records: projectedRecords(db, workspace, viewer),
+    resources: workspace.materials.some((m) => m.id === id && m.category === 'databases')
+      ? resourcesFor(db, workspace, viewer)
+      : undefined,
     schemas: importedSchemas(db, workspace.id),
     children: materials.flatMap((entry) => {
       const child = readNote(db, workspace, entry.id);
@@ -705,22 +876,26 @@ export function noteProjection(
           ]
         : [];
     }),
-    backlinks: materials.flatMap((entry) => {
-      const link = visibleBlocks(db, workspace, readNote(db, workspace, entry.id), viewer).find(
-        (item) =>
-          (item.kind === 'link' && item.target === id) ||
-          (id.startsWith('record:') &&
-            item.kind === 'card' &&
-            item.target === id.slice('record:'.length)),
-      );
-      return link ? [{ id: entry.id, title: entry.title, context: link.text || entry.title }] : [];
-    }).concat(
-      Object.entries(db.files ?? {}).flatMap(([fileId, file]) =>
-        file.pages?.includes(id) && canReadAttachment(workspace, file, viewer, db)
-          ? [{ id: 'file:' + fileId, title: file.name, context: 'Файл из библиотеки' }]
-          : [],
+    backlinks: materials
+      .flatMap((entry) => {
+        const link = visibleBlocks(db, workspace, readNote(db, workspace, entry.id), viewer).find(
+          (item) =>
+            (item.kind === 'link' && item.target === id) ||
+            (id.startsWith('record:') &&
+              item.kind === 'card' &&
+              item.target === id.slice('record:'.length)),
+        );
+        return link
+          ? [{ id: entry.id, title: entry.title, context: link.text || entry.title }]
+          : [];
+      })
+      .concat(
+        Object.entries(db.files ?? {}).flatMap(([fileId, file]) =>
+          file.pages?.includes(id) && canReadAttachment(workspace, file, viewer, db)
+            ? [{ id: 'file:' + fileId, title: file.name, context: 'Файл из библиотеки' }]
+            : [],
+        ),
       ),
-    ),
   };
 }
 

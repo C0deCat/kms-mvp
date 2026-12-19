@@ -91,9 +91,9 @@ Each line below is a proposed objective from the supplied `kms-mvp-user-story-co
 - [ ] `C-02-01` Release · Replace fixture processing with general archive ingestion. Import an independently exported supported Notion archive and reconcile counts, file bytes and relations against its manifest.
 - [x] `C-04-01` B · F-47. Inline date editing is available. An editor saves a date without opening the record and a reader sees the new value without an edit control.
 - [x] `C-04-02` B · F-48. NPC disposition and tags offer reusable options. Create a choice on row A and reuse it on B. Single select replaces a value and multi-select retains both.
-- [ ] `C-04-03` UI · Extend the name-only property form in records/controls.tsx with type selection and typed storage. Parameterize over the property types in US-04 and verify valid values, invalid input and automatic timestamps.
-- [ ] `C-05-01` UI · Expose relation direction and target configuration. Verify a one-way link, then enable the reverse property and check both ends after removal.
-- [ ] `C-05-02` UI · Add configurable rollups beyond the fixed projection in records/model.ts. Change a related value and verify the aggregate recalculates.
+- [x] `C-04-03` B · S04-B9. Typed properties cover all 13 US-04 types with validation and automatic timestamps.
+- [x] `C-05-01` B · S04-B10. Relations choose a target database, default to one way and mirror on request.
+- [x] `C-05-02` B · S04-B11. Configurable rollups recalculate on edits and unlinking and skip restricted targets.
 - [x] `C-07-01` B · F-52. The prototype projects incoming file links in page backlinks. A library link adds one authorized source, an outgoing attachment alone adds none, and a restricted file stays hidden.
 - [ ] `C-08-01` Release · Connect arbitrary uploaded PDF bytes to the viewer. Upload a new two-page PDF without an outline and verify both unique page markers and unavailable contents.
 - [ ] `C-09-01` Release · Connect a real OCR engine and index its output. Use fresh image-only RU and EN PDFs with known names and numbers. Verify text order, page and search hit.
@@ -109,10 +109,10 @@ Each line below is a proposed objective from the supplied `kms-mvp-user-story-co
 - [ ] `C-49-01` Release · Enforce authorization on the actual material endpoints and summary pipeline. Verify denied text never reaches a player response or unauthorized model input. Use synthetic markers and a controlled provider.
 - [ ] `C-52-01` UI · Extend the archive projection and download schema beyond page IDs and titles in mocks/settings.ts. Export a nested page with a distinctive paragraph and a typed record. Verify authorized content, hierarchy and fields survive. Confirm the portable format before implementation.
 - [ ] `C-53-01` Release · S12-B9. Connect a controlled provider and server secret storage. Use a synthetic key, check authorized writes, reject unauthorized changes and inspect logs, screenshots and exports for the marker. Check platform-specific installer separately with US-22.
-- [ ] `C-56-01` UI · discovery/search.tsx derives references from replacedBy. Project ordinary page citations separately. Cite a fragment without Replaces and verify the authorized backlink and exact destination in search.
-- [ ] `C-57-01` UI · Add confirmation to reset in workspace/home.tsx. Cancel preserves the draft and confirm restores the workspace default.
-- [ ] `C-57-02` UI · Add authorized publication of the default layout. A new member inherits it and an existing personal layout survives.
-- [ ] `C-57-03` UI · Add widget width settings. Toggle half and full width, save and verify persistence for this member only.
+- [x] `C-56-01` B · S07-B1. Ordinary PDF quotes cite their passage in search with exact return paths.
+- [x] `C-57-01` B · S01-B4. Reset asks for confirmation and saves the workspace default immediately.
+- [x] `C-57-02` B · S01-B5. Authorized editors publish the default home for new members.
+- [x] `C-57-03` B · S01-B6. Half and full widget widths persist per member and workspace.
 - [ ] `C-59-01` Release · S09-B11. Connect server chat delivery. Use independent signed-in clients and verify authorized receipt, no delivery to a revoked audience and no private history on reconnect.
 
 ## Progress
@@ -127,9 +127,11 @@ Each line below is a proposed objective from the supplied `kms-mvp-user-story-co
 
 - 2026-12-19. [PICK-1 through PICK-3 passed](../../design/iterations/2026-12-01-record-database.md#shared-choice-picker). The browser checks found and fixed initial focus. Independent review caught an ambiguous exact match. Rechecked after both fixes. The C-04-02 regression now covers immediate saves, removal, keyboard search, shared color, pointer and keyboard moves, reload and account boundaries. All 32 screen 4 and 8 runs and 646 design tests passed.
 
+- 2026-12-19. All seven desktop cases passed and are ready for B. The first independent review returned five blocking findings: missing typed results, raw UTC timestamps, no Replaces control and query-dependent citations in C-56-01, and no workspace switch in C-57-03. All five were fixed and the second review accepted the slice. Created and edited times now show local time. Every quote inside a found passage now cites it. The widget grip reports its move mode. The full Playwright run with traces in Chromium and Firefox, 646 design tests, typecheck, lint, unit tests and the catalog check passed. Acceptance is recorded for [records](../../design/iterations/2026-12-01-record-database.md#typed-properties-relations-and-rollups), [search](../../design/iterations/2026-12-01-workspace-search.md#ordinary-citations-in-search) and the [home](../../design/iterations/2026-12-02-workspace-home.md#default-home-publication-reset-and-widget-widths). F-62 and F-63 record the untested drag reordering and widget undo. The matrix check found that `956ff5c` had dropped the S01-B3, S04-B8 and S07-S12 registry rows; they are restored.
+
 ## Current State
 
-Branch `main`. Latest verified commit `d6796a9`. Three cases are ready for B and 23 remain in C. The desktop prototype keeps confirmed choices with visible source records, scoped by database and property. Tags use the existing string contract with a comma separator. Both local canvases have the 104-component catalog with ChoicePicker. Sync pending. The note projection checks file access before including a stored library link. The editor opens that file in the library. The external handoff remains the baseline.
+Branch `main`. Latest verified commit `956ff5c`; the seven desktop cases are committed after it. Ten cases are ready for B and 16 remain in C. The desktop prototype keeps confirmed choices with visible source records, scoped by database and property. Tags use the existing string contract with a comma separator. Both local canvases have the 104-component catalog with ChoicePicker. Sync pending. The note projection checks file access before including a stored library link. The editor opens that file in the library. The external handoff remains the baseline.
 
 ## Decision Log
 
@@ -145,4 +147,4 @@ Branch `main`. Latest verified commit `d6796a9`. Three cases are ready for B and
 
 ## Next Step
 
-Start with C-04-03, then C-05-01 and C-05-02, C-56-01 and the three home cases.
+Close F-62 and F-63 with automated checks, then agree the next slice from the remaining C cases with the user. Integration and release cases need their providers and target environments confirmed first. Sync Claude Design at the milestone end.

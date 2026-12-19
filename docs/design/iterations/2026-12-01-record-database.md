@@ -125,3 +125,28 @@ A separate reviewer found a PICK-2 defect. Typing a complete name could select a
 - PICK-3 passed (4.3.4, 4.8.1, 4.9.1). S04-B4 C-04-02 verifies saved color, drag and keyboard order across rows, a restricted option absent for the editor, and read-only values. The owner manages shared styling and order. A row editor can select and create choices but cannot configure the database.
 
 **Verdict.** Accepted for the desktop picker. No open findings in this scope. The phone flow and property type creation are separate.
+
+## Typed properties, relations and rollups
+
+**Scenario and baseline.** The GM adds typed fields, links and rollups to the NPC database, and a reader sees the results without editing controls. Baseline `e5c39cb`. The [acceptance record](../../plans/active/2026-12-19-feature-prerequisites.md#agreed-desktop-acceptance--seven-mock-scenarios) holds PROP-1 to PROP-5, REL-1 to REL-4, ROLL-1, ROLL-2 and REG-1, agreed in [ADR 0082](../../decisions/0082-desktop-mock-scenarios.md) and [ADR 0083](../../decisions/0083-rollups-and-home-reset.md). The changed surfaces are the live desktop table, the property form and the value dialog. The static table board supplies context.
+
+### Shaping
+
+No `$impeccable` command was run. The slice reuses the existing property form, value dialog, ChoicePicker and RelationChip patterns, and the user agreed the type and calculation sets in ADR 0083.
+
+### Independent review
+
+A separate reviewer first returned Not accepted with five blocking findings: missing typed results, raw UTC timestamps in the created and edited cells, no Replaces control in C-56-01, citations that depended on the query term inside one passage, and a C-57-03 check that never switched workspace. All five were fixed and the reviewer accepted the slice on the second pass. The minor findings were addressed in the same change: a URL correction checked in the interface, the reader's missing schema controls, return and reload checks for links, the reset warning text, a second member after reset, `aria-pressed` and a live announcement on the widget grip, and the widget options entry kept visible but unavailable. Two untested interactions stay open as F-62 and F-63.
+
+### Specified behavior and dialogue acceptance
+
+| Registry item | Status | Observation |
+| --- | --- | --- |
+| S04-B9 | PASS | C-04-03 creates all 13 US-04 types, saves text, number, URL, date, choices, checkbox, file and member values, and compares them after reload and in the record peek (PROP-1, PROP-2). A malformed number and URL keep the dialog open with a correction hint, and malformed dates, foreign files, missing members and timestamp overrides return 400 from the mock API. The native date input cannot submit a malformed date (PROP-3). Created and edited times render as local `ДД.ММ.ГГГГ, чч:мм:сс`, have no edit control, and only the edit time advances (PROP-4). A reader has no property or value controls and receives 403 on schema and record writes (PROP-5). Chromium and Firefox. |
+| S04-B10 | PASS | C-05-01 links an NPC to the Locations database, follows the chip and returns to the table, then enables the reverse property, reloads, and sees the mirrored chip. Unlinking clears both ends (REL-1 to REL-3). Chromium and Firefox. |
+| S04-B11 | PASS | C-05-02 configures ten calculations over a relation with a chosen chip field, reopens them after reload and compares known values, then recalculates after an edit and after unlinking (ROLL-1, ROLL-2). The player's results and API response exclude the restricted «Хранитель архива» (REL-4). Chromium and Firefox. |
+| S04-B1, S04-B2, S04-B4 | PASS | REG-1. The date and choice editors keep their saved values and keyboard behavior in the full run. |
+
+Dialogue acceptance against GOST R ISO 9241-110-2016: 4.3.1–4.3.5, 4.3.7, 4.4.1–4.4.6, 4.5.1, 4.5.2, 4.5.4–4.5.9, 4.6.1–4.6.7, 4.7.1, 4.7.2, 4.7.4, 4.7.6, 4.7.8, 4.8.1–4.8.4, 4.8.8, 4.8.9 and 4.9.4 PASS on the captures and traces. Rollup labels name the source property and calculation, and the form shows only calculations that suit the chosen type. No regressions against the accepted table.
+
+**Verdict: Accepted** for the desktop prototype in both browsers. Open findings: none in this scope. Phone editing stays with C-25-01.

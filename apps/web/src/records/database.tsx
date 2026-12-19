@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   note,
   noteRecord,
+  fieldResources,
   pageContent,
   sessionRow,
   type ApiFailure,
@@ -26,6 +27,7 @@ import { address } from '../scenarios';
 import { materialPath } from '../workspace/home';
 import { NoteEditor } from '../notes/editor';
 import { saveSessionMetadata } from '../notes/session';
+import { TypedCell } from './typed-fields';
 import { CellEditor } from './cell-editor';
 import { RecordPane } from './peek';
 import { RecordFields } from './record-fields';
@@ -150,6 +152,10 @@ export function RecordDatabase({
   const [custom, setCustom] = useState<Column[]>(() =>
     editable ? load(key + ':columns', []) : [],
   );
+  const [resources, setResources] = useState(
+    initial.resources ?? { fields: [], people: [], files: [] },
+  );
+  const defined = resources.fields.filter((p) => p.database === source);
   const [records, setRecords] = useState(initial.records);
   const [templates, setTemplates] = useState(() =>
     editable ? load(key + ':templates', defaultTemplates(source)) : [],
@@ -213,9 +219,23 @@ export function RecordDatabase({
   const offset = useRef(0);
   const columns = columnsFor(source, editable)
     .map((column) => custom.find(({ id }) => id === column.id) ?? column)
-    .concat(custom.filter(({ id }) => id.startsWith('custom-')));
+    .concat(custom.filter(({ id }) => id.startsWith('custom-')))
+    .concat(
+      defined.map((definition) => ({
+        id: definition.id,
+        label: definition.label,
+        definition,
+        icon: definition.type === 'relation' ? 'relation' : 'text',
+      })),
+    );
   const available = new Map(columns.map((column) => [column.id, column]));
-  const shown = ['title', ...view.columns.filter((id) => id !== 'title')].flatMap((id) => {
+  const shown = [
+    'title',
+    ...view.columns.filter((id) => id !== 'title'),
+    ...defined
+      .filter((f) => !view.columns.includes(f.id) && !view.hiddenFields?.includes(f.id))
+      .map((f) => f.id),
+  ].flatMap((id) => {
     const column = available.get(id);
     return column ? [column] : [];
   });
@@ -366,6 +386,23 @@ export function RecordDatabase({
         : [...entries, row],
     );
   }
+  async function refreshFields() {
+    const result = await request(base + '/pages/' + encodeURIComponent(source), pageContent);
+    if (result.note) setRecords(result.note.records);
+  }
+  function configureChoice(row: RecordRow, id: string) {
+    return async (options: import('@kms/ui').ChoiceOption[]) => {
+      const result = await request(base + '/records/' + encodeURIComponent(row.id), noteRecord, {
+        method: 'PUT',
+        body: { configure: { property: id, options } },
+      });
+      setRecords((previous) =>
+        previous.map((entry) =>
+          entry.database === row.database ? { ...entry, choiceLayout: result.choiceLayout } : entry,
+        ),
+      );
+    };
+  }
   async function update(row: RecordRow, previous: RecordRow) {
     try {
       if (row.database === 'sessions') {
@@ -386,6 +423,7 @@ export function RecordDatabase({
           },
         }),
       );
+      if (resources.fields.length) await refreshFields();
     } catch (error) {
       if (error instanceof ApiError && error.data.code === 'revoked') onAccessLost(error.data);
       throw error;
@@ -394,9 +432,12 @@ export function RecordDatabase({
 
   function viewSession(filter: RecordFilter) {
     const condition = filter.conditions.find(
-      (entry) => !('conditions' in entry) && entry.property === 'session' && entry.operator === 'это',
+      (entry) =>
+        !('conditions' in entry) && entry.property === 'session' && entry.operator === 'это',
     );
-    return condition && !('conditions' in condition) && condition.value ? condition.value : undefined;
+    return condition && !('conditions' in condition) && condition.value
+      ? condition.value
+      : undefined;
   }
   function startCreation(template?: Template) {
     if (sessionTable) {
@@ -470,6 +511,7 @@ export function RecordDatabase({
         },
       });
       changes.forEach(keepRecord);
+      if (resources.fields.length) await refreshFields();
       if (sessionTable)
         void query.invalidateQueries({ queryKey: ['workspace', getAccount(), workspace.id] });
       setNotice(
@@ -519,6 +561,17 @@ export function RecordDatabase({
     setCustom(definitions);
     if (!id) setView((previous) => ({ ...previous, columns: [...previous.columns, next.id] }));
   };
+  async function saveDefinition(field: import('@kms/contracts').RecordProperty) {
+    const result = await request(
+      base + '/fields',
+      z.object({ resources: fieldResources, records: z.array(noteRecord) }),
+      { method: 'PUT', body: field },
+    );
+    setResources(result.resources);
+    setRecords(result.records);
+    if (!available.has(field.id))
+      setView((prev) => ({ ...prev, columns: [...prev.columns, field.id] }));
+  }
   const nonTitle = columns.filter(({ id }) => id !== 'title');
   const groupLabels = Object.fromEntries(
     displayed.flatMap((row, i) => {
@@ -580,7 +633,7 @@ export function RecordDatabase({
             icon: column.icon,
             width: view.widths[column.id] ?? defaultColumnWidth(column),
             onOpen:
-              editable && column.id !== 'title'
+              editable && column.id !== 'title' && !column.definition?.inverse
                 ? () => {
                     setProperty(column.id);
                     toggle('property');
@@ -600,20 +653,36 @@ export function RecordDatabase({
           renderCell={(i, j, content) => {
             const row = displayed[i];
             const column = shown[j];
-            if (!(editable || row.canEdit) || !(
-              (source === 'npc' && ['meeting', 'disposition', 'tags'].includes(column.id)) ||
-              (sessionTable && column.id === 'date')
-            )) return content;
+            if (column.definition)
+              return (
+                <TypedCell
+                  configure={configureChoice(row, column.id)}
+                  key={row.id + column.id}
+                  p={column.definition}
+                  row={row}
+                  rows={records}
+                  r={resources}
+                  href={href}
+                  save={editable ? update : undefined}
+                />
+              );
+            if (
+              !(editable || row.canEdit) ||
+              !(
+                (source === 'npc' && ['meeting', 'disposition', 'tags'].includes(column.id)) ||
+                (sessionTable && column.id === 'date')
+              )
+            )
+              return content;
             return (
-              <CellEditor key={row.id + ':' + column.id} row={row} column={column}
-                records={sourceRows} save={update}
-                configure={editable ? async options => {
-                  const result = await request(base + '/records/' + encodeURIComponent(row.id), noteRecord, {
-                    method: 'PUT', body: { configure: { property: column.id, options } },
-                  });
-                  setRecords(previous => previous.map(entry => entry.database === source
-                    ? { ...entry, choiceLayout: result.choiceLayout } : entry));
-                } : undefined}>
+              <CellEditor
+                key={row.id + ':' + column.id}
+                row={row}
+                column={column}
+                records={sourceRows}
+                save={update}
+                configure={editable ? configureChoice(row, column.id) : undefined}
+              >
                 {content}
               </CellEditor>
             );
@@ -819,21 +888,29 @@ export function RecordDatabase({
             {panel === 'property' && (
               <PropertyControls
                 key={property}
+                source={source}
+                resources={resources}
+                workspace={workspace}
                 column={available.get(property)}
                 cancel={finish}
                 changeOrder={(offset) => {
-                  const order = view.columns.filter((id) => id !== 'title');
+                  const order = shown.slice(1).map((c) => c.id);
                   const i = order.indexOf(property);
                   if (i < 0 || i + offset < 0 || i + offset >= order.length) return;
                   [order[i], order[i + offset]] = [order[i + offset], order[i]];
                   setView({ ...view, columns: ['title', ...order] });
                 }}
                 hide={() => {
-                  setView({ ...view, columns: view.columns.filter((id) => id !== property) });
+                  setView({
+                    ...view,
+                    hiddenFields: [...(view.hiddenFields ?? []), property],
+                    columns: view.columns.filter((id) => id !== property),
+                  });
                   finish();
                 }}
-                save={(label) => {
-                  storeProperty(property, label);
+                save={async (label, field) => {
+                  if (field) await saveDefinition(field);
+                  else storeProperty(property, label);
                   finish();
                 }}
               />
@@ -864,7 +941,7 @@ export function RecordDatabase({
                   onChange={(e) => setTemplateDraft({ ...templateDraft, name: e.target.value })}
                 />
                 <DraftFields
-                  columns={nonTitle}
+                  columns={nonTitle.filter((c) => !c.definition)}
                   values={templateDraft.values}
                   body={templateDraft.body}
                   records={records}
@@ -895,7 +972,7 @@ export function RecordDatabase({
                   onChange={(e) => setCreation({ ...creation, title: e.target.value })}
                 />
                 <DraftFields
-                  columns={nonTitle}
+                  columns={nonTitle.filter((c) => !c.definition)}
                   values={creation.values ?? {}}
                   body={creation.body ?? ''}
                   records={records}
@@ -914,7 +991,9 @@ export function RecordDatabase({
                 <Field
                   kind="select"
                   label="Свойство"
-                  options={nonTitle.map(({ id, label }) => ({ value: id, label }))}
+                  options={nonTitle
+                    .filter((c) => !c.definition)
+                    .map(({ id, label }) => ({ value: id, label }))}
                   value={property}
                   controlled
                   onChange={(e) => setProperty(e.target.value)}
@@ -997,6 +1076,27 @@ export function RecordDatabase({
             <>
               <RecordFields
                 row={current}
+                resources={resources}
+                schemaOwner={editable}
+                configure={configureChoice}
+                definitionForm={
+                  editable && current.database === source
+                    ? (cancel) => (
+                        <PropertyControls
+                          source={source}
+                          workspace={workspace}
+                          resources={resources}
+                          hide={cancel}
+                          changeOrder={cancel}
+                          cancel={cancel}
+                          save={async (_, field) => {
+                            if (field) await saveDefinition(field);
+                            cancel();
+                          }}
+                        />
+                      )
+                    : undefined
+                }
                 columns={
                   current.database === source ? columns : columnsFor(current.database, editable)
                 }

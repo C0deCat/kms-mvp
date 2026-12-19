@@ -30,7 +30,7 @@ Phone items are out of scope for the prototype and are not listed.
 | --- | --- | --- | --- | --- |
 | S01-B1 | The switcher opens with focus on the current workspace. ↑ and ↓ move, Enter switches. Escape and an outside click close and return focus. Switching reloads the home, sidebar and search scope. | 4.7.2, 4.7.6 | auto | 2 |
 | S01-B2 | «Создать пространство» is enabled for a non-empty name. The dialog cannot close while the server works. Success focuses the new home's heading. Failure keeps the input. | 4.7.2, 4.8.3 | auto | 2 |
-
+| S01-B3 | The confirmation and welcome banners show once. Dismissal is remembered per member and workspace. | 4.9.1 | auto | 2 |
 | S01-B4 | Confirm reset with Cancel focused and persist confirmation immediately. | 4.8.10 | auto | 2 |
 | S01-B5 | Only authorized editors publish the default for new members. | 4.7.7 | auto | 2 |
 | S01-B6 | Save personal half and full widget widths per workspace. | 4.9.8 | auto | 2 |
@@ -52,7 +52,7 @@ Phone items are out of scope for the prototype and are not listed.
 | S07-S9 | Without AI, the empty-result tip omits the advice to describe the situation in your own words. | 4.6.1 | auto | 3 |
 | S07-S10 | Ctrl K focuses and selects the field. An empty query does nothing. Focus stays in the field. The skip link, the full tab order, toggle filters, list keys and the focus ring work as specified. | 4.5.8, 4.7.6, 4.9.7 | auto | 3 |
 | S07-S11 | Restricted material leaves no row, count, page, comment or placeholder. A member without the original sees a house rule without «Заменяет». House rules stay first under every sort. | 4.3.4, 4.8.1 | auto | 3 |
-
+| S07-S12 | The English interface uses the copy table and wraps the same way. | 4.5.2 | manual | 3 |
 | S07-B1 | Ordinary quotes link authorized search results to the citing block and exact passage. | 4.7.8 | auto | 3 |
 
 ## 6 · PDF Viewer
@@ -119,7 +119,7 @@ The [later user review](../decisions/0065-page-database-acceptance-follow-up.md)
 | S04-B5 | A draw uses eligible rows with a positive weight and a link, in proportion to weight, with one result per draw. With no eligible row the action is unavailable and the board explains why. | 4.8.1, 4.8.3 | auto | 5 |
 | S04-B6 | The resize separator takes focus. Left and Right change 5%, Home and End jump to 30% and 70%, `aria-valuenow` follows, and the width is stored per person and device. | 4.7.6, 4.9.1 | auto | 5 |
 | S04-B7 | Opening focuses the peek title. Escape or close returns focus to the row's Open. «Открыть как страницу» keeps scroll and unsaved edits. Edits save as on the page. | 4.7.6 | auto | 5 |
-
+| S04-B8 | A reader's peek has no edit targets and leaves out what they cannot open. | 4.3.4 | auto | 5 |
 | S04-B9 | Validate and persist all US-04 property types with automatic timestamps. | 4.8.8 | auto | 5 |
 | S04-B10 | Configure one-way and mirrored links with selectable chip fields. | 4.6.4 | auto | 5 |
 | S04-B11 | Recalculate type-specific rollups on accessible targets. | 4.3.3 | auto | 5 |

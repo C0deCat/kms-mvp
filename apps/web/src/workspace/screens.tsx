@@ -36,7 +36,12 @@ import {
   type SearchState,
 } from '../discovery/location';
 import { WorkspaceSearch } from '../discovery/search';
-import { settingsAddress, settingsTrigger, useOpenSettings, useSettingsSection } from '../settings/location';
+import {
+  settingsAddress,
+  settingsTrigger,
+  useOpenSettings,
+  useSettingsSection,
+} from '../settings/location';
 import { SettingsDialog, useAccountSettings } from '../settings/window';
 import { FileLibrary } from '../files/library';
 import { RecordingScreen } from '../files/recording';
@@ -189,13 +194,17 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
     );
   const selected = data.data;
   const language =
-    view.kind === 'search' && (view.lang === 'en' || preferences.data?.language === 'en') ? 'en' : 'ru';
+    view.kind === 'search' && (view.lang === 'en' || preferences.data?.language === 'en')
+      ? 'en'
+      : 'ru';
   // An old page address of a board still opens the board.
   const boardId =
     view.kind === 'board'
       ? view.boardId
       : view.kind === 'material' &&
-          selected.materials.some((entry) => entry.id === view.materialId && entry.category === 'boards')
+          selected.materials.some(
+            (entry) => entry.id === view.materialId && entry.category === 'boards',
+          )
         ? view.materialId
         : undefined;
   const boardClosed = view.kind === 'board' && boardQuery.isError;
@@ -206,7 +215,10 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
     requestAnimationFrame(() => {
       const back = settingsTrigger();
       if (back) back.focus();
-      else (document.querySelector<HTMLElement>('.kms-board__surface [tabindex="0"]') ?? main.current)?.focus();
+      else
+        (
+          document.querySelector<HTMLElement>('.kms-board__surface [tabindex="0"]') ?? main.current
+        )?.focus();
     });
   }
 
@@ -256,7 +268,11 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
                 refresh={() => void data.refetch()}
               />
               <WorkspaceSwitcher workspace={selected} all={list.data} onCreate={beginCreate} />
-              <HomeWidgets workspace={selected} member={session.id} />
+              <HomeWidgets
+                key={session.id + '/' + selected.id}
+                workspace={selected}
+                member={session.id}
+              />
             </>
           )}
           {view.kind === 'search' && (
@@ -303,11 +319,23 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
               />
             </Suspense>
           )}
-          {view.kind === 'import' && <ImportWizard key={view.job ?? 'setup'} workspace={selected} job={view.job} />}
-          {view.kind === 'recording' && <RecordingScreen key={view.fileId} id={view.fileId} workspace={selected} />}
-          {view.kind === 'material' && (selected.materials.some((entry) => entry.id === view.materialId && entry.category === 'files') || view.materialId === 'audio') && (
-            <FileLibrary key={view.materialId} workspace={selected} folderId={view.materialId === 'audio' ? 'audio-files' : view.materialId} />
+          {view.kind === 'import' && (
+            <ImportWizard key={view.job ?? 'setup'} workspace={selected} job={view.job} />
           )}
+          {view.kind === 'recording' && (
+            <RecordingScreen key={view.fileId} id={view.fileId} workspace={selected} />
+          )}
+          {view.kind === 'material' &&
+            (selected.materials.some(
+              (entry) => entry.id === view.materialId && entry.category === 'files',
+            ) ||
+              view.materialId === 'audio') && (
+              <FileLibrary
+                key={view.materialId}
+                workspace={selected}
+                folderId={view.materialId === 'audio' ? 'audio-files' : view.materialId}
+              />
+            )}
           {board && boardId && (
             <Suspense fallback={<p role="status">Открываем доску…</p>}>
               <BoardScreen
@@ -326,16 +354,21 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
             </Suspense>
           )}
           {boardClosed && <BoardNoAccess workspace={selected} />}
-          {view.kind === 'material' && !board && !selected.materials.some((entry) => entry.id === view.materialId && entry.category === 'files') && view.materialId !== 'audio' && (
-            <MaterialView
-              key={session.id + ':' + id + ':' + view.materialId}
-              workspace={selected}
-              entry={view.materialId}
-              onAccessLost={(failure) => {
-                if (session.id) setAccessLost({ account: session.id, failure });
-              }}
-            />
-          )}
+          {view.kind === 'material' &&
+            !board &&
+            !selected.materials.some(
+              (entry) => entry.id === view.materialId && entry.category === 'files',
+            ) &&
+            view.materialId !== 'audio' && (
+              <MaterialView
+                key={session.id + ':' + id + ':' + view.materialId}
+                workspace={selected}
+                entry={view.materialId}
+                onAccessLost={(failure) => {
+                  if (session.id) setAccessLost({ account: session.id, failure });
+                }}
+              />
+            )}
         </main>
         {view.kind === 'search' && (
           <WorkspaceSidebar
@@ -456,7 +489,11 @@ function WorkspaceSidebar({
                 indent={entry.indent}
                 href={address(entryPath(workspace, entry.id))}
                 count={entry.count}
-                current={(view.kind === 'material' && entry.id === view.materialId) || (view.kind === 'board' && entry.id === view.boardId) || (view.kind === 'recording' && entry.id === 'audio-files')}
+                current={
+                  (view.kind === 'material' && entry.id === view.materialId) ||
+                  (view.kind === 'board' && entry.id === view.boardId) ||
+                  (view.kind === 'recording' && entry.id === 'audio-files')
+                }
               />
             ))}
           </NavGroup>

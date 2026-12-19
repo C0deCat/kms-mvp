@@ -166,3 +166,26 @@ The comparison pairs `DS-Search` with `s07-search.png` and the no-AI state board
 Dialogue acceptance against GOST R ISO 9241-110-2016: 4.3.4, 4.4.3, 4.5.2, 4.5.3, 4.6.1, 4.7.2 and 4.7.6 PASS. No regressions against the accepted artboards.
 
 **Verdict: Accepted** for screen 7 in both browsers.
+
+## Ordinary citations in search
+
+**Scenario and baseline.** A participant quotes a PDF passage on a page without a role, and a player searching for that passage sees which pages cite it. Baseline `e5c39cb`. Criteria CITE-1 to CITE-3 and REG-2 are in the [acceptance record](../../plans/active/2026-12-19-feature-prerequisites.md#agreed-desktop-acceptance--seven-mock-scenarios). The changed surface is the result's «Ссылаются на фрагмент» line, which already served Replaces quotes.
+
+### Shaping
+
+No `$impeccable` command was run. The result reuses the existing references line of the accepted search result.
+
+### Independent review
+
+A separate reviewer first returned Not accepted with five blocking findings: missing typed results, raw UTC timestamps in the created and edited cells, no Replaces control in C-56-01, citations that depended on the query term inside one passage, and a C-57-03 check that never switched workspace. All five were fixed and the reviewer accepted the slice on the second pass. The minor findings were addressed in the same change: a URL correction checked in the interface, the reader's missing schema controls, return and reload checks for links, the reset warning text, a second member after reset, `aria-pressed` and a live announcement on the widget grip, and the widget options entry kept visible but unavailable. Two untested interactions stay open as F-62 and F-63.
+
+### Specified behavior and dialogue acceptance
+
+| Registry item | Status | Observation |
+| --- | --- | --- |
+| S07-B1 | PASS | C-56-01 quotes «заметки мастера» inside the indexed chronicle passage and «Хроники северных гаваней» as a separate passage on the same page, and adds a Replaces quote on another page as the control. Search shows two passages, each citing only «Нижний город», with no Replaces or house rule label and no control page (CITE-1). Each backlink opens its own block and each quote opens its own PDF mark, and Back returns focus to the link (CITE-2). After the page is restricted the player sees no references, label, page name or separate passage, and the owner keeps both (CITE-3). Chromium and Firefox. |
+| S07-S4 | PASS | REG-2. Search keeps query, filters and focus on return in the full run. |
+
+Dialogue acceptance against GOST R ISO 9241-110-2016: 4.3.6, 4.5.3, 4.7.3 and 4.7.8 PASS. No regressions against the accepted search results.
+
+**Verdict: Accepted** for the desktop prototype in both browsers.

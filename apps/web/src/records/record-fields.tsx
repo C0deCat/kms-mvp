@@ -1,9 +1,15 @@
+import { TypedCell } from './typed-fields';
+import type { FieldResources } from '@kms/contracts';
 import { useEffect, useRef, useState } from 'react';
 import { Button, Field, PropertyList } from '@kms/ui';
 import type { Column, RecordRow } from './model';
 import { cellFor, recordValue } from './model';
 
 export function RecordFields({
+  resources,
+  schemaOwner,
+  definitionForm,
+  configure,
   row,
   titleLabel = 'Название записи',
   columns,
@@ -16,6 +22,13 @@ export function RecordFields({
   titleChannel,
   onTitle,
 }: {
+  resources?: FieldResources;
+  schemaOwner?: boolean;
+  definitionForm?: (cancel: () => void) => React.ReactNode;
+  configure?: (
+    row: RecordRow,
+    id: string,
+  ) => (options: import('@kms/ui').ChoiceOption[]) => Promise<void>;
   row: RecordRow;
   titleLabel?: string;
   columns: Column[];
@@ -137,46 +150,74 @@ export function RecordFields({
         editable={editable}
         hideAdd={!onAdd}
         onAdd={onAdd ? () => setNewProperty('') : undefined}
-        items={columns.slice(1).map((column) => {
-          const value = cellFor(draft, column, records, href);
-          return {
-            label: column.label,
-            icon: column.icon,
-            value,
-            onEdit: () => setEditing(editing === column.id ? undefined : column.id),
-            editor:
-              editable && editing === column.id ? (
-                <Field
-                  label={column.label}
-                  hideLabel
-                  autoFocus
-                  controlled
-                  value={recordValue(draft, column.id)}
-                  kind={
-                    column.id === 'related' ? 'select' : column.id === 'weight' ? 'number' : 'text'
-                  }
-                  options={
-                    column.id === 'related'
-                      ? [
-                          { value: '', label: 'Без карточки' },
-                          ...records
-                            .filter((row) => row.database !== 'encounters')
-                            .map((row) => ({ value: row.id, label: row.title })),
-                        ]
-                      : undefined
-                  }
-                  onChange={(event) =>
-                    change({
-                      ...draft,
-                      values: { ...draft.values, [column.id]: event.target.value },
-                    })
-                  }
-                />
-              ) : undefined,
-          };
-        })}
+        items={columns
+          .slice(1)
+          .filter((c) => !c.definition)
+          .map((column) => {
+            const value = cellFor(draft, column, records, href);
+            return {
+              label: column.label,
+              icon: column.icon,
+              value,
+              onEdit: () => setEditing(editing === column.id ? undefined : column.id),
+              editor:
+                editable && editing === column.id ? (
+                  <Field
+                    label={column.label}
+                    hideLabel
+                    autoFocus
+                    controlled
+                    value={recordValue(draft, column.id)}
+                    kind={
+                      column.id === 'related'
+                        ? 'select'
+                        : column.id === 'weight'
+                          ? 'number'
+                          : 'text'
+                    }
+                    options={
+                      column.id === 'related'
+                        ? [
+                            { value: '', label: 'Без карточки' },
+                            ...records
+                              .filter((row) => row.database !== 'encounters')
+                              .map((row) => ({ value: row.id, label: row.title })),
+                          ]
+                        : undefined
+                    }
+                    onChange={(event) =>
+                      change({
+                        ...draft,
+                        values: { ...draft.values, [column.id]: event.target.value },
+                      })
+                    }
+                  />
+                ) : undefined,
+            };
+          })}
       />
-      {editable && onAdd && newProperty !== undefined && (
+      {resources &&
+        columns.map(
+          (c) =>
+            c.definition && (
+              <div className="record-typed" key={c.id}>
+                <span>{c.label}</span>
+                <div>
+                  <TypedCell
+                    configure={configure?.(row, c.id)}
+                    p={c.definition}
+                    row={row}
+                    rows={records}
+                    r={resources}
+                    href={href}
+                    save={schemaOwner ? onSave : undefined}
+                  />
+                </div>
+              </div>
+            ),
+        )}
+      {editable && newProperty !== undefined && definitionForm?.(() => setNewProperty(undefined))}
+      {editable && onAdd && !definitionForm && newProperty !== undefined && (
         <form
           onSubmit={(event) => {
             event.preventDefault();

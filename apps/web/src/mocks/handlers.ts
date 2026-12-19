@@ -1,14 +1,27 @@
 import { fileChange, folderChange, helperChange, validateLibraryUpload } from '@kms/contracts';
-import { addLibraryFile, canManageFolders, canUploadTo, fileProjection, foldersFor, helperFor, helperProjection, libraryProjection, modifyHelper, modifyLibraryFile } from './files';
+import {
+  addLibraryFile,
+  canManageFolders,
+  canUploadTo,
+  fileProjection,
+  foldersFor,
+  helperFor,
+  helperProjection,
+  libraryProjection,
+  modifyHelper,
+  modifyLibraryFile,
+} from './files';
 import { delay, http, HttpResponse } from 'msw';
 import { z } from 'zod';
 import {
   accountId,
+  homeLayout,
   newFragmentComment,
   createWorkspace,
   noteUpdate,
   noteSettings,
   noteRecord,
+  recordProperty,
   recordValues,
   choiceStyle,
   sessionRow,
@@ -60,6 +73,10 @@ import {
   noteProjection,
   personalNote,
   projectedRecords,
+  resourcesFor,
+  validDefinition,
+  validDelta,
+  touch,
   recordPage,
   readNote,
   viewerAccess,
@@ -80,15 +97,24 @@ function materialProjection(
 }
 
 // Keep confirmed options with their source so projectedRecords filters them with the row.
-function recordChoices(row: z.infer<typeof noteRecord>, values: Record<string, string>) {
-  if (row.database !== 'npc') return undefined;
+function recordChoices(
+  row: z.infer<typeof noteRecord>,
+  values: Record<string, string>,
+  fields: import('@kms/contracts').RecordProperty[] = [],
+) {
+  const keys = fields
+    .filter((p) => p.database === row.database && ['select', 'multi'].includes(p.type))
+    .map((f) => f.id);
+  if (row.database !== 'npc' && !keys.length) return undefined;
   const choices = { ...row.choices };
-  for (const key of ['disposition', 'tags']) {
+  for (const key of ['disposition', 'tags', ...keys]) {
     if (values[key] === undefined) continue;
-    const labels = [row.values?.[key] ?? '', values[key]].flatMap(value =>
-      key === 'tags' ? value.split(',') : [value],
+    const labels = [row.values?.[key] ?? '', values[key]].flatMap((value) =>
+      key === 'tags' || keys.includes(key) ? value.split(',') : [value],
     );
-    choices[key] = [...new Set([...choices[key] ?? [], ...labels.map(label => label.trim()).filter(Boolean)])];
+    choices[key] = [
+      ...new Set([...(choices[key] ?? []), ...labels.map((label) => label.trim()).filter(Boolean)]),
+    ];
   }
   return choices;
 }
@@ -224,7 +250,9 @@ export const handlers = [
       );
       if (membership instanceof Response) return membership;
       const materials: Material[] = target.materials
-        .filter((item) => item.category !== 'files' && account && canOpen(db, target, item.id, account))
+        .filter(
+          (item) => item.category !== 'files' && account && canOpen(db, target, item.id, account),
+        )
         .map((item) => ({
           ...materialProjection(item, membership.role === 'owner'),
           ...(item.category === 'boards' ? { icon: boardIcon(db, target, item.id) } : {}),
@@ -234,12 +262,30 @@ export const handlers = [
               : item.count,
         }));
       if (account) {
-        const { files, folders } = libraryProjection(db, target, account, hasAi(db, account, flags, 'speech'), flags.has('helper-offline'), flags.has('pdf-denied'));
-        materials.push({ id: 'files', title: 'Все файлы', category: 'files', icon: 'files', count: files.length });
-        for (const folder of folders) materials.push({
-          id: folder.id, title: folder.name, category: 'files', icon: 'folder', indent: true,
-          count: files.filter((file) => file.folder === folder.id).length,
+        const { files, folders } = libraryProjection(
+          db,
+          target,
+          account,
+          hasAi(db, account, flags, 'speech'),
+          flags.has('helper-offline'),
+          flags.has('pdf-denied'),
+        );
+        materials.push({
+          id: 'files',
+          title: 'Все файлы',
+          category: 'files',
+          icon: 'files',
+          count: files.length,
         });
+        for (const folder of folders)
+          materials.push({
+            id: folder.id,
+            title: folder.name,
+            category: 'files',
+            icon: 'folder',
+            indent: true,
+            count: files.filter((file) => file.folder === folder.id).length,
+          });
       }
       const banner = membership.dismissed
         ? null
@@ -254,11 +300,31 @@ export const handlers = [
         template: target.template,
         role: membership.role,
         established: target.established,
+        defaultHome: target.defaultHome && {
+          order: target.defaultHome.order.filter((k) => membership.role === 'owner' || k !== 'npc'),
+          wide: target.defaultHome.wide.filter((k) => membership.role === 'owner' || k !== 'npc'),
+        },
         banner,
         materials,
       });
     }),
   ),
+  http.put('/api/workspaces/:id/home', async ({ request, params }) => {
+    const layout = homeLayout.safeParse(await request.json());
+    return run(request, (db, user) => {
+      const w = db.workspaces[String(params.id)];
+      const member = access(w, user);
+      if (member instanceof Response) return member;
+      if (member.role !== 'owner') return failure(403, { code: 'denied' });
+      if (
+        !layout.success ||
+        (!w.established && layout.data.order.some((k) => k === 'npc' || k === 'chronicle'))
+      )
+        return failure(400, { code: 'invalid' });
+      w.defaultHome = layout.data;
+      return HttpResponse.json(w.defaultHome);
+    });
+  }),
   http.post('/api/workspaces/:id/banner', ({ request, params }) =>
     run(request, (db, account) => {
       const membership = access(db.workspaces[String(params.id)], account);
@@ -552,6 +618,7 @@ export const handlers = [
         account && projectedRecords(db, target, account).find(({ id }) => id === params.recordId);
       if (!row || !account || !row.canEdit) return failure(403, { code: 'denied' });
       const { id, stored } = recordPage(db, target, row);
+      touch(db, target, row.id);
       mergeNote(db, target, stored, id, account, update.data);
       return HttpResponse.json(
         noteProjection(
@@ -563,6 +630,36 @@ export const handlers = [
           flags.has('reference-unconfigured'),
         ),
       );
+    });
+  }),
+  http.put('/api/workspaces/:id/fields', async ({ request, params }) => {
+    const input = recordProperty.safeParse(await request.json());
+    return run(request, (db, user) => {
+      const w = db.workspaces[String(params.id)];
+      const member = access(w, user);
+      if (member instanceof Response) return member;
+      if (!user || member.role !== 'owner') return failure(403, { code: 'denied' });
+      if (!input.success || !validDefinition(db, w, user, input.data))
+        return failure(400, { code: 'invalid' });
+      const p = input.data;
+      const fields = ((db.fields ??= {})[w.id] ??= []);
+      if (!p.reverse && fields.some((f) => f.via === p.id + '-back'))
+        return failure(400, { code: 'invalid' });
+      db.fields[w.id] = fields.filter((f) => f.id !== p.id && f.inverse !== p.id);
+      db.fields[w.id].push(p);
+      if (p.type === 'relation' && p.reverse)
+        db.fields[w.id].push({
+          id: p.id + '-back',
+          database: p.target!,
+          target: p.database,
+          type: 'relation',
+          label: p.label + ' · обратная',
+          inverse: p.id,
+        });
+      return HttpResponse.json({
+        resources: resourcesFor(db, w, user),
+        records: projectedRecords(db, w, user),
+      });
     });
   }),
   http.post('/api/workspaces/:id/records/bulk', async ({ request, params }) => {
@@ -584,6 +681,8 @@ export const handlers = [
       const membership = access(target, account);
       if (membership instanceof Response) return membership;
       if (!account || membership.role !== 'owner') return failure(403, { code: 'denied' });
+      if (input.data.action === 'property' && input.data.property.startsWith('field-'))
+        return failure(400, { code: 'invalid' });
       const ids = new Set(input.data.ids);
       if (input.data.database === 'sessions') {
         const sessions = target.materials.filter(
@@ -606,7 +705,11 @@ export const handlers = [
             copies.map(({ id }) => sessionRow(target.materials.find((entry) => entry.id === id)!)),
           );
         }
-        if (!input.data.property || input.data.property === 'title')
+        if (
+          !input.data.property ||
+          input.data.property === 'title' ||
+          input.data.property.startsWith('field-')
+        )
           return failure(400, { code: 'invalid' });
         return HttpResponse.json(
           sessions.map((entry) => {
@@ -618,37 +721,51 @@ export const handlers = [
       const selected = projectedRecords(db, target, account).filter(
         (row) => row.database === input.data.database && ids.has(row.id),
       );
+      const computedKeys = new Set(
+        (db.fields?.[target.id] ?? [])
+          .filter((f) => f.inverse || ['rollup', 'created', 'edited'].includes(f.type))
+          .map((f) => f.id),
+      );
+      const storedValues = (row: (typeof selected)[number]) =>
+        Object.fromEntries(
+          Object.entries(row.values ?? {}).filter(([id]) => !computedKeys.has(id)),
+        );
       if (selected.length !== ids.size) return failure(404, { code: 'missing' });
       if (input.data.action === 'duplicate') {
         const copies = selected.map((row) => {
           const id = crypto.randomUUID();
+          touch(db, target, id, true);
           const original = db.notes?.[target.id + '/record:' + row.id];
           if (original) (db.notes ??= {})[target.id + '/record:' + id] = structuredClone(original);
           return {
             ...row,
+            values: storedValues(row),
             id,
             number: id.slice(0, 8).toUpperCase(),
             title: row.title.slice(0, 142) + ' · копия',
           };
         });
         ((db.addedRecords ??= {})[target.id] ??= []).push(...copies);
-        return HttpResponse.json(copies);
+        return HttpResponse.json(
+          projectedRecords(db, target, account).filter((r) => copies.some((c) => c.id === r.id)),
+        );
       }
       if (!input.data.property || input.data.property === 'title')
         return failure(400, { code: 'invalid' });
       const edits = ((db.recordEdits ??= {})[target.id] ??= {});
-      return HttpResponse.json(
-        selected.map((row) => {
-          const values = { ...row.values, [input.data.property]: input.data.value };
-          const choices = recordChoices(row, values);
-          edits[row.id] = { title: row.title, body: row.body, values, choices };
-          return { ...row, values, choices };
-        }),
-      );
+      for (const row of selected) {
+        const values = { ...storedValues(row), [input.data.property]: input.data.value };
+        const choices = recordChoices(row, values);
+        touch(db, target, row.id);
+        edits[row.id] = { title: row.title, body: row.body, values, choices };
+      }
+      return HttpResponse.json(projectedRecords(db, target, account).filter((r) => ids.has(r.id)));
     });
   }),
   http.post('/api/workspaces/:id/records', async ({ request, params }) => {
-    const body = noteRecord.safeParse(await request.json());
+    const body = noteRecord
+      .extend({ values: recordValues.optional() })
+      .safeParse(await request.json());
     return run(request, (db, account) => {
       const target = db.workspaces[String(params.id)];
       const membership = access(target, account);
@@ -657,6 +774,8 @@ export const handlers = [
       if (!body.success || !body.data.title.trim() || body.data.title.length > 150)
         return failure(400, { code: 'invalid' });
       const { title, database, session, values, body: description } = body.data;
+      if (!validDelta(db, target, account, database, values))
+        return failure(400, { code: 'invalid' });
       if (
         !target.materials.some((item) => item.id === database && item.category === 'databases') ||
         (session &&
@@ -673,17 +792,23 @@ export const handlers = [
         number: crypto.randomUUID().slice(0, 8).toUpperCase(),
       };
       ((db.addedRecords ??= {})[target.id] ??= []).push(record);
-      return HttpResponse.json(record);
+      touch(db, target, record.id, true);
+      return HttpResponse.json(
+        projectedRecords(db, target, account).find((r) => r.id === record.id),
+      );
     });
   }),
   http.put('/api/workspaces/:id/records/:recordId', async ({ request, params }) => {
     const input = await request.json();
     const body = noteRecord
       .pick({ title: true, values: true, body: true })
-      .extend({ configure: z.object({
-        property: z.enum(['disposition', 'tags']),
-        options: z.array(choiceStyle),
-      }) })
+      .extend({
+        values: recordValues,
+        configure: z.object({
+          property: z.string(),
+          options: z.array(choiceStyle),
+        }),
+      })
       .partial()
       .safeParse(input);
     return run(request, (db, account) => {
@@ -701,26 +826,40 @@ export const handlers = [
         return failure(400, { code: 'invalid' });
       const owner = membership.role === 'owner';
       if (body.data.configure) {
-        if (!owner || record.database !== 'npc') return failure(403, { code: 'denied' });
         const { property, options } = body.data.configure;
+        const existing = record.database === 'npc' && ['disposition', 'tags'].includes(property);
+        const field = db.fields?.[target.id]?.find(
+          (p) => p.database === record.database && p.id === property,
+        );
+        if (!owner || !(existing || (field && ['select', 'multi'].includes(field.type))))
+          return failure(403, { code: 'denied' });
         const layout = ((db.npcLayouts ??= {})[target.id] ??= {});
         layout[property] = options;
-        return HttpResponse.json(projectedRecords(db, target, account).find(item => item.id === record.id));
+        return HttpResponse.json(
+          projectedRecords(db, target, account).find((item) => item.id === record.id),
+        );
       }
       const delta = body.data.values ?? {};
       if (
         !owner &&
         Object.keys(delta).some(
-          (key) => key === 'secret' || key === 'public-sessions' || key.startsWith('custom-'),
+          (key) =>
+            key === 'secret' ||
+            key === 'public-sessions' ||
+            key.startsWith('custom-') ||
+            key.startsWith('field-'),
         )
       )
         return failure(403, { code: 'denied' });
       const edits = ((db.recordEdits ??= {})[target.id] ??= {});
+      if (!validDelta(db, target, account, record.database, delta))
+        return failure(400, { code: 'invalid' });
+      touch(db, target, record.id);
       const previous = edits[record.id];
       edits[record.id] = {
         title: body.data.title?.trim() ?? record.title,
         values: { ...previous?.values, ...delta },
-        choices: recordChoices(record, delta),
+        choices: recordChoices(record, delta, db.fields?.[target.id]),
         body: owner ? (body.data.body ?? previous?.body) : previous?.body,
       };
       return HttpResponse.json(
@@ -761,8 +900,11 @@ export const handlers = [
       const target = db.workspaces[String(params.id)];
       const membership = access(target, account);
       if (membership instanceof Response) return membership;
-      const fixtures = listedBooks(target.id, membership.role === 'owner', flags.has('pdf-denied'))
-        .map((file) => ({ id: 'pdf-' + file.id, title: file.title, kind: 'document' }));
+      const fixtures = listedBooks(
+        target.id,
+        membership.role === 'owner',
+        flags.has('pdf-denied'),
+      ).map((file) => ({ id: 'pdf-' + file.id, title: file.title, kind: 'document' }));
       return HttpResponse.json(account ? [...libraryFiles(db, target, account), ...fixtures] : []);
     }),
   ),
@@ -776,7 +918,9 @@ export const handlers = [
         const book = id.slice(4);
         if (!account || !canReadBook(target.id, book, membership.role === 'owner'))
           return failure(404, { code: 'missing' });
-        return new HttpResponse(bookBytes(book), { headers: { 'Content-Type': 'application/pdf' } });
+        return new HttpResponse(bookBytes(book), {
+          headers: { 'Content-Type': 'application/pdf' },
+        });
       }
       const file = db.files?.[id];
       if (!file || !account || !canReadAttachment(target, file, account, db))
@@ -796,7 +940,6 @@ export const handlers = [
     }),
   ),
 
-
   http.get('/api/workspaces/:id/library', ({ request, params }) =>
     run(request, (db, account, flags) => {
       const workspace = db.workspaces[String(params.id)];
@@ -804,7 +947,14 @@ export const handlers = [
       if (membership instanceof Response) return membership;
       if (!account) return signInRequired();
       return HttpResponse.json({
-        ...libraryProjection(db, workspace, account, hasAi(db, account, flags, 'speech'), flags.has('helper-offline'), flags.has('pdf-denied')),
+        ...libraryProjection(
+          db,
+          workspace,
+          account,
+          hasAi(db, account, flags, 'speech'),
+          flags.has('helper-offline'),
+          flags.has('pdf-denied'),
+        ),
         summaryAi: hasAi(db, account, flags, 'text'),
       });
     }),
@@ -817,10 +967,14 @@ export const handlers = [
       if (membership instanceof Response) return membership;
       if (!account) return signInRequired();
       const result = addLibraryFile(db, workspace, account, form, {
-        ai: hasAi(db, account, flags, 'speech'), offline: flags.has('helper-offline'),
-        fail: flags.has('recognition-fail'), ocrFail: flags.has('ocr-fail'),
+        ai: hasAi(db, account, flags, 'speech'),
+        offline: flags.has('helper-offline'),
+        fail: flags.has('recognition-fail'),
+        ocrFail: flags.has('ocr-fail'),
       });
-      return typeof result === 'string' ? failure(result === 'denied' ? 403 : 400, { code: result }) : HttpResponse.json(result);
+      return typeof result === 'string'
+        ? failure(result === 'denied' ? 403 : 400, { code: result })
+        : HttpResponse.json(result);
     });
   }),
   http.put('/api/workspaces/:id/library/folders', async ({ request, params }) => {
@@ -830,21 +984,31 @@ export const handlers = [
       const workspace = db.workspaces[String(params.id)];
       const membership = access(workspace, account);
       if (membership instanceof Response) return membership;
-      if (!account || !canManageFolders(workspace, account)) return failure(403, { code: 'denied' });
+      if (!account || !canManageFolders(workspace, account))
+        return failure(403, { code: 'denied' });
       const folders = foldersFor(db, workspace);
       const folder = folders.find(({ id }) => id === data.data.id);
       const { name, member, level } = data.data;
       if (!folder) {
         if (!name || folders.some((entry) => entry.name.toLowerCase() === name.toLowerCase()))
           return failure(409, { code: 'conflict' });
-        folders.push({ id: data.data.id, name, access: data.data.access ?? workspace.fileSettings?.access ?? 'read' });
+        folders.push({
+          id: data.data.id,
+          name,
+          access: data.data.access ?? workspace.fileSettings?.access ?? 'read',
+        });
         return new HttpResponse(null, { status: 204 });
       }
       if (membership.role !== 'owner') return failure(403, { code: 'denied' });
       if (data.data.access) folder.access = data.data.access;
       if (member !== undefined) {
         const target = accountId.safeParse(member).data;
-        if (!target || !workspace.memberships[target] || workspace.memberships[target]?.revoked || workspace.memberships[target]?.role === 'owner')
+        if (
+          !target ||
+          !workspace.memberships[target] ||
+          workspace.memberships[target]?.revoked ||
+          workspace.memberships[target]?.role === 'owner'
+        )
           return failure(403, { code: 'denied' });
         if (level) (folder.grants ??= {})[target] = level;
         else if (folder.grants) delete folder.grants[target];
@@ -855,7 +1019,12 @@ export const handlers = [
   http.get('/api/workspaces/:id/library/uploads/:uploadId', ({ request, params }) =>
     run(request, (db, account) => {
       const session = db.uploadSessions?.[String(params.uploadId)];
-      if (!account || !session || session.account !== account || session.workspace !== String(params.id))
+      if (
+        !account ||
+        !session ||
+        session.account !== account ||
+        session.workspace !== String(params.id)
+      )
         return failure(404, { code: 'missing' });
       return HttpResponse.json({ received: session.received });
     }),
@@ -863,7 +1032,8 @@ export const handlers = [
   http.delete('/api/workspaces/:id/library/uploads/:uploadId', ({ request, params }) =>
     run(request, (db, account) => {
       const session = db.uploadSessions?.[String(params.uploadId)];
-      if (account && session?.account === account) delete db.uploadSessions![String(params.uploadId)];
+      if (account && session?.account === account)
+        delete db.uploadSessions![String(params.uploadId)];
       return new HttpResponse(null, { status: 204 });
     }),
   ),
@@ -888,13 +1058,26 @@ export const handlers = [
       if (!session) {
         const check = validateLibraryUpload({ name, size });
         if (!check.kind || check.kind === 'audio') return failure(400, { code: 'invalid' });
-        if ((folder && !foldersFor(db, workspace).some((entry) => entry.id === folder)) ||
-            !canUploadTo(db, workspace, account, folder || undefined))
+        if (
+          (folder && !foldersFor(db, workspace).some((entry) => entry.id === folder)) ||
+          !canUploadTo(db, workspace, account, folder || undefined)
+        )
           return failure(403, { code: 'denied' });
-        session = sessions[id] = { workspace: workspace.id, account, name, size, folder, chunks: [], received: 0, offsets: [] };
+        session = sessions[id] = {
+          workspace: workspace.id,
+          account,
+          name,
+          size,
+          folder,
+          chunks: [],
+          received: 0,
+          offsets: [],
+        };
       }
-      if (session.account !== account || session.workspace !== workspace.id) return failure(404, { code: 'missing' });
-      if (!(chunk instanceof Blob) || offset !== session.received) return failure(409, { code: 'conflict' });
+      if (session.account !== account || session.workspace !== workspace.id)
+        return failure(404, { code: 'missing' });
+      if (!(chunk instanceof Blob) || offset !== session.received)
+        return failure(409, { code: 'conflict' });
       session.chunks.push(chunk);
       session.offsets.push(offset);
       session.received += chunk.size;
@@ -904,10 +1087,13 @@ export const handlers = [
       body.set('folder', session.folder);
       body.set('file', new File(session.chunks, session.name));
       const result = addLibraryFile(db, workspace, account, body, {
-        ai: hasAi(db, account, flags, 'speech'), offline: flags.has('helper-offline'),
-        fail: flags.has('recognition-fail'), ocrFail: flags.has('ocr-fail'),
+        ai: hasAi(db, account, flags, 'speech'),
+        offline: flags.has('helper-offline'),
+        fail: flags.has('recognition-fail'),
+        ocrFail: flags.has('ocr-fail'),
       });
-      if (typeof result === 'string') return failure(result === 'denied' ? 403 : 400, { code: result });
+      if (typeof result === 'string')
+        return failure(result === 'denied' ? 403 : 400, { code: result });
       delete sessions[id];
       return HttpResponse.json({ received: session.received, id: result.id });
     });
@@ -919,8 +1105,11 @@ export const handlers = [
       if (membership instanceof Response) return membership;
       const id = String(params.fileId);
       const file = db.files?.[id];
-      if (!account || !file || !canReadAttachment(workspace, file, account, db)) return failure(404, { code: 'missing' });
-      return HttpResponse.json(fileProjection(db, workspace, id, file, account, flags.has('helper-offline')));
+      if (!account || !file || !canReadAttachment(workspace, file, account, db))
+        return failure(404, { code: 'missing' });
+      return HttpResponse.json(
+        fileProjection(db, workspace, id, file, account, flags.has('helper-offline')),
+      );
     }),
   ),
   http.put('/api/workspaces/:id/library/:fileId/replace', async ({ request, params }) => {
@@ -932,15 +1121,26 @@ export const handlers = [
       if (membership instanceof Response) return membership;
       const id = String(params.fileId);
       const file = db.files?.[id];
-      if (!account || !file || file.workspace !== workspace.id || (file.owner !== account && membership.role !== 'owner'))
+      if (
+        !account ||
+        !file ||
+        file.workspace !== workspace.id ||
+        (file.owner !== account && membership.role !== 'owner')
+      )
         return failure(404, { code: 'missing' });
-      if (!(input instanceof File) || file.kind === 'audio' || validateLibraryUpload(input).kind !== file.kind)
+      if (
+        !(input instanceof File) ||
+        file.kind === 'audio' ||
+        validateLibraryUpload(input).kind !== file.kind
+      )
         return failure(400, { code: 'invalid' });
       file.blob = input;
       file.size = input.size;
       file.updated = Date.now();
       file.ocr = { start: Date.now(), failure: false };
-      return HttpResponse.json(fileProjection(db, workspace, id, file, account, flags.has('helper-offline')));
+      return HttpResponse.json(
+        fileProjection(db, workspace, id, file, account, flags.has('helper-offline')),
+      );
     });
   }),
   http.put('/api/workspaces/:id/library/:fileId/switch-route', async ({ request, params }) => {
@@ -952,8 +1152,15 @@ export const handlers = [
       const id = String(params.fileId);
       const file = db.files?.[id];
       const input = form.get('file');
-      if (!account || !file || !canReadAttachment(workspace, file, account, db) ||
-          file.processor !== account || file.job?.route !== 'local' || !file.job.reason || !hasAi(db, account, flags, 'speech'))
+      if (
+        !account ||
+        !file ||
+        !canReadAttachment(workspace, file, account, db) ||
+        file.processor !== account ||
+        file.job?.route !== 'local' ||
+        !file.job.reason ||
+        !hasAi(db, account, flags, 'speech')
+      )
         return failure(403, { code: 'denied' });
       if (!(input instanceof File) || validateLibraryUpload(input, true).kind !== 'audio')
         return failure(400, { code: 'invalid' });
@@ -972,17 +1179,26 @@ export const handlers = [
       if (!account) return signInRequired();
       const id = String(params.fileId);
       const result = modifyLibraryFile(db, workspace, account, id, change.data, {
-        ai: hasAi(db, account, flags, 'speech'), offline: flags.has('helper-offline'),
-        fail: flags.has('audio-action-fail') || flags.has('ai-failure'), recapSaveFail: flags.has('recap-save-fail'),
+        ai: hasAi(db, account, flags, 'speech'),
+        offline: flags.has('helper-offline'),
+        fail: flags.has('audio-action-fail') || flags.has('ai-failure'),
+        recapSaveFail: flags.has('recap-save-fail'),
       });
-      if (result) return failure(result === 'missing' ? 404 : result === 'offline' ? 503 : 403, { code: result });
-      return HttpResponse.json(fileProjection(db, workspace, id, db.files![id], account, flags.has('helper-offline')));
+      if (result)
+        return failure(result === 'missing' ? 404 : result === 'offline' ? 503 : 403, {
+          code: result,
+        });
+      return HttpResponse.json(
+        fileProjection(db, workspace, id, db.files![id], account, flags.has('helper-offline')),
+      );
     });
   }),
   http.get('/api/helper', ({ request }) =>
     run(request, (db, account, flags) => {
       if (!account) return signInRequired();
-      return HttpResponse.json(helperProjection(helperFor(db, account), flags.has('helper-offline')));
+      return HttpResponse.json(
+        helperProjection(helperFor(db, account), flags.has('helper-offline')),
+      );
     }),
   ),
   http.post('/api/helper', async ({ request }) => {
@@ -992,7 +1208,9 @@ export const handlers = [
       if (!account) return signInRequired();
       const issue = modifyHelper(db, account, data.data);
       if (issue) return failure(issue === 'offline' ? 429 : 400, { code: issue });
-      return HttpResponse.json(helperProjection(helperFor(db, account), flags.has('helper-offline')));
+      return HttpResponse.json(
+        helperProjection(helperFor(db, account), flags.has('helper-offline')),
+      );
     });
   }),
   http.get('/api/workspaces/:id/search-access', ({ request, params }) =>
@@ -1001,9 +1219,13 @@ export const handlers = [
       const membership = access(db.workspaces[id], account);
       if (membership instanceof Response) return membership;
       const files = listedBooks(id, membership.role === 'owner', flags.has('pdf-denied'));
-      const uploaded = Object.entries(db.files ?? {}).filter(([, file]) =>
-        account && canReadAttachment(db.workspaces[id], file, account, db));
-      return HttpResponse.json({ pdfs: files.map(({ id }) => id), files: uploaded.map(([id]) => id) });
+      const uploaded = Object.entries(db.files ?? {}).filter(
+        ([, file]) => account && canReadAttachment(db.workspaces[id], file, account, db),
+      );
+      return HttpResponse.json({
+        pdfs: files.map(({ id }) => id),
+        files: uploaded.map(([id]) => id),
+      });
     }),
   ),
   http.get('/api/workspaces/:id/search', async ({ request, params }) => {

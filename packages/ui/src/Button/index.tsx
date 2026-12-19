@@ -27,6 +27,7 @@ export function Button(props: ButtonProps) {
     'aria-label': props.ariaLabel || props['aria-label'],
     'aria-haspopup': props.hasPopup,
     'aria-expanded': props.expanded,
+    'aria-pressed': props.pressed,
     'aria-controls': props.controls,
     tabIndex: props.tabIndex,
     onClick: props.onClick,
@@ -48,17 +49,30 @@ export function Button(props: ButtonProps) {
       )
     : h(
         'button',
-        Object.assign({ type: props.type || 'button', disabled: props.disabled, ref: props.ref }, common),
+        Object.assign(
+          { type: props.type || 'button', disabled: props.disabled, ref: props.ref },
+          common,
+        ),
         content,
       );
   if (!props.hint) return el;
   // The hint shows on hover and focus, stays while the pointer is on it, and Escape hides it (WCAG 1.4.13).
   return (
-    <span className={cx('kms-hint', props.hintOpen && 'kms-hint--open', hintDismissed && 'kms-hint--dismissed')}
-      onPointerEnter={() => setHintDismissed(false)} onFocus={() => setHintDismissed(false)}
+    <span
+      className={cx(
+        'kms-hint',
+        props.hintOpen && 'kms-hint--open',
+        hintDismissed && 'kms-hint--dismissed',
+      )}
+      onPointerEnter={() => setHintDismissed(false)}
+      onFocus={() => setHintDismissed(false)}
       onKeyDown={(event) => {
-        if (event.key === 'Escape' && !hintDismissed) { event.stopPropagation(); setHintDismissed(true); }
-      }}>
+        if (event.key === 'Escape' && !hintDismissed) {
+          event.stopPropagation();
+          setHintDismissed(true);
+        }
+      }}
+    >
       {el}
       <span id={hintId} role={'tooltip'} className={'kms-hint__bubble'}>
         {props.hint}

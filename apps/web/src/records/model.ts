@@ -4,13 +4,20 @@ import type { ChoiceOption, ChoiceTone, DataTableCell } from '@kms/ui';
 export type RecordRow = Note['records'][number];
 export const recordStorageKey = (workspace: string, source: string, member?: string) =>
   'kms:records:' + member + ':' + workspace + ':' + source;
-export type Column = { id: string; label: string; icon?: string; target?: string };
+export type Column = {
+  definition?: import('@kms/contracts').RecordProperty;
+  id: string;
+  label: string;
+  icon?: string;
+  target?: string;
+};
 const registered = new Map<string, Column[]>();
 /** Imported databases bring their own columns (ADR 0070). */
 export function registerColumns(schemas: Record<string, Column[]> | undefined) {
   for (const [source, columns] of Object.entries(schemas ?? {})) registered.set(source, columns);
 }
 export type View = {
+  hiddenFields?: string[];
   name: string;
   filter: RecordFilter;
   sorts: { property: string; descending: boolean }[];
@@ -97,24 +104,39 @@ export function matches(
 
 export function choiceValues(row: RecordRow, key: string) {
   const value = recordValue(row, key);
-  return [...new Set((key === 'tags' ? value.split(',') : [value]).map(v => v.trim()).filter(Boolean))];
+  return [
+    ...new Set(
+      (key === 'tags' || key.startsWith('field-') ? value.split(',') : [value])
+        .map((v) => v.trim())
+        .filter(Boolean),
+    ),
+  ];
 }
 
 function styledChoice(row: RecordRow, key: string, label: string): ChoiceOption {
-  const style = row.choiceLayout?.[key]?.find(o => o.label === label);
+  const style = row.choiceLayout?.[key]?.find((o) => o.label === label);
   if (style) return style;
   const tones: ChoiceTone[] = ['sand', 'info', 'success', 'amber', 'danger'];
   const hash = Array.from(label).reduce((n, c) => (Math.imul(n, 33) ^ c.charCodeAt(0)) >>> 0, 5381);
-  const tone = label === 'Союзник' ? 'success' : label === 'Враждебное' ? 'danger'
-    : label === 'Нейтральное' ? 'neutral' : tones[hash % tones.length];
+  const tone =
+    label === 'Союзник'
+      ? 'success'
+      : label === 'Враждебное'
+        ? 'danger'
+        : label === 'Нейтральное'
+          ? 'neutral'
+          : tones[hash % tones.length];
   return { label, tone };
 }
 
 export function propertyChoices(row: RecordRow, key: string, records: RecordRow[]) {
-  const labels = new Set(records.filter(r => r.database === row.database).flatMap(r =>
-    [...(r.choices?.[key] ?? []), ...choiceValues(r, key)]));
-  const ordered = (row.choiceLayout?.[key] ?? []).filter(o => labels.delete(o.label));
-  return [...ordered, ...Array.from(labels, label => styledChoice(row, key, label))];
+  const labels = new Set(
+    records
+      .filter((r) => r.database === row.database)
+      .flatMap((r) => [...(r.choices?.[key] ?? []), ...choiceValues(r, key)]),
+  );
+  const ordered = (row.choiceLayout?.[key] ?? []).filter((o) => labels.delete(o.label));
+  return [...ordered, ...Array.from(labels, (label) => styledChoice(row, key, label))];
 }
 
 export function cellFor(
@@ -126,7 +148,11 @@ export function cellFor(
   const text = recordValue(row, column.id);
   if (!text) return null;
   if (row.database === 'npc' && ['disposition', 'tags'].includes(column.id))
-    return { kind: 'select', text, choices: choiceValues(row, column.id).map(label => styledChoice(row, column.id, label)) };
+    return {
+      kind: 'select',
+      text,
+      choices: choiceValues(row, column.id).map((label) => styledChoice(row, column.id, label)),
+    };
   if (column.id === 'disposition' || column.id === 'status' || column.icon === 'select')
     return {
       kind: 'select',
@@ -153,7 +179,9 @@ export function cellFor(
   if (column.id === 'owner') return { kind: 'person', text };
   if (column.id === 'sessions') return { kind: 'rollup', text };
   if (column.target) {
-    const linked = records.find((record) => record.database === column.target && record.title === text);
+    const linked = records.find(
+      (record) => record.database === column.target && record.title === text,
+    );
     return linked ? { kind: 'relation', text: linked.title, href: href(linked) } : text;
   }
   const target = records.find((record) =>

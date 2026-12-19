@@ -1,8 +1,9 @@
-import { useState } from 'react';
-import type { Workspace } from '@kms/contracts';
+import { useState, useRef } from 'react';
+import { homeLayout, workspace as workspaceSchema, type Workspace } from '@kms/contracts';
 import {
   Button,
   CallNumberList,
+  ConfirmDialog,
   DataTable,
   EmptyState,
   HomeIntro,
@@ -82,19 +83,70 @@ const pinKinds: Record<string, string> = {
   sessions: 'База',
   players: 'Страница',
 };
-const pinOrder = ['Правила', 'Сессия 14 · экран мастера', 'PHB 2024', 'Карта региона', 'Сессии', 'Персонажи игроков'];
+const pinOrder = [
+  'Правила',
+  'Сессия 14 · экран мастера',
+  'PHB 2024',
+  'Карта региона',
+  'Сессии',
+  'Персонажи игроков',
+];
 
 export function HomeWidgets({ workspace, member }: { workspace: Workspace; member: string }) {
   const key = member + '/' + workspace.id;
   const saved = usePreferences((state) => state.widgets[key]);
   const save = usePreferences((state) => state.setWidgets);
-  const defaults = workspace.established
+  const options = workspace.established
     ? workspace.role === 'owner'
       ? ['session', 'recent', 'npc', 'chronicle', 'pins']
       : ['session', 'recent', 'chronicle', 'pins']
     : ['session', 'recent', 'pins'];
   const [draft, setDraft] = useState<string[]>();
-  const list = draft ?? saved ?? defaults;
+  const savedWidths = usePreferences((s) => s.widgets[key + '/wide']);
+  const [draftWidths, widths] = useState<string[]>();
+  const [reset, ask] = useState(false);
+  const resetButton = useRef<HTMLButtonElement>(null);
+  const query = useQueryClient();
+  const publish = useMutation({
+    mutationFn: (layout: { order: string[]; wide: string[] }) =>
+      request('/workspaces/' + encodeURIComponent(workspace.id) + '/home', homeLayout, {
+        method: 'PUT',
+        body: layout,
+      }),
+    onSuccess: () => query.invalidateQueries({ queryKey: ['workspace'] }),
+  });
+  const restore = useMutation({
+    mutationFn: () => request('/workspaces/' + encodeURIComponent(workspace.id), workspaceSchema),
+    onSuccess: (result) => {
+      finish(result.defaultHome?.order ?? options, result.defaultHome?.wide ?? ['npc']);
+      ask(false);
+    },
+    onError: () => cancelReset(),
+  });
+  const [removed, undo] = useState<{ kind: string; index: number }>();
+  const Grid = draft ? 'ol' : 'div';
+  const defaults = publish.data ?? workspace.defaultHome;
+  const order = defaults?.order ?? options;
+  const full = defaults?.wide ?? ['npc'];
+  const list = (draft ?? saved ?? order).filter((k) => options.includes(k));
+  const wide = draftWidths ?? savedWidths ?? (saved ? ['npc'] : full);
+  function finish(order?: string[], sizes?: string[]) {
+    if (order && sizes) {
+      save(key, order);
+      save(
+        key + '/wide',
+        sizes.filter((k) => order.includes(k)),
+      );
+    }
+    undo(undefined);
+    setDraft(undefined);
+    widths(undefined);
+    publish.reset();
+  }
+  function cancelReset() {
+    ask(false);
+    resetButton.current?.focus();
+  }
 
   function move(index: number, direction: number) {
     if (!draft || !draft[index + direction]) return;
@@ -106,7 +158,9 @@ export function HomeWidgets({ workspace, member }: { workspace: Workspace; membe
   if (
     workspace.template === 'blank' &&
     !workspace.established &&
-    !workspace.materials.some((entry) => entry.category === 'pages' || entry.category === 'databases')
+    !workspace.materials.some(
+      (entry) => entry.category === 'pages' || entry.category === 'databases',
+    )
   ) {
     const owner = workspace.role === 'owner';
     return (
@@ -140,7 +194,11 @@ export function HomeWidgets({ workspace, member }: { workspace: Workspace; membe
   const href = (id: string) => address(entryPath(workspace, id));
   const subtitles: Record<string, WidgetProps['subtitle']> = workspace.established
     ? {
-        session: ['Первая запись', { text: 'База «Сессии»', href: href('sessions') }, 'предстоящие, по дате'],
+        session: [
+          'Первая запись',
+          { text: 'База «Сессии»', href: href('sessions') },
+          'предстоящие, по дате',
+        ],
         recent: 'Все участники · все типы',
         npc: ['Представление базы', { text: 'База «НПС»', href: href('npc') }],
         chronicle: 'Предпросмотр страницы · изменено 2 дня назад, Вика',
@@ -294,8 +352,8 @@ export function HomeWidgets({ workspace, member }: { workspace: Workspace; membe
         <PagePreview heading="Сессия 13 · Соляные ворота" more="Ещё 3 раздела на странице">
           <p>
             Отряд добрался до Соляных ворот к закату. <a href={href('npc')}>Илмар Ворс</a>{' '}
-            согласился провести их в нижний город, но потребовал печать <a href={href('factions')}>Гильдии соли</a>{' '}
-            в обмен на молчание.
+            согласился провести их в нижний город, но потребовал печать{' '}
+            <a href={href('factions')}>Гильдии соли</a> в обмен на молчание.
           </p>
           <p>
             У причала отряд заметил лодку <a href={href('factions')}>Речных клинков</a>. Мара Кельд,
@@ -332,73 +390,129 @@ export function HomeWidgets({ workspace, member }: { workspace: Workspace; membe
         <div className="kms-actions home-edit">
           <Button
             onClick={() => {
-              save(key, draft);
-              setDraft(undefined);
+              finish(draft, wide);
             }}
           >
             Готово
           </Button>
-          <Button variant="secondary" onClick={() => setDraft(undefined)}>
+          <Button variant="secondary" onClick={() => finish()}>
             Отмена
           </Button>
-          <Button variant="text" onClick={() => setDraft(defaults)}>
+          {workspace.role === 'owner' && (
+            <Button
+              variant="secondary"
+              disabled={publish.isPending}
+              onClick={() =>
+                publish.mutate({ order: draft, wide: wide.filter((k) => draft.includes(k)) })
+              }
+            >
+              Установить как главную по умолчанию
+            </Button>
+          )}
+          {publish.isSuccess && <span role="status">Главная по умолчанию сохранена</span>}
+          {publish.isError && (
+            <span role="alert">Не удалось сохранить главную. Повторите попытку.</span>
+          )}
+          <Button
+            ref={resetButton}
+            variant="text"
+            disabled={publish.isPending}
+            onClick={() => ask(true)}
+          >
             Вернуть главную по умолчанию
           </Button>
         </div>
       ) : (
-        <HomeIntro onCustomize={() => setDraft(list)} />
+        <HomeIntro
+          onCustomize={() => {
+            setDraft(list);
+            widths(wide);
+          }}
+        />
       )}
-      <div className="widget-grid">
-        {list
-          .filter((kind) => defaults.includes(kind))
-          .map((kind, index) => (
-            <Widget
-              key={kind}
-              kind={widgetNames[kind]}
-              title={widgetNames[kind]}
-              subtitle={subtitles[kind]}
-              actionLabel={kind === 'chronicle' && !draft ? 'Открыть страницу' : undefined}
-              actionHref={kind === 'chronicle' ? href('chronicle') : undefined}
-              className={kind === 'npc' ? 'wide-widget' : undefined}
-              appearance={['recent', 'npc', 'pins'].includes(kind) ? 'inline' : undefined}
-            >
-              {draft && (
-                <div className="kms-actions">
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={() => move(index, -1)}
-                    disabled={index === 0}
-                  >
-                    Выше
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={() => move(index, 1)}
-                    disabled={index === draft.length - 1}
-                  >
-                    Ниже
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="text"
-                    onClick={() => setDraft(draft.filter((item) => item !== kind))}
-                  >
-                    Убрать виджет
-                  </Button>
-                </div>
-              )}
-              {body(kind)}
-            </Widget>
-          ))}
-      </div>
-      {draft && defaults.some((kind) => !draft.includes(kind)) && (
+      {reset && (
+        <ConfirmDialog
+          title="Вернуть главную по умолчанию?"
+          description={
+            'Ваши виджеты, их порядок и ширина заменятся главной по умолчанию пространства «' +
+            workspace.name +
+            '». Отменить это действие будет нельзя.'
+          }
+          confirmLabel="Вернуть главную"
+          tone="danger"
+          onCancel={cancelReset}
+          onConfirm={() => {
+            if (!restore.isPending) restore.mutate();
+          }}
+        />
+      )}
+      {restore.isError && <p role="alert">Не удалось загрузить главную. Повторите попытку.</p>}
+      {draft && removed && (
+        <div role="status">
+          Виджет «{widgetNames[removed.kind]}» убран.{' '}
+          <Button
+            variant="text"
+            onClick={() => {
+              const next = [...draft];
+              next.splice(removed.index, 0, removed.kind);
+              setDraft(next);
+              undo(undefined);
+            }}
+          >
+            Вернуть
+          </Button>
+        </div>
+      )}
+      <Grid className="widget-grid">
+        {list.map((kind, index) => (
+          <Widget
+            key={kind}
+            editing={!!draft}
+            first={index === 0}
+            last={index === list.length - 1}
+            width={wide.includes(kind) ? 'full' : 'half'}
+            onWidth={(value) =>
+              widths(
+                value === 'full' ? [...new Set([...wide, kind])] : wide.filter((k) => k !== kind),
+              )
+            }
+            onMove={(direction) => move(index, direction)}
+            onDropWidget={(name) => {
+              const from = list.findIndex((k) => widgetNames[k] === name);
+              if (from < 0) return;
+              const next = [...list];
+              next.splice(index, 0, ...next.splice(from, 1));
+              setDraft(next);
+            }}
+            onRemove={() => {
+              undo({ kind, index });
+              setDraft(list.filter((k) => k !== kind));
+            }}
+            kind={widgetNames[kind]}
+            title={widgetNames[kind]}
+            subtitle={subtitles[kind]}
+            actionLabel={kind === 'chronicle' && !draft ? 'Открыть страницу' : undefined}
+            actionHref={kind === 'chronicle' ? href('chronicle') : undefined}
+            className={wide.includes(kind) ? 'wide-widget' : undefined}
+            appearance={['recent', 'npc', 'pins'].includes(kind) ? 'inline' : undefined}
+          >
+            {body(kind)}
+          </Widget>
+        ))}
+      </Grid>
+      {draft && options.some((kind) => !draft.includes(kind)) && (
         <div className="kms-actions">
-          {defaults
+          {options
             .filter((kind) => !draft.includes(kind))
             .map((kind) => (
-              <Button key={kind} variant="secondary" onClick={() => setDraft([...draft, kind])}>
+              <Button
+                key={kind}
+                variant="secondary"
+                onClick={() => {
+                  undo(undefined);
+                  setDraft([...draft, kind]);
+                }}
+              >
                 Добавить «{widgetNames[kind]}»
               </Button>
             ))}

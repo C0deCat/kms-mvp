@@ -1,3 +1,5 @@
+import { Definition } from './typed-fields';
+import type { FieldResources, RecordProperty, Workspace } from '@kms/contracts';
 import { useState } from 'react';
 import { Button, Field, PropertyMenu } from '@kms/ui';
 import type { Column, RecordRow, View } from './model';
@@ -139,6 +141,9 @@ export function ViewControls({ columns, draft, change, apply, cancel }: ViewEdit
 }
 
 export function PropertyControls({
+  source,
+  resources,
+  workspace,
   column,
   save,
   cancel,
@@ -146,11 +151,26 @@ export function PropertyControls({
   changeOrder,
 }: {
   column?: Column;
-  save: (label: string) => void;
+  source: string;
+  resources: FieldResources;
+  workspace: Workspace;
+  save: (label: string, field?: RecordProperty) => Promise<void>;
   cancel: () => void;
   hide: () => void;
   changeOrder: (offset: number) => void;
 }) {
+  const [field, setField] = useState<RecordProperty>(
+    () =>
+      column?.definition ?? {
+        database: source,
+        id: 'field-' + crypto.randomUUID(),
+        label: '',
+        type: 'text',
+      },
+  );
+  const typed = (!column && source !== 'sessions') || !!column?.definition;
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
   const [name, setName] = useState(column?.label ?? '');
   return (
     <section className="kms-dbpanel" aria-label="Свойство">
@@ -160,6 +180,16 @@ export function PropertyControls({
         controlled
         onChange={(e) => setName(e.target.value)}
       />
+      {typed && (
+        <Definition
+          value={field}
+          set={setField}
+          resources={resources}
+          workspace={workspace}
+          existing={!!column}
+        />
+      )}
+      {error && <p role="alert">{error}</p>}
       {column && (
         <PropertyMenu
           title={column.label}
@@ -171,9 +201,15 @@ export function PropertyControls({
         />
       )}
       <Actions
-        apply={column ? 'Переименовать' : 'Добавить свойство'}
-        disabled={!name.trim()}
-        onApply={() => save(name.trim())}
+        apply={column ? (typed ? 'Сохранить' : 'Переименовать') : 'Добавить свойство'}
+        disabled={busy || !name.trim() || (field.type === 'rollup' && !field.via)}
+        onApply={() => {
+          setBusy(true);
+          void save(name.trim(), typed ? { ...field, label: name.trim() } : undefined).catch(() => {
+            setBusy(false);
+            setError('Не удалось сохранить свойство. Проверьте настройки связей.');
+          });
+        }}
         cancel={cancel}
       />
     </section>

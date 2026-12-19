@@ -64,7 +64,9 @@ export function WorkspaceSearch({
   const local = results?.local.results ?? [];
   const references = results?.references ?? [];
   const tagged = (hits: SearchHit[]) =>
-    hits.filter((hit) => !state.tag || (hit.tags ? hit.tags.includes(state.tag) : hit.tag === state.tag));
+    hits.filter(
+      (hit) => !state.tag || (hit.tags ? hit.tags.includes(state.tag) : hit.tag === state.tag),
+    );
   const all = tagged([...local, ...references]);
   const orderedLocal = tagged(local).sort((a, b) => {
     const priority = Number(!!b.houseRule) - Number(!!a.houseRule);
@@ -96,16 +98,20 @@ export function WorkspaceSearch({
 
   function destination(hit: SearchHit) {
     if (hit.url) return hit.url;
-    if (hit.uploadedFile) return hit.uploadedFile.kind === 'audio'
-      ? address(recordingPath(workspace.id, hit.id))
-      : address(materialPath(workspace.id, 'files'), { file: hit.id });
+    if (hit.uploadedFile)
+      return hit.uploadedFile.kind === 'audio'
+        ? address(recordingPath(workspace.id, hit.id))
+        : address(materialPath(workspace.id, 'files'), { file: hit.id });
     if (hit.type === 'pdf')
       return address(pdfPath(workspace.id, hit.book ?? hit.id), {
         page: String(hit.page ?? 1),
         from: returnUrl,
         ...(hit.mark ? { mark: hit.mark } : {}),
       });
-    return address(materialPath(workspace.id, hit.material ?? hit.id), { from: returnUrl }) + '#material-passage';
+    return (
+      address(materialPath(workspace.id, hit.material ?? hit.id), { from: returnUrl }) +
+      '#material-passage'
+    );
   }
 
   function openResult(event: MouseEvent<HTMLLIElement>, key: string) {
@@ -154,7 +160,9 @@ export function WorkspaceSearch({
         <h2 className="kms-summary__title" aria-hidden="true">
           {results && text.count(all.length, results.q)}
           {results && visible.length !== all.length && (
-            <span className="discovery-shown">{' · ' + text.shown(visible.length, all.length)}</span>
+            <span className="discovery-shown">
+              {' · ' + text.shown(visible.length, all.length)}
+            </span>
           )}
         </h2>
         <span className="kms-vh" role="status" aria-atomic="true">
@@ -380,7 +388,16 @@ export function WorkspaceSearch({
                     : undefined
                 }
                 replacedBy={hit.replacedBy ? { text: hit.replacedBy, href: house } : undefined}
-                references={hit.replacedBy ? [{ text: hit.replacedBy, href: house }] : undefined}
+                references={[
+                  ...(hit.replacedBy ? [{ text: hit.replacedBy, href: house }] : []),
+                  ...(hit.citations ?? []).map((c) => ({
+                    text: c.title,
+                    href:
+                      address(materialPath(workspace.id, c.page), { from: returnUrl }) +
+                      '#block-' +
+                      encodeURIComponent(c.block),
+                  })),
+                ]}
                 comments={hit.comments?.map((comment) => ({
                   ...comment,
                   visibility: comment.audience,

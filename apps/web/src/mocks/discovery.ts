@@ -33,7 +33,9 @@ export function canReadBook(workspace: string, book: string, owner: boolean): bo
   return book === 'chronicle' || (book === 'rest' && owner);
 }
 /** The library facts of a seeded book: size, upload date and whether it has its own access. */
-export const bookFiles: Partial<Record<BookId, { size: number; updated: number; access?: 'private' }>> = {
+export const bookFiles: Partial<
+  Record<BookId, { size: number; updated: number; access?: 'private' }>
+> = {
   rest: { size: 46 * 1024 ** 2, updated: Date.parse('2026-11-12T12:00:00Z') },
   dmg: { size: 41 * 1024 ** 2, updated: Date.parse('2026-11-12T12:00:00Z'), access: 'private' },
   chronicle: { size: 41 * 1024 ** 2, updated: 0 },
@@ -139,6 +141,12 @@ export function workspaceHits(
   restDenied: boolean,
 ) {
   const hits: SearchHit[] = [];
+  const quotes: {
+    book: string;
+    number: number;
+    excerpt: string;
+    link: { page: string; block: string; title: string };
+  }[] = [];
   if (account) {
     for (const item of workspace.materials) {
       if (item.category === 'files' || !canOpen(db, workspace, item.id, account)) continue;
@@ -146,6 +154,23 @@ export function workspaceHits(
         item.category === 'pages'
           ? noteProjection(db, workspace, item.id, account, restDenied, false)
           : undefined;
+      for (const b of note?.blocks ?? []) {
+        if (
+          b.kind === 'quote' &&
+          b.sourceKind === 'pdf' &&
+          !b.replaces &&
+          !b.unavailable &&
+          b.target &&
+          b.page &&
+          b.text
+        )
+          quotes.push({
+            book: b.target,
+            number: b.page,
+            excerpt: b.text,
+            link: { page: item.id, block: b.id, title: item.title },
+          });
+      }
       const replaced = note?.blocks.find((entry) => entry.replaces);
       const readable = replaced && !replaced.unavailable && replaced.target && replaced.sourceKind;
       const isRestRule = item.id === 'house-rules' && workspace.id === 'campaign';
@@ -192,9 +217,13 @@ export function workspaceHits(
       if (!canReadAttachment(workspace, file, account, db) || !file.kind) continue;
       const recognized = ocrProjection(file)?.pages ?? 0;
       hits.push({
-        id, title: file.name, type: file.kind === 'audio' ? 'audio' : 'pdf',
+        id,
+        title: file.name,
+        type: file.kind === 'audio' ? 'audio' : 'pdf',
         uploadedFile: { folder: file.folder ?? '', kind: file.kind },
-        excerpt: ocrText(file, recognized).join(' · ') || file.name, match: 'exact', lang: ocrLanguage(file),
+        excerpt: ocrText(file, recognized).join(' · ') || file.name,
+        match: 'exact',
+        lang: ocrLanguage(file),
       });
     }
   }
@@ -256,6 +285,37 @@ export function workspaceHits(
         match: 'exact',
         tag: 'travel',
       });
+  }
+  // Index visible quoted passages missing from the small demo corpus.
+  const term = query.trim().toLocaleLowerCase();
+  for (const { book, number, excerpt, link } of quotes) {
+    const base = hits.find((h) => h.type === 'pdf' && h.id === book);
+    if (!base || !term) continue;
+    const text = excerpt.toLocaleLowerCase();
+    const direct = text.includes(term);
+    const samePage = base.page === number;
+    const passage = samePage && base.excerpt.toLocaleLowerCase().includes(text);
+    // Every quote inside a found passage cites it; a quote elsewhere on the page needs the query itself.
+    if (!direct && !passage) continue;
+    let hit = passage
+      ? base
+      : hits.find((h) => h.book === book && h.page === number && h.excerpt === excerpt);
+    if (!hit) {
+      hit = {
+        type: 'pdf',
+        id: book + '-quote-' + link.block,
+        book,
+        page: number,
+        title: base.title,
+        source: base.source,
+        lang: base.lang,
+        tag: base.tag,
+        match: 'exact',
+        excerpt,
+      };
+      hits.push(hit);
+    }
+    (hit.citations ??= []).push(link);
   }
   return hits.flatMap((hit) => match(hit, query, ai));
 }

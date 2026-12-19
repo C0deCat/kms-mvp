@@ -19,6 +19,8 @@ export interface IconProps {
 
 export interface ButtonProps {
   ref?: React.Ref<HTMLButtonElement>;
+  /** Toggle state, rendered as aria-pressed. */
+  pressed?: boolean;
   'aria-label'?: string;
   variant?: 'primary' | 'secondary' | 'danger' | 'text' | 'ghost';
   tone?: 'danger';
@@ -66,7 +68,10 @@ export interface RelationChipProps {
 }
 
 export type ChoiceTone = 'neutral' | 'info' | 'danger' | 'success' | 'amber' | 'sand';
-export interface ChoiceOption { label: string; tone?: ChoiceTone }
+export interface ChoiceOption {
+  label: string;
+  tone?: ChoiceTone;
+}
 export interface ChoicePickerProps {
   label: string;
   options: ChoiceOption[];
@@ -193,6 +198,10 @@ export interface HomeIntroProps {
 }
 
 export interface WidgetProps {
+  onWidth?: (width: 'half' | 'full') => void;
+  onMove?: (direction: number) => void;
+  onRemove?: () => void;
+  onDropWidget?: (from: string) => void;
   className?: string;
   appearance?: 'inline';
   layout?: 'phone';
@@ -216,6 +225,8 @@ export interface WidgetProps {
 }
 
 export interface WidgetActionsMenuProps {
+  onWidth?: WidgetProps['onWidth'];
+  onMove?: WidgetProps['onMove'];
   style?: React.CSSProperties;
   width?: 'half' | 'full';
   first?: boolean;
@@ -257,7 +268,14 @@ export type DataTableCell =
 export interface DataTableProps {
   label?: string;
   layout?: 'phone';
-  columns: { label: string; icon?: string; href?: string; onOpen?: () => void; width?: number; onResize?: (width: number) => void }[];
+  columns: {
+    label: string;
+    icon?: string;
+    href?: string;
+    onOpen?: () => void;
+    width?: number;
+    onResize?: (width: number) => void;
+  }[];
   wrap?: boolean;
   groupLabels?: Record<number, string>;
   rows: DataTableCell[][];
@@ -591,14 +609,7 @@ export interface BacklinksProps {
 }
 
 export type BlockMenuAction =
-  | 'convert'
-  | 'access'
-  | 'duplicate'
-  | 'copy'
-  | 'link'
-  | 'moveUp'
-  | 'moveDown'
-  | 'delete';
+  'convert' | 'access' | 'duplicate' | 'copy' | 'link' | 'moveUp' | 'moveDown' | 'delete';
 
 export interface BlockMenuProps {
   onAction?: (action: BlockMenuAction) => void;
@@ -1344,7 +1355,11 @@ export interface AiConnectionProps {
   onRemove?: () => void;
   onCancel?: () => void;
   /** Desktop application: controlled provider, address and key, and model changes per task. */
-  onChange?: (values: { provider: 'openai' | 'anthropic' | 'google' | 'compatible'; address: string; key: string }) => void;
+  onChange?: (values: {
+    provider: 'openai' | 'anthropic' | 'google' | 'compatible';
+    address: string;
+    key: string;
+  }) => void;
   onModelChange?: (task: AiTaskModel['task'], value: string, manual: boolean) => void;
 }
 
@@ -1473,7 +1488,13 @@ export interface TemplateMenuProps {
   editHref?: string;
   readOnly?: boolean;
   createTemplateHref?: string;
-  items: { name: string; createHref?: string; editHref?: string; onCreate?: () => void; onEdit?: () => void }[];
+  items: {
+    name: string;
+    createHref?: string;
+    editHref?: string;
+    onCreate?: () => void;
+    onEdit?: () => void;
+  }[];
 }
 
 /** Screen 9 (ADR 0048–0050). */
@@ -1607,7 +1628,9 @@ export interface ChatPanelProps {
   emptyTitle?: string;
   emptyDescription?: string;
   /** Application: the server posts and rolls. Returning false keeps the draft. */
-  onPost?: (post: { kind: 'text'; text: string } | { kind: 'roll'; expression: string }) => boolean | void;
+  onPost?: (
+    post: { kind: 'text'; text: string } | { kind: 'roll'; expression: string },
+  ) => boolean | void;
   onClose?: () => void;
   /** Application: the member's pin preference, kept by the server (S09-B10). */
   pinned?: boolean;

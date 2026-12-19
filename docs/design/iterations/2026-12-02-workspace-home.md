@@ -100,3 +100,28 @@ The user noticed on 2026-12-07 a double divider above «Настройки». Th
 Dialogue acceptance against GOST R ISO 9241-110-2016: 4.4.5 PASS. No regressions against the accepted artboards.
 
 **Verdict: Accepted** for F-59.
+
+## Default home publication, reset and widget widths
+
+**Scenario and baseline.** A member personalizes their home and resets it to the workspace default, and an editor publishes the current layout as that default. Baseline `e5c39cb`. Criteria HOME-1 to HOME-6 and REG-3 are in the [acceptance record](../../plans/active/2026-12-19-feature-prerequisites.md#agreed-desktop-acceptance--seven-mock-scenarios), with [ADR 0083](../../decisions/0083-rollups-and-home-reset.md) for immediate reset. The changed surfaces are the edit bar, the reset dialog, and the interactive `Widget` and `WidgetActionsMenu` in the catalog.
+
+### Shaping
+
+No `$impeccable` command was run. The reset dialog, edit bar and widget actions menu follow the accepted DS-Edit and DS-Reset boards.
+
+### Independent review
+
+A separate reviewer first returned Not accepted with five blocking findings: missing typed results, raw UTC timestamps in the created and edited cells, no Replaces control in C-56-01, citations that depended on the query term inside one passage, and a C-57-03 check that never switched workspace. All five were fixed and the reviewer accepted the slice on the second pass. The minor findings were addressed in the same change: a URL correction checked in the interface, the reader's missing schema controls, return and reload checks for links, the reset warning text, a second member after reset, `aria-pressed` and a live announcement on the widget grip, and the widget options entry kept visible but unavailable. Two untested interactions stay open as F-62 and F-63.
+
+### Specified behavior and dialogue acceptance
+
+| Registry item | Status | Observation |
+| --- | --- | --- |
+| S01-B4 | PASS | C-57-01 opens reset with Cancel focused and the warning that the change cannot be undone. Escape and Cancel keep the reordered draft and return focus to the reset button. Confirmation restores the workspace default, including widths, immediately and after reload, and another member's home is unchanged (HOME-1, HOME-2). Chromium and Firefox. |
+| S01-B5 | PASS | C-57-02 hides publication from a member and returns 403 to their write. The owner publishes from edit mode, a new member inherits the layout, and the member's personal layout survives until they reset (HOME-3, HOME-4). Chromium and Firefox. |
+| S01-B6 | PASS | C-57-03 switches width by keyboard and pointer, keeps widget content while editing, saves on Done, and keeps the width for this member and workspace only, after reload, in another workspace and for another member (HOME-5, HOME-6). Chromium and Firefox. |
+| S01-B1 | PASS | REG-3. Switching workspaces restores each home in the full run. |
+
+Dialogue acceptance against GOST R ISO 9241-110-2016: 4.7.7, 4.8.10, 4.9.1, 4.9.2 and 4.9.6–4.9.10 PASS. No regressions against the accepted home boards.
+
+**Verdict: Accepted** for the desktop prototype in both browsers. Open findings: [F-62 and F-63](../../plans/open-findings.md) cover drag reordering, the grip move mode and undo after removing a widget, which are implemented but have no automated check.

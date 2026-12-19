@@ -23,7 +23,7 @@ export function CellEditor({
   const [draft, setDraft] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const multiple = column.id === 'tags';
+  const multiple = column.id === 'tags' || column.definition?.type === 'multi';
   const date = column.icon === 'calendar';
   const value = recordValue(row, column.id);
   const label = column.label + ' · ' + row.title;
@@ -65,7 +65,8 @@ export function CellEditor({
   async function commit() {
     setBusy(true);
     try {
-      if (value !== draft) await save({ ...row, values: { ...row.values, [column.id]: draft } }, row);
+      if (value !== draft)
+        await save({ ...row, values: { ...row.values, [column.id]: draft } }, row);
       dialog.current?.close();
     } catch {
       setError('Не удалось сохранить. Повторите попытку.');
@@ -111,7 +112,9 @@ export function CellEditor({
               value={choiceValues(row, column.id)}
               options={propertyChoices(row, column.id, records)}
               validate={(text) =>
-                multiple && text.includes(',') ? 'Введите одну метку без запятой' : undefined
+                (multiple || column.definition) && text.includes(',')
+                  ? 'Введите одну метку без запятой'
+                  : undefined
               }
               onDismiss={() => dialog.current?.close()}
               onConfigure={configure}
