@@ -16,6 +16,18 @@ The GM links a file from the desktop library to a note. A player opens the same 
 
 Run the focused cases with traces in Chromium and Firefox. Keep the registry IDs in test titles and US-07 and C-07-01 in metadata. The feature check covers the existing desktop prototype. Real endpoint enforcement remains C-49-01.
 
+### Agreed second slice · US-04
+
+Build on `d355e4c` and the [screen 4](../../design/screens.md) desktop database. Use the existing record and session writes. Exercise the NPC meeting date, disposition and tags. Defining arbitrary property types belongs to C-04-03.
+
+| ID | Criterion | Source | Verification |
+| --- | --- | --- | --- |
+| CELL-1 | An authorized editor changes a date from the table without opening a record. Cancel leaves the date intact. The saved date survives reload. | F-47, [ADR 0065](../../decisions/0065-page-database-acceptance-follow-up.md), GOST 4.3.7 and 4.7.6 | S04-B1 C-04-01 in Chromium and Firefox, check the cell and absence of a peek. |
+| CELL-2 | A confirmed option is reusable in a second row of the same property after reload. Single selection replaces and multiple selection retains both choices. | F-48, [US-04](../../product/user-stories.md#us-04), GOST 4.4.1 and 4.7.6 | S04-B2 C-04-02 create, replace, reuse and reopen both rows. |
+| CELL-3 | A reader sees saved values without editing controls. Only writable rows allow editing. Restricted rows do not supply choices. | S04-B4, MVP-6, GOST 4.3.4 and 4.8.1 | Both cases use separate accounts in one workspace, verify read-only cells and denied writes. |
+
+Run screen 4 regression tests with traces, TypeScript, lint, unit and local catalog checks. Preserve existing defaults for other table consumers.
+
 ### Remaining scope and dependencies
 
 Start with F-52, F-47 and F-48. Group typed properties with relations and rollups. Reuse typed data for import and export. Connect PDF loading before OCR and transcription before summaries. Check mobile flows against the working features. Confirm the portable format before C-52-01 and the target environments before provider and device checks.
@@ -59,12 +71,14 @@ Each line below is a proposed objective from the supplied `kms-mvp-user-story-co
 
 ## Current State
 
-Branch `main`. Latest verified commit `7c52d7e`. One case is ready for B and 25 remain in C. The note projection checks file access before including a stored library link. The editor opens that file in the library. The external handoff remains the baseline.
+Branch `main`. Latest verified commit `d355e4c`. One case is ready for B and 25 remain in C. The note projection checks file access before including a stored library link. The editor opens that file in the library. The external handoff remains the baseline.
 
 ## Decision Log
 
 - 2026-12-19. The user prioritizes feature prerequisites over the existing test backlog. See [ADR 0080](../../decisions/0080-feature-prerequisites.md). The user confirmed F-52 first, followed by F-47 and F-48.
 
+- 2026-12-19. The user confirmed the F-47 and F-48 criteria in ADR 0065 for this slice.
+
 ## Next Step
 
-Agree the US-04 criteria for F-47 and F-48. Check how the member-specific record storage passes a saved date to a different reader before implementing inline editing and reusable options.
+Implement CELL-1 through CELL-3 and verify access and persistence in both browsers.
