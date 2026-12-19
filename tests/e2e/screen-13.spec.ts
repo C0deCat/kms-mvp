@@ -1,4 +1,4 @@
-import { capture, finishGoogle, google, isolatedTest as test, expect } from './fixtures';
+import { capture, caseMeta, finishGoogle, google, isolatedTest as test, expect, slash } from './fixtures';
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -206,3 +206,57 @@ test('S13-S3 @firefox a revoked member with an unsaved draft sees the warning on
   await expect(page.getByText('Несохранённые изменения потеряны.', { exact: false })).toBeVisible();
   await expect(page.getByText('Несохранённый черновик', { exact: true })).toHaveCount(0);
 });
+
+test(
+  'S13-S2 S05-S3 B-19-01 @firefox an invited member downloads a denied attachment after a file-only grant while another page stays denied',
+  caseMeta('US-19', 'B-19-01'),
+  async ({ page, context }) => {
+    const world = '/w/campaign/page/world';
+    const owner = await context.newPage();
+    // The owner attaches a personal file to a page members may read.
+    await owner.goto(world + '?scenario=owner');
+    const tail = owner.getByRole('textbox', { name: 'Заметка', exact: true }).last();
+    await tail.click();
+    await tail.press('End');
+    await slash(owner, 'Ссылка на файл');
+    await owner.keyboard.press('Enter');
+    await owner.getByRole('checkbox', { name: 'Личный файл: видите только вы' }).setChecked(true);
+    const chooser = owner.waitForEvent('filechooser');
+    await owner.getByRole('button', { name: 'Загрузить файл' }).click();
+    await (await chooser).setFiles({ name: 'план-б19.txt', mimeType: 'text/plain', buffer: Buffer.from('Б19') });
+    await expect(owner.getByRole('button', { name: 'план-б19.txt' })).toBeVisible();
+    await expect(owner.getByText('Сохранено', { exact: true })).toBeVisible();
+
+    // Boris accepts the invitation and opens the page.
+    await page.goto('/invite/campaign');
+    const popup = await google(page);
+    await finishGoogle(popup, 'Борис Ким · boris.kim@example.com');
+    await page.getByRole('button', { name: 'Принять приглашение' }).click();
+    await expect(page).toHaveURL(/\/w\/campaign$/);
+    await page.goto(world);
+    await expect(page.getByRole('heading', { name: 'Мир Вейрмута' })).toBeVisible();
+    await expect(page.getByText('план-б19.txt')).toHaveCount(0);
+
+    // The owner closes another page to Boris and opens only the file to him.
+    await owner.goto('/w/campaign/page/lower-city?scenario=owner');
+    await owner.getByRole('button', { name: 'Доступ', exact: true }).click();
+    await owner.getByLabel(/^Доступ для Борис/).selectOption('private');
+    await expect(owner.getByLabel(/^Доступ для Борис/)).toHaveValue('private');
+    await owner.goto('/w/campaign/page/files?scenario=owner,library');
+    await owner.getByRole('table').getByRole('link', { name: /план-б19\.txt/ }).first().click();
+    const peek = owner.locator('.kms-peek');
+    await peek.getByRole('button', { name: 'Изменить доступ' }).click();
+    const editor = peek.locator('.kms-peek__access-editor');
+    await editor.getByRole('combobox', { name: 'Открыть файл участнику' }).fill('Борис');
+    await editor.getByRole('button', { name: 'Добавить' }).click();
+    await expect(owner.getByRole('row', { name: /план-б19/ })).toContainText('Борис');
+
+    await page.reload();
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'план-б19.txt' }).click();
+    expect((await download).suggestedFilename()).toBe('план-б19.txt');
+    await page.goto('/w/campaign/page/lower-city');
+    await expect(page.getByText('Материал недоступен')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Нижний город' })).toHaveCount(0);
+  },
+);

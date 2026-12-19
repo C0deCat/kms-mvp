@@ -579,3 +579,48 @@ test(
     await expect(page.getByRole('navigation', { name: 'Путь' })).toContainText('Предок Б03');
   },
 );
+
+test(
+  'S03-S6 B-20-01 @firefox restricting and lifting one of two adjacent blocks keeps the sibling visible and restores the block once',
+  caseMeta('US-20', 'B-20-01'),
+  async ({ page, context }) => {
+    await page.goto(world + '?scenario=owner');
+    const blocks = page.getByRole('textbox', { name: 'Заметка', exact: true });
+    for (const text of ['Соседний блок Б20', 'Скрытый блок Б20']) {
+      const last = blocks.last();
+      await last.click();
+      await last.press('End');
+      await last.press('Enter');
+      await expect(page.locator(':focus')).toHaveText('');
+      await page.keyboard.type(text);
+    }
+    await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+    const hidden = blocks.filter({ hasText: 'Скрытый блок Б20' });
+    const audience = async (option: string) => {
+      await hidden.click();
+      await hidden.press('Control+/');
+      await page.getByRole('menuitem', { name: 'Кто видит блок' }).click();
+      await page.getByRole('radio', { name: option }).check();
+      await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+      await page.keyboard.press('Escape');
+    };
+    await audience('Только выбранные участники');
+
+    const member = await context.newPage();
+    await member.goto(world + '?scenario=member');
+    await expect(member.getByText('Соседний блок Б20', { exact: true })).toHaveCount(1);
+    await expect(member.getByText('Скрытый блок Б20')).toHaveCount(0);
+    await member.reload();
+    await expect(member.getByText('Соседний блок Б20', { exact: true })).toHaveCount(1);
+    await expect(member.getByText('Скрытый блок Б20')).toHaveCount(0);
+
+    await audience('Все, кто видит страницу');
+    await member.reload();
+    await expect(member.getByText('Соседний блок Б20', { exact: true })).toHaveCount(1);
+    await expect(member.getByText('Скрытый блок Б20', { exact: true })).toHaveCount(1);
+    const texts = (await member.locator('.note-block').allInnerTexts()).map((text) => text.trim());
+    const sibling = texts.indexOf('Соседний блок Б20');
+    expect(sibling).toBeGreaterThanOrEqual(0);
+    expect(texts.indexOf('Скрытый блок Б20')).toBe(sibling + 1);
+  },
+);

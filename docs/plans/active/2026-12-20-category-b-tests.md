@@ -29,7 +29,7 @@ Every row below is one B case. The Source column names the story, the handoff ca
 | B-16-01 | Scenes, events and hooks with two attached NPCs keep their order and link destinations after reload, and a second session stays unchanged. | US-16, S08-B2 | `S08-B2` test in screen-08, both browsers |
 | B-17-01 | After moving only the image of three items and reloading, the image has its new coordinates and the text and card keep theirs at the same zoom. | US-17, S09-B13 | `S09-B13` test in screen-09, both browsers |
 | B-18-01 | On a shared board, granting and revoking only the restricted card's access keeps the board open and the placeholder follows card access after each refresh. | US-18, S09-B3, S09-B16 | `S09-B3` test in screen-09, both browsers |
-| B-19-01 | An invited member sees a denied attachment on an allowed page, downloads it after a file-only grant and reload, and another restricted page stays denied. | US-19, S13-S2, S05-S3 | `S05-S3` test in screen-05, both browsers |
+| B-19-01 | An invited member sees a denied attachment on an allowed page, downloads it after a file-only grant and reload, and another restricted page stays denied. | US-19, S13-S2, S05-S3 | `S13-S2 S05-S3` test in screen-13, both browsers |
 | B-20-01 | Restricting and then lifting one of two adjacent blocks keeps the sibling visible throughout, and the restored block appears once. | US-20, S03-S6 | `S03-S6` test in screen-03, both browsers |
 | B-21-01 | 1d6, 2d20+5 and 2d6-2 rolls keep author, time, normalized expression and a total in the legal range in the history after reload. | US-21, S09-B9 | `S09-B9` parameterized test in screen-09, both browsers |
 | B-22-01 | Cancelling the route choice and choosing the other route leaves no abandoned job and exactly one active processing entry. | US-22, S10-S1 | `S10-S1` test in screen-10, both browsers |
@@ -61,14 +61,17 @@ Open questions: none. The user chose all 41 cases and the defect rule on 2026-12
 - 2026-12-20. Mapped all 41 cases to registry items and existing specs. Recorded ADR 0084.
 - 2026-12-20. First batch, US-01 to US-16. B-01-01 to B-11-02, B-13-01 to B-16-01 and B-48-01 pass in Chromium and Firefox, with a `weightedDraw` unit test for the B-48-01 boundaries. No prototype defect found. The note path names only the direct parent, so B-03-01 walks the ancestry link by link. The attachment button downloads the file, so B-02-01 checks the persisted file by its download. B-13-01 checks the 5etools destination by URL with the external site stubbed. B-12-01 and B-27-01 are written in the service suite but not yet run: Docker Desktop, which the service database needs, is not running.
 
+- 2026-12-20. Second batch, US-17 to US-26. B-17-01 to B-23-01 and B-26-01 pass in Chromium and Firefox. B-24-01 found that a saved recap makes «Краткое содержание» unavailable for its recording, so a second recap cannot be drafted. That is a product decision, not a small defect: F-64 records it, the test is `fixme` and the case moves to C. Records have no access of their own, so B-18-01 restricts a page card on the shared board. Boris becomes a page member only after accepting, so B-19-01 closes the second page after acceptance.
+
 ## Current State
 
-Branch `main`. Latest verified commit `339caea`. 18 of 41 cases pass in the desktop suite. B-12-01 and B-27-01 await a service run.
+Branch `main`. Latest verified commit `098849f`. 28 of 41 cases pass in the desktop suite. B-24-01 moved to C (F-64). B-12-01 and B-27-01 await a service run.
 
 ## Decision Log
 
+- 2026-12-20. Defect rule applied to B-24-01: moved to C with F-64 ([ADR 0084](../../decisions/0084-category-b-test-backlog.md)). B-19-01 runs in screen-13, which isolates Firefox for the sign-in popup; its criterion is unchanged.
 - 2026-12-20. The user chose to cover all 41 B cases in one milestone and to fix only small defects, moving larger ones to C ([ADR 0084](../../decisions/0084-category-b-test-backlog.md)).
 
 ## Next Step
 
-Write the cases for US-17 to US-27, then US-43 to US-59, running each batch in both browsers. Run the service suite once Docker is available.
+Write the cases for US-43 to US-59 in both browsers. Run the service suite once Docker is available.

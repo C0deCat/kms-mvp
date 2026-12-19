@@ -1,4 +1,4 @@
-import { expect, test } from './fixtures';
+import { caseMeta, expect, test } from './fixtures';
 import {
   audioFile,
   finishAudio,
@@ -291,3 +291,59 @@ test('S10-S4 @firefox recording progress reaches the transfer step and continues
   await expect(page.getByText('Транскрипт готов', { exact: true })).toBeAttached();
   await expect(page.getByRole('table', { name: 'Транскрипт' })).toBeVisible();
 });
+
+test(
+  'S10-S1 B-22-01 @firefox cancelling the route choice and taking the other route leaves one active job and no abandoned one',
+  caseMeta('US-22', 'B-22-01'),
+  async ({ page }) => {
+    const rows = () => page.getByRole('table').getByRole('row').filter({ hasText: 'table' });
+    await openAudioDialog(page);
+    await page.getByRole('radio', { name: 'На сервере KMS' }).check();
+    await page.getByRole('button', { name: 'Отмена', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Загрузить аудиозапись' })).toHaveCount(0);
+    await page.reload();
+    await expect(page.getByRole('table')).toBeVisible();
+    await expect(rows()).toHaveCount(0);
+
+    // The same recording again, on the other route.
+    await upload(page, audioFile);
+    await expect(page.getByRole('heading', { name: 'Загрузить аудиозапись' })).toBeVisible();
+    await pairHelper(page);
+    await expect(page.getByRole('radio', { name: 'На этом компьютере' })).toBeChecked();
+    await startAudio(page, 'local');
+    await expect(page.getByRole('progressbar')).toBeVisible();
+    await openFiles(page);
+    await expect(rows()).toHaveCount(1);
+    await expect(rows()).toContainText(/Распознаётся на ПК/);
+    await expect(page.getByRole('table')).not.toContainText(/Распознаётся на сервере/);
+  },
+);
+
+test(
+  'S10-S7 B-23-01 @firefox a recognition failure keeps its reason after reload, and one retry gives one completed transcript',
+  caseMeta('US-23', 'B-23-01'),
+  async ({ page }) => {
+    await openAudioDialog(page, 'owner,recognition-fail');
+    await startAudio(page);
+    const recording = page.url();
+    await page.clock.setSystemTime(new Date(Date.now() + 4500));
+    await expect(page.getByText('Сервис распознавания недоступен')).toBeVisible();
+    await page.reload();
+    await expect(page.getByText('Сервис распознавания недоступен')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Повторить' })).toHaveCount(1);
+    await page.getByRole('button', { name: 'Повторить' }).click();
+    await expect(page.getByRole('button', { name: 'Повторить' })).toHaveCount(0);
+    await finishAudio(page);
+    await page.reload();
+    await expect(page.getByRole('table', { name: 'Транскрипт' })).toHaveCount(1);
+    await expect(page.getByText('Сервис распознавания недоступен')).toHaveCount(0);
+    await openFiles(page, 'owner');
+    const rows = page.getByRole('table').getByRole('row').filter({ hasText: 'table' });
+    await expect(rows).toHaveCount(1);
+    await expect(rows).toContainText('Транскрипт готов');
+    const id = new URL(recording).pathname.split('/').pop()!;
+    await rows.getByRole('link').first().click();
+    await expect(page.locator('.kms-peek')).toBeVisible();
+    await expect(page.locator('.kms-peek').getByRole('link', { name: 'Открыть' })).toHaveAttribute('href', new RegExp('/file/' + id));
+  },
+);

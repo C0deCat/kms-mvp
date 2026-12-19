@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, slash, test } from './fixtures';
+import { caseMeta, expect, slash, test } from './fixtures';
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -659,3 +659,172 @@ test('MVP-15 @firefox board chat and dice: audiences, the hidden form, /roll, th
   await chatButton(page).click();
   await expect(chat(page).getByRole('textbox', { name: 'Выражение броска' })).toHaveCount(0);
 });
+
+test(
+  'S09-B13 B-17-01 @firefox moving only the image keeps the text and card coordinates after reload at the same zoom',
+  caseMeta('US-17', 'B-17-01'),
+  async ({ page }) => {
+    await newSession(page);
+    await page.getByRole('button', { name: 'Открыть экран мастера' }).click();
+    await expect(page.getByText('Доска пуста')).toBeVisible();
+    const surface = page.locator('.kms-board__surface');
+    const box = (await surface.boundingBox())!;
+    await tools(page).getByRole('button', { name: 'Текст' }).click();
+    await page.mouse.click(box.x + 160, box.y + 80);
+    await page.keyboard.type('Точка сбора');
+    await page.keyboard.press('Enter');
+    await tools(page).getByRole('button', { name: 'Страница или запись' }).click();
+    const picker = page.getByRole('combobox', { name: 'Добавить на доску' });
+    await picker.fill('Илмар');
+    await picker.press('Enter');
+    await tools(page).getByRole('button', { name: 'Изображение' }).click();
+    await page.getByRole('combobox', { name: 'Добавить на доску' }).press('Enter');
+    const text = page.getByRole('note', { name: 'Текст: Точка сбора' });
+    const card = page.getByRole('link', { name: /Илмар Ворс/ });
+    const image = page.locator('.kms-bitem--image');
+    await expect(image.locator('img')).toBeVisible();
+    await expect(saved(page)).toBeVisible();
+    await page.reload();
+    await expect(image.locator('img')).toBeVisible();
+    const zoom = () => page.locator('.kms-board__zoomvalue').innerText();
+    const startZoom = await zoom();
+    expect(startZoom).toMatch(/^\d+ %$/);
+    const before = {
+      text: (await text.boundingBox())!,
+      card: (await card.boundingBox())!,
+      image: (await image.boundingBox())!,
+    };
+    await page.mouse.move(before.image.x + before.image.width / 2, before.image.y + before.image.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(before.image.x + before.image.width / 2 + 120, before.image.y + before.image.height / 2 + 90, { steps: 6 });
+    await page.mouse.up();
+    await expect(saved(page)).toBeVisible();
+    const moved = (await image.boundingBox())!;
+    expect(moved.x - before.image.x).toBeGreaterThan(80);
+    await page.reload();
+    await expect(image.locator('img')).toBeVisible();
+    expect(await zoom()).toBe(startZoom);
+    const after = {
+      text: (await text.boundingBox())!,
+      card: (await card.boundingBox())!,
+      image: (await image.boundingBox())!,
+    };
+    for (const key of ['text', 'card'] as const) {
+      expect(Math.abs(after[key].x - before[key].x)).toBeLessThan(2);
+      expect(Math.abs(after[key].y - before[key].y)).toBeLessThan(2);
+    }
+    expect(Math.abs(after.image.x - moved.x)).toBeLessThan(2);
+    expect(Math.abs(after.image.y - moved.y)).toBeLessThan(2);
+    expect(after.image.width).toBeCloseTo(before.image.width, 0);
+  },
+);
+
+test(
+  'S09-B3 S09-B16 B-18-01 @firefox on a shared board the placeholder follows only the card access after each refresh',
+  caseMeta('US-18', 'B-18-01'),
+  async ({ page, context }) => {
+    const lower = '/w/campaign/page/lower-city?scenario=owner,team';
+    const setAccess = async (level: string) => {
+      await page.goto(lower);
+      await page.getByRole('button', { name: 'Доступ', exact: true }).click();
+      const select = page.getByLabel(/^Доступ для Борис/);
+      await select.selectOption(level);
+      await expect(select).toHaveValue(level);
+      await page.keyboard.press('Escape');
+    };
+    await setAccess('private');
+    await openBoard(page, 'map', 'owner,team');
+    await tools(page).getByRole('button', { name: 'Страница или запись' }).click();
+    const picker = page.getByRole('combobox', { name: 'Добавить на доску' });
+    await picker.fill('Нижний город');
+    await page.getByRole('option').filter({ hasText: 'Нижний город' }).first().click();
+    await expect(page.locator('.kms-board__surface').getByRole('link', { name: /Нижний город/ })).toBeVisible();
+    await expect(saved(page)).toBeVisible();
+
+    const member = await context.newPage();
+    const placeholders = member.getByText('Нет доступа к материалу');
+    const memberCard = member.locator('.kms-board__surface').getByRole('link', { name: /Нижний город/ });
+    await openBoard(member, 'map', 'member,team');
+    await expect(placeholders.first()).toBeVisible();
+    const restricted = await placeholders.count();
+    await expect(memberCard).toHaveCount(0);
+    for (const [level, visible] of [
+      ['read', true],
+      ['private', false],
+    ] as const) {
+      await setAccess(level);
+      await member.reload();
+      await expect(member.getByRole('heading', { level: 1, name: 'Карта региона' })).toBeVisible();
+      await expect(memberCard).toHaveCount(visible ? 1 : 0);
+      await expect(placeholders).toHaveCount(visible ? restricted - 1 : restricted);
+    }
+  },
+);
+
+for (const [typed, normalized, min, max] of [
+  ['1D6', '1d6', 1, 6],
+  ['2D20+5', '2d20+5', 7, 45],
+  ['2d6−2', '2d6-2', 0, 10],
+] as const) {
+  test(
+    'S09-B9 B-21-01 @firefox ' + normalized + ' keeps its author, time, expression and a legal total after reload',
+    caseMeta('US-21', 'B-21-01'),
+    async ({ page }) => {
+      await openBoard(page);
+      await chatButton(page).click();
+      await message(page).fill('/roll ' + typed);
+      await message(page).press('Enter');
+      const escaped = normalized.replace('+', '\\+');
+      const name = new RegExp('^' + escaped + ': .*итого -?\\d+$');
+      const roll = chat(page).getByRole('group', { name });
+      await expect(roll).toHaveCount(1);
+      await page.reload();
+      await chatButton(page).click();
+      await expect(roll).toHaveCount(1);
+      const total = Number((await roll.getAttribute('aria-label'))!.match(/итого (-?\d+)$/)![1]);
+      expect(total).toBeGreaterThanOrEqual(min);
+      expect(total).toBeLessThanOrEqual(max);
+      const entry = chat(page).getByRole('log').getByRole('listitem').filter({ has: page.getByRole('group', { name }) });
+      await expect(entry).toContainText('Вика');
+      await expect(entry).toContainText(/\d\d:\d\d/);
+    },
+  );
+}
+
+test(
+  'S09-B4 B-59-01 @firefox two boards keep their own chat history and order, and the roll filter applies and clears on each',
+  caseMeta('US-59', 'B-59-01'),
+  async ({ page }) => {
+    const boards = [
+      { id: 'gm', scenario: 'owner', lines: ['Экран: первая реплика', 'Экран: вторая реплика'], roll: '1d4' },
+      { id: 'map', scenario: 'owner,team', lines: ['Карта: первая реплика', 'Карта: вторая реплика'], roll: '1d8' },
+    ];
+    for (const board of boards) {
+      await openBoard(page, board.id, board.scenario);
+      await chatButton(page).click();
+      for (const line of [board.lines[0], '/roll ' + board.roll, board.lines[1]]) {
+        await message(page).fill(line);
+        await message(page).press('Enter');
+        await expect(message(page)).toHaveValue('');
+      }
+      await expect(chat(page).getByRole('log')).toContainText(board.lines[1]);
+    }
+    for (const [index, board] of boards.entries()) {
+      const other = boards[1 - index];
+      await openBoard(page, board.id, board.scenario);
+      await chatButton(page).click();
+      const log = chat(page).getByRole('log');
+      const text = await log.innerText();
+      expect(text.indexOf(board.lines[0])).toBeGreaterThanOrEqual(0);
+      expect(text.indexOf(board.lines[0])).toBeLessThan(text.indexOf(board.lines[1]));
+      for (const line of other.lines) await expect(log).not.toContainText(line);
+      await expect(log.getByRole('group', { name: new RegExp('^' + other.roll + ':') })).toHaveCount(0);
+      await chat(page).getByRole('button', { name: 'Только броски' }).click();
+      await expect(log).not.toContainText(board.lines[0]);
+      await expect(log.getByRole('group', { name: new RegExp('^' + board.roll + ':') })).toHaveCount(1);
+      await chat(page).getByRole('button', { name: 'Все сообщения' }).click();
+      await expect(log).toContainText(board.lines[0]);
+      await expect(log).toContainText(board.lines[1]);
+    }
+  },
+);
