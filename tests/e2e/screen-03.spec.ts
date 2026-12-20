@@ -624,3 +624,140 @@ test(
     expect(texts.indexOf('Скрытый блок Б20')).toBe(sibling + 1);
   },
 );
+
+const lowerCity = '/w/campaign/page/lower-city';
+
+async function setMemberAccess(page: Page, level: 'Участники могут читать' | 'Участники могут редактировать') {
+  await page.goto(lowerCity + '?scenario=owner');
+  await page.getByRole('button', { name: 'Доступ', exact: true }).click();
+  const select = page.getByLabel('Доступ участников');
+  await select.selectOption({ label: level });
+  // Opening more than the parent page asks for confirmation first.
+  const widen = page.getByRole('button', { name: 'Открыть доступ' });
+  const changed = page.getByText('Доступ изменён', { exact: true });
+  await expect(widen.or(changed).first()).toBeVisible();
+  if (await widen.isVisible()) await widen.click();
+  await expect(changed).toBeAttached();
+  await expect(select.locator('option:checked')).toHaveText(level);
+  await page.keyboard.press('Escape');
+}
+
+test(
+  'S03-S4 B-43-01 @firefox a player with edit access changes a shared note that the owner sees, and loses the editor on downgrade',
+  caseMeta('US-43', 'B-43-01'),
+  async ({ page, context }) => {
+    await setMemberAccess(page, 'Участники могут редактировать');
+    const player = await context.newPage();
+    await player.goto(lowerCity + '?scenario=member');
+    const body = player.getByRole('textbox', { name: 'Заметка', exact: true }).first();
+    await body.fill('Борис дописал: у причала ждёт лодка. Б43.');
+    await expect(player.getByText('Сохранено', { exact: true })).toBeVisible();
+    await page.goto(lowerCity + '?scenario=owner');
+    await expect(page.getByRole('group', { name: 'Содержимое страницы' })).toContainText('Борис дописал: у причала ждёт лодка. Б43.');
+
+    await setMemberAccess(page, 'Участники могут читать');
+    await player.reload();
+    await expect(player.getByText('Борис дописал: у причала ждёт лодка. Б43.')).toBeVisible();
+    await expect(player.getByRole('textbox', { name: 'Заметка', exact: true })).toHaveCount(0);
+    await expect(player.getByRole('textbox', { name: 'Название страницы' })).toHaveCount(0);
+  },
+);
+
+test(
+  'S03-S8 B-44-01 @firefox a note shared and made private again denies its saved URL to another player while the author and owner keep it',
+  caseMeta('US-44', 'B-44-01'),
+  async ({ page, context }) => {
+    const personal = '/w/campaign/page/personal-note';
+    await page.goto(personal + '?scenario=member');
+    await page.locator('#block-body').getByRole('textbox', { name: 'Заметка' }).fill('Личный план Б44');
+    await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+    const access = page.getByLabel('Доступ участников');
+    await page.getByRole('button', { name: 'Доступ', exact: true }).click();
+    await access.selectOption('read');
+    await expect(access).toHaveValue('read');
+    const reader = await context.newPage();
+    await reader.goto(personal + '?scenario=reader');
+    await expect(reader.getByText('Личный план Б44', { exact: true })).toBeVisible();
+    await access.selectOption('private');
+    await expect(access).toHaveValue('private');
+    await page.keyboard.press('Escape');
+
+    await reader.goto(personal + '?scenario=reader');
+    await expect(reader.getByText('Материал недоступен')).toBeVisible();
+    await expect(reader.getByText('Личный план Б44')).toHaveCount(0);
+    await expect(reader.getByRole('link', { name: 'Личные заметки Бориса' })).toHaveCount(0);
+    await page.reload();
+    await expect(page.locator('#block-body').getByRole('textbox', { name: 'Заметка' })).toHaveText('Личный план Б44');
+    const owner = await context.newPage();
+    await owner.goto(personal + '?scenario=owner');
+    await expect(owner.getByText('Личный план Б44', { exact: true })).toBeVisible();
+  },
+);
+
+test(
+  'S03-S6 MVP-6 B-49-01 @firefox a unique restricted marker follows a permission change across link, search, table and board for owner and player',
+  caseMeta('US-49', 'B-49-01'),
+  async ({ page, context }) => {
+    test.setTimeout(90_000);
+    const marker = 'Маркер-Б49-ксенон';
+    const control = 'Контроль-Б49-аргон';
+    await page.goto(world + '?scenario=owner');
+    const blocks = page.getByRole('textbox', { name: 'Заметка', exact: true });
+    // The marker is the page's first text, which a board preview quotes.
+    await blocks.nth(0).fill(marker);
+    await blocks.nth(1).fill(control);
+    await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+    // The map board stores the preview excerpt when it is saved.
+    await page.evaluate(async () => {
+      const path = '/api/workspaces/campaign/boards/map';
+      const headers = { 'x-kms-demo-account': 'owner', 'Content-Type': 'application/json' };
+      const board = await (await fetch(path, { headers })).json();
+      await fetch(path, { method: 'PUT', headers, body: JSON.stringify({ items: board.items }) });
+    });
+    // A restricted record property carries the marker in the table.
+    await page.goto('/w/campaign/page/npc?scenario=owner');
+    await page.getByRole('link', { name: 'Открыть «Илмар Ворс»', exact: true }).click();
+    const peek = page.getByRole('complementary', { name: 'Илмар Ворс', exact: true });
+    await peek.getByRole('button', { name: 'Изменить «Заметки мастера»' }).click();
+    await peek.getByRole('textbox', { name: 'Заметки мастера' }).fill(marker);
+    await expect(peek.getByRole('status').filter({ hasText: 'Сохранено' })).toBeVisible();
+
+    const player = await context.newPage();
+    const bodies: Promise<string>[] = [];
+    player.on('response', (response) => {
+      if (response.url().includes('/api/')) bodies.push(response.text().catch(() => ''));
+    });
+    const visit = async (who: typeof page, scenario: string) => {
+      await who.goto(world + '?scenario=' + scenario);
+      await expect(who.getByText(control)).toBeVisible();
+      const direct = await who.getByText(marker).count();
+      await who.goto('/w/campaign/search?ws=campaign&q=' + encodeURIComponent(marker) + '&scenario=' + scenario);
+      await expect(who.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(who.getByText(/\d+ результат|Ничего не найдено/).first()).toBeVisible();
+      const search = await who.getByRole('article').filter({ hasText: marker }).count();
+      await who.goto('/w/campaign/board/map?scenario=' + scenario);
+      await expect(who.getByText('Мир Вейрмута').first()).toBeVisible();
+      const board = await who.getByText(marker).count();
+      await who.goto('/w/campaign/page/npc?scenario=' + scenario);
+      await expect(who.getByRole('link', { name: 'Открыть «Илмар Ворс»', exact: true })).toBeVisible();
+      const table = await who.getByRole('region', { name: 'НПС', exact: true }).getByText(marker).count();
+      return { direct: direct > 0, search: search > 0, board: board > 0, table: table > 0 };
+    };
+    expect(await visit(player, 'member')).toEqual({ direct: true, search: true, board: true, table: false });
+
+    // Permission change: the marker block is limited to selected members.
+    await page.goto(world + '?scenario=owner');
+    const first = page.getByRole('textbox', { name: 'Заметка', exact: true }).filter({ hasText: marker });
+    await first.click();
+    await first.press('Control+/');
+    await page.getByRole('menuitem', { name: 'Кто видит блок' }).click();
+    await page.getByRole('radio', { name: 'Только выбранные участники' }).check();
+    await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+    await page.keyboard.press('Escape');
+
+    bodies.length = 0;
+    expect(await visit(player, 'member')).toEqual({ direct: false, search: false, board: false, table: false });
+    for (const body of await Promise.all(bodies)) expect(body).not.toContain(marker);
+    expect(await visit(page, 'owner')).toEqual({ direct: true, search: true, board: true, table: true });
+  },
+);

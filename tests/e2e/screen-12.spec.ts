@@ -506,8 +506,10 @@ test(
     await openSettings(page, 'module');
     await expect(version()).toHaveValue('2024');
     await version().selectOption('2014');
-    await settings(page).getByRole('button', { name: 'Сохранить версии' }).click();
-    await expect(settings(page).getByRole('button', { name: 'Сохранить версии' })).toBeEnabled();
+    await Promise.all([
+      page.waitForResponse((response) => response.request().method() !== 'GET' && response.url().includes('/api/') && response.ok()),
+      settings(page).getByRole('button', { name: 'Сохранить версии' }).click(),
+    ]);
     await page.reload();
     await expect(version()).toHaveValue('2014');
 
@@ -526,5 +528,84 @@ test(
     await expect(version()).toHaveValue('2024');
     await openSettings(page, 'module');
     await expect(version()).toHaveValue('2014');
+  },
+);
+
+test(
+  'S12-B6 B-52-01 @firefox two exports keep the IDs, relation targets and Unicode titles of new records',
+  caseMeta('US-52', 'B-52-01'),
+  async ({ page }) => {
+    const titles = ['Ёлка «Ćwierć» №52', 'Zoë 東風 · проводница'];
+    await page.goto('/w/campaign/page/npc?scenario=owner,team');
+    for (const title of titles) {
+      await page.getByRole('button', { name: 'Создать из шаблона' }).click();
+      await page.getByRole('button', { name: 'НПС · базовый', exact: true }).click();
+      await page.getByLabel('Название записи', { exact: true }).fill(title);
+      await page.getByLabel('Фракция', { exact: true }).fill('Орден Фонаря');
+      await page.getByRole('button', { name: 'Создать запись', exact: true }).click();
+      await expect(page.getByRole('complementary', { name: title, exact: true })).toBeVisible();
+      await page.getByRole('button', { name: 'Закрыть боковой просмотр' }).click();
+    }
+    type Exported = { id: string; title: string; database: string; relations: Record<string, string> };
+    const exported: Exported[][] = [];
+    for (let round = 0; round < 2; round++) {
+      // The second round reloads the window; the ready archive is assembled again on download.
+      await openSettings(page, 'export');
+      if (round === 0) await settings(page).getByRole('button', { name: 'Подготовить архив' }).click();
+      await expect(settings(page).getByText('Архив готов')).toBeVisible({ timeout: 10_000 });
+      const [download] = await Promise.all([
+        page.waitForEvent('download'),
+        settings(page).getByRole('button', { name: 'Скачать архив' }).click(),
+      ]);
+      const files = unzip(await readFile((await download.path())!));
+      exported.push(JSON.parse(files['records.json']) as Exported[]);
+    }
+    const created = exported.map((records) =>
+      titles.map((title) => records.find((record) => record.title === title)),
+    );
+    for (const records of created)
+      for (const record of records) {
+        expect(record).toBeDefined();
+        expect(record!.database).toBe('npc');
+        expect(record!.relations.faction).toBe('faction-lantern');
+      }
+    expect(created[0]![0]!.id).not.toBe(created[0]![1]!.id);
+    expect(created[1]).toEqual(created[0]);
+    expect(exported[1]!.map((record) => record.id)).toEqual(exported[0]!.map((record) => record.id));
+  },
+);
+
+test(
+  'S12-B2 B-53-01 @firefox the AI connection follows the account across workspaces and never renders the full key',
+  caseMeta('US-53', 'B-53-01'),
+  async ({ page }) => {
+    const secret = 'sk-b53-private-key-9QZT';
+    await openSettings(page, 'ai', 'owner,team,no-ai');
+    let ai = section(page, 'Доступ к AI');
+    await ai.getByLabel('Ключ API').fill(secret);
+    await ai.getByRole('button', { name: 'Проверить подключение' }).click();
+    await expect(ai).toContainText('ключ •••• 9QZT');
+    const rendered = async () => {
+      expect(await page.content()).not.toContain('b53-private');
+      for (const input of await page.locator('input').all())
+        expect(await input.inputValue()).not.toContain('b53-private');
+    };
+    await rendered();
+
+    await openSettings(page, 'ai', 'owner,team,no-ai', 'one-shots');
+    ai = section(page, 'Доступ к AI');
+    await expect(ai).toContainText('ключ •••• 9QZT');
+    await rendered();
+
+    await openSettings(page, 'ai', 'member,team,no-ai', 'campaign');
+    ai = section(page, 'Доступ к AI');
+    await expect(ai.getByLabel('Ключ API')).toHaveValue('');
+    await expect(ai).not.toContainText('9QZT');
+    await rendered();
+
+    await openSettings(page, 'ai', 'owner,team,no-ai', 'campaign');
+    ai = section(page, 'Доступ к AI');
+    await expect(ai).toContainText('ключ •••• 9QZT');
+    await rendered();
   },
 );

@@ -47,7 +47,7 @@ Every row below is one B case. The Source column names the story, the handoff ca
 | B-53-01 | The AI connection status follows the account across a workspace and account switch, and no full key is rendered. | US-53, S12-B2 | `S12-B2` test in screen-12, both browsers |
 | B-56-01 | A private comment on the page 181 passage is found by its author and not by a member, and opens the passage. | US-56, S06-B4 | `S06-B4` test in screen-06, both browsers |
 | B-57-01 | Reordered and removed widgets persist for the member after save and reload, and another member keeps their own order. | US-57, S01-B6, F-62 | `S01-B6` test in home-layout, both browsers |
-| B-57-02 | Removing and re-adding a widget and then cancelling restores the saved layout. | US-57, S01-B6, F-63 | `S01-B6` test in home-layout, both browsers |
+| B-57-02 | Removing and re-adding a widget and then cancelling restores the saved layout. | US-57, S01-B4, F-63 | `S01-B4` test in home-layout, both browsers |
 | B-59-01 | Messages on two accessible boards stay in their own history and order, and the roll filter applies and clears on each. | US-59, S09-B4 | `S09-B4` test in screen-09, both browsers |
 
 Constraints: tests use clean fixtures, distinct accounts in the same workspace for permissions and reopen saved items by ID. No live credentials in traces. A defect found by a case is fixed when small and local. Otherwise it gets an open finding, the test is marked `fixme` with the finding ID and the case moves to C ([ADR 0084](../../decisions/0084-category-b-test-backlog.md)). Run typecheck, lint and unit tests before each commit.
@@ -62,16 +62,18 @@ Open questions: none. The user chose all 41 cases and the defect rule on 2026-12
 - 2026-12-20. First batch, US-01 to US-16. B-01-01 to B-11-02, B-13-01 to B-16-01 and B-48-01 pass in Chromium and Firefox, with a `weightedDraw` unit test for the B-48-01 boundaries. No prototype defect found. The note path names only the direct parent, so B-03-01 walks the ancestry link by link. The attachment button downloads the file, so B-02-01 checks the persisted file by its download. B-13-01 checks the 5etools destination by URL with the external site stubbed. B-12-01 and B-27-01 are written in the service suite but not yet run: Docker Desktop, which the service database needs, is not running.
 
 - 2026-12-20. Second batch, US-17 to US-26. B-17-01 to B-23-01 and B-26-01 pass in Chromium and Firefox. B-24-01 found that a saved recap makes «Краткое содержание» unavailable for its recording, so a second recap cannot be drafted. That is a product decision, not a small defect: F-64 records it, the test is `fixme` and the case moves to C. Records have no access of their own, so B-18-01 restricts a page card on the shared board. Boris becomes a page member only after accepting, so B-19-01 closes the second page after acceptance.
+- 2026-12-20. Third batch, US-43 to US-59. B-43-01 to B-46-01, B-49-01, B-52-01, B-53-01, B-56-01 and both B-57 cases pass in Chromium and Firefox. B-45-01 found a small defect: the mock search matched a page on the text of an ordinary PDF quote, so the citing page ranked above the original it cites. An ordinary quote is already indexed on its original as a citation, so only a Replaces quote now makes the page match the passage. Named member access appears only after the member is known, so B-43-01 grants access to all members. The ready export archive stays after the first download and is assembled again on each download, so B-52-01 prepares it once and downloads it twice. B-57-02 covers the «Вернуть» undo and the Cancel that F-63 asked for.
 
 ## Current State
 
-Branch `main`. Latest verified commit `098849f`. 28 of 41 cases pass in the desktop suite. B-24-01 moved to C (F-64). B-12-01 and B-27-01 await a service run.
+Branch `main`. Latest verified commit `c490ea1`; this batch is verified by the runs below. 38 of 41 cases pass in Chromium and Firefox. B-24-01 moved to C (F-64). B-12-01 and B-27-01 are written but await a service run, because Docker Desktop is not running. The full desktop suite gave 446 passed, 2 skipped and 3 failed. The three failures were B tests that reloaded before a save finished or pressed Enter before the insert menu filtered. They now wait for the save response or click the menu item, and pass on repeated runs.
 
 ## Decision Log
 
+- 2026-12-20. Defect rule applied to B-45-01: fixed in the mock search, because ordinary quotes are cited on their original and only Replaces makes a page a house rule ([ADR 0084](../../decisions/0084-category-b-test-backlog.md)).
 - 2026-12-20. Defect rule applied to B-24-01: moved to C with F-64 ([ADR 0084](../../decisions/0084-category-b-test-backlog.md)). B-19-01 runs in screen-13, which isolates Firefox for the sign-in popup; its criterion is unchanged.
 - 2026-12-20. The user chose to cover all 41 B cases in one milestone and to fix only small defects, moving larger ones to C ([ADR 0084](../../decisions/0084-category-b-test-backlog.md)).
 
 ## Next Step
 
-Write the cases for US-43 to US-59 in both browsers. Run the service suite once Docker is available.
+Run the service suite for B-12-01 and B-27-01 once Docker Desktop is running, then close the milestone.

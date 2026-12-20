@@ -381,3 +381,50 @@ test(
     await expect.poll(() => titles(page)).toEqual(local);
   },
 );
+
+test(
+  'S07-S11 S03-S9 B-45-01 @firefox a neutral quote leaves the original first, and after Replaces the replacement leads and opens the same original',
+  caseMeta('US-45', 'B-45-01'),
+  async ({ page }) => {
+    const query = 'главы и заметки мастера';
+    const mark = 'главы и заметки мастера';
+    const first = page.locator('li[data-hit]').first();
+    await page.goto(search(query, 'owner', '&type=pdf'));
+    await expect(first).toBeVisible();
+    await expect(first).toHaveAttribute('data-hit', /^pdf:chronicle/);
+    const original = await first.getByRole('link', { name: 'Открыть в источнике' }).getAttribute('href');
+
+    await page.goto('/w/campaign/page/lower-city?scenario=owner');
+    const line = page.locator('[data-note-text]').first();
+    await line.focus();
+    await line.press('Control+Home');
+    await page.keyboard.type('/цитата');
+    await page.getByRole('option', { name: /Цитата/ }).click();
+    await page
+      .getByLabel('Ссылка на фрагмент PDF или статью справочника')
+      .fill(new URL(page.url()).origin + '/w/campaign/pdf/chronicle?page=1&mark=' + encodeURIComponent(mark));
+    await page.getByRole('button', { name: 'Вставить цитату' }).click();
+    await expect(page.locator('blockquote').filter({ hasText: mark })).toBeVisible();
+    await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+    const editor = page.url();
+
+    await page.goto(search(query));
+    await expect(first).toHaveAttribute('data-hit', /^pdf:chronicle/);
+    await expect(page.getByText(/Заменяет/)).toHaveCount(0);
+
+    await page.goto(editor);
+    await page.getByRole('button', { name: /Роль цитаты.*нет/ }).click();
+    await page.getByRole('menuitem', { name: 'Заменяет', exact: true }).click();
+    await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
+    await page.reload();
+    await page.goto(search(query));
+    await expect(first).toContainText('Нижний город');
+    await expect(first).toContainText('Заменяет');
+    const open = first.getByRole('link', { name: 'Открыть оригинал' });
+    await open.click();
+    await expect(page).toHaveURL(/\/pdf\/chronicle\?/);
+    const opened = new URL(page.url());
+    const expected = new URL(original!, page.url());
+    expect(opened.searchParams.get('page')).toBe(expected.searchParams.get('page'));
+  },
+);

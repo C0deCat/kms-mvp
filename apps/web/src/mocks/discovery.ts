@@ -181,7 +181,9 @@ export function workspaceHits(
             entry.kind === 'heading' ||
             entry.kind === 'bulletList' ||
             entry.kind === 'orderedList' ||
-            (entry.kind === 'quote' && !isRestRule),
+            // An ordinary quote is indexed on its original as a citation, so only a Replaces quote
+            // makes the page itself match the passage (B-45-01).
+            (entry.kind === 'quote' && !isRestRule && (entry.replaces || entry.sourceKind !== 'pdf')),
         )
         .map((entry) => entry.text)
         .filter(Boolean);

@@ -183,3 +183,44 @@ test(
     await expect(error).toHaveCount(0);
   },
 );
+
+test(
+  'S06-B4 B-56-01 @firefox a private comment on page 181 shows in search only for its author, and the passage opens on page 181',
+  caseMeta('US-56', 'B-56-01'),
+  async ({ page, context }) => {
+    const note = 'Личный комментарий Б56';
+    await page.goto(reader);
+    await page.getByRole('button', { name: 'Выделить текст' }).click();
+    await page.getByRole('button', { name: 'Комментировать' }).click();
+    await page.getByRole('textbox', { name: 'Комментарий' }).fill(note);
+    await page.getByLabel('Кому видно').selectOption('private');
+    await Promise.all([
+      page.waitForResponse((response) => response.request().method() === 'POST' && response.url().includes('/comments') && response.ok()),
+      page.getByRole('button', { name: 'Отправить' }).click(),
+    ]);
+    await expect(page.getByText(note, { exact: true })).toBeVisible();
+    // The comment is stored before the search runs.
+    await page.reload();
+    await page.getByRole('button', { name: 'Выделить текст' }).click();
+    await expect(page.getByText(note, { exact: true })).toBeVisible();
+
+    const query = '/w/campaign/search?ws=campaign&q=short+rest&scenario=';
+    await page.goto(query + 'owner');
+    const rest = page.locator('li[data-hit^="pdf:rest"]');
+    await expect(rest).toHaveCount(1);
+    await expect(rest.getByText(note)).toBeVisible();
+    const source = rest.getByRole('link', { name: /Открыть в источнике/ });
+    await source.click();
+    await expect(page).toHaveURL(/\/pdf\/rest\?/);
+    expect(new URL(page.url()).searchParams.get('page')).toBe('181');
+    await expect(page.getByRole('spinbutton').first()).toHaveValue('181');
+
+    const member = await context.newPage();
+    await member.goto(query + 'member');
+    await expect(member.locator('li[data-hit]').first()).toContainText('Отдых в пути');
+    await expect(member.getByText(note)).toHaveCount(0);
+    await expect(member.locator('li[data-hit^="pdf:rest"]')).toHaveCount(0);
+    await member.goto('/w/campaign/pdf/rest?page=181&scenario=member');
+    await expect(member.getByText(note)).toHaveCount(0);
+  },
+);

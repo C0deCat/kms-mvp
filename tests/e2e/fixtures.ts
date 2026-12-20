@@ -93,7 +93,8 @@ export async function addNestedPage(page: Page, name: string) {
   await last.press('End');
   await last.press('Enter');
   await slash(page, 'Вложенная');
-  await page.keyboard.press('Enter');
+  // Click the item itself: under load Enter can land before the typed filter applies.
+  await insertMenu(page).getByRole('button', { name: 'Вложенная страница', exact: true }).click();
   await page.getByLabel('Название вложенной страницы').fill(name);
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   const link = page.locator('.note-block').getByRole('link', { name: new RegExp(name) });

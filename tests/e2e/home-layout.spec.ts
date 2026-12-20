@@ -132,3 +132,66 @@ test(
     expect(await width(page)).toBeLessThan(0.55);
   },
 );
+const names = ['Ближайшая сессия', 'Недавние материалы', 'НПС сессии 14', 'Хроника кампании', 'Под рукой'];
+/** The widget titles in on-screen order. */
+const order = (p: Page) =>
+  grid(p)
+    .locator(':scope > *')
+    .evaluateAll(
+      (items, all) =>
+        items.map((item) => all.find((name) => item.textContent?.includes(name)) ?? '?'),
+      names,
+    );
+const remove = (p: Page, name: string) => btn(p, 'Убрать виджет «' + name + '»').click();
+test(
+  'S01-B6 B-57-01 @firefox a reordered and trimmed home persists for its member only',
+  meta('B-57-01'),
+  async ({ page, context }) => {
+    await page.goto(home + 'member');
+    await expect(grid(page)).toBeVisible();
+    const original = await order(page);
+    expect(original).toEqual(['Ближайшая сессия', 'Недавние материалы', 'Хроника кампании', 'Под рукой']);
+    await adjust(page);
+    await choose(page, 'Переместить ниже');
+    await remove(page, 'Под рукой');
+    await expect(page.getByRole('status').filter({ hasText: 'Виджет «Под рукой» убран.' })).toBeVisible();
+    const edited = ['Недавние материалы', 'Ближайшая сессия', 'Хроника кампании'];
+    expect(await order(page)).toEqual(edited);
+    await btn(page, 'Готово').click();
+    await expect(btn(page, 'Настроить')).toBeVisible();
+    await page.reload();
+    await expect(grid(page)).toBeVisible();
+    expect(await order(page)).toEqual(edited);
+    const other = await context.newPage();
+    await other.goto(home + 'reader');
+    await expect(grid(other)).toBeVisible();
+    expect(await order(other)).toEqual(original);
+    await page.reload();
+    await expect(grid(page)).toBeVisible();
+    expect(await order(page)).toEqual(edited);
+  },
+);
+test(
+  'S01-B4 B-57-02 @firefox removing, restoring and re-adding a widget is discarded by Cancel',
+  meta('B-57-02'),
+  async ({ page }) => {
+    await page.goto(home + 'owner');
+    await expect(grid(page)).toBeVisible();
+    const original = await order(page);
+    await adjust(page);
+    await remove(page, 'Недавние материалы');
+    const status = page.getByRole('status').filter({ hasText: 'Виджет «Недавние материалы» убран.' });
+    await expect(status).toBeVisible();
+    await status.getByRole('button', { name: 'Вернуть', exact: true }).click();
+    expect(await order(page)).toEqual(original);
+    await remove(page, 'Недавние материалы');
+    await btn(page, 'Добавить «Недавние материалы»').click();
+    expect(await order(page)).toEqual([...original.filter((name) => name !== 'Недавние материалы'), 'Недавние материалы']);
+    await btn(page, 'Отмена').click();
+    await expect(btn(page, 'Настроить')).toBeVisible();
+    expect(await order(page)).toEqual(original);
+    await page.reload();
+    await expect(grid(page)).toBeVisible();
+    expect(await order(page)).toEqual(original);
+  },
+);

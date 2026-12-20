@@ -260,3 +260,40 @@ test(
     await expect(page.getByRole('heading', { name: 'Нижний город' })).toHaveCount(0);
   },
 );
+
+test(
+  'S13-S3 B-46-01 @firefox revoking one campaign leaves the member in their other workspace',
+  caseMeta('US-46', 'B-46-01'),
+  async ({ page, context }) => {
+    const member = await context.newPage();
+    const switcher = async (workspace: string, label: RegExp) => {
+      await member.goto('/w/' + workspace + '/search?ws=' + workspace + '&q=' + encodeURIComponent('Хроника') + '&scenario=member,team');
+      await member.getByRole('button', { name: label }).click();
+      const items = member.getByRole('menuitemradio');
+      await expect(items.first()).toBeVisible();
+      const names = await items.allInnerTexts();
+      await member.keyboard.press('Escape');
+      return names.join(' | ');
+    };
+    expect(await switcher('chronicles', /Хроники Тальмара/)).toMatch(/Пепел Вейрмута/);
+    await page.goto('/w/campaign?scenario=owner,team&settings=members');
+    const settings = page.getByRole('dialog', { name: 'Настройки' });
+    await settings.getByRole('button', { name: 'Отозвать доступ: Борис' }).click();
+    await page
+      .getByRole('dialog', { name: 'Отозвать доступ у Бориса?' })
+      .getByRole('button', { name: 'Отозвать доступ' })
+      .click();
+    await expect(settings.getByText('Доступ Бориса отозван')).toBeVisible();
+
+    await member.goto('/w/campaign/search?ws=campaign&q=' + encodeURIComponent('Нижний город') + '&scenario=member,team');
+    await expect(member.getByText(/доступ.*отозван|Доступ закрыт|больше нет доступа/i).first()).toBeVisible();
+    await expect(member.getByRole('link', { name: 'Нижний город', exact: true })).toHaveCount(0);
+    await member.goto('/w/chronicles/page/chronicle?scenario=member,team');
+    await expect(member.getByText('Первая запись хроники Тальмара.')).toBeVisible();
+    const names = await switcher('chronicles', /Хроники Тальмара/);
+    expect(names).toMatch(/Хроники Тальмара/);
+    expect(names).not.toMatch(/Пепел Вейрмута/);
+    await member.goto('/w/chronicles/search?ws=chronicles&q=' + encodeURIComponent('Тальмара') + '&scenario=member,team');
+    await expect(member.getByRole('link', { name: 'Хроника кампании', exact: true })).toBeVisible();
+  },
+);
