@@ -13,4 +13,4 @@ Write all 41 B cases in one milestone, as Playwright tests in the existing suite
 
 ## Consequences
 
-The service cases B-12-01 and B-27-01 run in the search service suite. A case moved to C is tracked in the [B plan](../plans/active/2026-12-20-category-b-tests.md) and the open findings, not passed.
+The service cases B-12-01 and B-27-01 run in the search service suite. A case moved to C is tracked in the [B plan](../plans/completed/2026-12-20-category-b-tests.md) and the open findings, not passed.

@@ -115,7 +115,13 @@ Each line below is a proposed objective from the supplied `kms-mvp-user-story-co
 - [x] `C-57-03` B · S01-B6. Half and full widget widths persist per member and workspace.
 - [ ] `C-59-01` Release · S09-B11. Connect server chat delivery. Use independent signed-in clients and verify authorized receipt, no delivery to a revoked audience and no private history on reconnect.
 
+### Additional case from category B
+
+- [ ] `B-27-01` Integration. [F-68](../open-findings.md) tracks the missing Russian result for a member with a smaller readable corpus. Keep the original case ID and the access checks from the [B plan](../completed/2026-12-20-category-b-tests.md).
+
 ## Progress
+
+- 2026-12-23. B-27-01 moved to C under ADR 0084. The original 26-case register is unchanged.
 
 - 2026-12-19. Drafted acceptance for seven desktop cases against `e5c39cb`. The prototype changes only the draft on reset. DS-Reset warns that the action cannot be undone. The user confirmed immediate persistence and all ten aggregation modes.
 
@@ -131,7 +137,7 @@ Each line below is a proposed objective from the supplied `kms-mvp-user-story-co
 
 ## Current State
 
-Branch `main`. Latest verified commit `956ff5c`; the seven desktop cases are committed after it. Ten cases are ready for B and 16 remain in C. The desktop prototype keeps confirmed choices with visible source records, scoped by database and property. Tags use the existing string contract with a comma separator. Both local canvases have the 104-component catalog with ChoicePicker. Sync pending. The note projection checks file access before including a stored library link. The editor opens that file in the library. The external handoff remains the baseline.
+Branch `main`. Latest verified commit `7251ab0`. Ten original cases are ready for B. The 16 remaining original cases and B-27-01 bring the open C total to 17. The desktop prototype keeps confirmed choices with visible source records, scoped by database and property. Tags use the existing string contract with a comma separator. Both local canvases have the 104-component catalog with ChoicePicker. Sync pending. The note projection checks file access before including a stored library link. The editor opens that file in the library. The external handoff remains the baseline.
 
 ## Decision Log
 
@@ -147,4 +153,4 @@ Branch `main`. Latest verified commit `956ff5c`; the seven desktop cases are com
 
 ## Next Step
 
-Close F-62 and F-63 with automated checks, then agree the next slice from the remaining C cases with the user. Integration and release cases need their providers and target environments confirmed first. Sync Claude Design at the milestone end.
+Close F-62 with automated checks, then agree the next slice from the remaining C cases with the user. Integration and release cases need their providers and target environments confirmed first. Sync Claude Design at the milestone end.

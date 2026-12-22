@@ -64,11 +64,17 @@ Open questions: none. The user chose all 41 cases and the defect rule on 2026-12
 - 2026-12-20. Second batch, US-17 to US-26. B-17-01 to B-23-01 and B-26-01 pass in Chromium and Firefox. B-24-01 found that a saved recap makes «Краткое содержание» unavailable for its recording, so a second recap cannot be drafted. That is a product decision, not a small defect: F-64 records it, the test is `fixme` and the case moves to C. Records have no access of their own, so B-18-01 restricts a page card on the shared board. Boris becomes a page member only after accepting, so B-19-01 closes the second page after acceptance.
 - 2026-12-20. Third batch, US-43 to US-59. B-43-01 to B-46-01, B-49-01, B-52-01, B-53-01, B-56-01 and both B-57 cases pass in Chromium and Firefox. B-45-01 found a small defect: the mock search matched a page on the text of an ordinary PDF quote, so the citing page ranked above the original it cites. An ordinary quote is already indexed on its original as a citation, so only a Replaces quote now makes the page match the passage. Named member access appears only after the member is known, so B-43-01 grants access to all members. The ready export archive stays after the first download and is assembled again on each download, so B-52-01 prepares it once and downloads it twice. B-57-02 covers the «Вернуть» undo and the Cancel that F-63 asked for.
 
+- 2026-12-23. Docker Desktop and PostgreSQL with pgvector started. The corpus check confirmed 61 fragments. All 33 pytest checks passed with the real embedder available, including the model tests. The initial service run recorded 23 passes and three failures in 26 runs. Chromium timed out waiting for network idle on the unrelated query in B-12-01. Both browsers failed B-27-01.
+- B-12-01 now waits for the service response, checks that semantic search is available and waits for the result or empty state. Both Chromium and Firefox passed two repeats each. The check still requires chronicle page 152 in the first three for the paraphrase and excludes it for the distractor.
+- B-27-01 passed the owner checks on pages 231 and 152. The Russian member query returned zero results in both browsers. Read-only diagnostics on the same index confirmed [F-68](../open-findings.md). The text and ranking thresholds are unchanged. The final opt-in recheck with KMS_RECHECK_F68=1 reproduced both failures and passed both B-12-01 runs. See `test-results/service-b-final.log` and the traces in `test-results/service-b-final/`. Local evidence is in `test-results/e2e-service-report.json`, `test-results/service-b12-recheck/` and `test-results/search-pytest.xml`.
+
 ## Current State
 
-Branch `main`. Latest verified commit `c490ea1`; this batch is verified by the runs below. 39 of 41 cases pass in Chromium and Firefox. B-24-01 moved to C (F-64) and passes since the [recaps plan](2026-12-22-recaps-as-linked-pages.md). B-12-01 and B-27-01 are written but await a service run, because Docker Desktop is not running. The full desktop suite gave 446 passed, 2 skipped and 3 failed. The three failures were B tests that reloaded before a save finished or pressed Enter before the insert menu filtered. They now wait for the save response or click the menu item, and pass on repeated runs.
+Branch `main`. Latest verified commit `7251ab0`. All 41 cases have tests. The 39 desktop cases, including B-24-01 after the [recap work](../active/2026-12-22-recaps-as-linked-pages.md), and B-12-01 pass. B-27-01 moved to category C under F-68. It remains unaccepted.
 
 ## Decision Log
+
+- 2026-12-23. Applied ADR 0084 to the small B-12-01 test correction and the B-27-01 service defect. The ranking policy remains governed by ADR 0079.
 
 - 2026-12-20. Defect rule applied to B-45-01: fixed in the mock search, because ordinary quotes are cited on their original and only Replaces makes a page a house rule ([ADR 0084](../../decisions/0084-category-b-test-backlog.md)).
 - 2026-12-20. Defect rule applied to B-24-01: moved to C with F-64 ([ADR 0084](../../decisions/0084-category-b-test-backlog.md)). B-19-01 runs in screen-13, which isolates Firefox for the sign-in popup; its criterion is unchanged.
@@ -76,4 +82,4 @@ Branch `main`. Latest verified commit `c490ea1`; this batch is verified by the r
 
 ## Next Step
 
-Run the service suite for B-12-01 and B-27-01 once Docker Desktop is running, then close the milestone.
+The category B milestone is complete. Track B-27-01 under [feature prerequisites](../active/2026-12-19-feature-prerequisites.md). To reproduce, set `$env:KMS_RECHECK_F68='1'` in PowerShell and run `npm run test:service -- --grep B-27-01`. Remove the fixme when the case passes in both browsers.

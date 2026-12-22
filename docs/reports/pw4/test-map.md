@@ -28,6 +28,8 @@ The old prototype test `MVP-3` runs on MSW with mock search. It is part of the R
 | PW4-07 S07-S11 a member sees no closed material and cannot open the closed original | PW4-07a, PW4-07b, S07-S11, S06-B6 | Model running | None |
 | S07-S1 PW4-07 a late answer from the previous workspace never appears after a switch | PW4-07c, S07-S1 | Model running | A slow answer: with `KMS_TEST_SLOW_QUERY` set, the API sleeps 6 s for the query «медленный ответ» before searching |
 | S07-S3 PW4-08 cancelling a slow search keeps the previous results | PW4-08c, S07-S3 | Model running | The same slow answer |
+| PW4-SC3 B-12-01 paraphrase and distractor | US-12, PW4-SC3 | Real model | None |
+| S07-S8 B-27-01 bilingual PDF anchors and member access | US-27, S07-S8, PW4-05 | Real model | None. [F-68](../../plans/open-findings.md) is open. Set KMS_RECHECK_F68=1 to reproduce. |
 
 ## pytest
 
