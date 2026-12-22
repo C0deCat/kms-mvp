@@ -9,6 +9,7 @@ Execution plans for work that spans sessions, in the spirit of versioned plans t
 
 ## Active
 
+- [Recaps from instructions](active/2026-12-22-recaps-as-linked-pages.md)
 - [Category B tests](active/2026-12-20-category-b-tests.md)
 - [MVP feature prerequisites](active/2026-12-19-feature-prerequisites.md)
 - [KMS MVP design](active/2026-11-27-kms-mvp-design.md)

@@ -90,6 +90,7 @@ Architecture decision records (ADRs) explain why the project works the way it do
 | [0082](0082-desktop-mock-scenarios.md) | Prioritize seven desktop scenarios with mock services | Accepted |
 | [0083](0083-rollups-and-home-reset.md) | Offer type-specific rollups and save a confirmed home reset immediately | Accepted |
 | [0084](0084-category-b-test-backlog.md) | Cover all category B cases and fix only small defects | Accepted |
+| [0085](0085-recaps-as-linked-pages.md) | Recaps are created from instructions and linked to the recording | Accepted |
 
 ## Writing an ADR
 
