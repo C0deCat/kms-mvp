@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Краткое содержание · участники могут читать</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh">
+    <x-import component-from-global-scope="Kms.MobileBar" title="Аудиозапись" back-href="#artboard-DS-Transcript-Phone-Server" back-label="К аудиозаписи" more="{{no}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="Краткое содержание" menu="{{no}}" access="{{no}}" meta="{{meta}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.PresetPicker" label="Пресет инструкций" options="{{presets}}" value="player" open-href="#"></x-import>
+
+    <x-import component-from-global-scope="Kms.Field" label="Инструкции" kind="textarea" rows="7" value="{{instructions}}" hint="Если изменить текст, выбор переключится на «Свои инструкции». Сам пресет не изменится."></x-import>
+<h2 style="margin: 0; font: 600 19px/1.3 var(--font-serif)">Новая страница</h2>
+    <x-import component-from-global-scope="Kms.Field" label="Название" value="Рекап игрока · Сессия 14"></x-import>
+
+    <x-import component-from-global-scope="Kms.Field" label="Сохранить под страницей" kind="select" value="s" options="{{parents}}" hint="Предложена страница, которая ссылается на эту запись."></x-import>
+
+    <x-import component-from-global-scope="Kms.Field" label="Кто может читать" kind="select" value="r" options="{{accessOptions}}" hint="Запись и транскрипт сохранят свой доступ."></x-import>
+
+    <x-import component-from-global-scope="Kms.Notice" icon="eye" title="Участники увидят текст раньше, чем вы его проверите" description="AI может включить в него то, что вы не хотели показывать. Чтобы сначала проверить текст, выберите «Только вы» и откройте доступ на готовой странице."></x-import>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+    <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-Transcript-Phone-Generating">Создать страницу</x-import>
+
+    <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-Transcript-Phone-Server" variant="secondary">Отмена</x-import>
+</div>
+  </div>
+  </main>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1236}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "meta": [
+        "Запись «Сессия 14 · аудиозапись»",
+        "по исправленному транскрипту",
+        "обычно до минуты"
+      ],
+      "presets": [
+        {
+          "value": "own",
+          "title": "Свои инструкции",
+          "description": "Ваш текст, только на этот запуск."
+        },
+        {
+          "value": "core",
+          "title": "Краткое содержание",
+          "description": "Темы, решения и открытые вопросы.",
+          "group": "KMS"
+        },
+        {
+          "value": "gm",
+          "title": "Рекап мастера",
+          "description": "Подробно, с тайнами и списком обновлений.",
+          "group": "Модуль НРИ",
+          "module": true
+        },
+        {
+          "value": "player",
+          "title": "Рекап игрока",
+          "description": "Коротко и без секретов мастера.",
+          "group": "Модуль НРИ",
+          "module": true
+        }
+      ],
+      "instructions": "Составь короткий рекап для игроков: что произошло, кого встретил отряд, что решили делать дальше.\nНе упоминай планы мастера, скрытые мотивы НПС и то, чего персонажи не знают.",
+      "parents": [
+        {
+          "value": "s",
+          "label": "Сессия 14"
+        },
+        {
+          "value": "c",
+          "label": "Хроника кампании"
+        },
+        {
+          "value": "o",
+          "label": "Другая страница…"
+        }
+      ],
+      "accessOptions": [
+        {
+          "value": "p",
+          "label": "Только вы"
+        },
+        {
+          "value": "r",
+          "label": "Участники · могут читать"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

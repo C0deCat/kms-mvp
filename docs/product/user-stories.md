@@ -114,7 +114,7 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 
 **Transcript and recap.** As a GM, I want to obtain, review, and save the transcript and recap as session materials so I can recall what happened and prepare the next session.
 
-**Scope.** The transcript belongs to the audio recording and is corrected there. The recap is generated as a draft summary and saved as a separate page with its own permissions. See [Audio Recordings, Transcripts, and Summaries](overview.md#audio-recordings-transcripts-and-summaries).
+**Scope.** The transcript belongs to the audio recording and is corrected there. The recap is generated from chosen instructions and saved directly as a separate page with its own permissions, private to its author unless they choose otherwise ([ADR 0085](../decisions/0085-recaps-as-linked-pages.md)). See [Audio Recordings, Transcripts, and Summaries](overview.md#audio-recordings-transcripts-and-summaries).
 
 ### US-25
 
@@ -189,6 +189,12 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 **Board chat.** As a participant, I want a chat beside a board so the people looking at it can talk and roll dice in one place.
 
 **Scope.** Everyone who can open the board shares its chat. It starts closed and opens alongside the board without moving its contents. Module controls and messages identify their module. The TTRPG dice form opens on demand and can be pinned for that workspace member. See [ADR 0049](../decisions/0049-board-chat-and-module-extensions.md) and [ADR 0052](../decisions/0052-full-viewport-boards-and-dice-on-demand.md).
+
+### US-58
+
+**Summary instructions.** As a GM, I want to add instructions or choose an instruction template when I generate a summary so the recap fits my group.
+
+**Scope.** The settings page offers instruction presets and «Свои инструкции». The core has one neutral preset, and the TTRPG module adds one for the GM and one for players. An edit applies to one run. Creating and saving presets is after the MVP. See [ADR 0085](../decisions/0085-recaps-as-linked-pages.md).
 
 ## Later Releases
 
@@ -297,12 +303,6 @@ The release groups retain the IDs and horizons from the product brief. The [scre
 ### US-55
 
 **Additional database layouts.** As a GM, I want board, list, gallery, calendar, and timeline views of a database, with status and formula properties, so I can track quests, portraits, and in-world chronology in the form that suits them.
-
-**Horizon.** After MVP.
-
-### US-58
-
-**Summary instructions.** As a GM, I want to add instructions or choose an instruction template when I generate a summary so the recap fits my group.
 
 **Horizon.** After MVP.
 

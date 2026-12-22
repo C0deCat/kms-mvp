@@ -1155,7 +1155,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-Server.dc.html": {
-      "h": 1041,
+      "h": 1039,
       "page": "screen-11",
       "title": "Транскрипт · аудио на сервере",
       "w": 390,
@@ -1163,7 +1163,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-Seek.dc.html": {
-      "h": 1041,
+      "h": 1039,
       "page": "screen-11",
       "title": "Транскрипт · к началу реплики",
       "w": 390,
@@ -1171,7 +1171,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-Local.dc.html": {
-      "h": 1031,
+      "h": 1029,
       "page": "screen-11",
       "title": "Транскрипт · аудио на компьютере",
       "w": 390,
@@ -1179,7 +1179,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-Edit.dc.html": {
-      "h": 1155,
+      "h": 1153,
       "page": "screen-11",
       "title": "Транскрипт · исправление",
       "w": 390,
@@ -1187,7 +1187,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-EditRetry.dc.html": {
-      "h": 1182,
+      "h": 1180,
       "page": "screen-11",
       "title": "Транскрипт · исправление не сохранено",
       "w": 390,
@@ -1195,7 +1195,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-Corrected.dc.html": {
-      "h": 1163,
+      "h": 1161,
       "page": "screen-11",
       "title": "Транскрипт · исправление сохранено",
       "w": 390,
@@ -1203,7 +1203,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-LocalEdit.dc.html": {
-      "h": 1123,
+      "h": 1121,
       "page": "screen-11",
       "title": "Транскрипт без аудио · исправление",
       "w": 390,
@@ -1211,7 +1211,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-LocalCorrected.dc.html": {
-      "h": 1153,
+      "h": 1151,
       "page": "screen-11",
       "title": "Транскрипт без аудио · исправление сохранено",
       "w": 390,
@@ -1219,12 +1219,12 @@
       "y": 0
     },
     "DS-Transcript-Phone-Generating.dc.html": {
-      "h": 1331,
+      "h": 1351,
       "page": "screen-11",
       "title": "Транскрипт · готовится краткое содержание",
       "w": 390,
       "x": 0,
-      "y": 3000
+      "y": 4500
     },
     "DS-Transcript-Phone-NoAI.dc.html": {
       "h": 1260,
@@ -1232,7 +1232,7 @@
       "title": "Транскрипт · нет доступа к AI",
       "w": 390,
       "x": 1410,
-      "y": 3000
+      "y": 4500
     },
     "DS-Transcript-Phone-Retry.dc.html": {
       "h": 1281,
@@ -1240,23 +1240,23 @@
       "title": "Транскрипт · краткое содержание не создано",
       "w": 390,
       "x": 940,
-      "y": 3000
+      "y": 4500
     },
     "DS-Transcript-Phone-Saved.dc.html": {
-      "h": 871,
+      "h": 844,
       "page": "screen-11",
       "title": "Рекап мастера · сохранённая страница",
       "w": 390,
       "x": 3760,
-      "y": 3000
+      "y": 4500
     },
     "DS-Transcript-Phone-Player.dc.html": {
       "h": 844,
       "page": "screen-11",
       "title": "Рекап · страница игрока",
       "w": 390,
-      "x": 4230,
-      "y": 3000
+      "x": 4700,
+      "y": 4500
     },
     "DS-Session-Phone-RecordingLinked.dc.html": {
       "h": 2364,
@@ -1483,20 +1483,20 @@
       "y": 0
     },
     "DS-Transcript-Phone-LocalGenerating.dc.html": {
-      "h": 1321,
+      "h": 1341,
       "page": "screen-11",
       "title": "Транскрипт без аудио · готовится краткое содержание",
       "w": 390,
       "x": 470,
-      "y": 3000
+      "y": 4500
     },
     "DS-Transcript-Phone-Standalone.dc.html": {
       "h": 844,
       "page": "screen-11",
       "title": "Транскрипт · из библиотеки",
       "w": 390,
-      "x": 3290,
-      "y": 1500
+      "x": 3760,
+      "y": 0
     },
     "DS-PDF-Phone-LibraryContentsPrevious.dc.html": {
       "h": 844,
@@ -2355,12 +2355,12 @@
       "y": 0
     },
     "DS-Transcript-Phone-AIRestored.dc.html": {
-      "h": 1207,
+      "h": 1205,
       "page": "screen-11",
       "title": "Транскрипт · AI подключён",
       "w": 390,
       "x": 1880,
-      "y": 3000
+      "y": 4500
     },
     "DS-Settings-Phone-ModuleSaved.dc.html": {
       "h": 844,
@@ -2475,7 +2475,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-Settings.dc.html": {
-      "h": 1010,
+      "h": 1029,
       "page": "screen-11",
       "title": "Краткое содержание · настройки",
       "w": 390,
@@ -2499,52 +2499,52 @@
       "y": 1500
     },
     "DS-Transcript-Phone-SettingsCustom.dc.html": {
-      "h": 1010,
+      "h": 1094,
       "page": "screen-11",
       "title": "Краткое содержание · правка пресета",
-      "w": 390,
-      "x": 1410,
-      "y": 1500
-    },
-    "DS-Transcript-Phone-SettingsCustomEmpty.dc.html": {
-      "h": 1010,
-      "page": "screen-11",
-      "title": "Краткое содержание · свои инструкции",
       "w": 390,
       "x": 1880,
       "y": 1500
     },
-    "DS-Transcript-Phone-SettingsPlayer.dc.html": {
-      "h": 1325,
+    "DS-Transcript-Phone-SettingsCustomEmpty.dc.html": {
+      "h": 1029,
       "page": "screen-11",
-      "title": "Краткое содержание · другой пресет и участники",
-      "w": 390,
-      "x": 2350,
-      "y": 1500
-    },
-    "DS-Transcript-Phone-LocalSettings.dc.html": {
-      "h": 1010,
-      "page": "screen-11",
-      "title": "Краткое содержание · транскрипт без аудио",
-      "w": 390,
-      "x": 2820,
-      "y": 1500
-    },
-    "DS-Transcript-Phone-StandaloneSettings.dc.html": {
-      "h": 1010,
-      "page": "screen-11",
-      "title": "Краткое содержание · запись без связанных страниц",
+      "title": "Краткое содержание · свои инструкции",
       "w": 390,
       "x": 3760,
       "y": 1500
     },
+    "DS-Transcript-Phone-SettingsPlayer.dc.html": {
+      "h": 1029,
+      "page": "screen-11",
+      "title": "Краткое содержание · другой пресет",
+      "w": 390,
+      "x": 1410,
+      "y": 1500
+    },
+    "DS-Transcript-Phone-LocalSettings.dc.html": {
+      "h": 1029,
+      "page": "screen-11",
+      "title": "Краткое содержание · транскрипт без аудио",
+      "w": 390,
+      "x": 940,
+      "y": 3000
+    },
+    "DS-Transcript-Phone-StandaloneSettings.dc.html": {
+      "h": 1029,
+      "page": "screen-11",
+      "title": "Краткое содержание · запись без связанных страниц",
+      "w": 390,
+      "x": 1410,
+      "y": 3000
+    },
     "DS-Transcript-Phone-StandaloneErrors.dc.html": {
-      "h": 1036,
+      "h": 1056,
       "page": "screen-11",
       "title": "Краткое содержание · не хватает данных",
       "w": 390,
-      "x": 4230,
-      "y": 1500
+      "x": 2350,
+      "y": 3000
     },
     "DS-Transcript-Phone-Toast.dc.html": {
       "h": 844,
@@ -2552,7 +2552,7 @@
       "title": "Страница · краткое содержание сохранено",
       "w": 390,
       "x": 2350,
-      "y": 3000
+      "y": 4500
     },
     "DS-Transcript-Phone-ToastFailed.dc.html": {
       "h": 844,
@@ -2560,7 +2560,7 @@
       "title": "Страница · краткое содержание не создано",
       "w": 390,
       "x": 2820,
-      "y": 3000
+      "y": 4500
     },
     "DS-Transcript-Phone-Recaps.dc.html": {
       "h": 1194,
@@ -2568,7 +2568,71 @@
       "title": "Транскрипт · два кратких содержания",
       "w": 390,
       "x": 3290,
+      "y": 4500
+    },
+    "DS-Transcript-Phone-SettingsCustomList.dc.html": {
+      "h": 844,
+      "page": "screen-11",
+      "title": "Краткое содержание · список после правки",
+      "w": 390,
+      "x": 2350,
+      "y": 1500
+    },
+    "DS-Transcript-Phone-SettingsSwitched.dc.html": {
+      "h": 1138,
+      "page": "screen-11",
+      "title": "Краткое содержание · правки заменены пресетом",
+      "w": 390,
+      "x": 2820,
+      "y": 1500
+    },
+    "DS-Transcript-Phone-SettingsMembers.dc.html": {
+      "h": 1236,
+      "page": "screen-11",
+      "title": "Краткое содержание · участники могут читать",
+      "w": 390,
+      "x": 3290,
+      "y": 1500
+    },
+    "DS-Transcript-Phone-SettingsCustomError.dc.html": {
+      "h": 1012,
+      "page": "screen-11",
+      "title": "Краткое содержание · нет своих инструкций",
+      "w": 390,
+      "x": 4230,
+      "y": 1500
+    },
+    "DS-Transcript-Phone-SettingsCore.dc.html": {
+      "h": 1029,
+      "page": "screen-11",
+      "title": "Краткое содержание · без модуля НРИ",
+      "w": 390,
+      "x": 0,
       "y": 3000
+    },
+    "DS-Transcript-Phone-SettingsCoreError.dc.html": {
+      "h": 1048,
+      "page": "screen-11",
+      "title": "Краткое содержание · без модуля НРИ, не выбрана страница",
+      "w": 390,
+      "x": 470,
+      "y": 3000
+    },
+    "DS-Transcript-Phone-StandaloneParentError.dc.html": {
+      "h": 1048,
+      "page": "screen-11",
+      "title": "Краткое содержание · не выбрана страница",
+      "w": 390,
+      "x": 1880,
+      "y": 3000
+    },
+    "DS-Transcript-Phone-SavedPlayer.dc.html": {
+      "h": 844,
+      "page": "screen-11",
+      "title": "Рекап игрока · страница у автора",
+      "w": 390,
+      "x": 4230,
+      "y": 4500
     }
   },
   "createdOnFiles": {
@@ -2847,15 +2911,22 @@
     "DS-Transcript-Phone-Local.dc.html",
     "DS-Transcript-Phone-LocalEdit.dc.html",
     "DS-Transcript-Phone-LocalCorrected.dc.html",
+    "DS-Transcript-Phone-Standalone.dc.html",
     "DS-Transcript-Phone-Settings.dc.html",
     "DS-Transcript-Phone-SettingsList.dc.html",
     "DS-Transcript-Phone-SettingsMany.dc.html",
-    "DS-Transcript-Phone-SettingsCustom.dc.html",
-    "DS-Transcript-Phone-SettingsCustomEmpty.dc.html",
     "DS-Transcript-Phone-SettingsPlayer.dc.html",
+    "DS-Transcript-Phone-SettingsCustom.dc.html",
+    "DS-Transcript-Phone-SettingsCustomList.dc.html",
+    "DS-Transcript-Phone-SettingsSwitched.dc.html",
+    "DS-Transcript-Phone-SettingsMembers.dc.html",
+    "DS-Transcript-Phone-SettingsCustomEmpty.dc.html",
+    "DS-Transcript-Phone-SettingsCustomError.dc.html",
+    "DS-Transcript-Phone-SettingsCore.dc.html",
+    "DS-Transcript-Phone-SettingsCoreError.dc.html",
     "DS-Transcript-Phone-LocalSettings.dc.html",
-    "DS-Transcript-Phone-Standalone.dc.html",
     "DS-Transcript-Phone-StandaloneSettings.dc.html",
+    "DS-Transcript-Phone-StandaloneParentError.dc.html",
     "DS-Transcript-Phone-StandaloneErrors.dc.html",
     "DS-Transcript-Phone-Generating.dc.html",
     "DS-Transcript-Phone-LocalGenerating.dc.html",
@@ -2866,6 +2937,7 @@
     "DS-Transcript-Phone-ToastFailed.dc.html",
     "DS-Transcript-Phone-Recaps.dc.html",
     "DS-Transcript-Phone-Saved.dc.html",
+    "DS-Transcript-Phone-SavedPlayer.dc.html",
     "DS-Transcript-Phone-Player.dc.html",
     "DS-Session-Phone-RecordingLinked.dc.html",
     "DS-Session-Phone-RecordingNext.dc.html",

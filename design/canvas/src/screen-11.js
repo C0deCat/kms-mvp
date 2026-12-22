@@ -83,6 +83,8 @@ const CORE = {
   title: 'Краткое содержание · Созвон редакции · 12 декабря', parent: '',
   parents: [{ value: '', label: 'Выберите страницу' }, { value: 'm', label: 'Встречи' }, { value: 'o', label: 'Другая страница…' }],
   parentHint: 'На эту запись пока не ссылается ни одна страница.',
+  // The parent is still missing, so the run stops at the errors. This recording has no board of its own.
+  next: '#artboard-DS-Transcript-SettingsErrors', back: '#',
 };
 // A workspace without the module has its own pages and no campaign databases.
 const coreSidebar = sidebar('audio')
@@ -93,7 +95,8 @@ function settingsBoard(stem, state, height, options) {
   const o = {
     recording: T, presets, preset: 'gm', instructions: MASTER, title: 'Рекап мастера · Сессия 14', parent: 's', access: 'p',
     parents: [{ value: 's', label: 'Сессия 14' }, { value: 'c', label: 'Хроника кампании' }, { value: 'o', label: 'Другая страница…' }],
-    parentHint: 'Предложена страница, которая ссылается на эту запись.', ...options,
+    parentHint: 'Предложена страница, которая ссылается на эту запись.',
+    next: '#artboard-DS-Transcript-Generating', back: '#artboard-DS-Transcript-Server', ...options,
   };
   // Access is a core setting, so its wording never depends on a module (ADR 0005).
   const accessOptions = [{ value: 'p', label: 'Только вы' }, { value: 'r', label: 'Участники · могут читать' }];
@@ -112,12 +115,12 @@ ${o.switched ? `      <x-import component-from-global-scope="Kms.StatusLine" und
 ${o.access === 'r' ? `        <x-import component-from-global-scope="Kms.Notice" icon="eye" title="Участники увидят текст раньше, чем вы его проверите" description="AI может включить в него то, что вы не хотели показывать. Чтобы сначала проверить текст, выберите «Только вы» и откройте доступ на готовой странице."></x-import>
 ` : ''}      </section>
       <div ${ROW}>
-        <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-Transcript-Generating">Создать страницу</x-import>
-        <x-import component-from-global-scope="Kms.Button" variant="secondary" href="#artboard-DS-Transcript-Server">Отмена</x-import>
+        <x-import component-from-global-scope="Kms.Button" href="${o.next}">Создать страницу</x-import>
+        <x-import component-from-global-scope="Kms.Button" variant="secondary" href="${o.back}">Отмена</x-import>
       </div>
     </form>
 `, {
-    crumbs: [{ text: 'Файлы', href: '#' }, { text: 'Аудиозаписи', href: '#' }, { text: o.recording, href: '#artboard-DS-Transcript-Server' }, { text: 'Краткое содержание' }],
+    crumbs: [{ text: 'Файлы', href: '#' }, { text: 'Аудиозаписи', href: '#' }, { text: o.recording, href: o.back }, { text: 'Краткое содержание' }],
     meta: ['По исправленному транскрипту', 'обычно до минуты'],
     presets: o.presets, instructions: o.instructions, instructionsError: o.instructionsError,
     instructionsHint: o.instructionsHint || 'Если изменить текст, выбор переключится на «Свои инструкции». Сам пресет не изменится.', title: o.title, titleError: o.titleError,
@@ -168,7 +171,8 @@ function desktopBoards() {
     settingsBoard('SettingsMany', 'много пресетов', 900, { open: true, presets: manyPresets }),
     // Editing «Рекап мастера» switched the choice; the text and the title stay.
     settingsBoard('SettingsCustom', 'правка пресета', 930, { preset: 'own', instructions: MASTER + '\nОтдельно выпиши обещания, которые дал отряд.', instructionsHint: 'За основу взят «Рекап мастера». Сам пресет не изменился.' }),
-    settingsBoard('SettingsCustomEmpty', 'свои инструкции', 900, { preset: 'own', instructions: '', title: 'Краткое содержание · Сессия 14', instructionsHint: 'Опишите, что включить, для кого текст и насколько он подробный.' }),
+    settingsBoard('SettingsCustomEmpty', 'свои инструкции', 900, { preset: 'own', instructions: '', title: 'Краткое содержание · Сессия 14', instructionsHint: 'Опишите, что включить, для кого текст и насколько он подробный.', next: '#artboard-DS-Transcript-SettingsCustomError' }),
+    settingsBoard('SettingsCustomError', 'нет своих инструкций', 900, { preset: 'own', instructions: '', title: 'Краткое содержание · Сессия 14', instructionsError: 'Введите инструкции или выберите готовый пресет.', next: '#artboard-DS-Transcript-SettingsCustomError' }),
     settingsBoard('SettingsPlayer', 'другой пресет и участники', 1060, { preset: 'player', instructions: PLAYER, title: 'Рекап игрока · Сессия 14', access: 'r', switched: true }),
     settingsBoard('SettingsCore', 'без модуля НРИ', 900, CORE),
     settingsBoard('SettingsErrors', 'не хватает данных', 900, { ...CORE, preset: 'own', instructions: '', instructionsError: 'Введите инструкции или выберите готовый пресет.', title: '', titleError: 'Введите название страницы.', parentError: 'Выберите страницу, под которой сохранить краткое содержание.' }),
@@ -237,7 +241,7 @@ const recordingPage = ({ local = false, edit = false, notice = '', head } = {}) 
 const correctedRows = (from, editing) => from.rows.map((r, i) => i === editing.index ? { ...r, text: editing.value } : r);
 const status = k('Notice', { icon: 'check', title: 'Исправление сохранено' });
 const making = (backHref) => k('TaskProgress', { title: 'Готовим страницу «Рекап мастера · Сессия 14»',
-  description: 'Обычно до минуты. Можно работать на любой странице KMS: мы сообщим, когда краткое содержание сохранится. Новые исправления сохранятся, но сюда не войдут.' },
+  description: 'Обычно до минуты. Можно работать на любой странице KMS: мы сообщим, когда краткое содержание сохранится. Транскрипт взят на момент запуска, новые исправления сохранятся, но сюда не войдут.' },
 button('Отменить', { href: backHref, variant: 'secondary' }));
 const busyHead = { unavailable: true, hint: 'Краткое содержание этой записи уже готовится. Дождитесь его или отмените, чтобы запустить другое.' };
 const noAi = k('Notice', { icon: 'key', title: 'Для краткого содержания нужен доступ к AI',
@@ -247,18 +251,19 @@ const failed = k('Notice', { tone: 'warning', title: 'Страница «Рек�
 button('Повторить', { href: trTo('Generating'), variant: 'secondary', icon: 'refresh' }) +
 button('Изменить настройки', { href: trTo('Settings'), variant: 'text' }));
 // The settings page on a phone: the same fields in one column, with the preset list in a sheet.
-const phoneSettings = (stem, label, height, { back = trTo('Corrected'), next = trTo('Generating'), list, sheetOptions, ...options } = {}) => {
+const phoneSettings = (stem, label, height, { back = trTo('Server'), next = trTo('Generating'), list = '#', origin, targets, ...options } = {}) => {
   const o = {
+    recording: T, presets, rows: 7,
     preset: 'gm', instructions: MASTER, title: 'Рекап мастера · Сессия 14', parent: 's', access: 'p',
     parents: [{ value: 's', label: 'Сессия 14' }, { value: 'c', label: 'Хроника кампании' }, { value: 'o', label: 'Другая страница…' }],
     parentHint: 'Предложена страница, которая ссылается на эту запись.',
     instructionsHint: 'Если изменить текст, выбор переключится на «Свои инструкции». Сам пресет не изменится.', ...options,
   };
   const field = (props, error, hint) => k('Field', { ...props, ...(error ? { error } : { hint }) });
-  const body = k('PageHeader', { title: 'Краткое содержание', menu: false, access: false, meta: 'По исправленному транскрипту · обычно до минуты' }) +
-    k('PresetPicker', { label: 'Пресет инструкций', options: '{{presets}}', value: o.preset, openHref: trTo(list || 'SettingsList') }) +
+  const body = k('PageHeader', { title: 'Краткое содержание', menu: false, access: false, meta: '{{meta}}' }) +
+    k('PresetPicker', { label: 'Пресет инструкций', options: '{{presets}}', value: o.preset, openHref: list }) +
     (o.switched ? k('StatusLine', { undoLabel: 'Вернуть мой текст' }, 'Ваши правки заменены инструкциями «Рекап игрока».') : '') +
-    field({ label: 'Инструкции', kind: 'textarea', rows: 7, value: '{{instructions}}' }, o.instructionsError, o.instructionsHint) +
+    field({ label: 'Инструкции', kind: 'textarea', rows: o.rows, value: '{{instructions}}' }, o.instructionsError, o.instructionsHint) +
     '<h2 ' + H2 + '>Новая страница</h2>' +
     field({ label: 'Название', value: o.title }, o.titleError) +
     field({ label: 'Сохранить под страницей', kind: 'select', value: o.parent, options: '{{parents}}' }, o.parentError, o.parentHint) +
@@ -268,15 +273,16 @@ const phoneSettings = (stem, label, height, { back = trTo('Corrected'), next = t
     '<div ' + ROW + '>' + button('Создать страницу', { href: next }) + button('Отмена', { href: back, variant: 'secondary' }) + '</div>';
   return phoneBoard('DS-Transcript-Phone-' + stem, label, height, {
     bar: nested('Аудиозапись', back, 'К аудиозаписи'), body,
-    overlay: sheetOptions ? sheet('Пресет инструкций', trTo('Settings'),
+    overlay: targets ? sheet('Пресет инструкций', origin,
       k('PresetPicker', { layout: 'sheet', label: 'Пресет инструкций', options: '{{sheetPresets}}', value: o.preset }), { flush: true }) : '',
   }, {
-    presets, instructions: o.instructions, parents: o.parents, sheetPresets: sheetOptions,
+    meta: ['Запись «' + o.recording + '»', 'по исправленному транскрипту', 'обычно до минуты'],
+    presets: o.presets, instructions: o.instructions, parents: o.parents,
+    // Options without a board of their own stay unlinked, so the sheet never loses the state it was opened from.
+    sheetPresets: targets && o.presets.map((preset) => ({ ...preset, href: targets[preset.value] && trTo(targets[preset.value]) })),
     accessOptions: [{ value: 'p', label: 'Только вы' }, { value: 'r', label: 'Участники · могут читать' }],
   });
 };
-const presetTargets = { own: 'SettingsCustomEmpty', core: undefined, gm: 'Settings', player: 'SettingsPlayer' };
-const sheetPresets = (list) => list.map((preset) => ({ ...preset, href: presetTargets[preset.value] ? trTo(presetTargets[preset.value]) : undefined }));
 // The message reaches the member on any page of KMS, here on a location.
 const phoneToast = (toast) => ({
   bar: k('MobileBar', { title: 'Страница', backHref: '#artboard-DS-Database-Phone-Location', backLabel: 'К базе «Локации»' }),
@@ -288,7 +294,7 @@ const phoneToast = (toast) => ({
 const phoneRecaps = [
   ...commonPhone.related,
   { ...withRecaps[1], href: trTo('Saved') },
-  { ...withRecaps[2], href: trTo('Player') },
+  { ...withRecaps[2], href: trTo('SavedPlayer') },
 ];
 
 function phoneBoards() {
@@ -296,38 +302,53 @@ function phoneBoards() {
   const recapBar = nested('Страница', session, 'К сессии');
   const standaloneTitle = 'Голоса NPC · заготовки';
   const standaloneFacts = ['M4A', '24 мин', '22 МБ', 'Транскрипт видите вы и владелец пространства'];
+  const playerText = 'Отряд добрался до Северной переправы и передал смотрителю письмо из Вейрмута. На рассвете он проведёт отряд через мост, а пока лагерь разбит у воды.';
+  const noInstructions = 'Введите инструкции или выберите готовый пресет.';
+  const noParent = 'Выберите страницу, под которой сохранить краткое содержание.';
+  const playerPreset = { preset: 'player', instructions: PLAYER, title: 'Рекап игрока · Сессия 14' };
+  const edited = { preset: 'own', rows: 10, instructions: MASTER + '\nОтдельно выпиши обещания, которые дал отряд.',
+    instructionsHint: 'За основу взят «Рекап мастера». Сам пресет не изменился.' };
+  const emptyOwn = { preset: 'own', instructions: '', title: 'Краткое содержание · Сессия 14', next: trTo('SettingsCustomError') };
   const standaloneOptions = {
+    recording: standaloneTitle,
     back: trTo('Standalone'), title: 'Рекап мастера · ' + standaloneTitle, parent: '',
     parents: [{ value: '', label: 'Выберите страницу' }, { value: 'root', label: 'Страницы (корень)' }, { value: 'notes', label: 'Хроника кампании' }],
     parentHint: 'На эту запись пока не ссылается ни одна страница.',
   };
   return [
-    pb('Server', 'Транскрипт · аудио на сервере', 1041, { body: recordingPage() }, serverPhone),
-    pb('Seek', 'Транскрипт · к началу реплики', 1041, { body: recordingPage() }, seekPhone),
-    pb('Local', 'Транскрипт · аудио на компьютере', 1031, { body: recordingPage({ local: true }) }, localPhone),
-    pb('Edit', 'Транскрипт · исправление', 1155, { body: recordingPage({ edit: true }) }, { ...serverPhone, editing: editingServer }),
-    pb('EditRetry', 'Транскрипт · исправление не сохранено', 1182, { body: recordingPage({ edit: true }) }, {
+    pb('Server', 'Транскрипт · аудио на сервере', 1039, { body: recordingPage() }, serverPhone),
+    pb('Seek', 'Транскрипт · к началу реплики', 1039, { body: recordingPage() }, seekPhone),
+    pb('Local', 'Транскрипт · аудио на компьютере', 1029, { body: recordingPage({ local: true }) }, localPhone),
+    pb('Edit', 'Транскрипт · исправление', 1153, { body: recordingPage({ edit: true }) }, { ...serverPhone, editing: editingServer }),
+    pb('EditRetry', 'Транскрипт · исправление не сохранено', 1180, { body: recordingPage({ edit: true }) }, {
       ...serverPhone, editing: { ...editingServer, error: 'Связь прервалась. Текст остался в поле.' },
     }),
-    pb('Corrected', 'Транскрипт · исправление сохранено', 1163, { body: recordingPage({ notice: status }) },
+    pb('Corrected', 'Транскрипт · исправление сохранено', 1161, { body: recordingPage({ notice: status }) },
       { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('LocalEdit', 'Транскрипт без аудио · исправление', 1123, { body: recordingPage({ local: true, edit: true }) },
+    pb('LocalEdit', 'Транскрипт без аудио · исправление', 1121, { body: recordingPage({ local: true, edit: true }) },
       { ...localPhone, editing: editingLocal }),
-    pb('LocalCorrected', 'Транскрипт без аудио · исправление сохранено', 1153, { body: recordingPage({ local: true, notice: status }) },
+    pb('LocalCorrected', 'Транскрипт без аудио · исправление сохранено', 1151, { body: recordingPage({ local: true, notice: status }) },
       { ...localPhone, rows: correctedRows(localPhone, editingLocal) }),
-    phoneSettings('Settings', 'Краткое содержание · настройки', 1010),
-    phoneSettings('SettingsList', 'Краткое содержание · список пресетов', 844, { sheetOptions: sheetPresets(presets) }),
-    phoneSettings('SettingsMany', 'Краткое содержание · много пресетов', 844, { sheetOptions: sheetPresets(manyPresets) }),
-    phoneSettings('SettingsCustom', 'Краткое содержание · правка пресета', 1010, { preset: 'own',
-      instructions: MASTER + '\nОтдельно выпиши обещания, которые дал отряд.', instructionsHint: 'За основу взят «Рекап мастера». Сам пресет не изменился.' }),
-    phoneSettings('SettingsCustomEmpty', 'Краткое содержание · свои инструкции', 1010, { preset: 'own', instructions: '',
-      title: 'Краткое содержание · Сессия 14', instructionsHint: 'Опишите, что включить, для кого текст и насколько он подробный.' }),
-    phoneSettings('SettingsPlayer', 'Краткое содержание · другой пресет и участники', 1325, { preset: 'player', instructions: PLAYER,
-      title: 'Рекап игрока · Сессия 14', access: 'r', switched: true }),
-    phoneSettings('LocalSettings', 'Краткое содержание · транскрипт без аудио', 1010, { back: trTo('LocalCorrected'), next: trTo('LocalGenerating') }),
-    pb('Generating', 'Транскрипт · готовится краткое содержание', 1331, { body: recordingPage({ notice: making(trTo('Corrected')), head: busyHead }) },
+    phoneSettings('Settings', 'Краткое содержание · настройки', 1029, { list: trTo('SettingsList') }),
+    phoneSettings('SettingsList', 'Краткое содержание · список пресетов', 844, { origin: trTo('Settings'),
+      targets: { own: 'SettingsCustomEmpty', gm: 'Settings', player: 'SettingsPlayer' } }),
+    phoneSettings('SettingsMany', 'Краткое содержание · много пресетов', 844, { origin: trTo('Settings'), presets: manyPresets,
+      targets: { own: 'SettingsCustomEmpty', gm: 'Settings', player: 'SettingsPlayer' } }),
+    phoneSettings('SettingsPlayer', 'Краткое содержание · другой пресет', 1029, playerPreset),
+    phoneSettings('SettingsCustom', 'Краткое содержание · правка пресета', 1094, { ...edited, list: trTo('SettingsCustomList') }),
+    phoneSettings('SettingsCustomList', 'Краткое содержание · список после правки', 844, { ...edited, origin: trTo('SettingsCustom'),
+      targets: { own: 'SettingsCustom', player: 'SettingsSwitched' } }),
+    phoneSettings('SettingsSwitched', 'Краткое содержание · правки заменены пресетом', 1138, { ...playerPreset, switched: true }),
+    phoneSettings('SettingsMembers', 'Краткое содержание · участники могут читать', 1236, { ...playerPreset, access: 'r' }),
+    phoneSettings('SettingsCustomEmpty', 'Краткое содержание · свои инструкции', 1029, { ...emptyOwn,
+      instructionsHint: 'Опишите, что включить, для кого текст и насколько он подробный.' }),
+    phoneSettings('SettingsCustomError', 'Краткое содержание · нет своих инструкций', 1012, { ...emptyOwn, instructionsError: noInstructions }),
+    phoneSettings('SettingsCore', 'Краткое содержание · без модуля НРИ', 1029, { ...CORE, next: trTo('SettingsCoreError') }),
+    phoneSettings('SettingsCoreError', 'Краткое содержание · без модуля НРИ, не выбрана страница', 1048, { ...CORE, next: trTo('SettingsCoreError'), parentError: noParent }),
+    phoneSettings('LocalSettings', 'Краткое содержание · транскрипт без аудио', 1029, { back: trTo('Local'), next: trTo('LocalGenerating') }),
+    pb('Generating', 'Транскрипт · готовится краткое содержание', 1351, { body: recordingPage({ notice: making(trTo('Corrected')), head: busyHead }) },
       { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('LocalGenerating', 'Транскрипт без аудио · готовится краткое содержание', 1321, { body: recordingPage({
+    pb('LocalGenerating', 'Транскрипт без аудио · готовится краткое содержание', 1341, { body: recordingPage({
       local: true, notice: making(trTo('LocalCorrected')), head: busyHead,
     }) }, { ...localPhone, rows: correctedRows(localPhone, editingLocal) }),
     pb('Toast', 'Страница · краткое содержание сохранено', 844, phoneToast(k('Toast', { actionLabel: 'Открыть', actionHref: trTo('Saved') },
@@ -338,12 +359,12 @@ function phoneBoards() {
       { ...serverPhone, rows: correctedRows(serverPhone, editingServer), related: phoneRecaps }),
     pb('NoAI', 'Транскрипт · нет доступа к AI', 1260, { body: recordingPage({ notice: noAi, head: { unavailable: true, hint: noAiHint } }) },
       { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('AIRestored', 'Транскрипт · AI подключён', 1207, { body: recordingPage({ notice: k('Notice', {
+    pb('AIRestored', 'Транскрипт · AI подключён', 1205, { body: recordingPage({ notice: k('Notice', {
       icon: 'check', title: 'Доступ к AI настроен', description: 'Можно подготовить краткое содержание по сохранённым исправлениям.',
     }) }) }, { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
     pb('Retry', 'Транскрипт · краткое содержание не создано', 1281, { body: recordingPage({ notice: failed }) },
       { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('Saved', 'Рекап мастера · сохранённая страница', 871, { bar: recapBar,
+    pb('Saved', 'Рекап мастера · сохранённая страница', 844, { bar: recapBar,
       body: k('PageHeader', { title: 'Рекап мастера\u00a0· Сессия\u00a014', menu: false, access: false, meta: '{{meta}}' }) +
         k('Block', { content: '{{body}}' }) + k('Block', { kind: 'h2', content: 'Обновите вручную' }) +
         '<sc-for list="{{updates}}" as="item">' + k('Block', { kind: 'h3', content: '{{item.heading}}' }) + k('Block', { content: '{{item.text}}' }) + '</sc-for>',
@@ -356,11 +377,14 @@ function phoneBoards() {
       k('AudioPlayer', { title: 'Голоса NPC.m4a', position: '00:02:10', duration: '00:24:00', value: '{{progress}}' }) +
       k('Backlinks', { title: 'Связанные страницы', items: '{{related}}', emptyText: 'На эту аудиозапись пока нет ссылок.' }) + phoneTranscript(),
     }, { meta: standaloneFacts, rows: [{ time: '00:02:10', speaker: 'Вика', text: 'Для смотрителя говорю негромко, с паузами.' }], progress: 9, related: [] }),
-    phoneSettings('StandaloneSettings', 'Краткое содержание · запись без связанных страниц', 1010, { ...standaloneOptions, next: trTo('StandaloneErrors') }),
-    phoneSettings('StandaloneErrors', 'Краткое содержание · не хватает данных', 1036, { ...standaloneOptions, next: trTo('StandaloneErrors'),
-      preset: 'own', instructions: '', instructionsError: 'Введите инструкции или выберите готовый пресет.',
-      title: '', titleError: 'Введите название страницы.', parentError: 'Выберите страницу, под которой сохранить краткое содержание.' }),
-    pb('Player', 'Рекап · страница игрока', 844, { body: k('PageHeader', { title: 'Рекап игрока\u00a0· Сессия\u00a014', menu: false, access: false, meta: 'Страница' }) + k('Block', { content: '{{body}}' }), bar: nested('Страница', '#artboard-DS-Session-Phone-Player', 'К сессии') }, { body: 'Отряд добрался до Северной переправы и передал смотрителю письмо из Вейрмута. На рассвете он проведёт отряд через мост, а пока лагерь разбит у воды.' }),
+    phoneSettings('StandaloneSettings', 'Краткое содержание · запись без связанных страниц', 1029, { ...standaloneOptions, next: trTo('StandaloneParentError') }),
+    phoneSettings('StandaloneParentError', 'Краткое содержание · не выбрана страница', 1048, { ...standaloneOptions, next: trTo('StandaloneParentError'), parentError: noParent }),
+    phoneSettings('StandaloneErrors', 'Краткое содержание · не хватает данных', 1056, { ...standaloneOptions, next: trTo('StandaloneErrors'),
+      preset: 'own', instructions: '', instructionsError: noInstructions, title: '', titleError: 'Введите название страницы.', parentError: noParent }),
+    pb('SavedPlayer', 'Рекап игрока · страница у автора', 844, { bar: recapBar,
+      body: k('PageHeader', { title: 'Рекап игрока\u00a0· Сессия\u00a014', menu: false, access: false, meta: '{{meta}}' }) + k('Block', { content: '{{body}}' }),
+    }, { body: playerText, meta: ['Участники · могут читать', 'создана AI', { text: 'Источник: ' + T, href: trTo('Recaps') }] }),
+    pb('Player', 'Рекап · страница игрока', 844, { body: k('PageHeader', { title: 'Рекап игрока\u00a0· Сессия\u00a014', menu: false, access: false, meta: 'Страница' }) + k('Block', { content: '{{body}}' }), bar: nested('Страница', '#artboard-DS-Session-Phone-Player', 'К сессии') }, { body: playerText }),
   ];
 }
 

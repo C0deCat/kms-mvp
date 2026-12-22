@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Краткое содержание · без модуля НРИ, не выбрана страница</title>
+<script src="./support.js">
+</script>
+<link rel="stylesheet" href="ds/kms/tokens.css">
+<link rel="stylesheet" href="ds/kms/components/bundle.css">
+<script src="ds/kms/components/bundle.js">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--ground)}
+</style>
+</helmet>
+<x-import component-from-global-scope="Kms.Root">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--ground)">
+  <div class="kms-phone" style="position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh">
+    <x-import component-from-global-scope="Kms.MobileBar" title="Аудиозапись" back-href="#" back-label="К аудиозаписи" more="{{no}}"></x-import>
+  <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <x-import component-from-global-scope="Kms.PageHeader" title="Краткое содержание" menu="{{no}}" access="{{no}}" meta="{{meta}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.PresetPicker" label="Пресет инструкций" options="{{presets}}" value="core" open-href="#"></x-import>
+
+    <x-import component-from-global-scope="Kms.Field" label="Инструкции" kind="textarea" rows="7" value="{{instructions}}" hint="Если изменить текст, выбор переключится на «Свои инструкции». Сам пресет не изменится."></x-import>
+<h2 style="margin: 0; font: 600 19px/1.3 var(--font-serif)">Новая страница</h2>
+    <x-import component-from-global-scope="Kms.Field" label="Название" value="Краткое содержание · Созвон редакции · 12 декабря"></x-import>
+
+    <x-import component-from-global-scope="Kms.Field" label="Сохранить под страницей" kind="select" value="" options="{{parents}}" error="Выберите страницу, под которой сохранить краткое содержание."></x-import>
+
+    <x-import component-from-global-scope="Kms.Field" label="Кто может читать" kind="select" value="p" options="{{accessOptions}}" hint="Запись и транскрипт сохранят свой доступ."></x-import>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+    <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-Transcript-Phone-SettingsCoreError">Создать страницу</x-import>
+
+    <x-import component-from-global-scope="Kms.Button" href="#" variant="secondary">Отмена</x-import>
+</div>
+  </div>
+  </main>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1048}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "yes": true,
+      "no": false,
+      "meta": [
+        "Запись «Созвон редакции · 12 декабря»",
+        "по исправленному транскрипту",
+        "обычно до минуты"
+      ],
+      "presets": [
+        {
+          "value": "own",
+          "title": "Свои инструкции",
+          "description": "Ваш текст, только на этот запуск."
+        },
+        {
+          "value": "core",
+          "title": "Краткое содержание",
+          "description": "Темы, решения и открытые вопросы.",
+          "group": "KMS"
+        }
+      ],
+      "instructions": "Перечисли главные темы, принятые решения и открытые вопросы. Пиши коротко и нейтрально.",
+      "parents": [
+        {
+          "value": "",
+          "label": "Выберите страницу"
+        },
+        {
+          "value": "m",
+          "label": "Встречи"
+        },
+        {
+          "value": "o",
+          "label": "Другая страница…"
+        }
+      ],
+      "accessOptions": [
+        {
+          "value": "p",
+          "label": "Только вы"
+        },
+        {
+          "value": "r",
+          "label": "Участники · могут читать"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
