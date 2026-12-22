@@ -1219,7 +1219,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-Generating.dc.html": {
-      "h": 1351,
+      "h": 1328,
       "page": "screen-11",
       "title": "Транскрипт · готовится краткое содержание",
       "w": 390,
@@ -1235,7 +1235,7 @@
       "y": 4500
     },
     "DS-Transcript-Phone-Retry.dc.html": {
-      "h": 1281,
+      "h": 1257,
       "page": "screen-11",
       "title": "Транскрипт · краткое содержание не создано",
       "w": 390,
@@ -1483,7 +1483,7 @@
       "y": 0
     },
     "DS-Transcript-Phone-LocalGenerating.dc.html": {
-      "h": 1341,
+      "h": 1318,
       "page": "screen-11",
       "title": "Транскрипт без аудио · готовится краткое содержание",
       "w": 390,
@@ -2563,7 +2563,7 @@
       "y": 4500
     },
     "DS-Transcript-Phone-Recaps.dc.html": {
-      "h": 1194,
+      "h": 1170,
       "page": "screen-11",
       "title": "Транскрипт · два кратких содержания",
       "w": 390,

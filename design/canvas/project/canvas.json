@@ -1837,6 +1837,15 @@
       "w": 1440,
       "x": 3040,
       "y": 4280
+    },
+    "DS-Transcript-SettingsCoreError.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-11",
+      "title": "Краткое содержание · без модуля НРИ, не выбрана страница",
+      "w": 1440,
+      "x": 4560,
+      "y": 4280
     }
   },
   "createdOnFiles": {
@@ -2064,6 +2073,7 @@
     "DS-Transcript-SettingsCustomEmpty.dc.html",
     "DS-Transcript-SettingsPlayer.dc.html",
     "DS-Transcript-SettingsCore.dc.html",
+    "DS-Transcript-SettingsCoreError.dc.html",
     "DS-Transcript-SettingsErrors.dc.html",
     "DS-Transcript-SettingsCustomError.dc.html",
     "DS-Transcript-Toast.dc.html",

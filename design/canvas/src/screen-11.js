@@ -79,12 +79,12 @@ const manyPresets = [
     .map(([value, title, description]) => ({ value, title, description, group: 'Модуль «Редакция»', module: true })),
 ];
 const CORE = {
-  recording: 'Созвон редакции · 12 декабря', presets: [ownPreset, corePreset], preset: 'core', instructions: CORE_TEXT,
-  title: 'Краткое содержание · Созвон редакции · 12 декабря', parent: '',
+  recording: 'Созвон редакции', presets: [ownPreset, corePreset], preset: 'core', instructions: CORE_TEXT,
+  title: 'Краткое содержание · Созвон редакции', parent: '',
   parents: [{ value: '', label: 'Выберите страницу' }, { value: 'm', label: 'Встречи' }, { value: 'o', label: 'Другая страница…' }],
   parentHint: 'На эту запись пока не ссылается ни одна страница.',
-  // The parent is still missing, so the run stops at the errors. This recording has no board of its own.
-  next: '#artboard-DS-Transcript-SettingsErrors', back: '#',
+  // The parent is still missing, so the run stops at the error. This recording has no board of its own.
+  next: '#artboard-DS-Transcript-SettingsCoreError', back: '#',
 };
 // A workspace without the module has its own pages and no campaign databases.
 const coreSidebar = sidebar('audio')
@@ -175,7 +175,8 @@ function desktopBoards() {
     settingsBoard('SettingsCustomError', 'нет своих инструкций', 900, { preset: 'own', instructions: '', title: 'Краткое содержание · Сессия 14', instructionsError: 'Введите инструкции или выберите готовый пресет.', next: '#artboard-DS-Transcript-SettingsCustomError' }),
     settingsBoard('SettingsPlayer', 'другой пресет и участники', 1060, { preset: 'player', instructions: PLAYER, title: 'Рекап игрока · Сессия 14', access: 'r', switched: true }),
     settingsBoard('SettingsCore', 'без модуля НРИ', 900, CORE),
-    settingsBoard('SettingsErrors', 'не хватает данных', 900, { ...CORE, preset: 'own', instructions: '', instructionsError: 'Введите инструкции или выберите готовый пресет.', title: '', titleError: 'Введите название страницы.', parentError: 'Выберите страницу, под которой сохранить краткое содержание.' }),
+    settingsBoard('SettingsCoreError', 'без модуля НРИ, не выбрана страница', 900, { ...CORE, parentError: 'Выберите страницу, под которой сохранить краткое содержание.' }),
+    settingsBoard('SettingsErrors', 'не хватает данных', 900, { ...CORE, next: '#artboard-DS-Transcript-SettingsErrors', preset: 'own', instructions: '', instructionsError: 'Введите инструкции или выберите готовый пресет.', title: '', titleError: 'Введите название страницы.', parentError: 'Выберите страницу, под которой сохранить краткое содержание.' }),
 
     toastBoard('Toast', 'рекап сохранён', '<x-import component-from-global-scope="Kms.Toast" action-label="Открыть" action-href="#artboard-DS-Transcript-Saved">Краткое содержание записи «' + T + '» сохранено</x-import>'),
     toastBoard('ToastFailed', 'рекап не создан', '<x-import component-from-global-scope="Kms.Toast" tone="warning" action-label="К записи" action-href="#artboard-DS-Transcript-Retry">Краткое содержание записи «' + T + '» не создано: сервис AI не ответил</x-import>'),
@@ -346,24 +347,24 @@ function phoneBoards() {
     phoneSettings('SettingsCore', 'Краткое содержание · без модуля НРИ', 1029, { ...CORE, next: trTo('SettingsCoreError') }),
     phoneSettings('SettingsCoreError', 'Краткое содержание · без модуля НРИ, не выбрана страница', 1048, { ...CORE, next: trTo('SettingsCoreError'), parentError: noParent }),
     phoneSettings('LocalSettings', 'Краткое содержание · транскрипт без аудио', 1029, { back: trTo('Local'), next: trTo('LocalGenerating') }),
-    pb('Generating', 'Транскрипт · готовится краткое содержание', 1351, { body: recordingPage({ notice: making(trTo('Corrected')), head: busyHead }) },
-      { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('LocalGenerating', 'Транскрипт без аудио · готовится краткое содержание', 1341, { body: recordingPage({
-      local: true, notice: making(trTo('LocalCorrected')), head: busyHead,
-    }) }, { ...localPhone, rows: correctedRows(localPhone, editingLocal) }),
+    pb('Generating', 'Транскрипт · готовится краткое содержание', 1328, { body: recordingPage({ notice: making(trTo('Server')), head: busyHead }) },
+      serverPhone),
+    pb('LocalGenerating', 'Транскрипт без аудио · готовится краткое содержание', 1318, { body: recordingPage({
+      local: true, notice: making(trTo('Local')), head: busyHead,
+    }) }, localPhone),
     pb('Toast', 'Страница · краткое содержание сохранено', 844, phoneToast(k('Toast', { actionLabel: 'Открыть', actionHref: trTo('Saved') },
       'Краткое содержание записи «' + T + '» сохранено')), {}),
     pb('ToastFailed', 'Страница · краткое содержание не создано', 844, phoneToast(k('Toast', { tone: 'warning', actionLabel: 'К записи', actionHref: trTo('Retry') },
       'Краткое содержание записи «' + T + '» не создано: сервис AI не ответил')), {}),
-    pb('Recaps', 'Транскрипт · два кратких содержания', 1194, { body: recordingPage() },
-      { ...serverPhone, rows: correctedRows(serverPhone, editingServer), related: phoneRecaps }),
+    pb('Recaps', 'Транскрипт · два кратких содержания', 1170, { body: recordingPage() },
+      { ...serverPhone, related: phoneRecaps }),
     pb('NoAI', 'Транскрипт · нет доступа к AI', 1260, { body: recordingPage({ notice: noAi, head: { unavailable: true, hint: noAiHint } }) },
       { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
     pb('AIRestored', 'Транскрипт · AI подключён', 1205, { body: recordingPage({ notice: k('Notice', {
       icon: 'check', title: 'Доступ к AI настроен', description: 'Можно подготовить краткое содержание по сохранённым исправлениям.',
     }) }) }, { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('Retry', 'Транскрипт · краткое содержание не создано', 1281, { body: recordingPage({ notice: failed }) },
-      { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
+    pb('Retry', 'Транскрипт · краткое содержание не создано', 1257, { body: recordingPage({ notice: failed }) },
+      { ...serverPhone }),
     pb('Saved', 'Рекап мастера · сохранённая страница', 844, { bar: recapBar,
       body: k('PageHeader', { title: 'Рекап мастера\u00a0· Сессия\u00a014', menu: false, access: false, meta: '{{meta}}' }) +
         k('Block', { content: '{{body}}' }) + k('Block', { kind: 'h2', content: 'Обновите вручную' }) +

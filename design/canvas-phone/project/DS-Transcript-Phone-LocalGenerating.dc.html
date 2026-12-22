@@ -28,7 +28,7 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.Button" icon="list" hint="Краткое содержание этой записи уже готовится. Дождитесь его или отмените, чтобы запустить другое." unavailable="{{yes}}">Краткое содержание</x-import>
 
     <x-import component-from-global-scope="Kms.TaskProgress" title="Готовим страницу «Рекап мастера · Сессия 14»" description="Обычно до минуты. Можно работать на любой странице KMS: мы сообщим, когда краткое содержание сохранится. Транскрипт взят на момент запуска, новые исправления сохранятся, но сюда не войдут.">
-    <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-Transcript-Phone-LocalCorrected" variant="secondary">Отменить</x-import>
+    <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-Transcript-Phone-Local" variant="secondary">Отменить</x-import>
 </x-import>
 
     <x-import component-from-global-scope="Kms.Notice" icon="monitor" title="На телефоне доступен транскрипт" description="Аудио хранится на ПК Вики. Прослушать запись можно на том компьютере."></x-import>
@@ -42,7 +42,7 @@ body{margin:0;background:var(--ground)}
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1341}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1318}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
@@ -63,7 +63,7 @@ class Component extends DCLogic {
         {
           "time": "00:18:55",
           "speaker": "Ира",
-          "text": "Я передаю ему письмо из Вейрмута и печать гильдии.",
+          "text": "Я передаю ему письмо из Вейрмута.",
           "current": false,
           "editHref": "#artboard-DS-Transcript-Phone-LocalEdit"
         },

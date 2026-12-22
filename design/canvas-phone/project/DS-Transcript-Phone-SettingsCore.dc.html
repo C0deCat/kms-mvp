@@ -29,7 +29,7 @@ body{margin:0;background:var(--ground)}
 
     <x-import component-from-global-scope="Kms.Field" label="Инструкции" kind="textarea" rows="7" value="{{instructions}}" hint="Если изменить текст, выбор переключится на «Свои инструкции». Сам пресет не изменится."></x-import>
 <h2 style="margin: 0; font: 600 19px/1.3 var(--font-serif)">Новая страница</h2>
-    <x-import component-from-global-scope="Kms.Field" label="Название" value="Краткое содержание · Созвон редакции · 12 декабря"></x-import>
+    <x-import component-from-global-scope="Kms.Field" label="Название" value="Краткое содержание · Созвон редакции"></x-import>
 
     <x-import component-from-global-scope="Kms.Field" label="Сохранить под страницей" kind="select" value="" options="{{parents}}" hint="На эту запись пока не ссылается ни одна страница."></x-import>
 
@@ -52,7 +52,7 @@ class Component extends DCLogic {
       "yes": true,
       "no": false,
       "meta": [
-        "Запись «Созвон редакции · 12 декабря»",
+        "Запись «Созвон редакции»",
         "по исправленному транскрипту",
         "обычно до минуты"
       ],
