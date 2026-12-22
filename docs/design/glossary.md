@@ -14,7 +14,7 @@ The validator searches the artboards on current canvas pages for the phrases in 
 | File library | Файлы | Files | `Материалы` |
 | Settings | Настройки | Settings | |
 | Account | Аккаунт | Account | |
-| Member | Участник | Member | |
+| Member | Участник | Member | `Игроки · могут читать`, `Игроки могут читать`, `Игроки увидят` |
 | Module | Модуль | Module | |
 | Template | Шаблон | Template | |
 | View | Представление | View | |

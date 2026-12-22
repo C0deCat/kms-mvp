@@ -4,3 +4,8 @@
 .kms-toast--warning .kms-toast__icon { color: var(--carrot-ink); }
 .kms-toast__text { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
 .kms-toast .kms-btn { flex: none; }
+/* On a phone it spans the width, with the action under the text. */
+.kms-phone .kms-toast { left: var(--space-16); right: var(--space-16); bottom: var(--space-16); width: auto; max-width: none; flex-wrap: wrap; column-gap: var(--space-12); row-gap: 0; padding: var(--space-6) var(--space-6) var(--space-6) var(--space-16); }
+.kms-phone .kms-toast__text { flex: 1 1 0; padding-block: var(--space-10); }
+.kms-phone .kms-toast .kms-btn--text { order: 1; margin-left: 30px; }
+.kms-phone .kms-toast:has(.kms-btn--text)::after { content: ''; order: 0; flex-basis: 100%; }

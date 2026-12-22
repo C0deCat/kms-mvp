@@ -25,13 +25,14 @@ body{margin:0;background:var(--ground)}
   <div style="display: flex; flex-direction: column; gap: 20px">
     <x-import component-from-global-scope="Kms.PageHeader" title="Голоса NPC · заготовки" meta="{{meta}}" access="{{no}}" menu="{{no}}"></x-import>
 
-    <x-import component-from-global-scope="Kms.Button" icon="list" href="#artboard-DS-Transcript-Phone-StandaloneDraft" hint="Черновик рекапа по исправленному транскрипту. Сохраните его как страницу, когда проверите. Нужен доступ к AI.">Краткое содержание</x-import>
+    <x-import component-from-global-scope="Kms.Button" icon="list" href="#artboard-DS-Transcript-Phone-StandaloneSettings" hint="Страница с кратким содержанием по исправленному транскрипту. Сначала выберите инструкции, место и доступ. Нужен доступ к AI.">Краткое содержание</x-import>
 
     <x-import component-from-global-scope="Kms.AudioPlayer" title="Голоса NPC.m4a" position="00:02:10" duration="00:24:00" value="{{progress}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Backlinks" title="Связанные страницы" items="{{related}}" empty-text="На эту аудиозапись пока нет ссылок."></x-import>
 <section aria-labelledby="phone-transcript" style="display: flex; flex-direction: column; gap: 12px"><h2 id="phone-transcript" style="margin: 0; font: 600 19px/1.3 var(--font-serif)">Транскрипт</h2>
     <x-import component-from-global-scope="Kms.TranscriptTable" layout="phone" seek="{{yes}}" rows="{{rows}}"></x-import>
 </section>
-    <x-import component-from-global-scope="Kms.Backlinks" title="Связанные страницы" items="{{related}}" empty-text="На эту аудиозапись пока нет ссылок."></x-import>
   </div>
   </main>
   </div>

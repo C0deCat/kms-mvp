@@ -20,3 +20,8 @@
 .kms-preset__option[data-active="true"] { box-shadow: inset 0 0 0 2px var(--navy); }
 .kms-preset__group { display: flex; align-items: center; gap: var(--space-6); margin-top: var(--space-6); padding: var(--space-10) var(--space-10) var(--space-6); border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--ink-muted); }
 .kms-preset__empty { margin: 0; padding: var(--space-8) var(--space-16) var(--space-14); font-size: 14px; color: var(--ink-muted); }
+.kms-preset__trigger, .kms-preset__option { text-decoration: none; }
+.kms-preset__option { color: var(--ink); }
+/* In a BottomSheet the sheet supplies the frame and the scrolling. */
+.kms-preset--sheet .kms-preset__list { max-height: none; padding: var(--space-6) var(--space-10) var(--space-16); }
+.kms-preset--sheet .kms-preset__option { min-height: 56px; }

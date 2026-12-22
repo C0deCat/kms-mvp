@@ -364,6 +364,7 @@ export interface PresetOption {
   group?: string;
   /** Added by a module (ADR 0049). */
   module?: boolean;
+  href?: string;
 }
 
 export interface PresetPickerProps {
@@ -372,6 +373,11 @@ export interface PresetPickerProps {
   value?: string;
   onChange?: (value: string) => void;
   open?: boolean;
+  /** `sheet` is the list alone, for a BottomSheet on a phone. */
+  layout?: 'sheet';
+  /** Opens the list elsewhere, such as a BottomSheet. */
+  openHref?: string;
+  onOpen?: () => void;
 }
 
 export interface ToastProps {

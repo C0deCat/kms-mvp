@@ -442,6 +442,11 @@
 .kms-toast--warning .kms-toast__icon { color: var(--carrot-ink); }
 .kms-toast__text { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
 .kms-toast .kms-btn { flex: none; }
+/* On a phone it spans the width, with the action under the text. */
+.kms-phone .kms-toast { left: var(--space-16); right: var(--space-16); bottom: var(--space-16); width: auto; max-width: none; flex-wrap: wrap; column-gap: var(--space-12); row-gap: 0; padding: var(--space-6) var(--space-6) var(--space-6) var(--space-16); }
+.kms-phone .kms-toast__text { flex: 1 1 0; padding-block: var(--space-10); }
+.kms-phone .kms-toast .kms-btn--text { order: 1; margin-left: 30px; }
+.kms-phone .kms-toast:has(.kms-btn--text)::after { content: ''; order: 0; flex-basis: 100%; }
 
 /* Add widget panel */
 .kms-addpanel { display: flex; flex-direction: column; gap: var(--space-12); padding: 18px var(--space-20) var(--space-20); border: 1.5px dashed var(--navy); border-radius: var(--radius-card); background: var(--surface); }
@@ -1283,6 +1288,11 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-preset__option[data-active="true"] { box-shadow: inset 0 0 0 2px var(--navy); }
 .kms-preset__group { display: flex; align-items: center; gap: var(--space-6); margin-top: var(--space-6); padding: var(--space-10) var(--space-10) var(--space-6); border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--ink-muted); }
 .kms-preset__empty { margin: 0; padding: var(--space-8) var(--space-16) var(--space-14); font-size: 14px; color: var(--ink-muted); }
+.kms-preset__trigger, .kms-preset__option { text-decoration: none; }
+.kms-preset__option { color: var(--ink); }
+/* In a BottomSheet the sheet supplies the frame and the scrolling. */
+.kms-preset--sheet .kms-preset__list { max-height: none; padding: var(--space-6) var(--space-10) var(--space-16); }
+.kms-preset--sheet .kms-preset__option { min-height: 56px; }
 
 /* ---- Boards, board chat and dice (screen 9, ADR 0048–0050) ---- */
 .kms-board { position: relative; overflow: hidden; box-sizing: border-box; border: 1px solid var(--line); border-radius: var(--radius-card); background-color: var(--surface); background-image: radial-gradient(var(--line-strong) 1px, transparent 1.4px); background-size: 24px 24px; }

@@ -1939,7 +1939,9 @@
     const root = React11.useRef(null);
     const trigger = React11.useRef(null);
     const popup = React11.useRef(null);
-    const [open, setOpen] = React11.useState(!!props.open);
+    const sheet = props.layout === "sheet";
+    const elsewhere = !!props.openHref || !!props.onOpen;
+    const [open, setOpen] = React11.useState(!!props.open || sheet);
     const [query, setQuery] = React11.useState("");
     const [own, setOwn] = React11.useState(props.value);
     const value = props.onChange ? props.value : own;
@@ -1969,6 +1971,7 @@
       );
     }
     function hide() {
+      if (sheet) return;
       setOpen(false);
       trigger.current?.focus();
     }
@@ -1987,17 +1990,22 @@
       setActive(first?.value);
     }
     React11.useEffect(() => {
-      if (open)
-        popup.current?.querySelector('[data-active="true"]')?.scrollIntoView?.({ block: "nearest" });
-    }, [open, active]);
+      const option = popup.current?.querySelector('[data-active="true"]');
+      const box = option?.closest(sheet ? ".kms-sheet__body" : ".kms-preset__list");
+      if (!open || !option || !box) return;
+      const row2 = option.getBoundingClientRect();
+      const view = box.getBoundingClientRect();
+      if (row2.top < view.top) box.scrollTop -= view.top - row2.top;
+      else if (row2.bottom > view.bottom) box.scrollTop += row2.bottom - view.bottom;
+    }, [open, active, sheet]);
     React11.useEffect(() => {
-      if (!open) return;
+      if (!open || sheet) return;
       const outside = (event) => {
         if (!root.current?.contains(event.target)) setOpen(false);
       };
       document.addEventListener("mousedown", outside);
       return () => document.removeEventListener("mousedown", outside);
-    }, [open]);
+    }, [open, sheet]);
     const keys = (event) => {
       if (event.nativeEvent.isComposing) return;
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
@@ -2006,19 +2014,22 @@
         setActive(visible[(index + step + visible.length) % visible.length]?.value);
       } else if (event.key === "Enter" || event.key === " " && !searchable) {
         event.preventDefault();
-        choose(visible[index]);
-      } else if (event.key === "Escape") {
+        if (visible[index]?.href) document.getElementById(optionId(visible[index]))?.click();
+        else choose(visible[index]);
+      } else if (event.key === "Escape" && !sheet) {
         event.preventDefault();
         event.stopPropagation();
         hide();
       }
     };
-    const row = (option) => /* @__PURE__ */ h(
-      "div",
+    const row = (option) => h(
+      option.href ? "a" : "div",
       {
         key: option.value,
         id: optionId(option),
         role: "option",
+        href: option.href,
+        tabIndex: option.href ? -1 : void 0,
         "aria-selected": option.value === value,
         "data-active": open && option === visible[index],
         className: "kms-preset__option",
@@ -2028,6 +2039,38 @@
       /* @__PURE__ */ h("span", { className: "kms-preset__text" }, /* @__PURE__ */ h("span", { className: "kms-preset__title" }, option.title), option.description ? /* @__PURE__ */ h("span", { className: "kms-preset__desc" }, option.description) : null),
       option.value === value ? /* @__PURE__ */ h(Icon, { name: "check", size: 16, strokeWidth: 1.8 }) : null
     );
+    const list = /* @__PURE__ */ h(React11.Fragment, null, searchable ? /* @__PURE__ */ h("div", { className: "kms-preset__search" }, /* @__PURE__ */ h(Icon, { name: "search", size: 16 }), /* @__PURE__ */ h(
+      "input",
+      {
+        role: "combobox",
+        "aria-label": "\u041D\u0430\u0439\u0442\u0438 \u043F\u0440\u0435\u0441\u0435\u0442",
+        "aria-expanded": true,
+        "aria-controls": id + "-list",
+        "aria-autocomplete": "list",
+        "aria-activedescendant": optionId(visible[index]),
+        autoComplete: "off",
+        placeholder: "\u041D\u0430\u0439\u0442\u0438 \u043F\u0440\u0435\u0441\u0435\u0442\u2026",
+        value: query,
+        onChange: (event) => search(event.target.value),
+        onKeyDown: keys
+      }
+    )) : null, /* @__PURE__ */ h(
+      "div",
+      {
+        id: id + "-list",
+        role: "listbox",
+        "aria-labelledby": sheet ? void 0 : id + "-l",
+        "aria-label": sheet ? props.label : void 0,
+        tabIndex: searchable ? -1 : 0,
+        "aria-activedescendant": searchable ? void 0 : optionId(visible[index]),
+        className: "kms-preset__list",
+        onKeyDown: searchable ? void 0 : keys
+      },
+      visible.filter((option) => !option.group).map(row),
+      groups.map((group, i) => /* @__PURE__ */ h("div", { key: group, role: "group", "aria-labelledby": id + "-g" + i }, /* @__PURE__ */ h("div", { id: id + "-g" + i, className: cx("kms-preset__group") }, matches.find((option) => option.group === group)?.module ? /* @__PURE__ */ h(Icon, { name: "puzzle", size: 14, strokeWidth: 1.7 }) : null, group), matches.filter((option) => option.group === group).map(row)))
+    ), typed ? /* @__PURE__ */ h("p", { role: "status", className: matches.length ? "kms-vh" : "kms-preset__empty" }, matches.length ? "\u041D\u0430\u0439\u0434\u0435\u043D\u043E: " + matches.length : "\u0413\u043E\u0442\u043E\u0432\u044B\u0445 \u043F\u0440\u0435\u0441\u0435\u0442\u043E\u0432 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u043E") : null);
+    if (sheet)
+      return /* @__PURE__ */ h("div", { ref: popup, className: "kms-preset kms-preset--sheet" }, list);
     return /* @__PURE__ */ h(
       "div",
       {
@@ -2038,20 +2081,20 @@
         }
       },
       /* @__PURE__ */ h("span", { id: id + "-l", className: "kms-field__label" }, props.label),
-      /* @__PURE__ */ h(
-        "button",
+      h(
+        props.openHref ? "a" : "button",
         {
           ref: trigger,
-          type: "button",
-          id: id + "-b",
+          type: props.openHref ? void 0 : "button",
+          href: props.openHref,
           className: "kms-preset__trigger",
-          "aria-haspopup": "listbox",
-          "aria-expanded": open,
+          "aria-haspopup": elsewhere ? "dialog" : "listbox",
+          "aria-expanded": elsewhere ? void 0 : open,
           "aria-labelledby": id + "-l " + id + "-v",
           "aria-describedby": selected?.description ? id + "-d" : void 0,
-          onClick: () => open ? hide() : show(),
+          onClick: () => elsewhere ? props.onOpen?.() : open ? hide() : show(),
           onKeyDown: (event) => {
-            if (!open && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+            if (!elsewhere && !open && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
               event.preventDefault();
               show();
             }
@@ -2060,35 +2103,7 @@
         /* @__PURE__ */ h("span", { className: "kms-preset__text" }, /* @__PURE__ */ h("span", { id: id + "-v", className: "kms-preset__title" }, selected?.title || "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043F\u0440\u0435\u0441\u0435\u0442"), selected?.description ? /* @__PURE__ */ h("span", { id: id + "-d", className: "kms-preset__desc" }, selected.description) : null),
         /* @__PURE__ */ h(Icon, { name: "chevronDown", size: 16, strokeWidth: 1.8 })
       ),
-      open ? /* @__PURE__ */ h("div", { ref: popup, className: "kms-preset__popup" }, searchable ? /* @__PURE__ */ h("div", { className: "kms-preset__search" }, /* @__PURE__ */ h(Icon, { name: "search", size: 16 }), /* @__PURE__ */ h(
-        "input",
-        {
-          role: "combobox",
-          "aria-label": "\u041D\u0430\u0439\u0442\u0438 \u043F\u0440\u0435\u0441\u0435\u0442",
-          "aria-expanded": true,
-          "aria-controls": id + "-list",
-          "aria-autocomplete": "list",
-          "aria-activedescendant": optionId(visible[index]),
-          autoComplete: "off",
-          placeholder: "\u041D\u0430\u0439\u0442\u0438 \u043F\u0440\u0435\u0441\u0435\u0442\u2026",
-          value: query,
-          onChange: (event) => search(event.target.value),
-          onKeyDown: keys
-        }
-      )) : null, /* @__PURE__ */ h(
-        "div",
-        {
-          id: id + "-list",
-          role: "listbox",
-          "aria-labelledby": id + "-l",
-          tabIndex: searchable ? -1 : 0,
-          "aria-activedescendant": searchable ? void 0 : optionId(visible[index]),
-          className: "kms-preset__list",
-          onKeyDown: searchable ? void 0 : keys
-        },
-        visible.filter((option) => !option.group).map(row),
-        groups.map((group, i) => /* @__PURE__ */ h("div", { key: group, role: "group", "aria-labelledby": id + "-g" + i }, /* @__PURE__ */ h("div", { id: id + "-g" + i, className: cx("kms-preset__group") }, matches.find((option) => option.group === group)?.module ? /* @__PURE__ */ h(Icon, { name: "puzzle", size: 14, strokeWidth: 1.7 }) : null, group), matches.filter((option) => option.group === group).map(row)))
-      ), typed ? /* @__PURE__ */ h("p", { role: "status", className: matches.length ? "kms-vh" : "kms-preset__empty" }, matches.length ? "\u041D\u0430\u0439\u0434\u0435\u043D\u043E: " + matches.length : "\u0413\u043E\u0442\u043E\u0432\u044B\u0445 \u043F\u0440\u0435\u0441\u0435\u0442\u043E\u0432 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u043E") : null) : null
+      open ? /* @__PURE__ */ h("div", { ref: popup, className: "kms-preset__popup" }, list) : null
     );
   }
 

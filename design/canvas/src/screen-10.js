@@ -67,10 +67,10 @@ const stopDialog = sheet('Отменить распознавание?', to('Sta
     button('Продолжить распознавание', { href: to('Status') })), { role: 'alertdialog' });
 
 export function boards() {
-  const pb = (stem, label, height, parts, vals) => phoneBoard(to(stem).slice(10), label, height, { bar: nested(), ...parts }, { title: title.replace(' ·', '\u00a0·'), recapHref: '#artboard-DS-Transcript-Phone-Generating', file: null, error: null, route: null, ...vals });
+  const pb = (stem, label, height, parts, vals) => phoneBoard(to(stem).slice(10), label, height, { bar: nested(), ...parts }, { title: title.replace(' ·', '\u00a0·'), recapHref: '#artboard-DS-Transcript-Phone-Settings', file: null, error: null, route: null, ...vals });
   const standaloneInfo = {
     ...info, title: standalone, fileMeta: ['M4A', '22 МБ', 'Транскрипт видите вы и владелец пространства'], related: [],
-    recapHref: '#artboard-DS-Transcript-Phone-StandaloneDraft',
+    recapHref: '#artboard-DS-Transcript-Phone-StandaloneSettings',
   };
   const start = (returnTo, settings) => ({
     bar: nested(returnTo, returnTo === session ? 'К сессии' : 'К аудиозаписям'), body: entry(returnTo), overlay: creation(returnTo, settings),

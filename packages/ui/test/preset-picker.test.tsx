@@ -56,3 +56,19 @@ test('PresetPicker searches descriptions, keeps the pinned option and closes on 
   expect(screen.queryByRole('listbox')).toBeNull();
   expect(document.activeElement).toBe(trigger);
 });
+
+test('PresetPicker opens a sheet elsewhere and lists the options in it', () => {
+  const onOpen = vi.fn();
+  const onChange = vi.fn();
+  render(<PresetPicker label="Пресет" options={presets(3)} value="p0" onOpen={onOpen} />);
+  fireEvent.click(screen.getByRole('button'));
+  expect(onOpen).toHaveBeenCalledOnce();
+  expect(screen.queryByRole('listbox')).toBeNull();
+
+  cleanup();
+  render(<PresetPicker layout="sheet" label="Пресет" options={presets(3)} onChange={onChange} />);
+  expect(screen.queryByRole('button')).toBeNull();
+  fireEvent.click(screen.getByRole('option', { name: /Пресет 1/ }));
+  expect(onChange).toHaveBeenCalledWith('p1');
+  expect(screen.getByRole('listbox', { name: 'Пресет' })).toBeTruthy();
+});

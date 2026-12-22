@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Рекап · сохранённая страница</title>
+<title>Рекап мастера · сохранённая страница</title>
 <script src="./support.js">
 </script>
 <link rel="stylesheet" href="ds/kms/tokens.css">
@@ -23,13 +23,16 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.MobileBar" title="Страница" back-href="#artboard-DS-Session-Phone-Plan" back-label="К сессии" more="{{no}}"></x-import>
   <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
   <div style="display: flex; flex-direction: column; gap: 20px">
-    <x-import component-from-global-scope="Kms.PageHeader" title="Рекап · Северная переправа" menu="{{no}}" access="{{no}}" meta="{{meta}}"></x-import>
-
-    <x-import component-from-global-scope="Kms.Notice" icon="check" title="Рекап сохранён под страницей «Сессия 14»" description="Игроки могут читать рекап. Доступ к аудиозаписи и транскрипту не изменился."></x-import>
+    <x-import component-from-global-scope="Kms.PageHeader" title="Рекап мастера · Сессия 14" menu="{{no}}" access="{{no}}" meta="{{meta}}"></x-import>
 
     <x-import component-from-global-scope="Kms.Block" content="{{body}}"></x-import>
 
-    <x-import component-from-global-scope="Kms.Backlinks" title="Обновите вручную" items="{{links}}"></x-import>
+    <x-import component-from-global-scope="Kms.Block" kind="h2" content="Обновите вручную"></x-import>
+<sc-for list="{{updates}}" as="item">
+    <x-import component-from-global-scope="Kms.Block" kind="h3" content="{{item.heading}}"></x-import>
+
+    <x-import component-from-global-scope="Kms.Block" content="{{item.text}}"></x-import>
+</sc-for>
   </div>
   </main>
   </div>
@@ -42,31 +45,42 @@ class Component extends DCLogic {
     return {
       "yes": true,
       "no": false,
-      "body": "У Северной переправы отряд передал смотрителю письмо из Вейрмута и печать гильдии. Смотритель согласился провести отряд через мост на рассвете, и отряд разбил лагерь у моста.",
-      "links": [
-        {
-          "title": "Смотритель",
-          "icon": "card",
-          "context": "NPC: отметьте, что отряд ему знаком",
-          "href": "#artboard-DS-Database-Phone-Record"
-        },
-        {
-          "title": "Северная переправа",
-          "icon": "card",
-          "context": "Локация: мост открыт на рассвете",
-          "href": "#artboard-DS-Database-Phone-Location"
-        },
-        {
-          "title": "Письмо из Вейрмута",
-          "icon": "page",
-          "context": "Сюжетная зацепка: письмо доставлено"
-        }
-      ],
+      "body": "У Северной переправы отряд передал смотрителю письмо из Вейрмута. Смотритель согласился провести отряд через мост на рассвете, и отряд разбил лагерь у моста.",
       "meta": [
-        "Игроки · могут читать",
+        "Только вы",
+        "создана AI",
         {
           "text": "Источник: Сессия 14 · аудиозапись",
-          "href": "#artboard-DS-Transcript-Phone-Corrected"
+          "href": "#artboard-DS-Transcript-Phone-Recaps"
+        }
+      ],
+      "updates": [
+        {
+          "heading": [
+            {
+              "link": "Смотритель",
+              "href": "#artboard-DS-Database-Phone-Record"
+            }
+          ],
+          "text": "Отметьте, что отряд ему знаком."
+        },
+        {
+          "heading": [
+            {
+              "link": "Северная переправа",
+              "href": "#artboard-DS-Database-Phone-Location"
+            }
+          ],
+          "text": "Мост открыт для отряда на рассвете."
+        },
+        {
+          "heading": [
+            {
+              "link": "Письмо из Вейрмута",
+              "href": "#"
+            }
+          ],
+          "text": "Письмо доставлено, зацепка закрыта."
         }
       ]
     };

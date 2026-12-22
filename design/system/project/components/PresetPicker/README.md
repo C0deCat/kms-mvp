@@ -6,4 +6,6 @@ Each option has a `title`, a `description` and a `group`. Options without a grou
 
 Pass `onChange` with `value` for a controlled selection. The host fills the instructions and switches to the custom option when they are edited. `open` shows the list on artboards.
 
+On a phone, give the trigger `openHref` or `onOpen` and put the same picker with `layout="sheet"` in a flush `BottomSheet`. The sheet closes and returns focus. Options can carry an `href` on artboards.
+
 Arrow keys move, Enter selects, and Escape closes and returns focus to the trigger.

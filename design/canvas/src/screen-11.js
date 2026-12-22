@@ -17,7 +17,6 @@ const rec = {
   rows, p10: 10,
   related: [{ title: 'Сессия 14', icon: 'database', context: 'Сессии · «Аудиозапись: Сессия 14 · аудиозапись»', href: '#artboard-DS-Session-RecordingLinked' }],
 };
-const PHONE_HINT = 'Черновик рекапа по исправленному транскрипту. Сохраните его как страницу, когда проверите. Нужен доступ к AI.';
 const HINT = 'Страница с кратким содержанием по исправленному транскрипту. Сначала выберите инструкции, место и доступ. Нужен доступ к AI.';
 // «Краткое содержание» is the header's main action, its conditions in a hint (ADR 0039).
 const recHead = (extra = '') => `    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="${T}" access-label="Только вы" access-icon="lock" meta="{{meta}}">
@@ -36,23 +35,10 @@ const related = `    <x-import component-from-global-scope="Kms.Backlinks" title
 const R = { ...rec, hint: HINT };
 const audio = { current: 'audio', width: 920 };
 
-const draft = {
-  crumbs: [{ text: 'Файлы', href: '#' }, { text: 'Аудиозаписи', href: '#' }, { text: T, href: '#' }, { text: 'Черновик рекапа' }],
-  meta: ['Черновик AI', 'не сохранён', 'видите только вы'],
-  text: 'У Северной переправы отряд передал смотрителю письмо из Вейрмута. Смотритель согласился провести отряд через мост на рассвете, и отряд разбил лагерь у моста.',
-  parents: [{ value: 's', label: 'Сессия 14' }, { value: 'c', label: 'Хроника кампании' }, { value: 'o', label: 'Другая страница…' }],
-  parentHint: 'Предложена страница, которая ссылается на эту аудиозапись.',
-  acc: [{ value: 'p', label: 'Игроки · могут читать' }, { value: 'g', label: 'Только мастер' }],
-  src: ['По исправленному транскрипту: ', { link: T, href: '#' }],
-};
 const saved = {
   crumbs: [{ text: 'Сессии', href: '#' }, { text: 'Сессия 14', href: '#' }, { text: 'Рекап мастера · Сессия 14' }],
   meta: ['Страница', 'создана AI', { text: 'Источник: ' + T, href: '#artboard-DS-Transcript-Recaps' }],
   body: 'У Северной переправы отряд передал смотрителю письмо из Вейрмута. Смотритель согласился провести отряд через мост на рассвете, и отряд разбил лагерь у моста.',
-  links: [
-    { title: 'Смотритель', icon: 'card', context: 'NPC: отметьте, что отряд ему знаком' },
-    { title: 'Северная переправа', icon: 'card', context: 'Локация: мост открыт на рассвете' },
-    { title: 'Письмо из Вейрмута', icon: 'page', context: 'Сюжетная зацепка: письмо доставлено' }],
   updates: [
     { heading: [{ link: 'Смотритель', href: '#' }], text: 'Отметьте, что отряд ему знаком.' },
     { heading: [{ link: 'Северная переправа', href: '#' }], text: 'Мост открыт для отряда на рассвете.' },
@@ -215,9 +201,8 @@ const bar = nested('Аудиозапись', library, 'К аудиозапися
 const button = (label, props = {}) => k('Button', props, label);
 const sheet = (title, closeHref, body, props = {}) =>
   k('BottomSheet', { title, closeHref, modal: false, ...props }, body);
-const actions = (...children) => k('SheetActions', {}, children.join(''));
 const noAiHint = 'Нет доступа к AI. Подключите его в Настройках › Аккаунт › Доступ к AI.';
-const recPhoneHead = ({ next = trTo('Generating'), hint = PHONE_HINT, unavailable = false } = {}) =>
+const recPhoneHead = ({ next = trTo('Settings'), hint = HINT, unavailable = false } = {}) =>
   k('PageHeader', { title: T.replace(' ·', '\u00a0·'), meta: '{{meta}}', menu: false, access: false }) +
   button('Краткое содержание', { icon: 'list', href: unavailable ? undefined : next, hint, unavailable });
 const phoneRows = (state = 'Server', active = 1) => rows.map((row, index) => ({
@@ -248,49 +233,74 @@ const phonePlayer = (local) => local
     description: 'Аудио хранится на ПК Вики. Прослушать запись можно на том компьютере.' })
   : k('AudioPlayer', { title: 'Сессия 14.m4a', position: '{{position}}', duration: '3:12:00', value: '{{p10}}' });
 const recordingPage = ({ local = false, edit = false, notice = '', head } = {}) =>
-  recPhoneHead({ next: trTo(local ? 'LocalGenerating' : 'Generating'), ...head }) + notice + phonePlayer(local) + phoneTranscript({ local, edit }) + related;
+  recPhoneHead({ next: trTo(local ? 'LocalSettings' : 'Settings'), ...head }) + notice + phonePlayer(local) + related + phoneTranscript({ local, edit });
 const correctedRows = (from, editing) => from.rows.map((r, i) => i === editing.index ? { ...r, text: editing.value } : r);
 const status = k('Notice', { icon: 'check', title: 'Исправление сохранено' });
-const making = (backHref) => k('TaskProgress', { title: 'Готовим черновик рекапа',
-  description: 'Обычно до минуты. Черновик строится по сохранённым исправлениям. Транскрипт можно читать и редактировать.' },
+const making = (backHref) => k('TaskProgress', { title: 'Готовим страницу «Рекап мастера · Сессия 14»',
+  description: 'Обычно до минуты. Можно работать на любой странице KMS: мы сообщим, когда краткое содержание сохранится. Новые исправления сохранятся, но сюда не войдут.' },
 button('Отменить', { href: backHref, variant: 'secondary' }));
+const busyHead = { unavailable: true, hint: 'Краткое содержание этой записи уже готовится. Дождитесь его или отмените, чтобы запустить другое.' };
 const noAi = k('Notice', { icon: 'key', title: 'Для краткого содержания нужен доступ к AI',
   description: 'Транскрипт и исправления сохранены.' }, button('Подключить AI', { icon: 'key', variant: 'secondary', href: '#artboard-DS-Settings-Phone-RecapAI' }));
-const failed = k('Notice', { tone: 'warning', title: 'Сервис AI не ответил', description: 'Исправления в транскрипте сохранены.' },
-button('Повторить', { href: trTo('Generating'), variant: 'secondary', icon: 'refresh' }));
-const draftPhone = {
-  meta: draft.meta, parents: draft.parents, parentHint: draft.parentHint, accessOptions: draft.acc,
-  source: ['По исправленному транскрипту: ', { link: T, href: trTo('Corrected') }],
-  draftText: 'У Северной переправы отряд передал смотрителю письмо из Вейрмута и печать гильдии. Смотритель согласился провести отряд через мост на рассвете, и отряд разбил лагерь у моста.',
+const failed = k('Notice', { tone: 'warning', title: 'Страница «Рекап мастера · Сессия 14» не создана: сервис AI не ответил',
+  description: 'Исправления в транскрипте и настройки сохранены.' },
+button('Повторить', { href: trTo('Generating'), variant: 'secondary', icon: 'refresh' }) +
+button('Изменить настройки', { href: trTo('Settings'), variant: 'text' }));
+// The settings page on a phone: the same fields in one column, with the preset list in a sheet.
+const phoneSettings = (stem, label, height, { back = trTo('Corrected'), next = trTo('Generating'), list, sheetOptions, ...options } = {}) => {
+  const o = {
+    preset: 'gm', instructions: MASTER, title: 'Рекап мастера · Сессия 14', parent: 's', access: 'p',
+    parents: [{ value: 's', label: 'Сессия 14' }, { value: 'c', label: 'Хроника кампании' }, { value: 'o', label: 'Другая страница…' }],
+    parentHint: 'Предложена страница, которая ссылается на эту запись.',
+    instructionsHint: 'Если изменить текст, выбор переключится на «Свои инструкции». Сам пресет не изменится.', ...options,
+  };
+  const field = (props, error, hint) => k('Field', { ...props, ...(error ? { error } : { hint }) });
+  const body = k('PageHeader', { title: 'Краткое содержание', menu: false, access: false, meta: 'По исправленному транскрипту · обычно до минуты' }) +
+    k('PresetPicker', { label: 'Пресет инструкций', options: '{{presets}}', value: o.preset, openHref: trTo(list || 'SettingsList') }) +
+    (o.switched ? k('StatusLine', { undoLabel: 'Вернуть мой текст' }, 'Ваши правки заменены инструкциями «Рекап игрока».') : '') +
+    field({ label: 'Инструкции', kind: 'textarea', rows: 7, value: '{{instructions}}' }, o.instructionsError, o.instructionsHint) +
+    '<h2 ' + H2 + '>Новая страница</h2>' +
+    field({ label: 'Название', value: o.title }, o.titleError) +
+    field({ label: 'Сохранить под страницей', kind: 'select', value: o.parent, options: '{{parents}}' }, o.parentError, o.parentHint) +
+    field({ label: 'Кто может читать', kind: 'select', value: o.access, options: '{{accessOptions}}' }, null, 'Запись и транскрипт сохранят свой доступ.') +
+    (o.access === 'r' ? k('Notice', { icon: 'eye', title: 'Участники увидят текст раньше, чем вы его проверите',
+      description: 'AI может включить в него то, что вы не хотели показывать. Чтобы сначала проверить текст, выберите «Только вы» и откройте доступ на готовой странице.' }) : '') +
+    '<div ' + ROW + '>' + button('Создать страницу', { href: next }) + button('Отмена', { href: back, variant: 'secondary' }) + '</div>';
+  return phoneBoard('DS-Transcript-Phone-' + stem, label, height, {
+    bar: nested('Аудиозапись', back, 'К аудиозаписи'), body,
+    overlay: sheetOptions ? sheet('Пресет инструкций', trTo('Settings'),
+      k('PresetPicker', { layout: 'sheet', label: 'Пресет инструкций', options: '{{sheetPresets}}', value: o.preset }), { flush: true }) : '',
+  }, {
+    presets, instructions: o.instructions, parents: o.parents, sheetPresets: sheetOptions,
+    accessOptions: [{ value: 'p', label: 'Только вы' }, { value: 'r', label: 'Участники · могут читать' }],
+  });
 };
-const draftPage = (backHref = trTo('Corrected'), savedHref = trTo('Saved'), discardHref = trTo('DraftDiscard')) => k('PageHeader', { title: 'Черновик рекапа', meta: '{{meta}}', menu: false, access: false }) +
-  k('RecapDraft', { title: 'Северная переправа', text: '{{draftText}}', rows: '{{draftRows}}', parent: 's', parents: '{{parents}}',
-    parentHint: '{{parentHint}}', access: 'p', accessOptions: '{{accessOptions}}', source: '{{source}}',
-    saveHref: savedHref, backHref, deleteHref: discardHref });
-const recapTitle = 'Рекап · Северная переправа';
-const recapBody = k('Block', { content: '{{body}}' });
-const recap = (meta) => k('PageHeader', { title: recapTitle, menu: false, access: false, meta });
-const recapVals = {
-  body: draftPhone.draftText,
-  links: [
-    { ...saved.links[0], href: '#artboard-DS-Database-Phone-Record' },
-    { ...saved.links[1], href: '#artboard-DS-Database-Phone-Location' },
-    saved.links[2],
-  ],
-};
+const presetTargets = { own: 'SettingsCustomEmpty', core: undefined, gm: 'Settings', player: 'SettingsPlayer' };
+const sheetPresets = (list) => list.map((preset) => ({ ...preset, href: presetTargets[preset.value] ? trTo(presetTargets[preset.value]) : undefined }));
+// The message reaches the member on any page of KMS, here on a location.
+const phoneToast = (toast) => ({
+  bar: k('MobileBar', { title: 'Страница', backHref: '#artboard-DS-Database-Phone-Location', backLabel: 'К базе «Локации»' }),
+  body: k('PageHeader', { title: 'Северная переправа', menu: false, access: false, meta: 'Участники · могут читать' }) +
+    k('Block', { content: 'Каменный мост через Сизую у северной дороги. Ночью проход закрыт, ключи хранит смотритель.' }) +
+    k('Block', { kind: 'h2', content: 'Что здесь видно' }) +
+    k('Block', { content: 'Сторожка у въезда, старый лагерь на берегу и столб с объявлениями.' }) + toast,
+});
+const phoneRecaps = [
+  ...commonPhone.related,
+  { ...withRecaps[1], href: trTo('Saved') },
+  { ...withRecaps[2], href: trTo('Player') },
+];
 
 function phoneBoards() {
   const pb = (stem, title, height, parts, vals) => phoneBoard('DS-Transcript-Phone-' + stem, title, height, { bar, ...parts }, vals);
-  const draftBar = nested('Черновик рекапа', trTo('Corrected'), 'К транскрипту');
   const recapBar = nested('Страница', session, 'К сессии');
   const standaloneTitle = 'Голоса NPC · заготовки';
-  const standaloneDraft = trTo('StandaloneDraft');
-  const standaloneRecording = trTo('Standalone');
   const standaloneFacts = ['M4A', '24 мин', '22 МБ', 'Транскрипт видите вы и владелец пространства'];
-  const standaloneRecap = (destination) =>
-    k('PageHeader', { title: 'Голоса и манеры NPC', access: false, menu: false, meta: 'Доступ задан при сохранении' }) +
-    k('Notice', { icon: 'check', title: 'Рекап сохранён ' + destination }) +
-    k('Block', { content: 'Смотритель говорит негромко и делает паузы.' });
+  const standaloneOptions = {
+    back: trTo('Standalone'), title: 'Рекап мастера · ' + standaloneTitle, parent: '',
+    parents: [{ value: '', label: 'Выберите страницу' }, { value: 'root', label: 'Страницы (корень)' }, { value: 'notes', label: 'Хроника кампании' }],
+    parentHint: 'На эту запись пока не ссылается ни одна страница.',
+  };
   return [
     pb('Server', 'Транскрипт · аудио на сервере', 1041, { body: recordingPage() }, serverPhone),
     pb('Seek', 'Транскрипт · к началу реплики', 1041, { body: recordingPage() }, seekPhone),
@@ -305,86 +315,52 @@ function phoneBoards() {
       { ...localPhone, editing: editingLocal }),
     pb('LocalCorrected', 'Транскрипт без аудио · исправление сохранено', 1153, { body: recordingPage({ local: true, notice: status }) },
       { ...localPhone, rows: correctedRows(localPhone, editingLocal) }),
-    pb('Generating', 'Транскрипт · готовится рекап', 1291, { body: recordingPage({
-      notice: making(trTo('Corrected')), head: { unavailable: true, hint: 'Черновик уже готовится. Дождитесь его или отмените подготовку.' },
-    }) }, { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('LocalGenerating', 'Транскрипт без аудио · готовится рекап', 1281, { body: recordingPage({
-      local: true, notice: making(trTo('LocalCorrected')),
-      head: { unavailable: true, hint: 'Черновик уже готовится. Дождитесь его или отмените подготовку.' },
+    phoneSettings('Settings', 'Краткое содержание · настройки', 1010),
+    phoneSettings('SettingsList', 'Краткое содержание · список пресетов', 844, { sheetOptions: sheetPresets(presets) }),
+    phoneSettings('SettingsMany', 'Краткое содержание · много пресетов', 844, { sheetOptions: sheetPresets(manyPresets) }),
+    phoneSettings('SettingsCustom', 'Краткое содержание · правка пресета', 1010, { preset: 'own',
+      instructions: MASTER + '\nОтдельно выпиши обещания, которые дал отряд.', instructionsHint: 'За основу взят «Рекап мастера». Сам пресет не изменился.' }),
+    phoneSettings('SettingsCustomEmpty', 'Краткое содержание · свои инструкции', 1010, { preset: 'own', instructions: '',
+      title: 'Краткое содержание · Сессия 14', instructionsHint: 'Опишите, что включить, для кого текст и насколько он подробный.' }),
+    phoneSettings('SettingsPlayer', 'Краткое содержание · другой пресет и участники', 1325, { preset: 'player', instructions: PLAYER,
+      title: 'Рекап игрока · Сессия 14', access: 'r', switched: true }),
+    phoneSettings('LocalSettings', 'Краткое содержание · транскрипт без аудио', 1010, { back: trTo('LocalCorrected'), next: trTo('LocalGenerating') }),
+    pb('Generating', 'Транскрипт · готовится краткое содержание', 1331, { body: recordingPage({ notice: making(trTo('Corrected')), head: busyHead }) },
+      { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
+    pb('LocalGenerating', 'Транскрипт без аудио · готовится краткое содержание', 1321, { body: recordingPage({
+      local: true, notice: making(trTo('LocalCorrected')), head: busyHead,
     }) }, { ...localPhone, rows: correctedRows(localPhone, editingLocal) }),
-    pb('LocalReady', 'Транскрипт без аудио · черновик готов', 1207, { body: recordingPage({
-      local: true, head: { next: trTo('LocalDraft'), hint: 'Открыть подготовленный черновик.' },
-      notice: k('Notice', { icon: 'check', title: 'Черновик рекапа готов' }, button('Открыть черновик', { href: trTo('LocalDraft') })),
-    }) }, { ...localPhone, rows: correctedRows(localPhone, editingLocal) }),
-    pb('LocalDraft', 'Рекап · черновик из транскрипта без аудио', 958, {
-      bar: nested('Черновик рекапа', trTo('LocalCorrected'), 'К транскрипту'),
-      body: draftPage(trTo('LocalCorrected'), trTo('LocalSaved'), trTo('LocalDraftDiscard')),
-    }, { ...draftPhone, draftRows: 7, source: ['По исправленному транскрипту: ', { link: T, href: trTo('LocalCorrected') }] }),
-    pb('LocalDraftDiscard', 'Рекап · удалить черновик из транскрипта без аудио', 844, {
-      bar: nested('Черновик рекапа', trTo('LocalCorrected'), 'К транскрипту'),
-      body: draftPage(trTo('LocalCorrected'), trTo('LocalSaved'), trTo('LocalDraftDiscard')),
-      overlay: sheet('Удалить черновик?', trTo('LocalDraft'),
-        k('Notice', { tone: 'warning', title: 'Черновик будет удалён', description: 'Исправления в транскрипте сохранятся.' }) +
-        actions(button('Отменить', { href: trTo('LocalDraft'), variant: 'secondary' }),
-          button('Удалить черновик', { href: trTo('LocalDraftDeleted'), tone: 'danger' })), { role: 'alertdialog' }),
-    }, { ...draftPhone, draftRows: 7, source: ['По исправленному транскрипту: ', { link: T, href: trTo('LocalCorrected') }] }),
-    pb('LocalDraftDeleted', 'Рекап из транскрипта без аудио · черновик удалён', 1207, { body: recordingPage({
-      local: true, notice: k('Notice', { icon: 'check', title: 'Черновик удалён' }, button('Вернуть', { href: trTo('LocalDraft'), variant: 'text', icon: 'undo' })),
-    }) }, { ...localPhone, rows: correctedRows(localPhone, editingLocal) }),
-    pb('LocalSaved', 'Рекап из транскрипта без аудио · сохранён', 871, { bar: recapBar,
-      body: recap('{{meta}}') + k('Notice', { icon: 'check', title: 'Рекап сохранён под страницей «Сессия 14»',
-        description: 'Игроки могут читать рекап. Доступ к транскрипту не изменился.' }) +
-        recapBody + k('Backlinks', { title: 'Обновите вручную', items: '{{links}}' }),
-    }, { ...recapVals, meta: ['Игроки · могут читать', { text: 'Источник: ' + T, href: trTo('LocalCorrected') }] }),
-    pb('Ready', 'Транскрипт · черновик готов', 1217, { body: recordingPage({
-      head: { next: trTo('Draft'), hint: 'Открыть подготовленный черновик.' },
-      notice: k('Notice', { icon: 'check', title: 'Черновик рекапа готов' }, button('Открыть черновик', { href: trTo('Draft') })),
-    }) }, { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('NoAI', 'Транскрипт · нет доступа к AI', 1240, { body: recordingPage({ notice: noAi, head: { unavailable: true, hint: noAiHint } }) },
+    pb('Toast', 'Страница · краткое содержание сохранено', 844, phoneToast(k('Toast', { actionLabel: 'Открыть', actionHref: trTo('Saved') },
+      'Краткое содержание записи «' + T + '» сохранено')), {}),
+    pb('ToastFailed', 'Страница · краткое содержание не создано', 844, phoneToast(k('Toast', { tone: 'warning', actionLabel: 'К записи', actionHref: trTo('Retry') },
+      'Краткое содержание записи «' + T + '» не создано: сервис AI не ответил')), {}),
+    pb('Recaps', 'Транскрипт · два кратких содержания', 1194, { body: recordingPage() },
+      { ...serverPhone, rows: correctedRows(serverPhone, editingServer), related: phoneRecaps }),
+    pb('NoAI', 'Транскрипт · нет доступа к AI', 1260, { body: recordingPage({ notice: noAi, head: { unavailable: true, hint: noAiHint } }) },
       { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
     pb('AIRestored', 'Транскрипт · AI подключён', 1207, { body: recordingPage({ notice: k('Notice', {
       icon: 'check', title: 'Доступ к AI настроен', description: 'Можно подготовить краткое содержание по сохранённым исправлениям.',
     }) }) }, { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('Retry', 'Транскрипт · сбой подготовки рекапа', 1240, { body: recordingPage({ notice: failed }) },
+    pb('Retry', 'Транскрипт · краткое содержание не создано', 1281, { body: recordingPage({ notice: failed }) },
       { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('Draft', 'Рекап · проверка черновика', 958, { bar: draftBar, body: draftPage() }, { ...draftPhone, draftRows: 7 }),
-    pb('DraftDiscard', 'Рекап · удалить черновик', 844, { bar: draftBar, body: draftPage(),
-      overlay: sheet('Удалить черновик?', trTo('Draft'),
-        k('Notice', { tone: 'warning', title: 'Черновик будет удалён', description: 'Исправления в транскрипте сохранятся.' }) +
-        actions(button('Отменить', { href: trTo('Draft'), variant: 'secondary' }), button('Удалить черновик', { href: trTo('DraftDeleted'), tone: 'danger' })),
-      { role: 'alertdialog' }),
-    }, { ...draftPhone, draftRows: 7 }),
-    pb('DraftDeleted', 'Рекап · черновик удалён', 1217, { body: recordingPage({ notice: k('Notice', {
-      icon: 'check', title: 'Черновик удалён',
-    }, button('Вернуть', { href: trTo('Draft'), variant: 'text', icon: 'undo' })) }) }, { ...serverPhone, rows: correctedRows(serverPhone, editingServer) }),
-    pb('Saved', 'Рекап · сохранённая страница', 871, { bar: recapBar,
-      body: recap('{{meta}}') +
-        k('Notice', { icon: 'check', title: 'Рекап сохранён под страницей «Сессия 14»',
-          description: 'Игроки могут читать рекап. Доступ к аудиозаписи и транскрипту не изменился.' }) +
-        recapBody + k('Backlinks', { title: 'Обновите вручную', items: '{{links}}' }),
-    }, { ...recapVals, meta: ['Игроки · могут читать', { text: 'Источник: ' + T, href: trTo('Corrected') }] }),
+    pb('Saved', 'Рекап мастера · сохранённая страница', 871, { bar: recapBar,
+      body: k('PageHeader', { title: 'Рекап мастера\u00a0· Сессия\u00a014', menu: false, access: false, meta: '{{meta}}' }) +
+        k('Block', { content: '{{body}}' }) + k('Block', { kind: 'h2', content: 'Обновите вручную' }) +
+        '<sc-for list="{{updates}}" as="item">' + k('Block', { kind: 'h3', content: '{{item.heading}}' }) + k('Block', { content: '{{item.text}}' }) + '</sc-for>',
+    }, { body: saved.body, meta: ['Только вы', 'создана AI', { text: 'Источник: ' + T, href: trTo('Recaps') }],
+      updates: saved.updates.map((item, i) => ({ ...item, heading: [{ ...item.heading[0],
+        href: ['#artboard-DS-Database-Phone-Record', '#artboard-DS-Database-Phone-Location', '#'][i] }] })) }),
     pb('Standalone', 'Транскрипт · из библиотеки', 844, { body:
       k('PageHeader', { title: standaloneTitle, meta: '{{meta}}', access: false, menu: false }) +
-      button('Краткое содержание', { icon: 'list', href: standaloneDraft, hint: PHONE_HINT }) +
+      button('Краткое содержание', { icon: 'list', href: trTo('StandaloneSettings'), hint: HINT }) +
       k('AudioPlayer', { title: 'Голоса NPC.m4a', position: '00:02:10', duration: '00:24:00', value: '{{progress}}' }) +
-      phoneTranscript() + k('Backlinks', { title: 'Связанные страницы', items: '{{related}}', emptyText: 'На эту аудиозапись пока нет ссылок.' }),
+      k('Backlinks', { title: 'Связанные страницы', items: '{{related}}', emptyText: 'На эту аудиозапись пока нет ссылок.' }) + phoneTranscript(),
     }, { meta: standaloneFacts, rows: [{ time: '00:02:10', speaker: 'Вика', text: 'Для смотрителя говорю негромко, с паузами.' }], progress: 9, related: [] }),
-    pb('StandaloneDraft', 'Рекап · выбор страницы для файла из библиотеки', 844, {
-      bar: nested('Черновик рекапа', standaloneRecording, 'К транскрипту'),
-      body: k('PageHeader', { title: 'Черновик рекапа', access: false, menu: false }) +
-        k('RecapDraft', { title: 'Голоса и манеры NPC', text: '{{draftText}}', parent: '', parents: '{{parents}}',
-          parentHint: 'На аудиозапись пока нет ссылок. Выберите страницу или сохраните рекап в корне.',
-          access: 'g', accessOptions: '{{access}}', saveByParent: '{{destinations}}', backHref: standaloneRecording }),
-    }, {
-      draftText: 'Смотритель говорит негромко и делает паузы.', access: draft.acc,
-      destinations: { root: trTo('StandaloneSaved'), notes: trTo('StandaloneSavedNotes') },
-      parents: [{ value: '', label: 'Выберите страницу' }, { value: 'root', label: 'Страницы (корень)' }, { value: 'notes', label: 'Хроника кампании' }],
-    }),
-    pb('StandaloneSaved', 'Рекап · сохранён в корне', 844, { body: standaloneRecap('в «Страницах»') }, {}),
-    pb('StandaloneSavedNotes', 'Рекап · сохранён в хронике', 844, {
-      body: standaloneRecap('под страницей «Хроника кампании»'),
-    }, {}),
-    pb('Player', 'Рекап · страница игрока', 844, { body: recap('Страница') + recapBody, bar: nested('Страница', '#artboard-DS-Session-Phone-Player', 'К сессии') }, { body: recapVals.body }),
+    phoneSettings('StandaloneSettings', 'Краткое содержание · запись без связанных страниц', 1010, { ...standaloneOptions, next: trTo('StandaloneErrors') }),
+    phoneSettings('StandaloneErrors', 'Краткое содержание · не хватает данных', 1036, { ...standaloneOptions, next: trTo('StandaloneErrors'),
+      preset: 'own', instructions: '', instructionsError: 'Введите инструкции или выберите готовый пресет.',
+      title: '', titleError: 'Введите название страницы.', parentError: 'Выберите страницу, под которой сохранить краткое содержание.' }),
+    pb('Player', 'Рекап · страница игрока', 844, { body: k('PageHeader', { title: 'Рекап игрока\u00a0· Сессия\u00a014', menu: false, access: false, meta: 'Страница' }) + k('Block', { content: '{{body}}' }), bar: nested('Страница', '#artboard-DS-Session-Phone-Player', 'К сессии') }, { body: 'Отряд добрался до Северной переправы и передал смотрителю письмо из Вейрмута. На рассвете он проведёт отряд через мост, а пока лагерь разбит у воды.' }),
   ];
 }
 

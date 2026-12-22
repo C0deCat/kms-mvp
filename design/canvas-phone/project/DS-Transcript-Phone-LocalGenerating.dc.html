@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Транскрипт без аудио · готовится рекап</title>
+<title>Транскрипт без аудио · готовится краткое содержание</title>
 <script src="./support.js">
 </script>
 <link rel="stylesheet" href="ds/kms/tokens.css">
@@ -25,23 +25,24 @@ body{margin:0;background:var(--ground)}
   <div style="display: flex; flex-direction: column; gap: 20px">
     <x-import component-from-global-scope="Kms.PageHeader" title="Сессия 14 · аудиозапись" meta="{{meta}}" menu="{{no}}" access="{{no}}"></x-import>
 
-    <x-import component-from-global-scope="Kms.Button" icon="list" hint="Черновик уже готовится. Дождитесь его или отмените подготовку." unavailable="{{yes}}">Краткое содержание</x-import>
+    <x-import component-from-global-scope="Kms.Button" icon="list" hint="Краткое содержание этой записи уже готовится. Дождитесь его или отмените, чтобы запустить другое." unavailable="{{yes}}">Краткое содержание</x-import>
 
-    <x-import component-from-global-scope="Kms.TaskProgress" title="Готовим черновик рекапа" description="Обычно до минуты. Черновик строится по сохранённым исправлениям. Транскрипт можно читать и редактировать.">
+    <x-import component-from-global-scope="Kms.TaskProgress" title="Готовим страницу «Рекап мастера · Сессия 14»" description="Обычно до минуты. Можно работать на любой странице KMS: мы сообщим, когда краткое содержание сохранится. Новые исправления сохранятся, но сюда не войдут.">
     <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-Transcript-Phone-LocalCorrected" variant="secondary">Отменить</x-import>
 </x-import>
 
     <x-import component-from-global-scope="Kms.Notice" icon="monitor" title="На телефоне доступен транскрипт" description="Аудио хранится на ПК Вики. Прослушать запись можно на том компьютере."></x-import>
+    <x-import component-from-global-scope="Kms.Backlinks" title="Связанные страницы" items="{{related}}"></x-import>
 <section aria-labelledby="phone-transcript" style="display: flex; flex-direction: column; gap: 12px"><h2 id="phone-transcript" style="margin: 0; font: 600 19px/1.3 var(--font-serif)">Транскрипт</h2>
     <x-import component-from-global-scope="Kms.TranscriptTable" layout="phone" seek="{{no}}" rows="{{rows}}"></x-import>
-</section>    <x-import component-from-global-scope="Kms.Backlinks" title="Связанные страницы" items="{{related}}"></x-import>
+</section>
   </div>
   </main>
   </div>
 </div>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1281}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1321}}'>
 class Component extends DCLogic {
   renderVals() {
     return {

@@ -54,10 +54,11 @@ Open questions: none. The user confirmed the assumptions behind RC-4, RC-9, RC-1
 - 2026-12-22. Collected the requirements and agreed this record with the user.
 - 2026-12-22. Built the `Toast` component and 9 new or rebuilt desktop boards. See the [fourth iteration](../../design/iterations/2026-12-01-transcript-recap.md#fourth-iteration-recaps-from-instructions).
 - 2026-12-22. Replaced the preset cards with the `PresetPicker` component and added four settings boards.
+- 2026-12-22. Rebuilt the phone boards without the draft step, with the preset list in a sheet.
 
 ## Current State
 
-Branch `main`. Latest verified commit `e8a237c`. The desktop boards have the preset list and «Свои инструкции» after the user's first feedback, and pass the local checks. The user has not reviewed this version. The phone boards still show the draft step, and the prototype is unchanged.
+Branch `main`. Latest verified commit `baa749d`. The desktop and phone boards follow ADR 0085 and pass the local checks. The independent review and dialogue acceptance are next. The prototype is unchanged.
 
 ## Decision Log
 
@@ -66,8 +67,8 @@ Branch `main`. Latest verified commit `e8a237c`. The desktop boards have the pre
 - 2026-12-22. The user chose: private by default with a choice, «Обновите вручную» only in the GM preset, page duplication later, instruction edits for one run, one core preset, a prefilled title field, and one run at a time ([ADR 0085](../../decisions/0085-recaps-as-linked-pages.md)).
 - 2026-12-22. US-58 describes a dialog. The user's later request for a page takes precedence.
 - 2026-12-22. Scope change by the user after seeing the boards: a preset list instead of cards, and «Свои инструкции». Changed RC-3 and RC-4, added RC-23 to RC-26. Empty instructions no longer run, because the core preset covers the neutral summary.
-- 2026-12-22. Missed obligation, found by the user: the access option and warning said «Игроки», against ADR 0005. Added RC-27 and corrected RC-7 and the desktop boards. The phone boards and `recording.tsx` follow with their own steps, and then the phrases join the Avoid column of the glossary. Other screens are F-65.
+- 2026-12-22. Missed obligation, found by the user: the access option and warning said «Игроки», against ADR 0005. Added RC-27 and corrected RC-7 and the desktop boards. The phone boards followed, and the phrases joined the Avoid column of the glossary. `recording.tsx` changes with the prototype. Other screens are F-65.
 
 ## Next Step
 
-Show the updated settings boards to the user. After their feedback, redesign the phone boards, then run the independent review and the dialogue acceptance.
+Run the independent review of both canvases, fix its findings, then run the dialogue acceptance. After that, build the flow in the prototype.

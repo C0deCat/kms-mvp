@@ -23,7 +23,7 @@ body{margin:0;background:var(--ground)}
     <x-import component-from-global-scope="Kms.MobileBar" title="Страница" back-href="#artboard-DS-Session-Phone-Player" back-label="К сессии" more="{{no}}"></x-import>
   <main style="flex: 1 0 auto; box-sizing: border-box; padding: 20px 16px 40px">
   <div style="display: flex; flex-direction: column; gap: 20px">
-    <x-import component-from-global-scope="Kms.PageHeader" title="Рекап · Северная переправа" menu="{{no}}" access="{{no}}" meta="Страница"></x-import>
+    <x-import component-from-global-scope="Kms.PageHeader" title="Рекап игрока · Сессия 14" menu="{{no}}" access="{{no}}" meta="Страница"></x-import>
 
     <x-import component-from-global-scope="Kms.Block" content="{{body}}"></x-import>
   </div>
@@ -38,7 +38,7 @@ class Component extends DCLogic {
     return {
       "yes": true,
       "no": false,
-      "body": "У Северной переправы отряд передал смотрителю письмо из Вейрмута и печать гильдии. Смотритель согласился провести отряд через мост на рассвете, и отряд разбил лагерь у моста."
+      "body": "Отряд добрался до Северной переправы и передал смотрителю письмо из Вейрмута. На рассвете он проведёт отряд через мост, а пока лагерь разбит у воды."
     };
   }
 }
