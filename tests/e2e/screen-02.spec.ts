@@ -112,8 +112,6 @@ test('S02-B2 reading can be cancelled without writes and Back keeps the mapping 
   await openWizard(page);
   await readArchive(page);
   await expect(page.getByText('В пространство пока ничего не записано: отмена ничего не изменит.')).toBeVisible();
-  await page.screenshot({ path: info.outputPath('s02-reading.png') });
-  await axe();
   await page.getByRole('button', { name: 'Отменить' }).click();
   await expect(check(page)).toBeFocused();
   await expect(page.getByText('Вейрмут.zip', { exact: true })).toBeVisible();
@@ -124,6 +122,10 @@ test('S02-B2 reading can be cancelled without writes and Back keeps the mapping 
 
   await openWizard(page);
   await readArchive(page);
+  // Reading ends by itself, so the slower checks of this state come after the cancel.
+  await expect(page.getByText('Читаем Вейрмут.zip')).toBeVisible();
+  await page.screenshot({ path: info.outputPath('s02-reading.png') });
+  await axe();
   const faction = page.getByLabel('Свойство для «Фракция»');
   await faction.selectOption('text');
   await page.getByRole('button', { name: 'Назад' }).click();

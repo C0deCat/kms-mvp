@@ -66,7 +66,7 @@ Open questions: none. The user chose all 41 cases and the defect rule on 2026-12
 
 ## Current State
 
-Branch `main`. Latest verified commit `c490ea1`; this batch is verified by the runs below. 38 of 41 cases pass in Chromium and Firefox. B-24-01 moved to C (F-64). B-12-01 and B-27-01 are written but await a service run, because Docker Desktop is not running. The full desktop suite gave 446 passed, 2 skipped and 3 failed. The three failures were B tests that reloaded before a save finished or pressed Enter before the insert menu filtered. They now wait for the save response or click the menu item, and pass on repeated runs.
+Branch `main`. Latest verified commit `c490ea1`; this batch is verified by the runs below. 39 of 41 cases pass in Chromium and Firefox. B-24-01 moved to C (F-64) and passes since the [recaps plan](2026-12-22-recaps-as-linked-pages.md). B-12-01 and B-27-01 are written but await a service run, because Docker Desktop is not running. The full desktop suite gave 446 passed, 2 skipped and 3 failed. The three failures were B tests that reloaded before a save finished or pressed Enter before the insert menu filtered. They now wait for the save response or click the menu item, and pass on repeated runs.
 
 ## Decision Log
 

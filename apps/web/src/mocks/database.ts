@@ -43,6 +43,7 @@ export function resetDatabase() {
       {
         notes: undefined,
         files: undefined,
+        messages: undefined,
         folders: undefined,
         helpers: undefined,
         uploads: undefined,

@@ -49,7 +49,8 @@ export async function startAudio(page: Page, route: 'server' | 'local' = 'server
   await page.waitForURL(/\/file\//);
 }
 export async function finishAudio(page: Page) {
-  await page.clock.setSystemTime(new Date(Date.now() + 18_000));
+  // From the page's own time, so a second recording in one test finishes as well.
+  await page.clock.setSystemTime(new Date((await page.evaluate(() => Date.now())) + 18_000));
   await expect(page.getByRole('table', { name: 'Транскрипт' })).toBeVisible();
 }
 export async function pairHelper(page: Page) {

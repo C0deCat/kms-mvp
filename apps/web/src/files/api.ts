@@ -4,6 +4,8 @@ export const libraryPath = (workspace: string) =>
   '/workspaces/' + encodeURIComponent(workspace) + '/library';
 export const recordingPath = (workspace: string, file: string) =>
   '/w/' + encodeURIComponent(workspace) + '/file/' + encodeURIComponent(file);
+export const recapSettingsPath = (workspace: string, file: string) =>
+  recordingPath(workspace, file) + '/summary';
 export const fileSize = (bytes: number) =>
   bytes && bytes < 1024
     ? bytes + ' Б'

@@ -700,24 +700,28 @@ test('S05-B17 a linked page opens and Back returns to the library with the panel
   await expect(peek(page)).toBeVisible();
 });
 
-test('S05-B12 the panel shows the meta and its sections in order', async ({ page }) => {
-  await page.goto(library('maps-files', 'owner,library', '&file=coast-map'));
-  await expect(peek(page).locator('.kms-peek__meta')).toHaveText(
-    'Изображение PNG · 4096 × 3072 · 12 МБ · загрузила Вика 28 нояб.',
-  );
-  await expect(peek(page).locator('.kms-peek__heading')).toHaveText([
-    'Текст для поиска',
-    'Связанные страницы',
-    'Доступ',
-  ]);
-  await expect(peek(page)).toContainText('Мир Вейрмута — прикреплён к странице');
-  await expect(peek(page).locator('.kms-peek__access')).toContainText('Вы и Аня');
-  await expect(peek(page)).toContainText(
-    'Задан для этого файла вместо доступа папки «Карты» (все участники).',
-  );
-  await page.goto(library('rules-files', 'owner,library', '&file=pdf-rest'));
-  await expect(peek(page).locator('.kms-peek__meta')).toHaveText('PDF · 384 страницы · 46 МБ');
-  await expect(peek(page)).toContainText('Домашние правила — цитата, с. 181');
+test.describe('dates in a fixed time zone', () => {
+  // The upload date is shown in the member's time zone, so the test fixes one.
+  test.use({ timezoneId: 'Europe/Moscow' });
+  test('S05-B12 the panel shows the meta and its sections in order', async ({ page }) => {
+    await page.goto(library('maps-files', 'owner,library', '&file=coast-map'));
+    await expect(peek(page).locator('.kms-peek__meta')).toHaveText(
+      'Изображение PNG · 4096 × 3072 · 12 МБ · загрузила Вика 28 нояб.',
+    );
+    await expect(peek(page).locator('.kms-peek__heading')).toHaveText([
+      'Текст для поиска',
+      'Связанные страницы',
+      'Доступ',
+    ]);
+    await expect(peek(page)).toContainText('Мир Вейрмута — прикреплён к странице');
+    await expect(peek(page).locator('.kms-peek__access')).toContainText('Вы и Аня');
+    await expect(peek(page)).toContainText(
+      'Задан для этого файла вместо доступа папки «Карты» (все участники).',
+    );
+    await page.goto(library('rules-files', 'owner,library', '&file=pdf-rest'));
+    await expect(peek(page).locator('.kms-peek__meta')).toHaveText('PDF · 384 страницы · 46 МБ');
+    await expect(peek(page)).toContainText('Домашние правила — цитата, с. 181');
+  });
 });
 
 test('S05-B21 every Files state passes axe', async ({ page, axe }) => {

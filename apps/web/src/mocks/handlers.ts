@@ -1193,6 +1193,32 @@ export const handlers = [
       );
     });
   }),
+  http.get('/api/messages', ({ request }) =>
+    run(request, (db, account) => {
+      if (!account) return signInRequired();
+      const member = (id: string) => {
+        const membership = db.workspaces[id]?.memberships[account];
+        return !!membership && !membership.revoked;
+      };
+      return HttpResponse.json({
+        running: Object.values(db.files ?? {}).some(
+          (file) => file.recap?.state === 'running' && file.recap.by === account,
+        ),
+        messages: (db.messages ?? [])
+          .filter((message) => message.account === account && member(message.workspace))
+          .map(({ account: _account, ...message }) => message),
+      });
+    }),
+  ),
+  http.delete('/api/messages/:id', ({ request, params }) =>
+    run(request, (db, account) => {
+      if (!account) return signInRequired();
+      db.messages = db.messages?.filter(
+        (message) => message.id !== params.id || message.account !== account,
+      );
+      return new HttpResponse(null, { status: 204 });
+    }),
+  ),
   http.get('/api/helper', ({ request }) =>
     run(request, (db, account, flags) => {
       if (!account) return signInRequired();

@@ -666,17 +666,18 @@ test(
       [0.6, 'Торговцы на рассвете', 'Северная переправа'],
       [0.95, 'Гильдейский обход', 'Гильдия паромщиков'],
     ] as const) {
-      // Fix Math.random only for this draw.
+      // Fix Math.random for the whole draw: a background request may also take a number.
       await page.evaluate((value) => {
-        const original = Math.random;
-        Math.random = () => {
-          Math.random = original;
-          return value;
-        };
+        const target = window as unknown as { originalRandom?: () => number };
+        target.originalRandom ??= Math.random;
+        Math.random = () => value;
       }, random);
       await draw.click();
       await expect(page.getByText('Выпало: ' + result)).toBeVisible();
       await expect(peek(page, card)).toBeVisible();
+      await page.evaluate(() => {
+        Math.random = (window as unknown as { originalRandom: () => number }).originalRandom;
+      });
       await page.getByRole('button', { name: 'Закрыть боковой просмотр' }).click();
     }
   },

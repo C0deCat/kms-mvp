@@ -3,6 +3,7 @@ import { EmptyState, Root } from '@kms/ui';
 import { GooglePopup } from './auth/google';
 import { InvitationScreen } from './auth/screens';
 import { readSearch } from './discovery/location';
+import { MemberMessages } from './files/messages';
 import { ScenarioPanel } from './scenario-panel';
 import { WorkspaceIndex, WorkspaceScreen } from './workspace/screens';
 
@@ -10,6 +11,7 @@ const root = createRootRoute({
   component: () => (
     <Root>
       <Outlet />
+      <MemberMessages />
       <ScenarioPanel />
     </Root>
   ),
@@ -107,6 +109,22 @@ const recording = createRoute({
   },
 });
 
+const recapSettings = createRoute({
+  getParentRoute: () => root,
+  path: '/w/$workspaceId/file/$fileId/summary',
+  validateSearch: (raw) => ({ repeat: raw.repeat ? 1 : undefined }),
+  component: () => {
+    const { workspaceId, fileId } = recapSettings.useParams();
+    const { repeat } = recapSettings.useSearch() as { repeat?: number };
+    return (
+      <WorkspaceScreen
+        id={workspaceId}
+        view={{ kind: 'recording', fileId, summary: true, repeat: !!repeat }}
+      />
+    );
+  },
+});
+
 const importRoute = createRoute({
   getParentRoute: () => root,
   path: '/w/$workspaceId/import',
@@ -119,5 +137,5 @@ const importRoute = createRoute({
 });
 
 export const router = createRouter({
-  routeTree: root.addChildren([index, google, invite, workspace, material, board, search, pdf, recording, importRoute]),
+  routeTree: root.addChildren([index, google, invite, workspace, material, board, search, pdf, recording, recapSettings, importRoute]),
 });

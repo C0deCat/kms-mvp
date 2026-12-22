@@ -74,15 +74,26 @@ export function BlockContent({
         />
       );
     }
-    case 'link':
+    case 'link': {
+      // A record opens as a card in its database.
+      const record = data.records.find((entry) => 'record:' + entry.id === item.target);
       return item.target ? (
-        <a href={address(materialPath(workspace.id, item.target))}>{item.text}</a>
+        <a
+          href={
+            record
+              ? address(materialPath(workspace.id, record.database)) + '#record-' + record.id
+              : address(materialPath(workspace.id, item.target))
+          }
+        >
+          {item.text}
+        </a>
       ) : (
         <span>
           {item.text}
           {item.deleted && <span className="kms-note"> · Страница удалена</span>}
         </span>
       );
+    }
     case 'quote': {
       const url =
         item.unavailable || !item.target

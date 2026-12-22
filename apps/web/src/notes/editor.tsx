@@ -13,6 +13,7 @@ import { z } from 'zod';
 import { Attachment, Backlinks, BlockMenu, Button, Icon, PageHeader } from '@kms/ui';
 import type { ApiFailure, Note, NoteBlock, Workspace } from '@kms/contracts';
 import { getAccount, request, requestAttachment } from '../api';
+import { recordingPath } from '../files/api';
 import { address } from '../scenarios';
 import { materialPath } from '../workspace/home';
 import { homePath } from '../workspace/switcher';
@@ -1064,6 +1065,19 @@ export function NoteEditor({
           onTitleCommit={data.session !== undefined ? undefined : (next) => void rename(next)}
           access={false}
           menu={false}
+          meta={
+            data.generated && [
+              'Создана AI',
+              ...(data.generated.recording
+                ? [
+                    {
+                      text: 'Источник: ' + data.generated.recording.title,
+                      href: address(recordingPath(workspace.id, data.generated.recording.id)),
+                    },
+                  ]
+                : []),
+            ]
+          }
           save={editable && !save.error ? save.state : undefined}
           breadcrumbs={[
             { text: workspace.name, href: address(homePath(workspace.id)) },

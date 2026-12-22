@@ -43,7 +43,7 @@ export function Toast(props: ToastProps) {
         strokeWidth={1.8}
         className={'kms-toast__icon'}
       />
-      <p className={'kms-toast__text'} role={'status'}>
+      <p className={'kms-toast__text'} role={props.live === false ? undefined : 'status'}>
         {props.children}
       </p>
       {props.actionLabel ? (

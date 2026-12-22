@@ -3,7 +3,7 @@ import { accountId, type AccountId, type ApiFailure } from '@kms/contracts';
 import { parseScenario } from '../scenarios';
 import { coastMap } from './coast-map';
 import { transaction } from './database';
-import { addLibrary, helperFor } from './files';
+import { addLibrary, helperFor, settleRecaps } from './files';
 import { personalNote } from './notes';
 import { bookPolicy } from './discovery';
 import { aiAvailable } from './settings';
@@ -83,6 +83,7 @@ export function run(
     }
     if (account === 'anya' && flags.has('reader')) campaign.memberships.anya ??= { role: 'member' };
     if (campaign.memberships.boris) personalNote(campaign);
+    settleRecaps(db);
     return action(db, account, flags);
   });
 }

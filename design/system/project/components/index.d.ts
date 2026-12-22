@@ -385,8 +385,10 @@ export interface ToastProps {
   tone?: 'info' | 'warning';
   actionLabel?: string;
   actionHref?: string;
-  onAction?: () => void;
+  onAction?: React.MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
   onClose?: () => void;
+  /** False when the page wraps it in its own live region that exists before the message. */
+  live?: boolean;
   /** Milliseconds before it closes itself. Without it the message stays until closed. */
   duration?: number;
 }

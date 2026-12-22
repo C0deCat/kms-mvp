@@ -13,6 +13,31 @@ export const relatedPage = z.object({
   reason: z.string().optional(),
   /** How the file appears on the page, for example «цитата, с. 181». */
   context: z.string().optional(),
+  /** A summary made from this recording (ADR 0085). */
+  recap: z.boolean().optional(),
+});
+/** What a summary is made from and where it goes. An edited preset is sent as «own» (ADR 0085). */
+export const recapSettings = z.object({
+  preset: z.enum(['own', 'core', 'gm', 'player']),
+  instructions: z.string().trim().min(1).max(20000),
+  title: z.string().trim().min(1).max(200),
+  parent: z.string().min(1),
+  access: fileAccess,
+});
+/** The result of background work, for the member who started it. */
+export const memberMessage = z.object({
+  id: z.string(),
+  workspace: z.string(),
+  file: z.string(),
+  name: z.string(),
+  /** The saved page. Without it the run failed. */
+  page: z.string().optional(),
+  cause: z.enum(['ai', 'save']).optional(),
+});
+export const memberMessages = z.object({
+  /** Work is still running, so a message may follow. */
+  running: z.boolean(),
+  messages: z.array(memberMessage),
 });
 /** A folder level: editors upload and link in the folder. */
 export const folderLevel = z.enum(['edit', 'read', 'private']);
@@ -83,12 +108,9 @@ export const libraryItem = z.object({
   processor: z.string().optional(),
   recap: z
     .object({
-      state: z.enum(['running', 'draft', 'error', 'saved', 'deleted']),
-      text: z.string().optional(),
-      page: z.string().optional(),
-      parent: z.string().optional(),
-      access: fileAccess.optional(),
-      undoUntil: z.number().optional(),
+      state: z.enum(['running', 'error']),
+      cause: z.enum(['ai', 'save']).optional(),
+      settings: recapSettings,
     })
     .optional(),
 });
@@ -148,21 +170,9 @@ export const fileChange = z.discriminatedUnion('action', [
     seconds: z.number().nonnegative(),
     text: z.string().trim().min(1).max(10000),
   }),
-  z.object({ action: z.literal('summarize') }),
+  z.object({ action: z.literal('summarize'), settings: recapSettings }),
+  z.object({ action: z.literal('retry-summary') }),
   z.object({ action: z.literal('cancel-summary') }),
-  z.object({
-    action: z.literal('delete-draft'),
-    text: z.string().max(100000),
-    parent: z.string().optional(),
-    access: fileAccess,
-  }),
-  z.object({ action: z.literal('undo-draft') }),
-  z.object({
-    action: z.literal('save-recap'),
-    text: z.string().trim().min(1).max(100000),
-    parent: z.string(),
-    access: fileAccess,
-  }),
 ]);
 export const folderChange = z.object({
   id: z.string(),
@@ -179,6 +189,8 @@ export const helperChange = z.discriminatedUnion('action', [
   z.object({ action: z.literal('disconnect') }),
   z.object({ action: z.literal('online'), online: z.boolean() }),
 ]);
+export type RecapSettings = z.infer<typeof recapSettings>;
+export type MemberMessage = z.infer<typeof memberMessage>;
 export type LibraryItem = z.infer<typeof libraryItem>;
 export type FileKind = z.infer<typeof fileKind>;
 export type FileAccess = z.infer<typeof fileAccess>;

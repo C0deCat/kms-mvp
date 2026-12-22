@@ -157,6 +157,10 @@ export const note = z.object({
   members: z.array(pageMember),
   updated: z.number(),
   session: z.number().optional(),
+  /** AI created the page from a recording. The recording is named only for members who may open it. */
+  generated: z
+    .object({ recording: z.object({ id: z.string(), title: z.string() }).optional() })
+    .optional(),
   records: z.array(noteRecord),
   resources: fieldResources.optional(),
   /** Columns of databases created by an import, by database id (ADR 0070). */

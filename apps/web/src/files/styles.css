@@ -206,3 +206,24 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
 }
+
+.file-recap-form,
+.file-recap-page {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.file-recap-form {
+  gap: 24px;
+}
+.file-recap-page h2 {
+  margin: 0;
+}
+.file-recap-place {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 16px;
+}
+.file-recap-page > [role='status']:empty {
+  display: none;
+}

@@ -207,8 +207,7 @@ export function PresetPicker(props: PresetPickerProps) {
           className: 'kms-preset__trigger',
           'aria-haspopup': elsewhere ? 'dialog' : 'listbox',
           'aria-expanded': elsewhere ? undefined : open,
-          'aria-labelledby': id + '-l ' + id + '-v',
-          'aria-describedby': selected?.description ? id + '-d' : undefined,
+          'aria-labelledby': id + '-l ' + id + '-v' + (selected?.description ? ' ' + id + '-d' : ''),
           onClick: () => (elsewhere ? props.onOpen?.() : open ? hide() : show()),
           onKeyDown: (event: React.KeyboardEvent) => {
             if (!elsewhere && !open && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
@@ -220,7 +219,7 @@ export function PresetPicker(props: PresetPickerProps) {
         <span className={'kms-preset__text'}>
           <span id={id + '-v'} className={'kms-preset__title'}>
             {selected?.title || 'Выберите пресет'}
-          </span>
+          </span>{' '}
           {selected?.description ? (
             <span id={id + '-d'} className={'kms-preset__desc'}>
               {selected.description}

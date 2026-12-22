@@ -149,4 +149,25 @@ The registry items are S11-B9 to S11-B15 in the [specified behaviors](../../prot
 
 ### Verdict
 
-Accepted on the boards. No open findings in this scope. The behavior above is verified with the prototype, where F-64 also closes.
+Accepted on the boards. No open findings in this scope. The behavior above is verified in the [prototype acceptance](#prototype-acceptance-of-the-fourth-iteration).
+
+### Prototype Acceptance of the Fourth Iteration
+
+The baseline is the accepted boards of `b5d6936`. The prototype was compared with them at 1440 px in Chromium, as the GM of the campaign, with captures from the `S11-B9` to `S11-B15` tests: `DS-Transcript-Settings`, `SettingsList`, `SettingsPlayer`, `SettingsErrors`, `Generating`, `Retry`, `Toast`, `ToastFailed`, `Recaps` and `Saved`. The agent that built the prototype made the comparison. There was no independent review of the prototype.
+
+Departures from the boards:
+
+- The names under «Обновите вручную» are link blocks, not linked headings: F-66.
+- With no page to save under, the parent field explains it but offers no way out: F-67.
+- A member without the owner role starts with «Рекап игрока» instead of «Рекап мастера». The boards show only the GM.
+- The missing AI access keeps the earlier prototype copy and button, checked by MVP-14.
+
+Found and fixed during the check:
+
+- A recap opened to members named hidden NPCs under «Обновите вручную». Generated blocks that point at a page the member cannot open are now left out of the member's response.
+- Links to records in a page led to «Материал недоступен». They now open the record card.
+- The accessible name of `PresetPicker` left out the visible description.
+
+The [acceptance matrix](../../prototype/acceptance-matrix.md) records the result of every registry item in Chromium and Firefox. The final full run gave 468 passed and 2 failed: S02-B2 and MVP-8 raced the mock service. Both tests were corrected, passed five repeats, and their rerun replaces the two results in the matrix. Axe runs in Chromium only.
+
+**Verdict: Accepted with open findings F-66 and F-67.** The prototype status stays Partial until they close.

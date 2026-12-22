@@ -1916,7 +1916,7 @@
           className: "kms-toast__icon"
         }
       ),
-      /* @__PURE__ */ h("p", { className: "kms-toast__text", role: "status" }, props.children),
+      /* @__PURE__ */ h("p", { className: "kms-toast__text", role: props.live === false ? void 0 : "status" }, props.children),
       props.actionLabel ? /* @__PURE__ */ h(Button, { variant: "text", href: props.actionHref, onClick: props.onAction }, props.actionLabel) : null,
       /* @__PURE__ */ h(
         Button,
@@ -2090,8 +2090,7 @@
           className: "kms-preset__trigger",
           "aria-haspopup": elsewhere ? "dialog" : "listbox",
           "aria-expanded": elsewhere ? void 0 : open,
-          "aria-labelledby": id + "-l " + id + "-v",
-          "aria-describedby": selected?.description ? id + "-d" : void 0,
+          "aria-labelledby": id + "-l " + id + "-v" + (selected?.description ? " " + id + "-d" : ""),
           onClick: () => elsewhere ? props.onOpen?.() : open ? hide() : show(),
           onKeyDown: (event) => {
             if (!elsewhere && !open && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
@@ -2100,7 +2099,7 @@
             }
           }
         },
-        /* @__PURE__ */ h("span", { className: "kms-preset__text" }, /* @__PURE__ */ h("span", { id: id + "-v", className: "kms-preset__title" }, selected?.title || "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043F\u0440\u0435\u0441\u0435\u0442"), selected?.description ? /* @__PURE__ */ h("span", { id: id + "-d", className: "kms-preset__desc" }, selected.description) : null),
+        /* @__PURE__ */ h("span", { className: "kms-preset__text" }, /* @__PURE__ */ h("span", { id: id + "-v", className: "kms-preset__title" }, selected?.title || "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043F\u0440\u0435\u0441\u0435\u0442"), " ", selected?.description ? /* @__PURE__ */ h("span", { id: id + "-d", className: "kms-preset__desc" }, selected.description) : null),
         /* @__PURE__ */ h(Icon, { name: "chevronDown", size: 16, strokeWidth: 1.8 })
       ),
       open ? /* @__PURE__ */ h("div", { ref: popup, className: "kms-preset__popup" }, list) : null

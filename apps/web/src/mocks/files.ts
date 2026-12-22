@@ -5,12 +5,14 @@ import {
   type FileKind,
   type FolderLevel,
   type LibraryItem,
+  type MemberMessage,
   type RecognitionRoute,
 } from '@kms/contracts';
 import {
   canOpen,
   canReadAttachment,
   createChild,
+  effectiveAccess,
   isWorkspaceOwner,
   noteProjection,
   projectedRecords,
@@ -58,10 +60,16 @@ export type StoredFile = {
   };
   processor?: AccountId;
   transcript?: LibraryItem['transcript'];
-  recap?: NonNullable<LibraryItem['recap']> & { readyAt?: number };
+  /** The current or failed run. A finished run leaves only its page in `recaps` (ADR 0085). */
+  recap?: NonNullable<LibraryItem['recap']> & {
+    by: AccountId;
+    readyAt: number;
+    /** The transcript when the run started. */
+    lines: string[];
+    fail?: 'ai' | 'save';
+  };
+  recaps?: string[];
   correctionFailed?: boolean;
-  summaryFailed?: boolean;
-  recapSaveFailed?: boolean;
 };
 
 export type Folder = {
@@ -91,6 +99,7 @@ export type UploadSession = {
   offsets: number[];
 };
 export type FileState = {
+  messages?: (MemberMessage & { account: AccountId })[];
   folders?: Record<string, Folder[]>;
   helpers?: Partial<Record<AccountId, Helper>>;
   uploadSessions?: Record<string, UploadSession>;
@@ -709,11 +718,6 @@ export function fileProjection(
   const owner = isWorkspaceOwner(workspace, viewer);
   const transcriptAllowed = file.processor === viewer || owner;
   const job = updateJob(db, file, offline && file.processor === viewer, Date.now());
-  const recap = file.recap;
-  if (recap?.state === 'running' && Date.now() >= (recap.readyAt ?? Infinity)) {
-    recap.state = file.summaryFailed ? 'error' : 'draft';
-    file.summaryFailed = undefined;
-  }
   const ocr = ocrProjection(file);
   const members = activeMembers(workspace);
   const audience = audienceLabel(workspace, viewer, (member) =>
@@ -728,8 +732,14 @@ export function fileProjection(
       (block.kind === 'attachment' || block.kind === 'recording') && block.target === id
         ? 'прикреплён к странице'
         : undefined,
-    (file.pages ?? []).map((page) => ({ page, context: 'прикреплён к странице' })),
-  );
+    [
+      ...(file.recaps ?? []).map((page) => ({
+        page,
+        context: 'Краткое содержание · ' + recapReaders(db, workspace, page, viewer),
+      })),
+      ...(file.pages ?? []).map((page) => ({ page, context: 'прикреплён к странице' })),
+    ],
+  ).map((page) => (file.recaps?.includes(page.id) ? { ...page, recap: true } : page));
   const folder = folderOf(db, workspace, file.folder);
   const own = !!file.access || !!Object.keys(file.grants ?? {}).length;
   const shut = members.filter(
@@ -820,7 +830,10 @@ export function fileProjection(
     transcript: transcriptAllowed ? file.transcript : undefined,
     processor: file.processor ? accounts[file.processor].name : undefined,
     duration: file.kind === 'audio' ? (file.minutes ? file.minutes * 60 : duration) : undefined,
-    recap: transcriptAllowed ? recap : undefined,
+    recap:
+      transcriptAllowed && file.recap
+        ? { state: file.recap.state, cause: file.recap.cause, settings: file.recap.settings }
+        : undefined,
   };
 }
 
@@ -844,6 +857,95 @@ function recordingBlock(
       (item.kind === 'recording' || (item.kind === 'attachment' && item.fileKind === 'audio')),
   );
   if (block) return block;
+}
+
+/** Who can read a summary now, in core words (ADR 0005). */
+function recapReaders(db: Database, workspace: StoredWorkspace, page: string, viewer: AccountId) {
+  const note = readNote(db, workspace, page);
+  const readers = (Object.keys(note.grants ?? {}) as AccountId[]).filter(
+    (member) => member !== viewer && canOpen(db, workspace, page, member),
+  );
+  if (effectiveAccess(db, workspace, page) !== 'private') return 'участники могут читать';
+  if (readers.length) return 'могут читать: ' + joinNames(readers.map(firstName));
+  return note.owner === viewer ? 'только вы' : 'только автор';
+}
+
+/** Finish the runs that are due, whichever page the member has open. */
+export function settleRecaps(db: Database) {
+  for (const [id, file] of Object.entries(db.files ?? {})) {
+    // Data saved by an earlier prototype version: a finished recap was kept as the run, and a draft was not a page.
+    const old = file.recap as { page?: string; settings?: unknown } | undefined;
+    if (old && !old.settings) {
+      if (old.page) (file.recaps ??= []).push(old.page);
+      file.recap = undefined;
+    }
+    const run = file.recap;
+    if (run?.state !== 'running' || Date.now() < run.readyAt) continue;
+    const workspace = db.workspaces[file.workspace];
+    const cause =
+      run.fail ?? (canEditPage(db, workspace, run.settings.parent, run.by) ? undefined : 'save');
+    const page = cause ? undefined : createRecap(db, workspace, id, file, run);
+    if (cause) Object.assign(run, { state: 'error', cause, fail: undefined });
+    else file.recap = undefined;
+    (db.messages ??= []).push({
+      id: crypto.randomUUID(),
+      account: run.by,
+      workspace: file.workspace,
+      file: id,
+      name: file.name,
+      page,
+      cause,
+    });
+  }
+}
+
+const updateHints: Record<string, string> = {
+  npc: 'Отметьте, что отряд узнал и как изменилось отношение.',
+  locations: 'Отметьте, что изменилось в этом месте.',
+  factions: 'Отметьте, как изменились планы и отношение к отряду.',
+};
+
+/** The demo AI: the text is the transcript, and the follow-up part appears only when the instructions ask for it. */
+function createRecap(
+  db: Database,
+  workspace: StoredWorkspace,
+  id: string,
+  file: StoredFile,
+  { settings, lines, by }: NonNullable<StoredFile['recap']>,
+) {
+  const titles = new Set(
+    workspace.materials
+      .filter((item) => canOpen(db, workspace, item.id, by))
+      .map((item) => item.title),
+  );
+  let title = settings.title;
+  for (let number = 2; titles.has(title); number += 1) title = settings.title + ' ' + number;
+  const page = createChild(db, workspace, settings.parent, by, title);
+  const note = readNote(db, workspace, page.id);
+  const text = lines.join('\n\n');
+  note.access = settings.access === 'private' ? 'private' : 'inherit';
+  note.parentReadOnly = settings.access === 'read';
+  note.recording = id;
+  note.blocks = [{ id: 'recap', kind: 'text', text }];
+  if (/обновите вручную/i.test(settings.instructions)) {
+    note.blocks.push({ id: 'updates', kind: 'heading', text: 'Обновите вручную' });
+    for (const record of projectedRecords(db, workspace, by)) {
+      if (record.session !== settings.parent && !text.includes(record.title)) continue;
+      // Both blocks name their page, so visibleBlocks hides them from members who may not open it.
+      const target = 'record:' + record.id;
+      note.blocks.push(
+        { id: 'update-' + record.id, kind: 'link', text: record.title, target },
+        {
+          id: 'update-text-' + record.id,
+          kind: 'text',
+          text: updateHints[record.database] ?? 'Проверьте, что изменилось после сессии.',
+          target,
+        },
+      );
+    }
+  }
+  (file.recaps ??= []).push(page.id);
+  return page.id;
 }
 
 export function addLibraryFile(
@@ -993,72 +1095,24 @@ export function modifyLibraryFile(
           return 'offline';
         }
         line.text = change.text;
-      } else if (change.action === 'summarize') {
-        if (!options.ai) return 'denied';
-        if (recap?.state === 'running' || recap?.state === 'saved') return;
-        file.summaryFailed = options.fail && recap?.state !== 'error';
+      } else if (change.action === 'summarize' || change.action === 'retry-summary') {
+        if (recap?.state === 'running') return;
+        const settings = change.action === 'summarize' ? change.settings : recap?.settings;
+        if (!options.ai || !settings || !canEditPage(db, workspace, settings.parent, viewer))
+          return 'denied';
+        // The demo failures happen once, so the next attempt succeeds.
+        const again = recap?.state === 'error';
         file.recap = {
           state: 'running',
+          settings,
+          by: viewer,
           readyAt: Date.now() + 2800,
-          text: file.transcript.map((line) => line.text).join('\n\n'),
+          lines: file.transcript.map((line) => line.text),
+          fail: again ? undefined : options.fail ? 'ai' : options.recapSaveFail ? 'save' : undefined,
         };
+        db.messages = db.messages?.filter((message) => message.file !== id);
       } else if (change.action === 'cancel-summary' && recap?.state === 'running') {
         file.recap = undefined;
-      } else if (change.action === 'delete-draft' && recap?.state === 'draft') {
-        recap.state = 'deleted';
-        recap.text = change.text;
-        recap.access = change.access;
-        recap.parent = change.parent;
-        recap.undoUntil = Date.now() + 20_000;
-      } else if (
-        change.action === 'undo-draft' &&
-        recap?.state === 'deleted' &&
-        Date.now() <= (recap.undoUntil ?? 0)
-      ) {
-        recap.state = 'draft';
-        recap.undoUntil = undefined;
-      } else if (change.action === 'save-recap') {
-        if (recap?.state === 'saved') return;
-        if (recap?.state !== 'draft' || !canEditPage(db, workspace, change.parent, viewer))
-          return 'denied';
-        if (options.recapSaveFail && !file.recapSaveFailed) {
-          file.recapSaveFailed = true;
-          return 'offline';
-        }
-        const page = createChild(
-          db,
-          workspace,
-          change.parent,
-          viewer,
-          'Краткое содержание · ' + file.name,
-        );
-        const note = readNote(db, workspace, page.id);
-        note.access = change.access === 'private' ? 'private' : 'inherit';
-        note.parentReadOnly = change.access === 'read';
-        note.blocks = [
-          { id: 'recap', kind: 'text', text: change.text },
-          {
-            id: 'recording-source',
-            kind: 'attachment',
-            fileKind: 'audio',
-            target: id,
-            text: file.name,
-          },
-          ...projectedRecords(db, workspace, viewer)
-            .filter((record) => record.session === change.parent)
-            .map((record) => ({
-              id: 'recap-record-' + record.id,
-              kind: 'card' as const,
-              target: record.id,
-              text: record.title,
-            })),
-        ];
-        file.recap = {
-          state: 'saved',
-          page: page.id,
-          parent: change.parent,
-          access: change.access,
-        };
       }
     }
   }

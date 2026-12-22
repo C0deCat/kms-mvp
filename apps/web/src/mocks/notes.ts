@@ -29,6 +29,8 @@ type StoredNote = {
   grants?: Partial<Record<AccountId, PageGrant>>;
   blocks: NoteBlock[];
   session?: number;
+  /** The recording this page was generated from (ADR 0085). */
+  recording?: string;
   history?: NoteBlock[];
   /** Set once the page's existing child pages have been placed as blocks in its body (F-50). */
   childBlocks?: boolean;
@@ -695,6 +697,9 @@ export function visibleBlocks(
 ) {
   return note.blocks.filter((item) => {
     if (!visibleAudience(workspace, item, viewer)) return false;
+    // AI wrote these names, so a page that the member may not open is not named at all (ADR 0085).
+    if (note.recording && item.target && (item.kind === 'link' || item.kind === 'text'))
+      return canOpen(db, workspace, item.target, viewer);
     if (item.kind === 'card')
       return projectedRecords(db, workspace, viewer).some((row) => row.id === item.target);
     if (item.kind === 'view') return !!item.target && canOpen(db, workspace, item.target, viewer);
@@ -860,6 +865,13 @@ export function noteProjection(
         : [],
     updated: visibleDate(visible),
     session: note.session,
+    generated: note.recording
+      ? {
+          recording: canReadAttachment(workspace, db.files?.[note.recording], viewer, db)
+            ? { id: note.recording, title: db.files![note.recording].name }
+            : undefined,
+        }
+      : undefined,
     records: projectedRecords(db, workspace, viewer),
     resources: workspace.materials.some((m) => m.id === id && m.category === 'databases')
       ? resourcesFor(db, workspace, viewer)

@@ -44,6 +44,7 @@ import {
 } from '../settings/location';
 import { SettingsDialog, useAccountSettings } from '../settings/window';
 import { FileLibrary } from '../files/library';
+import { RecapSettingsScreen } from '../files/recap-settings';
 import { RecordingScreen } from '../files/recording';
 import { useResumeUploads } from '../files/uploads';
 import { useSession } from '../session';
@@ -133,7 +134,7 @@ type View =
   | { kind: 'search'; state: SearchState; settings?: string; lang: 'ru' | 'en' }
   | { kind: 'material'; materialId: string }
   | { kind: 'board'; boardId: string }
-  | { kind: 'recording'; fileId: string }
+  | { kind: 'recording'; fileId: string; summary?: boolean; repeat?: boolean }
   | { kind: 'import'; job?: string }
   | {
       kind: 'pdf';
@@ -322,9 +323,17 @@ export function WorkspaceScreen({ id, view }: { id: string; view: View }) {
           {view.kind === 'import' && (
             <ImportWizard key={view.job ?? 'setup'} workspace={selected} job={view.job} />
           )}
-          {view.kind === 'recording' && (
-            <RecordingScreen key={view.fileId} id={view.fileId} workspace={selected} />
-          )}
+          {view.kind === 'recording' &&
+            (view.summary ? (
+              <RecapSettingsScreen
+                key={view.fileId}
+                id={view.fileId}
+                workspace={selected}
+                repeat={view.repeat}
+              />
+            ) : (
+              <RecordingScreen key={view.fileId} id={view.fileId} workspace={selected} />
+            ))}
           {view.kind === 'material' &&
             (selected.materials.some(
               (entry) => entry.id === view.materialId && entry.category === 'files',

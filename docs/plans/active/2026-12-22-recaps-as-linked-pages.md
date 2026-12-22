@@ -56,10 +56,11 @@ Open questions: none. The user confirmed the assumptions behind RC-4, RC-9, RC-1
 - 2026-12-22. Replaced the preset cards with the `PresetPicker` component and added four settings boards.
 - 2026-12-22. Rebuilt the phone boards without the draft step, with the preset list in a sheet.
 - 2026-12-22. Closed the independent review findings, updated the product documents and accepted the boards.
+- 2026-12-22. Built the flow in the desktop prototype with S11-B9 to S11-B15 and B-24-01, and closed F-64. See the [prototype acceptance](../../design/iterations/2026-12-01-transcript-recap.md#prototype-acceptance-of-the-fourth-iteration).
 
 ## Current State
 
-Branch `main`. Latest verified commit `b5d6936`. The desktop and phone boards are [accepted](../../design/iterations/2026-12-01-transcript-recap.md#dialogue-acceptance). The prototype still has the draft step and one recap per recording. Claude Design sync is pending until the milestone ends.
+Branch `main`. Latest verified commit `592456d`; the prototype is verified by the runs in its acceptance record. The desktop and phone boards are [accepted](../../design/iterations/2026-12-01-transcript-recap.md#dialogue-acceptance). The desktop prototype follows them, with F-66 and F-67 open. Claude Design sync is pending until the milestone ends.
 
 ## Decision Log
 
@@ -72,4 +73,4 @@ Branch `main`. Latest verified commit `b5d6936`. The desktop and phone boards ar
 
 ## Next Step
 
-Build the flow in the desktop prototype: S11-B9 to S11-B15 with their Playwright tests, the neutral wording in `recording.tsx`, and B-24-01 without `fixme` (F-64).
+Decide how a summary is saved in a workspace without pages (F-67), let a heading hold a link (F-66), then tidy the docs and sync the milestone.

@@ -495,7 +495,9 @@ test('MVP-14 @firefox a connected AI key transcribes on the server and summarize
   await startAudio(page);
   await finishAudio(page);
   await page.getByRole('button', { name: 'Краткое содержание', exact: true }).click();
-  await expect(page.getByRole('textbox', { name: 'Текст рекапа' })).not.toHaveValue('');
+  await page.getByLabel('Сохранить под страницей').selectOption({ label: 'Мир Вейрмута' });
+  await page.getByRole('button', { name: 'Создать страницу' }).click();
+  await expect(page.getByText(/^Краткое содержание записи .* сохранено$/)).toBeVisible();
 });
 
 test(

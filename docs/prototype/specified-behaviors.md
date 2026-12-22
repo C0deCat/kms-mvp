@@ -190,18 +190,17 @@ The [later user review](../decisions/0065-page-database-acceptance-follow-up.md)
 | S11-B1 | Search at a timecode focuses the matching line. Seeking is available only for server audio. | 4.4.3, 4.7.6 | auto | 6 |
 | S11-B2 | A correction keeps scroll and playback. Save status is announced and focus returns to the row. A failure keeps the editable text until retry or cancel. | 4.8.3, 4.7.6 | auto | 6 |
 | S11-B3 | Summarize uses saved corrections. Returning from the API key settings keeps the recording and transcript. Retry runs on request. | 4.7.3, 4.8.9 | auto | 6 |
-| S11-B4 | A draft stays editable until saved. The destination defaults to the session. The audience is checked before save. A retry never creates a second page. | 4.8.1, 4.8.3 | auto | 6 |
 | S11-B5 | A saved recap links to its source without granting access to the recording. Entity cards allow only authorized edits. | 4.3.4 | auto | 6 |
-| S11-B6 | «Удалить черновик» shows «Вернуть» for at least 10 s. «Отменить» during generation keeps the transcript and focuses «Краткое содержание». | 4.8.10, 4.7.6 | auto | 6 |
+| S11-B6 | «Отменить» during generation creates no page, keeps the transcript and focuses «Краткое содержание». | 4.7.4, 4.7.6 | auto | 6 |
 | S11-B7 | The hint opens on hover and focus, stays under the pointer, and closes on Escape. The unavailable button uses `aria-disabled` and stays in the tab order. | 4.4.3, 4.7.6 | auto | 6 |
 | S11-B8 | The header stays in place while the transcript scrolls. The generation bar is indeterminate until progress is reported. | 4.4.3 | auto | 6 |
-| S11-B9 | Planned (ADR 0085): the recap settings page offers the core preset, plus the module presets with the TTRPG module. Editing switches to «Свои инструкции» for one run, leaving it can be undone, and it cannot run empty. | 4.5.1, 4.7.4, 4.7.7 | auto | 8 |
-| S11-B10 | Planned (ADR 0085): the title comes from the preset and never collides, the parent defaults to the session, and the audience starts at «Только вы». Choosing members shows a warning. | 4.3.4, 4.8.1, 4.8.10 | auto | 8 |
-| S11-B11 | Planned (ADR 0085): a run survives navigation and reload, uses the transcript from its start, and makes the action unavailable for that recording only. | 4.4.3, 4.7.3 | auto | 8 |
-| S11-B12 | Planned (ADR 0085): the message about a saved recap appears on any KMS page for the member who started it, politely, for at least 10 s, and stays while hovered or focused. | 4.3.1, 4.7.1, 4.7.6 | auto | 8 |
-| S11-B13 | Planned (ADR 0085): the result is saved as an ordinary page without a draft step. A failed run keeps its settings, and a retry never creates a second page. Replaces S11-B4 and the draft part of S11-B6. | 4.8.3, 4.8.9 | auto | 8 |
-| S11-B14 | Planned (ADR 0085): the recording lists every recap with its audience above the transcript. | 4.3.4 | auto | 8 |
-| S11-B15 | Planned (ADR 0085): only the «Рекап мастера» result has «Обновите вручную» with links to existing pages. Nothing is updated automatically. | 4.3.4 | auto | 8 |
+| S11-B9 | The recap settings page offers the core preset, plus the module presets with the TTRPG module. Editing switches to «Свои инструкции» for one run, leaving it can be undone, and it cannot run empty. | 4.5.1, 4.7.4, 4.7.7 | auto | 8 |
+| S11-B10 | The title comes from the preset and never collides, the parent defaults to the session, and the audience starts at «Только вы». Choosing members shows a warning. | 4.3.4, 4.8.1, 4.8.10 | auto | 8 |
+| S11-B11 | A run survives navigation and reload, uses the transcript from its start, and makes the action unavailable for that recording only. | 4.4.3, 4.7.3 | auto | 8 |
+| S11-B12 | The message about a saved recap appears on any KMS page for the member who started it, politely, for at least 10 s, and stays while hovered or focused. | 4.3.1, 4.7.1, 4.7.6 | auto | 8 |
+| S11-B13 | The result is saved as an ordinary page without a draft step. A failed run keeps its settings, and a retry never creates a second page. Replaces the retired S11-B4 ([ADR 0085](../decisions/0085-recaps-as-linked-pages.md)). | 4.8.3, 4.8.9 | auto | 8 |
+| S11-B14 | The recording lists every recap with its audience above the transcript. | 4.3.4 | auto | 8 |
+| S11-B15 | Only the «Рекап мастера» result has «Обновите вручную» with links to existing pages. A member never sees the name of a page they cannot open. Nothing is updated automatically. | 4.3.4 | auto | 8 |
 
 ## 9 · GM Screen and Group Canvas
 
