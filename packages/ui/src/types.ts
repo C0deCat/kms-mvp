@@ -356,6 +356,24 @@ export interface StatusLineProps {
   onUndo?: () => void;
 }
 
+export interface PresetOption {
+  value: string;
+  title: string;
+  description?: string;
+  /** The heading in the list. Without it the option is pinned at the top. */
+  group?: string;
+  /** Added by a module (ADR 0049). */
+  module?: boolean;
+}
+
+export interface PresetPickerProps {
+  label: string;
+  options: PresetOption[];
+  value?: string;
+  onChange?: (value: string) => void;
+  open?: boolean;
+}
+
 export interface ToastProps {
   children: React.ReactNode;
   tone?: 'info' | 'warning';
@@ -972,11 +990,9 @@ export interface ModeOption {
   action?: React.ReactNode;
   actionLabel?: string;
   actionIcon?: string;
-  /** The module that adds this option (ADR 0049). */ module?: string;
 }
 
 export interface ModeChoiceProps {
-  /** Side by side cards for short options. */ layout?: 'grid';
   onChange?: (value: string) => void;
   options: ModeOption[];
   value?: string;

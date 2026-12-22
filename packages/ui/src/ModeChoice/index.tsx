@@ -3,7 +3,6 @@ import { renderParts } from '../Breadcrumbs/index';
 import { Button } from '../Button/index';
 import { DeviceStatus } from '../DeviceStatus/index';
 import { Icon } from '../Icon/index';
-import { ModuleBadge } from '../ModuleBadge/index';
 import { cx, h } from '../lib/react';
 import type { ModeChoiceProps } from '../types';
 
@@ -12,7 +11,7 @@ export function ModeChoice(props: ModeChoiceProps) {
   var value = props.value;
   // The label is stretched over the card so the whole card selects the option; an action button sits above it.
   return (
-    <fieldset className={cx('kms-modes', props.layout === 'grid' && 'kms-modes--grid')}>
+    <fieldset className={'kms-modes'}>
       <legend className={'kms-modes__legend'}>{props.legend || 'Где распознать'}</legend>
       {(props.options || []).map(function (o) {
         var on = o.value === value;
@@ -52,7 +51,6 @@ export function ModeChoice(props: ModeChoiceProps) {
               </label>
               <span id={inputId + '-d'} className={'kms-mode__about'}>
                 {o.description ? <span className={'kms-mode__desc'}>{o.description}</span> : null}
-                {o.module ? <ModuleBadge>{o.module}</ModuleBadge> : null}
                 {o.status ? (
                   <DeviceStatus status={o.status.status}>{o.status.text}</DeviceStatus>
                 ) : null}

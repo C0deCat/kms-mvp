@@ -522,7 +522,7 @@
       "title": "Рекап · сохранён · KMS Catalog",
       "w": 1440,
       "x": 0,
-      "y": 4320
+      "y": 6240
     },
     "DS-PDF-Long.dc.html": {
       "expand": "fill",
@@ -1737,11 +1737,11 @@
       "title": "Аудиозапись · два рекапа · KMS Catalog",
       "w": 1440,
       "x": 1520,
-      "y": 4320
+      "y": 6240
     },
     "DS-Transcript-Settings.dc.html": {
       "expand": "fill",
-      "h": 940,
+      "h": 900,
       "page": "screen-11",
       "title": "Рекап · настройки · KMS Catalog",
       "w": 1440,
@@ -1750,12 +1750,12 @@
     },
     "DS-Transcript-SettingsPlayer.dc.html": {
       "expand": "fill",
-      "h": 1100,
+      "h": 1060,
       "page": "screen-11",
       "title": "Рекап · другой пресет и игроки · KMS Catalog",
       "w": 1440,
-      "x": 1520,
-      "y": 2160
+      "x": 3040,
+      "y": 3140
     },
     "DS-Transcript-SettingsCore.dc.html": {
       "expand": "fill",
@@ -1763,8 +1763,8 @@
       "page": "screen-11",
       "title": "Рекап · без модуля НРИ · KMS Catalog",
       "w": 1440,
-      "x": 3040,
-      "y": 2160
+      "x": 0,
+      "y": 4280
     },
     "DS-Transcript-SettingsErrors.dc.html": {
       "expand": "fill",
@@ -1772,8 +1772,8 @@
       "page": "screen-11",
       "title": "Рекап · не хватает данных · KMS Catalog",
       "w": 1440,
-      "x": 0,
-      "y": 3340
+      "x": 1520,
+      "y": 4280
     },
     "DS-Transcript-Toast.dc.html": {
       "expand": "fill",
@@ -1781,8 +1781,8 @@
       "page": "screen-11",
       "title": "Рекап · сообщение о готовности · KMS Catalog",
       "w": 1440,
-      "x": 1520,
-      "y": 3340
+      "x": 0,
+      "y": 5260
     },
     "DS-Transcript-ToastFailed.dc.html": {
       "expand": "fill",
@@ -1790,8 +1790,44 @@
       "page": "screen-11",
       "title": "Рекап · сообщение об ошибке · KMS Catalog",
       "w": 1440,
+      "x": 1520,
+      "y": 5260
+    },
+    "DS-Transcript-SettingsList.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-11",
+      "title": "Рекап · список пресетов · KMS Catalog",
+      "w": 1440,
+      "x": 1520,
+      "y": 2160
+    },
+    "DS-Transcript-SettingsMany.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-11",
+      "title": "Рекап · много пресетов · KMS Catalog",
+      "w": 1440,
       "x": 3040,
-      "y": 3340
+      "y": 2160
+    },
+    "DS-Transcript-SettingsCustom.dc.html": {
+      "expand": "fill",
+      "h": 930,
+      "page": "screen-11",
+      "title": "Рекап · правка пресета · KMS Catalog",
+      "w": 1440,
+      "x": 0,
+      "y": 3140
+    },
+    "DS-Transcript-SettingsCustomEmpty.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "page": "screen-11",
+      "title": "Рекап · свои инструкции · KMS Catalog",
+      "w": 1440,
+      "x": 1520,
+      "y": 3140
     }
   },
   "createdOnFiles": {
@@ -2013,6 +2049,10 @@
     "DS-Transcript-NoAI.dc.html",
     "DS-Transcript-Retry.dc.html",
     "DS-Transcript-Settings.dc.html",
+    "DS-Transcript-SettingsList.dc.html",
+    "DS-Transcript-SettingsMany.dc.html",
+    "DS-Transcript-SettingsCustom.dc.html",
+    "DS-Transcript-SettingsCustomEmpty.dc.html",
     "DS-Transcript-SettingsPlayer.dc.html",
     "DS-Transcript-SettingsCore.dc.html",
     "DS-Transcript-SettingsErrors.dc.html",

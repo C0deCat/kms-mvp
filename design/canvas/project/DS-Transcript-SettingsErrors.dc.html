@@ -41,8 +41,8 @@ body{margin:0;background:var(--ground)}
   <div style="max-width: 920px; display: flex; flex-direction: column; gap: 24px">
     <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Краткое содержание" access="{{no}}" menu="{{no}}" meta="{{meta}}"></x-import>
     <form style="display: flex; flex-direction: column; gap: 24px" aria-label="Настройки краткого содержания">
-      <x-import component-from-global-scope="Kms.ModeChoice" layout="grid" legend="Пресет инструкций" options="{{presets}}" value="core"></x-import>
-      <x-import component-from-global-scope="Kms.Field" kind="textarea" rows="5" label="Инструкции" value="{{instructions}}" hint="Можно изменить. Правка действует только на этот запуск, пресет останется прежним."></x-import>
+      <x-import component-from-global-scope="Kms.PresetPicker" label="Пресет инструкций" options="{{presets}}" value="own"></x-import>
+      <x-import component-from-global-scope="Kms.Field" kind="textarea" rows="5" label="Инструкции" value="{{instructions}}" error="{{instructionsError}}"></x-import>
       <section aria-labelledby="pg" style="display: flex; flex-direction: column; gap: 16px">
         <h2 id="pg" style="margin: 0; font: 600 19px/1.3 var(--font-serif)">Новая страница</h2>
         <x-import component-from-global-scope="Kms.Field" label="Название" value="{{title}}" error="{{titleError}}"></x-import>
@@ -90,13 +90,20 @@ class Component extends DCLogic {
       ],
       "presets": [
         {
+          "value": "own",
+          "title": "Свои инструкции",
+          "description": "Ваш текст, только на этот запуск."
+        },
+        {
           "value": "core",
-          "icon": "list",
           "title": "Краткое содержание",
-          "description": "Темы, решения и открытые вопросы."
+          "description": "Темы, решения и открытые вопросы.",
+          "group": "KMS"
         }
       ],
-      "instructions": "Перечисли главные темы, принятые решения и открытые вопросы. Пиши коротко и нейтрально.",
+      "instructions": "",
+      "instructionsError": "Введите инструкции или выберите готовый пресет.",
+      "instructionsHint": "Если изменить текст, выбор переключится на «Свои инструкции». Сам пресет не изменится.",
       "title": "",
       "titleError": "Введите название страницы.",
       "parent": "",

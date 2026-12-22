@@ -12,7 +12,9 @@ The GM needs different recaps for themselves and for the players. The user revie
 ## Decision
 
 - **Settings before generation.** «Краткое содержание» opens a settings page. It has a preset, editable instructions, the page title, the parent page and who can read the result.
-- **Presets.** The core has one neutral preset. A module can contribute more. The TTRPG module adds «Рекап мастера» and «Рекап игрока». Members cannot create or save presets for now. Editing the instructions affects that run only.
+- **Presets.** The core has one neutral preset. A module can contribute more. The TTRPG module adds «Рекап мастера» and «Рекап игрока». Members cannot save presets for now.
+- **Preset list.** One line shows the chosen preset. Its list has descriptions, groups by source and a search from eight options, so any number of module presets fits.
+- **«Свои инструкции».** This option is pinned above the presets and lasts for one run. Editing a preset switches to it and keeps the text and the caret. Choosing it by hand shows the member's own text from this visit, or an empty field if there is none. Leaving it with text shows «Ваши правки заменены инструкциями «…»» with «Вернуть мой текст», which restores both the text and the choice. It cannot run empty.
 - **No draft step.** The result is saved as an ordinary page as soon as it is ready, and is edited there. This replaces the draft review in ADR 0006.
 - **Private first.** «Кто может читать» starts at «Только вы» for every preset, because nobody has reviewed the text yet. Choosing players is deliberate.
 - **Background work.** The recording shows the current generating block, and the member can continue working anywhere in KMS. When the page is saved, a message appears on whichever KMS page they are on: «Краткое содержание записи <file name> сохранено · Открыть».
@@ -24,6 +26,7 @@ The GM needs different recaps for themselves and for the players. The user revie
 
 - A dialog for instructions, as US-58 proposed. Replaced by a page at the user's request.
 - Always private, or an audience set by the preset. Rejected: the first always costs an extra step, and the second can show players an unreviewed text.
+- Preset cards side by side, drafted first. Rejected because they do not scale. A list beside the instructions needs a separate phone layout, and a native select shows no descriptions.
 - Remembering edited instructions for the workspace. Rejected for now, because it amounts to user presets.
 - A title written by AI. Rejected because it is unknown in advance and can reveal a secret in the page tree.
 

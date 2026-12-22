@@ -28,5 +28,6 @@
 @import "./FileTable/styles.css";
 @import "./HelperWindow/styles.css";
 @import "./Field/styles.css";
+@import "./PresetPicker/styles.css";
 @import "./BoardCanvas/styles.css";
 @import "./Root/phone.css";

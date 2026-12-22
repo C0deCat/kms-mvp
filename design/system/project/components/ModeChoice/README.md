@@ -4,6 +4,4 @@ ModeChoice picks where a recording is recognized: on this computer by the paired
 
 The same radio cards choose the template of a new workspace (screen 1): pass `legend` and options with their own icons and descriptions.
 
-The recap presets (screen 11) use `layout="grid"` for short options side by side. `module` names the module that adds an option and shows a `ModuleBadge`.
-
 Pass onChange with value for a controlled selection.

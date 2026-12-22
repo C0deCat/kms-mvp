@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"ChoicePicker"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"WorkspaceMenu"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"Toast"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"MobileDrawer"},{"name":"BottomSheet"},{"name":"SheetActions"},{"name":"SheetMenu"},{"name":"KeyboardBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"},{"name":"Field"},{"name":"AudienceChoice"},{"name":"Stepper"},{"name":"FieldMapping"},{"name":"ImportReport"},{"name":"TaskProgress"},{"name":"PdfViewer"},{"name":"FragmentActions"},{"name":"AudioPlayer"},{"name":"TranscriptTable"},{"name":"RecapDraft"},{"name":"SettingsWindow"},{"name":"SettingRow"},{"name":"MemberList"},{"name":"AiConnection"},{"name":"SourceVersionList"},{"name":"FilterBuilder"},{"name":"PropertyMenu"},{"name":"RecordPeek"},{"name":"PropertyList"},{"name":"TemplateMenu"},{"name":"BoardCanvas"},{"name":"BoardToolbar"},{"name":"BoardItem"},{"name":"RollResult"},{"name":"ModuleBadge"},{"name":"DiceComposer"},{"name":"ChatMessage"},{"name":"ChatPanel"},{"name":"DiceBlock"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Kms","components":[{"name":"Root"},{"name":"Icon"},{"name":"Button"},{"name":"SplitButton"},{"name":"Chip"},{"name":"RelationChip"},{"name":"ChoicePicker"},{"name":"Select"},{"name":"Avatar"},{"name":"Person"},{"name":"WorkspaceHeading"},{"name":"WorkspaceMenu"},{"name":"SearchField"},{"name":"Sidebar"},{"name":"SidebarFooter"},{"name":"NavGroup"},{"name":"NavItem"},{"name":"AccountMenu"},{"name":"HomeIntro"},{"name":"Widget"},{"name":"WidgetActionsMenu"},{"name":"CallNumberList"},{"name":"RecordCard"},{"name":"DataTable"},{"name":"PinnedLinks"},{"name":"PagePreview"},{"name":"EditBar"},{"name":"StatusLine"},{"name":"Toast"},{"name":"PresetPicker"},{"name":"AddWidgetPanel"},{"name":"EmptyState"},{"name":"Skeleton"},{"name":"ConfirmDialog"},{"name":"SearchSummary"},{"name":"SearchFilters"},{"name":"SearchResult"},{"name":"SearchResults"},{"name":"Notice"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"Block"},{"name":"QuoteBlock"},{"name":"RoleMenu"},{"name":"Attachment"},{"name":"ChildPages"},{"name":"LinkedView"},{"name":"Backlinks"},{"name":"BlockMenu"},{"name":"InsertMenu"},{"name":"AccessPanel"},{"name":"BlockAccessPopover"},{"name":"MobileBar"},{"name":"MobileDrawer"},{"name":"BottomSheet"},{"name":"SheetActions"},{"name":"SheetMenu"},{"name":"KeyboardBar"},{"name":"GoogleButton"},{"name":"AuthCard"},{"name":"WorkspaceList"},{"name":"FileState"},{"name":"FileAccess"},{"name":"FileTable"},{"name":"FilePeek"},{"name":"Dropzone"},{"name":"UploadQueue"},{"name":"Dialog"},{"name":"DeviceStatus"},{"name":"ModeChoice"},{"name":"PairingCode"},{"name":"HelperWindow"},{"name":"CodeField"},{"name":"DeviceList"},{"name":"JobProgress"},{"name":"PagePicker"},{"name":"Field"},{"name":"AudienceChoice"},{"name":"Stepper"},{"name":"FieldMapping"},{"name":"ImportReport"},{"name":"TaskProgress"},{"name":"PdfViewer"},{"name":"FragmentActions"},{"name":"AudioPlayer"},{"name":"TranscriptTable"},{"name":"RecapDraft"},{"name":"SettingsWindow"},{"name":"SettingRow"},{"name":"MemberList"},{"name":"AiConnection"},{"name":"SourceVersionList"},{"name":"FilterBuilder"},{"name":"PropertyMenu"},{"name":"RecordPeek"},{"name":"PropertyList"},{"name":"TemplateMenu"},{"name":"BoardCanvas"},{"name":"BoardToolbar"},{"name":"BoardItem"},{"name":"RollResult"},{"name":"ModuleBadge"},{"name":"DiceComposer"},{"name":"ChatMessage"},{"name":"ChatPanel"},{"name":"DiceBlock"}]} */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -112,6 +112,7 @@
     PdfViewer: () => PdfViewer,
     Person: () => Person,
     PinnedLinks: () => PinnedLinks,
+    PresetPicker: () => PresetPicker,
     PropertyList: () => PropertyList,
     PropertyMenu: () => PropertyMenu,
     QuoteBlock: () => QuoteBlock,
@@ -1930,8 +1931,169 @@
     );
   }
 
-  // packages/ui/src/AddWidgetPanel/index.tsx
+  // packages/ui/src/PresetPicker/index.tsx
   var React11 = __toESM(require_react(), 1);
+  var SEARCH_FROM = 8;
+  function PresetPicker(props) {
+    const id = React11.useId();
+    const root = React11.useRef(null);
+    const trigger = React11.useRef(null);
+    const popup = React11.useRef(null);
+    const [open, setOpen] = React11.useState(!!props.open);
+    const [query, setQuery] = React11.useState("");
+    const [own, setOwn] = React11.useState(props.value);
+    const value = props.onChange ? props.value : own;
+    const selected = props.options.find((option) => option.value === value);
+    const typed = query.trim().toLocaleLowerCase();
+    const matches = props.options.filter(
+      (option) => option.group && (option.title + " " + (option.description || "")).toLocaleLowerCase().includes(typed)
+    );
+    const groups = [...new Set(matches.map((option) => option.group))];
+    const visible = [
+      ...props.options.filter((option) => !option.group),
+      ...groups.flatMap((group) => matches.filter((option) => option.group === group))
+    ];
+    const [active, setActive] = React11.useState(props.value);
+    const index = Math.max(
+      0,
+      visible.findIndex((option) => option.value === active)
+    );
+    const searchable = props.options.length >= SEARCH_FROM;
+    const optionId = (option) => option ? id + "-o-" + option.value : void 0;
+    function show() {
+      setQuery("");
+      setActive(value);
+      setOpen(true);
+      requestAnimationFrame(
+        () => popup.current?.querySelector('input, [role="listbox"]')?.focus()
+      );
+    }
+    function hide() {
+      setOpen(false);
+      trigger.current?.focus();
+    }
+    function choose(option) {
+      if (!option) return;
+      setOwn(option.value);
+      props.onChange?.(option.value);
+      hide();
+    }
+    function search(text) {
+      setQuery(text);
+      const q = text.trim().toLocaleLowerCase();
+      const first = props.options.find(
+        (option) => option.group && (option.title + " " + (option.description || "")).toLocaleLowerCase().includes(q)
+      );
+      setActive(first?.value);
+    }
+    React11.useEffect(() => {
+      if (open)
+        popup.current?.querySelector('[data-active="true"]')?.scrollIntoView?.({ block: "nearest" });
+    }, [open, active]);
+    React11.useEffect(() => {
+      if (!open) return;
+      const outside = (event) => {
+        if (!root.current?.contains(event.target)) setOpen(false);
+      };
+      document.addEventListener("mousedown", outside);
+      return () => document.removeEventListener("mousedown", outside);
+    }, [open]);
+    const keys = (event) => {
+      if (event.nativeEvent.isComposing) return;
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const step = event.key === "ArrowDown" ? 1 : -1;
+        setActive(visible[(index + step + visible.length) % visible.length]?.value);
+      } else if (event.key === "Enter" || event.key === " " && !searchable) {
+        event.preventDefault();
+        choose(visible[index]);
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        hide();
+      }
+    };
+    const row = (option) => /* @__PURE__ */ h(
+      "div",
+      {
+        key: option.value,
+        id: optionId(option),
+        role: "option",
+        "aria-selected": option.value === value,
+        "data-active": open && option === visible[index],
+        className: "kms-preset__option",
+        onMouseMove: () => setActive(option.value),
+        onClick: () => choose(option)
+      },
+      /* @__PURE__ */ h("span", { className: "kms-preset__text" }, /* @__PURE__ */ h("span", { className: "kms-preset__title" }, option.title), option.description ? /* @__PURE__ */ h("span", { className: "kms-preset__desc" }, option.description) : null),
+      option.value === value ? /* @__PURE__ */ h(Icon, { name: "check", size: 16, strokeWidth: 1.8 }) : null
+    );
+    return /* @__PURE__ */ h(
+      "div",
+      {
+        ref: root,
+        className: "kms-field kms-preset",
+        onBlur: (event) => {
+          if (event.relatedTarget && !root.current?.contains(event.relatedTarget)) setOpen(false);
+        }
+      },
+      /* @__PURE__ */ h("span", { id: id + "-l", className: "kms-field__label" }, props.label),
+      /* @__PURE__ */ h(
+        "button",
+        {
+          ref: trigger,
+          type: "button",
+          id: id + "-b",
+          className: "kms-preset__trigger",
+          "aria-haspopup": "listbox",
+          "aria-expanded": open,
+          "aria-labelledby": id + "-l " + id + "-v",
+          "aria-describedby": selected?.description ? id + "-d" : void 0,
+          onClick: () => open ? hide() : show(),
+          onKeyDown: (event) => {
+            if (!open && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+              event.preventDefault();
+              show();
+            }
+          }
+        },
+        /* @__PURE__ */ h("span", { className: "kms-preset__text" }, /* @__PURE__ */ h("span", { id: id + "-v", className: "kms-preset__title" }, selected?.title || "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043F\u0440\u0435\u0441\u0435\u0442"), selected?.description ? /* @__PURE__ */ h("span", { id: id + "-d", className: "kms-preset__desc" }, selected.description) : null),
+        /* @__PURE__ */ h(Icon, { name: "chevronDown", size: 16, strokeWidth: 1.8 })
+      ),
+      open ? /* @__PURE__ */ h("div", { ref: popup, className: "kms-preset__popup" }, searchable ? /* @__PURE__ */ h("div", { className: "kms-preset__search" }, /* @__PURE__ */ h(Icon, { name: "search", size: 16 }), /* @__PURE__ */ h(
+        "input",
+        {
+          role: "combobox",
+          "aria-label": "\u041D\u0430\u0439\u0442\u0438 \u043F\u0440\u0435\u0441\u0435\u0442",
+          "aria-expanded": true,
+          "aria-controls": id + "-list",
+          "aria-autocomplete": "list",
+          "aria-activedescendant": optionId(visible[index]),
+          autoComplete: "off",
+          placeholder: "\u041D\u0430\u0439\u0442\u0438 \u043F\u0440\u0435\u0441\u0435\u0442\u2026",
+          value: query,
+          onChange: (event) => search(event.target.value),
+          onKeyDown: keys
+        }
+      )) : null, /* @__PURE__ */ h(
+        "div",
+        {
+          id: id + "-list",
+          role: "listbox",
+          "aria-labelledby": id + "-l",
+          tabIndex: searchable ? -1 : 0,
+          "aria-activedescendant": searchable ? void 0 : optionId(visible[index]),
+          className: "kms-preset__list",
+          onKeyDown: searchable ? void 0 : keys
+        },
+        visible.filter((option) => !option.group).map(row),
+        groups.map((group, i) => /* @__PURE__ */ h("div", { key: group, role: "group", "aria-labelledby": id + "-g" + i }, /* @__PURE__ */ h("div", { id: id + "-g" + i, className: cx("kms-preset__group") }, matches.find((option) => option.group === group)?.module ? /* @__PURE__ */ h(Icon, { name: "puzzle", size: 14, strokeWidth: 1.7 }) : null, group), matches.filter((option) => option.group === group).map(row)))
+      ), typed ? /* @__PURE__ */ h("p", { role: "status", className: matches.length ? "kms-vh" : "kms-preset__empty" }, matches.length ? "\u041D\u0430\u0439\u0434\u0435\u043D\u043E: " + matches.length : "\u0413\u043E\u0442\u043E\u0432\u044B\u0445 \u043F\u0440\u0435\u0441\u0435\u0442\u043E\u0432 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u043E") : null) : null
+    );
+  }
+
+  // packages/ui/src/AddWidgetPanel/index.tsx
+  var React12 = __toESM(require_react(), 1);
   var WIDGET_KINDS = [
     {
       name: "\u041F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435 \u0431\u0430\u0437\u044B",
@@ -1961,7 +2123,7 @@
   ];
   var widgetKinds = WIDGET_KINDS;
   function AddWidgetPanel(props) {
-    var id = React11.useId ? React11.useId() : "kms-add";
+    var id = React12.useId ? React12.useId() : "kms-add";
     return /* @__PURE__ */ h("section", { className: "kms-addpanel", "aria-labelledby": id }, /* @__PURE__ */ h(
       "div",
       {
@@ -2012,12 +2174,12 @@
   }
 
   // packages/ui/src/ConfirmDialog/index.tsx
-  var React12 = __toESM(require_react(), 1);
+  var React13 = __toESM(require_react(), 1);
   function ConfirmDialog(props) {
-    var id = React12.useId ? React12.useId() : "kms-dlg";
-    var cancel = React12.useRef(null);
+    var id = React13.useId ? React13.useId() : "kms-dlg";
+    var cancel = React13.useRef(null);
     var open = props.open !== false;
-    React12.useEffect(
+    React13.useEffect(
       function() {
         if (open) cancel.current?.focus();
       },
@@ -2075,14 +2237,14 @@
   }
 
   // packages/ui/src/SearchFilters/index.tsx
-  var React13 = __toESM(require_react(), 1);
+  var React14 = __toESM(require_react(), 1);
   function SearchFilters(props) {
     var items = props.items || [];
     var anyActive = items.some(function(f) {
       return f.active && !f.all;
     });
-    var strip = React13.useRef(null);
-    React13.useEffect(
+    var strip = React14.useRef(null);
+    React14.useEffect(
       function() {
         var el = strip.current;
         if (props.layout !== "phone" || !anyActive || !el) return;
@@ -2121,7 +2283,7 @@
   }
 
   // packages/ui/src/SearchResult/index.tsx
-  var React14 = __toESM(require_react(), 1);
+  var React15 = __toESM(require_react(), 1);
   function renderMarked(parts) {
     if (!Array.isArray(parts)) return parts;
     return parts.map(function(p, i) {
@@ -2162,9 +2324,9 @@
     crossLanguage: "\u041D\u0430\u0439\u0434\u0435\u043D\u043E \u0432 \u0442\u0435\u043A\u0441\u0442\u0435 \u043D\u0430 \u0434\u0440\u0443\u0433\u043E\u043C \u044F\u0437\u044B\u043A\u0435"
   };
   function SearchResult(props) {
-    var id = React14.useId ? React14.useId() : "kms-r";
+    var id = React15.useId ? React15.useId() : "kms-r";
     var external = !!props.service;
-    var exp = React14.useState(!!props.expanded);
+    var exp = React15.useState(!!props.expanded);
     var expanded = props.onExpandedChange ? !!props.expanded : exp[0], setExpanded = exp[1];
     var badge = external ? /* @__PURE__ */ h("span", { className: "kms-badge kms-badge--service" }, /* @__PURE__ */ h(Icon, { name: "externalLink", size: 13, strokeWidth: 1.8 }), (props.labels?.service || "\u0421\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A") + " ", props.service) : /* @__PURE__ */ h("span", { className: "kms-badge" }, /* @__PURE__ */ h(Icon, { name: props.icon || "page", size: 13, strokeWidth: 1.8 }), props.type);
     var matchNote = props.match && props.match !== "exact" ? /* @__PURE__ */ h("p", { className: "kms-result__match" }, /* @__PURE__ */ h(
@@ -2176,7 +2338,7 @@
       }
     ), props.matchNote || MATCH_NOTES[props.match]) : null;
     var replaces = props.replaces ? /* @__PURE__ */ h("p", { className: "kms-result__replaces" }, /* @__PURE__ */ h("span", { className: "kms-select kms-select--info" }, props.labels?.replaces || "\u0417\u0430\u043C\u0435\u043D\u044F\u0435\u0442"), /* @__PURE__ */ h("span", null, props.replaces.text), /* @__PURE__ */ h("a", { href: props.replaces.href || "#" }, props.replaces.openLabel || "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043E\u0440\u0438\u0433\u0438\u043D\u0430\u043B")) : null;
-    var replacedBy = props.replacedBy ? /* @__PURE__ */ h("p", { className: "kms-result__replaced" }, /* @__PURE__ */ h(Icon, { name: "warning", size: 15, strokeWidth: 1.7 }), /* @__PURE__ */ h("span", null, props.labels?.replacedBy ? /* @__PURE__ */ h("a", { href: props.replacedBy.href || "#" }, props.labels.replacedBy(props.replacedBy.text)) : /* @__PURE__ */ h(React14.Fragment, null, "\u0412 \u044D\u0442\u043E\u043C \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0435 \u0437\u0430\u043C\u0435\u043D\u0435\u043D\u043E \u043F\u0440\u0430\u0432\u0438\u043B\u043E\u043C", " ", /* @__PURE__ */ h("a", { href: props.replacedBy.href || "#" }, "\xAB" + props.replacedBy.text + "\xBB")))) : null;
+    var replacedBy = props.replacedBy ? /* @__PURE__ */ h("p", { className: "kms-result__replaced" }, /* @__PURE__ */ h(Icon, { name: "warning", size: 15, strokeWidth: 1.7 }), /* @__PURE__ */ h("span", null, props.labels?.replacedBy ? /* @__PURE__ */ h("a", { href: props.replacedBy.href || "#" }, props.labels.replacedBy(props.replacedBy.text)) : /* @__PURE__ */ h(React15.Fragment, null, "\u0412 \u044D\u0442\u043E\u043C \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0435 \u0437\u0430\u043C\u0435\u043D\u0435\u043D\u043E \u043F\u0440\u0430\u0432\u0438\u043B\u043E\u043C", " ", /* @__PURE__ */ h("a", { href: props.replacedBy.href || "#" }, "\xAB" + props.replacedBy.text + "\xBB")))) : null;
     var comments = (props.comments || []).length ? /* @__PURE__ */ h("ul", { className: "kms-result__comments", "aria-label": "\u041A\u043E\u043C\u043C\u0435\u043D\u0442\u0430\u0440\u0438\u0438 \u043A \u0444\u0440\u0430\u0433\u043C\u0435\u043D\u0442\u0443" }, props.comments?.map(function(c, i) {
       return /* @__PURE__ */ h("li", { key: i, className: "kms-comment" }, /* @__PURE__ */ h(Avatar, { initial: (c.author || "?").charAt(0), size: 20 }), /* @__PURE__ */ h("div", { className: "kms-comment__body" }, /* @__PURE__ */ h("span", { className: "kms-comment__meta" }, /* @__PURE__ */ h("b", null, c.author), " \xB7 ", c.visibility === "private" ? /* @__PURE__ */ h(Fragment2, null, /* @__PURE__ */ h(Icon, { name: "lock", size: 12, strokeWidth: 1.8 }), " " + (props.labels?.private || "\u0432\u0438\u0434\u043D\u043E \u0442\u043E\u043B\u044C\u043A\u043E \u0432\u0430\u043C")) : props.labels?.group || "\u0434\u043B\u044F \u0433\u0440\u0443\u043F\u043F\u044B"), /* @__PURE__ */ h("span", null, renderMarked(c.text))));
     })) : null;
@@ -2282,14 +2444,14 @@
   }
 
   // packages/ui/src/PageHeader/index.tsx
-  var React15 = __toESM(require_react(), 1);
+  var React16 = __toESM(require_react(), 1);
   var SAVE_STATES = {
     saved: { icon: "check", text: "\u0421\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u043E" },
     saving: { icon: "refresh", text: "\u0421\u043E\u0445\u0440\u0430\u043D\u044F\u0435\u0442\u0441\u044F\u2026" },
     offline: { icon: "cloudOff", text: "\u041D\u0435\u0442 \u0441\u0432\u044F\u0437\u0438. \u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u0442\u0441\u044F, \u043A\u043E\u0433\u0434\u0430 \u043E\u043D\u0430 \u0432\u0435\u0440\u043D\u0451\u0442\u0441\u044F" }
   };
   function TitleInput(props) {
-    var initial = React15.useRef(props.title || "");
+    var initial = React16.useRef(props.title || "");
     return /* @__PURE__ */ h(
       "input",
       {
@@ -2581,9 +2743,9 @@
   }
 
   // packages/ui/src/LinkedView/index.tsx
-  var React16 = __toESM(require_react(), 1);
+  var React17 = __toESM(require_react(), 1);
   function LinkedView(props) {
-    var id = React16.useId ? React16.useId() : "kms-lv";
+    var id = React17.useId ? React17.useId() : "kms-lv";
     var body;
     if (props.state === "noaccess") return null;
     if (props.state === "empty") {
@@ -2611,9 +2773,9 @@
   }
 
   // packages/ui/src/Backlinks/index.tsx
-  var React17 = __toESM(require_react(), 1);
+  var React18 = __toESM(require_react(), 1);
   function Backlinks(props) {
-    var id = React17.useId ? React17.useId() : "kms-bl";
+    var id = React18.useId ? React18.useId() : "kms-bl";
     var items = props.items || [];
     return /* @__PURE__ */ h("section", { className: "kms-backlinks", "aria-labelledby": id }, /* @__PURE__ */ h("h2", { id, className: "kms-backlinks__title" }, props.title || "\u0421\u0441\u044B\u043B\u0430\u044E\u0442\u0441\u044F \u043D\u0430 \u044D\u0442\u0443 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0443", /* @__PURE__ */ h("span", { className: "kms-chip__count" }, String(items.length))), items.length ? /* @__PURE__ */ h("ul", null, items.map(function(it, i) {
       return /* @__PURE__ */ h("li", { key: i }, /* @__PURE__ */ h("a", { href: it.href || "#", className: "kms-pagelink" }, /* @__PURE__ */ h(Icon, { name: it.icon || "page", size: 15, strokeWidth: 1.6 }), it.title), it.context ? /* @__PURE__ */ h("span", { className: "kms-backlinks__ctx" }, " \u2014 ", it.context) : null);
@@ -2835,14 +2997,14 @@
   }
 
   // packages/ui/src/AccessPanel/index.tsx
-  var React18 = __toESM(require_react(), 1);
+  var React19 = __toESM(require_react(), 1);
   var ACCESS_LEVELS = ["\u041C\u043E\u0436\u0435\u0442 \u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C", "\u041C\u043E\u0436\u0435\u0442 \u0447\u0438\u0442\u0430\u0442\u044C", "\u041D\u0435\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u0430"];
   function AccessPanel(props) {
-    var id = React18.useId ? React18.useId() : "kms-ap";
+    var id = React19.useId ? React19.useId() : "kms-ap";
     var phone = props.layout === "phone";
     var inline = props.layout === "inline";
     var dialog = !phone && !inline;
-    var addState = React18.useState("");
+    var addState = React19.useState("");
     var levels = props.levels || ACCESS_LEVELS;
     function levelControl(label, level, index, options) {
       if (props.onLevelChange)
@@ -2952,9 +3114,9 @@
   }
 
   // packages/ui/src/BlockAccessPopover/index.tsx
-  var React19 = __toESM(require_react(), 1);
+  var React20 = __toESM(require_react(), 1);
   function BlockAccessPopover(props) {
-    var id = React19.useId ? React19.useId() : "kms-ba";
+    var id = React20.useId ? React20.useId() : "kms-ba";
     var phone = props.layout === "phone";
     return /* @__PURE__ */ h(
       "div",
@@ -3071,18 +3233,18 @@
   }
 
   // packages/ui/src/SheetActions/index.tsx
-  var React20 = __toESM(require_react(), 1);
+  var React21 = __toESM(require_react(), 1);
   function takeSlot(children, type) {
     const slot = [];
     const rest = [];
     function is(c) {
-      if (!React20.isValidElement(c)) return false;
+      if (!React21.isValidElement(c)) return false;
       if (c.type === type) return true;
       var inner = c.props && c.props.children;
       if (Array.isArray(inner)) inner = inner.length === 1 ? inner[0] : null;
-      return React20.isValidElement(inner) && inner.type === type;
+      return React21.isValidElement(inner) && inner.type === type;
     }
-    React20.Children.toArray(children).forEach(function(c) {
+    React21.Children.toArray(children).forEach(function(c) {
       (is(c) ? slot : rest).push(c);
     });
     return { slot, rest };
@@ -3140,9 +3302,9 @@
   }
 
   // packages/ui/src/BottomSheet/index.tsx
-  var React21 = __toESM(require_react(), 1);
+  var React22 = __toESM(require_react(), 1);
   function BottomSheet(props) {
-    var id = React21.useId ? React21.useId() : "kms-bs";
+    var id = React22.useId ? React22.useId() : "kms-bs";
     var parts = takeSlot(props.children, SheetActions);
     var sheet = /* @__PURE__ */ h(
       "section",
@@ -3270,9 +3432,9 @@
   }
 
   // packages/ui/src/AuthCard/index.tsx
-  var React22 = __toESM(require_react(), 1);
+  var React23 = __toESM(require_react(), 1);
   function AuthCard(props) {
-    var id = React22.useId ? React22.useId() : "kms-auth";
+    var id = React23.useId ? React23.useId() : "kms-auth";
     var tone = props.tone || "default";
     return /* @__PURE__ */ h("div", { className: "kms-auth" }, props.brand === false ? null : /* @__PURE__ */ h("p", { className: "kms-auth__brand" }, /* @__PURE__ */ h("span", { className: "kms-auth__mark", "aria-hidden": "true" }, "K"), "KMS"), /* @__PURE__ */ h("section", { className: cx("kms-auth__card", "kms-auth__card--" + tone), "aria-labelledby": id }, props.icon ? /* @__PURE__ */ h(Icon, { name: props.icon, size: 26, strokeWidth: 1.5, className: "kms-auth__icon" }) : null, /* @__PURE__ */ h("h1", { id, className: "kms-auth__title" }, props.title), props.description ? /* @__PURE__ */ h("p", { className: "kms-auth__desc" }, renderParts(props.description)) : null, props.details ? /* @__PURE__ */ h("dl", { className: "kms-auth__details" }, props.details.map(function(d, i) {
       return /* @__PURE__ */ h(Fragment2, { key: i }, /* @__PURE__ */ h("dt", null, d.label), /* @__PURE__ */ h("dd", null, d.person ? /* @__PURE__ */ h(Person, { name: d.value, size: 22 }) : d.value));
@@ -3280,9 +3442,9 @@
   }
 
   // packages/ui/src/WorkspaceList/index.tsx
-  var React23 = __toESM(require_react(), 1);
+  var React24 = __toESM(require_react(), 1);
   function WorkspaceList(props) {
-    var id = React23.useId ? React23.useId() : "kms-wl";
+    var id = React24.useId ? React24.useId() : "kms-wl";
     return /* @__PURE__ */ h("section", { className: "kms-wslist", "aria-labelledby": id }, /* @__PURE__ */ h("h2", { id, className: "kms-wslist__title" }, props.title || "\u0412\u0430\u0448\u0438 \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0430"), (props.items || []).length ? /* @__PURE__ */ h("ul", null, (props.items || []).map(function(w, i) {
       return /* @__PURE__ */ h("li", { key: i }, /* @__PURE__ */ h("a", { href: w.href || "#", className: "kms-wslist__item" }, /* @__PURE__ */ h("span", { className: "kms-wslist__tile", "aria-hidden": "true" }, (w.name || "?").charAt(0)), /* @__PURE__ */ h("span", { className: "kms-wslist__text" }, /* @__PURE__ */ h("span", { className: "kms-wslist__name" }, w.name), w.meta ? /* @__PURE__ */ h("span", { className: "kms-wslist__meta" }, w.meta) : null), /* @__PURE__ */ h(Icon, { name: "chevronRight", size: 16, strokeWidth: 1.8 })));
     })) : /* @__PURE__ */ h("p", { className: "kms-note" }, props.emptyText || "\u0414\u0440\u0443\u0433\u0438\u0445 \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432 \u0443 \u0432\u0430\u0441 \u043D\u0435\u0442."), props.create === false ? null : /* @__PURE__ */ h(Button, { variant: "secondary", size: "sm", icon: "plus" }, props.createLabel || "\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u043E"));
@@ -3383,14 +3545,14 @@
   }
 
   // packages/ui/src/FilePeek/index.tsx
-  var React24 = __toESM(require_react(), 1);
+  var React25 = __toESM(require_react(), 1);
   function PeekSection(props) {
-    var id = React24.useId ? React24.useId() : "kms-ps";
+    var id = React25.useId ? React25.useId() : "kms-ps";
     return /* @__PURE__ */ h("section", { className: "kms-peek__section", "aria-labelledby": id }, /* @__PURE__ */ h("h3", { id, className: "kms-peek__heading" }, props.title), props.children);
   }
   function FilePeek(props) {
-    var id = React24.useId ? React24.useId() : "kms-fp";
-    var editorState = React24.useState(!!props.accessOpen);
+    var id = React25.useId ? React25.useId() : "kms-fp";
+    var editorState = React25.useState(!!props.accessOpen);
     var links = props.links || [];
     var phone = props.layout === "phone";
     return h(
@@ -3493,9 +3655,9 @@
   }
 
   // packages/ui/src/UploadQueue/index.tsx
-  var React25 = __toESM(require_react(), 1);
+  var React26 = __toESM(require_react(), 1);
   function UploadQueue(props) {
-    var id = React25.useId ? React25.useId() : "kms-uq";
+    var id = React26.useId ? React26.useId() : "kms-uq";
     var items = props.items || [];
     var n = { done: 0, uploading: 0, error: 0 };
     items.forEach(function(it) {
@@ -3542,9 +3704,9 @@
   }
 
   // packages/ui/src/Dialog/index.tsx
-  var React26 = __toESM(require_react(), 1);
+  var React27 = __toESM(require_react(), 1);
   function Dialog(props) {
-    var id = React26.useId ? React26.useId() : "kms-dl";
+    var id = React27.useId ? React27.useId() : "kms-dl";
     if (props.open === false) return null;
     var box = /* @__PURE__ */ h(
       "div",
@@ -3606,18 +3768,11 @@
   }
 
   // packages/ui/src/ModeChoice/index.tsx
-  var React27 = __toESM(require_react(), 1);
-
-  // packages/ui/src/ModuleBadge/index.tsx
-  function ModuleBadge(props) {
-    return /* @__PURE__ */ h("span", { className: "kms-modbadge" }, /* @__PURE__ */ h(Icon, { name: "puzzle", size: 14, strokeWidth: 1.7 }), props.children || "\u041C\u043E\u0434\u0443\u043B\u044C \u041D\u0420\u0418");
-  }
-
-  // packages/ui/src/ModeChoice/index.tsx
+  var React28 = __toESM(require_react(), 1);
   function ModeChoice(props) {
-    var id = React27.useId ? React27.useId() : "kms-mc";
+    var id = React28.useId ? React28.useId() : "kms-mc";
     var value = props.value;
-    return /* @__PURE__ */ h("fieldset", { className: cx("kms-modes", props.layout === "grid" && "kms-modes--grid") }, /* @__PURE__ */ h("legend", { className: "kms-modes__legend" }, props.legend || "\u0413\u0434\u0435 \u0440\u0430\u0441\u043F\u043E\u0437\u043D\u0430\u0442\u044C"), (props.options || []).map(function(o) {
+    return /* @__PURE__ */ h("fieldset", { className: "kms-modes" }, /* @__PURE__ */ h("legend", { className: "kms-modes__legend" }, props.legend || "\u0413\u0434\u0435 \u0440\u0430\u0441\u043F\u043E\u0437\u043D\u0430\u0442\u044C"), (props.options || []).map(function(o) {
       var on = o.value === value;
       var inputId = id + "-" + o.value;
       var action = o.action || (o.actionLabel ? /* @__PURE__ */ h(Button, { variant: "secondary", size: "sm", icon: o.actionIcon }, o.actionLabel) : null);
@@ -3650,7 +3805,7 @@
             className: "kms-mode__icon"
           }
         ),
-        /* @__PURE__ */ h("span", { className: "kms-mode__text" }, /* @__PURE__ */ h("label", { htmlFor: inputId, className: "kms-mode__title" }, o.title), /* @__PURE__ */ h("span", { id: inputId + "-d", className: "kms-mode__about" }, o.description ? /* @__PURE__ */ h("span", { className: "kms-mode__desc" }, o.description) : null, o.module ? /* @__PURE__ */ h(ModuleBadge, null, o.module) : null, o.status ? /* @__PURE__ */ h(DeviceStatus, { status: o.status.status }, o.status.text) : null, o.reason ? /* @__PURE__ */ h("span", { className: "kms-mode__reason" }, renderParts(o.reason)) : null)),
+        /* @__PURE__ */ h("span", { className: "kms-mode__text" }, /* @__PURE__ */ h("label", { htmlFor: inputId, className: "kms-mode__title" }, o.title), /* @__PURE__ */ h("span", { id: inputId + "-d", className: "kms-mode__about" }, o.description ? /* @__PURE__ */ h("span", { className: "kms-mode__desc" }, o.description) : null, o.status ? /* @__PURE__ */ h(DeviceStatus, { status: o.status.status }, o.status.text) : null, o.reason ? /* @__PURE__ */ h("span", { className: "kms-mode__reason" }, renderParts(o.reason)) : null)),
         action ? /* @__PURE__ */ h("span", { className: "kms-mode__action" }, action) : null
       );
     }));
@@ -3698,16 +3853,16 @@
   }
 
   // packages/ui/src/HelperWindow/index.tsx
-  var React28 = __toESM(require_react(), 1);
+  var React29 = __toESM(require_react(), 1);
   function HelperWindow(props) {
-    var id = React28.useId ? React28.useId() : "kms-hw";
+    var id = React29.useId ? React29.useId() : "kms-hw";
     return /* @__PURE__ */ h("section", { className: "kms-hwin", "aria-labelledby": id, style: props.style }, /* @__PURE__ */ h("div", { className: "kms-hwin__bar" }, /* @__PURE__ */ h("span", { className: "kms-auth__mark kms-hwin__mark", "aria-hidden": "true" }, "K"), /* @__PURE__ */ h("span", { id, className: "kms-hwin__title" }, props.title || "KMS \xB7 \u041F\u043E\u043C\u043E\u0449\u043D\u0438\u043A \u0440\u0430\u0441\u043F\u043E\u0437\u043D\u0430\u0432\u0430\u043D\u0438\u044F"), /* @__PURE__ */ h("span", { className: "kms-hwin__controls", "aria-hidden": "true" }, /* @__PURE__ */ h("span", null), /* @__PURE__ */ h("span", null))), /* @__PURE__ */ h("div", { className: "kms-hwin__body" }, props.children));
   }
 
   // packages/ui/src/CodeField/index.tsx
-  var React29 = __toESM(require_react(), 1);
+  var React30 = __toESM(require_react(), 1);
   function CodeField(props) {
-    var id = React29.useId ? React29.useId() : "kms-cf";
+    var id = React30.useId ? React30.useId() : "kms-cf";
     var err = !!props.error;
     return /* @__PURE__ */ h(
       "form",
@@ -3829,9 +3984,9 @@
   }
 
   // packages/ui/src/PagePicker/index.tsx
-  var React30 = __toESM(require_react(), 1);
+  var React31 = __toESM(require_react(), 1);
   function PagePicker(props) {
-    var id = React30.useId ? React30.useId() : "kms-pp";
+    var id = React31.useId ? React31.useId() : "kms-pp";
     var items = props.items || [];
     var phone = props.layout === "phone";
     var focused = props.focused === void 0 ? phone ? -1 : 0 : props.focused;
@@ -3899,7 +4054,7 @@
   }
 
   // packages/ui/src/AudienceChoice/index.tsx
-  var React31 = __toESM(require_react(), 1);
+  var React32 = __toESM(require_react(), 1);
   var AUDIENCES = [
     { value: "private", title: "\u0422\u043E\u043B\u044C\u043A\u043E \u043C\u043D\u0435", description: "\u0412\u0438\u0434\u0438\u0442\u0435 \u0432\u044B \u0438 \u0432\u043B\u0430\u0434\u0435\u043B\u0435\u0446 \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0430." },
     {
@@ -3909,7 +4064,7 @@
     }
   ];
   function AudienceChoice(props) {
-    var id = React31.useId ? React31.useId() : "kms-ac";
+    var id = React32.useId ? React32.useId() : "kms-ac";
     var value = props.value || "private";
     return /* @__PURE__ */ h("fieldset", { className: "kms-audience" }, /* @__PURE__ */ h("legend", { className: "kms-field__label" }, props.legend || "\u041A\u043E\u043C\u0443 \u0432\u0438\u0434\u0435\u043D"), (props.options || AUDIENCES).map(function(o) {
       var inputId = id + "-" + o.value;
@@ -4016,7 +4171,7 @@
   }
 
   // packages/ui/src/PdfViewer/index.tsx
-  var React32 = __toESM(require_react(), 1);
+  var React33 = __toESM(require_react(), 1);
   function pdfTocItems(items, depth) {
     return /* @__PURE__ */ h(
       "ul",
@@ -4050,9 +4205,9 @@
   }
   function PhonePdfTocItem(props) {
     var item = props.item;
-    var id = React32.useId();
+    var id = React33.useId();
     var kids = item.children || [];
-    var state = React32.useState(!item.collapsed);
+    var state = React33.useState(!item.collapsed);
     var open = state[0];
     return /* @__PURE__ */ h(
       "li",
@@ -4330,10 +4485,10 @@
   }
 
   // packages/ui/src/TranscriptTable/index.tsx
-  var React33 = __toESM(require_react(), 1);
+  var React34 = __toESM(require_react(), 1);
   function PhoneTranscriptList(props) {
-    var active = React33.useState(null);
-    var edited = React33.useState({});
+    var active = React34.useState(null);
+    var edited = React34.useState({});
     var ed = props.editing || active[0];
     function save(index, text) {
       if (text === void 0) return;
@@ -4473,10 +4628,10 @@
   }
 
   // packages/ui/src/RecapDraft/index.tsx
-  var React34 = __toESM(require_react(), 1);
+  var React35 = __toESM(require_react(), 1);
   function RecapDraft(props) {
-    var headingId = React34.useId();
-    var destination = React34.useState(props.parent || "");
+    var headingId = React35.useId();
+    var destination = React35.useState(props.parent || "");
     var saveHref = props.saveByParent ? props.saveByParent[destination[0]] : props.saveHref;
     var missingParent = props.onSave ? !props.parent : props.saveByParent && !saveHref;
     return /* @__PURE__ */ h("section", { className: "kms-recap", "aria-labelledby": headingId }, /* @__PURE__ */ h("h2", { id: headingId, className: "kms-recap__title" }, props.title), props.source ? /* @__PURE__ */ h("p", { className: "kms-recap__meta" }, renderParts(props.source)) : null, /* @__PURE__ */ h(
@@ -4529,7 +4684,7 @@
   }
 
   // packages/ui/src/SettingsWindow/index.tsx
-  var React35 = __toESM(require_react(), 1);
+  var React36 = __toESM(require_react(), 1);
   function readSettingsPreview(key) {
     try {
       return JSON.parse(window.sessionStorage.getItem("kms:preview:settings:" + key) ?? "null") || {};
@@ -4539,7 +4694,7 @@
   }
   function PhoneSettingsForm(props) {
     var config = props.config;
-    var [values, setValues] = React35.useState(function() {
+    var [values, setValues] = React36.useState(function() {
       var previous = config.prefill === false ? {} : readSettingsPreview(config.key);
       return Object.fromEntries(
         config.fields.map(function(field) {
@@ -4547,14 +4702,14 @@
         })
       );
     });
-    var [errors, setErrors] = React35.useState(function() {
+    var [errors, setErrors] = React36.useState(function() {
       return Object.fromEntries(
         config.fields.map(function(field) {
           return [field.id, field.error];
         })
       );
     });
-    var follow = React35.useRef(null);
+    var follow = React36.useRef(null);
     function save(event) {
       event.preventDefault();
       const next = {};
@@ -4614,7 +4769,7 @@
   }
   function SettingsWindow(props) {
     var sections = props.sections || [];
-    React35.useEffect(
+    React36.useEffect(
       function() {
         if (!props.clearPreview) return;
         try {
@@ -4730,7 +4885,7 @@
   }
 
   // packages/ui/src/AiConnection/index.tsx
-  var React36 = __toESM(require_react(), 1);
+  var React37 = __toESM(require_react(), 1);
   var AI_PROVIDERS = [
     { value: "openai", label: "OpenAI", address: "https://api.openai.com/v1" },
     { value: "anthropic", label: "Anthropic", address: "https://api.anthropic.com/v1" },
@@ -4751,29 +4906,29 @@
     { task: "search", label: "\u041F\u043E\u0438\u0441\u043A \u043F\u043E \u0441\u043C\u044B\u0441\u043B\u0443", description: "\u041F\u043E\u0438\u0441\u043A \u043F\u043E \u0441\u043C\u044B\u0441\u043B\u0443 \u0438 \u043D\u0430 \u0434\u0440\u0443\u0433\u0438\u0445 \u044F\u0437\u044B\u043A\u0430\u0445" }
   ];
   function PhoneAiConnection(props) {
-    var [providerId, setProvider] = React36.useState(props.provider || "openai");
-    var [customAddress, setCustomAddress] = React36.useState(props.address || "");
-    var [stage, setStage] = React36.useState(props.state || "empty");
-    var [message, setMessage] = React36.useState(props.error || "");
-    var [models, setModels] = React36.useState(props.models || []);
+    var [providerId, setProvider] = React37.useState(props.provider || "openai");
+    var [customAddress, setCustomAddress] = React37.useState(props.address || "");
+    var [stage, setStage] = React37.useState(props.state || "empty");
+    var [message, setMessage] = React37.useState(props.error || "");
+    var [models, setModels] = React37.useState(props.models || []);
     var provider = AI_PROVIDERS.find(function(item) {
       return item.value === providerId;
     }) ?? AI_PROVIDERS[0];
     var address = provider.address || customAddress;
     var checking = stage === "checking";
-    var form = React36.useRef(null);
-    var timer = React36.useRef(void 0);
-    var checked = React36.useRef(false);
-    var usedKey = React36.useRef(false);
-    var connectedHeading = React36.useRef(null);
-    var disconnectDialog = React36.useRef(null);
-    var disconnected = React36.useRef(false);
-    React36.useEffect(function() {
+    var form = React37.useRef(null);
+    var timer = React37.useRef(void 0);
+    var checked = React37.useRef(false);
+    var usedKey = React37.useRef(false);
+    var connectedHeading = React37.useRef(null);
+    var disconnectDialog = React37.useRef(null);
+    var disconnected = React37.useRef(false);
+    React37.useEffect(function() {
       return function() {
         clearTimeout(timer.current);
       };
     }, []);
-    React36.useEffect(
+    React37.useEffect(
       function() {
         if (stage === "empty" && disconnected.current) {
           disconnected.current = false;
@@ -5384,9 +5539,9 @@
   }
 
   // packages/ui/src/RecordPeek/index.tsx
-  var React37 = __toESM(require_react(), 1);
+  var React38 = __toESM(require_react(), 1);
   function RecordPeek(props) {
-    var id = React37.useId ? React37.useId() : "kms-record-peek";
+    var id = React38.useId ? React38.useId() : "kms-record-peek";
     var close = /* @__PURE__ */ h(
       Button,
       {
@@ -5622,10 +5777,10 @@
   }
 
   // packages/ui/src/BoardCanvas/index.tsx
-  var React40 = __toESM(require_react(), 1);
+  var React41 = __toESM(require_react(), 1);
 
   // packages/ui/src/BoardItem/index.tsx
-  var React38 = __toESM(require_react(), 1);
+  var React39 = __toESM(require_react(), 1);
   function num(v, d) {
     var n = Number(v);
     return v === void 0 || v === null || isNaN(n) ? d : n;
@@ -5633,7 +5788,7 @@
   function BoardItem(props) {
     var kind = props.kind || "note";
     var x = num(props.x, 0), y = num(props.y, 0);
-    var arrowId = React38.useId ? React38.useId() : "kms-ar";
+    var arrowId = React39.useId ? React39.useId() : "kms-ar";
     if (kind === "arrow") {
       var x2 = num(props.x2, x + 120), y2 = num(props.y2, y);
       var left = Math.min(x, x2) - 10, top = Math.min(y, y2) - 10, w = Math.abs(x2 - x) + 20, hgt = Math.abs(y2 - y) + 20;
@@ -5744,7 +5899,7 @@
   }
 
   // packages/ui/src/BoardToolbar/index.tsx
-  var React39 = __toESM(require_react(), 1);
+  var React40 = __toESM(require_react(), 1);
   var BOARD_TOOLS = [
     { id: "select", icon: "cursor", label: "\u0412\u044B\u0431\u043E\u0440", key: "V" },
     { id: "text", icon: "text", label: "\u0422\u0435\u043A\u0441\u0442", key: "T" },
@@ -5755,8 +5910,8 @@
     { id: "page", icon: "page", label: "\u0421\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u0438\u043B\u0438 \u0437\u0430\u043F\u0438\u0441\u044C", key: "P" }
   ];
   function PhoneBoardToolbar(props) {
-    var [open, setOpen] = React39.useState(!!props.startPanOpen);
-    var directions = React39.useId();
+    var [open, setOpen] = React40.useState(!!props.startPanOpen);
+    var directions = React40.useId();
     function tool(icon, label, action, extra) {
       return h(
         Button,
@@ -5881,7 +6036,7 @@
   function PhoneBoardCanvas(props) {
     var items = props.items || [];
     var storageKey = props.cameraKey ? "kms:preview:board-camera:" + props.cameraKey : "";
-    var [initial] = React40.useState(function() {
+    var [initial] = React41.useState(function() {
       var fallback = props.camera || {};
       try {
         var stored = storageKey ? JSON.parse(window.sessionStorage.getItem(storageKey) ?? "null") : null;
@@ -5894,16 +6049,16 @@
         scale: phoneCameraScale(num(fallback.scale, 1))
       };
     });
-    var view = React40.useRef(initial);
-    var viewport = React40.useRef(null);
-    var surface = React40.useRef(null);
-    var zoomText = React40.useRef(null);
-    var liveText = React40.useRef(null);
-    var points = React40.useRef(/* @__PURE__ */ new Map());
-    var gesture = React40.useRef(
+    var view = React41.useRef(initial);
+    var viewport = React41.useRef(null);
+    var surface = React41.useRef(null);
+    var zoomText = React41.useRef(null);
+    var liveText = React41.useRef(null);
+    var points = React41.useRef(/* @__PURE__ */ new Map());
+    var gesture = React41.useRef(
       void 0
     );
-    var moved = React40.useRef(false);
+    var moved = React41.useRef(false);
     function transform(camera) {
       return "translate3d(" + camera.x + "px, " + camera.y + "px, 0) scale(" + camera.scale + ")";
     }
@@ -6059,7 +6214,7 @@
       else return;
       event.preventDefault();
     }
-    var hintId = React40.useId();
+    var hintId = React41.useId();
     return /* @__PURE__ */ h("section", { className: "kms-board kms-board--phone", "aria-label": props.label || "\u0414\u043E\u0441\u043A\u0430" }, /* @__PURE__ */ h(
       "div",
       {
@@ -6216,15 +6371,20 @@
     );
   }
 
+  // packages/ui/src/ModuleBadge/index.tsx
+  function ModuleBadge(props) {
+    return /* @__PURE__ */ h("span", { className: "kms-modbadge" }, /* @__PURE__ */ h(Icon, { name: "puzzle", size: 14, strokeWidth: 1.7 }), props.children || "\u041C\u043E\u0434\u0443\u043B\u044C \u041D\u0420\u0418");
+  }
+
   // packages/ui/src/DiceComposer/index.tsx
-  var React41 = __toESM(require_react(), 1);
+  var React42 = __toESM(require_react(), 1);
   var QUICK_DICE = ["d4", "d6", "d8", "d10", "d12", "d20", "d100"];
   function DiceComposer(props) {
-    var id = React41.useId();
-    var input = React41.useRef(null);
-    var [expression, setExpression] = React41.useState(props.expression || "");
+    var id = React42.useId();
+    var input = React42.useRef(null);
+    var [expression, setExpression] = React42.useState(props.expression || "");
     var error = props.error;
-    React41.useEffect(
+    React42.useEffect(
       function() {
         if (props.focusRequest) input.current?.focus();
       },
@@ -6337,7 +6497,7 @@
   }
 
   // packages/ui/src/ChatPanel/index.tsx
-  var React42 = __toESM(require_react(), 1);
+  var React43 = __toESM(require_react(), 1);
   var ROLL_ERROR = "\u041D\u0443\u0436\u0435\u043D \u0432\u0438\u0434 NdM+K, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 2d20+5. \u0423\u043A\u0430\u0436\u0438\u0442\u0435 \u043E\u0442 1 \u0434\u043E 100 \u043A\u0443\u0431\u0438\u043A\u043E\u0432, \u043E\u0442 2 \u0434\u043E 1000 \u0433\u0440\u0430\u043D\u0435\u0439 \u0438 \u0446\u0435\u043B\u044B\u0439 \u043C\u043E\u0434\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0440.";
   function parseRoll(expression) {
     var match = expression.trim().replace(/−/g, "-").match(/^(\d+)d(\d+)([+-]\d+)?$/i);
@@ -6368,11 +6528,11 @@
     };
   }
   function ChatPanel(props) {
-    var id = React42.useId();
+    var id = React43.useId();
     var dice = props.dice;
     var canRoll = !!dice && !props.readOnly;
     var preferenceKey = props.preferenceKey ? "kms:preview:dice-pin:" + props.preferenceKey : "";
-    var [storedPin, setPinned] = React42.useState(function() {
+    var [storedPin, setPinned] = React43.useState(function() {
       if (dice && dice.view === "pinned") return true;
       if (!canRoll || !preferenceKey) return false;
       try {
@@ -6382,13 +6542,13 @@
       }
     });
     var pinned = props.pinned !== void 0 && canRoll ? props.pinned : storedPin;
-    var [temporary, setTemporary] = React42.useState(!!dice && dice.view === "temporary");
-    var [menu, setMenu] = React42.useState(!!(dice && dice.menuOpen));
-    var [focusRequest, setFocusRequest] = React42.useState(0);
+    var [temporary, setTemporary] = React43.useState(!!dice && dice.view === "temporary");
+    var [menu, setMenu] = React43.useState(!!(dice && dice.menuOpen));
+    var [focusRequest, setFocusRequest] = React43.useState(0);
     var phone = props.layout === "phone";
     var conversationKey = props.conversationKey ? "kms:preview:chat:" + props.conversationKey : "";
     var draftKey = phone && conversationKey ? conversationKey + ":draft" : "";
-    var [draft, setDraft] = React42.useState(function() {
+    var [draft, setDraft] = React43.useState(function() {
       if (props.draft !== void 0) return props.draft;
       try {
         return draftKey ? window.sessionStorage.getItem(draftKey) || "" : "";
@@ -6396,10 +6556,10 @@
         return "";
       }
     });
-    var [draftError, setDraftError] = React42.useState(props.draftError || "");
-    var [diceError, setDiceError] = React42.useState(dice && dice.error);
-    var [rollsOnly, setRollsOnly] = React42.useState(props.filter === "rolls");
-    var [posted, setPosted] = React42.useState(function() {
+    var [draftError, setDraftError] = React43.useState(props.draftError || "");
+    var [diceError, setDiceError] = React43.useState(dice && dice.error);
+    var [rollsOnly, setRollsOnly] = React43.useState(props.filter === "rolls");
+    var [posted, setPosted] = React43.useState(function() {
       if (!conversationKey) return [];
       try {
         return JSON.parse(window.sessionStorage.getItem(conversationKey) ?? "null") || [];
@@ -6408,15 +6568,15 @@
       }
     });
     var messages = (props.messages || []).concat(posted);
-    var menuRef = React42.useRef(null);
-    var messageRef = React42.useRef(null);
-    var logRef = React42.useRef(null);
-    var messageCount = React42.useRef(phone ? -1 : messages.length);
+    var menuRef = React43.useRef(null);
+    var messageRef = React43.useRef(null);
+    var logRef = React43.useRef(null);
+    var messageCount = React43.useRef(phone ? -1 : messages.length);
     var visible = canRoll && (pinned || temporary);
     var shown = rollsOnly ? messages.filter(function(m) {
       return m.kind === "roll";
     }) : messages;
-    React42.useEffect(
+    React43.useEffect(
       function() {
         if (messages.length > messageCount.current && logRef.current)
           logRef.current.scrollTop = logRef.current.scrollHeight;
@@ -6424,7 +6584,7 @@
       },
       [messages.length]
     );
-    React42.useEffect(
+    React43.useEffect(
       function() {
         if (!draftKey) return;
         try {
@@ -6467,7 +6627,7 @@
         messageRef.current?.focus();
       }
     }
-    React42.useEffect(
+    React43.useEffect(
       function() {
         if (!conversationKey) return;
         try {
@@ -6659,25 +6819,25 @@
   }
 
   // packages/ui/src/DiceBlock/index.tsx
-  var React43 = __toESM(require_react(), 1);
+  var React44 = __toESM(require_react(), 1);
   function DiceBlock(props) {
-    var id = React43.useId ? React43.useId() : "kms-dk";
+    var id = React44.useId ? React44.useId() : "kms-dk";
     var phone = props.layout === "phone";
     var key = phone && props.blockKey ? "kms:preview:page-dice:" + props.blockKey : "";
-    var [stored] = React43.useState(function() {
+    var [stored] = React44.useState(function() {
       try {
         return key ? JSON.parse(window.sessionStorage.getItem(key) ?? "null") : null;
       } catch (_) {
         return null;
       }
     });
-    var [label, setLabel] = React43.useState(!props.error && stored ? stored.label : props.label);
-    var [expression, setExpression] = React43.useState(
+    var [label, setLabel] = React44.useState(!props.error && stored ? stored.label : props.label);
+    var [expression, setExpression] = React44.useState(
       !props.error && stored ? stored.expression : props.expression
     );
-    var [error, setError] = React43.useState(props.error);
-    var [labelError, setLabelError] = React43.useState("");
-    var [rolled, setRolled] = React43.useState(stored ? stored.rolled : []);
+    var [error, setError] = React44.useState(props.error);
+    var [labelError, setLabelError] = React44.useState("");
+    var [rolled, setRolled] = React44.useState(stored ? stored.rolled : []);
     var last = rolled[0] || props.last;
     var history = phone ? [...rolled, ...props.history || []].slice(0, 5) : props.history || [];
     function persist(nextLabel, nextExpression, nextRolls) {
@@ -6696,7 +6856,7 @@
       return sign ? "\u041F\u043E\u0441\u043B\u0435 \xAB" + sign[0] + "\xBB \u043D\u0443\u0436\u043D\u043E \u0446\u0435\u043B\u043E\u0435 \u0447\u0438\u0441\u043B\u043E, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 1d8+3." : ROLL_ERROR;
     }
     var app = !phone && !!props.onSave;
-    React43.useEffect(
+    React44.useEffect(
       function() {
         if (!app || props.editing) return;
         setLabel(props.label);

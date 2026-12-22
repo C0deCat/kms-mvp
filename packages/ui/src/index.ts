@@ -27,6 +27,7 @@ export { PagePreview } from './PagePreview/index';
 export { EditBar } from './EditBar/index';
 export { StatusLine } from './StatusLine/index';
 export { Toast } from './Toast/index';
+export { PresetPicker } from './PresetPicker/index';
 export { AddWidgetPanel } from './AddWidgetPanel/index';
 export { EmptyState } from './EmptyState/index';
 export { Skeleton } from './Skeleton/index';

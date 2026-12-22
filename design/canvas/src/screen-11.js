@@ -73,14 +73,27 @@ const MASTER = `Составь подробный рекап для мастер
 const PLAYER = `Составь короткий рекап для игроков: что произошло, кого встретил отряд, что решили делать дальше.
 Не упоминай планы мастера, скрытые мотивы НПС и то, чего персонажи не знают.`;
 const CORE_TEXT = 'Перечисли главные темы, принятые решения и открытые вопросы. Пиши коротко и нейтрально.';
-const corePreset = { value: 'core', icon: 'list', title: 'Краткое содержание', description: 'Темы, решения и открытые вопросы.' };
+// «Свои инструкции» is pinned; editing a preset switches to it.
+const ownPreset = { value: 'own', title: 'Свои инструкции', description: 'Ваш текст, только на этот запуск.' };
+const corePreset = { value: 'core', title: 'Краткое содержание', description: 'Темы, решения и открытые вопросы.', group: 'KMS' };
+const ttrpg = (value, title, description) => ({ value, title, description, group: 'Модуль НРИ', module: true });
 const presets = [
-  corePreset,
-  { value: 'gm', icon: 'dice', title: 'Рекап мастера', description: 'Подробно, с тайнами и списком обновлений.', module: 'Модуль НРИ' },
-  { value: 'player', icon: 'users', title: 'Рекап игрока', description: 'Коротко и без секретов мастера.', module: 'Модуль НРИ' },
+  ownPreset, corePreset,
+  ttrpg('gm', 'Рекап мастера', 'Подробно, с тайнами и списком обновлений.'),
+  ttrpg('player', 'Рекап игрока', 'Коротко и без секретов мастера.'),
+];
+// Invented presets that show how the list scales. They are not planned content.
+const manyPresets = [
+  ...presets,
+  ttrpg('scenes', 'По сценам', 'Каждая сцена отдельно, с временем в записи.'),
+  ttrpg('npc', 'Кто появился', 'НПС сессии и что о них узнал отряд.'),
+  ttrpg('loot', 'Добыча и расходы', 'Предметы, деньги и кто что забрал.'),
+  ttrpg('tale', 'Хроника от лица летописца', 'Художественный пересказ для игроков.'),
+  ...[['tasks', 'Протокол встречи', 'Решения, задачи и ответственные.'], ['quotes', 'Цитаты', 'Яркие реплики с именами и временем.']]
+    .map(([value, title, description]) => ({ value, title, description, group: 'Модуль «Редакция»', module: true })),
 ];
 const CORE = {
-  recording: 'Созвон редакции · 12 декабря', presets: [corePreset], preset: 'core', instructions: CORE_TEXT,
+  recording: 'Созвон редакции · 12 декабря', presets: [ownPreset, corePreset], preset: 'core', instructions: CORE_TEXT,
   title: 'Краткое содержание · Созвон редакции · 12 декабря', parent: '',
   parents: [{ value: '', label: 'Выберите страницу' }, { value: 'm', label: 'Встречи' }, { value: 'o', label: 'Другая страница…' }],
   parentHint: 'На эту запись пока не ссылается ни одна страница.',
@@ -101,9 +114,9 @@ function settingsBoard(stem, state, height, options) {
   const access = Array.isArray(o.access) ? 'p' : o.access;
   return board('DS-Transcript-' + stem, 'Краткое содержание · ' + state, height, `    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Краткое содержание" access="{{no}}" menu="{{no}}" meta="{{meta}}"></x-import>
     <form style="display: flex; flex-direction: column; gap: 24px" aria-label="Настройки краткого содержания">
-      <x-import component-from-global-scope="Kms.ModeChoice" layout="grid" legend="Пресет инструкций" options="{{presets}}" value="${o.preset}"></x-import>
+      <x-import component-from-global-scope="Kms.PresetPicker" label="Пресет инструкций" options="{{presets}}" value="${o.preset}"${o.open ? ' open="{{yes}}"' : ''}></x-import>
 ${o.switched ? `      <x-import component-from-global-scope="Kms.StatusLine" undo-label="Вернуть мой текст">Ваши правки заменены инструкциями «Рекап игрока».</x-import>
-` : ''}      <x-import component-from-global-scope="Kms.Field" kind="textarea" rows="5" label="Инструкции" value="{{instructions}}" hint="Можно изменить. Правка действует только на этот запуск, пресет останется прежним."></x-import>
+` : ''}      <x-import component-from-global-scope="Kms.Field" kind="textarea" rows="5" label="Инструкции" value="{{instructions}}" ${o.instructionsError ? 'error="{{instructionsError}}"' : 'hint="{{instructionsHint}}"'}></x-import>
       <section aria-labelledby="pg" style="display: flex; flex-direction: column; gap: 16px">
         <h2 id="pg" ${H2}>Новая страница</h2>
         <x-import component-from-global-scope="Kms.Field" label="Название" value="{{title}}"${o.titleError ? ' error="{{titleError}}"' : ''}></x-import>
@@ -121,7 +134,8 @@ ${access === 'r' ? `        <x-import component-from-global-scope="Kms.Notice" i
 `, {
     crumbs: [{ text: 'Файлы', href: '#' }, { text: 'Аудиозаписи', href: '#' }, { text: o.recording, href: '#artboard-DS-Transcript-Server' }, { text: 'Краткое содержание' }],
     meta: ['По исправленному транскрипту', 'обычно до минуты'],
-    presets: o.presets, instructions: o.instructions, title: o.title, titleError: o.titleError,
+    presets: o.presets, instructions: o.instructions, instructionsError: o.instructionsError,
+    instructionsHint: o.instructionsHint || 'Если изменить текст, выбор переключится на «Свои инструкции». Сам пресет не изменится.', title: o.title, titleError: o.titleError,
     parent: o.parent, parents: o.parents, parentHint: o.parentHint, parentError: o.parentError, accessOptions,
   }, options.recording ? { ...audio, sidebarHtml: coreSidebar } : audio);
 }
@@ -164,10 +178,15 @@ function desktopBoards() {
     </x-import>
 ` + player + related + transcript('seek="{{yes}}"'), R, audio),
 
-    settingsBoard('Settings', 'настройки', 940, {}),
-    settingsBoard('SettingsPlayer', 'другой пресет и игроки', 1100, { preset: 'player', instructions: PLAYER, title: 'Рекап игрока · Сессия 14', access: 'r', switched: true }),
+    settingsBoard('Settings', 'настройки', 900, {}),
+    settingsBoard('SettingsList', 'список пресетов', 900, { open: true }),
+    settingsBoard('SettingsMany', 'много пресетов', 900, { open: true, presets: manyPresets }),
+    // Editing «Рекап мастера» switched the choice; the text and the title stay.
+    settingsBoard('SettingsCustom', 'правка пресета', 930, { preset: 'own', instructions: MASTER + '\nОтдельно выпиши обещания, которые дал отряд.', instructionsHint: 'За основу взят «Рекап мастера». Сам пресет не изменился.' }),
+    settingsBoard('SettingsCustomEmpty', 'свои инструкции', 900, { preset: 'own', instructions: '', title: 'Краткое содержание · Сессия 14', instructionsHint: 'Опишите, что включить, для кого текст и насколько он подробный.' }),
+    settingsBoard('SettingsPlayer', 'другой пресет и игроки', 1060, { preset: 'player', instructions: PLAYER, title: 'Рекап игрока · Сессия 14', access: 'r', switched: true }),
     settingsBoard('SettingsCore', 'без модуля НРИ', 900, CORE),
-    settingsBoard('SettingsErrors', 'не хватает данных', 900, { ...CORE, title: '', titleError: 'Введите название страницы.', parentError: 'Выберите страницу, под которой сохранить краткое содержание.' }),
+    settingsBoard('SettingsErrors', 'не хватает данных', 900, { ...CORE, preset: 'own', instructions: '', instructionsError: 'Введите инструкции или выберите готовый пресет.', title: '', titleError: 'Введите название страницы.', parentError: 'Выберите страницу, под которой сохранить краткое содержание.' }),
 
     toastBoard('Toast', 'рекап сохранён', '<x-import component-from-global-scope="Kms.Toast" action-label="Открыть" action-href="#artboard-DS-Transcript-Saved">Краткое содержание записи «' + T + '» сохранено</x-import>'),
     toastBoard('ToastFailed', 'рекап не создан', '<x-import component-from-global-scope="Kms.Toast" tone="warning" action-label="К записи" action-href="#artboard-DS-Transcript-Retry">Краткое содержание записи «' + T + '» не создано: сервис AI не ответил</x-import>'),

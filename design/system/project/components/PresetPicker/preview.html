@@ -1,0 +1,14 @@
+<!-- @dsCard group="Forms" height=430 -->
+<style>html, body { margin: 0; min-height: 100%; background: var(--ground); }</style>
+<div id="root" style="padding: 24px; background: var(--ground);"></div>
+<script>
+(function () {
+  var h = React.createElement, K = window.Kms;
+  var options = [
+    {value:'own', title:'Свои инструкции', description:'Напишите, что должно войти в краткое содержание.'},
+    {value:'core', title:'Краткое содержание', description:'Темы, решения и открытые вопросы.', group:'KMS'},
+    {value:'gm', title:'Рекап мастера', description:'Подробно, с тайнами и списком обновлений.', group:'Модуль НРИ', module:true}];
+  ReactDOM.createRoot(document.getElementById('root')).render(h(K.Root, null,
+    h(K.PresetPicker, {label:'Пресет инструкций', value:'gm', open:true, options:options})));
+})();
+</script>
