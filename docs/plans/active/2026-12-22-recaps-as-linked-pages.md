@@ -55,10 +55,11 @@ Open questions: none. The user confirmed the assumptions behind RC-4, RC-9, RC-1
 - 2026-12-22. Built the `Toast` component and 9 new or rebuilt desktop boards. See the [fourth iteration](../../design/iterations/2026-12-01-transcript-recap.md#fourth-iteration-recaps-from-instructions).
 - 2026-12-22. Replaced the preset cards with the `PresetPicker` component and added four settings boards.
 - 2026-12-22. Rebuilt the phone boards without the draft step, with the preset list in a sheet.
+- 2026-12-22. Closed the independent review findings, updated the product documents and accepted the boards.
 
 ## Current State
 
-Branch `main`. Latest verified commit `baa749d`. The desktop and phone boards follow ADR 0085 and pass the local checks. The independent review and dialogue acceptance are next. The prototype is unchanged.
+Branch `main`. Latest verified commit `b5d6936`. The desktop and phone boards are [accepted](../../design/iterations/2026-12-01-transcript-recap.md#dialogue-acceptance). The prototype still has the draft step and one recap per recording. Claude Design sync is pending until the milestone ends.
 
 ## Decision Log
 
@@ -71,4 +72,4 @@ Branch `main`. Latest verified commit `baa749d`. The desktop and phone boards fo
 
 ## Next Step
 
-Run the independent review of both canvases, fix its findings, then run the dialogue acceptance. After that, build the flow in the prototype.
+Build the flow in the desktop prototype: S11-B9 to S11-B15 with their Playwright tests, the neutral wording in `recording.tsx`, and B-24-01 without `fixme` (F-64).

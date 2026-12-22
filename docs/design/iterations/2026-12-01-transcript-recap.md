@@ -84,12 +84,12 @@ The independent review found an inherited edit grant on a shared recap and a sou
 
 ## Fourth Iteration: Recaps from Instructions
 
-2026-12-22, by [ADR 0085](../../decisions/0085-recaps-as-linked-pages.md) and the record in the [plan](../../plans/active/2026-12-22-recaps-as-linked-pages.md). Status: desktop and phone boards built. The independent review and dialogue acceptance are pending, so the earlier acceptance does not cover these boards.
+2026-12-22, by [ADR 0085](../../decisions/0085-recaps-as-linked-pages.md) and the record in the [plan](../../plans/active/2026-12-22-recaps-as-linked-pages.md). Status: accepted on the boards, with the prototype still to follow. The baseline is `fd2ee0d`.
 
 - [Settings](../../../design/canvas/project/DS-Transcript-Settings.dc.html) replaces the draft: preset, instructions, title, parent and audience.
 - After the user's first look, a `PresetPicker` list replaced the preset cards. [SettingsList](../../../design/canvas/project/DS-Transcript-SettingsList.dc.html) shows it open, and [SettingsMany](../../../design/canvas/project/DS-Transcript-SettingsMany.dc.html) shows ten presets with search. The extra presets there are invented to test the scale.
 - [SettingsCustom](../../../design/canvas/project/DS-Transcript-SettingsCustom.dc.html) is the state after editing «Рекап мастера»: the choice switched to «Свои инструкции», and the text and title stayed. [SettingsCustomEmpty](../../../design/canvas/project/DS-Transcript-SettingsCustomEmpty.dc.html) is the same option chosen by hand.
-- [SettingsPlayer](../../../design/canvas/project/DS-Transcript-SettingsPlayer.dc.html) shows a preset switch after an edit, with «Вернуть мой текст», and the warning when players can read the result.
+- [SettingsPlayer](../../../design/canvas/project/DS-Transcript-SettingsPlayer.dc.html) shows a preset switch after an edit, with «Вернуть мой текст», and the warning when members can read the result.
 - [SettingsCore](../../../design/canvas/project/DS-Transcript-SettingsCore.dc.html) is a workspace without the TTRPG module. No page links to its recording, so the parent is not preselected. [SettingsErrors](../../../design/canvas/project/DS-Transcript-SettingsErrors.dc.html) shows missing instructions, title and parent.
 - [Generating](../../../design/canvas/project/DS-Transcript-Generating.dc.html) says that work can continue anywhere and that later corrections are not included. [Retry](../../../design/canvas/project/DS-Transcript-Retry.dc.html) keeps the settings.
 - [Toast](../../../design/canvas/project/DS-Transcript-Toast.dc.html) and [ToastFailed](../../../design/canvas/project/DS-Transcript-ToastFailed.dc.html) show the message on another page. They use the new `Toast` component.
@@ -101,3 +101,52 @@ The independent review found an inherited edit grant on a shared recap and a sou
 - [LocalSettings](../../../design/canvas-phone/project/DS-Transcript-Phone-LocalSettings.dc.html) and [LocalGenerating](../../../design/canvas-phone/project/DS-Transcript-Phone-LocalGenerating.dc.html) keep the path of a transcript without server audio. [StandaloneSettings](../../../design/canvas-phone/project/DS-Transcript-Phone-StandaloneSettings.dc.html) and [StandaloneErrors](../../../design/canvas-phone/project/DS-Transcript-Phone-StandaloneErrors.dc.html) cover a recording that no page links to.
 - [Generating](../../../design/canvas-phone/project/DS-Transcript-Phone-Generating.dc.html), [Retry](../../../design/canvas-phone/project/DS-Transcript-Phone-Retry.dc.html), [Toast](../../../design/canvas-phone/project/DS-Transcript-Phone-Toast.dc.html), [ToastFailed](../../../design/canvas-phone/project/DS-Transcript-Phone-ToastFailed.dc.html), [Recaps](../../../design/canvas-phone/project/DS-Transcript-Phone-Recaps.dc.html), [Saved](../../../design/canvas-phone/project/DS-Transcript-Phone-Saved.dc.html) and [Player](../../../design/canvas-phone/project/DS-Transcript-Phone-Player.dc.html) match the desktop states.
 - Twelve boards of the draft step are removed: ready, draft, discard and deleted states, and the saved confirmations.
+
+### Shaping
+
+`$impeccable` was not run. The user shaped the flow in chat: the settings page, the presets, the removed draft step and the preset list, which they chose from four options.
+
+### Independent Review
+
+A separate agent reviewed both canvases on 2026-12-22, first at `09842f1` with the verdict not accepted, then at `f274a90` with the verdict accepted.
+
+| Finding | Severity | Criterion | Result |
+| --- | --- | --- | --- |
+| «Создать страницу» ran with empty instructions, title or parent. | Blocking | RC-24, RC-5, RC-6 | Fixed. [SettingsCustomError](../../../design/canvas/project/DS-Transcript-SettingsCustomError.dc.html) and [SettingsCustomError](../../../design/canvas-phone/project/DS-Transcript-Phone-SettingsCustomError.dc.html) show the missing instructions. |
+| The phone progress block did not say when the transcript was taken. | Blocking | RC-9 | Fixed with the desktop sentence. |
+| Every phone settings board opened one preset sheet, which lost the recording or the edited text. | Blocking | RC-4, RC-7, RC-21, RC-22 | Fixed. The sheet returns to its origin, [SettingsCustomList](../../../design/canvas-phone/project/DS-Transcript-Phone-SettingsCustomList.dc.html) keeps the edit, and [SettingsSwitched](../../../design/canvas-phone/project/DS-Transcript-Phone-SettingsSwitched.dc.html) and [SettingsMembers](../../../design/canvas-phone/project/DS-Transcript-Phone-SettingsMembers.dc.html) show the replacement and the warning separately. |
+| The phone settings did not name the recording, and leaving them led to a corrected transcript. | Minor | RC-1 | Fixed. |
+| A missing parent also blanked the other fields on the error board. | Minor | RC-6 | Fixed with [StandaloneParentError](../../../design/canvas-phone/project/DS-Transcript-Phone-StandaloneParentError.dc.html), [SettingsCoreError](../../../design/canvas-phone/project/DS-Transcript-Phone-SettingsCoreError.dc.html) and [SettingsCoreError](../../../design/canvas/project/DS-Transcript-SettingsCoreError.dc.html). |
+| The author's link to the player recap opened the player's view. | Minor | RC-14 | Fixed with [SavedPlayer](../../../design/canvas-phone/project/DS-Transcript-Phone-SavedPlayer.dc.html). |
+| No phone board showed a workspace without the TTRPG module. | Minor | RC-2, RC-27 | Fixed with [SettingsCore](../../../design/canvas-phone/project/DS-Transcript-Phone-SettingsCore.dc.html). |
+| Desktop core boards linked to another recording. The added instruction and a long title were cut off on the phone. | Minor | RC-1, G | Fixed. |
+| A cancelled phone run showed «Исправление сохранено» with nothing corrected. | Minor | RC-18 | Fixed. |
+
+Two missed obligations were closed: row 11 of the screen map and S11-B10 still described the earlier model. The last three minor fixes (the desktop core error, the long title and the cancelled run) came after the second review. They were checked by local checks and screenshots only.
+
+Recommendations kept for the prototype: a live region that exists before the message appears (RC-13), and a check of preset search with no results (RC-25).
+
+### Dialogue Acceptance
+
+Reviewed on 2026-12-22 by the agent that built the boards, at `b5d6936` against `fd2ee0d`, with the acceptance record in the [plan](../../plans/active/2026-12-22-recaps-as-linked-pages.md#task-and-acceptance). Scenarios: run from a preset, run from own instructions, switch and restore, a workspace without the module, a recording without a linked page, a transcript without audio, failure and retry, and two recaps of one recording.
+
+| Status | Criteria | Evidence |
+| --- | --- | --- |
+| PASS | RC-1, RC-2, RC-3, RC-4, RC-6, RC-7, RC-23 to RC-27 | The settings boards on both canvases. Names, defaults, warnings and errors are visible and neutral outside module presets. GOST 4.3.4, 4.4.2, 4.5.1, 4.7.4, 4.8.1, 4.8.10. |
+| PASS | RC-8, RC-9, RC-12, RC-14, RC-15, RC-16 | Generating, Toast, Saved and Recaps boards. GOST 4.3.1, 4.4.1, 4.4.3, 4.5.2. |
+| PASS | RC-22 | Buttons, fields, options and bar controls measured at 44 px or more in Chromium. Only links inside page text are smaller. |
+| SPECIFIED | RC-5, RC-10, RC-11, RC-13, RC-17, RC-18, RC-19, RC-20, RC-21 | Depend on timing, storage, focus or permissions. The visible parts agree with them. |
+
+The rows the plan lists as applicable everywhere (4.3.2, 4.3.5, 4.4.5, 4.5.6, 4.5.7, 4.5.9, 4.6.4, 4.6.7, 4.8.2, 4.8.8) show no regression. Removing the draft takes away the check before saving. «Только вы» by default and the warning about members replace it (4.8.10).
+
+### Specified Behavior
+
+The registry items are S11-B9 to S11-B15 in the [specified behaviors](../../prototype/specified-behaviors.md). The prototype also has to show what the boards leave out:
+
+- A saving failure uses the same notice and message as an AI failure, with its own cause: «не удалось сохранить страницу» instead of «сервис AI не ответил». «Повторить» creates one page at most.
+- A run with missing data moves focus to the first field with an error and keeps the other values.
+- Closing the preset list, on the desktop or in the phone sheet, returns focus to the preset field.
+
+### Verdict
+
+Accepted on the boards. No open findings in this scope. The behavior above is verified with the prototype, where F-64 also closes.
