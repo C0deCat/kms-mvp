@@ -436,6 +436,13 @@
 .kms-homeintro { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-16); padding-bottom: var(--space-10); border-bottom: 1px solid var(--line); }
 .kms-homeintro p { margin: 0; flex: 1 1 280px; font-size: 13.5px; color: var(--ink-muted); }
 
+/* A message about background work, over the lower right corner of any page (ADR 0085). */
+.kms-toast { position: fixed; right: var(--space-24); bottom: var(--space-24); z-index: 40; box-sizing: border-box; width: max-content; max-width: min(520px, calc(100vw - 2 * var(--space-24))); display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-12) var(--space-12) var(--space-16); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-menu); color: var(--ink); }
+.kms-toast__icon { flex: none; color: var(--navy); }
+.kms-toast--warning .kms-toast__icon { color: var(--carrot-ink); }
+.kms-toast__text { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.kms-toast .kms-btn { flex: none; }
+
 /* Add widget panel */
 .kms-addpanel { display: flex; flex-direction: column; gap: var(--space-12); padding: 18px var(--space-20) var(--space-20); border: 1.5px dashed var(--navy); border-radius: var(--radius-card); background: var(--surface); }
 .kms-addpanel__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); column-gap: var(--space-24); border-top: 1px solid var(--line-soft); }
@@ -844,6 +851,8 @@ a.kms-attach__name:hover { color: var(--navy); text-decoration: underline; text-
 .kms-dialog__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-12); margin-right: calc(-1 * var(--space-8)); }
 .kms-modes { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: var(--space-10); }
 .kms-modes__legend { padding: 0; margin-bottom: var(--space-10); font-size: 14px; font-weight: 600; }
+.kms-modes--grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.kms-modes--grid > legend { grid-column: 1 / -1; }
 .kms-mode { position: relative; display: grid; grid-template-columns: 18px 22px minmax(0, 1fr); gap: var(--space-12); align-items: start; padding: var(--space-14) var(--space-16); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); cursor: pointer; }
 .kms-mode__title::after { content: ''; position: absolute; inset: 0; border-radius: inherit; cursor: pointer; }
 .kms-mode--off .kms-mode__title::after { cursor: default; }

@@ -28,6 +28,7 @@ The validator searches the artboards on current canvas pages for the phrases in 
 | Audio recording | Аудиозапись | Audio recording | |
 | Transcript | Транскрипт | Transcript | |
 | Summarize (action) | Краткое содержание | Summarize | `Создать рекап`, `Сделать рекап` |
+| Instruction preset | Пресет инструкций | Instruction preset | `Шаблон рекапа` |
 | Access (page, block, file) | Доступ | Access | `Разрешения` |
 | Can edit / Can read / No access | Может редактировать / Может читать / Нет доступа | Can edit / Can read / No access | |
 | Owner (access level) | Владелец | Owner | |

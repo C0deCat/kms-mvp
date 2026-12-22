@@ -356,6 +356,17 @@ export interface StatusLineProps {
   onUndo?: () => void;
 }
 
+export interface ToastProps {
+  children: React.ReactNode;
+  tone?: 'info' | 'warning';
+  actionLabel?: string;
+  actionHref?: string;
+  onAction?: () => void;
+  onClose?: () => void;
+  /** Milliseconds before it closes itself. Without it the message stays until closed. */
+  duration?: number;
+}
+
 export interface AddWidgetPanelProps {
   items?: { name: string; desc: string; icon: string }[];
 }
@@ -961,9 +972,11 @@ export interface ModeOption {
   action?: React.ReactNode;
   actionLabel?: string;
   actionIcon?: string;
+  /** The module that adds this option (ADR 0049). */ module?: string;
 }
 
 export interface ModeChoiceProps {
+  /** Side by side cards for short options. */ layout?: 'grid';
   onChange?: (value: string) => void;
   options: ModeOption[];
   value?: string;

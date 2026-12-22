@@ -49,10 +49,11 @@ Open questions: none. The user confirmed the assumptions behind RC-4, RC-9, RC-1
 
 - 2026-12-22. Drafted desktop boards with the linked pages above the transcript, the recap page and `DS-Transcript-Recaps`. They predate the settings page.
 - 2026-12-22. Collected the requirements and agreed this record with the user.
+- 2026-12-22. Built the `Toast` component and 9 new or rebuilt desktop boards. See the [fourth iteration](../../design/iterations/2026-12-01-transcript-recap.md#fourth-iteration-recaps-from-instructions).
 
 ## Current State
 
-Branch `main`. Latest verified commit `fd2ee0d`. The boards of this plan are not committed. The settings page, the message and the phone boards are not designed. `DS-Transcript-Draft` still shows the removed step.
+Branch `main`. Latest verified commit `d59308b`. The desktop boards are drafted and pass the local checks. The user has not reviewed them. The phone boards still show the draft step, and the prototype is unchanged.
 
 ## Decision Log
 
@@ -63,4 +64,4 @@ Branch `main`. Latest verified commit `fd2ee0d`. The boards of this plan are not
 
 ## Next Step
 
-Design the settings page and the message, then show the desktop boards to the user before the phone boards.
+Show the desktop boards to the user. After their feedback, redesign the phone boards, then run the independent review and the dialogue acceptance.

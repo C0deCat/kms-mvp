@@ -1,0 +1,6 @@
+/* A message about background work, over the lower right corner of any page (ADR 0085). */
+.kms-toast { position: fixed; right: var(--space-24); bottom: var(--space-24); z-index: 40; box-sizing: border-box; width: max-content; max-width: min(520px, calc(100vw - 2 * var(--space-24))); display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-12) var(--space-12) var(--space-16); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-menu); color: var(--ink); }
+.kms-toast__icon { flex: none; color: var(--navy); }
+.kms-toast--warning .kms-toast__icon { color: var(--carrot-ink); }
+.kms-toast__text { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.kms-toast .kms-btn { flex: none; }

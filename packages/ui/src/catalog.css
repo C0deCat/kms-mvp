@@ -16,6 +16,7 @@
 @import "./PinnedLinks/styles.css";
 @import "./PagePreview/styles.css";
 @import "./EditBar/styles.css";
+@import "./Toast/styles.css";
 @import "./AddWidgetPanel/styles.css";
 @import "./EmptyState/styles.css";
 @import "./ConfirmDialog/styles.css";

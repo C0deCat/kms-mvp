@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Рекап · Северная переправа</title>
+<title>Рекап мастера · Сессия 14</title>
 <script src="./support.js">
 </script>
 <link rel="stylesheet" href="ds/kms/tokens.css">
@@ -46,10 +46,15 @@ body{margin:0;background:var(--ground)}
   </x-import>
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 56px clamp(48px, 6vw, 96px)">
   <div style="max-width: 920px; display: flex; flex-direction: column; gap: 24px">
-    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Рекап · Северная переправа" save="saved" access-label="Игроки · могут читать" meta="{{meta}}"></x-import>
-    <x-import component-from-global-scope="Kms.Notice" icon="check" title="Рекап сохранён под страницей «Сессия 14»" description="Игроки могут его читать. Доступ к аудиозаписи и транскрипту не изменился."></x-import>
-    <x-import component-from-global-scope="Kms.Block" content="{{body}}"></x-import>
-    <x-import component-from-global-scope="Kms.Backlinks" title="Обновите вручную" items="{{links}}"></x-import>
+    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Рекап мастера · Сессия 14" save="saved" access-label="Только вы" access-icon="lock" meta="{{meta}}"></x-import>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <x-import component-from-global-scope="Kms.Block" editable="{{yes}}" content="{{body}}"></x-import>
+      <x-import component-from-global-scope="Kms.Block" editable="{{yes}}" kind="h2" content="Обновите вручную"></x-import>
+      <sc-for list="{{updates}}" as="item">
+        <x-import component-from-global-scope="Kms.Block" editable="{{yes}}" kind="h3" content="{{item.heading}}"></x-import>
+        <x-import component-from-global-scope="Kms.Block" editable="{{yes}}" content="{{item.text}}"></x-import>
+      </sc-for>
+    </div>
   </div>
   </main>
 </div>
@@ -71,15 +76,15 @@ class Component extends DCLogic {
           "href": "#"
         },
         {
-          "text": "Рекап · Северная переправа"
+          "text": "Рекап мастера · Сессия 14"
         }
       ],
       "meta": [
         "Страница",
-        "создана из черновика AI",
+        "создана AI",
         {
           "text": "Источник: Сессия 14 · аудиозапись",
-          "href": "#"
+          "href": "#artboard-DS-Transcript-Recaps"
         }
       ],
       "body": "У Северной переправы отряд передал смотрителю письмо из Вейрмута. Смотритель согласился провести отряд через мост на рассвете, и отряд разбил лагерь у моста.",
@@ -98,6 +103,35 @@ class Component extends DCLogic {
           "title": "Письмо из Вейрмута",
           "icon": "page",
           "context": "Сюжетная зацепка: письмо доставлено"
+        }
+      ],
+      "updates": [
+        {
+          "heading": [
+            {
+              "link": "Смотритель",
+              "href": "#"
+            }
+          ],
+          "text": "Отметьте, что отряд ему знаком."
+        },
+        {
+          "heading": [
+            {
+              "link": "Северная переправа",
+              "href": "#"
+            }
+          ],
+          "text": "Мост открыт для отряда на рассвете."
+        },
+        {
+          "heading": [
+            {
+              "link": "Письмо из Вейрмута",
+              "href": "#"
+            }
+          ],
+          "text": "Письмо доставлено, зацепка закрыта."
         }
       ]
     };

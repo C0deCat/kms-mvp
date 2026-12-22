@@ -53,11 +53,11 @@ body{margin:0;background:var(--ground)}
       <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="key">Подключить AI</x-import>
     </x-import>
     <x-import component-from-global-scope="Kms.AudioPlayer" title="Сессия 14.m4a" position="00:18:55" duration="3:12:00" value="{{p10}}"></x-import>
-    <section aria-labelledby="tr" style="display: flex; flex-direction: column; gap: 12px">
+    <x-import component-from-global-scope="Kms.Backlinks" title="Связанные страницы" items="{{related}}"></x-import>
+    <section aria-labelledby="tr" style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px">
       <h2 id="tr" style="margin: 0; font: 600 19px/1.3 var(--font-serif)">Транскрипт</h2>
       <x-import component-from-global-scope="Kms.TranscriptTable" rows="{{rows}}" seek="{{yes}}"></x-import>
     </section>
-    <x-import component-from-global-scope="Kms.Backlinks" title="Связанные страницы" items="{{related}}"></x-import>
   </div>
   </main>
 </div>

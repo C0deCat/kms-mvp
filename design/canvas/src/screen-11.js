@@ -1,5 +1,5 @@
 // Screen 11 · Audio Recording, Transcript, and Recap. Rebuild with `npm run design:build -- --page screen-11`.
-import { board, phoneBoard, mount as k, H2 } from '../../../tools/design/lib/artboard.js';
+import { board, phoneBoard, sidebar, mount as k, H2, ROW } from '../../../tools/design/lib/artboard.js';
 
 export const page = 'screen-11';
 
@@ -17,15 +17,16 @@ const rec = {
   rows, p10: 10,
   related: [{ title: 'Сессия 14', icon: 'database', context: 'Сессии · «Аудиозапись: Сессия 14 · аудиозапись»', href: '#artboard-DS-Session-RecordingLinked' }],
 };
-const HINT = 'Черновик рекапа по исправленному транскрипту. Сохраните его как страницу, когда проверите. Нужен доступ к AI.';
+const PHONE_HINT = 'Черновик рекапа по исправленному транскрипту. Сохраните его как страницу, когда проверите. Нужен доступ к AI.';
+const HINT = 'Страница с кратким содержанием по исправленному транскрипту. Сначала выберите инструкции, место и доступ. Нужен доступ к AI.';
 // «Краткое содержание» is the header's main action, its conditions in a hint (ADR 0039).
 const recHead = (extra = '') => `    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="${T}" access-label="Только вы" access-icon="lock" meta="{{meta}}">
-      <x-import component-from-global-scope="Kms.Button" size="sm" icon="list" hint="{{hint}}"${extra}>Краткое содержание</x-import>
+      <x-import component-from-global-scope="Kms.Button" size="sm" icon="list" hint="{{hint}}"${extra.includes('unavailable') ? '' : ' href="#artboard-DS-Transcript-Settings"'}${extra}>Краткое содержание</x-import>
     </x-import>
 `;
 const player = `    <x-import component-from-global-scope="Kms.AudioPlayer" title="Сессия 14.m4a" position="00:18:55" duration="3:12:00" value="{{p10}}"></x-import>
 `;
-const transcript = (attrs) => `    <section aria-labelledby="tr" style="display: flex; flex-direction: column; gap: 12px">
+const transcript = (attrs) => `    <section aria-labelledby="tr" style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px">
       <h2 id="tr" ${H2}>Транскрипт</h2>
       <x-import component-from-global-scope="Kms.TranscriptTable" rows="{{rows}}" ${attrs}></x-import>
     </section>
@@ -45,52 +46,146 @@ const draft = {
   src: ['По исправленному транскрипту: ', { link: T, href: '#' }],
 };
 const saved = {
-  crumbs: [{ text: 'Сессии', href: '#' }, { text: 'Сессия 14', href: '#' }, { text: 'Рекап · Северная переправа' }],
-  meta: ['Страница', 'создана из черновика AI', { text: 'Источник: ' + T, href: '#' }],
+  crumbs: [{ text: 'Сессии', href: '#' }, { text: 'Сессия 14', href: '#' }, { text: 'Рекап мастера · Сессия 14' }],
+  meta: ['Страница', 'создана AI', { text: 'Источник: ' + T, href: '#artboard-DS-Transcript-Recaps' }],
   body: 'У Северной переправы отряд передал смотрителю письмо из Вейрмута. Смотритель согласился провести отряд через мост на рассвете, и отряд разбил лагерь у моста.',
   links: [
     { title: 'Смотритель', icon: 'card', context: 'NPC: отметьте, что отряд ему знаком' },
     { title: 'Северная переправа', icon: 'card', context: 'Локация: мост открыт на рассвете' },
     { title: 'Письмо из Вейрмута', icon: 'page', context: 'Сюжетная зацепка: письмо доставлено' }],
+  updates: [
+    { heading: [{ link: 'Смотритель', href: '#' }], text: 'Отметьте, что отряд ему знаком.' },
+    { heading: [{ link: 'Северная переправа', href: '#' }], text: 'Мост открыт для отряда на рассвете.' },
+    { heading: [{ link: 'Письмо из Вейрмута', href: '#' }], text: 'Письмо доставлено, зацепка закрыта.' },
+  ],
 };
+
+// Every saved recap is one more linked page of the recording, with its own audience (ADR 0006, ADR 0085).
+const withRecaps = [
+  ...rec.related,
+  { title: 'Рекап мастера · Сессия 14', icon: 'page', context: 'Рекап · только вы', href: '#artboard-DS-Transcript-Saved' },
+  { title: 'Рекап игрока · Сессия 14', icon: 'page', context: 'Рекап · игроки могут читать', href: '#' },
+];
+
+// The settings page before a run (ADR 0085). Presets come from the core and from modules; edits last for one run.
+const MASTER = `Составь подробный рекап для мастера: что произошло по сценам, какие решения принял отряд, какие тайны и планы НПС прозвучали.
+В конце добавь раздел «Обновите вручную»: заголовки со ссылками на страницы НПС, локаций и зацепок и что в них изменить.`;
+const PLAYER = `Составь короткий рекап для игроков: что произошло, кого встретил отряд, что решили делать дальше.
+Не упоминай планы мастера, скрытые мотивы НПС и то, чего персонажи не знают.`;
+const CORE_TEXT = 'Перечисли главные темы, принятые решения и открытые вопросы. Пиши коротко и нейтрально.';
+const corePreset = { value: 'core', icon: 'list', title: 'Краткое содержание', description: 'Темы, решения и открытые вопросы.' };
+const presets = [
+  corePreset,
+  { value: 'gm', icon: 'dice', title: 'Рекап мастера', description: 'Подробно, с тайнами и списком обновлений.', module: 'Модуль НРИ' },
+  { value: 'player', icon: 'users', title: 'Рекап игрока', description: 'Коротко и без секретов мастера.', module: 'Модуль НРИ' },
+];
+const CORE = {
+  recording: 'Созвон редакции · 12 декабря', presets: [corePreset], preset: 'core', instructions: CORE_TEXT,
+  title: 'Краткое содержание · Созвон редакции · 12 декабря', parent: '',
+  parents: [{ value: '', label: 'Выберите страницу' }, { value: 'm', label: 'Встречи' }, { value: 'o', label: 'Другая страница…' }],
+  parentHint: 'На эту запись пока не ссылается ни одна страница.',
+  access: [{ value: 'p', label: 'Только вы' }, { value: 'r', label: 'Участники · могут читать' }],
+};
+// A workspace without the module has its own pages and no campaign databases.
+const coreSidebar = sidebar('audio')
+  .replace(/ {4}<x-import component-from-global-scope="Kms.NavGroup" label="Базы">[\s\S]*?<\/x-import>\n {4}<\/x-import>\n/, '')
+  .replace('Мир Вейрмута', 'Редакция').replace('Хроника кампании', 'Встречи').replace('label="Правила"', 'label="План номера"')
+  .replace('label="Правила"', 'label="Макеты"').replace('label="Карты"', 'label="Иллюстрации"');
+function settingsBoard(stem, state, height, options) {
+  const o = {
+    recording: T, presets, preset: 'gm', instructions: MASTER, title: 'Рекап мастера · Сессия 14', parent: 's', access: 'p',
+    parents: [{ value: 's', label: 'Сессия 14' }, { value: 'c', label: 'Хроника кампании' }, { value: 'o', label: 'Другая страница…' }],
+    parentHint: 'Предложена страница, которая ссылается на эту запись.', ...options,
+  };
+  const accessOptions = Array.isArray(o.access) ? o.access : [{ value: 'p', label: 'Только вы' }, { value: 'r', label: 'Игроки · могут читать' }];
+  const access = Array.isArray(o.access) ? 'p' : o.access;
+  return board('DS-Transcript-' + stem, 'Краткое содержание · ' + state, height, `    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Краткое содержание" access="{{no}}" menu="{{no}}" meta="{{meta}}"></x-import>
+    <form style="display: flex; flex-direction: column; gap: 24px" aria-label="Настройки краткого содержания">
+      <x-import component-from-global-scope="Kms.ModeChoice" layout="grid" legend="Пресет инструкций" options="{{presets}}" value="${o.preset}"></x-import>
+${o.switched ? `      <x-import component-from-global-scope="Kms.StatusLine" undo-label="Вернуть мой текст">Ваши правки заменены инструкциями «Рекап игрока».</x-import>
+` : ''}      <x-import component-from-global-scope="Kms.Field" kind="textarea" rows="5" label="Инструкции" value="{{instructions}}" hint="Можно изменить. Правка действует только на этот запуск, пресет останется прежним."></x-import>
+      <section aria-labelledby="pg" style="display: flex; flex-direction: column; gap: 16px">
+        <h2 id="pg" ${H2}>Новая страница</h2>
+        <x-import component-from-global-scope="Kms.Field" label="Название" value="{{title}}"${o.titleError ? ' error="{{titleError}}"' : ''}></x-import>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+          <x-import component-from-global-scope="Kms.Field" kind="select" label="Сохранить под страницей" value="{{parent}}" options="{{parents}}" ${o.parentError ? 'error="{{parentError}}"' : 'hint="{{parentHint}}"'}></x-import>
+          <x-import component-from-global-scope="Kms.Field" kind="select" label="Кто может читать" value="${access}" options="{{accessOptions}}" hint="Запись и транскрипт сохранят свой доступ."></x-import>
+        </div>
+${access === 'r' ? `        <x-import component-from-global-scope="Kms.Notice" icon="eye" title="Игроки увидят текст раньше, чем вы его проверите" description="AI может включить в него секреты из транскрипта. Чтобы сначала проверить текст, выберите «Только вы» и откройте доступ на готовой странице."></x-import>
+` : ''}      </section>
+      <div ${ROW}>
+        <x-import component-from-global-scope="Kms.Button" href="#artboard-DS-Transcript-Generating">Создать страницу</x-import>
+        <x-import component-from-global-scope="Kms.Button" variant="secondary" href="#artboard-DS-Transcript-Server">Отмена</x-import>
+      </div>
+    </form>
+`, {
+    crumbs: [{ text: 'Файлы', href: '#' }, { text: 'Аудиозаписи', href: '#' }, { text: o.recording, href: '#artboard-DS-Transcript-Server' }, { text: 'Краткое содержание' }],
+    meta: ['По исправленному транскрипту', 'обычно до минуты'],
+    presets: o.presets, instructions: o.instructions, title: o.title, titleError: o.titleError,
+    parent: o.parent, parents: o.parents, parentHint: o.parentHint, parentError: o.parentError, accessOptions,
+  }, options.recording ? { ...audio, sidebarHtml: coreSidebar } : audio);
+}
+// The message reaches the member on any page of KMS, here on a location they are editing.
+const toastBoard = (stem, state, toast) => board('DS-Transcript-' + stem, 'Северная переправа · ' + state, 900, `    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Северная переправа" save="saved" access-label="Игроки · могут читать"></x-import>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <x-import component-from-global-scope="Kms.Block" editable="{{yes}}" content="Каменный мост через Сизую у северной дороги. Ночью проход закрыт, ключи хранит смотритель."></x-import>
+      <x-import component-from-global-scope="Kms.Block" editable="{{yes}}" kind="h2" content="Что здесь видно"></x-import>
+      <x-import component-from-global-scope="Kms.Block" editable="{{yes}}" content="Сторожка у въезда, старый лагерь на берегу и столб с объявлениями."></x-import>
+    </div>
+    ${toast}
+`, { crumbs: [{ text: 'Локации', href: '#' }, { text: 'Северная переправа' }] }, { current: 'locations', width: 920 });
 
 function desktopBoards() {
   return [
-    board('DS-Transcript-Server', T, 1000, recHead(' hint-open="{{yes}}"') + player + transcript('seek="{{yes}}"') + related, R, audio),
+    board('DS-Transcript-Server', T, 1000, recHead(' hint-open="{{yes}}"') + player + related + transcript('seek="{{yes}}"'), R, audio),
 
     board('DS-Transcript-Local', T + ' · только транскрипт', 1000, recHead() + `    <x-import component-from-global-scope="Kms.AudioPlayer" local="{{yes}}" device="ПК Вики"></x-import>
-` + transcript('') + related,
+` + related + transcript(''),
       { ...R, meta: ['Только транскрипт', '3 ч 12 мин', 'аудио осталось на ПК Вики', 'транскрипт видите вы и владелец пространства'] }, audio),
 
-    board('DS-Transcript-Edit', T + ' · исправление', 1060, recHead() + player + transcript('seek="{{yes}}" editing="{{editing}}"') + related,
+    board('DS-Transcript-Edit', T + ' · исправление', 1060, recHead() + player + related + transcript('seek="{{yes}}" editing="{{editing}}"'),
       { ...R, editing: { index: 1, value: 'Я передаю ему письмо из Вейрмута и печать гильдии.', error: 'Не удалось сохранить: нет связи. Текст остался в поле.' } }, audio),
 
-    board('DS-Transcript-Generating', T + ' · черновик готовится', 1000, recHead(' unavailable="{{yes}}"') + `    <x-import component-from-global-scope="Kms.TaskProgress" title="Готовим черновик рекапа" description="По исправленному транскрипту. Обычно это занимает до минуты. Транскрипт можно читать и править дальше: черновик возьмёт сохранённые исправления.">
+    board('DS-Transcript-Generating', T + ' · рекап готовится', 1000, recHead(' unavailable="{{yes}}"') + `    <x-import component-from-global-scope="Kms.TaskProgress" title="Готовим страницу «Рекап мастера · Сессия 14»" description="Обычно до минуты. Можно работать на любой странице KMS: мы сообщим, когда краткое содержание сохранится. Транскрипт взят на момент запуска, новые исправления сохранятся, но сюда не войдут.">
       <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm">Отменить</x-import>
     </x-import>
-` + player + transcript('seek="{{yes}}"') + related,
-      { ...R, hint: 'Черновик уже готовится. Дождитесь его или отмените подготовку.' }, audio),
+` + player + related + transcript('seek="{{yes}}"'),
+      { ...R, hint: 'Краткое содержание этой записи уже готовится. Дождитесь его или отмените, чтобы запустить другое.' }, audio),
 
     board('DS-Transcript-NoAI', T + ' · нет доступа к AI', 1000, recHead(' unavailable="{{yes}}" hint-open="{{yes}}"') + `    <x-import component-from-global-scope="Kms.Notice" icon="key" title="Краткое содержание недоступно: нет доступа к AI" description="Транскрипт сохранён. Подключите AI в Настройках › Аккаунт › Доступ к AI и вернитесь: запись и исправления останутся на месте.">
       <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="key">Подключить AI</x-import>
     </x-import>
-` + player + transcript('seek="{{yes}}"') + related,
+` + player + related + transcript('seek="{{yes}}"'),
       { ...R, hint: 'Недоступно: нет доступа к AI. Подключите AI в Настройках › Аккаунт › Доступ к AI.' }, audio),
 
-    board('DS-Transcript-Retry', T + ' · ошибка черновика', 1000, recHead() + `    <x-import component-from-global-scope="Kms.Notice" tone="warning" title="Не удалось подготовить черновик: сервис AI не ответил" description="Исправления в транскрипте сохранены. Повторите попытку: черновик подготовится заново.">
+    board('DS-Transcript-Retry', T + ' · рекап не создан', 1000, recHead() + `    <x-import component-from-global-scope="Kms.Notice" tone="warning" title="Страница «Рекап мастера · Сессия 14» не создана: сервис AI не ответил" description="Исправления в транскрипте и настройки рекапа сохранены. Повтор запустится с теми же настройками.">
       <x-import component-from-global-scope="Kms.Button" variant="secondary" size="sm" icon="refresh">Повторить</x-import>
+      <x-import component-from-global-scope="Kms.Button" variant="text" size="sm" href="#artboard-DS-Transcript-Settings">Изменить настройки</x-import>
     </x-import>
-` + player + transcript('seek="{{yes}}"') + related, R, audio),
+` + player + related + transcript('seek="{{yes}}"'), R, audio),
 
-    board('DS-Transcript-Draft', T + ' · черновик рекапа', 1000, `    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Черновик рекапа" access="{{no}}" menu="{{no}}" meta="{{meta}}"></x-import>
-    <x-import component-from-global-scope="Kms.RecapDraft" title="Северная переправа" source="{{src}}" text="{{text}}" parent="s" parents="{{parents}}" parent-hint="{{parentHint}}" access="p" access-options="{{acc}}"></x-import>
-`, draft, audio),
+    settingsBoard('Settings', 'настройки', 940, {}),
+    settingsBoard('SettingsPlayer', 'другой пресет и игроки', 1100, { preset: 'player', instructions: PLAYER, title: 'Рекап игрока · Сессия 14', access: 'r', switched: true }),
+    settingsBoard('SettingsCore', 'без модуля НРИ', 900, CORE),
+    settingsBoard('SettingsErrors', 'не хватает данных', 900, { ...CORE, title: '', titleError: 'Введите название страницы.', parentError: 'Выберите страницу, под которой сохранить краткое содержание.' }),
 
-    board('DS-Transcript-Saved', 'Рекап · Северная переправа', 1000, `    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Рекап · Северная переправа" save="saved" access-label="Игроки · могут читать" meta="{{meta}}"></x-import>
-    <x-import component-from-global-scope="Kms.Notice" icon="check" title="Рекап сохранён под страницей «Сессия 14»" description="Игроки могут его читать. Доступ к аудиозаписи и транскрипту не изменился."></x-import>
-    <x-import component-from-global-scope="Kms.Block" content="{{body}}"></x-import>
-    <x-import component-from-global-scope="Kms.Backlinks" title="Обновите вручную" items="{{links}}"></x-import>
+    toastBoard('Toast', 'рекап сохранён', '<x-import component-from-global-scope="Kms.Toast" action-label="Открыть" action-href="#artboard-DS-Transcript-Saved">Краткое содержание записи «' + T + '» сохранено</x-import>'),
+    toastBoard('ToastFailed', 'рекап не создан', '<x-import component-from-global-scope="Kms.Toast" tone="warning" action-label="К записи" action-href="#artboard-DS-Transcript-Retry">Краткое содержание записи «' + T + '» не создано: сервис AI не ответил</x-import>'),
+
+    // The recap is an ordinary editable page: the follow-up part is plain headings and text, not a component (ADR 0085).
+    board('DS-Transcript-Saved', 'Рекап мастера · Сессия 14', 1000, `    <x-import component-from-global-scope="Kms.PageHeader" breadcrumbs="{{crumbs}}" title="Рекап мастера · Сессия 14" save="saved" access-label="Только вы" access-icon="lock" meta="{{meta}}"></x-import>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <x-import component-from-global-scope="Kms.Block" editable="{{yes}}" content="{{body}}"></x-import>
+      <x-import component-from-global-scope="Kms.Block" editable="{{yes}}" kind="h2" content="Обновите вручную"></x-import>
+      <sc-for list="{{updates}}" as="item">
+        <x-import component-from-global-scope="Kms.Block" editable="{{yes}}" kind="h3" content="{{item.heading}}"></x-import>
+        <x-import component-from-global-scope="Kms.Block" editable="{{yes}}" content="{{item.text}}"></x-import>
+      </sc-for>
+    </div>
 `, saved, { current: 'sessions', width: 920 }),
+
+    board('DS-Transcript-Recaps', T + ' · два рекапа', 1000, recHead() + player + related + transcript('seek="{{yes}}"'),
+      { ...R, related: withRecaps }, audio),
   ];
 }
 
@@ -104,7 +199,7 @@ const sheet = (title, closeHref, body, props = {}) =>
   k('BottomSheet', { title, closeHref, modal: false, ...props }, body);
 const actions = (...children) => k('SheetActions', {}, children.join(''));
 const noAiHint = 'Нет доступа к AI. Подключите его в Настройках › Аккаунт › Доступ к AI.';
-const recPhoneHead = ({ next = trTo('Generating'), hint = HINT, unavailable = false } = {}) =>
+const recPhoneHead = ({ next = trTo('Generating'), hint = PHONE_HINT, unavailable = false } = {}) =>
   k('PageHeader', { title: T.replace(' ·', '\u00a0·'), meta: '{{meta}}', menu: false, access: false }) +
   button('Краткое содержание', { icon: 'list', href: unavailable ? undefined : next, hint, unavailable });
 const phoneRows = (state = 'Server', active = 1) => rows.map((row, index) => ({
@@ -252,7 +347,7 @@ function phoneBoards() {
     }, { ...recapVals, meta: ['Игроки · могут читать', { text: 'Источник: ' + T, href: trTo('Corrected') }] }),
     pb('Standalone', 'Транскрипт · из библиотеки', 844, { body:
       k('PageHeader', { title: standaloneTitle, meta: '{{meta}}', access: false, menu: false }) +
-      button('Краткое содержание', { icon: 'list', href: standaloneDraft, hint: HINT }) +
+      button('Краткое содержание', { icon: 'list', href: standaloneDraft, hint: PHONE_HINT }) +
       k('AudioPlayer', { title: 'Голоса NPC.m4a', position: '00:02:10', duration: '00:24:00', value: '{{progress}}' }) +
       phoneTranscript() + k('Backlinks', { title: 'Связанные страницы', items: '{{related}}', emptyText: 'На эту аудиозапись пока нет ссылок.' }),
     }, { meta: standaloneFacts, rows: [{ time: '00:02:10', speaker: 'Вика', text: 'Для смотрителя говорю негромко, с паузами.' }], progress: 9, related: [] }),

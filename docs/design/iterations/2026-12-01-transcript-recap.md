@@ -16,7 +16,7 @@ Local canvas page `screen-11`.
 - [Transcript-Generating](../../../design/canvas/project/DS-Transcript-Generating.dc.html)
 - [Transcript-NoAI](../../../design/canvas/project/DS-Transcript-NoAI.dc.html)
 - [Transcript-Retry](../../../design/canvas/project/DS-Transcript-Retry.dc.html)
-- [Transcript-Draft](../../../design/canvas/project/DS-Transcript-Draft.dc.html)
+- Transcript-Draft, removed in the [fourth iteration](#fourth-iteration-recaps-from-instructions)
 - [Transcript-Saved](../../../design/canvas/project/DS-Transcript-Saved.dc.html)
 
 ## Independent review
@@ -81,3 +81,14 @@ Phase 6 covers local and server recordings, timecode search, in-place correction
 The independent review found an inherited edit grant on a shared recap and a source link that attempted a download for local audio. The follow-up caps inherited access at read, uses the recording page as the source, and shows session entity cards through the existing note and record permissions. The [browser matrix](../../prototype/acceptance-matrix.md) records S11-B1 through S11-B8.
 
 **Verdict: Accepted.** S11-B1 through S11-B8 passed in Chromium and Firefox. The final comparison in `test-results/phase-6-final/` rechecks that seeking to a timecode highlights the matching line and that saving a correction preserves playback.
+
+## Fourth Iteration: Recaps from Instructions
+
+2026-12-22, by [ADR 0085](../../decisions/0085-recaps-as-linked-pages.md) and the record in the [plan](../../plans/active/2026-12-22-recaps-as-linked-pages.md). Status: desktop boards drafted. The phone boards, independent review and dialogue acceptance are pending, so the earlier acceptance does not cover these boards.
+
+- [Settings](../../../design/canvas/project/DS-Transcript-Settings.dc.html) replaces the draft: preset, instructions, title, parent and audience.
+- [SettingsPlayer](../../../design/canvas/project/DS-Transcript-SettingsPlayer.dc.html) shows a preset switch after an edit, with «Вернуть мой текст», and the warning when players can read the result.
+- [SettingsCore](../../../design/canvas/project/DS-Transcript-SettingsCore.dc.html) is a workspace without the TTRPG module. No page links to its recording, so the parent is not preselected. [SettingsErrors](../../../design/canvas/project/DS-Transcript-SettingsErrors.dc.html) shows the missing title and parent.
+- [Generating](../../../design/canvas/project/DS-Transcript-Generating.dc.html) says that work can continue anywhere and that later corrections are not included. [Retry](../../../design/canvas/project/DS-Transcript-Retry.dc.html) keeps the settings.
+- [Toast](../../../design/canvas/project/DS-Transcript-Toast.dc.html) and [ToastFailed](../../../design/canvas/project/DS-Transcript-ToastFailed.dc.html) show the message on another page. They use the new `Toast` component. `ModeChoice` gains `layout="grid"` and a module mark.
+- [Saved](../../../design/canvas/project/DS-Transcript-Saved.dc.html) is an ordinary page with «Обновите вручную» as headings and text. [Recaps](../../../design/canvas/project/DS-Transcript-Recaps.dc.html) lists two recaps above the transcript.
