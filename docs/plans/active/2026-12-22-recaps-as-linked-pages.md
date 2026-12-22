@@ -60,7 +60,7 @@ Open questions: none. The user confirmed the assumptions behind RC-4, RC-9, RC-1
 
 ## Current State
 
-Branch `main`. Latest verified commit `592456d`; the prototype is verified by the runs in its acceptance record. The desktop and phone boards are [accepted](../../design/iterations/2026-12-01-transcript-recap.md#dialogue-acceptance). The desktop prototype follows them, with F-66 and F-67 open. Claude Design sync is pending until the milestone ends.
+Branch `main`. Latest verified commit `7728cf3`. The desktop and phone boards are [accepted](../../design/iterations/2026-12-01-transcript-recap.md#dialogue-acceptance). The desktop prototype follows them, with F-66 and F-67 open. Claude Design sync is pending until the milestone ends.
 
 ## Decision Log
 

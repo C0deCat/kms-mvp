@@ -724,6 +724,21 @@ test.describe('dates in a fixed time zone', () => {
   });
 });
 
+test('S05-B12 @firefox the file list never covers the panel in a narrow window', async ({ page }) => {
+  await page.goto(library('maps-files', 'owner,library', '&file=coast-map'));
+  await expect(peek(page)).toBeVisible();
+  for (const width of [1440, 1280, 1180, 1024, 961]) {
+    await page.setViewportSize({ width, height: 900 });
+    const edge = (await page.locator('.file-peek').boundingBox())!.x;
+    for (const part of ['.file-library-header', '.file-table-area', '.file-main .kms-tablewrap']) {
+      const box = (await page.locator(part).boundingBox())!;
+      expect(box.x + box.width, part + ' at ' + width).toBeLessThanOrEqual(edge);
+    }
+    // The covered button could not be clicked before.
+    await page.getByRole('button', { name: 'Загрузить', exact: true }).click({ trial: true });
+  }
+});
+
 test('S05-B21 every Files state passes axe', async ({ page, axe }) => {
   await page.goto(library('maps-files', 'owner,library', '&file=coast-map'));
   await expect(peek(page)).toBeVisible();
