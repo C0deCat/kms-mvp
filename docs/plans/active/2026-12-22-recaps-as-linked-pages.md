@@ -16,7 +16,7 @@ In scope: [screen 11](../../design/screens.md) on desktop and phone boards, then
 | RC-4 | Switching from «Свои инструкции» with text to a preset shows «Ваши правки заменены инструкциями «…»». «Вернуть мой текст» restores the text and the choice. With an empty field there is no message. | User; GOST 4.7.4, 4.8.10 | Board and Playwright test |
 | RC-5 | The title is filled from the preset and the session, for example «Рекап мастера · Сессия 14», and can be edited. A taken title gets a number. An empty title is explained before the run. | User; GOST 4.3.4, 4.8.1 | Playwright test with two runs of one preset |
 | RC-6 | The parent page defaults to the page that links to the recording. With no such page, the GM chooses one before the run. | S11-B4, [overview](../../product/overview.md#audio-recordings-transcripts-and-summaries); GOST 4.3.4 | Board and Playwright test |
-| RC-7 | «Кто может читать» starts at «Только вы» for every preset. Choosing players warns that they will see the text before the GM has read it. | User; GOST 4.3.4, 4.8.10 | Board and Playwright test as owner and player |
+| RC-7 | «Кто может читать» starts at «Только вы» for every preset. Choosing members warns that they will see the text before the author has read it. | User; GOST 4.3.4, 4.8.10 | Board and Playwright test as owner and player |
 | RC-8 | After the run starts, the recording shows the current generating block with an indeterminate bar and «Отменить». The player, search and corrections keep working. | User; S11-B8; GOST 4.4.3 | Generating board, `S11-B8` test |
 | RC-9 | The block says the recap uses the transcript as it was at the start. Corrections made later are saved but not included. | Current prototype behavior; GOST 4.4.1 | Copy on the board, Playwright test that corrects a line during the run |
 | RC-10 | While a recap is generated, the action is unavailable for that recording and its hint says why. It works for another recording. Afterwards it is available again. | User; S11-B7; F-64; GOST 4.4.3 | Playwright test with two recordings |
@@ -35,6 +35,7 @@ In scope: [screen 11](../../design/screens.md) on desktop and phone boards, then
 | RC-24 | Running «Свои инструкции» with an empty field is stopped with a request to write instructions or choose a preset. | User; GOST 4.8.1 | Errors board, Playwright test |
 | RC-25 | The preset list shows titles, descriptions and groups by source, and has a search from eight options. It works by keyboard and returns focus. | User; GOST 4.4.2, 4.7.6 | Boards with few and many presets, `ui` tests |
 | RC-26 | The title follows the preset until the member edits it. The automatic switch to «Свои инструкции» keeps it. | User; GOST 4.3.4 | Playwright test |
+| RC-27 | Core parts of the flow (settings, access, warnings, progress, messages, linked pages) use the same neutral wording with and without the TTRPG module. Module words appear only in module presets and the pages made from them. | User; [ADR 0005](../../decisions/0005-core-and-modules.md), [glossary](../../design/glossary.md) | Board inspection, Playwright test comparing both workspaces |
 | RC-22 | The phone offers the same settings, progress and message with 44 px targets. | [ADR 0053](../../decisions/0053-phone-layout-scope.md) | Phone boards, `test:design` |
 
 **Regressions:** S11-B1, S11-B2, S11-B5, S11-B7, S11-B8, S10-B items that lead to the recap, MVP-8, MVP-10, MVP-14 and B-26-01 pass, with their steps updated where the draft is gone.
@@ -56,7 +57,7 @@ Open questions: none. The user confirmed the assumptions behind RC-4, RC-9, RC-1
 
 ## Current State
 
-Branch `main`. Latest verified commit `535c2fa`. The desktop boards have the preset list and «Свои инструкции» after the user's first feedback, and pass the local checks. The user has not reviewed this version. The phone boards still show the draft step, and the prototype is unchanged.
+Branch `main`. Latest verified commit `e8a237c`. The desktop boards have the preset list and «Свои инструкции» after the user's first feedback, and pass the local checks. The user has not reviewed this version. The phone boards still show the draft step, and the prototype is unchanged.
 
 ## Decision Log
 
@@ -65,6 +66,7 @@ Branch `main`. Latest verified commit `535c2fa`. The desktop boards have the pre
 - 2026-12-22. The user chose: private by default with a choice, «Обновите вручную» only in the GM preset, page duplication later, instruction edits for one run, one core preset, a prefilled title field, and one run at a time ([ADR 0085](../../decisions/0085-recaps-as-linked-pages.md)).
 - 2026-12-22. US-58 describes a dialog. The user's later request for a page takes precedence.
 - 2026-12-22. Scope change by the user after seeing the boards: a preset list instead of cards, and «Свои инструкции». Changed RC-3 and RC-4, added RC-23 to RC-26. Empty instructions no longer run, because the core preset covers the neutral summary.
+- 2026-12-22. Missed obligation, found by the user: the access option and warning said «Игроки», against ADR 0005. Added RC-27 and corrected RC-7 and the desktop boards. The phone boards and `recording.tsx` follow with their own steps, and then the phrases join the Avoid column of the glossary. Other screens are F-65.
 
 ## Next Step
 
